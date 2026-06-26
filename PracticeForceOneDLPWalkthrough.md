@@ -1,28 +1,49 @@
 # PracticeForceOne — DLP4 Day-in-the-Life Walkthrough (Training Manual)
 
 **What this is.** A complete, teachable walkthrough of one patient's entire journey through
-PracticeForceOne — from the moment he decides he needs to be seen, through self-registration,
-chart creation, medical-history reconciliation, scheduling, the visit, clinical documentation,
-coding, claim submission, **the external clearinghouse/payer round-trip**, and the full revenue
-tail: **a documentation denial, an appeal, a partial payment, and an A/R write-off.** Along the
-way **every automation feature is turned on and exercised.** It is written as a training manual:
-each step gives you four things —
+PracticeForceOne — self-registration → chart → history → scheduling → visit → documentation →
+coding → claim submission → the external clearinghouse/payer round-trip → **denial → appeal →
+partial payment → A/R write-off** — with **every automation feature turned on and exercised.**
+For **every step** it shows you the four teaching pieces *plus* a concrete, verifiable result on
+**both** the **Kanban board** and the **Dashboard**:
 
-1. **Setup / the stimulus** — what just happened that triggers this step.
-2. **What the user does** — the concrete action a real person takes.
-3. **What is visible in the application** — what appears in the patient portal, on the Kanban
-   board, on the Dashboard, and in the chart.
-4. **Under the hood** — the API call the system makes (for trainers, testers, and support).
+1. **Setup / the stimulus** — what triggers the step.
+2. **What the user does** — the concrete action.
+3. **Kanban result** — the card and the lane it lands in.
+4. **Dashboard result** — the tile/metric that reflects it.
+5. **Under the hood** — the API call.
 
-This is "DLP4" — the fourth scripted *Day in the Life of a Patient* journey. It is fully
-automated and runnable on demand (see the **Appendix**).
+This is "DLP4" — the fourth scripted *Day in the Life of a Patient* journey, fully automated and
+runnable on demand (see the **Appendix**).
 
-> **Last verified end-to-end:** live build **2192**, 2026-06-26. All **22 automation feature
-> flags ON**; coding assist, denial-risk scoring, and an autopilot one-tap all exercised; claim
-> **CR-1782480665285** went submitted → acknowledged → **denied (lack of documentation)** →
+> **Last verified end-to-end:** live build **2192**, 2026-06-26. All **22 automation flags ON** and
+> exercised; the claim went submitted → acknowledged → **denied (lack of documentation)** →
 > **appealed** → **partial payment ($150 paid, $50 contractual adj, $50 residual)** → **A/R
-> write-off ($50)** → balance **$0**, denial **written_off**. Portal login:
-> **`dlp-dlp4demo@test.practiceforceone.local`** / **`<DLP4 portal password — in the helper run output, not published here>`**.
+> write-off** → balance **$0**, denial **written_off**. **Visibility verified:** the claim is live
+> on the **Kanban board** (lane `patient_balance`) and the **Dashboard** RCM tiles moved **+1 claim,
+> +1 paid, +1 denial, +2 payments** for this run.
+
+---
+
+## The two surfaces — one model, two lenses
+
+PracticeForceOne projects all work into **one model** and renders it through **two lenses**:
+
+- **The Kanban board** (`GET /api/workflow/board`) — one **card** per work-item that **walks the
+  lanes** left to right. Each lane has a count (`laneCounts`).
+- **The Dashboard** (`GET /api/dashboard` + `GET /api/dashboard/workflow-summary`) — the **same
+  projection** shown as **tiles**. The Dashboard's **board/workflow tiles equal the Kanban lane
+  counts** (a deploy-gated invariant), and it adds **RCM tiles** that accumulate: **Claims, EDI
+  Queue, Eligibility, Denials, Payments, A/R balance**.
+
+**Why this matters for "visible in both":** wherever a card sits on the Kanban board, the
+**same lane is a tile on the Dashboard** — so every step is visible on both surfaces. Billing steps
+*also* move a cumulative RCM tile. Each step below names both.
+
+> Note on a full run: because DLP4 runs the *entire* journey in one pass, each intermediate lane is
+> the card's position **at that moment** (real-time). When the run finishes, the card has reached
+> its terminal lane and the cumulative RCM tiles retain the contribution. The per-step results below
+> are what you see **as each step happens**.
 
 ---
 
@@ -36,73 +57,41 @@ automated and runnable on demand (see the **Appendix**).
 | **MRN** | DLP4-DEMO |
 | **Address** | 1605 Royal Palm Drive S, Gulfport, FL 33707 |
 | **Phone** | (555) 010-1234 |
-| **Contact email** | robert.castellano@example.com *(recorded on the chart — see the email note in the Appendix)* |
+| **Contact email** | robert.castellano@example.com *(recorded on the chart)* |
 | **Spouse / emergency contact** | Anita Castellano — (555) 010-1235 |
 | **Primary care physician** | **Donald Pearson MD** |
 | **Primary insurance** | **Medicare Part A & B** |
 | **Secondary insurance** | **United American** (Medicare supplement) |
 | **Reason for visit** | Heart checkup (occasional palpitations) |
 | **Provider / Clinic** | **Dr. Chen**, Bayside Cardiology |
-| **Visit date** | Same day as the run (today) |
 
-### Medical history (reconciled onto the chart)
-
-- **Problem list:** Type 2 diabetes mellitus (E11.9); Prostate cancer (C61) — diagnosed over a
-  year ago, **s/p radiation therapy completed December 2025**.
-- **Medications:** **Tresiba** (insulin degludec), **Ozempic** (semaglutide), **Rosuvastatin**.
-- **Important negative:** **No prior cardiac history** — he is here for a *checkup*.
+**Medical history (reconciled onto the chart):** Type 2 diabetes (E11.9); prostate cancer (C61),
+s/p radiation Dec 2025; meds **Tresiba, Ozempic, Rosuvastatin**; **no prior cardiac history**.
 
 ## Automation features (all ON for this journey)
 
-Before the journey runs, **every automation feature flag is enabled** for the practice (including
-the `*_MOCK` variants, so the AI features execute deterministically in staging without live model
-credentials): **risk scoring, coding assist, copilot, appeal drafter, LLM reasoner, self-tuning
-rules, rule-builder versioning, backfill, outcome tagging, risk outcome tagging, risk-drift
-monitor, clinical vitals-range validation, clinical sign-gate, and scheduling temporal
-validation** (22 flags, practice-scoped). They are then **exercised** on Robert's real claim:
-coding assist suggests codes from the note, denial-risk scoring bands the claim, and an autopilot
-one-tap execution is recorded. *(Platform-security flags — RBAC, MFA, DB-pool — are environment
-controls, not AI features, and are out of scope here.)*
-
-## The cast (who does what)
-
-- **Robert** — the patient, in the **patient portal**.
-- **Registration Clerk** — reviews the portal registration and creates the chart.
-- **MA / Nurse** — reconciles history, rooms the patient, records vitals.
-- **Front Desk** — verifies eligibility, schedules, checks in, seats him.
-- **Dr. Chen** — documents and signs the visit.
-- **Coder / Biller** — codes the claim, scrubs it, submits it, **appeals the denial, posts the
-  payment, and writes off the residual**.
-- **External clearinghouse & payer** — *outside the practice* — acknowledge, deny, and pay.
-
-## The surfaces you'll watch
-
-- **The patient portal** — registration, email confirmation, chart, appointments.
-- **The Kanban board** — one card that **walks the lanes** as the visit and the claim progress.
-- **The Dashboard** — practice-wide counts (Portal Users, Claims, EDI Queue, Denials, …).
-- **The chart** — demographics, problem list, medications, insurance, eligibility, encounter,
-  vitals, note, and charges.
-
-**Board lane order:** Review Registration → Patient Needs Appointment → **patient_scheduled** →
-patient_arrived → **ready_for_intake** → ready_for_provider → **visit_in_progress** →
-**ready_for_coding** → **claim_needs_scrub** → **ready_to_submit** → **payer_response** →
-**acknowledged** → **denied** → **appealed** → **partial** → **closed**.
+Before the journey runs, **all 22 canonical AI flags are enabled** for the practice (incl. `*_MOCK`
+so they execute in staging): risk scoring, coding assist, copilot, appeal drafter, LLM reasoner,
+self-tuning rules, rule-builder versioning, backfill, outcome/risk tagging, risk-drift monitor, and
+the clinical/scheduling validation gates. They are then **exercised** on Robert's claim (coding
+assist, denial-risk scoring, autopilot one-tap). *(RBAC/MFA/DB-pool are platform-security env flags,
+not AI features, and are out of scope.)*
 
 ---
 
 ## Step 1 — Robert self-registers
 
-**Setup / Stimulus.** Robert has occasional palpitations and decides to be seen by **Dr. Chen at
-Bayside Cardiology**. He's a brand-new patient.
+**Setup / Stimulus.** Robert has palpitations and decides to see **Dr. Chen at Bayside Cardiology**.
 
-**What the user does.** In the **patient portal**, **Register / New Patient**: demographics (DOB
-03/15/1958, male, English, 1605 Royal Palm Drive S, Gulfport FL 33707, phone 555-010-1234),
-emergency contact Anita (555-010-1235), insurance (Medicare A&B + United American), reason "Heart
-checkup" with Dr. Chen, and history (diabetes; prostate cancer s/p radiation Dec 2025; no prior
-cardiac history; PCP Donald Pearson MD). He submits.
+**What the user does.** In the **patient portal**, **Register / New Patient** with demographics,
+emergency contact Anita, insurance (Medicare A&B + United American), reason "Heart checkup," and
+history. He submits.
 
-**What is visible.** Portal: "confirm your email." Kanban: a **"Castellano, Robert"** card in
-**Review Registration**. Dashboard: **Portal Users** pending **+1**.
+**Kanban result.** A new card **"Castellano, Robert"** appears in **`review_registration`** (lane
+count +1).
+
+**Dashboard result.** The **Review Registration** board-tile +1 (mirrors the lane); the **Portal
+Users** tile's **pending-review** count +1.
 
 **Under the hood.** `POST /api/portal/auth/register`.
 
@@ -110,28 +99,32 @@ cardiac history; PCP Donald Pearson MD). He submits.
 
 ## Step 2 — Robert confirms his email
 
-**Setup / Stimulus.** A verification code was issued at registration.
+**Setup / Stimulus.** A verification code was issued.
 
 **What the user does.** Enters the code to **confirm his email**.
 
-**What is visible.** Portal: confirmed, but login is still **pending clinic review**. Kanban: the
-card **stays in Review Registration**.
+**Kanban result.** The card **stays in `review_registration`** (now email-confirmed, still awaiting
+staff review).
+
+**Dashboard result.** Still counted on the **Review Registration** board-tile; the **Portal Users**
+tile shows it as confirmed-but-pending. *(Counts unchanged — the same pending item, visible on both
+surfaces.)*
 
 **Under the hood.** `POST /api/portal/auth/confirm-email`.
 
 ---
 
-## Step 3 — The clerk reviews it and creates the chart
+## Step 3 — The clerk creates the chart
 
-**Setup / Stimulus.** An email-confirmed registration sits in the staff review queue.
+**Setup / Stimulus.** An email-confirmed registration sits in the review queue.
 
-**What the user does.** The **registration clerk** opens the card, reviews it, and **Create
-Patient / Activate** — creating the chart and linking the portal account. (Dedups by name + DOB.)
+**What the user does.** The clerk reviews it and **Create Patient / Activate**.
 
-**What is visible.** A **patient chart** for Robert (MRN **DLP4-DEMO**), demographics + a NOTES
-line carrying contact email (robert.castellano@example.com), PCP, and spouse. Kanban: **Review
-Registration → Patient Needs Appointment**. Dashboard: Portal Users **pending → active**. Portal:
-"my chart" now resolves.
+**Kanban result.** The card moves **`review_registration` → `patient_needs_schedule`**
+(Review Registration −1, Patient Needs Appointment +1).
+
+**Dashboard result.** The two board-tiles shift in lock-step (Review Registration −1, Patient Needs
+Appointment +1); the **Portal Users** tile flips **pending → active**.
 
 **Under the hood.** `PUT /api/admin/portal-users/{id}/create-patient` + `PUT /api/patients/{id}`.
 
@@ -139,13 +132,16 @@ Registration → Patient Needs Appointment**. Dashboard: Portal Users **pending 
 
 ## Step 4 — The MA reconciles the medical history
 
-**Setup / Stimulus.** Robert self-reported his history; the MA structures it onto the chart.
+**Setup / Stimulus.** Robert self-reported history; the MA structures it onto the chart.
 
-**What the user does.** Records **problems** (Type 2 diabetes E11.9; prostate cancer C61, s/p
-radiation Dec 2025), **medications** (Tresiba, Ozempic, Rosuvastatin), confirms **no prior
-cardiac history** and the PCP.
+**What the user does.** Records **problems** (diabetes E11.9; prostate cancer C61), **medications**
+(Tresiba, Ozempic, Rosuvastatin), confirms **no prior cardiac history** + PCP.
 
-**What is visible.** The chart's **Problem List** and **Medications** panel populate.
+**Kanban result.** The card sits in **`patient_needs_schedule`**; opening it shows the new problem
+list + medication list.
+
+**Dashboard result.** The **Patient Needs Appointment** board-tile holds the card; the chart's
+problem/medication panels are populated (chart-level data — no separate RCM tile).
 
 **Under the hood.** `POST /api/patients/{id}/problems` (×2), `POST /api/patients/{id}/medications` (×3).
 
@@ -153,9 +149,13 @@ cardiac history** and the PCP.
 
 ## Step 5 — The clerk records coverage
 
-**What the user does.** Adds **Medicare A&B** (primary) and **United American** (secondary).
+**What the user does.** Adds **Medicare A&B** (primary) + **United American** (secondary).
 
-**What is visible.** The chart's **Insurance** section lists both payers in priority order.
+**Kanban result.** Card remains in **`patient_needs_schedule`**; the card's insurance summary now
+lists both payers.
+
+**Dashboard result.** The **Patient Needs Appointment** board-tile holds the card; coverage is on
+the chart, ready for the claim later.
 
 **Under the hood.** `POST /api/patient-insurances` (×2; payers resolved by name).
 
@@ -165,7 +165,11 @@ cardiac history** and the PCP.
 
 **What the user does.** Runs an **eligibility check** on Medicare.
 
-**What is visible.** **ACTIVE**, saved with a timestamp.
+**Kanban result.** Card in **`patient_needs_schedule`**; the card shows an **eligibility: ACTIVE**
+badge.
+
+**Dashboard result.** The **Eligibility** tile (`/api/dashboard/workflow-summary` → `eligibility`)
+reflects the verification.
 
 **Under the hood.** `POST /api/eligibility/check`.
 
@@ -175,10 +179,13 @@ cardiac history** and the PCP.
 
 **What the user does.** Books a **Cardiology Office Visit** today on Dr. Chen's schedule.
 
-**What is visible.** Kanban: **Patient Needs Appointment → `patient_scheduled`**. Calendar + the
-patient portal show the appointment.
+**Kanban result.** Card moves **`patient_needs_schedule` → `patient_scheduled`** (lane +1); shows
+the appointment time + Dr. Chen.
 
-**Under the hood.** `POST /api/appointments` (tries 08:00–17:00, takes the first free slot).
+**Dashboard result.** The **Patient Scheduled** board-tile +1; the appointment appears on the
+calendar.
+
+**Under the hood.** `POST /api/appointments`.
 
 ---
 
@@ -186,7 +193,9 @@ patient portal show the appointment.
 
 **What the user does.** Front desk **marks Robert arrived**.
 
-**What is visible.** Kanban: **`patient_scheduled` → `patient_arrived`**.
+**Kanban result.** Card moves **`patient_scheduled` → `patient_arrived`**.
+
+**Dashboard result.** The **Patient Arrived** board-tile +1.
 
 **Under the hood.** `PUT /api/appointments/{id}` (`arrived`).
 
@@ -196,7 +205,10 @@ patient portal show the appointment.
 
 **What the user does.** Front desk **completes check-in**, creating the **encounter**.
 
-**What is visible.** Kanban: **`patient_arrived` → `ready_for_intake`** (front desk → clinical).
+**Kanban result.** Card moves **`patient_arrived` → `ready_for_intake`** (a clinical encounter now
+exists).
+
+**Dashboard result.** The **Ready for Intake** board-tile +1.
 
 **Under the hood.** `POST /api/encounters` + `PUT /api/appointments/{id}` (`checked_in`).
 
@@ -206,8 +218,10 @@ patient portal show the appointment.
 
 **What the user does.** The MA records **vitals** — BP **128/78**, HR **72**.
 
-**What is visible.** Kanban: **`ready_for_intake` → `ready_for_provider` → `visit_in_progress`**.
-Vitals on the encounter.
+**Kanban result.** Card walks **`ready_for_intake` → `ready_for_provider` → `visit_in_progress`**.
+
+**Dashboard result.** The board-tiles for those lanes update in step (Ready for Provider, then Visit
+in Progress).
 
 **Under the hood.** `POST /api/encounters/{id}/vitals` + `PUT /api/appointments/{id}` (`in_progress`).
 
@@ -215,12 +229,12 @@ Vitals on the encounter.
 
 ## Step 11 — Dr. Chen documents and signs
 
-**What the user does.** Writes the note (palpitations — low risk, no prior cardiac history; type 2
-DM; h/o prostate cancer; plan: EKG + lipid panel, continue rosuvastatin, coordinate with PCP
-Dr. Pearson and oncology) and **signs**.
+**What the user does.** Writes the note and **signs** the encounter.
 
-**What is visible.** Chart: note **signed and locked**. Kanban: a **charge review** is created;
-card → **`ready_for_coding`**.
+**Kanban result.** Signing creates a **charge review**; card moves to **`ready_for_coding`**.
+
+**Dashboard result.** The **Ready for Coding** board-tile +1; the **Claim Review** workflow tile
+(`/api/dashboard/workflow-summary` → `claimReview`) picks it up.
 
 **Under the hood.** `PUT /api/encounters/{id}/note` + `POST /api/encounters/{id}/sign`.
 
@@ -230,28 +244,26 @@ card → **`ready_for_coding`**.
 
 **What the user does.** The coder approves the **charge review** into a **claim**.
 
-**What is visible.** A claim is created. Kanban: **`ready_for_coding` → `claim_needs_scrub`**.
-Dashboard: **Claims +1**.
+**Kanban result.** Card moves **`ready_for_coding` → `claim_needs_scrub`**.
+
+**Dashboard result.** The **Claim Needs Scrub** board-tile +1; the **Claims** RCM tile **+1**
+(`totalClaims`).
 
 **Under the hood.** `POST /api/charge-review/{id}/approve`.
 
 ---
 
-## Step 12a — Automation: AI features run on the claim
+## Step 12a — Automation runs on the claim
 
-**Setup / Stimulus.** The claim exists, all automation flags are ON. This is where the AI does
-work *before* the claim goes out.
+**Setup / Stimulus.** The claim exists; all automation flags are ON.
 
-**What the user does / what the system does.** Three automation features fire against the real
-claim and encounter:
-- **Coding assist** suggests CPT/ICD-10 codes from the note text.
-- **Denial-risk scoring** scores the claim (advisory; it bands the claim — e.g., **low** risk —
-  and lists top denial reasons). It does **not** block submission.
-- An **autopilot one-tap** execution is recorded (auto-scrub + ready), subject to the server-side
-  safety contract (a hard-stopped or risk-failing action can never be recorded as executed).
+**What the user does / system does.** **Coding assist** suggests codes, **denial-risk scoring** bands
+the claim (e.g., **low**), and an **autopilot one-tap** execution is recorded.
 
-**What is visible.** The claim shows a **risk band/score**; the **Automation** dashboard tile
-registers the autopilot execution; coding suggestions are available to the coder.
+**Kanban result.** The claim card shows a **risk badge** (B3 risk tier on the board).
+
+**Dashboard result.** The **Automation Activity** tile registers the autopilot execution; the claim
+carries its risk band.
 
 **Under the hood.** `POST /api/coding/suggest`, `POST /api/claims/{id}/risk-score`,
 `POST /api/autopilot-executions`.
@@ -262,7 +274,10 @@ registers the autopilot execution; coding suggestions are available to the coder
 
 **What the user does.** Runs the **claim scrub**.
 
-**What is visible.** A server-authoritative **scrub verdict** — clean and ready.
+**Kanban result.** Card stays in **`claim_needs_scrub`** with a clean scrub verdict.
+
+**Dashboard result.** The **Claim Needs Scrub** board-tile / **Claim Review** workflow tile reflect
+the scrub state.
 
 **Under the hood.** `GET /api/claim-scrub-preview`.
 
@@ -270,10 +285,12 @@ registers the autopilot execution; coding suggestions are available to the coder
 
 ## Step 14 — Submit the 837 to the clearinghouse
 
-**What the user does.** **Submits** the claim; the system generates an **837 batch**.
+**What the user does.** **Submits** the claim; an **837 batch** is generated.
 
-**What is visible.** An 837 batch (control number, submittedCount 1). Kanban:
-**`claim_needs_scrub` → `ready_to_submit` → `payer_response`**. Dashboard: **EDI Queue +1**.
+**Kanban result.** Card moves **`claim_needs_scrub` → `ready_to_submit` → `payer_response`**.
+
+**Dashboard result.** The **EDI Queue** tile +1 (`/api/dashboard/workflow-summary` → `ediQueue`); the
+board-tiles for those lanes update.
 
 **Under the hood.** `POST /api/edi` with `{ claimIds: [...] }`.
 
@@ -281,124 +298,123 @@ registers the autopilot execution; coding suggestions are available to the coder
 
 ## Necessary External Steps — the clearinghouse & payer (via EDI)
 
-**Why this section exists.** After the 837 leaves the building, the claim is **not done**. The
-next responses are produced by parties **outside the practice** — the **clearinghouse** and the
-**payer (Medicare)** — and the claim's fate depends on them. These steps are **necessary to make
-the scenario work** end-to-end.
+After the 837 goes out, the next responses come from **outside the practice**. In the automated run
+the helper **simulates** these inbound X12 responses so the demo reaches a terminal state; in
+production they arrive from the clearinghouse and payer.
 
-> In the automated DLP4 run the helper **simulates** these inbound responses (posting synthetic
-> X12 to the same ingest endpoints the real clearinghouse feed uses) so the demo can run to a
-> terminal state. In real operations you do **not** run these — the clearinghouse and payer send
-> them to you and the system ingests them.
-
-| # | External response | Who sends it | Meaning | Effect | Ingest |
+| # | External response | Sender | Kanban result | Dashboard result | Ingest |
 |---|---|---|---|---|---|
-| E1 | **TA1 — Interchange Acknowledgment** | Clearinghouse | "We received your 837 envelope; it's well-formed." | Accepted | `POST /api/edi/ta1` |
-| E2 | **999 — Functional Acknowledgment** | Clearinghouse | "Your 837 is syntactically valid (no errors)." | Accepted | `POST /api/edi/999` |
-| E3 | **277CA — Claim Acknowledgment** | Payer | "Accepted into adjudication." | Claim → **acknowledged** | `POST /api/edi/277` (A1) |
-
-After acknowledgment, the payer adjudicates — and in this journey **the first outcome is a
-denial.**
+| E1 | **TA1** interchange ack | Clearinghouse | card stays `payer_response` (accepted) | EDI acks reflected | `POST /api/edi/ta1` |
+| E2 | **999** functional ack | Clearinghouse | card stays `payer_response` (accepted) | EDI acks reflected | `POST /api/edi/999` |
+| E3 | **277CA** claim ack | Payer | claim → **acknowledged** | Claims status advances | `POST /api/edi/277` (A1) |
 
 ---
 
 ## Step 15 — DENIAL: the payer denies for lack of documentation
 
-**Setup / Stimulus.** The payer adjudicates the claim and **denies** it: the required clinical
-documentation/records were not received (**CARC 16**, remarks **M127 / N706**).
+**Setup / Stimulus.** The payer's first adjudication **denies** the claim — required documentation
+not received (**CARC 16**, remarks M127/N706).
 
-**What the user does.** Nothing yet — this is the payer's outcome arriving. The denial lands in
-the practice's **Denial Management** queue, auto-categorized (**documentation**) with a
-suggested action and an appeal deadline.
+**What the user does.** Nothing yet — the denial lands in the **Denial Management** queue,
+auto-categorized **documentation**.
 
-**What is visible.** A **denial** appears in Denial Management (CARC 16, category documentation,
-denied amount = the full charge). Kanban: the claim card → **`denied`**. Dashboard: **Denials +1**.
+**Kanban result.** The claim card moves to **`denial_appeal`** (denied).
 
-**Under the hood.** `POST /api/denials` (the system auto-assigns category, priority, appeal
-deadline, and suggested action from the CARC code).
+**Dashboard result.** The **Denials** RCM tile **+1** (`totalDenials` / `openDenials`); the
+**Denial / Appeal** board-tile +1.
+
+**Under the hood.** `POST /api/denials` (CARC 16; auto-category, priority, appeal deadline).
 
 ---
 
 ## Step 16 — APPEAL: the biller drafts and submits an appeal
 
-**Setup / Stimulus.** The denial is a documentation denial — the records exist; they just weren't
-received. This is appealable.
+**Setup / Stimulus.** A documentation denial is appealable — the records exist.
 
-**What the user does.** The biller uses the **appeal-drafter automation** to generate an appeal
-letter, attaches the missing documentation (the signed office note, vitals, assessment/plan), and
-**submits** the appeal to the payer.
+**What the user does.** Uses the **appeal-drafter automation** to generate the letter, attaches the
+records, and **submits** the appeal.
 
-**What is visible.** A **submitted appeal** appears, linked to the denial and claim, with the
-letter content. Kanban: the card reads **`appealed`**. The **Automation** tile registers the
-drafter activity.
+**Kanban result.** The card reads **`denial_appeal`** with an **appeal: submitted** state.
 
-**Under the hood.** `POST /api/appeals/generate/{denialId}` (drafter) + `POST /api/appeals`
-(`status: submitted`, `denialId`, `letterContent`).
+**Dashboard result.** The **Denial / Appeal** board-tile holds the item; the **Automation Activity**
+tile registers the drafter.
+
+**Under the hood.** `POST /api/appeals/generate/{denialId}` + `POST /api/appeals` (`submitted`).
 
 ---
 
 ## Step 17 — PARTIAL PAYMENT: the appeal partially succeeds
 
-**Setup / Stimulus.** The payer reprocesses the appealed claim and **partially pays** it: it pays
-a portion, takes a **contractual adjustment**, and leaves a **patient-responsibility residual**.
+**Setup / Stimulus.** The payer reprocesses and **partially pays**.
 
-**What the user does.** The biller **posts the payment** (or it posts from the remittance). On a
-$250 charge: **paid $150**, **contractual adjustment $50**, **residual $50**.
+**What the user does.** Posts the payment: on a $250 charge — **$150 paid**, **$50 contractual
+adjustment**, **$50 residual**.
 
-**What is visible.** The claim's money fields update — **total paid $150**, **adjusted $50**,
-**balance $50** — and the status becomes **`partial`**. Kanban: the card reads **`partial`**.
+**Kanban result.** The claim moves to **`ar_follow_up` / `patient_balance`** (status **partial**,
+balance **$50**).
 
-**Under the hood.** `POST /api/manual-payments` — recomputes the claim balance
-(`balance = charge − paid − adjusted`) and sets status `partial` (balance > 0) or `paid` (balance 0).
+**Dashboard result.** The **Payments** RCM tile **+1**; the **A/R balance** reflects the $50
+residual; the **AR Follow-up** board-tile holds it.
 
-> In production the payment arrives as the payer's **835 ERA (remittance)**, which posts the
-> paid/adjusted/patient-responsibility lines automatically. The teaching point is the same: the
-> payment and its split come from the payer, not from anything the practice does.
+**Under the hood.** `POST /api/manual-payments` (recomputes balance; status `partial`).
 
 ---
 
-## Step 18 — A/R WRITE-OFF: clear the residual balance
+## Step 18 — A/R WRITE-OFF: clear the residual
 
-**Setup / Stimulus.** A small **$50 patient-responsibility residual** remains in A/R. The practice
-decides it isn't worth pursuing (small-balance write-off) and closes the denial.
+**Setup / Stimulus.** A small **$50** residual remains in A/R.
 
-**What the user does.** The biller **writes off** the residual and marks the denial resolved.
+**What the user does.** **Writes off** the residual and closes the denial.
 
-**What is visible.** The claim's **balance goes to $0** (status **paid** — zero balance), the
-**adjusted** total reflects the write-off, and the **denial closes as `written_off`**. Kanban:
-the card reads **`closed`**. Dashboard: the denial leaves the open queue.
+**Kanban result.** The claim's balance → **$0**; the card settles in **`patient_balance`** (status
+**paid**); the denial closes as **written_off**.
 
-**Under the hood.** `POST /api/manual-payments` (a write-off adjustment that zeroes the balance) +
-`POST /api/denials/{id}/write-off` (denial → `written_off`).
+**Dashboard result.** The **Payments** RCM tile **+1** (the write-off adjustment); the **Denials**
+open count **−1** (closed); the **A/R balance** drops by $50.
+
+**Under the hood.** `POST /api/manual-payments` (write-off adj) + `POST /api/denials/{id}/write-off`.
+
+---
+
+## End-state visibility (verified each run)
+
+When the run finishes, the helper queries both surfaces and prints the proof:
+
+- **Kanban board** (`/api/workflow/board`): the claim is a **live work-item** — last verified in lane
+  **`patient_balance`** (status `paid`).
+- **Dashboard** (`/api/dashboard`): RCM tiles moved **+1 claim, +1 paid, +1 denial, +2 payments**
+  vs the post-clean baseline.
+
+(The *open*-work tiles — eligibility/claimReview/ediQueue/openDenials/arFollowup — net back to their
+baseline because the journey fully resolves: paid, written-off, closed. That's correct — there's no
+*open* work left. The cumulative RCM tiles retain the contribution.)
 
 ---
 
 ## The journey at a glance
 
-| # | Step | Kanban | Dashboard | API / Ingest |
-|---|---|---|---|---|
-| 1 | Self-registration | **Review Registration** | Portal Users — pending +1 | `POST /api/portal/auth/register` |
-| 2 | Confirm email | (stays) | — | `POST /api/portal/auth/confirm-email` |
-| 3 | Clerk creates chart | **Patient Needs Appointment** | Portal Users — active +1 | `PUT …/create-patient` + `PUT /api/patients/{id}` |
-| 4 | History (problems + meds) | (chart) | — | `POST …/problems` ×2, `…/medications` ×3 |
-| 5 | Coverage | (chart) | — | `POST /api/patient-insurances` |
-| 6 | Eligibility | (chart: ACTIVE) | — | `POST /api/eligibility/check` |
-| 7 | Schedule same-day | **`patient_scheduled`** | (calendar) | `POST /api/appointments` |
-| 8 | Arrive | **`patient_arrived`** | — | `PUT /api/appointments/{id}` |
-| 9 | Check-in + encounter | **`ready_for_intake`** | — | `POST /api/encounters` |
-| 10 | Rooming + vitals | **`ready_for_provider` → `visit_in_progress`** | — | `POST /api/encounters/{id}/vitals` |
-| 11 | Document + sign | **`ready_for_coding`** | — | `POST /api/encounters/{id}/sign` |
-| 12 | Coding → claim | **`claim_needs_scrub`** | Claims +1 | `POST /api/charge-review/{id}/approve` |
-| 12a | **Automation** (coding assist, risk score, autopilot) | (claim risk band) | Automation tile | `…/coding/suggest`, `…/claims/{id}/risk-score`, `…/autopilot-executions` |
-| 13 | Scrub | (verdict) | — | `GET /api/claim-scrub-preview` |
-| 14 | Submit 837 | **`ready_to_submit` → `payer_response`** | EDI Queue +1 | `POST /api/edi` |
-| E1 | TA1 interchange ack | (accepted) | — | `POST /api/edi/ta1` |
-| E2 | 999 functional ack | (accepted) | — | `POST /api/edi/999` |
-| E3 | 277CA claim ack | **`acknowledged`** | — | `POST /api/edi/277` (A1) |
-| 15 | **Denial** (lack of docs) | **`denied`** | Denials +1 | `POST /api/denials` (CARC 16) |
-| 16 | **Appeal** (drafter + submit) | **`appealed`** | Automation tile | `POST /api/appeals/generate/{id}` + `POST /api/appeals` |
-| 17 | **Partial payment** | **`partial`** (balance $50) | — | `POST /api/manual-payments` |
-| 18 | **A/R write-off** | **`closed`** (balance $0) | Denials closed | `POST /api/manual-payments` + `POST /api/denials/{id}/write-off` |
+| # | Step | Kanban lane | Dashboard |
+|---|---|---|---|
+| 1 | Self-registration | `review_registration` | Review Registration tile +1; Portal Users pending +1 |
+| 2 | Confirm email | `review_registration` (stays) | same tile (confirmed, pending) |
+| 3 | Create chart | `patient_needs_schedule` | board-tiles shift; Portal Users active +1 |
+| 4 | History | `patient_needs_schedule` | board-tile holds card; chart problems/meds |
+| 5 | Coverage | `patient_needs_schedule` | board-tile holds card; coverage on chart |
+| 6 | Eligibility | `patient_needs_schedule` | **Eligibility** tile |
+| 7 | Schedule | `patient_scheduled` | Patient Scheduled tile +1; calendar |
+| 8 | Arrive | `patient_arrived` | Patient Arrived tile +1 |
+| 9 | Check-in | `ready_for_intake` | Ready for Intake tile +1 |
+| 10 | Rooming + vitals | `ready_for_provider` → `visit_in_progress` | those board-tiles update |
+| 11 | Sign | `ready_for_coding` | Ready for Coding tile +1; **Claim Review** |
+| 12 | Coding → claim | `claim_needs_scrub` | **Claims** +1 |
+| 12a | Automation | (risk badge on card) | **Automation Activity** tile |
+| 13 | Scrub | `claim_needs_scrub` | Claim Review / scrub |
+| 14 | Submit 837 | `ready_to_submit` → `payer_response` | **EDI Queue** +1 |
+| E1–E3 | TA1 / 999 / 277CA | `payer_response` → **acknowledged** | EDI acks; claim status |
+| 15 | **Denial** | `denial_appeal` | **Denials** +1 |
+| 16 | **Appeal** | `denial_appeal` (submitted) | Denial/Appeal tile; **Automation** |
+| 17 | **Partial payment** | `ar_follow_up` / `patient_balance` | **Payments** +1; **A/R balance** |
+| 18 | **A/R write-off** | `patient_balance` (paid, $0) | **Payments** +1; Denials open −1 |
 
 ---
 
@@ -410,49 +426,34 @@ the card reads **`closed`**. Dashboard: the denial leaves the open queue.
 node tests/ui/build-dlp4-scenario.mjs <baseUrl> <staffEmail> <staffPassword>
 ```
 
-It builds the whole journey end-to-end against the live API — automation flags on + exercised, the
-external clearinghouse/payer EDI steps, and the denial → appeal → partial payment → write-off tail
-— and prints each step plus a JSON summary (patientId, problemsAdded, medicationsAdded, claimNumber,
-ediBatchId, automationFlagsOn, riskBand, autopilot, denialId, appealId, partialPayment,
-claimFinalStatus, finalBalance).
+It builds the whole journey end-to-end (automation on + exercised, external EDI acks, denial →
+appeal → partial payment → write-off), then runs a **visibility verification** that confirms the
+journey on both the Kanban board and the Dashboard, and prints a JSON summary.
 
-**Log in as the patient (portal).** After a run: **`dlp-dlp4demo@test.practiceforceone.local`** /
-**`<DLP4 portal password — in the helper run output, not published here>`** → Robert Castellano's chart.
+**Log in as the patient (portal).** Sign in as **`dlp-dlp4demo@test.practiceforceone.local`** with
+the DLP4 portal password (printed in the helper run output — not published here).
 
 **Email note.** The portal login + patient email stay the synthetic, ClearDLP-sweepable address
-`dlp-dlp4demo@test.practiceforceone.local`, because that address is the **clean-at-first-step key**
-(cleanup matches `patients`/`portal_users` email `LIKE 'dlp-<runId>%@test…'`). The founder's contact
-email **robert.castellano@example.com** is recorded on the chart's **NOTES** instead, so the self-cleaning
-behavior is preserved.
+`dlp-dlp4demo@test.practiceforceone.local` (the **clean-at-first-step key**). A contact email of your
+choice is recorded on the chart's NOTES.
 
-**Automation flags.** The run enables all 22 canonical AI flags (incl. `*_MOCK`) at **practice
-scope** for `fb899820…` so the AI features execute in staging. This is reversible and contained to
-that one practice; it does not touch global scope or platform-security (RBAC/MFA/DB-pool) flags.
-
-**Cleans at the FIRST step, persists at the END.** ClearDLP runs as step 0; there is no teardown,
-so the completed journey (denied → appealed → partial → written-off, balance $0) is left intact for
-review.
+**Cleans at the FIRST step, persists at the END.** ClearDLP runs as step 0; no teardown, so the
+finished journey is left intact for review.
 
 **It survives restages.** Dr. Chen, Medicare, and United American are resolved **by name** at run
 time.
 
-**Re-run safely.** The schedule step retries 08:00–17:00 until Dr. Chen is free.
-
 **The external EDI + adjudication steps are simulated, on purpose.** TA1/999/277CA, the denial, the
-partial payment, and the write-off are posted to the real ingest/RCM endpoints so the demo reaches a
-terminal state. In production these arrive from the clearinghouse and payer (277CA/835) and the
-practice works the denial/appeal/write-off in the app.
+payment, and the write-off are posted to the real ingest/RCM endpoints so the demo reaches a terminal
+state. In production these arrive from the clearinghouse and payer and you work the denial/appeal/
+write-off in the app.
 
 ---
 
-*Reference run — live build **2192**, 2026-06-26: patient Robert Castellano (chart MRN DLP4-DEMO),
-phone 555-010-1234, contact robert.castellano@example.com, PCP Donald Pearson MD; problems type 2 diabetes
-(E11.9) + prostate cancer s/p radiation (C61); meds Tresiba + Ozempic + rosuvastatin; NO prior
-cardiac history; Medicare A&B + United American; same-day 08:00 visit with Dr. Chen; vitals 128/78 ·
-HR 72; encounter signed; claim **CR-1782480665285** ($250). **All 22 automation flags ON**; coding
-assist, risk-score (band **low**), and an autopilot one-tap exercised. Submitted → TA1/999 clean →
-277CA **acknowledged** → **denied** (CARC 16, lack of documentation) → **appealed** (drafter +
-submitted) → **partial payment** ($150 paid, $50 contractual adj, balance $50) → **A/R write-off**
-($50 residual; denial **written_off**) → balance **$0**. Portal login verified:
-`dlp-dlp4demo@test.practiceforceone.local` / `<DLP4 portal password — in the helper run output, not published here>`. Driver:
-`tests/ui/build-dlp4-scenario.mjs`.*
+*Reference run — live build **2192**, 2026-06-26: Robert Castellano (MRN DLP4-DEMO); Medicare A&B +
+United American; same-day 08:00 visit with Dr. Chen; vitals 128/78 · HR 72; **all 22 automation flags
+ON** (coding assist, risk-score **low**, autopilot exercised); claim ($250) submitted → 277CA
+**acknowledged** → **denied** (CARC 16) → **appealed** → **partial payment** ($150 paid, $50
+adj, balance $50) → **A/R write-off** ($50) → balance **$0**, denial **written_off**. Visibility:
+claim live on the board (lane `patient_balance`); Dashboard +1 claim / +1 paid / +1 denial /
++2 payments. Driver: `tests/ui/build-dlp4-scenario.mjs`.*
