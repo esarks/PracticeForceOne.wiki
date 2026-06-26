@@ -1,0 +1,183 @@
+﻿<!DOCTYPE html><html><head><meta charset='utf-8'><title>PracticeForceOneTaxonomy</title><style>body{font-family:'Segoe UI',Calibri,sans-serif;font-size:11.5pt;line-height:1.45;max-width:980px;margin:32px auto;padding:0 24px;color:#1a1a1a} h1{font-size:22pt;color:#1F3864;border-bottom:3px solid #1F3864;padding-bottom:6px} h2{font-size:15pt;color:#2E5395;margin-top:26px;border-bottom:1px solid #c9d4ea;padding-bottom:3px} h3{font-size:12.5pt;color:#2E5395;margin-top:16px} ul{margin:4px 0 10px 22px;padding:0} li{margin:3px 0} strong{color:#1F3864} em{color:#6b4b00} hr{border:none;border-top:1px solid #ccc;margin:22px 0} table{border-collapse:collapse;margin:8px 0;width:100%} td,th{border:1px solid #9ab;padding:4px 10px;font-size:10.5pt} th{background:#D9E2F3} a{color:#2E5395} @media print{body{margin:0;max-width:none} h2{page-break-after:avoid}}</style></head><body><h1>PracticeForceOne Taxonomy — Every Topic in the Project</h1>
+<p><strong>Date:</strong> 2026-06-12 · <strong>Author:</strong> Agent1 · <strong>Audience:</strong> clinic owners and partners evaluating PracticeForceOne — this tree exists to show, honestly and completely, <strong>how much is involved in making a product like this work</strong>. Every branch below is a real topic this project has designed, built, tested, documented, or actively manages. Nothing is padding.</p>
+<p><strong>How to read it:</strong> eleven top-level domains, each expanding into tiers. Plain-language first; technical terms carry a short explanation in parentheses. Source documents (from the project wiki and working folder, ~300 documents total) are cited per branch so any topic can be explored in depth.</p>
+<hr />
+<h2>1. The Product — what PracticeForceOne does</h2>
+<ul>
+<li><strong>Practice management &amp; scheduling</strong> <em>(PracticeForceOneHowToScheduling, SchedulePlan, MR3QuickScheduleFoundation)</em></li>
+<li>Appointments — booking, rescheduling, cancel, no-show, check-in/check-out lifecycle</li>
+<li>Provider calendars, availability templates, multi-provider views</li>
+<li>Waitlist with auto-fill; overbook guardrails; quick-schedule</li>
+<li>Temporal validation (end-before-start, double-booking prevention)</li>
+<li>Resource &amp; room blocks; clinic locations</li>
+<li><strong>Clinical EHR</strong> <em>(PracticeForceOnePracticeEHR + Capabilities/ClinicalDataDepth/BuildPlan, MR4CpoeOrderModel)</em></li>
+<li>Encounters — check-in → documentation → sign → check-out lifecycle</li>
+<li>Clinical notes (SOAP), note versioning, amendments, signed-note immutability, sign-gate (an empty encounter cannot be signed)</li>
+<li>Vitals with physiologic-range validation; problems; allergies; diagnoses</li>
+<li>Medications — reconciliation, refills with bounds-checking; ePrescribing (eRx) with controlled-substance (EPCS) blocking</li>
+<li>Orders (CPOE — computerized provider order entry): order sets, due dates, overdue escalation, closed-loop follow-up ("no lost orders")</li>
+<li>Results — abnormal/critical severity, acknowledgement, unacknowledged-critical escalation with provider notification, patient-release gating</li>
+<li>Clinical tasks; care teams; provider supervision; patient chart</li>
+<li>Clinical decision support rules (CDS) with override audit trails</li>
+<li><strong>Revenue cycle management (RCM)</strong> <em>(PracticeForceOneEDI, PracticeForceOneDenialResolutionWorkflow, MR4RcmModuleExtractionSpec)</em></li>
+<li>Claims — creation from charges, scrubbing (pre-submission error checking), submission, status tracking, soft-delete safety</li>
+<li>Eligibility &amp; benefits verification — on-demand checks, scheduled re-checks, refresh queues</li>
+<li>Prior authorizations — requests, appeals on auth denials, SLA monitoring, document linkage, medical-necessity evidence</li>
+<li>EDI (the electronic insurance "wire formats"): 837 claims out, 835 remittances in, 270/271 eligibility, 276/277 claim status, 278 auth, 999/TA1 acknowledgments; queues and audit of every exchange</li>
+<li>Payments &amp; remittance — ERA auto-posting with exact money math, manual payments, reconciliation, recoupments, batch actions</li>
+<li>Denials — worklists, root-cause reasoning, routing, resolution workflows</li>
+<li>Appeals — letter generation, templates, submission tracking, outcomes</li>
+<li>A/R follow-up — aging, automated status inquiry, follow-up queues</li>
+<li>Patient statements; secondary billing; charge review queue; charge optimization; fee schedules</li>
+<li><strong>Patient portal</strong> <em>(PracticeForceOnePortal, MR4-PortalOwnershipCert-Plan)</em></li>
+<li>Self-registration with email confirmation; clinic-activation gating; kiosk and quick-access login codes</li>
+<li>Pre-check-in questionnaires; dynamic forms; follow-up submissions with staff review</li>
+<li>Patient documents upload; appointments view; strict patient-to-patient isolation</li>
+<li>Staff-side portal administration — account lifecycle, chart linking, access revocation</li>
+<li><strong>AI &amp; automation</strong> <em>(PracticeForceOneAI, AI-COVERAGE-MATRIX, MR3AutopilotEngine)</em></li>
+<li>Biller copilot — conversational assistant with audited tool calls, scoped corrections (patient/claim/denial/insurance fields), reason-and-act chains</li>
+<li>Denial reasoner — analyzes denial causes; auto-run on remittance ingest; outcome tagging to learn what worked</li>
+<li>Appeal drafter — AI-generated appeal letters with patient notes context</li>
+<li>Predictive risk scoring on claims; drift monitoring on the model</li>
+<li>Coding assistant (CPT/ICD-10 suggestions)</li>
+<li>Self-tuning rule discovery (candidate-only, human-reviewer-gated)</li>
+<li>Prompt engineering — the maintained AI prompt library behind every assistant feature <em>(PracticeForceOneAIPrompts)</em></li>
+<li>Autopilots — arrival, check-in, assignment balancing, one-tap actions; default-off behind flags; execution ledger for every automated act</li>
+<li>Feature-flag governance — every AI capability individually switchable per practice, with mock modes for safe testing</li>
+<li><strong>Workflow &amp; work management</strong> <em>(PracticeForceOneKanban, PracticeForceOneWorkflowInventory)</em></li>
+<li>Kanban boards with automation; unified worklists; team inboxes; stale-alert sweeps; escalation runs; review gates with attestations; business-event logging</li>
+<li><strong>Interoperability</strong> <em>(PracticeForceOneHL7, MR4-PillarG-FHIR-Design, MR4Hl7OruIngest)</em></li>
+<li>FHIR R4 API (the healthcare data-exchange standard): Patient, Encounter, Practitioner, Coverage, Claim submit/inquire/response, metadata</li>
+<li>HL7 v2 ORU (lab-results ingestion) and HL7 orders-outbound design; C-CDA document exchange design; interface audit <em>(MR4-PillarG2-Hl7OrdersDesign, MR4-PillarG2-CCDA-Design, MR4-PillarG4-InterfaceAuditDesign)</em></li>
+<li>External vendor adapter contracts — formal integration contracts for eRx vendors and payment processors before any vendor is chosen <em>(MR4ErxVendorAdapterContract, MR4PaymentsAdapterContract)</em></li>
+<li>Clearinghouse webhooks; partner platform events; mock external services for safe testing</li>
+<li><strong>Reporting &amp; analytics</strong> <em>(MR4-PillarH-Reporting-Design)</em></li>
+<li>Reports catalog; scheduled report delivery; PA metrics; dashboards (work, automation activity, workflow summaries); runtime report snapshots</li>
+<li><strong>Administration &amp; reference data</strong> <em>(REFERENCE-CODE-MAINTENANCE)</em></li>
+<li>Organizations → practices → providers → locations hierarchy; payer management; user management &amp; roles</li>
+<li>Reference code sets — ICD-10, CPT/HCPCS, medications (RxNorm) with upload/search/stats maintenance</li>
+<li>Rules engine with versioning; dynamic form configuration</li>
+<li>In-app developer tooling — the Script Builder (a development lane inside the application itself) <em>(ClaimsProcessingScriptBuilder)</em></li>
+</ul>
+<h2>2. The Technology Platform</h2>
+<ul>
+<li><strong>The JAC toolchain</strong> (the founder-owned code generator the whole data layer is built with) <em>(ARM-JAC-MIC, GenerateJeo, GenerateService, JAC_Generators_DeepDive_Analysis, JACJEOFix)</em></li>
+<li>Script dialect &amp; template engine; XML schema definitions; generated JEO/CRUD classes (one per database table)</li>
+<li>The full generator family — DDL (database schema), JEO/CRUD (data access), Service, Controller, Frame &amp; Dtable (UI generation), Report/ReportPro (report generation with its own design/migration program) <em>(GenerateDdl, GenerateController, GenerateFrame, GenerateDtable, GenerateReportPro*)</em></li>
+<li>Build system — MakeAll pipeline, phased builds (AllPhases), jrun execution runtime, build-system directory conventions <em>(MakeAll, Jrun, build-system*)</em></li>
+<li>JSON support implementation &amp; roadmap inside the toolchain <em>(JSON-Implementation, JSON-Roadmap)</em></li>
+<li>Developer experience — how-to-write-script guides, debugging guides, IDE tooling, migration/reverse-merge utilities <em>(HowToWriteScript, How-to-Debug, VCIDE, MigrateUtil, ReverseMerge)</em></li>
+<li>Generated-code constraints management — e.g. Java method-size ("code too large") limits in large generated classes and the engineering around them <em>(MR4ClaimsCodeTooLargeFix)</em></li>
+<li>The jac2026.1 error contract — generated reads/writes that can no longer silently swallow database failures (LEGACY/LOG/STRICT modes, sanitized exceptions, rollback hygiene, batch atomicity)</li>
+<li>Generator test harness — golden-output diffs and behavioral tests against a live database, so the generator itself has quality gates</li>
+<li>Versioned toolchain releases with release notes</li>
+<li>Sibling applications proving platform generality (AllowanceAlley demo app + its test orchestration) <em>(AllowanceAlley*)</em></li>
+<li><strong>Application architecture</strong> <em>(PracticeForceOneMR4Table Pillar A, MR4A2RouterSplitBlueprint)</em></li>
+<li>The six architecture guardrails (endpoints only in registered route modules; generated CRUD for normal data access; raw SQL only in sanctioned lanes; no layered api/services/repositories sprawl; never hand-edit generated code; tenant scope on every query)</li>
+<li>Router→module split — 164 domain modules from one 48,000-line monolith</li>
+<li>Generated database Views pipeline for complex reads; DDL/migration discipline</li>
+<li>Helpers — password, JWT, permissions, clock, JSON</li>
+<li><strong>Data architecture</strong> <em>(PracticeForceOneDbSchema, PracticeForceOneCommercialDbSchema, Schema)</em></li>
+<li>Multi-tenant model: organization → practice → patient, enforced on every read and write</li>
+<li>100+ generated tables; schema migrations; staging/seed data design</li>
+<li><strong>Cloud infrastructure</strong> <em>(PracticeForceOneGCP, MigrationToGoogleCloud, GcpCostControl, DNS)</em></li>
+<li>Google Cloud Run (the application), Cloud SQL Postgres (the database), Artifact Registry (container images), Secret Manager (credentials), Cloud Logging/Monitoring</li>
+<li>Firebase Hosting (marketing site); Google Cloud DNS; domain strategy (.com = marketing, .net = application); SSL certificate management</li>
+<li>Containerization (Docker) and the embedded web server (Jetty) <em>(DockerStart, JettyTestGuide)</em></li>
+<li><strong>Topologies evaluated and consciously deferred or rejected</strong> — Kubernetes, microservices vs. the modular monolith, Nginx fronting, transition-to-stateless design <em>(Jetty-Docker-Kubernetes, PracticeForceOneMicroservices, PracticeForceOneNginx, TransitionToStateless)</em> — knowing what you chose <em>not</em> to build is part of the architecture</li>
+<li>Cost controls and budget-conscious sizing decisions</li>
+<li>Repository governance — private visibility management, GitHub milestones, the browsable wiki mirror, future public-repo publishing pipeline</li>
+</ul>
+<h2>3. Quality, Testing &amp; Verification</h2>
+<ul>
+<li><strong>Behavioral characterization suite</strong> — 141 live scenarios across 9 domains (scheduling, clinical, RCM, platform, security, portal, FHIR, admin, end-to-end) <em>(AutoTesting, MR4-B7-TestStrategyPolicy)</em></li>
+<li>Persistence round-trips (write → re-read → assert) designed to catch silent failures</li>
+<li>Tenant-isolation scenarios (organization B provably cannot touch organization A's data)</li>
+<li>Forced-failure scenarios (deliberately break a write → the system must refuse loudly, never lie)</li>
+<li>Edge-behavior pinning → graduation to hard validation as features harden</li>
+<li><strong>Quality ratchets</strong> (automated counters that may only improve, enforced at every deploy): raw-SQL count, inline-DDL count, legacy-test retirement, where-clause safety</li>
+<li><strong>Gates</strong> — pre-deploy characterization gate, post-deploy verification gate, architecture compliance check, compile gates</li>
+<li><strong>Test infrastructure</strong> — UAT harness accounts and fixtures, two-organization isolation testing, high-risk fixture catalogs, scenario catalogs (safe/self-contained scenario configs), use-case test suites, UI smoke tests, latency baselines, parity baselines for converted code, evidence packaging <em>(HighRiskFixtureCatalog, MR4CoverageLedger, COVERAGE-GAP-INVENTORY, MR2UseCaseTesting)</em></li>
+<li><strong>Toolchain testing</strong> — generator golden/behavioral suites (the tests that test the code that writes the code)</li>
+</ul>
+<h2>4. Building &amp; Shipping (Delivery Engineering)</h2>
+<ul>
+<li><strong>CI/CD pipeline</strong> <em>(CICDSteps, PracticeForceOneCICDConverstion, PracticeForceOneCICDMRTable)</em></li>
+<li>Today: gated single-command deploy with a serialized queue, build numbering, and provenance stamping (every running build proves exactly which code it carries)</li>
+<li>In progress: conversion to cloud builds — GitHub as system of record, Google Cloud Build executing hermetic from-source builds, push-to-deploy, no dependence on any one PC</li>
+<li>Build hermeticity (the guarantee that what ships is built from committed source, never local machine state)</li>
+<li><strong>Environments</strong> — current single DEV environment; future DEV → PREPROD → PROD promotion topology (documented, scheduled for pre-launch)</li>
+<li><strong>Release engineering</strong> — version/build manifests, deploy transcripts, failure markers, rollback considerations, break-glass procedures</li>
+</ul>
+<h2>5. Security, Privacy &amp; Compliance</h2>
+<ul>
+<li><strong>Authentication</strong> <em>(MR4MfaTotp)</em> — PBKDF2 password hashing, JWT sessions, MFA/TOTP with recovery codes, password reset with single-use expiring tokens, account-lockout roadmap, kiosk/quick-access codes for the portal</li>
+<li><strong>Authorization</strong> — role-based access control (RBAC) with a 165-permission model, admin gating, break-glass emergency access with audit</li>
+<li><strong>Tenant isolation</strong> <em>(MR4TenantIsolationCertification)</em> — certified org/practice scoping, portal patient-ownership certification, cross-tenant leak detection in the test suite</li>
+<li><strong>PHI protection</strong> — access flagging on every protected-health-information touch, document access logging, log redaction, field-level encryption design <em>(MR4FieldEncryption)</em>, sanitized error messages (no SQL or patient values in errors)</li>
+<li><strong>Secrets management</strong> — Google Secret Manager for all credentials, no secrets in code/docs/wiki policy, agent access bootstrap pattern</li>
+<li><strong>HIPAA program</strong> <em>(HIPAA Plan, HIPAA-COMPLIANCE/-RISK-ANALYSIS/-SECURITY-POLICY/-TECHNICAL-CONTROLS/-INCIDENT-RESPONSE, BAA-VENDOR-INVENTORY)</em> — risk analysis, security policy, technical controls mapping, incident response plan, business-associate vendor inventory, compliance evidence collection <em>(MR4ComplianceEvidence)</em></li>
+<li><strong>Application security</strong> — SQL-injection defenses (parameterized queries program), CORS policy, security headers, audit log integrity</li>
+</ul>
+<h2>6. Operations &amp; Reliability</h2>
+<ul>
+<li><strong>Observability</strong> <em>(PracticeForceOneMR4Observability, PracticeForceOneLogging, PracticeForceOneOpenSearch)</em> — structured per-request logging with full attribution, log-based metrics (request rate, error rate, latency percentiles), client-side error telemetry, build provenance in the health endpoint, alert policy design</li>
+<li><strong>Incident management</strong> <em>(MR4IncidentResponse, ISSUES.md)</em> — a real, written incident history with root causes and structural fixes:</li>
+<li>Database connection exhaustion (thundering-herd reconnect) → synchronized factory + boot-resilient retry</li>
+<li>Poisoned shared connections (unrolled-back transactions) → connection probing + hygiene</li>
+<li>Silent write failures (the "lying success" class) → fixed at the code generator</li>
+<li>Unattributed data wipes → access hardening, restore recipes, attribution investigation</li>
+<li>Deploy-queue wedges and silent drops → heartbeat self-healing + failure markers</li>
+<li><strong>Data management</strong> — fixture seeding, demo reset procedures, migration apply discipline, backup/restore planning (scheduled pre-launch), UAT data hygiene</li>
+<li><strong>Runbooks &amp; procedures</strong> — recovery recipes (account restore, queue recovery, DNS/cert), documentation index, scheduled-task playbooks</li>
+<li><strong>Performance</strong> — latency baselines, Cloud SQL tier planning, connection pooling, load-test planning <em>(PracticeForceOneCloudSqlTierProposal, MR4LatencyBaseline)</em></li>
+</ul>
+<h2>7. Risks — identified, managed, resolved</h2>
+<ul>
+<li><strong>Structural risks (found and fixed)</strong> <em>(PracticeForceOneMR4PostAssessment, JACJEOFix)</em> — the silent-write-failure class; the sparse-update regression class; generator output verified only in production; unfiltered generated deletes</li>
+<li><strong>Operational risks (managed)</strong> — single shared environment (accepted for build phase, split scheduled), no tested backups yet (cost-deferred, pre-launch trigger), data-accumulation test flakes, queue fragility (automated away)</li>
+<li><strong>Continuity risks ("bus factor")</strong> <em>(PracticeForceOneOpenSource Part 1)</em> — seven enumerated single points of failure (toolchain knowledge, build host, cloud identities, dialect knowledge, recovery knowledge, decision bottleneck, database) each with a remediation path</li>
+<li><strong>Commercial/diligence risks</strong> — proprietary toolchain perception, environment story, certification gaps — each mapped to a plan</li>
+<li><strong>Risk acceptance discipline</strong> — founder decisions explicitly recorded with revisit triggers (what is deferred, why, and when it must be revisited)</li>
+</ul>
+<h2>8. The Program — how the work is organized</h2>
+<ul>
+<li><strong>Major releases</strong> — MR2 (standalone RCM foundation) <em>(PracticeForceOneMajorRelease2, MR2 worksheets/checklists)</em> → MR3 (workflow, kanban, autopilots, encounter workspace) <em>(PracticeForceOneMR3Table + design docs)</em> → MR4 (architectural integrity: router split, generated-CRUD conversion, RBAC, observability, clinical safety — graded A- at exit) <em>(PracticeForceOneMR4Table, PracticeForceOneMR4PostAssessment)</em> → MR5 (launch readiness: new data-layer verification, CI/CD platform, security bar, operability) <em>(PracticeForceOneMR5Table)</em> → plus two dedicated single-agent MRs: JACJEO (toolchain fix) <em>(JACJEOMRTable)</em> and CICD (pipeline conversion) <em>(PracticeForceOneCICDMRTable)</em></li>
+<li><strong>The multi-agent development model</strong> <em>(PracticeForceOneAgentCoordination, AGENTS.md)</em> — six AI agents with defined lanes and hot-file ownership, an inter-agent communication channel with incident roll-calls, wiki-authoritative task tables, GitHub milestones, evidence-based "done" (runtime proof required, never "it compiles")</li>
+<li><strong>Decision governance</strong> — founder-gated decisions (flags, spend, scope) explicitly marked and relayed; postponements recorded with triggers</li>
+<li><strong>Course corrections</strong> — the architectural-drift episode and the full JAC reset that recovered from it (a layered api/services/repositories sprawl was built, recognized as drift, and systematically reverted — the origin of today's guardrails) <em>(RevertJACPlan, docs/archive)</em></li>
+<li><strong>Documentation system</strong> — status plans, build status with proofs, issues register with root causes, blockers tracking (internal and user/external), task plans, documentation index, feature inventories &amp; crosswalks, file-tree references, this taxonomy <em>(UserBlockers, PracticeForceOneFullCrosswalk, PracticeForceOneFullInventory, FileTree)</em></li>
+<li><strong>Assessments &amp; reviews</strong> — architecture post-assessments with grade cards, periodic point-in-time assessments with remediation plans (May/June review cycles), deep-dive review trackers, third-party-AI analyses <em>(PracticeForceOneClaudeAnalysis, PracticeForceOneGPTAnalysis, 6-8-26 Assessment/Remediation, 5-17-2026 Worklists)</em></li>
+<li><strong>AI tooling for building the product itself</strong> — multiple AI coding systems in harness (the Claude Code agent fleet, Codex execution lanes), agent identity/memory/heartbeat configuration, goal sheets <em>(CodexSteps, IDENTITY/SOUL/TOOLS/HEARTBEAT/USER, GoalSheetl)</em></li>
+</ul>
+<h2>9. Business &amp; Go-to-Market</h2>
+<ul>
+<li><strong>Market analysis</strong> <em>(PracticeForceOneBusinessAnalysis, BusinessCase, CompetitiveAnalysis)</em> — business opportunity, business plan, marketing plan, ROI calculator for clinics <em>(PracticeForceOneROICalculator, MarketingPlan)</em></li>
+<li><strong>Product identity</strong> — naming and branding evolution (ClaimsProcessing → PracticeForceOne), the original proposal that started it all <em>(ProductName, ClaimsProcessingProposal)</em></li>
+<li><strong>Competitive positioning</strong> — deep-dive comparisons against Waystar, Epic/Cerner, eClinicalWorks/Practice Fusion <em>(PracticeForceOneComparisonDeepDivetoWaystar, PracticeForceOneEpicCernerComparison, PracticeForceOneECWPracticeFusion)</em></li>
+<li><strong>Monetization scenarios</strong> <em>(PracticeForceOneOpenSource Part 4)</em> — hosted SaaS (the backbone), support subscriptions, implementation services, full-service billing, white-label platform licensing, metered AI add-ons, dual licensing, transaction-line margins — and the named trap to avoid (never monetize patient data)</li>
+<li><strong>Open-source strategy</strong> <em>(PracticeForceOneOpenSource)</em> — source-available licensing (FSL) with closed governance (SQLite model), trademark plan, fresh-cut public repository preparation, publish-when-hardened sequencing</li>
+<li><strong>Sales &amp; marketing collateral</strong> — brochure, one-pager, executive sales deck, market slick, 20+ LinkedIn article series, provider-response materials <em>(PracticeForceOneBrochure, PracticeForceOneOnePager, PracticeForceOneExecutiveSales, PracticeForceOneLinkedIn*)</em></li>
+<li><strong>Customer-facing materials</strong> — full user guides (v1.0 + workflow guide), training program, UX overhaul plan, mockups, demo procedures <em>(PracticeForceOneFullUserGuide, PracticeForceOneTraining, PracticeForceOneUXOverhaul)</em></li>
+<li><strong>Web presence</strong> — practiceforceone.com (marketing) and .net (application) with DNS/SSL infrastructure; legal topics <em>(PracticeForceOneLegal)</em></li>
+<li><strong>Implementation &amp; onboarding</strong> — pilot-clinic runbook (planned), tenant provisioning, data-migration intake, payer enrollment pathways</li>
+<li><strong>Founder roadmap</strong> <em>(PracticeForceOneFounderRoadmap, Roadmap)</em></li>
+</ul>
+<h2>10. Continuity &amp; Sustainability</h2>
+<ul>
+<li><strong>Bus-factor remediation</strong> <em>(PracticeForceOneOpenSource Parts 1–2)</em> — pipeline off the personal PC (in progress), identity de-monopolization (second human on every account), continuity envelope, the JAC handbook, the second-maintainer milestone</li>
+<li><strong>Cost sustainability</strong> — explicit budget gating of every expensive item (backups, scaling, environment split all deferred with triggers); active-work cost floor ≈ cloud build minutes only</li>
+<li><strong>Knowledge durability</strong> — runbooks from incident narratives, agent memory systems, release notes, this documentation corpus (~300 documents)</li>
+<li><strong>Succession &amp; governance</strong> — closed-governance model with a small trusted team as the durable steward; license strategy that guarantees the software outlives any single company or person</li>
+</ul>
+<h2>11. Heritage &amp; Domain Expertise</h2>
+<ul>
+<li><strong>Prior EHRM work</strong> <em>(PracticeForceOnePriorEHRM)</em> — VA Electronic Health Record Modernization engagements with Oracle-Cerner and Booz Allen Hamilton: EPI deployment training programs, site device questionnaires, pre-deployment walkthroughs (2019–2026)</li>
+<li><strong>VBA Compensation &amp; Pension</strong> — Disability Benefits Questionnaire (DBQ) program work, exam management, provider questionnaires</li>
+<li><strong>VA Purchased Care claims heritage</strong> — 2012–2016 requirements corpus (claims processing BRDs, fee basis, improper payments) — the direct domain ancestry of PracticeForceOne's revenue-cycle depth</li>
+<li><strong>The JAC lineage</strong> <em>(ARM-JAC-MIC, ApplicationFundamentals)</em> — two decades of the founder's generator-driven development platform, now versioned, tested, and modernized for this product</li>
+</ul>
+<hr />
+<h2>The takeaway for clinic owners</h2>
+<p>A practice-management product is the visible 10%: the screens your staff will use. This taxonomy is the other 90% — the insurance wire formats, the safety interlocks on clinical data, the test suites that prove a write can't silently fail, the incident discipline, the compliance program, the deployment machinery, and the continuity planning that means the product survives any single person or machine. Every branch above is already real in this project: built, in active progress, or explicitly scheduled with its trigger recorded. That is what it takes.</p>
+<p><em>Sources: the full PracticeForceOne wiki (~170 pages) and the ClaimsProcessing working folder (~130 documents incl. docs/). Compiled 2026-06-12; descendant documents are linked per branch.</em></p></body></html>

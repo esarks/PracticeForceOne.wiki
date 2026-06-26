@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Architects Companion (JAC) - Rapid Application Development</title>
+    <style>
+        :root {
+            --primary: #667eea;
+            --primary-dark: #5a67d8;
+            --secondary: #764ba2;
+            --accent: #48bb78;
+            --dark: #1a202c;
+            --gray-900: #171923;
+            --gray-800: #1f2937;
+            --gray-700: #374151;
+            --gray-600: #4b5563;
+            --gray-400: #9ca3af;
+            --gray-200: #e5e7eb;
+            --gray-100: #f3f4f6;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.6;
+            color: var(--gray-800);
+            background: var(--white);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: var(--white);
+            padding: 80px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+        }
+
+        .hero .tagline {
+            font-size: 1.5rem;
+            opacity: 0.95;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .hero .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.85;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 14px 32px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--white);
+            color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid rgba(255,255,255,0.5);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: var(--white);
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            background: var(--gray-900);
+            color: var(--white);
+            padding: 40px 20px;
+        }
+
+        .stats-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 5px;
+        }
+
+        .stat-item p {
+            font-size: 0.9rem;
+            color: var(--gray-400);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 80px 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+
+        .section-header p {
+            font-size: 1.2rem;
+            color: var(--gray-600);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Case Study */
+        .case-study {
+            background: linear-gradient(180deg, var(--gray-100) 0%, var(--white) 100%);
+        }
+
+        .case-study-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .case-study-text h3 {
+            font-size: 1.8rem;
+            color: var(--dark);
+            margin-bottom: 20px;
+        }
+
+        .case-study-text p {
+            color: var(--gray-600);
+            margin-bottom: 15px;
+        }
+
+        .case-study-image {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 16px;
+            padding: 40px;
+            color: var(--white);
+            box-shadow: 0 25px 50px rgba(102, 126, 234, 0.3);
+        }
+
+        .case-study-image h4 {
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+        }
+
+        .metric {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .metric:last-child {
+            border-bottom: none;
+        }
+
+        .metric-label {
+            opacity: 0.9;
+        }
+
+        .metric-value {
+            font-weight: 700;
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            border-radius: 12px;
+            padding: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 10px 40px rgba(102, 126, 234, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.2rem;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            color: var(--gray-600);
+            font-size: 0.95rem;
+        }
+
+        /* Comparison Section */
+        .comparison {
+            background: var(--gray-900);
+            color: var(--white);
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 100px 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .comparison-column {
+            background: var(--gray-800);
+            border-radius: 12px;
+            padding: 30px;
+        }
+
+        .comparison-column.highlight {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.4);
+        }
+
+        .comparison-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .comparison-column ul {
+            list-style: none;
+        }
+
+        .comparison-column li {
+            padding: 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            opacity: 0.9;
+        }
+
+        .comparison-column li::before {
+            content: '•';
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        .comparison-arrow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--accent);
+        }
+
+        .time-badge {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--dark);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-top: 20px;
+        }
+
+        /* Benefits Section */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .benefit-card {
+            display: flex;
+            gap: 20px;
+            padding: 25px;
+            background: var(--gray-100);
+            border-radius: 12px;
+        }
+
+        .benefit-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 1.5rem;
+        }
+
+        .benefit-content h3 {
+            font-size: 1.1rem;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+
+        .benefit-content p {
+            color: var(--gray-600);
+            font-size: 0.95rem;
+        }
+
+        /* Architecture Diagram */
+        .architecture {
+            background: var(--gray-100);
+        }
+
+        .arch-diagram {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        }
+
+        .arch-layer {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .arch-layer:last-child {
+            margin-bottom: 0;
+        }
+
+        .arch-label {
+            width: 150px;
+            font-weight: 600;
+            color: var(--gray-600);
+            font-size: 0.9rem;
+        }
+
+        .arch-boxes {
+            display: flex;
+            gap: 15px;
+            flex: 1;
+        }
+
+        .arch-box {
+            flex: 1;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .arch-box.client {
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+            color: white;
+        }
+
+        .arch-box.api {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+        }
+
+        .arch-box.data {
+            background: linear-gradient(135deg, #ed8936 0%, #dd6b20 100%);
+            color: white;
+        }
+
+        .arch-connector {
+            text-align: center;
+            padding: 10px 0;
+            color: var(--gray-400);
+            font-size: 1.5rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--gray-900);
+            color: var(--gray-400);
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        footer p {
+            margin-bottom: 10px;
+        }
+
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .case-study-content,
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .comparison-arrow {
+                transform: rotate(90deg);
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        /* Code Block */
+        .code-block {
+            background: var(--gray-900);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            overflow-x: auto;
+        }
+
+        .code-block code {
+            color: var(--gray-200);
+            font-family: 'Monaco', 'Menlo', monospace;
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+
+        .code-comment {
+            color: var(--gray-600);
+        }
+
+        .code-keyword {
+            color: var(--primary);
+        }
+
+        .code-string {
+            color: var(--accent);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Architects Companion</h1>
+            <p class="tagline">Rapid Application Development for Enterprise Java</p>
+            <p class="subtitle">
+                Transform XML data models into production-ready applications with automatic code generation,
+                dynamic compilation, and enterprise-grade infrastructure.
+            </p>
+        </div>
+    </section>
+
+    <!-- Case Study Section -->
+    <section class="case-study" id="case-study">
+        <div class="container">
+            <div class="section-header">
+                <h2>Case Study: AllowanceAlley</h2>
+                <p>From iOS app concept to cross-platform reality with a single JAC-powered backend</p>
+            </div>
+            <div class="case-study-content">
+                <div class="case-study-text">
+                    <h3>The Challenge</h3>
+                    <p>
+                        Build a <strong>robust, secure, and scalable</strong> Docker-based cloud backend while
+                        <strong>cutting development time substantially</strong>. The solution needed to serve iOS and
+                        Android apps that wrap the web UI via WebView - enabling rapid multi-platform deployment
+                        without rebuilding native interfaces.
+                    </p>
+                    <h3 style="margin-top: 30px;">The JAC Solution</h3>
+                    <p>
+                        JAC's code generation engine produced <strong>18,000+ lines</strong> of production-ready Java -
+                        15,000 generated from XML definitions plus 3,000 lines of custom business logic. A robust,
+                        enterprise-grade application containerized in Docker for cloud deployment.
+                    </p>
+
+                    <!-- Cloud Architecture Diagram -->
+                    <div style="background: #f8fafc; border-radius: 12px; padding: 25px; margin: 25px 0;">
+                        <svg viewBox="0 0 550 380" xmlns="http://www.w3.org/2000/svg" style="width: 100%; display: block;">
+                            <defs>
+                                <linearGradient id="gcpGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#4285f4"/>
+                                    <stop offset="100%" style="stop-color:#1a73e8"/>
+                                </linearGradient>
+                                <linearGradient id="jacGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#667eea"/>
+                                    <stop offset="100%" style="stop-color:#764ba2"/>
+                                </linearGradient>
+                                <linearGradient id="mobileGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#10b981"/>
+                                    <stop offset="100%" style="stop-color:#059669"/>
+                                </linearGradient>
+                                <linearGradient id="webGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#f59e0b"/>
+                                    <stop offset="100%" style="stop-color:#d97706"/>
+                                </linearGradient>
+                                <linearGradient id="dbGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#ed8936"/>
+                                    <stop offset="100%" style="stop-color:#dd6b20"/>
+                                </linearGradient>
+                                <marker id="arrowBlue" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                                    <polygon points="0 0, 8 3, 0 6" fill="#4285f4"/>
+                                </marker>
+                                <marker id="arrowGray" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                                    <polygon points="0 0, 8 3, 0 6" fill="#64748b"/>
+                                </marker>
+                            </defs>
+
+                            <!-- Title -->
+                            <text x="275" y="22" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#1e293b">Cloud Deployment + Mobile Wrapper Architecture</text>
+
+                            <!-- Google Cloud Platform Box -->
+                            <rect x="130" y="120" width="290" height="240" rx="12" fill="#e8f0fe" stroke="#4285f4" stroke-width="2" stroke-dasharray="6,3"/>
+                            <text x="275" y="145" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#1a73e8">Google Cloud Platform</text>
+
+                            <!-- JAC Server (inside GCP) -->
+                            <g>
+                                <rect x="155" y="160" width="240" height="80" rx="8" fill="url(#jacGrad2)"/>
+                                <text x="275" y="188" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="white">JAC Application Server</text>
+                                <text x="275" y="205" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="rgba(255,255,255,0.9)">Jetty + REST API + Web UI</text>
+                                <text x="275" y="225" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8" fill="rgba(255,255,255,0.75)">Docker Container on Compute Engine</text>
+                            </g>
+
+                            <!-- Database (inside GCP) -->
+                            <g>
+                                <rect x="155" y="260" width="110" height="55" rx="6" fill="url(#dbGrad)"/>
+                                <text x="210" y="285" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="white">PostgreSQL</text>
+                                <text x="210" y="300" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8" fill="rgba(255,255,255,0.8)">Cloud SQL</text>
+                            </g>
+
+                            <!-- Storage (inside GCP) -->
+                            <g>
+                                <rect x="285" y="260" width="110" height="55" rx="6" fill="url(#dbGrad)"/>
+                                <text x="340" y="285" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="white">Cloud Storage</text>
+                                <text x="340" y="300" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8" fill="rgba(255,255,255,0.8)">Photos / Assets</text>
+                            </g>
+
+                            <!-- Connection lines inside GCP -->
+                            <path d="M275 240 L210 260" stroke="#64748b" stroke-width="1.5" fill="none"/>
+                            <path d="M275 240 L340 260" stroke="#64748b" stroke-width="1.5" fill="none"/>
+
+                            <!-- Web Browser (left of GCP) -->
+                            <g>
+                                <rect x="15" y="45" width="100" height="65" rx="8" fill="url(#webGrad)"/>
+                                <rect x="28" y="58" width="74" height="35" rx="3" fill="rgba(255,255,255,0.3)"/>
+                                <text x="65" y="100" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="white">Web Browser</text>
+                            </g>
+
+                            <!-- iOS App (top center) -->
+                            <g>
+                                <rect x="175" y="40" width="90" height="65" rx="8" fill="url(#mobileGrad)"/>
+                                <!-- Phone outline -->
+                                <rect x="200" y="50" width="40" height="48" rx="4" fill="rgba(255,255,255,0.25)" stroke="rgba(255,255,255,0.5)" stroke-width="1"/>
+                                <text x="220" y="85" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7" fill="white">WebView</text>
+                                <text x="220" y="97" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" font-weight="600" fill="white">iOS App</text>
+                            </g>
+
+                            <!-- Android App (top center-right) -->
+                            <g>
+                                <rect x="285" y="40" width="90" height="65" rx="8" fill="url(#mobileGrad)"/>
+                                <!-- Phone outline -->
+                                <rect x="310" y="50" width="40" height="48" rx="4" fill="rgba(255,255,255,0.25)" stroke="rgba(255,255,255,0.5)" stroke-width="1"/>
+                                <text x="330" y="85" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7" fill="white">WebView</text>
+                                <text x="330" y="97" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" font-weight="600" fill="white">Android</text>
+                            </g>
+
+                            <!-- Native Nav Box (right side) -->
+                            <g>
+                                <rect x="435" y="45" width="100" height="60" rx="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/>
+                                <text x="485" y="68" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" font-weight="600" fill="#334155">Native Shell</text>
+                                <text x="485" y="82" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8" fill="#64748b">Navigation</text>
+                                <text x="485" y="94" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8" fill="#64748b">Push Notifications</text>
+                            </g>
+
+                            <!-- Arrow from Native Nav to mobile apps -->
+                            <path d="M435 75 L375 75" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrowGray)" fill="none"/>
+
+                            <!-- Connection lines from clients to GCP -->
+                            <path d="M65 110 L65 140 L155 180" stroke="#4285f4" stroke-width="2" marker-end="url(#arrowBlue)" fill="none"/>
+                            <path d="M220 105 L220 130 L250 160" stroke="#4285f4" stroke-width="2" marker-end="url(#arrowBlue)" fill="none"/>
+                            <path d="M330 105 L330 130 L300 160" stroke="#4285f4" stroke-width="2" marker-end="url(#arrowBlue)" fill="none"/>
+
+                            <!-- Labels -->
+                            <rect x="75" y="130" width="65" height="18" rx="9" fill="#4285f4" opacity="0.15"/>
+                            <text x="107" y="143" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8" font-weight="600" fill="#1a73e8">HTTPS</text>
+
+                            <!-- Key insight callout -->
+                            <rect x="15" y="330" width="520" height="40" rx="8" fill="#d1fae5" stroke="#10b981" stroke-width="1"/>
+                            <text x="275" y="350" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#065f46">Key: Mobile apps wrap the same Web UI via WebView</text>
+                            <text x="275" y="363" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#047857">Build once, deploy everywhere - no native UI rebuild required</text>
+                        </svg>
+                    </div>
+
+                    <p style="margin-top: 15px;">
+                        The iOS and Android apps provide native navigation and push notifications, but display the
+                        responsive web UI through WebView wrappers. One codebase serves all platforms.
+                    </p>
+                </div>
+                <div class="case-study-image">
+                    <h4>AllowanceAlley Metrics</h4>
+                    <div class="metric">
+                        <span class="metric-label">Total Application Code</span>
+                        <span class="metric-value">18,000+ Lines</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">&#8627; Generated from XML</span>
+                        <span class="metric-value">15,000 Lines</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">&#8627; Custom Business Logic</span>
+                        <span class="metric-value">3,000 Lines</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Database Entities</span>
+                        <span class="metric-value">11 Tables</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">REST Endpoints</span>
+                        <span class="metric-value">25+ APIs</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Platforms Served</span>
+                        <span class="metric-value">Web + iOS + Android</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>Framework Features</h2>
+                <p>Everything you need to build enterprise applications faster</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">&#9881;</div>
+                    <h3>Code Generation Engine</h3>
+                    <p>Define data models in XML, generate complete CRUD operations, entity classes, and database schemas automatically.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">&#9889;</div>
+                    <h3>Dynamic Compilation</h3>
+                    <p>Hot reload during development. Modify scripts and see changes instantly without server restart.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">&#128274;</div>
+                    <h3>Built-in Security</h3>
+                    <p>JWT authentication, rate limiting, and request logging included out of the box.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">&#128450;</div>
+                    <h3>Multi-Database Support</h3>
+                    <p>PostgreSQL, MySQL, Oracle, and SQL Server supported with connection pooling included.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">&#9729;</div>
+                    <h3>Cloud Integration</h3>
+                    <p>Native S3/MinIO storage, SMTP email service, and cloud-ready deployment configurations.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">&#128230;</div>
+                    <h3>Docker Ready</h3>
+                    <p>Pre-configured Dockerfile and docker-compose for instant containerized deployment.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Section -->
+    <section class="comparison">
+        <div class="container">
+            <div class="section-header">
+                <h2 style="color: white;">Traditional vs JAC Development</h2>
+                <p style="color: var(--gray-400);">See the difference in development effort</p>
+            </div>
+            <div class="comparison-grid">
+                <div class="comparison-column">
+                    <h3>Traditional Approach</h3>
+                    <ul>
+                        <li>Define database schema</li>
+                        <li>Write entity classes</li>
+                        <li>Create repository layer</li>
+                        <li>Implement CRUD operations</li>
+                        <li>Build service layer</li>
+                        <li>Write controller endpoints</li>
+                        <li>Add DTO mappings</li>
+                        <li>Implement validation</li>
+                        <li>Write database migrations</li>
+                    </ul>
+                    <div class="time-badge" style="background: #fc8181; color: white;">Weeks to Months</div>
+                </div>
+                <div class="comparison-arrow">&#10140;</div>
+                <div class="comparison-column highlight">
+                    <h3>JAC Approach</h3>
+                    <ul>
+                        <li>Define XML data model</li>
+                        <li><strong>[GENERATED]</strong> Entity classes</li>
+                        <li><strong>[GENERATED]</strong> CRUD operations</li>
+                        <li><strong>[GENERATED]</strong> Database schema</li>
+                        <li><strong>[GENERATED]</strong> Validation logic</li>
+                        <li>Write business logic scripts</li>
+                        <li>Configure & deploy</li>
+                    </ul>
+                    <div class="time-badge">Days to Weeks</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Architecture Section with SVG Diagram -->
+    <section class="architecture">
+        <div class="container">
+            <div class="section-header">
+                <h2>3-Tier Architecture</h2>
+                <p>One backend serves any client platform</p>
+            </div>
+
+            <!-- SVG Architecture Diagram -->
+            <div style="background: var(--white); border-radius: 16px; padding: 40px; box-shadow: 0 10px 40px rgba(0,0,0,0.08);">
+                <svg viewBox="0 0 900 620" xmlns="http://www.w3.org/2000/svg" style="width: 100%; max-width: 900px; margin: 0 auto; display: block;">
+                    <defs>
+                        <!-- Gradients -->
+                        <linearGradient id="clientGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#48bb78"/>
+                            <stop offset="100%" style="stop-color:#38a169"/>
+                        </linearGradient>
+                        <linearGradient id="apiGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#667eea"/>
+                            <stop offset="100%" style="stop-color:#764ba2"/>
+                        </linearGradient>
+                        <linearGradient id="dataGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#ed8936"/>
+                            <stop offset="100%" style="stop-color:#dd6b20"/>
+                        </linearGradient>
+                        <linearGradient id="codeGenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#38a169"/>
+                            <stop offset="100%" style="stop-color:#276749"/>
+                        </linearGradient>
+
+                        <!-- Drop Shadow -->
+                        <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+                            <feDropShadow dx="0" dy="4" stdDeviation="6" flood-opacity="0.15"/>
+                        </filter>
+
+                        <!-- Arrow Markers -->
+                        <marker id="arrowPurple" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                            <polygon points="0 0, 10 3.5, 0 7" fill="#667eea"/>
+                        </marker>
+                        <marker id="arrowOrange" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                            <polygon points="0 0, 10 3.5, 0 7" fill="#ed8936"/>
+                        </marker>
+                        <marker id="arrowGreen" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                            <polygon points="0 0, 10 3.5, 0 7" fill="#48bb78"/>
+                        </marker>
+                    </defs>
+
+                    <!-- Background -->
+                    <rect width="900" height="620" fill="#f8fafc" rx="12"/>
+
+                    <!-- Title -->
+                    <text x="450" y="35" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20" font-weight="700" fill="#1a202c">JAC Application Architecture</text>
+
+                    <!-- ==================== PRESENTATION TIER ==================== -->
+                    <text x="70" y="80" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#718096" letter-spacing="1">PRESENTATION TIER</text>
+
+                    <!-- Web App -->
+                    <g filter="url(#shadow)">
+                        <rect x="150" y="60" width="150" height="65" rx="10" fill="url(#clientGrad)"/>
+                        <!-- Browser Icon -->
+                        <rect x="165" y="75" width="30" height="22" rx="3" fill="rgba(255,255,255,0.3)" stroke="rgba(255,255,255,0.5)" stroke-width="1"/>
+                        <line x1="165" y1="83" x2="195" y2="83" stroke="rgba(255,255,255,0.5)" stroke-width="1"/>
+                        <circle cx="170" cy="79" r="2" fill="rgba(255,255,255,0.6)"/>
+                        <circle cx="176" cy="79" r="2" fill="rgba(255,255,255,0.6)"/>
+                        <text x="225" y="88" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="white">Web App</text>
+                        <text x="225" y="105" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="rgba(255,255,255,0.85)">HTML / React</text>
+                    </g>
+
+                    <!-- iOS App -->
+                    <g filter="url(#shadow)">
+                        <rect x="375" y="60" width="150" height="65" rx="10" fill="url(#clientGrad)"/>
+                        <!-- Phone Icon -->
+                        <rect x="393" y="72" width="20" height="32" rx="3" fill="rgba(255,255,255,0.3)" stroke="rgba(255,255,255,0.5)" stroke-width="1"/>
+                        <circle cx="403" cy="98" r="3" fill="rgba(255,255,255,0.5)"/>
+                        <text x="460" y="88" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="white">iOS App</text>
+                        <text x="460" y="105" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="rgba(255,255,255,0.85)">Swift / SwiftUI</text>
+                    </g>
+
+                    <!-- Android App -->
+                    <g filter="url(#shadow)">
+                        <rect x="600" y="60" width="150" height="65" rx="10" fill="url(#clientGrad)"/>
+                        <!-- Android Icon -->
+                        <rect x="618" y="75" width="20" height="25" rx="3" fill="rgba(255,255,255,0.3)" stroke="rgba(255,255,255,0.5)" stroke-width="1"/>
+                        <circle cx="623" cy="80" r="2" fill="rgba(255,255,255,0.5)"/>
+                        <circle cx="633" cy="80" r="2" fill="rgba(255,255,255,0.5)"/>
+                        <text x="690" y="88" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="white">Android</text>
+                        <text x="690" y="105" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="rgba(255,255,255,0.85)">Kotlin</text>
+                    </g>
+
+                    <!-- Connection Lines - Clients to API -->
+                    <path d="M225 125 L225 155 L450 155 L450 185" stroke="#667eea" stroke-width="2" fill="none" stroke-dasharray="6,3" marker-end="url(#arrowPurple)"/>
+                    <path d="M450 125 L450 185" stroke="#667eea" stroke-width="2" fill="none" stroke-dasharray="6,3" marker-end="url(#arrowPurple)"/>
+                    <path d="M675 125 L675 155 L450 155 L450 185" stroke="#667eea" stroke-width="2" fill="none" stroke-dasharray="6,3" marker-end="url(#arrowPurple)"/>
+
+                    <!-- REST API Label -->
+                    <rect x="385" y="147" width="130" height="22" rx="11" fill="#667eea" opacity="0.2"/>
+                    <text x="450" y="162" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#667eea">REST API / JSON</text>
+
+                    <!-- ==================== APPLICATION TIER ==================== -->
+                    <text x="70" y="215" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#718096" letter-spacing="1">APPLICATION TIER</text>
+
+                    <!-- Main JAC Server Box -->
+                    <g filter="url(#shadow)">
+                        <rect x="150" y="195" width="600" height="185" rx="12" fill="url(#apiGrad)"/>
+
+                        <!-- JAC Server Header -->
+                        <rect x="150" y="195" width="600" height="40" rx="12" fill="rgba(0,0,0,0.15)"/>
+                        <rect x="150" y="220" width="600" height="15" fill="rgba(0,0,0,0.15)"/>
+                        <text x="450" y="222" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="white">JAC Application Server (Jetty Embedded)</text>
+
+                        <!-- Internal Components Row 1 -->
+                        <rect x="170" y="250" width="170" height="50" rx="8" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+                        <text x="255" y="272" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="white">REST Endpoints</text>
+                        <text x="255" y="288" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="rgba(255,255,255,0.8)">Router Scripts</text>
+
+                        <rect x="365" y="250" width="170" height="50" rx="8" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+                        <text x="450" y="272" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="white">Business Logic</text>
+                        <text x="450" y="288" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="rgba(255,255,255,0.8)">Controllers & Services</text>
+
+                        <rect x="560" y="250" width="170" height="50" rx="8" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+                        <text x="645" y="272" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="white">Data Access</text>
+                        <text x="645" y="288" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="rgba(255,255,255,0.8)">Generated CRUD</text>
+
+                        <!-- Internal Components Row 2 - Security & Utilities -->
+                        <rect x="170" y="315" width="105" height="50" rx="6" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+                        <text x="222" y="337" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="white">JWT Auth</text>
+                        <text x="222" y="352" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8" fill="rgba(255,255,255,0.7)">Security</text>
+
+                        <rect x="290" y="315" width="105" height="50" rx="6" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+                        <text x="342" y="337" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="white">Rate Limiter</text>
+                        <text x="342" y="352" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8" fill="rgba(255,255,255,0.7)">Protection</text>
+
+                        <rect x="410" y="315" width="105" height="50" rx="6" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+                        <text x="462" y="337" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="white">Email</text>
+                        <text x="462" y="352" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8" fill="rgba(255,255,255,0.7)">SMTP Service</text>
+
+                        <rect x="530" y="315" width="105" height="50" rx="6" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+                        <text x="582" y="337" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="white">S3 Client</text>
+                        <text x="582" y="352" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8" fill="rgba(255,255,255,0.7)">Storage</text>
+
+                        <rect x="650" y="315" width="105" height="50" rx="6" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+                        <text x="702" y="337" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="white">Logger</text>
+                        <text x="702" y="352" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8" fill="rgba(255,255,255,0.7)">Monitoring</text>
+                    </g>
+
+                    <!-- Code Generation Callout (Left Side) -->
+                    <g filter="url(#shadow)">
+                        <rect x="40" y="240" width="90" height="110" rx="10" fill="url(#codeGenGrad)"/>
+                        <text x="85" y="270" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="white">JAC</text>
+                        <text x="85" y="287" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="white">CODE</text>
+                        <text x="85" y="304" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="white">GEN</text>
+                        <!-- Gear Icon -->
+                        <text x="85" y="338" text-anchor="middle" font-size="24">&#9881;</text>
+                    </g>
+
+                    <!-- Arrow from Code Gen to Server -->
+                    <path d="M130 295 L150 295" stroke="#48bb78" stroke-width="2" marker-end="url(#arrowGreen)" fill="none"/>
+
+                    <!-- Connection Lines - API to Data -->
+                    <path d="M350 380 L350 430 L330 455" stroke="#ed8936" stroke-width="2" fill="none" stroke-dasharray="6,3" marker-end="url(#arrowOrange)"/>
+                    <path d="M550 380 L550 430 L570 455" stroke="#ed8936" stroke-width="2" fill="none" stroke-dasharray="6,3" marker-end="url(#arrowOrange)"/>
+
+                    <!-- Connection Labels -->
+                    <rect x="295" y="418" width="60" height="20" rx="10" fill="#ed8936" opacity="0.2"/>
+                    <text x="325" y="432" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" font-weight="600" fill="#ed8936">JDBC</text>
+
+                    <rect x="545" y="418" width="60" height="20" rx="10" fill="#ed8936" opacity="0.2"/>
+                    <text x="575" y="432" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" font-weight="600" fill="#ed8936">S3 API</text>
+
+                    <!-- ==================== DATA TIER ==================== -->
+                    <text x="70" y="485" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#718096" letter-spacing="1">DATA TIER</text>
+
+                    <!-- PostgreSQL -->
+                    <g filter="url(#shadow)">
+                        <rect x="175" y="465" width="250" height="70" rx="10" fill="url(#dataGrad)"/>
+                        <!-- Database Icon -->
+                        <ellipse cx="215" cy="492" rx="18" ry="9" fill="rgba(255,255,255,0.3)"/>
+                        <rect x="197" y="492" width="36" height="22" fill="rgba(255,255,255,0.2)"/>
+                        <ellipse cx="215" cy="514" rx="18" ry="9" fill="rgba(255,255,255,0.3)"/>
+                        <text x="320" y="495" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="white">PostgreSQL</text>
+                        <text x="320" y="515" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="rgba(255,255,255,0.85)">Primary Database</text>
+                    </g>
+
+                    <!-- S3/MinIO -->
+                    <g filter="url(#shadow)">
+                        <rect x="475" y="465" width="250" height="70" rx="10" fill="url(#dataGrad)"/>
+                        <!-- Bucket Icon -->
+                        <rect x="505" y="485" width="32" height="28" rx="4" fill="rgba(255,255,255,0.3)"/>
+                        <rect x="508" y="490" width="26" height="7" fill="rgba(255,255,255,0.2)"/>
+                        <rect x="508" y="501" width="26" height="7" fill="rgba(255,255,255,0.2)"/>
+                        <text x="620" y="495" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="white">S3 / MinIO</text>
+                        <text x="620" y="515" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="rgba(255,255,255,0.85)">Object Storage</text>
+                    </g>
+
+                    <!-- Docker Badge -->
+                    <g filter="url(#shadow)">
+                        <rect x="780" y="240" width="75" height="55" rx="8" fill="#2496ed"/>
+                        <text x="817" y="268" text-anchor="middle" font-size="18">&#128051;</text>
+                        <text x="817" y="286" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" font-weight="600" fill="white">Docker Ready</text>
+                    </g>
+
+                    <!-- Legend -->
+                    <g transform="translate(580, 560)">
+                        <rect x="0" y="0" width="260" height="45" rx="8" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+                        <rect x="15" y="12" width="18" height="10" rx="3" fill="url(#clientGrad)"/>
+                        <text x="40" y="21" font-family="system-ui, sans-serif" font-size="9" fill="#4a5568">Client Apps</text>
+                        <rect x="100" y="12" width="18" height="10" rx="3" fill="url(#apiGrad)"/>
+                        <text x="125" y="21" font-family="system-ui, sans-serif" font-size="9" fill="#4a5568">JAC Server</text>
+                        <rect x="185" y="12" width="18" height="10" rx="3" fill="url(#dataGrad)"/>
+                        <text x="210" y="21" font-family="system-ui, sans-serif" font-size="9" fill="#4a5568">Data Stores</text>
+                        <rect x="15" y="28" width="18" height="10" rx="3" fill="url(#codeGenGrad)"/>
+                        <text x="40" y="37" font-family="system-ui, sans-serif" font-size="9" fill="#4a5568">Code Gen</text>
+                    </g>
+                </svg>
+            </div>
+
+            <!-- Architecture Features Below Diagram -->
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; margin-top: 40px;">
+                <div style="text-align: center; padding: 25px; background: white; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+                    <div style="font-size: 2.5rem; margin-bottom: 15px;">&#128640;</div>
+                    <h4 style="color: var(--dark); margin-bottom: 10px; font-size: 1.1rem;">Single Codebase</h4>
+                    <p style="color: var(--gray-600); font-size: 0.9rem; line-height: 1.5;">One JAC backend serves web, iOS, and Android clients through a unified REST API</p>
+                </div>
+                <div style="text-align: center; padding: 25px; background: white; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+                    <div style="font-size: 2.5rem; margin-bottom: 15px;">&#9881;</div>
+                    <h4 style="color: var(--dark); margin-bottom: 10px; font-size: 1.1rem;">Auto-Generated</h4>
+                    <p style="color: var(--gray-600); font-size: 0.9rem; line-height: 1.5;">CRUD operations, entity classes, and database schemas generated from XML definitions</p>
+                </div>
+                <div style="text-align: center; padding: 25px; background: white; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+                    <div style="font-size: 2.5rem; margin-bottom: 15px;">&#128274;</div>
+                    <h4 style="color: var(--dark); margin-bottom: 10px; font-size: 1.1rem;">Enterprise Security</h4>
+                    <p style="color: var(--gray-600); font-size: 0.9rem; line-height: 1.5;">JWT authentication, rate limiting, and request logging built into every deployment</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Framework Foundation Section -->
+    <section style="background: var(--gray-900); color: white;">
+        <div class="container">
+            <div class="section-header">
+                <h2 style="color: white;">What You Inherit</h2>
+                <p style="color: var(--gray-400);">Every JAC application builds on a battle-tested foundation</p>
+            </div>
+
+            <!-- Stats Grid -->
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; margin-bottom: 50px; text-align: center;">
+                <div>
+                    <div style="font-size: 2.5rem; font-weight: 700; color: var(--accent);">45,000+</div>
+                    <div style="color: var(--gray-400); font-size: 0.9rem;">Lines of Framework Code</div>
+                </div>
+                <div>
+                    <div style="font-size: 2.5rem; font-weight: 700; color: var(--accent);">76</div>
+                    <div style="color: var(--gray-400); font-size: 0.9rem;">Foundation Classes</div>
+                </div>
+                <div>
+                    <div style="font-size: 2.5rem; font-weight: 700; color: var(--accent);">10</div>
+                    <div style="color: var(--gray-400); font-size: 0.9rem;">Built-in Code Generators</div>
+                </div>
+                <div>
+                    <div style="font-size: 2.5rem; font-weight: 700; color: var(--accent);">71</div>
+                    <div style="color: var(--gray-400); font-size: 0.9rem;">Included JAR Libraries</div>
+                </div>
+            </div>
+
+            <!-- Three Columns -->
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px;">
+                <!-- Core Packages -->
+                <div style="background: var(--gray-800); border-radius: 12px; padding: 25px;">
+                    <h3 style="font-size: 1.2rem; margin-bottom: 20px; color: var(--accent);">Core Packages</h3>
+                    <div style="margin-bottom: 15px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                            <span>jac (Script Engine)</span>
+                            <span style="color: var(--accent);">24,690 lines</span>
+                        </div>
+                        <div style="font-size: 0.8rem; color: var(--gray-400);">Compiler, properties, XML processing</div>
+                    </div>
+                    <div style="margin-bottom: 15px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                            <span>mic (UI Framework)</span>
+                            <span style="color: var(--accent);">10,899 lines</span>
+                        </div>
+                        <div style="font-size: 0.8rem; color: var(--gray-400);">View components, rendering</div>
+                    </div>
+                    <div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                            <span>arm (Architecture)</span>
+                            <span style="color: var(--accent);">9,530 lines</span>
+                        </div>
+                        <div style="font-size: 0.8rem; color: var(--gray-400);">JEO models, logging, processes</div>
+                    </div>
+                </div>
+
+                <!-- Code Generators -->
+                <div style="background: var(--gray-800); border-radius: 12px; padding: 25px;">
+                    <h3 style="font-size: 1.2rem; margin-bottom: 20px; color: var(--accent);">Code Generators</h3>
+                    <ul style="list-style: none; font-size: 0.95rem; line-height: 2;">
+                        <li>&#9881; GenerateDdl - Database schemas</li>
+                        <li>&#9881; GenerateJeo - Entity classes</li>
+                        <li>&#9881; GenerateController - Controllers</li>
+                        <li>&#9881; GenerateService - Service layer</li>
+                        <li>&#9881; GenerateReport - Reports</li>
+                        <li>&#9881; GenerateFrame - UI frames</li>
+                        <li>&#9881; GenerateDtable - Data tables</li>
+                    </ul>
+                </div>
+
+                <!-- Script Language -->
+                <div style="background: var(--gray-800); border-radius: 12px; padding: 25px;">
+                    <h3 style="font-size: 1.2rem; margin-bottom: 20px; color: var(--accent);">Script Language</h3>
+                    <p style="font-size: 0.9rem; color: var(--gray-300); margin-bottom: 15px;">
+                        Java extended with embedded XML and dynamic symbol substitution:
+                    </p>
+                    <div class="code-block" style="font-size: 0.8rem; padding: 15px; margin: 0;">
+                        <code>
+                            <span style="color: var(--gray-400);">// Multi-depth substitution</span><br>
+                            &lt;![property.path]!&gt;<br>
+                            &lt;![nested.deep.value]!&gt;<br><br>
+                            <span style="color: var(--gray-400);">// Output blocks</span><br>
+                            %&gt; Output with &lt;!%var!&gt; &lt;%<br><br>
+                            <span style="color: var(--gray-400);">// XML iteration</span><br>
+                            &lt;!collection!&gt;&amp; { ... }
+                        </code>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Library Categories -->
+            <div style="margin-top: 40px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 15px; text-align: center;">
+                <div style="background: var(--gray-800); padding: 15px; border-radius: 8px;">
+                    <div style="font-size: 1.5rem; font-weight: 600; color: white;">15+</div>
+                    <div style="font-size: 0.8rem; color: var(--gray-400);">XML Libraries</div>
+                </div>
+                <div style="background: var(--gray-800); padding: 15px; border-radius: 8px;">
+                    <div style="font-size: 1.5rem; font-weight: 600; color: white;">12</div>
+                    <div style="font-size: 0.8rem; color: var(--gray-400);">Jetty/Web JARs</div>
+                </div>
+                <div style="background: var(--gray-800); padding: 15px; border-radius: 8px;">
+                    <div style="font-size: 1.5rem; font-weight: 600; color: white;">8</div>
+                    <div style="font-size: 0.8rem; color: var(--gray-400);">Database Drivers</div>
+                </div>
+                <div style="background: var(--gray-800); padding: 15px; border-radius: 8px;">
+                    <div style="font-size: 1.5rem; font-weight: 600; color: white;">14</div>
+                    <div style="font-size: 0.8rem; color: var(--gray-400);">SOAP/WS JARs</div>
+                </div>
+                <div style="background: var(--gray-800); padding: 15px; border-radius: 8px;">
+                    <div style="font-size: 1.5rem; font-weight: 600; color: white;">10+</div>
+                    <div style="font-size: 0.8rem; color: var(--gray-400);">Utility Libraries</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section>
+        <div class="container">
+            <div class="section-header">
+                <h2>Why Choose JAC?</h2>
+                <p>Benefits for your entire organization</p>
+            </div>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">&#128640;</div>
+                    <div class="benefit-content">
+                        <h3>Speed to Market</h3>
+                        <p>Reduce development time by 70-80% with automatic code generation. Focus on business logic, not boilerplate.</p>
+                    </div>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">&#128176;</div>
+                    <div class="benefit-content">
+                        <h3>Reduced Costs</h3>
+                        <p>Less code to write means fewer developer hours. Less code to maintain means lower long-term costs.</p>
+                    </div>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">&#129520;</div>
+                    <div class="benefit-content">
+                        <h3>Consistency</h3>
+                        <p>Generated code follows established patterns. Every entity works the same way, reducing bugs and training time.</p>
+                    </div>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">&#128260;</div>
+                    <div class="benefit-content">
+                        <h3>Flexibility</h3>
+                        <p>Switch databases by changing configuration. Deploy on-premise or any cloud. Support any client platform.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+        <p><strong>Architects Companion</strong> - JAC 2024</p>
+        <p>Licensed to Architects of Software Design, Corp.</p>
+        <p><a href="mailto:architects@esarks.com">architects@esarks.com</a></p>
+    </footer>
+
+</body>
+</html>

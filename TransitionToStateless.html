@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AllowanceAlley: Transition to Stateless API Architecture</title>
+    <style>
+        :root {
+            --primary-color: #667eea;
+            --secondary-color: #764ba2;
+            --bg-color: #f8f9fa;
+            --text-color: #333;
+            --code-bg: #1e1e1e;
+            --code-text: #d4d4d4;
+            --border-color: #e0e0e0;
+            --success-color: #28a745;
+            --warning-color: #ffc107;
+            --danger-color: #dc3545;
+            --info-color: #17a2b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background: var(--bg-color);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 40px 20px;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        /* Document Info Box */
+        .doc-info {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .doc-info-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .doc-info-item label {
+            font-size: 0.8em;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .doc-info-item span {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        /* Navigation */
+        nav {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 10px;
+            z-index: 100;
+        }
+
+        nav h2 {
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        nav ol {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 8px;
+            list-style-position: inside;
+        }
+
+        nav a {
+            color: var(--text-color);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Sections */
+        section {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        h3 {
+            color: var(--secondary-color);
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        h4 {
+            color: #555;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        /* Phase Headers */
+        .phase-header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px 8px 0 0;
+            margin: -30px -30px 20px -30px;
+        }
+
+        .phase-header h2 {
+            color: white;
+            border-bottom: none;
+            margin-bottom: 10px;
+        }
+
+        .phase-meta {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .phase-meta span {
+            background: rgba(255,255,255,0.2);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9em;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95em;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background: #f5f5f5;
+        }
+
+        /* Code Blocks */
+        pre {
+            background: var(--code-bg);
+            color: var(--code-text);
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+
+        code {
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            background: #f0f0f0;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre code {
+            background: none;
+            padding: 0;
+        }
+
+        /* Syntax Highlighting */
+        .keyword { color: #569cd6; }
+        .string { color: #ce9178; }
+        .comment { color: #6a9955; }
+        .function { color: #dcdcaa; }
+        .number { color: #b5cea8; }
+
+        /* Lists */
+        ul, ol {
+            margin: 15px 0;
+            padding-left: 25px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        /* Checkboxes */
+        .checklist {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .checklist li {
+            padding: 8px 0 8px 30px;
+            position: relative;
+        }
+
+        .checklist li::before {
+            content: '☐';
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+            font-size: 1.2em;
+        }
+
+        /* Alerts */
+        .alert {
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .alert-info {
+            background: #e3f2fd;
+            border-left: 4px solid var(--info-color);
+        }
+
+        .alert-warning {
+            background: #fff3cd;
+            border-left: 4px solid var(--warning-color);
+        }
+
+        .alert-success {
+            background: #d4edda;
+            border-left: 4px solid var(--success-color);
+        }
+
+        .alert-danger {
+            background: #f8d7da;
+            border-left: 4px solid var(--danger-color);
+        }
+
+        /* Diagrams */
+        .diagram {
+            background: #f8f9fa;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Consolas', monospace;
+            white-space: pre;
+            overflow-x: auto;
+            line-height: 1.4;
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 600;
+        }
+
+        .badge-low { background: #d4edda; color: #155724; }
+        .badge-medium { background: #fff3cd; color: #856404; }
+        .badge-high { background: #f8d7da; color: #721c24; }
+
+        /* Footer */
+        footer {
+            background: var(--code-bg);
+            color: var(--code-text);
+            padding: 30px;
+            margin-top: 50px;
+            text-align: center;
+        }
+
+        footer a {
+            color: var(--primary-color);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            nav ol {
+                grid-template-columns: 1fr;
+            }
+
+            .doc-info {
+                grid-template-columns: 1fr;
+            }
+
+            .phase-meta {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            pre {
+                font-size: 0.8em;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            nav {
+                display: none;
+            }
+
+            section {
+                break-inside: avoid;
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+
+            .phase-header {
+                background: #667eea !important;
+                -webkit-print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>AllowanceAlley: Transition to Stateless API Architecture</h1>
+            <p class="subtitle">Step-by-step guide to transform AllowanceAlley from a session-based web application to a truly stateless REST API suitable for Docker/Kubernetes deployment.</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Document Info -->
+        <div class="doc-info">
+            <div class="doc-info-item">
+                <label>Guiding Principle</label>
+                <span>Each phase results in a fully functional application</span>
+            </div>
+            <div class="doc-info-item">
+                <label>Estimated Effort</label>
+                <span>5-7 days</span>
+            </div>
+            <div class="doc-info-item">
+                <label>Document Version</label>
+                <span>1.0</span>
+            </div>
+            <div class="doc-info-item">
+                <label>Last Updated</label>
+                <span>2025-12-05</span>
+            </div>
+            <div class="doc-info-item">
+                <label>Status</label>
+                <span>Ready for Implementation</span>
+            </div>
+        </div>
+
+        <!-- Table of Contents -->
+        <nav>
+            <h2>Table of Contents</h2>
+            <ol>
+                <li><a href="#section-1">Current State Analysis</a></li>
+                <li><a href="#section-2">Target Architecture</a></li>
+                <li><a href="#phase-0">Phase 0: Preparation &amp; Backup</a></li>
+                <li><a href="#phase-1">Phase 1: Add RequestContext Helper</a></li>
+                <li><a href="#phase-2">Phase 2: Externalize All Secrets</a></li>
+                <li><a href="#phase-3">Phase 3: Remove Static Date State</a></li>
+                <li><a href="#phase-4">Phase 4: Convert Endpoints to Dual-Mode</a></li>
+                <li><a href="#phase-5">Phase 5: Add Pure JSON API Endpoints</a></li>
+                <li><a href="#phase-6">Phase 6: Replace Local File Storage with S3</a></li>
+                <li><a href="#phase-7">Phase 7: Remove Session Dependency</a></li>
+                <li><a href="#phase-8">Phase 8: Docker Containerization</a></li>
+                <li><a href="#phase-9">Phase 9: Production Hardening</a></li>
+                <li><a href="#rollback">Rollback Procedures</a></li>
+                <li><a href="#testing">Testing Checklist</a></li>
+                <li><a href="#appendix">Appendix: Code Templates</a></li>
+            </ol>
+        </nav>
+
+        <!-- Section 1: Current State Analysis -->
+        <section id="section-1">
+            <h2>1. Current State Analysis</h2>
+
+            <h3>1.1 Session Usage Inventory</h3>
+            <p>The application currently uses HTTP sessions extensively. Here is the complete inventory:</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Line</th>
+                        <th>File</th>
+                        <th>Usage Pattern</th>
+                        <th>Session Attributes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>479-492</td><td>AllowanceAlleyRouter.script</td><td>Menu redirect check</td><td>userId, role</td></tr>
+                    <tr><td>1092-1093</td><td>AllowanceAlleyRouter.script</td><td>Login page check</td><td>userId</td></tr>
+                    <tr><td>1305-1310</td><td>AllowanceAlleyRouter.script</td><td>Parent login - SET</td><td>userId, email, familyId, familyName, role</td></tr>
+                    <tr><td>1388</td><td>AllowanceAlleyRouter.script</td><td>Parent login - SET</td><td>effectiveDate</td></tr>
+                    <tr><td>1459-1463</td><td>AllowanceAlleyRouter.script</td><td>Logout - invalidate</td><td>email</td></tr>
+                    <tr><td>1483-1494</td><td>AllowanceAlleyRouter.script</td><td>Dashboard - GET</td><td>userId, email, familyId, familyName, effectiveDate</td></tr>
+                    <tr><td>1701-1726</td><td>AllowanceAlleyRouter.script</td><td>Date change - GET/SET</td><td>familyId, effectiveDate</td></tr>
+                    <tr><td>1784-1797</td><td>AllowanceAlleyRouter.script</td><td>Chores list - GET</td><td>role, familyId, familyName, effectiveDate</td></tr>
+                    <tr><td>1945-1955</td><td>AllowanceAlleyRouter.script</td><td>Chore create form - GET</td><td>role, effectiveDate</td></tr>
+                    <tr><td>2032-2044</td><td>AllowanceAlleyRouter.script</td><td>Chore create POST - GET</td><td>role, familyId, userId</td></tr>
+                    <tr><td>2111-2123</td><td>AllowanceAlleyRouter.script</td><td>Chore edit - GET</td><td>role, familyId, effectiveDate</td></tr>
+                    <tr><td>2239-2250</td><td>AllowanceAlleyRouter.script</td><td>Chore update - GET</td><td>role, familyId</td></tr>
+                    <tr><td>2331-2342</td><td>AllowanceAlleyRouter.script</td><td>Chore delete - GET</td><td>role, familyId</td></tr>
+                    <tr><td>2401-2413</td><td>AllowanceAlleyRouter.script</td><td>Assignments - GET</td><td>role, familyId, effectiveDate</td></tr>
+                    <tr><td>2545-2555</td><td>AllowanceAlleyRouter.script</td><td>Assignment create form - GET</td><td>role, effectiveDate</td></tr>
+                    <tr><td>2626-2637</td><td>AllowanceAlleyRouter.script</td><td>Assignment create POST - GET</td><td>role, familyId</td></tr>
+                    <tr><td>2701-2714</td><td>AllowanceAlleyRouter.script</td><td>Assignment complete - GET</td><td>role, familyId, effectiveDate</td></tr>
+                    <tr><td>2821-2832</td><td>AllowanceAlleyRouter.script</td><td>Rewards - GET</td><td>role, familyId</td></tr>
+                    <tr><td>2906-2917</td><td>AllowanceAlleyRouter.script</td><td>Reward create - GET</td><td>role, familyId</td></tr>
+                    <tr><td>2966-2980</td><td>AllowanceAlleyRouter.script</td><td>Child dashboard - GET</td><td>role, familyId, memberId, childName, effectiveDate</td></tr>
+                    <tr><td>3216-3230</td><td>AllowanceAlleyRouter.script</td><td>Child chore complete - GET</td><td>role, familyId, memberId, childName, effectiveDate</td></tr>
+                    <tr><td>3493-3499</td><td>AllowanceAlleyRouter.script</td><td>Child login - SET</td><td>userId, memberId, childName, familyId, familyName, role</td></tr>
+                </tbody>
+            </table>
+
+            <div class="alert alert-warning">
+                <strong>Total Session Usages:</strong> ~100 occurrences across 22 distinct endpoints
+            </div>
+
+            <h3>1.2 Static State Inventory</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Component</th>
+                        <th>Location</th>
+                        <th>Issue</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>TestDateUtil.fixedMode</td><td>Lines 92-185</td><td>Static boolean shared across all requests</td></tr>
+                    <tr><td>TestDateUtil.fixedDate</td><td>Lines 92-185</td><td>Static LocalDate shared across all requests</td></tr>
+                    <tr><td>families ArrayList</td><td>Line 456</td><td>Shared collection (appears unused)</td></tr>
+                    <tr><td>chores ArrayList</td><td>Line 457</td><td>Shared collection (appears unused)</td></tr>
+                </tbody>
+            </table>
+
+            <h3>1.3 File System Dependencies</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Operation</th>
+                        <th>Location</th>
+                        <th>Current Implementation</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Photo upload</td><td>Lines 6797-6818</td><td>Writes to <code>{user.dir}/uploads/chores/</code></td></tr>
+                    <tr><td>Photo serving</td><td>Lines 6969-7022</td><td>Reads from <code>{user.dir}/uploads/</code></td></tr>
+                </tbody>
+            </table>
+
+            <h3>1.4 Hardcoded Secrets</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Secret</th>
+                        <th>Location</th>
+                        <th>Current Value</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>JWT Secret</td><td>JWTUtil.script:43, 92</td><td><code>your-256-bit-secret-key-change-in-production-min-32-chars</code></td></tr>
+                    <tr><td>SMTP Password</td><td>AllowanceAlleyRouter.script:71</td><td><code>tchhjwdbfdtbpwwu</code> (Gmail App Password)</td></tr>
+                    <tr><td>SMTP Username</td><td>AllowanceAlleyRouter.script:70</td><td><code>Paul.esarks@gmail.com</code></td></tr>
+                </tbody>
+            </table>
+
+            <h3>1.5 What's Already Good</h3>
+            <div class="alert alert-success">
+                <ul>
+                    <li><strong>JWT Implementation:</strong> JWTUtil.script is stateless and self-contained</li>
+                    <li><strong>Environment Variable Support:</strong> SMTP config already checks <code>System.getenv()</code> first</li>
+                    <li><strong>Health Endpoint:</strong> <code>/health</code> exists and returns JSON</li>
+                    <li><strong>CRUD Services:</strong> All use database connections, no in-memory state</li>
+                    <li><strong>Jetty Embedded:</strong> Standard pattern, Docker-compatible</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Section 2: Target Architecture -->
+        <section id="section-2">
+            <h2>2. Target Architecture</h2>
+
+            <h3>2.1 Stateless Principles</h3>
+            <ol>
+                <li><strong>No server-side session state</strong> - All user context from JWT tokens</li>
+                <li><strong>No static mutable state</strong> - All dates/config passed per-request or from environment</li>
+                <li><strong>No local file storage</strong> - All files in S3-compatible object storage</li>
+                <li><strong>All secrets from environment</strong> - Zero hardcoded credentials</li>
+                <li><strong>Horizontal scalability</strong> - Any instance handles any request</li>
+            </ol>
+
+            <h3>2.2 Authentication Flow (Target)</h3>
+            <div class="diagram">┌─────────┐         ┌─────────────┐         ┌──────────┐
+│ Client  │         │  API Server │         │ Database │
+└────┬────┘         └──────┬──────┘         └────┬─────┘
+     │                     │                     │
+     │ POST /api/auth/login│                     │
+     │ {email, password}   │                     │
+     │────────────────────>│                     │
+     │                     │ SELECT auth_users   │
+     │                     │────────────────────>│
+     │                     │<────────────────────│
+     │                     │                     │
+     │ {token: "eyJ...",   │                     │
+     │  user: {...}}       │                     │
+     │<────────────────────│                     │
+     │                     │                     │
+     │ GET /api/chores     │                     │
+     │ Authorization:      │                     │
+     │   Bearer eyJ...     │                     │
+     │────────────────────>│                     │
+     │                     │ Verify JWT          │
+     │                     │ Extract familyId    │
+     │                     │ SELECT chores       │
+     │                     │────────────────────>│
+     │                     │<────────────────────│
+     │ {chores: [...]}     │                     │
+     │<────────────────────│                     │</div>
+
+            <h3>2.3 Request Context Flow (Target)</h3>
+            <pre><code><span class="comment">// Every protected endpoint:</span>
+RequestContext ctx = RequestContext.fromRequest(request);
+<span class="keyword">if</span> (!ctx.isAuthenticated()) {
+    response.setStatus(<span class="number">401</span>);
+    response.getWriter().write(<span class="string">"{\"error\":\"Unauthorized\"}"</span>);
+    <span class="keyword">return</span>;
+}
+
+String familyId = ctx.getFamilyId();  <span class="comment">// From JWT</span>
+String userId = ctx.getUserId();       <span class="comment">// From JWT</span>
+String role = ctx.getRole();           <span class="comment">// From JWT</span>
+LocalDate effectiveDate = ctx.getEffectiveDate(request);  <span class="comment">// From header or param</span></code></pre>
+        </section>
+
+        <!-- Phase 0 -->
+        <section id="phase-0">
+            <div class="phase-header">
+                <h2>Phase 0: Preparation &amp; Backup</h2>
+                <div class="phase-meta">
+                    <span>Duration: 30 minutes</span>
+                    <span>Risk Level: <span class="badge badge-low">None</span></span>
+                    <span>Status After: Unchanged, fully functional</span>
+                </div>
+            </div>
+
+            <h3>0.1 Create Backup</h3>
+            <pre><code><span class="comment"># Create timestamped backup</span>
+$timestamp = Get-Date -Format <span class="string">"yyyyMMdd_HHmmss"</span>
+$backupDir = <span class="string">"C:\Users\ptm\OneDrive\Documents\GitHub\ArchitectsCompanion\jac2024\app\com\allowancealley\backup_$timestamp"</span>
+
+<span class="comment"># Copy entire application</span>
+Copy-Item -Path <span class="string">"C:\Users\ptm\OneDrive\Documents\GitHub\ArchitectsCompanion\jac2024\app\com\allowancealley"</span> `
+          -Destination $backupDir -Recurse
+
+Write-Host <span class="string">"Backup created at: $backupDir"</span></code></pre>
+
+            <h3>0.2 Create Git Branch</h3>
+            <pre><code>cd C:\Users\ptm\OneDrive\Documents\GitHub\ArchitectsCompanion
+git checkout -b feature/stateless-api
+git add .
+git commit -m <span class="string">"Checkpoint: Before stateless API transition"</span></code></pre>
+
+            <h3>0.3 Document Current Behavior</h3>
+            <pre><code><span class="comment"># Start server</span>
+cd C:\Users\ptm\OneDrive\Documents\GitHub\ArchitectsCompanion\jac2024\app\com\allowancealley
+./bin/allPhases.bat
+
+<span class="comment"># Test endpoints (in another terminal)</span>
+curl http://localhost:8080/health
+curl http://localhost:8080/menu
+<span class="comment"># Login via browser and test all flows</span></code></pre>
+
+            <h3>0.4 Verification Checklist</h3>
+            <ul class="checklist">
+                <li>Backup directory created and contains all files</li>
+                <li>Git branch created</li>
+                <li>Server starts successfully</li>
+                <li>Health endpoint responds</li>
+                <li>Login flow works</li>
+                <li>All major features functional</li>
+            </ul>
+        </section>
+
+        <!-- Phase 1 -->
+        <section id="phase-1">
+            <div class="phase-header">
+                <h2>Phase 1: Add RequestContext Helper (Parallel Auth)</h2>
+                <div class="phase-meta">
+                    <span>Duration: 2-3 hours</span>
+                    <span>Risk Level: <span class="badge badge-low">Low</span></span>
+                    <span>Status After: Fully functional (no changes to existing code yet)</span>
+                </div>
+            </div>
+
+            <h3>1.1 Create RequestContext.script</h3>
+            <p>Create new file: <code>util/RequestContext.script</code></p>
+
+            <pre><code><span class="comment">//////////////////////////////////////////////////////////////////////////////
+// RequestContext.script
+// Stateless request context extraction from JWT tokens
+//
+// This class provides a bridge between session-based and JWT-based auth.
+// It tries JWT first, falls back to session for backward compatibility.
+//////////////////////////////////////////////////////////////////////////////</span>
+
+&lt;&amp; com.esarks.arm.scripts.Class
+   &lt;class name=<span class="string">"RequestContext"</span> visibility=<span class="string">"public"</span>&gt;
+     &lt;document&gt;Extracts user context from JWT or session&lt;/document&gt;
+   &lt;/class&gt;
+&amp;&gt;
+
+<span class="keyword">import</span> jakarta.servlet.http.HttpServletRequest;
+<span class="keyword">import</span> jakarta.servlet.http.HttpSession;
+<span class="keyword">import</span> java.time.LocalDate;
+
+<span class="comment">// Instance fields</span>
+<span class="keyword">private</span> String userId;
+<span class="keyword">private</span> String familyId;
+<span class="keyword">private</span> String familyName;
+<span class="keyword">private</span> String email;
+<span class="keyword">private</span> String role;
+<span class="keyword">private</span> String memberId;
+<span class="keyword">private</span> String childName;
+<span class="keyword">private</span> <span class="keyword">boolean</span> authenticated;
+<span class="keyword">private</span> String authMethod;  <span class="comment">// "jwt" or "session"</span>
+
+&lt;&amp; com.esarks.arm.scripts.Method
+   &lt;method name=<span class="string">"fromRequest"</span> visibility=<span class="string">"public"</span> static=<span class="string">"true"</span> return=<span class="string">"RequestContext"</span>&gt;
+     &lt;document&gt;Extract context from request (JWT first, then session)&lt;/document&gt;
+     &lt;parameter name=<span class="string">"request"</span> type=<span class="string">"HttpServletRequest"</span>/&gt;
+   &lt;/method&gt;
+&amp;&gt;
+
+  RequestContext ctx = <span class="keyword">new</span> RequestContext();
+
+  <span class="comment">// Try JWT first</span>
+  String authHeader = request.getHeader(<span class="string">"Authorization"</span>);
+  <span class="keyword">if</span> (authHeader != <span class="keyword">null</span> &amp;&amp; authHeader.startsWith(<span class="string">"Bearer "</span>)) {
+    <span class="keyword">try</span> {
+      String token = authHeader.substring(<span class="number">7</span>);
+      com.allowancealley.util.JWTUtil.JWTPayload payload =
+          com.allowancealley.util.JWTUtil.verify(token);
+
+      ctx.userId = payload.userId;
+      ctx.familyId = payload.familyId;
+      ctx.role = payload.role;
+      ctx.authenticated = <span class="keyword">true</span>;
+      ctx.authMethod = <span class="string">"jwt"</span>;
+
+      <span class="keyword">return</span> ctx;
+    } <span class="keyword">catch</span> (Exception e) {
+      System.out.println(<span class="string">"[RequestContext] JWT verification failed: "</span> + e.getMessage());
+    }
+  }
+
+  <span class="comment">// Fall back to session</span>
+  HttpSession session = request.getSession(<span class="keyword">false</span>);
+  <span class="keyword">if</span> (session != <span class="keyword">null</span> &amp;&amp; session.getAttribute(<span class="string">"userId"</span>) != <span class="keyword">null</span>) {
+    ctx.userId = (String) session.getAttribute(<span class="string">"userId"</span>);
+    ctx.familyId = (String) session.getAttribute(<span class="string">"familyId"</span>);
+    ctx.familyName = (String) session.getAttribute(<span class="string">"familyName"</span>);
+    ctx.email = (String) session.getAttribute(<span class="string">"email"</span>);
+    ctx.role = (String) session.getAttribute(<span class="string">"role"</span>);
+    ctx.memberId = (String) session.getAttribute(<span class="string">"memberId"</span>);
+    ctx.childName = (String) session.getAttribute(<span class="string">"childName"</span>);
+    ctx.authenticated = <span class="keyword">true</span>;
+    ctx.authMethod = <span class="string">"session"</span>;
+
+    <span class="keyword">return</span> ctx;
+  }
+
+  <span class="comment">// Not authenticated</span>
+  ctx.authenticated = <span class="keyword">false</span>;
+  <span class="keyword">return</span> ctx;
+
+&lt;&amp; com.esarks.arm.scripts.FinalReturnMethod &amp;&gt;</code></pre>
+
+            <h3>1.2 Compile and Test</h3>
+            <pre><code><span class="comment"># Compile the new file</span>
+cd C:\Users\ptm\OneDrive\Documents\GitHub\ArchitectsCompanion\jac2024\app\com\allowancealley
+./bin/phase3-compile-scripts.bat
+
+<span class="comment"># Verify compilation succeeded</span>
+dir ..\..\..\..\classes\com\allowancealley\util\RequestContext.class</code></pre>
+
+            <h3>1.3 Verification Checklist</h3>
+            <ul class="checklist">
+                <li>RequestContext.script created in util/</li>
+                <li>Compilation succeeds with no errors</li>
+                <li>RequestContext.class file exists</li>
+                <li>Existing application still works (no changes to router yet)</li>
+            </ul>
+        </section>
+
+        <!-- Phase 2 -->
+        <section id="phase-2">
+            <div class="phase-header">
+                <h2>Phase 2: Externalize All Secrets</h2>
+                <div class="phase-meta">
+                    <span>Duration: 1-2 hours</span>
+                    <span>Risk Level: <span class="badge badge-low">Low</span></span>
+                    <span>Status After: Fully functional, secrets now from environment</span>
+                </div>
+            </div>
+
+            <h3>2.1 Update JWTUtil.script</h3>
+            <p>Replace hardcoded secret with environment variable:</p>
+            <p><strong>File:</strong> <code>util/JWTUtil.script</code></p>
+
+            <h4>Change at line 43:</h4>
+            <pre><code><span class="comment">// OLD:</span>
+String secret = <span class="string">"your-256-bit-secret-key-change-in-production-min-32-chars"</span>;
+
+<span class="comment">// NEW:</span>
+String secret = System.getenv(<span class="string">"JWT_SECRET"</span>);
+<span class="keyword">if</span> (secret == <span class="keyword">null</span> || secret.isEmpty()) {
+  secret = <span class="string">"your-256-bit-secret-key-change-in-production-min-32-chars"</span>;
+  System.out.println(<span class="string">"[JWT] WARNING: Using default JWT secret. Set JWT_SECRET env var in production!"</span>);
+}</code></pre>
+
+            <h3>2.3 Create Environment File Template</h3>
+            <p>Create <code>.env.template</code> in the application root:</p>
+            <pre><code><span class="comment"># AllowanceAlley Environment Configuration
+# Copy this to .env and fill in values</span>
+
+<span class="comment"># JWT Configuration (REQUIRED for production)</span>
+JWT_SECRET=your-256-bit-secret-key-minimum-32-characters-long
+
+<span class="comment"># SMTP Configuration (optional - falls back to mock mode)</span>
+SMTP_HOST=smtp.gmail.com
+SMTP_USERNAME=your-email@gmail.com
+SMTP_PASSWORD=your-app-password
+SMTP_FROM_ADDRESS=your-email@gmail.com
+SMTP_FROM_NAME=AllowanceAlley
+SMTP_ENABLED=true
+
+<span class="comment"># Database (if externalizing Properties.xml)</span>
+DATABASE_URL=jdbc:postgresql://localhost:5432/allowancealley
+DB_USER=allowance_user
+DB_PASSWORD=secure_password
+
+<span class="comment"># Server</span>
+PORT=8080
+
+<span class="comment"># Storage (Phase 6)</span>
+S3_ENDPOINT=http://localhost:9000
+S3_ACCESS_KEY=minioadmin
+S3_SECRET_KEY=minioadmin
+S3_BUCKET=allowancealley-photos</code></pre>
+
+            <h3>2.5 Verification Checklist</h3>
+            <ul class="checklist">
+                <li>JWTUtil.script updated (both generate and verify methods)</li>
+                <li>Server starts with environment variables</li>
+                <li>Server starts without environment variables (uses defaults with warning)</li>
+                <li>Login still works</li>
+                <li>.env.template file created</li>
+            </ul>
+        </section>
+
+        <!-- Phase 3 -->
+        <section id="phase-3">
+            <div class="phase-header">
+                <h2>Phase 3: Remove Static Date State</h2>
+                <div class="phase-meta">
+                    <span>Duration: 2-3 hours</span>
+                    <span>Risk Level: <span class="badge badge-medium">Medium</span></span>
+                    <span>Status After: Fully functional, date handling per-request</span>
+                </div>
+            </div>
+
+            <h3>3.1 Strategy</h3>
+            <p>The current TestDateUtil uses static state that persists across all requests. We will:</p>
+            <ol>
+                <li>Keep TestDateUtil for backward compatibility during transition</li>
+                <li>Modify it to be request-scoped rather than process-scoped</li>
+                <li>Pass effectiveDate through request parameters/headers</li>
+            </ol>
+
+            <h3>3.2 Modify TestDateUtil</h3>
+            <p><strong>In AllowanceAlleyRouter.script, replace lines 92-185 with:</strong></p>
+
+            <pre><code><span class="comment">// ========================================================================
+// DATE UTILITY - Per-request date management
+// ========================================================================</span>
+
+<span class="keyword">class</span> <span class="function">DateUtil</span> {
+
+  <span class="keyword">public static</span> java.time.LocalDate <span class="function">getEffectiveDate</span>(
+      jakarta.servlet.http.HttpServletRequest request,
+      String familyId,
+      com.allowancealley.data.APP_SETTINGSCrud appSettingsCrud) {
+
+    <span class="comment">// 1. Check X-Effective-Date header (API clients)</span>
+    String headerDate = request.getHeader(<span class="string">"X-Effective-Date"</span>);
+    <span class="keyword">if</span> (headerDate != <span class="keyword">null</span> &amp;&amp; !headerDate.trim().isEmpty()) {
+      <span class="keyword">try</span> {
+        java.time.LocalDate parsed = java.time.LocalDate.parse(headerDate);
+        System.out.println(<span class="string">"[DATE] Using date from header: "</span> + parsed);
+        <span class="keyword">return</span> parsed;
+      } <span class="keyword">catch</span> (Exception e) {
+        System.out.println(<span class="string">"[DATE] Invalid header date format: "</span> + headerDate);
+      }
+    }
+
+    <span class="comment">// 2. Check query parameter</span>
+    String paramDate = request.getParameter(<span class="string">"effectiveDate"</span>);
+    <span class="keyword">if</span> (paramDate != <span class="keyword">null</span> &amp;&amp; !paramDate.trim().isEmpty()) {
+      <span class="keyword">try</span> {
+        java.time.LocalDate parsed = java.time.LocalDate.parse(paramDate);
+        <span class="keyword">return</span> parsed;
+      } <span class="keyword">catch</span> (Exception e) { }
+    }
+
+    <span class="comment">// 3. Check database for family-specific saved date</span>
+    <span class="comment">// ... (database lookup code)</span>
+
+    <span class="comment">// 4. Default to current system date</span>
+    <span class="keyword">return</span> java.time.LocalDate.now();
+  }
+}</code></pre>
+
+            <h3>3.5 Verification Checklist</h3>
+            <ul class="checklist">
+                <li>TestDateUtil replaced with DateUtil</li>
+                <li>TEST_DATE constant removed</li>
+                <li>Server compiles and starts</li>
+                <li>Login works and date is captured</li>
+                <li>Dashboard shows correct date</li>
+                <li>Date can be changed via request parameter</li>
+                <li>Date can be set via X-Effective-Date header</li>
+            </ul>
+        </section>
+
+        <!-- Phase 4 -->
+        <section id="phase-4">
+            <div class="phase-header">
+                <h2>Phase 4: Convert Endpoints to Dual-Mode (Session + JWT)</h2>
+                <div class="phase-meta">
+                    <span>Duration: 4-6 hours</span>
+                    <span>Risk Level: <span class="badge badge-medium">Medium</span></span>
+                    <span>Status After: Fully functional with both session AND JWT auth</span>
+                </div>
+            </div>
+
+            <h3>4.1 Strategy</h3>
+            <p>Instead of breaking existing session-based auth, we'll add JWT support alongside it. The RequestContext helper (Phase 1) already handles this - now we integrate it.</p>
+
+            <h3>4.4 Endpoints to Update</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Endpoint</th>
+                        <th>Line</th>
+                        <th>Role Check</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>/dashboard</td><td>1478</td><td>Any authenticated</td></tr>
+                    <tr><td>/change-date</td><td>1701</td><td>Any authenticated</td></tr>
+                    <tr><td>/chores</td><td>1784</td><td>Any authenticated</td></tr>
+                    <tr><td>/chore-form</td><td>1945</td><td>Parent only</td></tr>
+                    <tr><td>/chore-create</td><td>2032</td><td>Parent only</td></tr>
+                    <tr><td>/chore-edit/*</td><td>2111</td><td>Parent only</td></tr>
+                    <tr><td>/chore-update</td><td>2239</td><td>Parent only</td></tr>
+                    <tr><td>/chore-delete</td><td>2331</td><td>Parent only</td></tr>
+                    <tr><td>/assignments</td><td>2401</td><td>Any authenticated</td></tr>
+                    <tr><td>/assignment-form</td><td>2545</td><td>Parent only</td></tr>
+                    <tr><td>/assignment-create</td><td>2626</td><td>Parent only</td></tr>
+                    <tr><td>/assignment-complete</td><td>2701</td><td>Any authenticated</td></tr>
+                    <tr><td>/rewards</td><td>2821</td><td>Any authenticated</td></tr>
+                    <tr><td>/reward-create</td><td>2906</td><td>Parent only</td></tr>
+                    <tr><td>/child-dashboard</td><td>2966</td><td>Child only</td></tr>
+                    <tr><td>/child-chore-complete</td><td>3216</td><td>Child only</td></tr>
+                </tbody>
+            </table>
+
+            <h3>4.5 Verification Checklist</h3>
+            <ul class="checklist">
+                <li>AuthHelper class added</li>
+                <li>All endpoints updated to use RequestContext</li>
+                <li>Session-based login still works</li>
+                <li>API calls with JWT Authorization header work</li>
+                <li>Parent-only endpoints reject children</li>
+                <li>Child-only endpoints reject parents</li>
+                <li>Unauthenticated requests redirect to login (browser) or return 401 (API)</li>
+            </ul>
+        </section>
+
+        <!-- Phase 5 -->
+        <section id="phase-5">
+            <div class="phase-header">
+                <h2>Phase 5: Add Pure JSON API Endpoints</h2>
+                <div class="phase-meta">
+                    <span>Duration: 3-4 hours</span>
+                    <span>Risk Level: <span class="badge badge-low">Low</span></span>
+                    <span>Status After: Fully functional + new API endpoints</span>
+                </div>
+            </div>
+
+            <h3>5.3 Additional API Endpoints to Add</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Endpoint</th>
+                        <th>Method</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>/api/auth/register</td><td>POST</td><td>Register new family</td></tr>
+                    <tr><td>/api/auth/child-login</td><td>POST</td><td>Child PIN login</td></tr>
+                    <tr><td>/api/family</td><td>GET</td><td>Get family details</td></tr>
+                    <tr><td>/api/family/members</td><td>GET</td><td>Get family members</td></tr>
+                    <tr><td>/api/chores</td><td>POST</td><td>Create chore</td></tr>
+                    <tr><td>/api/chores/:id</td><td>PUT</td><td>Update chore</td></tr>
+                    <tr><td>/api/chores/:id</td><td>DELETE</td><td>Delete chore</td></tr>
+                    <tr><td>/api/assignments</td><td>GET</td><td>Get assignments</td></tr>
+                    <tr><td>/api/assignments</td><td>POST</td><td>Create assignment</td></tr>
+                    <tr><td>/api/assignments/:id/complete</td><td>POST</td><td>Mark complete</td></tr>
+                    <tr><td>/api/rewards</td><td>GET</td><td>Get rewards</td></tr>
+                    <tr><td>/api/rewards</td><td>POST</td><td>Create reward</td></tr>
+                    <tr><td>/api/redemptions</td><td>GET</td><td>Get redemptions</td></tr>
+                    <tr><td>/api/redemptions</td><td>POST</td><td>Create redemption</td></tr>
+                    <tr><td>/api/points/:memberId</td><td>GET</td><td>Get points balance</td></tr>
+                </tbody>
+            </table>
+
+            <h3>5.4 Test API Endpoints</h3>
+            <pre><code><span class="comment"># Test login</span>
+$body = @{email=<span class="string">"test@example.com"</span>; password=<span class="string">"password123"</span>} | ConvertTo-Json
+$response = Invoke-RestMethod -Uri <span class="string">"http://localhost:8080/api/auth/login"</span> -Method POST -Body $body -ContentType <span class="string">"application/json"</span>
+$token = $response.data.token
+
+<span class="comment"># Test chores with JWT</span>
+$headers = @{Authorization = <span class="string">"Bearer $token"</span>}
+Invoke-RestMethod -Uri <span class="string">"http://localhost:8080/api/chores"</span> -Headers $headers</code></pre>
+        </section>
+
+        <!-- Phase 6 -->
+        <section id="phase-6">
+            <div class="phase-header">
+                <h2>Phase 6: Replace Local File Storage with S3</h2>
+                <div class="phase-meta">
+                    <span>Duration: 4-6 hours</span>
+                    <span>Risk Level: <span class="badge badge-medium">Medium</span></span>
+                    <span>Status After: Fully functional, files in S3/MinIO</span>
+                </div>
+            </div>
+
+            <h3>6.4 Set Up MinIO for Development</h3>
+            <pre><code><span class="comment"># Using Docker</span>
+docker run -d --name minio `
+  -p 9000:9000 -p 9001:9001 `
+  -e MINIO_ROOT_USER=minioadmin `
+  -e MINIO_ROOT_PASSWORD=minioadmin `
+  minio/minio server /data --console-address <span class="string">":9001"</span>
+
+<span class="comment"># Create bucket via MinIO Console (http://localhost:9001)
+# Or via mc CLI:</span>
+mc alias set myminio http://localhost:9000 minioadmin minioadmin
+mc mb myminio/allowancealley-photos
+mc anonymous set download myminio/allowancealley-photos</code></pre>
+
+            <h3>6.6 Verification Checklist</h3>
+            <ul class="checklist">
+                <li>S3Client.script created and compiles</li>
+                <li>MinIO running locally</li>
+                <li>Bucket created and accessible</li>
+                <li>Photo upload works with STORAGE_TYPE=s3</li>
+                <li>Photo upload works with STORAGE_TYPE unset (local fallback)</li>
+                <li>Photos display correctly in child dashboard</li>
+            </ul>
+        </section>
+
+        <!-- Phase 7 -->
+        <section id="phase-7">
+            <div class="phase-header">
+                <h2>Phase 7: Remove Session Dependency</h2>
+                <div class="phase-meta">
+                    <span>Duration: 2-3 hours</span>
+                    <span>Risk Level: <span class="badge badge-medium">Medium</span></span>
+                    <span>Status After: Fully stateless API</span>
+                </div>
+            </div>
+
+            <h3>7.1 Strategy</h3>
+            <p>Now that all endpoints use RequestContext (which supports both JWT and session), we can:</p>
+            <ol>
+                <li>Remove <code>SESSIONS</code> flag from ServletContextHandler</li>
+                <li>Remove all <code>session.setAttribute()</code> calls</li>
+                <li>Update login to only return JWT (no session creation)</li>
+            </ol>
+
+            <h3>7.2 Remove SESSIONS Flag</h3>
+            <pre><code><span class="comment">// OLD:</span>
+org.eclipse.jetty.ee10.servlet.ServletContextHandler context =
+  <span class="keyword">new</span> org.eclipse.jetty.ee10.servlet.ServletContextHandler(
+    org.eclipse.jetty.ee10.servlet.ServletContextHandler.SESSIONS);
+
+<span class="comment">// NEW:</span>
+org.eclipse.jetty.ee10.servlet.ServletContextHandler context =
+  <span class="keyword">new</span> org.eclipse.jetty.ee10.servlet.ServletContextHandler(
+    org.eclipse.jetty.ee10.servlet.ServletContextHandler.NO_SESSIONS);</code></pre>
+
+            <h3>7.7 Verification Checklist</h3>
+            <ul class="checklist">
+                <li>Server starts with NO_SESSIONS</li>
+                <li>Login sets auth_token cookie</li>
+                <li>Protected pages work with cookie</li>
+                <li>API calls work with Authorization header</li>
+                <li>Logout clears cookie</li>
+                <li>No session-related errors in logs</li>
+            </ul>
+        </section>
+
+        <!-- Phase 8 -->
+        <section id="phase-8">
+            <div class="phase-header">
+                <h2>Phase 8: Docker Containerization</h2>
+                <div class="phase-meta">
+                    <span>Duration: 2-3 hours</span>
+                    <span>Risk Level: <span class="badge badge-low">Low</span></span>
+                    <span>Status After: Deployable as Docker container</span>
+                </div>
+            </div>
+
+            <h3>8.1 Create Dockerfile</h3>
+            <pre><code><span class="comment"># AllowanceAlley JAC Application
+# Multi-stage build for optimized image</span>
+
+FROM eclipse-temurin:24-jre-alpine
+
+<span class="comment"># Install dependencies</span>
+RUN apk add --no-cache bash curl ca-certificates tzdata
+
+<span class="comment"># Create non-root user</span>
+RUN addgroup -S jac -g 1000 &amp;&amp; adduser -S jac -u 1000 -G jac
+
+<span class="comment"># Set working directory</span>
+WORKDIR /opt/jac
+
+<span class="comment"># Copy JAC runtime (from jacBuild24)</span>
+COPY --chown=jac:jac ../../../../jacBuild24/lib ./lib
+COPY --chown=jac:jac ../../../../jacBuild24/bin ./bin
+COPY --chown=jac:jac ../../../../jacBuild24/phase1Classes ./phase1Classes
+
+<span class="comment"># Copy application classes</span>
+COPY --chown=jac:jac ../../../../classes ./classes
+
+<span class="comment"># Copy application scripts and config</span>
+COPY --chown=jac:jac . ./app/com/allowancealley
+
+<span class="comment"># Create directories for logs and data</span>
+RUN mkdir -p /opt/jac/logs /opt/jac/data &amp;&amp; chown -R jac:jac /opt/jac
+
+<span class="comment"># Switch to non-root user</span>
+USER jac
+
+<span class="comment"># Expose port</span>
+EXPOSE 8080
+
+<span class="comment"># Health check</span>
+HEALTHCHECK --interval=30s --timeout=5s --start-period=60s --retries=3 \
+  CMD curl -f http://localhost:8080/health || exit 1
+
+<span class="comment"># Environment variables</span>
+ENV JAVA_HOME=/opt/jac/jdk-24 \
+    JAC_HOME=/opt/jac \
+    PORT=8080 \
+    TZ=America/New_York
+
+<span class="comment"># Copy and set entrypoint</span>
+COPY --chown=jac:jac docker-entrypoint.sh ./
+RUN chmod +x docker-entrypoint.sh
+
+ENTRYPOINT [<span class="string">"./docker-entrypoint.sh"</span>]
+CMD [<span class="string">"app/com/allowancealley/server/AllowanceAlleyRouter.jrun"</span>]</code></pre>
+
+            <h3>8.5 Build and Run</h3>
+            <pre><code><span class="comment"># Build image</span>
+cd C:\Users\ptm\OneDrive\Documents\GitHub\ArchitectsCompanion\jac2024\app\com\allowancealley
+docker-compose build
+
+<span class="comment"># Start all services</span>
+docker-compose up -d
+
+<span class="comment"># View logs</span>
+docker-compose logs -f api
+
+<span class="comment"># Test</span>
+curl http://localhost:8080/health</code></pre>
+
+            <h3>8.6 Verification Checklist</h3>
+            <ul class="checklist">
+                <li>Docker image builds successfully</li>
+                <li>All three containers start (api, postgres, minio)</li>
+                <li>Health endpoint responds</li>
+                <li>Login works</li>
+                <li>Photo upload works (stored in MinIO)</li>
+                <li>Application scales (docker-compose up --scale api=3)</li>
+            </ul>
+        </section>
+
+        <!-- Phase 9 -->
+        <section id="phase-9">
+            <div class="phase-header">
+                <h2>Phase 9: Production Hardening</h2>
+                <div class="phase-meta">
+                    <span>Duration: 1-2 days</span>
+                    <span>Risk Level: <span class="badge badge-low">Low</span></span>
+                    <span>Status After: Production-ready</span>
+                </div>
+            </div>
+
+            <h3>9.1 Security Checklist</h3>
+            <ul class="checklist">
+                <li>All secrets from environment variables</li>
+                <li>JWT secret is 256-bit random</li>
+                <li>HTTPS enabled (via reverse proxy)</li>
+                <li>HTTP-only, Secure cookies</li>
+                <li>CORS configured appropriately</li>
+                <li>Rate limiting on auth endpoints</li>
+                <li>Input validation on all endpoints</li>
+                <li>SQL injection prevention (parameterized queries)</li>
+                <li>XSS prevention (HTML escaping)</li>
+            </ul>
+
+            <h3>9.4 Kubernetes Deployment (Optional)</h3>
+            <p>See <code>app/com/esarks/examples/deployment/jetty_docker_k8s/k8s/</code> for complete manifests:</p>
+            <ul>
+                <li>namespace.yaml</li>
+                <li>deployment.yaml</li>
+                <li>service.yaml</li>
+                <li>configmap.yaml</li>
+                <li>secret.yaml</li>
+                <li>hpa.yaml (horizontal pod autoscaler)</li>
+                <li>ingress.yaml</li>
+            </ul>
+
+            <h3>9.5 Monitoring</h3>
+            <ul>
+                <li>Add <code>/metrics</code> endpoint for Prometheus</li>
+                <li>Configure Grafana dashboards</li>
+                <li>Set up alerts for error rates</li>
+            </ul>
+        </section>
+
+        <!-- Rollback -->
+        <section id="rollback">
+            <h2>Rollback Procedures</h2>
+
+            <h3>Phase 1-5 Rollback</h3>
+            <p>These phases are additive and don't break existing functionality:</p>
+            <pre><code>git checkout master -- app/com/allowancealley/
+./bin/allPhases.bat</code></pre>
+
+            <h3>Phase 6 Rollback (S3 Storage)</h3>
+            <pre><code><span class="comment"># Set storage back to local</span>
+$env:STORAGE_TYPE = <span class="string">"local"</span>
+<span class="comment"># Or remove the environment variable</span></code></pre>
+
+            <h3>Phase 7 Rollback (Sessions)</h3>
+            <p>Revert to SESSIONS mode:</p>
+            <pre><code><span class="comment">// Change NO_SESSIONS back to SESSIONS</span>
+<span class="keyword">new</span> ServletContextHandler(ServletContextHandler.SESSIONS);</code></pre>
+
+            <h3>Full Rollback</h3>
+            <pre><code><span class="comment"># Restore from backup</span>
+$backupDir = <span class="string">"C:\...\backup_YYYYMMDD_HHMMSS"</span>
+Remove-Item -Recurse -Force <span class="string">"C:\...\allowancealley"</span>
+Copy-Item -Recurse $backupDir <span class="string">"C:\...\allowancealley"</span>
+
+<span class="comment"># Or use git</span>
+git checkout feature/stateless-api~10  <span class="comment"># Go back 10 commits</span></code></pre>
+        </section>
+
+        <!-- Testing -->
+        <section id="testing">
+            <h2>Testing Checklist</h2>
+
+            <h3>After Each Phase</h3>
+            <ul class="checklist">
+                <li>Server compiles without errors</li>
+                <li>Server starts successfully</li>
+                <li>Health endpoint returns OK</li>
+                <li>Parent login works</li>
+                <li>Child login works</li>
+                <li>Dashboard loads</li>
+                <li>Chores list displays</li>
+                <li>Create chore works</li>
+                <li>Assign chore works</li>
+                <li>Complete chore works (with photo)</li>
+                <li>Rewards display</li>
+                <li>Points balance correct</li>
+            </ul>
+
+            <h3>API Testing (Phases 5+)</h3>
+            <pre><code><span class="comment"># Login and get token</span>
+$login = Invoke-RestMethod -Uri <span class="string">"http://localhost:8080/api/auth/login"</span> `
+  -Method POST -ContentType <span class="string">"application/json"</span> `
+  -Body <span class="string">'{"email":"test@example.com","password":"password"}'</span>
+$token = $login.data.token
+
+<span class="comment"># Test authenticated endpoint</span>
+$headers = @{Authorization = <span class="string">"Bearer $token"</span>}
+Invoke-RestMethod -Uri <span class="string">"http://localhost:8080/api/chores"</span> -Headers $headers
+
+<span class="comment"># Test with effective date</span>
+Invoke-RestMethod -Uri <span class="string">"http://localhost:8080/api/chores"</span> -Headers @{
+  Authorization = <span class="string">"Bearer $token"</span>
+  <span class="string">"X-Effective-Date"</span> = <span class="string">"2025-01-15"</span>
+}</code></pre>
+
+            <h3>Load Testing</h3>
+            <pre><code><span class="comment"># Using Apache Bench</span>
+ab -n 1000 -c 10 -H <span class="string">"Authorization: Bearer $TOKEN"</span> http://localhost:8080/api/chores
+
+<span class="comment"># Using wrk</span>
+wrk -t4 -c100 -d30s -H <span class="string">"Authorization: Bearer $TOKEN"</span> http://localhost:8080/api/chores</code></pre>
+        </section>
+
+        <!-- Appendix -->
+        <section id="appendix">
+            <h2>Appendix: Code Templates</h2>
+
+            <h3>A.1 Standard JSON Response</h3>
+            <pre><code><span class="comment">// Success</span>
+response.setStatus(<span class="number">200</span>);
+response.setContentType(<span class="string">"application/json"</span>);
+response.getWriter().write(String.format(
+  <span class="string">"{\"success\":true,\"data\":%s,\"timestamp\":\"%s\"}"</span>,
+  dataJson,
+  java.time.Instant.now().toString()
+));
+
+<span class="comment">// Error</span>
+response.setStatus(errorCode);
+response.setContentType(<span class="string">"application/json"</span>);
+response.getWriter().write(String.format(
+  <span class="string">"{\"success\":false,\"error\":{\"code\":\"%s\",\"message\":\"%s\"},\"timestamp\":\"%s\"}"</span>,
+  errorCode,
+  escapeJson(errorMessage),
+  java.time.Instant.now().toString()
+));</code></pre>
+
+            <h3>A.2 Protected Endpoint Template</h3>
+            <pre><code><span class="keyword">protected void</span> <span class="function">doGet</span>(jakarta.servlet.http.HttpServletRequest request,
+                    jakarta.servlet.http.HttpServletResponse response)
+        <span class="keyword">throws</span> jakarta.servlet.ServletException, java.io.IOException {
+
+  response.setContentType(<span class="string">"application/json"</span>);
+
+  <span class="comment">// Authenticate</span>
+  com.allowancealley.util.RequestContext ctx = AuthHelper.requireAuth(request, response);
+  <span class="keyword">if</span> (ctx == <span class="keyword">null</span>) <span class="keyword">return</span>;
+
+  <span class="comment">// Get effective date</span>
+  java.time.LocalDate effectiveDate = DateUtil.getEffectiveDate(request, ctx.getFamilyId(), appSettingsCrud);
+
+  <span class="keyword">try</span> {
+    String familyId = ctx.getFamilyId();
+
+    <span class="comment">// Your business logic here</span>
+
+    response.setStatus(<span class="number">200</span>);
+    response.getWriter().write(<span class="string">"{\"success\":true,\"data\":{}}"</span>);
+
+  } <span class="keyword">catch</span> (Exception e) {
+    System.err.println(<span class="string">"[ENDPOINT] Error: "</span> + e.getMessage());
+    response.setStatus(<span class="number">500</span>);
+    response.getWriter().write(<span class="string">"{\"success\":false,\"error\":{\"code\":\"SERVER_ERROR\",\"message\":\""</span> + escapeJson(e.getMessage()) + <span class="string">"\"}}"</span>);
+  }
+}</code></pre>
+
+            <h3>A.3 Parent-Only Endpoint Template</h3>
+            <pre><code><span class="comment">// Use requireParent instead of requireAuth</span>
+com.allowancealley.util.RequestContext ctx = AuthHelper.requireParent(request, response);
+<span class="keyword">if</span> (ctx == <span class="keyword">null</span>) <span class="keyword">return</span>;  <span class="comment">// Already sent 401 or 403</span></code></pre>
+        </section>
+
+        <!-- Document History -->
+        <section>
+            <h2>Document History</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Version</th>
+                        <th>Date</th>
+                        <th>Author</th>
+                        <th>Changes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1.0</td>
+                        <td>2025-12-05</td>
+                        <td>Claude</td>
+                        <td>Initial document</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Related Documents -->
+        <section>
+            <h2>Related Documents</h2>
+            <ul>
+                <li><a href="AllowanceAlley.html">AllowanceAlley.md</a> - Application specification</li>
+                <li><a href="Jetty-Docker-Kubernetes.html">Jetty-Docker-Kubernetes.md</a> - Container deployment guide</li>
+                <li><a href="NEWGEN.html">NEWGEN.md</a> - JAC modernization roadmap</li>
+                <li><a href="Roadmap.html">Roadmap.md</a> - 12-month implementation plan</li>
+            </ul>
+        </section>
+    </div>
+
+    <footer>
+        <p>AllowanceAlley: Transition to Stateless API Architecture</p>
+        <p>Version 1.0 | Last Updated: 2025-12-05</p>
+        <p><a href="TransitionToStateless.md">View Markdown Source</a></p>
+    </footer>
+</body>
+</html>

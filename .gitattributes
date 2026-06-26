@@ -1,0 +1,15 @@
+# Normalize line endings so Git stops warning about LF/CRLF on commit.
+# Text files are stored with LF in the repo; checkout uses the platform default.
+* text=auto
+
+# Markdown is the wiki's primary format.
+*.md text
+
+# Common binary assets — never normalize or diff as text.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.svg binary
+*.pdf binary
+*.zip binary

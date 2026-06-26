@@ -1,0 +1,185 @@
+﻿{
+    "baseUrl":  "https://claimsprocessing-api-jlf45pqlma-uc.a.run.app",
+    "deployedVersion":  "3.1.448+build.811.b7d5e0629",
+    "practiceId":  "e90d1e8f-49b6-4a4a-9220-99931bee31e2",
+    "email":  "aivalidate_4f88c68d@test.claimsprocessing.com",
+    "total":  29,
+    "passed":  29,
+    "failed":  0,
+    "results":  [
+                    {
+                        "aspect":  "flag.LLM_REASONER_ENABLED.enable",
+                        "passed":  true,
+                        "detail":  "PUT 200",
+                        "evidence":  null
+                    },
+                    {
+                        "aspect":  "flag.APPEAL_DRAFTER_ENABLED.enable",
+                        "passed":  true,
+                        "detail":  "PUT 200",
+                        "evidence":  null
+                    },
+                    {
+                        "aspect":  "flag.RISK_SCORING_ENABLED.enable",
+                        "passed":  true,
+                        "detail":  "PUT 200",
+                        "evidence":  null
+                    },
+                    {
+                        "aspect":  "flag.COPILOT_ENABLED.enable",
+                        "passed":  true,
+                        "detail":  "PUT 200",
+                        "evidence":  null
+                    },
+                    {
+                        "aspect":  "flag.CODING_ASSIST_ENABLED.enable",
+                        "passed":  true,
+                        "detail":  "PUT 200",
+                        "evidence":  null
+                    },
+                    {
+                        "aspect":  "flag.SELF_TUNING_RULES_ENABLED.enable",
+                        "passed":  true,
+                        "detail":  "PUT 200",
+                        "evidence":  null
+                    },
+                    {
+                        "aspect":  "flag.LLM_REASONER_MOCK_ENABLED.enable",
+                        "passed":  true,
+                        "detail":  "PUT 200",
+                        "evidence":  null
+                    },
+                    {
+                        "aspect":  "flag.APPEAL_DRAFTER_MOCK_ENABLED.enable",
+                        "passed":  true,
+                        "detail":  "PUT 200",
+                        "evidence":  null
+                    },
+                    {
+                        "aspect":  "flag.COPILOT_MOCK_ENABLED.enable",
+                        "passed":  true,
+                        "detail":  "PUT 200",
+                        "evidence":  null
+                    },
+                    {
+                        "aspect":  "flag.CODING_ASSIST_MOCK_ENABLED.enable",
+                        "passed":  true,
+                        "detail":  "PUT 200",
+                        "evidence":  null
+                    },
+                    {
+                        "aspect":  "flag.RISK_SCORING_MOCK_ENABLED.enable",
+                        "passed":  true,
+                        "detail":  "PUT 200",
+                        "evidence":  null
+                    },
+                    {
+                        "aspect":  "flag.LLM_REASONER_ENABLED.effective",
+                        "passed":  true,
+                        "detail":  "effectiveEnabled=True rowFound=True",
+                        "evidence":  null
+                    },
+                    {
+                        "aspect":  "flag.APPEAL_DRAFTER_ENABLED.effective",
+                        "passed":  true,
+                        "detail":  "effectiveEnabled=True rowFound=True",
+                        "evidence":  null
+                    },
+                    {
+                        "aspect":  "flag.RISK_SCORING_ENABLED.effective",
+                        "passed":  true,
+                        "detail":  "effectiveEnabled=True rowFound=True",
+                        "evidence":  null
+                    },
+                    {
+                        "aspect":  "flag.COPILOT_ENABLED.effective",
+                        "passed":  true,
+                        "detail":  "effectiveEnabled=True rowFound=True",
+                        "evidence":  null
+                    },
+                    {
+                        "aspect":  "flag.CODING_ASSIST_ENABLED.effective",
+                        "passed":  true,
+                        "detail":  "effectiveEnabled=True rowFound=True",
+                        "evidence":  null
+                    },
+                    {
+                        "aspect":  "flag.SELF_TUNING_RULES_ENABLED.effective",
+                        "passed":  true,
+                        "detail":  "effectiveEnabled=True rowFound=True",
+                        "evidence":  null
+                    },
+                    {
+                        "aspect":  "endpoint.denial-reasoner.responds",
+                        "passed":  true,
+                        "detail":  "status=200",
+                        "evidence":  null
+                    },
+                    {
+                        "aspect":  "endpoint.denial-reasoner.shape",
+                        "passed":  true,
+                        "detail":  "rootCause-key=True recommendedAction-key=True",
+                        "evidence":  null
+                    },
+                    {
+                        "aspect":  "endpoint.appeal-drafter.responds",
+                        "passed":  true,
+                        "detail":  "status=200",
+                        "evidence":  null
+                    },
+                    {
+                        "aspect":  "endpoint.appeal-drafter.shape",
+                        "passed":  true,
+                        "detail":  "letter/appeal/content key present: True",
+                        "evidence":  null
+                    },
+                    {
+                        "aspect":  "endpoint.risk-score.responds",
+                        "passed":  true,
+                        "detail":  "status=200",
+                        "evidence":  null
+                    },
+                    {
+                        "aspect":  "endpoint.risk-score.shape",
+                        "passed":  true,
+                        "detail":  "score/risk key present: True",
+                        "evidence":  null
+                    },
+                    {
+                        "aspect":  "endpoint.copilot-chat.responds",
+                        "passed":  true,
+                        "detail":  "status=200",
+                        "evidence":  null
+                    },
+                    {
+                        "aspect":  "endpoint.copilot-chat.shape",
+                        "passed":  true,
+                        "detail":  "response/reply/session key present: True",
+                        "evidence":  null
+                    },
+                    {
+                        "aspect":  "endpoint.coding-suggest.responds",
+                        "passed":  true,
+                        "detail":  "status=200",
+                        "evidence":  null
+                    },
+                    {
+                        "aspect":  "endpoint.coding-suggest.shape",
+                        "passed":  true,
+                        "detail":  "cpt/icd/suggestion key present: True",
+                        "evidence":  null
+                    },
+                    {
+                        "aspect":  "endpoint.rule-candidates.responds",
+                        "passed":  true,
+                        "detail":  "status=200",
+                        "evidence":  null
+                    },
+                    {
+                        "aspect":  "endpoint.rule-candidates.shape",
+                        "passed":  true,
+                        "detail":  "candidate/rule/pending key present: True",
+                        "evidence":  null
+                    }
+                ]
+}
