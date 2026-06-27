@@ -1,11 +1,91 @@
 # PracticeForceOne — Architecture Assessment
 
-**Date:** 2026-06-22 (truth-pass review 2026-06-23)
+**Date:** 2026-06-22 (baseline) · **Re-graded:** 2026-06-27 (post-MR7 hardening + MR8 in flight) · truth-pass 2026-06-23
 **Subject:** PracticeForceOne / ClaimsProcessing (`claimsprocessing-api`) — a JAC monolith RCM/EHR platform on Google Cloud Run
 **Perspective:** A senior developer newly assigned to own and maintain this application
 **Method:** Evidence-based audit across five dimensions (structure, JAC compliance, maintainability, production readiness, sustainability), grounded in file/line evidence, counts, git history, and the deploy pipeline. Read-only; nothing was changed to produce this report.
 
 ---
+
+# 🔄 Re-Grade — 2026-06-27 (post-MR7 hardening · MR8 in flight)
+
+*This re-grade refreshes the five dimension grades against HEAD as of 2026-06-27 (**live build 1603**, `3.1.448+build.1603.3ad4f8f03`, `db:"healthy"` — the DB probe the original recommended is now live; provenance shows `gitDirty:true`). It folds in the MR7 hardening that has shipped since the 2026-06-22 baseline and the MR8 competitive-gap program now executing (AgentMR81 + AgentMR82). Evidence comes from two fresh code-measurement passes (numbers cited inline) plus live `/api/health`. The detailed 2026-06-22 write-ups are retained below as **Appendix A**.*
+
+## Updated Scorecard
+
+| # | Dimension | 06-22 | **06-27** | Move | One-line verdict |
+|---|-----------|:-----:|:---------:|:----:|------------------|
+| 1 | **Structure & Modularity** | C+ | **C+** | → | Committed tree cleaned (`.authbak` gone; `.bak`/`.new`/`node_modules` now gitignored), but 1.55 GB dead build trees, the hand-maintained router, the 22.5K-line god-file, and the copy-paste front-end all remain |
+| 2 | **JAC Compliance** | B− | **B** | ↑ | Honesty is now *structural*: STRICT roll-back+sanitize at the `JacHttp` write choke point, unchecked writes 73%→**46.5%** behind a locked ratchet, `RequestAuth` on 145 modules |
+| 3 | **Maintainability** | C+ | **B−** | ↑ | The tribal-knowledge landmines are now a committed ops runbook; STRICT makes write-failures loud; onboarding guide current — but fail-loud build + single entry point still open |
+| 4 | **Production Readiness** | C+ | **B−** | ↑ | CORS allowlist (91% migrated), central SQL-leak sanitization, live DB health probe, and the **staging/prod env-split** all shipped; RBAC still default-OFF and every external integration is still mocked |
+| 5 | **Sustainability** | C− | **C** | ↑ | Ops runbook + honesty-at-toolchain + ratchet culture + two museum JARs dropped; the single-author bespoke compiler, Xerces/mysql-5.1, and 1.55 GB dead trees keep it the weakest axis |
+| | **OVERALL** | **C+** | **B−** | ↑ | Materially hardened — Phase-0 safety is largely closed; remaining risk = RBAC completion, the bus-factor toolchain, and the **mocked→real integration gap** (now the MR8 program) |
+
+## What moved the needle since 2026-06-22 (MR7 shipped)
+
+Verified against the current tree:
+
+- **Data honesty is now intrinsic, not aspirational.** The `JacHttp` write choke point (STRICT) rolls back a failed write and throws a **sanitized** `JacDataException` ("no SQL text, no bound values"); `errorFilter()` translates it to a typed JSON response. Unchecked generated-CRUD writes dropped from **232/319 (73%)** to **159/342 (46.5%)** behind a *locked baseline* ratchet (`bin/check-write-reply-ratchet.ps1` + `write-reply-baseline.json`). → closes most of risk #2.
+- **CORS locked down.** Hardcoded `Access-Control-Allow-Origin: "*"` literals fell from **~106 → 9**; `util/CorsHelper` + `ALLOWED_ORIGINS` allowlist is the path (env-driven, behavior-preserving fallback). → closes risk #3.
+- **SQL-leak sanitization is now central**, not per-site — the prior "durable fix" recommendation. Sanitization lives at the `JacHttp` choke point; `JsonHelper.error` is used by **173** modules. → closes risk #2's leak tail.
+- **`/api/health` probes the DB for real** (`SELECT 1`, 5 s timeout, typed `db` field) — confirmed live (`db:"healthy"`). → risk #5 (old) **resolved**.
+- **Staging/prod env-split is live (M7-10).** `StagingRoutes` now 403s every destructive staging endpoint unless `JAC_ENV` is dev/staging; `PORTAL_TEST_MODE` is default-OFF and domain-scoped. This was the **named prerequisite for MR8 Wave 1** (real billing/payment credentials) — now satisfied.
+- **Audit durability improved** — an `AsyncAuditQueue` (background worker + backoff retry) now buffers audit writes; side-writes carry an explicit `reply-unchecked: best-effort` marker. (Full per-write `getError()` checking on audit itself is still pending — see below.)
+- **Bus-factor #1 risk partially mitigated** — the operational landmines were promoted from agent-memory into a committed ops runbook (M7-71); the onboarding guide and README/DocumentationIndex were de-staled (M7-60/M7-80).
+- **Tree hygiene** — the 5.2 MB `ClaimsProcessingRouter.script.authbak` orphan is gone; `*.bak`/`*.new`/`node_modules` are now gitignored (0 committed, was 345/318); Axis 1.x and Oracle ojdbc14 were removed from the classpath.
+
+## Per-dimension delta (current evidence + what still holds the grade down)
+
+**1 · Structure & Modularity — C+ (steady).** *Better:* committed tree is cleaner (authbak gone; regen byproducts + node_modules gitignored). *Unchanged / still blocking B:* `jacBuild8` (427 MB) + `jacBuild13` (371 MB) + `jacBuild23` (755 MB) = **~1.55 GB dead trees still checked in**, and `jacBuild24` still bundles **3 JDKs**; the router is still hand-maintained (**2,565 lines**, +42); `CopilotOrchestrator.script` is still **22,475 lines**; the front-end is still **44 files** each defining their own `fetch` with **no shared `api.js`**. The structural backlog (M7-77 generate-the-router, M7-78 evict dead trees, god-file split, shared FE) is the path to B.
+
+**2 · JAC Compliance — B (↑ from B−).** *Better:* the honesty problem is now handled at a structural choke point (not just an env var); `RequestAuth` unifies auth/tenancy on **145** modules (was per-endpoint paste-drift); a `JAC-ApprovedRawSQL.md` + `// raw-sql-exception:` convention exists. *Still blocking B+/A:* raw-SQL drift is still **126/243 modules (51.9%)** / ~2,297 `prepareStatement` sites, and only **5** sites carry the exception marker (convention exists, adoption is early); unchecked writes are still **46.5%**. Driving the marker adoption + the unchecked count toward zero (the active JAC9 program + ratchet) earns A.
+
+**3 · Maintainability — B− (↑ from C+).** *Better:* the #1 newcomer hazard — *silence* — is partly retired: STRICT now fails write errors loud, and the operational landmines are a committed runbook instead of tribal knowledge. *Still blocking B/B+:* the **fail-loud build** (silent skip / BOM / exit-0) and a **single `build.ps1` entry point** are not yet done; the copy-paste front-end and the generation-indirection tax remain.
+
+**4 · Production Readiness — B− (↑ from C+).** *Better:* four Phase-0 items shipped — CORS allowlist, central error sanitization, live DB health probe, and the env-split that gates staging tools out of prod; the deploy pipeline remains the strongest part of the system. *Still blocking B/B+:* **RBAC is still default-OFF and only 41/243 modules (16.9%) enforce a permission check** (authn universal, authz partial); audit writes aren't yet fully reply-checked; and — the big one for a billing platform — **every external integration is still [MOCK]** (no live clearinghouse / eRx / labs / payments), so the revenue path is not yet *real*, and scale is unproven (single clinic). These are exactly the MR8 targets.
+
+**5 · Sustainability — C (↑ from C−).** *Better:* the bus-factor #1 risk is partially mitigated (runbook); honesty is retired at the toolchain; ratchet culture matured (write-reply baseline locked + B7 test ratchet); Axis + ojdbc14 dropped. *Still blocking B:* the bespoke compiler is still **single-author (43/43 commits, one author)** with **no design doc** and golden-fixtures-only testing; **Xerces 2.9.0 + mysql-connector 5.1.7** are still vendored; **1.55 GB dead trees** still present; JDK-past-24 still unplanned.
+
+## MR8 and the grade trajectory
+
+MR8 is the **competitive gap-closure program** ([MR8 Table](<PracticeForceOneMR8Table.md>), derived from the [ECW deep dive](<PracticeForceOneECWDeepDive.md>)), now executing under AgentMR81 + AgentMR82. It is mostly a **maturation** effort — almost every pick already has a built seam — and it maps directly onto the two dimensions still sitting at B−/C:
+
+| MR8 wave | Targets which assessment gap | Lifts dimension |
+|---|---|---|
+| **W1 Revenue Activation** (M8-1/2/3/4 real clearinghouse + eligibility + ERA, then live AI denial loop) | Closes the **mocked→real integration gap** — turns the RCM engine into real recovered revenue | **Prod Readiness 4** |
+| **W2 Customer Proof** (M8-10 multi-provider at volume, M8-11 = M7-14 load hardening) | Retires the **unproven-at-scale / single-clinic** risk | **Prod Readiness 4 · Structure 1 (load patterns)** |
+| **W3 Buyer Checklist** (M8-20 ONC cert path, **M8-21 RBAC-on**, M8-22 field encryption, **M8-23 durable audit** = M7-72, M8-24 USCDI) | Closes **RBAC default-OFF**, **audit reply-check tail**, encryption, certification | **Prod Readiness 4** |
+| **W4 Clinical & Engagement** (eRx/labs/imaging, reminders, self-scheduling; M8-54 drug-safety seam already shipped flag-OFF) | Feature breadth — minor architecture impact | — |
+
+**Important for grading honesty:** most of MR8 is **in-progress or gated** (vendor contracts for W1, founder sign-offs for M8-21/M8-22, a drill window for M8-12). So MR8 raises the **trajectory**, not yet the **grades** — the grades above reflect what is *shipped and verifiable today*. When W1 lands (real billing) and W3's M8-21/M8-23 land (RBAC-on + durable audit), **Production Readiness should reach B+/A−** and **Overall B/B+**; closing the toolchain design-doc + dead-tree eviction + JAR purge would lift **Sustainability to B** and **Structure to B−/B**.
+
+## Updated cross-cutting risk table (2026-06-27)
+
+| # | Risk | 06-22 | **Now** | Status |
+|---|------|:-----:|:-------:|--------|
+| 1 | Bus factor of one + bespoke toolchain | Critical | **High** | ↓ Mitigated by the committed ops runbook; toolchain design-doc + 2nd-operator drill still open (MR8 M8-13) |
+| 2 | Data-honesty tail (unchecked writes, SQL leaks) | High | **Medium** | ↓ STRICT choke point live, leaks centrally sanitized, unchecked 73%→46.5% behind a ratchet; tail remains |
+| 3 | Wildcard CORS on token-auth PHI | High | **Low** | ✅ ~106→9 literals; `CorsHelper` + `ALLOWED_ORIGINS` allowlist |
+| 4 | Silently-droppable audit trail | High | **Medium** | ↓ `AsyncAuditQueue` durability added; audit writes not yet fully reply-checked (MR8 M8-23 / MR7 M7-72) |
+| 5 | Partial RBAC (authn ≠ authz) | Medium | **Medium-High** | → Still default-OFF, 16.9% of modules gated; **the top remaining prod-readiness gap** (MR8 M8-21) |
+| 6 | **Mocked external integrations** (no real revenue path) | *(implicit)* | **High** | ⬆ Surfaced explicitly: billing/eRx/labs/payments all [MOCK]; **MR8 Wave 1** is the fix |
+| 7 | Unproven at scale (single clinic) | *(implicit)* | **High** | ⬆ MR8 Wave 2 (M8-10) is the fix |
+| 8 | JAR museum + JDK-24 pin + 1.55 GB dead trees | Medium | **Medium** | → Axis/ojdbc14 dropped; Xerces/mysql-5.1 + dead trees + 3 JDKs remain |
+| 9 | Blind `/api/health` | Medium | **Resolved** | ✅ DB probe live |
+| 10 | Silent build failures (skip/BOM/exit-0) | Medium | **Medium** | → STRICT made *write* failures loud; *build* fail-loud still open |
+
+## Verdict (2026-06-27)
+
+The platform has moved from **"C+ — conditionally production-ready while its author is present"** to **"B− — materially hardened, with the dangerous Phase-0 defects largely closed."** The data layer no longer lies, PHI no longer leaks through CORS or error bodies, health is observable, and destructive staging tools can no longer run in prod. The operational knowledge that lived in one head is now in the repo.
+
+What keeps it at B− rather than B is now a *shorter, sharper* list: **finish RBAC**, **make the revenue path real** (the mocked→live integration gap), **prove it at scale**, and **de-risk the single-author toolchain** — and those four are precisely what MR8 (Waves 1–3) is built to close. This remains a codebase on a clearly upward trajectory; the next re-grade should be run when MR8 Wave 1 (real billing) and the M8-21/M8-23 security items land.
+
+---
+
+# Appendix A — Baseline Assessment (2026-06-22)
+
+*The detailed evidence and per-dimension write-ups below are the original 2026-06-22 audit, retained as the evidence companion. The 2026-06-27 re-grade above supersedes the grades; the dated inline updates within these sections remain accurate.*
 
 > ## ✅ Moved to MR7 (2026-06-22)
 > The **actionable items** in this assessment have been folded into the live backlog: the net-new items as **[MR7 Table](<PracticeForceOneMR7Table.md>) §7, rows M7-70…M7-82**, and the rest cross-referenced into existing MR7 rows (M7-2 / M7-11 / M7-13 / M7-17 / M7-64 / …). This document is **retained as the evidence + grading companion** (scorecard, per-dimension write-ups, verdict); to-do tracking now lives in MR7.
