@@ -53,7 +53,7 @@ Each is just a `component_key` in the master table; the client shows it only if 
 
 | Phase | Deliverable | Risk |
 |---|---|---|
-| **1 — Schema + seed** | The 4 tables. Seed: feature permissions (from today's `PermissionHelper` keys), system-default roles + their feature-permission bundles (from the matrix page), and the **master ApplicationRBAC registry** populated with the known components (calendar, each dashboard widget, each kanban lane/card, menu items). Enforcement flag-OFF. | low |
+| **1 — Schema + seed** ✅ **DONE (`b31438c89`)** | The 4 tables + idempotent seed, wired into startup, enforcement flag-OFF. **Exactly what it created is in Appendix A below.** | low |
 | **2 — Table-driven backend + endpoint** | `PermissionHelper` reads `rbac_role_permissions` (cached, like `AiFlagCache`; matrix as fallback). `GET /api/me/permissions`. A resolver: *does this user satisfy component X?* | low |
 | **3 — UI gating (menus + dashboard widgets + kanban cards/lanes + calendar)** | Each surface reads the master ApplicationRBAC registry + the user's permissions and hides what isn't covered (behind an `RBAC_UI_GATING` flag). | medium — the bulk; touches dashboard + kanban + nav |
 | **4 — Admin config IN THE APP** | Screens to: create/edit **roles**, set **role→feature-permission** bundles, and edit the **master ApplicationRBAC** component→permission tags. This is the "managed in the app" core of D3. | medium |
@@ -70,11 +70,49 @@ MR-sized, not one PR. Phases 1–2 are the quick foundation (days). **Phase 3 is
 
 ---
 
-## To start
-1. Confirm **C-a** and **C-b** above (or "go").
-2. Confirm this v2 matches your intent (esp. the master ApplicationRBAC component table as the centerpiece, and menus + dashboard widgets + kanban as the gated surfaces).
+## Status / what's next
+- **Phase 1 ✅ committed (`b31438c89`)** — tables + seed live at startup, enforcement OFF (nothing changes in the app yet). Detail in Appendix A.
+- **Next: Phase 2** — `GET /api/me/permissions` + `PermissionHelper` reads the table. I'll report back before Phase 3.
+- Nothing is gated in the UI until Phase 3, and enforcement isn't ON until Phase 5 with your go.
 
-Then I build **Phase 1** (4 tables + seed, flag-OFF) and report back before Phase 2.
+---
+
+## Appendix A — Exactly what Phase 1 created (so you know what to expect)
+
+### The 10 system roles (seeded; admins can add more per tenant)
+`admin` · `org_admin` · `super_admin` *(these three = full access, handled in code)* · `practice_admin` · `biller` · `staff` · `front_desk` · `provider` · `viewer` · `auditor`
+
+### The ~45 feature permissions (the vocabulary), by module
+- **Claims:** view, create, edit, delete, submit
+- **Patients:** view, create, edit, delete
+- **Payments:** view, post, adjust, void
+- **Denials:** view, work, appeal, writeoff
+- **Reports:** view, export · **Eligibility:** check, view
+- **Reference:** payers.view/manage, providers.view/manage · **Practices:** view, manage
+- **Users:** view, manage, invite · **Organization:** settings, billing
+- **AI:** appeal.generate, conversation, predictions.view · **Audit:** view
+- **EDI:** view, submit, manage
+- **Calendar:** view, manage · **Dashboard:** view · **Kanban:** view, work
+
+### Who-can-do-what (the seeded role → permission matrix, plain English)
+| Role | What they get |
+|---|---|
+| **admin / org_admin / super_admin** | **Everything** (code short-circuit) |
+| **practice_admin** | Everything a biller can **+** delete claims, void payments, write-off denials, manage payers/providers/practices, view+invite users, manage EDI, all AI, view audit, manage calendar |
+| **biller / staff** | View/create/edit/**submit** claims · view/post/adjust payments · work+appeal denials · eligibility · view+export reports · view reference · view/create/edit patients · view+submit EDI · generate AI appeals · dashboard + kanban (work) + calendar. **No** delete/void/writeoff/manage/audit |
+| **front_desk** | View/create/edit patients · eligibility · view claims · view reference · dashboard · kanban (view) · **manage calendar**. No money actions |
+| **provider** | View patients/claims/denials/eligibility · view reports · AI chat · dashboard · kanban (view) · calendar. Read-mostly |
+| **viewer** | View-only across claims/payments/denials/eligibility/reports/reference/patients/users/EDI · dashboard · kanban · calendar |
+| **auditor** | Everything viewer gets **+ view audit log** |
+
+### The master ApplicationRBAC registry (representative seed — Phase 3 fills in the rest)
+Each component's **baked-in name → the permission it requires**:
+- **Menus:** Dashboard→`dashboard.view`, Claims→`claims.view`, Patients→`patients.view`, Payments→`payments.view`, Denials→`denials.view`, Reports→`reports.view`, Eligibility→`eligibility.view`, EDI→`edi.view`, Users→`users.view`, Audit Log→`audit.view`, Calendar→`calendar.view`, Workflow Board→`kanban.view`
+- **Calendar component:** `calendar`→`calendar.view`
+- **Dashboard widgets:** A/R Aging→`payments.view`, Denials Summary→`denials.view`, Claims Status→`claims.view`, Eligibility Queue→`eligibility.view`
+- **Kanban lanes:** Claims Review→`claims.view`, Denials→`denials.work`, Eligibility→`eligibility.view`, Payments→`payments.view`
+
+> **What you'll see at the end (Phase 3+):** a **biller** keeps the full board; a **front-desk** user loses the Payments menu, the A/R widget, and the Payments/Denials kanban lanes; a **viewer** sees everything read-only with no action buttons; an **auditor** additionally gets the Audit Log menu. The **admin config screen** (Phase 4) lets you change any of this — add a role, tick/untick a permission, or retag what a widget requires — without a deploy.
 
 ---
 
