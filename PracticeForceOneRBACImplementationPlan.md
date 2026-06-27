@@ -54,7 +54,7 @@ Each is just a `component_key` in the master table; the client shows it only if 
 | Phase | Deliverable | Risk |
 |---|---|---|
 | **1 — Schema + seed** ✅ **DONE (`b31438c89`)** | The 4 tables + idempotent seed, wired into startup, enforcement flag-OFF. **Exactly what it created is in Appendix A below.** | low |
-| **2 — Table-driven backend + endpoint** | `PermissionHelper` reads `rbac_role_permissions` (cached, like `AiFlagCache`; matrix as fallback). `GET /api/me/permissions`. A resolver: *does this user satisfy component X?* | low |
+| **2 — Table-driven backend + endpoint** ✅ **DONE (`72424fc4b`)** | `PermissionHelper` reads `rbac_role_permissions` (cached 60s; hardcoded matrix kept as fallback). `GET /api/me/permissions` returns `{role, isAdmin, permissions[]}`. *(Component-coverage resolution — does the user's set cover a component's required permission — happens in Phase 3 where each component/button checks its key.)* | low |
 | **3 — UI gating (menus + dashboard widgets + kanban cards/lanes + calendar)** | Each surface reads the master ApplicationRBAC registry + the user's permissions and hides what isn't covered (behind an `RBAC_UI_GATING` flag). | medium — the bulk; touches dashboard + kanban + nav |
 | **4 — Admin config IN THE APP** | Screens to: create/edit **roles**, set **role→feature-permission** bundles, and edit the **master ApplicationRBAC** component→permission tags. This is the "managed in the app" core of D3. | medium |
 | **5 — Cutover** | Shadow mode (already built — logs would-be denials without enforcing) → confirm every tenant's `users.role` is mapped → flip `RBAC_ENFORCEMENT_ENABLED=true`. Kill-switch (`RBAC_KILL_SWITCH`, already built) is the panic button. | the real cutover — your go |
@@ -71,9 +71,10 @@ MR-sized, not one PR. Phases 1–2 are the quick foundation (days). **Phase 3 is
 ---
 
 ## Status / what's next
-- **Phase 1 ✅ committed (`b31438c89`)** — tables + seed live at startup, enforcement OFF (nothing changes in the app yet). Detail in Appendix A.
-- **Next: Phase 2** — `GET /api/me/permissions` + `PermissionHelper` reads the table. I'll report back before Phase 3.
-- Nothing is gated in the UI until Phase 3, and enforcement isn't ON until Phase 5 with your go.
+- **Phase 1 ✅ live** (`b31438c89` + normalize `7411cbe5b`) — deployed build 1603; DB verified seeded (59 permissions, 10 roles, 164 mappings, 21 components).
+- **Phase 2 ✅ committed (`72424fc4b`)** — table-driven `PermissionHelper` + `GET /api/me/permissions`. Ships on your next deploy; still flag-OFF/backward-compatible (the table read only fires when enforcement/shadow is on; the endpoint is read-only).
+- **Next: Phase 3** — the UI gating: menus, dashboard widgets, kanban lanes/cards (layer 1 = visibility) **and** action buttons (layer 2 = operation), all reading `/api/me/permissions` against the component registry, behind an `RBAC_UI_GATING` flag.
+- Enforcement isn't ON until **Phase 5** with your go (shadow-mode burn-in first, kill-switch ready).
 
 ---
 
