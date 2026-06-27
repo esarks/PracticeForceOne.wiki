@@ -78,7 +78,9 @@ MR-sized, not one PR. Phases 1–2 are the quick foundation (days). **Phase 3 is
   - **Dashboard widgets** (`dashboard.html` `<article class="event-widget">`): tag each with `data-rbac-perm="..."` → hidden if `!can()`.
   - **Kanban lanes/cards** (`kanban.js`): gate lane render + card action buttons by their permission.
   - **Action buttons** (per page): tag with `data-rbac-op="claims.create"` etc. → **disabled** if `!can()` (layer 2). (There's already a `denials.js` `hasPermission()` pattern I'll converge onto the endpoint.)
-  - **Safe by default:** with `RBAC_UI_GATING` off (or admin role), `can()` returns true for everything and nothing hides/disables — zero UI change until you flip it. Next I thread it through sidebar → dashboard → kanban → buttons, surface by surface.
+  - **Safe by default:** with `RBAC_UI_GATING` off (or admin role), `can()` returns true for everything and nothing hides/disables — zero UI change until you flip it.
+  - **Sidebar ✅ DONE (`036e6ca60`)** — 38 menu items tagged with their feature permission; hidden when the role lacks it (flag-OFF = no change). Threading continues: **dashboard widgets → kanban lanes/cards → per-page action buttons** next.
+  - ⚠️ **Visual check needed on the first `RBAC_UI_GATING=true` flip** — the UI gating can't be browser-tested from here; first flip should be eyeballed (and shadow mode / kill-switch are there as safety).
 - Enforcement isn't ON until **Phase 5** with your go (shadow-mode burn-in first, kill-switch ready).
 
 ---
