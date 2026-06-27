@@ -73,7 +73,12 @@ MR-sized, not one PR. Phases 1–2 are the quick foundation (days). **Phase 3 is
 ## Status / what's next
 - **Phase 1 ✅ live** (`b31438c89` + normalize `7411cbe5b`) — deployed build 1603; DB verified seeded (59 permissions, 10 roles, 164 mappings, 21 components).
 - **Phase 2 ✅ committed (`72424fc4b`)** — table-driven `PermissionHelper` + `GET /api/me/permissions`. Ships on your next deploy; still flag-OFF/backward-compatible (the table read only fires when enforcement/shadow is on; the endpoint is read-only).
-- **Next: Phase 3** — the UI gating: menus, dashboard widgets, kanban lanes/cards (layer 1 = visibility) **and** action buttons (layer 2 = operation), all reading `/api/me/permissions` against the component registry, behind an `RBAC_UI_GATING` flag.
+- **Phase 3 (in progress)** — UI gating. **Foundation committed (`845527426`):** the endpoint now returns `gatingEnabled` (from `RBAC_UI_GATING`, default OFF) and a shared client helper `ui/rbac.js` (`window.AppRbac`) fetches it once and exposes `can(key)` + auto-gating. **Wiring mechanism (verified against the real UI):**
+  - **Menus** (`sidebar.js` `SIDEBAR_ZONES`): each item gets a permission key → hidden if `!can()`.
+  - **Dashboard widgets** (`dashboard.html` `<article class="event-widget">`): tag each with `data-rbac-perm="..."` → hidden if `!can()`.
+  - **Kanban lanes/cards** (`kanban.js`): gate lane render + card action buttons by their permission.
+  - **Action buttons** (per page): tag with `data-rbac-op="claims.create"` etc. → **disabled** if `!can()` (layer 2). (There's already a `denials.js` `hasPermission()` pattern I'll converge onto the endpoint.)
+  - **Safe by default:** with `RBAC_UI_GATING` off (or admin role), `can()` returns true for everything and nothing hides/disables — zero UI change until you flip it. Next I thread it through sidebar → dashboard → kanban → buttons, surface by surface.
 - Enforcement isn't ON until **Phase 5** with your go (shadow-mode burn-in first, kill-switch ready).
 
 ---
