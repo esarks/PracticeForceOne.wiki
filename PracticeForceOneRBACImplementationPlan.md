@@ -88,11 +88,15 @@ MR-sized, not one PR. Phases 1–2 are the quick foundation (days). **Phase 3 is
 - **Payments:** view, post, adjust, void
 - **Denials:** view, work, appeal, writeoff
 - **Reports:** view, export · **Eligibility:** check, view
-- **Reference:** payers.view/manage, providers.view/manage · **Practices:** view, manage
-- **Users:** view, manage, invite · **Organization:** settings, billing
+- **Reference:** payers.view/**create/edit/delete**, providers.view/**create/edit/delete** · **Practices:** view/**create/edit/delete**
+- **Users:** view/**create/edit/delete**, invite · **Organization:** settings, billing
 - **AI:** appeal.generate, conversation, predictions.view · **Audit:** view
 - **EDI:** view, submit, manage
-- **Calendar:** view, manage · **Dashboard:** view · **Kanban:** view, work
+- **Calendar:** view/**create/edit/delete** · **Dashboard:** view · **Kanban:** view, work
+
+> **Operation-level granularity (per your call).** Every entity area is split into independent **read / add / modify / delete** operations (plus domain actions like `submit`, `post`, `void`, `work`, `appeal`, `writeoff`, `invite`). So a role can be **read-only** on any function, or **add+edit but not delete**, etc. — each operation is granted separately. *(Payments use the domain verbs post/adjust/void = add/modify/delete; Denials use work/appeal/writeoff since denials aren't user-created.)*
+
+> **Two gating layers (both enforced):** (1) **access** — hide the menu/widget/card/screen if you lack its `view`; (2) **operation** — disable the Add/Save/Delete/Submit **buttons** inside it unless you hold that specific permission, with the server returning 403 either way. Layer 1 ships in Phase 3; layer 2 (per-button) ships in Phase 3 as each screen's buttons declare their operation key.
 
 ### Who-can-do-what (the seeded role → permission matrix, plain English)
 | Role | What they get |
