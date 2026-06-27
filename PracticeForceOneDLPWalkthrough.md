@@ -18,14 +18,15 @@ This is "DLP4" — the fourth scripted *Day in the Life of a Patient* journey, f
 runnable on demand (see the **Appendix**). Every line below was captured by running the journey one
 step at a time and reading **both** surfaces after **each** step.
 
-> **Last verified end-to-end:** live build **1605**, **2026-06-27**. All **22 automation flags ON**
+> **Last verified end-to-end:** live build **1606**, **2026-06-27**. All **22 automation flags ON**
 > and exercised; the claim went submitted → acknowledged → **denied (lack of documentation)** →
 > **appealed** → **partial payment ($150 paid, $50 contractual adj, $50 residual)** → **A/R
 > write-off** → balance **$0**, denial **written_off**. **Visibility verified at every step:** each
-> step's card was live on the **Kanban board** and reflected on the **Dashboard**; at completion the
-> claim rests in lane `patient_balance` (= **Dashboard → Billing Pipeline (Board) → Patient
-> balance**) and the Dashboard's RCM widgets moved **+1 claim, +1 paid, +1 denial, +2 payments** vs
-> the post-clean baseline.
+> step's card was live on the **Kanban board** and reflected on the **Dashboard** — **exactly one
+> Robert card per step** (once he's booked, the registration card clears and the visit/claim card
+> owns the workflow). At completion the claim rests in lane `patient_balance` (= **Dashboard → Payer /
+> Denials / A/R → Patient balance**) and the Dashboard's RCM widgets moved **+1 claim, +1 paid, +1
+> denial, +2 payments** vs the post-clean baseline.
 
 ---
 
@@ -213,19 +214,15 @@ chart for the eventual claim.
 
 **What the user does.** Books a **Cardiology Office Visit** today (08:00) on Dr. Chen's schedule.
 
-**Kanban result.** An **appointment** card appears in **`patient_scheduled`**.
-*Observed: `patient_scheduled` (appointment).* †
+**Kanban result.** An **appointment** card appears in **`patient_scheduled`**, and Robert's earlier
+**`patient_needs_schedule` registration card clears** — once he's booked, the appointment owns the
+workflow, so from here on there is **exactly one Robert card** on the board (the visit/claim card that
+walks the lanes). *Observed: `patient_scheduled` (appointment); registration card gone.*
 
-**Dashboard result.** **Front Desk → Scheduled** chip **+1**.
+**Dashboard result.** **Front Desk → Scheduled** chip **+1**; **Needs Appointment** chip **−1**.
 
-**Under the hood.** `POST /api/appointments`.
-
-> † **Observation — the registration card lingers.** Once the chart exists, Robert's original
-> `portal_user` work-item stays in **`patient_needs_schedule`** for the rest of the journey (the board
-> projection does not yet reconcile a portal registration away once the patient has an appointment,
-> the way the live Kanban does). So from here on the board shows **two** Robert items: the visit/claim
-> card that walks the lanes (documented below) **plus** the stale needs-schedule registration card.
-> This is a known board-projection gap, tracked separately; it does not affect the visit/claim flow.
+**Under the hood.** `POST /api/appointments`. *(The board reconciles the portal registration card away
+once the patient has a live appointment — matching the live Kanban.)*
 
 ---
 
@@ -437,8 +434,8 @@ widget+chip for each lane:
 
 (The *open*-work chips net back toward baseline because the journey fully resolves — paid,
 written-off, closed — so there is no *open* billing work left. The cumulative RCM widgets retain the
-contribution. The one residual artifact is the stale `patient_needs_schedule` registration card noted
-at Step 7.)
+contribution. There are no residual artifacts: the registration card cleared at scheduling, so the
+board and the live Kanban agree card-for-card.)
 
 ---
 
@@ -453,7 +450,7 @@ at Step 7.)
 | 4 | History | `patient_needs_schedule` | **Front Desk → Needs Appointment** (chart problems/meds) |
 | 5 | Coverage | `patient_needs_schedule` | **Front Desk → Needs Appointment** |
 | 6 | Eligibility | `patient_needs_schedule` | **Risk Rails → E2 Eligibility** |
-| 7 | Schedule | `patient_scheduled` † | **Front Desk → Scheduled** +1 |
+| 7 | Schedule | `patient_scheduled` (registration card clears) | **Front Desk → Scheduled** +1, **Needs Appointment** −1 |
 | 8 | Arrive | `patient_arrived` | **Front Desk → Arrived** +1 |
 | 9 | Check-in / encounter | `visit_in_progress` | **Clinical → Encounter In Progress** +1; Visits in Progress → In visit |
 | 10 | Rooming + vitals | `visit_in_progress` | **Clinical → Encounter In Progress**; Visits in Progress → In visit |
@@ -468,8 +465,8 @@ at Step 7.)
 | 17 | **Partial payment** | `patient_balance` | **Patient Balance**; Revenue Cycle → Partial; A/R 0-30; **Payments +1** |
 | 18 | **A/R write-off** | `patient_balance` (paid, $0) | **Patient Balance**; Revenue Cycle → Paid; **Paid +1**; **Payments +1** |
 
-† From Step 7 on, the board also shows a stale `patient_needs_schedule` registration card for Robert
-(see the Step 7 note) in addition to the visit/claim card listed above.
+From Step 7 on there is **exactly one Robert card** on the board (the visit/claim card above) — the
+registration card clears at scheduling, so the board and the live Kanban match card-for-card.
 
 ---
 
@@ -505,7 +502,7 @@ state. In production these arrive from the clearinghouse and payer.
 
 ---
 
-*Reference run — live build **1605**, **2026-06-27**: Robert Castellano (MRN DLP4-DEMO); Medicare A&B
+*Reference run — live build **1606**, **2026-06-27**: Robert Castellano (MRN DLP4-DEMO); Medicare A&B
 + United American; same-day 08:00 visit with Dr. Chen; vitals 128/78 · HR 72; **all 22 automation
 flags ON** (coding assist mock, risk-score **low**, autopilot **executed**); claim ($250) submitted →
 277CA **acknowledged** → **denied** (CARC 16 / M127) → **appealed** → **partial payment** ($150 paid,
