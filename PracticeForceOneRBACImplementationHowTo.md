@@ -84,9 +84,12 @@ Set `RBAC_KILL_SWITCH=true` immediately — it reverts to allow-all with no rede
 
 ## 4. Managing roles & permissions
 
-**Editing a role's grants is now point-and-click:** open `/ui/rbac-admin.html` (admin-only), tick the Create/Read/Update/Delete boxes per application for each role (or **Check all / Uncheck all**), and Save. Changes take effect within ~60s (the `PermissionHelper` cache TTL).
+**It's all point-and-click now** at `/ui/rbac-admin.html` (admin-only). Changes take effect within ~60s (the cache TTL).
+- **Edit a role's grants:** tick the Create/Read/Update/Delete boxes per application for each role (or **Check all / Uncheck all**), then Save.
+- **Create a custom role:** **+ New role** → key + display name; it appears in the grid immediately. Delete a custom role with its **Delete role** button (system roles can't be deleted).
+- **Assign roles to users:** the **Users & role assignments** section — search a user, tick one or more roles, Save. A user's effective access is the **union** of all their roles; the first checked role becomes their primary (login) role.
 
-**Creating a new role and assigning roles to users is still SQL** (those two screens are the remaining Phase-4 work). The SQL below also remains the fastest path for bulk/scripted changes.
+The SQL below remains the fastest path for **bulk/scripted** changes.
 
 **See the current grid for a role:**
 ```sql
@@ -140,13 +143,13 @@ Already tagged: the sidebar menu (38 items), dashboard widgets (11), kanban RCM 
 | 1 | 7 tables + seed | ✅ live (DB verified: feature/roles/grants/components 69/10/~198/21 + apps/actions 21/64) |
 | 2 | table-driven `PermissionHelper` + `/api/me/permissions` | ✅ live |
 | 3 | UI gating (menus/widgets/kanban/buttons + dynamic MutationObserver) | 🔵 committed; deploys with your next release; behind `RBAC_UI_GATING` |
-| 4 | in-app admin screen — role × app × CRUD grid, Check/Uncheck all, Save | 🔵 committed (`/ui/rbac-admin.html`); **create-role UI + user→role assignment UI still pending** (SQL §4 for those) |
-| **Keystone** | **central route→permission gate (`RbacGate`/`RbacRouteMap`) at `JacHttp.guard`** | 🔵 committed; behind `RBAC_ENFORCEMENT_ENABLED`/`RBAC_SHADOW_MODE` |
+| 4 | in-app admin screen — role × app × CRUD grid, Check/Uncheck all, **create/delete role**, **user→role assignment (multi-role union)** | 🔵 committed (`/ui/rbac-admin.html`) |
+| **Keystone** | **central route→permission gate (`RbacGate`/`RbacRouteMap`) at `JacHttp.guard`** + multi-role union (`RbacResolver`) | 🔵 committed; behind `RBAC_ENFORCEMENT_ENABLED`/`RBAC_SHADOW_MODE` |
 | 5 | enforcement cutover | ⬜ not flipped — `RBAC_ENFORCEMENT_ENABLED` is OFF |
 
-**So right now:** the data + endpoint + UI tags + admin grid + the central enforcement gate are all in, but **nothing is hidden or denied** until you set the flags per §3. Enforcement is entirely your call.
+**So right now:** the data + endpoint + UI tags + admin grid (create/delete role + user assignment) + the central enforcement gate are all in, but **nothing is hidden or denied** until you set the flags per §3. Enforcement is entirely your call.
 
-**Still open (tracked):** multi-tenant per-tenant grant *resolution* (the `org_id`-scoped rows seed today but the resolver reads the system `NULL` defaults), the create-role and user→role-assignment screens, and the per-tenant admin grid. None of these block turning enforcement on for the system-default roles.
+**Still open (tracked):** per-tenant grant *resolution* — the `org_id`-scoped rows seed today but the resolver reads the system `NULL` defaults, so RBAC is currently **one global matrix for all practices**. Wiring per-practice differences is blocked on the org-vs-practice scope decision. Does not block turning enforcement on for the system-default roles.
 
 ---
 
