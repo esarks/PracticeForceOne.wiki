@@ -47,6 +47,8 @@ All default **OFF**. Set them on the Cloud Run service (you own deploys).
 
 **Admin roles** (`admin`, `org_admin`, `super_admin`) always pass, regardless of these flags.
 
+**Per-practice on/off (no env var needed).** Beyond the global switches, **each practice can turn RBAC on independently** — go to the **Practices** menu and use the **RBAC: On/Off** toggle on a practice row (admin-only). A practice with RBAC on enforces it for its users *even while the global `RBAC_ENFORCEMENT_ENABLED` is off* — so you can pilot RBAC on one clinic before flipping it org-wide. Governing rule for a user who belongs to several practices: RBAC applies to them if **any** of their practices has it on. (Stored on `practices.rbac_enabled`; resolved + cached ~60s; the global kill-switch still overrides everything.) *Note: this is the per-practice **on/off**; giving each practice its own **different permission matrix** is the remaining per-practice item.*
+
 **What the central gate covers:** every `/api/*` route whose `(method, path)` matches a rule in `RbacRouteMap` — the core RCM resources (claims, patients, payments/remittance, denials/appeals, eligibility, EDI, reports, payers, providers, practices, users, statements, charge-master, medical-evidence, AR-follow-up, dashboard, workflow board, appointments, AI). **Deliberately exempt** (own auth model / machine-to-machine / infra): auth, `/me`, patient & staff **portal**, **FHIR**, clinical orders/eRx, admin/mock/staging/debug, reference data, health. Exempt + unmapped routes are **not denied** by the gate (staged-rollout choice) — they keep whatever auth they already had.
 
 ---
@@ -149,7 +151,7 @@ Already tagged: the sidebar menu (38 items), dashboard widgets (11), kanban RCM 
 
 **So right now:** the data + endpoint + UI tags + admin grid (create/delete role + user assignment) + the central enforcement gate are all in, but **nothing is hidden or denied** until you set the flags per §3. Enforcement is entirely your call.
 
-**Still open (tracked):** per-tenant grant *resolution* — the `org_id`-scoped rows seed today but the resolver reads the system `NULL` defaults, so RBAC is currently **one global matrix for all practices**. Wiring per-practice differences is blocked on the org-vs-practice scope decision. Does not block turning enforcement on for the system-default roles.
+**Still open (tracked):** per-practice **differing grants** — each practice can now turn RBAC on/off (done), but every practice still shares the one system-default permission matrix. Giving a practice its *own* grants needs the practice dimension wired into `rbac_role_permissions` resolution. Does not block turning enforcement (global or per-practice) on with the shared matrix.
 
 ---
 
