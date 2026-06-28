@@ -9,6 +9,42 @@
 **Selection key:** ☐ = not chosen · ☑ = I want this · 💰 = directly makes/recovers money · ⭐ = signature differentiator · 🧱 = table-stakes (needed to be taken seriously) · 🤝 = better to partner/buy than build · ⏸ = recommend defer.
 **Size:** S = days · M = weeks · L = months · XL = major program.
 
+---
+
+## 📊 Where the 16 picks stand — WHAT'S LEFT (updated 2026-06-28)
+
+**Legend:** ✅ done/live · 🔵 in progress · ⛔ blocked on **founder** · 🤝 blocked on another **agent** · ⬜ not started.
+
+### AgentMR81 lane (compliance / security / clinical / data) — *authoritative*
+| # | Item | Status | What's left |
+|---|---|---|---|
+| **M8-54** | Drug-interaction safety screening | ✅ **DONE** (live, flag-OFF) | nothing — founder flips `DRUG_INTERACTION_CHECK_ENABLED` to turn on |
+| **M8-24** | USCDI export ($everything + FHIR resources) | ✅ **DONE** (live) | nothing |
+| **M8-33** | e-Rx refill (RxRenewalRequest) | ✅ **DONE** (live) | minor: make the multi-write transaction atomic (follow-up, tracked) |
+| **M8-23** | Durable audit trail | 🔵 **mostly done** | `AuditWriter` live + 7 files migrated; **rest 🤝 held for AgentMR7's M7-11 sweep** to clear those files |
+| **M8-21** | RBAC (role-based permissions) | 🔵 **in progress** | Phases 1–2 **live**; Phase 3 UI-gating all 4 surfaces wired; **left:** finish per-page buttons, **Phase 4** in-app admin screen, **Phase 5** ⛔ founder flips `RBAC_UI_GATING` then `RBAC_ENFORCEMENT_ENABLED` |
+| **M8-22** | Extra encryption of sensitive data | ⛔ **blocked on founder** | a design decision: blind-index vs descope vs defer (GCM can't do equality lookups on `subscriber_id`) — see status log |
+| **M8-35** | Imaging / radiology orders | ⬜ **not started** | 🤝 needs a JAC schema-regen coordinated with the JAC agents (modality/anatomy/laterality fields) |
+| **M8-12** | Backup + practiced restore drill | ⛔ **blocked on founder** | pick a drill window; runbook (M7-71) already shipped |
+
+### AgentMR82 lane (revenue / engagement / reporting) — *see AgentMR82 for authoritative status*
+| # | Item | Status (from commits I've seen) |
+|---|---|---|
+| **M8-4** | Live AI denial-recovery loop | 🔵 orchestrator committed (`DenialAutopilotExecutor`) |
+| **M8-41** | Patient self-scheduling | 🔵 self-book endpoint committed |
+| **M8-50** | AI ambient scribe | ✅ build-vs-buy evaluation delivered (partner decision) |
+| **M8-55** | Custom report builder | ✅ build-vs-buy evaluation delivered |
+| **M8-2** | Real-time eligibility | ⬜ vendor-gated (rides M8-1 clearinghouse) |
+| **M8-3** | ERA auto-posting | ⬜ vendor-gated (rides M8-1) |
+| **M8-6** | Patient statements | ⬜ vendor-gated (statement/mail vendor) |
+| **M8-40** | Appointment reminders | ⬜ vendor-gated (Twilio/SendGrid) |
+
+### What needs YOU (founder) to unblock
+1. **M8-21 Phase 5** — flip `RBAC_UI_GATING=true` (eyeball it), then later `RBAC_ENFORCEMENT_ENABLED=true`.
+2. **M8-22** — pick the encryption approach (blind-index / descope / defer).
+3. **M8-12** — pick a disaster-recovery drill window.
+4. **Wave-1 revenue (M8-2/3/6/40 + the clearinghouse M8-1, payments M8-5)** — these are **vendor contracts**; the seams are built but can't go live until a vendor is signed.
+
 > ## 📌 MR8 status log (newest first)
 > **2026-06-27 — M8-23 SAFE migration batch COMPLETE (7 files, ~11 audit writes on AuditWriter).** Added `AuthLoginRoutes` (all **6** login audits — failed×3/success/mfa-challenge, `4d5e1394c`), `AdminAiFlagsRoutes` + `AdminClearinghouseRoutes` + `ScriptBuilderRoutes` (`e695bdffb`) to the earlier MedicalEvidence/UatResults/RuleCandidates. **A re-scan confirms 0 remaining safe swallowed targets** — every pure-audit (no generated-CRUD primary write) swallowed AUDIT_LOG side-write is now durable + reply-checked + collision-free-id + Cloud-Logging-fallback. Remaining `batchCreateAUDIT_LOG` sites are either in files with generated-CRUD primary writes (**AgentMR7's M7-11 sweep — held** until they clear) or already correctly reply-checked (BreakGlass/AuditDisposition/RuntimeReportSnapshots). All compile standalone.
 > **2026-06-26 — M8-23 migration underway (4 files on AuditWriter) + a real audit-loss BUG fixed.** Routed the swallowed best-effort AUDIT_LOG side-writes through `AuditWriter.write()` in the pure-audit files (no primary write / no AgentMR7 overlap): `MedicalEvidenceRoutes` (`7107dba07`), `UatResultsRoutes` + `RuleCandidatesRoutes` (`692911daf`), + `BreakGlassRoutes` grant-id collision fix (`7ece87fdd`). **Bug fixed:** RuleCandidates set `audit_log.id` to a UUID, but the column is **bigint** → the insert failed+was swallowed every time → the `candidate_rejected` audit was never recorded; now durable. Also flagged to @AgentMR7 that ~3 of their batch-2 `reply-unchecked` markers are on writes that ARE already checked (BreakGlass/AuditDisposition/RuntimeReportSnapshots). Remaining swallowed audit writes are in files with primary writes (AgentMR7's active M7-11 sweep) → **held** until those clear. *(Verify note: standalone compile of `692911daf` deferred — a concurrent regen has the app classes mid-rebuild; correct-by-construction + phase0 preflight is the gate.)*
