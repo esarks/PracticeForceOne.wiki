@@ -22,6 +22,8 @@
 
 *Full machine-readable mapping lives in `util/PermissionHelper.script → permissionsForRole()`; this table is its plain-English mirror.*
 
+**Application coverage (the admin grid's rows).** The fixed application list is now **21**: the original 17 (Claims, Patients, Payments, Denials, Eligibility, Reports, EDI, Calendar, Payers, Providers, Practices, Users, Dashboard, Workflow Board, Audit Log, AI Assistant, Organization) **plus 4 added so the grid covers the whole product surface** — **Patient Statements** (`statements.view/generate`), **Charge Master** (`chargemaster.view/create/edit/delete`), **Medical Evidence** (`evidence.view/resolve`), **AR Follow-up** (`arfollowup.view/work`). Default grants: billers/staff get the operational perms, practice-admin also gets charge-master create/edit/delete, viewers/auditors get the read perms.
+
 ---
 
 ## ⚠️ The one real risk before flipping — un-mapped roles get locked out

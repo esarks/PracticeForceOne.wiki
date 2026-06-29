@@ -9,17 +9,26 @@
 
 ## 1. The pieces (what exists)
 
-**Four database tables** (created + seeded at startup by `util/RbacSchema.script`):
+**Seven database tables** (created + seeded at startup by `util/RbacSchema.script`):
 | Table | What it holds | Today |
 |---|---|---|
-| `rbac_feature_permissions` | the vocabulary of **functions** (`claims.view`, `claims.create`, `payments.post`, …) | 59 seeded |
+| `rbac_feature_permissions` | the vocabulary of **functions** (`claims.view`, `claims.create`, `payments.post`, …) | 69 seeded |
 | `rbac_roles` | the **roles** (per-tenant; `org_id NULL` = system template) | 10 seeded |
-| `rbac_role_permissions` | **role → permission** grants (per-tenant) | 164 seeded |
+| `rbac_role_permissions` | **role → permission** grants (per-tenant) | ~198 seeded |
 | `application_rbac` | master **component → required permission** registry | 21 seeded |
+| `rbac_applications` | the **fixed application list** for the admin grid (rows) | 21 seeded |
+| `rbac_application_actions` | each app's **actions** (C/R/U/D + domain) → permission key | 64 seeded |
+| `user_roles` | **user → role(s)** assignments (multi-role; per-tenant) | 0 seeded |
 
-**Backend:** `util/PermissionHelper.script` reads `rbac_role_permissions` (cached 60s; falls back to a hardcoded matrix if the table is empty/unreachable) and enforces via `checkPermission()`.
+> The application list is **fixed/system** (you can't invent app names); **roles are creatable** and each role carries a full grid of grants across every application — the founder's model.
+
+**Backend enforcement — two layers, one source of truth:**
+- **Central gate (the keystone):** `util/RbacGate.script` runs from the universal `JacHttp.guard` choke point **before every handler**, so all endpoints are enforced in ONE place — no per-module rewrite. It looks up the required permission for `(method, path)` in `util/RbacRouteMap.script` (the route→permission registry), resolves the caller's role from their JWT, and (when enforcing) returns **403** if the role lacks it. **Fail-open** (any gate error lets the request through) and **flag-gated** (does nothing unless a flag below is on).
+- **Per-handler checks:** `util/PermissionHelper.script` reads `rbac_role_permissions` (cached 60s; falls back to a hardcoded matrix if the table is empty/unreachable) and is also callable directly from a handler via `checkPermission()` / `RequestAuth.requirePermission()`.
+
 **Endpoint:** `GET /api/me/permissions` → `{role, isAdmin, permissions[], gatingEnabled}` — what the signed-in user may do.
-**Client:** `ui/public/rbac.js` (`window.AppRbac`) fetches that once and hides `[data-rbac-perm]` elements / disables `[data-rbac-op]` buttons.
+**Client:** `ui/public/rbac.js` (`window.AppRbac`) fetches that once and hides `[data-rbac-perm]` elements / disables `[data-rbac-op]` buttons; a `MutationObserver` auto-gates dynamically-rendered nodes.
+**Admin screen:** `ui/public/rbac-admin.html` (`/ui/rbac-admin.html`, admin-only) — the founder's grid: each role × every application × Create/Read/Update/Delete (+ domain actions) checkboxes, with **Check all / Uncheck all** per role and a Save that writes grants via `POST /api/rbac/admin/role-permissions`. All-access roles (`admin`/`org_admin`/`super_admin`) show **no grid** (the settings don't apply to them).
 
 **Operations are granular** (read / add / modify / delete per area), so a role can be read-only, or add-but-not-delete, etc. Gating is **two layers**: hide what you can't access (menus/widgets/kanban lanes) **and** disable the buttons you can't perform.
 
@@ -32,11 +41,15 @@ All default **OFF**. Set them on the Cloud Run service (you own deploys).
 | Env var | Read at | What it does |
 |---|---|---|
 | **`RBAC_UI_GATING`** | `MePermissionsRoutes` (`gatingEnabled`) | Client-side **hide/disable** of menus, widgets, kanban lanes, and action buttons. **No backend denial.** Cosmetic-only — safe first step. |
-| **`RBAC_SHADOW_MODE`** | `PermissionHelper.rbacShadow()` | **Log-only.** Writes `[RBAC-SHADOW] would-deny role=… permission=…` to Cloud Logging for anything that *would* be denied, but **allows it**. Use to find surprises before enforcing. |
-| **`RBAC_ENFORCEMENT_ENABLED`** | `PermissionHelper.rbacEnforced()` | **The real switch.** Backend returns 403 on a missing permission. This is the actual access control. |
-| **`RBAC_KILL_SWITCH`** | `PermissionHelper.rbacEnforced()` | **Panic button.** `true` forces permissive (allow-all) even if enforcement is on — instant revert, **no redeploy**. |
+| **`RBAC_SHADOW_MODE`** | `RbacGate` + `PermissionHelper.rbacShadow()` | **Log-only.** Writes `[RBAC-SHADOW] would-deny role=… permission=…` to Cloud Logging for anything that *would* be denied, but **allows it**. Use to find surprises before enforcing. |
+| **`RBAC_ENFORCEMENT_ENABLED`** | `RbacGate` + `PermissionHelper.rbacEnforced()` | **The real switch.** Backend returns 403 on a missing permission — now applied **centrally to every mapped route** via the gate (not just a handful of handlers). This is the actual access control. |
+| **`RBAC_KILL_SWITCH`** | `RbacGate` + `PermissionHelper.rbacEnforced()` | **Panic button.** `true` forces permissive (allow-all) even if enforcement is on — instant revert, **no redeploy**. |
 
 **Admin roles** (`admin`, `org_admin`, `super_admin`) always pass, regardless of these flags.
+
+**Per-practice on/off (no env var needed).** Beyond the global switches, **each practice can turn RBAC on independently** — go to the **Practices** menu and use the **RBAC: On/Off** toggle on a practice row (admin-only). A practice with RBAC on enforces it for its users *even while the global `RBAC_ENFORCEMENT_ENABLED` is off* — so you can pilot RBAC on one clinic before flipping it org-wide. Governing rule for a user who belongs to several practices: RBAC applies to them if **any** of their practices has it on. (Stored on `practices.rbac_enabled`; resolved + cached ~60s; the global kill-switch still overrides everything.) *Note: this is the per-practice **on/off**; giving each practice its own **different permission matrix** is the remaining per-practice item.*
+
+**What the central gate covers:** every `/api/*` route whose `(method, path)` matches a rule in `RbacRouteMap` — the core RCM resources (claims, patients, payments/remittance, denials/appeals, eligibility, EDI, reports, payers, providers, practices, users, statements, charge-master, medical-evidence, AR-follow-up, dashboard, workflow board, appointments, AI). **Deliberately exempt** (own auth model / machine-to-machine / infra): auth, `/me`, patient & staff **portal**, **FHIR**, clinical orders/eRx, admin/mock/staging/debug, reference data, health. Exempt + unmapped routes are **not denied** by the gate (staged-rollout choice) — they keep whatever auth they already had.
 
 ---
 
@@ -71,9 +84,14 @@ Set `RBAC_KILL_SWITCH=true` immediately — it reverts to allow-all with no rede
 
 ---
 
-## 4. Managing roles & permissions (until the Phase-4 admin screen ships)
+## 4. Managing roles & permissions
 
-The Phase-4 in-app admin screen will do all this with checkboxes. **Until then, it's SQL.** Changes take effect within ~60s (the `PermissionHelper` cache TTL).
+**It's all point-and-click now** at `/ui/rbac-admin.html` (admin-only). Changes take effect within ~60s (the cache TTL).
+- **Edit a role's grants:** tick the Create/Read/Update/Delete boxes per application for each role (or **Check all / Uncheck all**), then Save.
+- **Create a custom role:** **+ New role** → key + display name; it appears in the grid immediately. Delete a custom role with its **Delete role** button (system roles can't be deleted).
+- **Assign roles to users:** the **Users & role assignments** section — search a user, tick one or more roles, Save. A user's effective access is the **union** of all their roles; the first checked role becomes their primary (login) role.
+
+The SQL below remains the fastest path for **bulk/scripted** changes.
 
 **See the current grid for a role:**
 ```sql
@@ -114,7 +132,9 @@ A component "asks for" a permission by a baked-in tag in its markup; `rbac.js` e
 - **Action button (layer 2):** add `data-rbac-op="claims.create"` to the button. It's **disabled** (greyed, tooltip) if the user lacks it.
 - Dynamically-rendered surfaces should call `window.AppRbac.applyGating(container)` after they paint (the sidebar, dashboard, and kanban already do).
 
-Already tagged: the sidebar menu (38 items), dashboard widgets (11), kanban RCM lanes, and `claims.html` action buttons. Remaining pages' buttons get the same one-line `data-rbac-op` treatment. The master list of component→permission also lives in `application_rbac` (for the Phase-4 admin screen + server-side component checks).
+Already tagged: the sidebar menu (38 items), dashboard widgets (11), kanban RCM lanes, and action buttons across **claims, payments, denials, users, patients, providers, eligibility, edi, appeals, remittance, claim-review, ar-followup, charge-master, medical-evidence, statements, practice-locations**. The master list of component→permission also lives in `application_rbac` (for the admin screen + server-side component checks).
+
+> Note: with the **central gate** now enforcing the backend, button tags are the *cosmetic* layer (grey out what you can't do); even an untagged button is still blocked at the server when its route is mapped. UI tags and the gate are independent — either can ship first.
 
 ---
 
@@ -122,13 +142,16 @@ Already tagged: the sidebar menu (38 items), dashboard widgets (11), kanban RCM 
 
 | Phase | What | Live? |
 |---|---|---|
-| 1 | 4 tables + seed | ✅ live (DB verified: 59/10/164/21) |
+| 1 | 7 tables + seed | ✅ live (DB verified: feature/roles/grants/components 69/10/~198/21 + apps/actions 21/64) |
 | 2 | table-driven `PermissionHelper` + `/api/me/permissions` | ✅ live |
-| 3 | UI gating (menus/widgets/kanban/buttons) | 🔵 committed; deploys with your next release; behind `RBAC_UI_GATING` |
-| 4 | in-app admin screen (manage roles/grants/components) | ⬜ not built — use SQL (§4) for now |
+| 3 | UI gating (menus/widgets/kanban/buttons + dynamic MutationObserver) | 🔵 committed; deploys with your next release; behind `RBAC_UI_GATING` |
+| 4 | in-app admin screen — role × app × CRUD grid, Check/Uncheck all, **create/delete role**, **user→role assignment (multi-role union)** | 🔵 committed (`/ui/rbac-admin.html`) |
+| **Keystone** | **central route→permission gate (`RbacGate`/`RbacRouteMap`) at `JacHttp.guard`** + multi-role union (`RbacResolver`) | 🔵 committed; behind `RBAC_ENFORCEMENT_ENABLED`/`RBAC_SHADOW_MODE` |
 | 5 | enforcement cutover | ⬜ not flipped — `RBAC_ENFORCEMENT_ENABLED` is OFF |
 
-**So right now:** the data + endpoint + UI tags are in, but **nothing is hidden or denied** until you set the flags per §3. Enforcement is entirely your call.
+**So right now:** the data + endpoint + UI tags + admin grid (create/delete role + user assignment) + the central enforcement gate are all in, but **nothing is hidden or denied** until you set the flags per §3. Enforcement is entirely your call.
+
+**Still open (tracked):** per-practice **differing grants** — each practice can now turn RBAC on/off (done), but every practice still shares the one system-default permission matrix. Giving a practice its *own* grants needs the practice dimension wired into `rbac_role_permissions` resolution. Does not block turning enforcement (global or per-practice) on with the shared matrix.
 
 ---
 
