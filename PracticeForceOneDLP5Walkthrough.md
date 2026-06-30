@@ -25,7 +25,7 @@ auto-generated **secondary (Medigap) claim**, and a final **write-off** that clo
 
 > ### Verification
 >
-> **23/23 steps, 0 non-pass** — fresh run on build **1609** (run `btyivr7nm`), staging healthy after
+> **23/23 steps, 0 non-pass** — fresh run on build **1609** (run `bpzmjihmj`), staging healthy after
 > migration `028` was applied (the earlier `42703` patient-insert break is resolved). Live deltas below
 > are raw `a->b` counts; cumulative counters drift run-to-run, the stable facts reproduce.
 
@@ -136,19 +136,79 @@ open the pending user → **"Create Patient / Chart"** button (confirm dialog).
 
 &nbsp;
 
-## Step 4 — Capture coverage (Medicare primary + United American secondary) · 🧑 USER
+## Step 4 — Establish coverage (Medicare primary + United American secondary) · 🧑 USER
 
-**Stimulus.** A chart with no insurance on file can't be billed; staff record what Robert reported.
+**Stimulus.** A chart with no usable coverage can't be billed. Robert *typed* his insurance in the portal
+intake — but typed text and card photos are evidence, not yet billable policies. This step turns that
+evidence into canonical `patient_insurances` rows.
 
-**Response.** Staff add **two** policies in priority order: **Medicare A & B as primary**, **United
-American as secondary**. Recording the secondary now is what lets the system auto-bill it later (Step 18)
-when Medicare leaves a balance.
+### What already happened automatically at chart creation (Step 3)
 
-**UI control.** **Patients** chart (`/ui/patients.html`, sidebar "Patients") → **"+ Add Insurance"**
-button (`addInsuranceBtn`, perm **`patients.edit`**) → fill the Add-Insurance form → Save. Repeat for the
-secondary.
+When staff created the chart, the server tried to **auto-promote** the portal coverage into
+`patient_insurances` — but only under a strict rule, and with two important gaps:
 
-**Under the hood.** `POST /api/patient-insurances` ×2. Board: stays `patient_needs_schedule`.
+- ✅ **Auto-created as a real policy** *only* for a primary/secondary/tertiary line where the patient
+  typed **both a payer name and a member ID** (and it isn't self-pay). Priority, group #, plan name/type,
+  subscriber name (split), DOB, and a relationship word→code map are filled in; the payer is matched in
+  `payers_master` or created.
+- 🖼️ **Card photos** the patient uploaded are saved as **Documents** (`document_type=insurance_card`) —
+  for *every* card, **even when no policy was created**. A document is not coverage.
+- ⚠️ **Medicare is never auto-promoted.** The intake captures Medicare in its **own block** (coverage
+  type, member ID, card), separate from the generic "primary insurance" object — and the promoter ignores
+  that block. So a Medicare-primary patient like Robert ends up with **no auto-created primary policy**,
+  only a Medicare card Document.
+- ⚠️ **Card-only / no-member-ID lines** are skipped entirely (no payer+member typed = no policy).
+
+So after Step 3, Robert typically has a **Medicare card on file but no primary policy**, and the
+secondary only if he typed United American's payer + member ID. The rest is left for staff to finish here.
+
+### The "Complete Insurance From Cards" dialog — what it is and how to use it
+
+Because of the gaps above, staff finish coverage with the **"Complete Insurance From Cards"** flow. It is
+a **staff finishing tool, not an OCR import** — it does **not** read the card pixels.
+
+**Where it is.** A blue **"Complete Insurance From Cards"** link appears on the **Kanban pre-check-in
+panel** and the **Portal Users review** panel; it deep-links to **Patients → Insurance tab**
+(`/ui/patients.html?...&tab=insurance`). There you see a **"Portal-submitted insurance evidence"** panel
+with, per coverage, **"Add Primary / Secondary / Tertiary Insurance From Card"** buttons (plus card-image
+preview links).
+
+**How to use it (step by step):**
+1. Click **"Add Primary Insurance From Card"** (or Secondary/Tertiary).
+2. The insurance editor opens **pre-filled from what the patient *typed*** (member ID, group, plan,
+   subscriber, relationship) and shows the **card image as a clickable preview** to eyeball.
+3. **Verify the pre-filled values against the card image**, pick/confirm the payer (or **"Add Payer"** to
+   create one), and fill anything blank.
+4. **Save** → writes a canonical `patient_insurances` policy.
+
+### ⚠️ Why the dialog can look "inaccurate vs. what the patient entered"
+
+This is the confusing part — and it's pre-fill behavior, not lost data:
+
+- **Medicare shows blank in the primary slot.** The primary pre-fill reads the generic top-level
+  insurance object, **not** the Medicare block — so a Medicare-primary patient opens "Add Primary From
+  Card" to empty payer/member fields even though they clearly entered Medicare (visible only as read-only
+  evidence + the card image). You fill it from the evidence.
+- **Payer is fuzzy-matched** (words like "insurance/health/plan" stripped) — it can pick a slightly
+  different existing payer or none; always confirm the payer.
+- **Relationship displays as a word, not a code.** Registration stores `spouse`/`child`; the dropdown
+  expects `01`/`19`/`G8`, so it may not show selected (the server-side auto-promoter maps these, the
+  dialog doesn't — re-select it).
+- **Subscriber name** is split naively on the first space.
+- **Card-only registrations pre-fill nothing** — the label sounds like the system read the card, but you
+  must type everything from the image.
+
+So the dialog is faithful to what the patient *typed* (where it reads the right block) but does **not**
+reconcile typed text vs. the card photo, and **skips the Medicare block** — which is exactly the
+"inaccurate" feeling. Staff are expected to verify against the card and correct.
+
+**UI control.** **Patients → Insurance tab** (`/ui/patients.html`, perm **`patients.edit`**) →
+**"Add Primary/Secondary/Tertiary Insurance From Card"** (or **"+ Add Insurance"** to enter manually) →
+verify/confirm → **Save**.
+
+**Under the hood.** `POST /api/patient-insurances` (one per policy; new payers via `/api/payers-master` +
+`/api/practice-payers`). *(DLP5's automated Step 4 posts Medicare-primary + United-American-secondary
+directly, standing in for this staff finishing step.)* Board: stays `patient_needs_schedule`.
 
 ---
 
@@ -491,5 +551,5 @@ node tests/ui/verify-dlp-dashboard-kanban-per-step.mjs \
 The runner is API-driven (it asserts the journey logic + the board/dashboard state). To click through it
 as a human, follow the **Exact UI control** column. In-app: **Staging → UAT Tests → DLP5 Journey**.
 
-*Last clean verification: build **1609** (run `btyivr7nm`), 23/23, 0 non-pass — staging healthy after
+*Last clean verification: build **1609** (run `bpzmjihmj`), 23/23, 0 non-pass — staging healthy after
 migration 028.*
