@@ -98,8 +98,13 @@ consent checkboxes — and submits it. He then proves the email is his by enteri
 This creates a *portal user* and a *pending registration packet*; **no chart exists yet** — the practice
 still has to review it.
 
-**UI control.** **Patient portal** → `/portal/new-patient-intake.html` → fill the form → **"Create
-Account"** button → on `/portal/confirm-email.html` enter the emailed code. **Role: none** (public).
+**UI control.** On the **patient portal login page** (`/portal/login.html`), in the **New Patient Intake**
+section, **select the practice from the Clinic dropdown** (`newPatientClinicIdentifier`), then click
+**"Start New Patient Intake"** (`newPatientIntakeStartLink`). On the intake form
+(`/portal/new-patient-intake.html`) fill demographics, address, emergency contact, coverage, medical
+history, and consents, then click **"Send New Patient Intake"** (`submitBtn`). Confirm the emailed code on
+`/portal/confirm-email.html`. **Role: none** (public self-service). *(The minimal "Create Account" on
+`register.html` is the separate flow for an existing patient who just needs portal access.)*
 
 **Under the hood.** `POST /api/portal/auth/register`; `POST /api/portal/auth/confirm-email`.
 **Kanban (live):** a card **"Castellano, Robert"** appears in **`review_registration`**.
@@ -448,7 +453,7 @@ is changed — it reads and reports.
 | # | Step | Actor | Exact UI control |
 |---|---|---|---|
 | 1 | Enable AI | 🧑 USER | AI Settings toggles (admin) |
-| 2 | Portal intake | 🧑 USER | **"Create Account"** form (portal) |
+| 2 | Portal intake | 🧑 USER | select **Clinic** dropdown → **"Start New Patient Intake"** → **"Send New Patient Intake"** (portal) |
 | 3 | Create chart | 🧑 USER | **"Create Patient / Chart"** (Portal Users, admin) |
 | 4 | Coverage | 🧑 USER | **"+ Add Insurance"** (Patients, `patients.edit`) |
 | 5 | Eligibility | 🧑 USER | **"Run eligibility"** (Verify Insurance / Kanban autopilot / card / Eligibility Queue) |
