@@ -20,16 +20,16 @@ the **evidence actually captured** when the journey was executed step-by-step:
 4. **Dashboard (live)** — the dashboard surfaces that moved, captured as raw deltas.
 5. **API** — the endpoint(s) the step calls.
 
-> **Last verified end-to-end:** live build **1602** (`3.1.448+build.1602.8e4e95bd4`), 2026-06-29 —
-> **23/23 steps passed, 0 non-pass** (run `bnmx23scr`), executed step-by-step with a Dashboard + Kanban
+> **Last verified end-to-end:** live build **1605** (`3.1.448+build.1605.8def2a8a1`), 2026-06-30 —
+> **23/23 steps passed, 0 non-pass** (run `bqgh8d9t4`), executed step-by-step with a Dashboard + Kanban
 > read after every step. This is the **full extended journey including the new financial close** (Step 18
 > payment, Step 19 write-off, Step 20 summary). All 12 AI flags enabled in MOCK mode; every AI capability
 > executed; the corrected paying 835 posted, the secondary payer was auto-billed (COB), and the denial
 > was written off. The **Kanban (live)** / **Dashboard (live)** lines are *raw deltas* — `a->b` means a
-> surface count changed from `a` to `b`. Steps 18–20 + teardown are from `bnmx23scr`; steps 0–17 are
-> representative of the clean runs (`bnmx23scr` + the earlier `byzs0u7l0`), which agree except for minor
-> step-6/7 settle-timing jitter (a card may read `patient_needs_schedule` vs `visit_in_progress`
-> depending on when the board is sampled).
+> surface count changed from `a` to `b`, captured live in run `bqgh8d9t4`. (Cumulative automation
+> counters like `era.denials` drift run-to-run; the stable facts — claims rebucketing, lane progression,
+> and the +1 deltas — are reproducible.) Steps 0–17 show minor step-6/7 settle-timing jitter (a card may
+> read `patient_needs_schedule` vs `visit_in_progress` depending on when the board is sampled).
 > Driver: `node tests/ui/verify-dlp-dashboard-kanban-per-step.mjs <baseUrl> ptm@esarks.com password dlp5`
 >
 > *Known flake (not a journey defect):* Step 6 booking can `409 PROVIDER_DOUBLE_BOOKED` when a leftover
@@ -375,7 +375,7 @@ denial is present for this claim.
 **Kanban (live).** Card moves to **`denial_appeal`** (+ lingering `patient_needs_schedule`).
 
 **Dashboard (live).** A burst of surfaces move: claims **`denied 11->12, ready_to_submit 1->0`**;
-**`workflow-summary → denials 8->9, ediQueue 1->0`**; **`automation-activity → era.denials 77->78,
+**`workflow-summary → denials 8->9, ediQueue 1->0`**; **`automation-activity → era.denials 81->82,
 erasProcessed 0->1`**; **`workflow-events`** newest = `auto_era_denial`; denials total **`10->11`**.
 
 **API.** `POST /api/era` (835 with `CAS*CO*50*200.00` — full charge non-covered);
@@ -554,7 +554,7 @@ denial, the patient-balance card, and the lingering schedule-request card.
 
 ---
 
-## End-state (before teardown, verified build 1602 / run `bnmx23scr`)
+## End-state (before teardown, verified build 1605 / run `bqgh8d9t4`)
 
 When the **extended** journey finishes (pre-teardown) the claim is **fully resolved**: the primary paid
 **$150** on appeal (denial flipped denied → **partial**), the Medigap secondary was **auto-billed** for
@@ -604,7 +604,7 @@ Live lanes/deltas are from the verified build-1601 step-by-step run. "lingering 
 | **11** | **AI: denial-risk scoring (pre-submission)** | `claim_needs_scrub` | (none at snapshot — risk tier write) |
 | **12** | **AI: Copilot chat (tool-using assistant)** | `claim_needs_scrub` | (none at board level — Copilot activity) |
 | 13 | Submit 837 to clearinghouse | `ready_to_submit` | `draft 60->59, ready_to_submit 0->1`; `ediQueue 0->1` |
-| 14 | **DENIAL: CO-50 non-covered** | `denial_appeal` | `denied 11->12, ready_to_submit 1->0`; `denials 8->9, ediQueue 1->0`; `era.denials 77->78, erasProcessed 0->1`; `auto_era_denial` |
+| 14 | **DENIAL: CO-50 non-covered** | `denial_appeal` | `denied 11->12, ready_to_submit 1->0`; `denials 8->9, ediQueue 1->0`; `era.denials 81->82, erasProcessed 0->1`; `auto_era_denial` |
 | **15** | **AI: generate appeal letter (review-required)** | `denial_appeal` | (none at snapshot — appeal activity) |
 | **16** | **AI: denial autopilot (record + hard-stop + reversal)** | `denial_appeal` | (none at board level — Autopilot ledger) |
 | **17** | **AI: self-tuning rule discovery** | `denial_appeal` | `erasProcessed 1->0`; candidates queued |
@@ -613,7 +613,7 @@ Live lanes/deltas are from the verified build-1601 step-by-step run. "lingering 
 | **20** | **AI capabilities summary** (incl. financial close) | (no lane change) | (none) |
 | T | Teardown (ClearDLP) | (no card) | `claims 87->85 [partial 6->5, ready 2->1]`; `ediQueue 1->0`; `denials 11->10`; `portal-users 1->0` |
 
-*AI steps are bolded. Steps 18–19 are the new financial close, verified live on build 1602 (run `bnmx23scr`).*
+*AI steps are bolded. Steps 18–19 are the new financial close, verified live on build 1605 (run `bqgh8d9t4`).*
 
 ---
 
@@ -657,11 +657,11 @@ charge is denied as non-covered. This demonstrates the **CARC 50** pathway (vs. 
 
 ---
 
-*Reference build — live build **1602**, 2026-06-29: commit `8e4e95bd4`. Robert Castellano
+*Reference build — live build **1605**, 2026-06-30: commit `8def2a8a1`. Robert Castellano
 (runId=dlp-{hash}); Medicare A&B + United American; same-day office visit with Dr. Chen; vitals BP
 134/80 · HR 76 · wt 198; AI coding suggest (CPT 99214 + E11.9/C61/Z85.46); claim ($200) submitted →
 denied (CO-50) → AI appeal drafted (review-required) → autopilot exercised (recorded / hard-stop blocked
 / reversed) → rule discovery → appeal filed & partially overturned → corrected 835 payment ($150) →
 Medigap secondary auto-billed (COB) → patient-balance card → residual denial written off → claim
 resolved. **Full 23-step journey verified 23/23, 0 non-pass** via
-`tests/ui/verify-dlp-dashboard-kanban-per-step.mjs dlp5` (clean run `bnmx23scr`).*
+`tests/ui/verify-dlp-dashboard-kanban-per-step.mjs dlp5` (clean run `bqgh8d9t4`).*
