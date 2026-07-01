@@ -28,8 +28,8 @@ Everything below was produced by **running the journey one step at a time agains
 reading both the Kanban board and the Dashboard after each step**, so the per-step state is real, not
 illustrative.
 
-> **Last verified end-to-end:** run **`bcnxvmcan`** (runId `d5inapp-5mlnbf0n`), **2026-07-01**, **23/23
-> steps, 0 non-pass** on build **1613** (`76297789c`). **12 AI flags ON** (mock mode) and exercised across
+> **Last verified end-to-end:** run **`bjbkg9lt3`** (runId `d5inapp-14i27eo3`), **2026-07-01**, **23/23
+> steps, 0 non-pass** on build **1614** (`7753ee0`). **12 AI flags ON** (mock mode) and exercised across
 > **8 AI capabilities**;
 > claim went created → submitted (837) → **denied (CARC 50 / medical necessity)** → **AI appeal drafted**
 > → **partially overturned** → **corrected 835 paid $150 of $200** → **$50 residual written off** →
@@ -525,7 +525,7 @@ denial clears from the open-denials counter).
 
 ---
 
-## Run summary (run `bcnxvmcan`, runId `d5inapp-5mlnbf0n`, build 1613, 2026-07-01)
+## Run summary (run `bjbkg9lt3`, runId `d5inapp-14i27eo3`, build 1614, 2026-07-01)
 
 - **23 steps, 0 non-pass.** 10 steps moved a Dashboard surface; 19 steps showed a Kanban card.
 - **8 AI capabilities exercised:** feature-flag enablement · coding suggestions · denial-risk scoring ·
