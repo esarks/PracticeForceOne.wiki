@@ -28,8 +28,9 @@ Everything below was produced by **running the journey one step at a time agains
 reading both the Kanban board and the Dashboard after each step**, so the per-step state is real, not
 illustrative.
 
-> **Last verified end-to-end:** run **`bczz9hs8h`**, **2026-07-01**, **23/23 steps, 0 non-pass** on the
-> current staging build. **12 AI flags ON** (mock mode) and exercised across **8 AI capabilities**;
+> **Last verified end-to-end:** run **`bcnxvmcan`** (runId `d5inapp-5mlnbf0n`), **2026-07-01**, **23/23
+> steps, 0 non-pass** on build **1613** (`76297789c`). **12 AI flags ON** (mock mode) and exercised across
+> **8 AI capabilities**;
 > claim went created → submitted (837) → **denied (CARC 50 / medical necessity)** → **AI appeal drafted**
 > → **partially overturned** → **corrected 835 paid $150 of $200** → **$50 residual written off** →
 > denial `written_off`, claim closed. 10 steps moved a Dashboard surface; 19 steps showed a Kanban card.
@@ -208,8 +209,8 @@ social/medical history, medications, screening, admission, financial, 8 consents
 become `insurance_card` **Documents**. *(Requires migration `028` — applied.)*
 **Reported output:** `chart <id> created + linked`.
 
-**Kanban result.** Card stays **`review_registration`** (advances to scheduling once coverage lands in
-Step 4).
+**Kanban result.** Card advances **`review_registration` → `patient_needs_schedule`** — chart creation
+itself moves the card to "needs appointment" (it does not wait for coverage).
 **Dashboard result.** portal-users pending **1→0**, **active 0→1, pending_review 1→0**.
 
 ---
@@ -233,7 +234,8 @@ verify, **Save**.
    Two canonical `patient_insurances` policies now exist — real coverage, not just cards on file.
    **Reported output:** `Medicare <primaryInsuranceId>; United American <secondaryInsuranceId>`.
 
-**Kanban result.** Card advances **`review_registration` → `patient_needs_schedule`**.
+**Kanban result.** Card stays **`patient_needs_schedule`** (coverage now backs the card; it moved there at
+chart creation in Step 3).
 **Dashboard result.** No counter change.
 
 ### Step 5 — Verify eligibility (Medicare ACTIVE)
@@ -269,8 +271,9 @@ Visit", reason "Diabetes follow-up + cancer surveillance"), then the front desk 
 
 **Kanban result.** **`visit_in_progress`** card appears (Robert now on **patient_needs_schedule** +
 **visit_in_progress**; board 10→11).
-**Dashboard result.** workflow-events newest → `appointment.status_changed`, `appointment.status_changed`,
-`auto_eligibility_flag`.
+**Dashboard result.** workflow-events newest → `appointment.status_changed`, `appointment.status_changed`
+(plus a concurrent automation event, e.g. `auto_era_payment`/`auto_eligibility_flag` from background
+processing — the two appointment events are this step's).
 
 ### Step 7 — Rooming / vitals
 
@@ -395,8 +398,9 @@ claim to denied.
 
 **Kanban result.** Card advances to **`denial_appeal`**.
 **Dashboard result.** **denied 0→1, ready_to_submit 1→0**; workflow-summary `{ denials 0→1, ediQueue 1→0 }`;
-automation-activity `{ era.denials 5→6, erasProcessed 6→7 }`; workflow-events → `auto_era_denial`;
-denials **0→1**.
+automation-activity `{ era.denials 6→7, erasProcessed 0→1 }`; workflow-events → `auto_era_denial`;
+denials **0→1**. *(automation-activity absolutes are cumulative for the practice; the +1 movement is this
+step's.)*
 
 ### Step 15 — AI generates an appeal letter *(AI capability #4)*
 
@@ -444,7 +448,9 @@ denial pattern — for human review, never auto-applied.
 candidates to a review queue — **never auto-applied**; a human promotes them.
 **Reported output:** `decision-tree v1 considered <N> denial group(s) -> wrote <M> pending candidate(s) (baseline rate <r>); <N> candidate(s) on the review queue (never auto-applied)`.
 
-**Kanban result.** No change. **Dashboard result.** automation-activity `{ erasProcessed 7→0, webhooksProcessed 4→0 }` (automation counters roll).
+**Kanban result.** No change. **Dashboard result.** no counter change this run (rule candidates surface in
+the Rule Candidates queue, not the RCM counters; automation-activity may roll depending on concurrent
+background processing).
 
 ---
 
@@ -474,8 +480,10 @@ overturns in part)*; then in **Remittance** the biller imports the corrected pay
 **Kanban result.** Robert now on **`ready_to_submit`** (secondary) **+ `patient_balance`** (residual);
 board 11→12.
 **Dashboard result.** claims **10→11**, **denied 1→0, partial 0→1, ready 1→2**; workflow-summary
-`{ denials 1→0, ediQueue 0→1 }`; automation-activity `{ appealsGenerated 9→10, era.payments 5→6, erasProcessed 0→1, secondaryClaims 5→6 }`; workflow-events → `auto_era_payment`, `auto_secondary_claim`,
-`auto_appeal_generated`.
+`{ ediQueue 0→1 }`; automation-activity `{ era.payments 6→7, erasProcessed 1→2, secondaryClaims 6→7 }`;
+workflow-events → `auto_era_payment`, `auto_secondary_claim`, `auto_era_denial`. *(automation-activity
+absolutes are cumulative; the +1 movements are this step's. The denials counter clears on Step 19's
+resolve.)*
 
 ### Step 19 — Residual balance written off → claim closed
 
@@ -490,7 +498,8 @@ Off** on the $50 residual.
 denial → `written_off`, claim closed.
 **Reported output:** `denial <denialId> written off ($50 residual) -> status=written_off; claim <claimNumber> closed (paid $150 + write-off $50 = $200 billed)`.
 
-**Kanban result.** No change. **Dashboard result.** No change.
+**Kanban result.** No change. **Dashboard result.** workflow-summary `{ denials 1→0 }` (the resolved
+denial clears from the open-denials counter).
 
 ### Step 20 — AI capabilities summary *(AI capability #7)*
 
@@ -516,7 +525,7 @@ denial → `written_off`, claim closed.
 
 ---
 
-## Run summary (run `bczz9hs8h`, 2026-07-01)
+## Run summary (run `bcnxvmcan`, runId `d5inapp-5mlnbf0n`, build 1613, 2026-07-01)
 
 - **23 steps, 0 non-pass.** 10 steps moved a Dashboard surface; 19 steps showed a Kanban card.
 - **8 AI capabilities exercised:** feature-flag enablement · coding suggestions · denial-risk scoring ·
