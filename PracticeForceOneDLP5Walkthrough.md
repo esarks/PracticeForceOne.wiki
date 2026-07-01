@@ -28,8 +28,8 @@ Everything below was produced by **running the journey one step at a time agains
 reading both the Kanban board and the Dashboard after each step**, so the per-step state is real, not
 illustrative.
 
-> **Last verified end-to-end:** run **`bjbkg9lt3`** (runId `d5inapp-14i27eo3`), **2026-07-01**, **23/23
-> steps, 0 non-pass** on build **1614** (`7753ee0`). **12 AI flags ON** (mock mode) and exercised across
+> **Last verified end-to-end:** run **`bg7ps5kw1`** (runId `d5inapp-c0g59wqb`), **2026-07-01**, **23/23
+> steps, 0 non-pass** on build **1616** (`9005c5da2`). **12 AI flags ON** (mock mode) and exercised across
 > **8 AI capabilities**;
 > claim went created → submitted (837) → **denied (CARC 50 / medical necessity)** → **AI appeal drafted**
 > → **partially overturned** → **corrected 835 paid $150 of $200** → **$50 residual written off** →
@@ -525,9 +525,11 @@ denial clears from the open-denials counter).
 
 ---
 
-## Run summary (run `bjbkg9lt3`, runId `d5inapp-14i27eo3`, build 1614, 2026-07-01)
+## Run summary (run `bg7ps5kw1`, runId `d5inapp-c0g59wqb`, build 1616, 2026-07-01)
 
-- **23 steps, 0 non-pass.** 10 steps moved a Dashboard surface; 19 steps showed a Kanban card.
+- **23 steps, 0 non-pass.** 8 steps moved a Dashboard surface; 19 steps showed a Kanban card. (Whether a
+  step registers a Dashboard delta varies run-to-run for the appointment/eligibility events, which may
+  already be the newest on the feed; the Kanban lane walk and the RCM/claim deltas are stable.)
 - **8 AI capabilities exercised:** feature-flag enablement · coding suggestions · denial-risk scoring ·
   tool-using copilot · appeal-letter generation · denial autopilot (record + hard-stop + reversal) ·
   self-tuning rule discovery · AI summary.
