@@ -184,6 +184,12 @@ This wiki contains comprehensive documentation for JAC (Java Architects Companio
 - Practical guide for scheduling from Calendar, Patient Chart, Kanban, and Waitlist Match.
 - Explains how Availability Templates, Provider Calendar, Provider Openings, and Calendar appointment creation fit together.
 
+### Day-in-the-Life Walkthroughs (verified end-to-end journeys)
+Step-by-step teaching walkthroughs — each traces one patient through the whole system with the exact screen, API call, payload, codes, dollar amounts, and Kanban/Dashboard movement per step. Verified live and re-run after deploys/restaging.
+- [PracticeForceOneDLP6Walkthrough.md](PracticeForceOneDLP6Walkthrough.md) — **DLP6: prior-authorized in-office procedure** (Eleanor Whitfield). Minimal registration → detailed check-in (Medicare + Medigap) → eligibility → prior auth create + approve → encounter (diagnosis + procedure CPT 20610/99213) → eRx sent → 837 → payment + required write-off → closed. Verified 19/19; durable across restaging.
+- [PracticeForceOneDLP5Walkthrough.md](PracticeForceOneDLP5Walkthrough.md) — **DLP5: AI-capabilities journey** (Robert Castellano). Feature-flag enablement, AI coding, denial-risk scoring, copilot, appeal generation, denial autopilot, self-tuning rules — over a full clinical + financial close.
+- [PracticeForceOneDLPWalkthrough.md](PracticeForceOneDLPWalkthrough.md) — **DLP4: cardiology clinical base** — the happy-path new-patient visit the AI/procedure journeys build on.
+
 ### [PracticeForceOneLinkedIn2.md](PracticeForceOneLinkedIn2.md)
 **LinkedIn Series 2: How to Implement Real Agent AIs in a Working Application**
 - Follow-up article plan for practical examples from the PracticeForceOne™ multi-agent workflow
