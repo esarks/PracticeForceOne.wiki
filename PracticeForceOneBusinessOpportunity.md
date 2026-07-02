@@ -3,6 +3,13 @@
 Review date: 2026-06-23
 Last updated: 2026-06-23
 
+> **Update (2026-07-02):** The company is now formed — **PracticeForceOne, LLC**
+> (Florida, single-member — Paul Marshall, filed 2026-06-11) — to commercialize the
+> platform. See the companion
+> **[PracticeForceOneBusinessPlan](<PracticeForceOneBusinessPlan.md>)** for the build
+> process, the first pilot (a clinic in Oklahoma City), the runway to go-live, the
+> major hurdles, and the funding plan.
+
 ## The Opportunity in One Sentence
 
 You sit at the intersection of two worlds that almost never overlap " you

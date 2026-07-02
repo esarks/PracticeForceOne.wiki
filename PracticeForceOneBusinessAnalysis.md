@@ -11,6 +11,14 @@ Last updated: 2026-06-23
 > -- that architecture story still holds -- but read "prove the MR2 workflow" as
 > already-shipped foundation, not as the leading edge of current work.
 
+> **Update (2026-07-02):** PracticeForceOne is now a formed company —
+> **PracticeForceOne, LLC** (Florida, single-member, filed 2026-06-11) — created to
+> commercialize the platform. The companion
+> **[PracticeForceOneBusinessPlan](<PracticeForceOneBusinessPlan.md>)** lays out the
+> build process, the first clinical pilot (a clinic in Oklahoma City), the runway to
+> go-live, the major hurdles (clearinghouse/EDI, HIPAA readiness, platform
+> stabilization), and the funding needed. Read this analysis alongside that plan.
+
 ## Executive Take
 
 PracticeForceOne's strongest business opportunity is a workflow-first healthcare operations and revenue platform for ambulatory practices. The MR2 clinical layer makes the platform more valuable because it connects patient intake, chart context, encounter completion, coding, and billing into one operating workflow.
