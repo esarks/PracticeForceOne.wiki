@@ -7,8 +7,9 @@ Last updated: 2026-06-23
 > (Florida, single-member — Paul Marshall, filed 2026-06-11) — to commercialize the
 > platform. See the companion
 > **[PracticeForceOneBusinessPlan](<PracticeForceOneBusinessPlan.md>)** for the build
-> process, the first pilot (a clinic in Oklahoma City), the runway to go-live, the
-> major hurdles, and the funding plan.
+> process, the go-to-market (the founder's own practice as Customer #1, then the
+> clinical peer network; an Oklahoma City clinic is an early external reference), the
+> runway to go-live, the major hurdles, and the funding plan.
 
 ## The Opportunity in One Sentence
 

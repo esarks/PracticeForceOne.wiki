@@ -15,9 +15,10 @@ Last updated: 2026-06-23
 > **PracticeForceOne, LLC** (Florida, single-member, filed 2026-06-11) — created to
 > commercialize the platform. The companion
 > **[PracticeForceOneBusinessPlan](<PracticeForceOneBusinessPlan.md>)** lays out the
-> build process, the first clinical pilot (a clinic in Oklahoma City), the runway to
-> go-live, the major hurdles (clearinghouse/EDI, HIPAA readiness, platform
-> stabilization), and the funding needed. Read this analysis alongside that plan.
+> build process, the go-to-market (the founder's own practice as Customer #1, then
+> the clinical peer network; an Oklahoma City clinic serves as an early reference),
+> the runway to go-live, the major hurdles (clearinghouse/EDI, HIPAA readiness,
+> platform stabilization), and the funding needed. Read this analysis alongside it.
 
 ## Executive Take
 

@@ -1,7 +1,7 @@
 # PracticeForceOne — Business Plan
 
 _Last rewritten: 2026-07-02 · Owner: Paul Marshall · Entity: PracticeForceOne, LLC (Florida)_
-_Status: pre-revenue, product in active development (staging build ~1619), first clinical pilot in discovery._
+_Status: pre-revenue, product in active development (staging build ~1619); go-to-market begins with the founder's own practice as Customer #1._
 
 ---
 
@@ -11,9 +11,11 @@ _Status: pre-revenue, product in active development (staging build ~1619), first
 
 The product is being built as a single, code-generated Java application (the JAC platform) deployed on Google Cloud, and is already running end-to-end in a staging environment. The company, **PracticeForceOne, LLC**, was formed in Florida on 2026-06-11 to own, market, and commercialize the product independently of the founder's prior consultancy.
 
-The immediate commercial objective is a **paid production pilot with a clinic in Oklahoma City**, converting a completed discovery engagement into the first reference customer. That pilot anchors a roughly **9–12 month runway to general availability (GA)**, gated primarily by HIPAA-grade security readiness, a production clearinghouse/EDI connection for real claim submission, and hardening of the platform for multi-clinic use.
+The immediate commercial objective is to run the **founder's own practice as Customer #1** — proving reconciled, CPA-audited revenue-cycle outcomes before asking anyone else to trust the numbers — then to grow through the founder's clinical peer network. (An early external clinic engagement in Oklahoma City has already provided a real-world workflow and payer-mix reference.) This anchors a roughly **9–12 month runway to general availability (GA)**, gated primarily by HIPAA-grade security readiness, a production clearinghouse/EDI connection for real claim submission, and hardening of the platform for multi-clinic use.
 
-The business is bootstrapped today. A **seed raise in the ~$250K–$500K range** would compress the timeline to GA, fund compliance and clearinghouse enrollment, and add the first billing/clinical subject-matter hire alongside the founder. A fully bootstrapped path to the first paying pilot is also viable at far lower cash cost, trading speed for capital.
+The founder's profile is central to the case: a **practicing clinician with CPA and audit credentials**, which collapses the two hardest problems in the billing-services market — peer trust and domain accuracy — at once.
+
+The business is bootstrapped today. A **seed raise in the ~$250K–$500K range** would compress the timeline to GA, fund compliance and clearinghouse enrollment, and add the first billing specialist alongside the founder. A fully bootstrapped path to first revenue (the founder's own practice) is also viable at far lower cash cost, trading speed for capital.
 
 ---
 
@@ -26,11 +28,14 @@ The business is bootstrapped today. A **seed raise in the ~$250K–$500K range**
 | Owner | Paul Marshall (100%) |
 | Primary domain | **practiceforceone.com** (`.net` redirects to `.com`) |
 | Related entity | Architects of Software Design, Corp. — holds the underlying JAC code-generation IP (licensing/assignment to the LLC is an open item; see §10) |
-| Current stage | Pre-revenue; product in active development; first pilot in discovery |
+| Founder | Practicing clinician with CPA + audit credentials; runs an active practice that becomes Customer #1 |
+| Current stage | Pre-revenue; product in active development; go-to-market starting with the founder's own practice |
 
 **Mission.** Give independent and small-group clinics the revenue-cycle horsepower of a large billing department — through software and AI — so they keep more of what they earn and spend less time fighting payers.
 
 **Why a new LLC.** The product is being separated from the founder's prior consulting corporation so it can be marketed, sold, insured, and (if desired) financed on its own footing, with clean IP ownership, its own brand and domains, its own banking, and its own liability boundary for handling protected health information (PHI).
+
+**Founder advantage.** The founder combines a rare set of qualifications: clinical practice (peer credibility and inside knowledge of the clinical workflow), a **CPA credential** and **audit background** (financial rigor, and an unusual ability to find underpayments and ERA/EOB mismatches), compliance fluency, and — critically — **an active practice that serves as Customer #1**. This means the platform is proven on reconciled, CPA-audited numbers in the founder's own clinic before any external sale. See **[BusinessOpportunity](<PracticeForceOneBusinessOpportunity.md>)** and **[BusinessCase](<BusinessCase.md>)** for the full articulation.
 
 ---
 
@@ -82,20 +87,18 @@ PracticeForceOne is built on **JAC (Java Architects Companion)**, a code-generat
 
 ---
 
-## 6. The Oklahoma City Clinic Engagement
+## 6. First Customer: The Founder's Own Practice
 
-The first commercial motion is a **discovery-to-pilot** engagement with a clinic in Oklahoma City.
+The first commercial motion is **Customer #1 = the founder's own practice.** Because the founder is a practicing clinician, the platform can go live in a real clinic with **no sales effort, no pilot negotiation, and no external dependency** — and the founder's CPA/audit discipline means every result is reconciled and defensible before it is ever cited to a prospect.
 
-**Discovery (done / in progress).** A structured on-site walkthrough shadows a patient front-to-back and a claim start-to-finish, and lets staff show where the process actually hurts — captured against a deep-dive checklist covering front desk, eligibility, the payer landscape, coding, claim submission, denials, A/R, medications/eRx, and reporting. The goal is to ground the product in one real practice's workflow rather than assumptions.
+**Why own-practice-first wins:**
+1. **Zero customer-acquisition cost** to reach first revenue and live proof.
+2. **CPA-audited outcomes** — first-pass acceptance, denial rate, days-in-A/R, and underpayment recovery, verified by an operator trained to audit them.
+3. **The most compelling demo in the industry:** "come see it working in my own practice," backed by numbers a CPA will stand behind.
 
-**What the engagement is designed to produce:**
-1. A validated, real-world workflow map and payer mix to prioritize the roadmap.
-2. A concrete pilot scope — which workflows go live first (likely registration + eligibility + claim submission + denial work).
-3. A reference relationship: a named clinic willing to be a case study and proof point for the next customers.
+**Oklahoma reference engagement.** In parallel, a structured discovery walkthrough of an external clinic in Oklahoma City — shadowing a patient front-to-back and a claim start-to-finish against a deep-dive checklist (front desk, eligibility, payer landscape, coding, submission, denials, A/R, eRx, reporting) — has grounded the roadmap in a second real practice's workflow and the Oklahoma payer mix. It serves as the template for the **first external peer client** once the founder's own-practice numbers are in hand.
 
-**Pilot design (proposed).** A time-boxed paid pilot (e.g., 60–90 days) running a defined slice of the clinic's real claims through PracticeForceOne in parallel with their current process, measuring clean-claim rate, denial rate, days-in-A/R, and staff time saved. Success criteria and a conversion-to-subscription path are agreed up front.
-
-**Why it matters.** A single well-run pilot with quantified results is the difference between "a demo" and "a company." It de-risks the product, produces the metrics investors and future buyers ask for, and turns the founder's domain work into a repeatable sales story.
+**Why it matters.** Proving the platform on the founder's own reconciled numbers turns this from "a demo" into "a company," and converts the founder's clinical + financial domain work into a repeatable, referral-led sales story across the clinical peer network.
 
 ---
 
@@ -109,11 +112,11 @@ The first commercial motion is a **discovery-to-pilot** engagement with a clinic
 - Implementation/onboarding fee for data migration and payer enrollment.
 
 **Go-to-market sequence:**
-1. **Pilot** (Oklahoma City clinic) → quantified results.
-2. **Reference-led local expansion** — similar independent clinics in Oklahoma, sold on the pilot's metrics and the shared payer landscape.
-3. **Segment expansion** — adjacent specialties and additional states as compliance and payer coverage broaden.
+1. **Own practice (Customer #1)** → live, CPA-audited outcomes.
+2. **Referral-led peer expansion** — colleagues in the founder's specialty and network, sold on the founder's own reconciled metrics (the Oklahoma City reference clinic is a natural first external client).
+3. **Segment expansion** — adjacent specialties and additional geographies as compliance and payer coverage broaden.
 
-Early sales are founder-led and consultative (the discovery process *is* the sales process), which suits a complex, trust-heavy healthcare buyer.
+Early sales are founder-led and consultative, carried by clinical peer trust and CPA-audited proof — which suits a complex, trust-heavy healthcare buyer.
 
 ---
 
@@ -125,11 +128,11 @@ Indicative phases from today (mid-2026). Dates compress with funding (§11) and 
 |---|---|---|
 | **P0 — Product stabilization** | Now → ~Q3 2026 | Core workflows (registration → claim → denial) reliably green in staging; generator/CRUD defects cleared; backup/restore and RBAC solid |
 | **P1 — Compliance & security readiness** | ~Q3–Q4 2026 | HIPAA Security Rule controls implemented; risk assessment; BAA template; audit logging; encryption at rest/in transit; access controls; incident-response plan |
-| **P2 — Clearinghouse / EDI** | ~Q4 2026 | Production connection for 837 claim submission and 835 remittance (via a clearinghouse such as Availity/Optum, or direct payer connections); payer enrollment for the pilot clinic |
-| **P3 — Pilot go-live** | ~Q4 2026 – Q1 2027 | Pilot clinic running real claims in parallel; success metrics instrumented and tracked |
-| **P4 — General availability** | ~Q1–Q2 2027 | Multi-clinic onboarding runbook; support process; pricing/contracts finalized; second and third customers in pipeline |
+| **P2 — Clearinghouse / EDI** | ~Q4 2026 | Production connection for 837 claim submission and 835 remittance (via a clearinghouse such as Availity/Optum, or direct payer connections); payer enrollment for the founder's practice |
+| **P3 — Own-practice go-live** | ~Q4 2026 – Q1 2027 | The founder's own practice submitting real claims to real payers on PracticeForceOne; CPA-audited success metrics instrumented and tracked |
+| **P4 — External clients & GA** | ~Q1–Q2 2027 | First external peer client(s) live; multi-clinic onboarding runbook; support process; pricing/contracts finalized |
 
-**Definition of "go-live":** the pilot clinic submits **real claims to real payers** through PracticeForceOne and posts real remittances — not a demo, and not parallel-only. That single event is the fulcrum of the whole plan.
+**Definition of "go-live":** the founder's own practice submits **real claims to real payers** through PracticeForceOne and posts real remittances — not a demo, and not parallel-only. That single event is the fulcrum of the whole plan.
 
 ---
 
@@ -174,9 +177,9 @@ The company is **bootstrapped** today and can reach the first paid pilot on mode
 - **Bootstrapped-to-pilot (minimal cash).** Founder-funded; spend concentrated on compliance essentials, clearinghouse enrollment, and infra. Slower, but reaches a paid pilot and first revenue with little dilution. Estimated hard cash outside founder time: **~$40K–$80K**.
 - **Seed raise (~$250K–$500K).** Funds compliance, clearinghouse, infrastructure, insurance, brand, **and a first hire**, plus founder runway — compressing the timeline to GA and the first several paying customers, and producing the metrics for a larger round if the model proves out.
 
-**Use of a seed round, in priority order:** (1) HIPAA/security readiness, (2) clearinghouse/EDI to enable real claims, (3) platform hardening + first engineering/SME hire, (4) pilot execution and instrumentation, (5) GA onboarding tooling and early sales.
+**Use of a seed round, in priority order:** (1) HIPAA/security readiness, (2) clearinghouse/EDI to enable real claims, (3) platform hardening + first billing specialist, (4) own-practice go-live instrumentation, (5) GA onboarding tooling and early external sales.
 
-**What unlocks funding:** the Oklahoma pilot's quantified results (clean-claim rate, denial reduction, A/R days, staff hours saved). One credible pilot converts this from a promising build into an investable, revenue-generating company.
+**What unlocks funding:** the founder's own-practice results — CPA-audited (clean-claim rate, denial reduction, A/R days, underpayment recovery, staff hours saved). One credible, reconciled proof point converts this from a promising build into an investable, revenue-generating company.
 
 ---
 
@@ -184,19 +187,19 @@ The company is **bootstrapped** today and can reach the first paid pilot on mode
 
 **Near-term (next ~90 days)**
 - Drive core workflow defects (provider CRUD and generator issues) to zero in staging.
-- Finalize the Oklahoma pilot scope, success metrics, and pilot agreement (with BAA).
+- Define the founder's own-practice go-live scope and CPA-audited success metrics.
 - Complete a HIPAA security risk assessment and a controls gap list.
-- Select a clearinghouse and begin payer-enrollment planning for the pilot clinic.
+- Select a clearinghouse and begin payer-enrollment planning for the founder's practice.
 - Execute the IP assignment/license into PracticeForceOne, LLC; resolve open LLC items (registered agent, EIN, banking).
 
 **Mid-term (3–9 months)**
 - Implement priority security controls; stand up production environment separate from staging.
-- Establish the clearinghouse connection; submit first real 837 / receive first 835 for the pilot.
-- Go live with the pilot clinic in parallel; instrument and report metrics.
-- Build the multi-clinic onboarding runbook; line up customers #2 and #3.
+- Establish the clearinghouse connection; submit first real 837 / receive first 835 for the founder's practice.
+- Go live in the founder's own practice; instrument and report CPA-audited metrics.
+- Sign the first external peer client (the Oklahoma City reference clinic is a natural first); build the multi-clinic onboarding runbook.
 
 **Decision point**
-- With pilot metrics in hand: choose **bootstrap-and-grow** vs. **raise a seed** to accelerate GA and sales.
+- With own-practice metrics in hand: choose **bootstrap-and-grow** vs. **raise a seed** to accelerate GA and external sales.
 
 ---
 
@@ -207,9 +210,9 @@ The company is **bootstrapped** today and can reach the first paid pilot on mode
 | Single-founder bandwidth / continuity | First hire on funding; AI-accelerated engineering; documented runbooks |
 | PHI / security exposure | HIPAA readiness before any live data; encryption, audit, access control, insurance |
 | No real claim path yet | Prioritize clearinghouse/EDI as a gating milestone (P2) |
-| Long, trust-heavy sales cycle | Lead with the discovery-based pilot and quantified references |
+| Long, trust-heavy sales cycle | Lead with the founder's own-practice results (CPA-audited) and clinical peer trust |
 | Platform still stabilizing | Characterization/UAT gates; drive defect classes to zero before go-live |
-| Capital constraints | Viable bootstrapped path to pilot; raise only to accelerate, from a position of proof |
+| Capital constraints | Viable bootstrapped path to first revenue (own practice); raise only to accelerate, from a position of proof |
 | IP ambiguity (pre-LLC code, JAC license) | Execute assignment/license into the LLC early |
 
 ---
@@ -219,8 +222,9 @@ The company is **bootstrapped** today and can reach the first paid pilot on mode
 - **Entity:** PracticeForceOne, LLC — Florida, single-member (Paul Marshall), filed 2026-06-11 (Sunbiz).
 - **Domains:** practiceforceone.com (primary), practiceforceone.net (redirect).
 - **Product:** AI-assisted RCM + practice-operations platform on the JAC code-generation stack, deployed on Google Cloud Run + Cloud SQL; staging build ~1619.
-- **First market:** Oklahoma (Oklahoma City clinic pilot); payer focus includes Medicare/MA, SoonerCare/SoonerSelect, BCBS of Oklahoma, HealthChoice.
-- **Related business docs:** `business/README.md`, `business/Decisions.md`, `business/01-LLC-Formation-Sunbiz.md`, `business/04-Trademark-Plan.md`, `business/05-Compliance-Calendar.md`, `business/formation-documents/`.
+- **First customer:** the founder's own practice (Customer #1). **First market:** Oklahoma, with an external Oklahoma City clinic as an early reference/first-external-client template; payer focus includes Medicare/MA, SoonerCare/SoonerSelect, BCBS of Oklahoma, HealthChoice.
+- **Founder:** practicing clinician with CPA + audit credentials (see [BusinessOpportunity](<PracticeForceOneBusinessOpportunity.md>) and [BusinessCase](<BusinessCase.md>)).
+- **Related business docs** (in the app repo under `jac2024/app/com/claimsprocessing/business/`): `README.md`, `Decisions.md`, `01-LLC-Formation-Sunbiz.md`, `04-Trademark-Plan.md`, `05-Compliance-Calendar.md`, `formation-documents/`.
 - **Discovery reference:** `PracticeForceOneClinicWalkthrough.md` (Oklahoma visit deep-dive).
 
 _This plan is a living document. Update it as the pilot scope firms up, compliance and clearinghouse decisions are made, and the bootstrap-vs-raise decision is taken._
