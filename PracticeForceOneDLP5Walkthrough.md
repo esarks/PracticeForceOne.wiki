@@ -28,8 +28,8 @@ Everything below was produced by **running the journey one step at a time agains
 reading both the Kanban board and the Dashboard after each step**, so the per-step state is real, not
 illustrative.
 
-> **Last verified end-to-end:** run **`bg7ps5kw1`** (runId `d5inapp-c0g59wqb`), **2026-07-01**, **23/23
-> steps, 0 non-pass** on build **1616** (`9005c5da2`). **12 AI flags ON** (mock mode) and exercised across
+> **Last verified end-to-end:** run **`bf7nrjbsj`** (runId `d5inapp-e158zrut`), **2026-07-02**, **23/23
+> steps, 0 non-pass** on build **1618** (`d95465683`). **12 AI flags ON** (mock mode) and exercised across
 > **8 AI capabilities**;
 > claim went created → submitted (837) → **denied (CARC 50 / medical necessity)** → **AI appeal drafted**
 > → **partially overturned** → **corrected 835 paid $150 of $200** → **$50 residual written off** →
@@ -525,11 +525,13 @@ denial clears from the open-denials counter).
 
 ---
 
-## Run summary (run `bg7ps5kw1`, runId `d5inapp-c0g59wqb`, build 1616, 2026-07-01)
+## Run summary (run `bf7nrjbsj`, runId `d5inapp-e158zrut`, build 1618, 2026-07-02)
 
-- **23 steps, 0 non-pass.** 8 steps moved a Dashboard surface; 19 steps showed a Kanban card. (Whether a
-  step registers a Dashboard delta varies run-to-run for the appointment/eligibility events, which may
-  already be the newest on the feed; the Kanban lane walk and the RCM/claim deltas are stable.)
+- **23 steps, 0 non-pass.** 10 steps moved a Dashboard surface; 19 steps showed a Kanban card. (Absolute
+  Dashboard counts reflect the practice's accumulated volume — a Staging Promote ran during this pass, so
+  baselines are higher — but each step's **movement** is what matters and is stable run-to-run. Which
+  appointment/eligibility events register a new Dashboard delta can vary; the Kanban lane walk and the
+  RCM/claim deltas are stable.)
 - **8 AI capabilities exercised:** feature-flag enablement · coding suggestions · denial-risk scoring ·
   tool-using copilot · appeal-letter generation · denial autopilot (record + hard-stop + reversal) ·
   self-tuning rule discovery · AI summary.
