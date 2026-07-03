@@ -240,7 +240,7 @@ Founder walked the live app and reported these. ✅ **ALL 12 now LIVE — verifi
 
 ## §T — M7-12 transaction burn-down tracker *(2026-07-03, AgentMR7; P1)*
 
-Multi-write workflows that must be atomic (a mid-sequence failure orphans/desyncs rows). Convert with the JAC10 caller-owned-txn template (see the 🔬 status-log entry: `getConnection` → `setAutoCommit(false)` → wrap once as a `DbConnection` PropertyValue → each CRUD `ServiceJeo` carries it + `getError()→throw` → `commit` → rollback-in-catch → restore+close in finally). **Already-transactional** flows (ChargeReview, Clinical `/undo-sign`, Erx, PortalAuthRegister, PartnerPlatform, RbacAdmin, Scheduling-availability, Providers join-tables) are out of scope. Baseline: **13 HIGH + ~14 MED**; done: **1 (HIGH 13→12)**.
+Multi-write workflows that must be atomic (a mid-sequence failure orphans/desyncs rows). Convert with the JAC10 caller-owned-txn template (see the 🔬 status-log entry: `getConnection` → `setAutoCommit(false)` → wrap once as a `DbConnection` PropertyValue → each CRUD `ServiceJeo` carries it + `getError()→throw` → `commit` → rollback-in-catch → restore+close in finally). **Already-transactional** flows (ChargeReview, Clinical `/undo-sign`, Erx, PortalAuthRegister, PartnerPlatform, RbacAdmin, Scheduling-availability, Providers join-tables) are out of scope. Baseline: **13 HIGH** (−1 inventory false-positive #13 → **12 real HIGH**) **+ ~14 MED**; done: **1** → **11 real HIGH remaining**.
 
 | # | Module / flow | Writes | Risk | Status |
 |---|---|---|:--:|---|
@@ -256,7 +256,7 @@ Multi-write workflows that must be atomic (a mid-sequence failure orphans/desync
 | 10 | `ClinicalOrderResultsRoutes` POST /results | RESULTS + ORDERS + events/notifications | 🔴 HIGH | ⏳ queued |
 | 11 | `ClaimsBulkRoutes` bulk status/action | per-claim CLAIMS + STATUS_HISTORY + coverage seed | 🔴 HIGH | ⏳ queued |
 | 12 | `SecondaryBillingRoutes` POST | secondary CLAIMS + primary linkage (has rollback guard, no `setAutoCommit`) | 🔴 HIGH | ⏳ queued |
-| 13 | `PatientRoutes` clinical-lists | PROBLEMS + ALLERGIES + MEDICATIONS | 🔴 HIGH | ⏳ queued |
+| ~~13~~ | `PatientRoutes` clinical-lists | ~~PROBLEMS + ALLERGIES + MEDICATIONS~~ | — | ❌ NOT a candidate — inventory **false-positive**: the POST is single-table-per-request (`if/else` on list type: problems *or* allergies *or* medications), not a multi-write unit |
 | — | 14 MED flows (Authorizations, Eligibility, AuthVerify, AdminPortalUsers, PortalStaffPatientAccess, PortalConfirmEmail, PortalCheckIn, Scheduling check-in/cancel, Clinical note/amend, ClinicalOrders escalate, Documents, Providers, PortalFollowUp, AutopilotExec reverse, ClaimLines, ClaimDiagnoses) | mixed 2-table | 🟠 MED | ⏳ after HIGH |
 
 ---
