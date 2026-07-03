@@ -24,9 +24,9 @@ guarantee it proves**:
 4. **Asserts (MR7/MR8)** — the specific guarantee proven and the observed result.
 5. **Kanban / Dashboard** — the surface deltas (read live).
 
-> **Last verified end-to-end:** runId **`d7px-tibraobb`**, **2026-07-03**, **20/20 steps, 0 non-pass** on
-> build **1629** (`eb84b531a`) — run via the standalone `bin\dlp7-verify.ps1` (headless isolated Chrome;
-> full trace saved to `bin/dlp7-results/dlp7-verify-20260703-104328.log`). Live flag modes this run — read
+> **Last verified end-to-end:** runId **`d7px-xonbo82y`**, **2026-07-03**, **20/20 steps, 0 non-pass** on
+> build **1630** (`4c7316e26`) — run via the standalone `bin\dlp7-verify.ps1` (headless isolated Chrome;
+> full trace saved to `bin/dlp7-results/dlp7-verify-20260703-110905.log`). Live flag modes this run — read
 > live from `GET /api/admin/ai-flags?scope=global` — were **RBAC ENFORCEMENT = ON**, **MFA enforcement = OFF
 > (built/dormant)**, **drug-safety screen = OFF (warn-only)**. Because RBAC was ON, the per-role probes
 > verified **403-by-role is actually enforced**; MFA and drug-safety verified their dormant-but-built
@@ -243,10 +243,10 @@ in the **Asserts** line.
 
 ---
 
-## Run summary (runId `d7px-tibraobb`, build 1629 `eb84b531a`, 2026-07-03)
+## Run summary (runId `d7px-xonbo82y`, build 1630 `4c7316e26`, 2026-07-03)
 
 - **20 steps, 0 non-pass.** 7 steps moved a Dashboard surface; the patient walked 6 Kanban lanes. **No
-  MR7/MR8 enforcement gap found.** Trace: `bin/dlp7-results/dlp7-verify-20260703-104328.log`.
+  MR7/MR8 enforcement gap found.** Trace: `bin/dlp7-results/dlp7-verify-20260703-110905.log`.
 - **MR7 verified:** portal lockout (423), write-reply honesty, error sanitization, atomic encounter-sign,
   `/api/health` DB probe, MFA (built/dormant).
 - **MR8 verified:** RBAC Phase-3 **enforced 403-by-role** (RBAC ON), durable audit read-back +
