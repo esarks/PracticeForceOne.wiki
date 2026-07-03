@@ -60,7 +60,7 @@
 - **Audit:** `AuditWriter` — reply-checked, collision-resistant IDs, SHA-256 integrity, Cloud-Logging fallback; **zero** silently-dropped audits.
 - **Encryption:** AES-256-GCM + HMAC blind-index, fail-safe (never breaks a write), dual-read (migration-free flip). P1 live-dormant; P2 built.
 - **Tenant isolation:** verified across MR81 (RBAC route-map, M8-35 org-B UAT, FHIR org-scope). **Feature flags:** all MR81 toggles functional + default-safe.
-- **Suite:** 459/480 on 1626 — the 21 non-passing are **all** JAC12-regen fallout (signup/appeal/ERA creates on emergency workarounds), **not** MR81 deliverables (Claim Lifecycle 79/79).
+- **Suite:** **478/480 on build 1632** (signup + appeal workarounds live; Claim Lifecycle 79/79, Denial Mgmt 26/26). The final 2 (Runtime-Tenant-Scope ERA pair) turned out to be an app-side unsafe no-arg getter (`rb.getBATCH_NUMBER()` on the no-practice path), **not** regen fallout — fixed in-tree 2026-07-03; **expect 480/480 on the next deploy**, independent of the JAC regen.
 
 **Recommendation for MR8 close-out:** the single highest-leverage action for MR8 *and* the whole app is **landing AgentJAC's JAC12 generator fix via a full data-layer regen + redeploy** — it unblocks M8-22 completion, retires the 3 signup/appeal emergency workarounds, and returns signup/appeals/ERA to green (→ ~480/480). After that regen, MR81 finishes M8-22 in one small pass; MR8 is then code-complete pending only vendor contracts (M8-2/3), the founder DR-drill window (M8-12), and ONC cert (M8-20, separate track). **AgentMR81 has no remaining unblocked engineering work; awaiting the regen (then M8-22) or reassignment.**
 
