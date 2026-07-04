@@ -29,9 +29,12 @@ For **every step** this manual gives you **six** teaching pieces:
 5. **Pass / fail criteria** — what output proves the capability, and what output would expose a problem.
 6. **Kanban / Dashboard** — the surface deltas observed live during the pinned run.
 
-> **Last verified end-to-end:** runId **`d6px-008ehx5b`**, **2026-07-03**, **19/19 steps, 0 non-pass** on
-> build **1630** (`4c7316e26`), run headless via the per-step verifier (same tooling as
-> `bin\dlp7-verify.ps1`, journey `dlp6`). The claim went created → 837 → Medicare remittance (**payment
+> **Last verified end-to-end:** runId **`d6px-nney1ozc`**, **2026-07-04**, **19/19 steps, 0 non-pass** on
+> build **1650** (`d5b3ccbd6`), run through a **screenshot-capturing headless-browser harness** — the
+> illustrated companion **`PracticeForceOneDLP6Walkthrough.docx`** (in this wiki repo) carries 39 live
+> screenshots of that run: the Kanban board (Eleanor's card outlined red) plus the functional screen
+> after every step. Previously verified 19/19 on build **1630** (`4c7316e26`) via the per-step verifier
+> (same tooling as `bin\dlp7-verify.ps1`, journey `dlp6`). The claim went created → 837 → Medicare remittance (**payment
 > $150**, contractual balance flagged) → **required write-off $50** → **closed at $200**; the **prior
 > authorization was created and approved (CPT 20610 / M17.11)** and the **eRx was drafted and transmitted
 > to the pharmacy**. **10 steps moved a Dashboard surface; the card walked 6 Kanban lanes.** DLP6 has also
