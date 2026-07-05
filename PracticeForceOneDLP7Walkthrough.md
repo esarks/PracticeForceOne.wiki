@@ -26,14 +26,20 @@ For **every step** this manual now gives you **six** teaching pieces:
    expose a problem.
 6. **Kanban / Dashboard** — the surface deltas observed live during the pinned run.
 
-> **Last verified end-to-end:** runId **`d7px-xonbo82y`**, **2026-07-03**, **20/20 steps, 0 non-pass** on
-> build **1630** (`4c7316e26`) — run via the standalone `bin\dlp7-verify.ps1` (headless isolated Chrome;
-> full trace saved to `bin/dlp7-results/dlp7-verify-20260703-110905.log`). Live flag modes this run — read
-> live from `GET /api/admin/ai-flags?scope=global` — were **RBAC ENFORCEMENT = ON**, **MFA enforcement = OFF
-> (built/dormant)**, **drug-safety screen = OFF (warn-only)**. Because RBAC was ON, the per-role probes
-> verified **403-by-role is actually enforced**; MFA and drug-safety verified their dormant-but-built
-> contracts. No MR7/MR8 enforcement gap was found. **7 steps moved a Dashboard surface; the card walked 6
-> Kanban lanes.**
+> **Last verified end-to-end:** runId **`d7px`**, **2026-07-05**, **20/20 steps, 0 non-pass** on build
+> **1659** — run through a **screenshot-capturing headless-browser harness**; the illustrated companion
+> **`PracticeForceOneDLP7Walkthrough.docx`** (in this wiki repo) carries 45 live screenshots of that run
+> (per step: the Kanban board with Marcus's card outlined red + the functional screen — plus the patient
+> portal for Step 1, the RBAC Admin matrix, the Audit page, Settings/MFA, and the literal `/api/health`
+> JSON). **This run found and fixed two real M8-21 enforcement gaps** the earlier passes had not exercised:
+> `POST /encounters/{id}/sign` (clinical.sign) and `POST /erx/prescriptions` (erx.prescribe) were served
+> from self-mounting route contexts that bypass the central RBAC gate, so *any* role could sign an
+> encounter or transmit a prescription. Both were fixed (internal flag-gated `checkPermission`, mirroring
+> AuthorizationsRoutes) and **verified live: front_desk/viewer now get 403 on those writes, 200 on reads**
+> — after which the journey ran clean 20/20. A systematic audit of every self-mounting context was handed
+> to the MR8 owner (many RCM write routes share the same bypass). Live flag modes this run: **RBAC
+> ENFORCEMENT = ON**, **MFA = OFF (built/dormant)**, **drug-safety = OFF (warn-only)**. (Prior baseline:
+> 20/20 on build **1630** `4c7316e26` via `bin\dlp7-verify.ps1`.)
 
 **Durability.** DLP7 is fully self-provisioning and idempotent — it mints a unique `runId`, creates its own
 patient/coverage/encounter/claim, and provisions **disposable role users** (`front_desk`, `biller`,
