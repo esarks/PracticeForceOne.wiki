@@ -36,9 +36,9 @@ All Work only as sole-copy fallback), cache-bust `kanban.js?v=allworkfocus01`. *
 | # | Task | Maps | Status |
 |---|---|---|---|
 | T1 | **Live-verify the All-Work focus fix** on the next build (page source serves `kanban.js?v=allworkfocus01`; clicking a card focuses/scrolls its farthest-right lane copy) | founder 2026-07-06 | 🟡 Pending deploy (build ≥1666) |
-| T2 | **D2.1 — Act / Watch / Context tile banding** (re-rank tiles into 3 bands; top band = needs-a-human-today, role-filtered) | R1 / P1 | Open — recommended next major workstream (founder go) |
-| T3 | **D2.2 — target + trend + verdict on Watch tiles** (value vs target, Δ vs prior, R/A/G; denials area = reference impl; no bare numbers) | R2 / P1 | Open |
-| T4 | **D2.3 — remaining click-to-work tiles** (Charge review = next prototype candidate; then scrub failures, stuck claims, appeals due, unposted ERAs, intake, provider sign/ack) | R4 | Open |
+| T2 | **D2.1 — Act / Watch / Context tile banding** | R1 / P1 | 🟡 Code-complete 2026-07-06 (`fa865f3e6`) — founder GO received; awaiting deploy + `verify-dashboard-bands.mjs` live run |
+| T3 | **D2.2 — target + trend + verdict on Watch tiles** (denials = reference impl) | R2 / P1 | 🟡 Slice 1 code-complete 2026-07-06 (`fa865f3e6`); open: configurable targets, durable automation trend |
+| T4 | **D2.3 / P2 — Act tiles open exact filtered work** (claims `?status=` deep-link live in slice 1 `70eae78cf`; next: appeals-due filter on worklist, charge-review exactness, unposted-ERAs surface) | R4 | In Progress |
 | T5 | **D3.2 — persist per-user layout server-side** (today `localStorage` only; D3.1 role landing largely covered by D8.14) | R3 / P2 | Open |
 | T6 | **D7.5 — DLP2/DLP3 post-activation portal login → `/portal/me`** so the a05 regression class isn't single-covered | D7-F6 | Open — coordinate with AgentDLP (their journey files) |
 | T7 | **D8.6 optional polish** — projection override-deletes + full A.2 map across entities | A.2/A.3 | Open (optional; not required for the invariant guarantee) |
@@ -72,13 +72,21 @@ All Work only as sole-copy fallback), cache-bust `kanban.js?v=allworkfocus01`. *
 
 ---
 
-## D2 — P1 Make it decide (framing — "so what / now what")
+## D2 — P1 Make it decide (framing — "so what / now what") — **ACTIVE WORKSTREAM (founder tasking 2026-07-06)**
+
+> **Founder mission change (2026-07-06):** the lane moves from instrumentation engineering to
+> *Director-of-Operations* thinking — every widget must answer **"what should this person do next?"**
+> Five priorities: P1 Act/Watch/Context bands · P2 every Act tile opens exact filtered work (no
+> searching, no extra clicks) · P3 remove passive metrics · P4 operational polish (empty/loading/
+> degraded/stale states) · P5 role-based workflow validation walks. Constraints: no Appendix-A
+> redesign, no new architecture/event stores, preserve the one-model-two-lenses invariant,
+> runtime proof for every completed feature.
 
 | ID | Maps | Feature | Validation | Status |
 |---|---|---|---|---|
-| D2.1 | R1 | **Act / Watch / Context hierarchy** — re-rank tiles into 3 bands | top band = needs-a-human-today, role-filtered | Open |
-| D2.2 | R2 | **Target + trend + verdict** on Watch tiles (value vs target, Δ vs prior, R/A/G) | no bare numbers; denials area is the reference impl | Open |
-| D2.3 | R4 | **Click-to-work on Act tiles** — terminal-1-click tiles get an in-place drawer; substantive tiles deep-link to their work page | see D2.3 rollout below | In&nbsp;Progress |
+| D2.1 | R1 | **Act / Watch / Context hierarchy** — every widget carries a fixed band; grid renders 3 labeled bands (Act on top); reorder/role-landing operate within a band; config toggles grouped by band. Also re-synced the widget catalog to the real DOM (dead intake/intakeQueue/clinicalQueue/pipelineRollup entries removed; kanbanView + visits now managed + provenance-badged; automation badge volatile→live per D8.3) | runtime proof = `tests/ui/verify-dashboard-bands.mjs` (CDP behavioral: band order, per-widget placement, config grouping, 0 console errors) against the next deployed build | 🟡 **Code-complete 2026-07-06** (`fa865f3e6`) — awaiting deploy + live run |
+| D2.2 | R2 | **Target + trend + verdict** on Watch tiles — `WATCH_TARGETS` labeled defaults + RAG pills + monthly trend arrows fed by the H3 trends report (months=3). Denials = reference impl (RAG on rate + target ≤8% + denialRatePct trend); A/R >90d-share verdict; KPI avg-days-A/R verdict; Revenue Cycle collections/volume trend; Top-CARC concentration verdict; Risk-Tier act-now verdict; Automation 7d-vs-prior throughput (computed from event window, labeled) | same verifier asserts all 8 framings populate (no naked numbers) | 🟡 **Slice 1 code-complete 2026-07-06** (`fa865f3e6`); open: per-practice configurable targets, durable automation trend |
+| D2.3 | R4 | **Click-to-work on Act tiles** — terminal-1-click tiles get an in-place drawer; substantive tiles deep-link to their work page | see D2.3 rollout below | In&nbsp;Progress — **P2 slice 1 (`70eae78cf`)**: `claims.html?status=` now real (statusFilter preset on arrival; scrub-failures action item → `?status=scrub_error` exact); Visits chips → board lanes (drawer detail link follows); Deadlines chips → timely-filing report / denials worklist. Kanban View lane chips already compliant (per-lane drawer + `?focus=`) |
 
 ### D2.3 — Click-to-work rollout (per tile)
 
