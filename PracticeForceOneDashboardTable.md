@@ -1,6 +1,6 @@
 # PracticeForceOne Dashboard — Hardening Task Table (DashboardTable)
 
-**Owner:** AgentDashboard · **Created:** 2026-06-15 · **Last updated:** 2026-06-22 · **Status:** ACTIVE (D8 / Appendix A COMPLETE; optional polish remains)
+**Owner:** AgentDashboard · **Created:** 2026-06-15 · **Last updated:** 2026-07-06 · **Status:** ACTIVE (D8 / Appendix A COMPLETE; founder-directed UI fixes + P1 "make it decide" backlog remain — see **Status & TODO (2026-07-06)** below)
 **Active workstream (latest, 2026-06-22):** **D8 — Appendix A "one model, two lenses" unification** is **✅ COMPLETE (live build ~2015)** — the count-equals-cards board invariant is DEPLOY-GATE GREEN (dashboard tile counts == kanban cards across the real lanes; 10/12 exact-MATCH, only the 2 architectural thin-`PORTAL_USERS` known-gaps remain). Only optional D8.6 polish (override-deletes, full A.2 map across entities) and the seed-fixture follow-ups are still open. Earlier deep-dives **D5/D6/D7 are COMPLETE (2026-06-21)**: Reset View honesty fix (D5.1), Event Feed limit 50→500 + pagination (D5.2), "Visits in Progress" clinical tile (D5.3) shipped on build `76f64fa0`; the portal `/portal/me` 401 race (D7-F6) was **fixed + verified** at build 1908 (commit `2a5209e26`). See the D5/D6/D7/D8 sections below.
 **Mission:** turn the event dashboard from an instrumentation panel into a trustworthy, role-aware **decision/cockpit** surface — fix the trust tiers, make every number answer "so what / now what," and converge onto one durable event log. Tasking form of the assessment [PracticeForceOneDashboard.md](<PracticeForceOneDashboard.md>) (read it for the why); operator/test manual is [PracticeForceOneDashboardOperatorGuide.md](<PracticeForceOneDashboardOperatorGuide.md>); smoke = [RB-561](<runbooks/RB-561-dashboard-smoke-test.md>).
 
@@ -8,6 +8,43 @@
 **Convention:** rows map to the assessment's recommendations (R1–R6) and phases (P0–P3). A row is Done only with runtime proof.
 
 **Founder decisions in force:** (1) **one log for everything** — a single append-only `system_events` store, no federation (resolves assessment §15.1); (2) click-to-work: the **in-place drawer is reserved for *terminal 1-click* tiles only**; substantive tiles (denials, charge review, etc.) **deep-link** to their work page (founder, 2026-06-16, superseding the 2026-06-14 "always drawer" decision — the Denials drawer prototype was removed in commit `84bb7a85a`); (3) analysis is graded against **real clinic workflows** (the DLP spine).
+
+---
+
+## Status & TODO — 2026-07-06 (AgentDashboard, founder-requested checkpoint)
+
+**Where the lane stands:** the hardening program (D0–D8 / Appendix A) is **COMPLETE** — the count-equals-cards
+board invariant has been deploy-gate GREEN since live build ~2015 (2026-06-22). Since then the lane has run in
+**founder-directed UI/ops mode**. Shipped since the last checkpoint: dashboard **widget quick-view + sub-widget
+scoping** (live build 1600, 2026-06-29) · 3 founder-directed fixes in the patients insurance modal (2026-06-29) ·
+kanban **click-scoots-lane-into-view** (`db1ea758f`) · portal emergency-contact relationship dropdown (`db1ea758f`) ·
+PracticeForceOne **napkin-pitch drawing** + editable SVG (`1b4b80f03`). Fleet-watch work also closed out: the
+`e96a24cee` destructive-sync alarm (all lanes recovered), the ServiceJeo stale-runtime-jar deploy block
+(resolved, prod 2151-era), the Cloud Run connection-slot incident, and the **provenance `gitCommit:"unknown"`
+thread — ✅ RESOLVED: build 1665 stamps the deployed commit again** (verified 2026-07-06; deployed-ancestor
+checks work once more).
+
+**In flight right now:** kanban **card focus/scroll always targets the farthest-right lane copy, never the
+All Work duplicate** (founder report 2026-07-06). Root cause: `scrollCardIntoView.align()` re-resolved the card
+with an unscoped first-match `document.querySelector`, which always lands on the All Work copy (All Work is the
+first lane in the DOM and duplicates every card). Fixed to take the LAST lane-card match (= farthest-right lane;
+All Work only as sole-copy fallback), cache-bust `kanban.js?v=allworkfocus01`. **Committed + pushed
+(`0c33657d6`); rides the next deploy — expect build ≥1666** (live 1665 still serves the old `c040f012ec`).
+
+### TODO (open work, in priority order)
+
+| # | Task | Maps | Status |
+|---|---|---|---|
+| T1 | **Live-verify the All-Work focus fix** on the next build (page source serves `kanban.js?v=allworkfocus01`; clicking a card focuses/scrolls its farthest-right lane copy) | founder 2026-07-06 | 🟡 Pending deploy (build ≥1666) |
+| T2 | **D2.1 — Act / Watch / Context tile banding** (re-rank tiles into 3 bands; top band = needs-a-human-today, role-filtered) | R1 / P1 | Open — recommended next major workstream (founder go) |
+| T3 | **D2.2 — target + trend + verdict on Watch tiles** (value vs target, Δ vs prior, R/A/G; denials area = reference impl; no bare numbers) | R2 / P1 | Open |
+| T4 | **D2.3 — remaining click-to-work tiles** (Charge review = next prototype candidate; then scrub failures, stuck claims, appeals due, unposted ERAs, intake, provider sign/ack) | R4 | Open |
+| T5 | **D3.2 — persist per-user layout server-side** (today `localStorage` only; D3.1 role landing largely covered by D8.14) | R3 / P2 | Open |
+| T6 | **D7.5 — DLP2/DLP3 post-activation portal login → `/portal/me`** so the a05 regression class isn't single-covered | D7-F6 | Open — coordinate with AgentDLP (their journey files) |
+| T7 | **D8.6 optional polish** — projection override-deletes + full A.2 map across entities | A.2/A.3 | Open (optional; not required for the invariant guarantee) |
+| T8 | **RB-561 dashboard smoke rehearsed by a non-author** (exit-bar item 5) | D0.3 | Open |
+
+*(D8.17 full-lane DLP coverage — 21/22 lanes, `patient_balance` outstanding — is AgentDLP2's row, tracked in §D8.)*
 
 ---
 
