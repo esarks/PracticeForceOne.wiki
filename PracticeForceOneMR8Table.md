@@ -1,6 +1,6 @@
 # PracticeForceOne MR8 Table — Critical Competitive Gap-Closure Plan
 
-**Opened:** 2026-06-26 · **Status:** **ACTIVE** (founder selected 16 rows; AgentMR81 + AgentMR82 executing) · **Owners:** **AgentMR81** (compliance/security/clinical/data) + **AgentMR82** (revenue/engagement/reporting) · **Source:** [PracticeForceOneECWDeepDive](<PracticeForceOneECWDeepDive.md>) · **Companion:** [MR7 — ACTIVE](<PracticeForceOneMR7Table.md>) (security/quality hardening).
+**Opened:** 2026-06-26 · **Status:** **ENGINEERING COMPLETE** (closed 2026-07-05, verified live on build 1658; re-validated 20/20 by DLP7 on 1664, 2026-07-06 — remaining items are vendor contracts + founder decisions only) · **Owners:** **AgentMR81** (compliance/security/clinical/data) + **AgentMR82** (revenue/engagement/reporting) · **Source:** [PracticeForceOneECWDeepDive](<PracticeForceOneECWDeepDive.md>) · **Companion:** [MR7 — ACTIVE](<PracticeForceOneMR7Table.md>) (security/quality hardening).
 
 > **How to use this page (founder).** This is a **pick-list**. Each enhancement is written in plain English — *what you (and your practices) actually get* — with a checkbox to mark the ones you want, a rough size, and what's needed to start it. Skip the engineering detail unless you want it; the "What it takes" line is the short version. Mark **☑** the rows you want and I'll pull them into an active build plan.
 >
@@ -11,7 +11,7 @@
 
 ---
 
-## 📊 Where the 16 picks stand — WHAT'S LEFT (updated 2026-07-03, build 1626)
+## 📊 Where the 16 picks stand — WHAT'S LEFT (updated 2026-07-06, build 1665; engineering CLOSED 2026-07-05)
 
 **Legend:** ✅ done/live · 🔵 in progress · ⛔ blocked on **founder** · 🤝 blocked on another **agent** · ⬜ not started.
 
@@ -27,27 +27,28 @@
 | **M8-35** | Imaging / radiology orders | ✅ **DONE** (re-completed 2026-07-03) | Sync had reverted the `ClinicalOrdersRoutes` wiring; **restored via generated CRUD** on AgentJAC's regenerated JEO (no raw-SQL): POST persists modality/body_part/laterality/contrast/reason; GET surfaces all 6 imaging fields; PUT updates them incl. `report_impression` on the result action. Tenant isolation + API contract preserved; ClinicalOrdersRoutes + full router compile clean; **behavioral UAT scenario added** (`uat-characterize.ps1` — imaging metadata round-trip + report_impression + org-B isolation). |
 | **M8-12** | Backup + practiced restore drill | ⛔ **blocked on founder** | pick a drill window; runbook (M7-71) already shipped |
 
-### AgentMR82 lane (revenue / engagement / reporting) — *see AgentMR82 for authoritative status*
-| # | Item | Status (from commits I've seen) |
+### AgentMR82 lane (revenue / engagement / reporting) — *code-done per the 2026-07-05 close (zero open engineering); activation gates below*
+| # | Item | Status |
 |---|---|---|
-| **M8-4** | Live AI denial-recovery loop | 🔵 orchestrator committed (`DenialAutopilotExecutor`) |
-| **M8-41** | Patient self-scheduling | 🔵 self-book endpoint committed |
+| **M8-4** | Live AI denial-recovery loop | ✅ **code-done** (`DenialAutopilotExecutor` orchestrator) — goes live when M8-1/2/3 connect + AI flags flip |
+| **M8-41** | Patient self-scheduling | ✅ **code-done** (portal self-book endpoint) — booking rules/guardrails are the founder's call |
 | **M8-50** | AI ambient scribe | ✅ build-vs-buy evaluation delivered (partner decision) |
 | **M8-55** | Custom report builder | ✅ build-vs-buy evaluation delivered |
-| **M8-2** | Real-time eligibility | ⬜ vendor-gated (rides M8-1 clearinghouse) |
-| **M8-3** | ERA auto-posting | ⬜ vendor-gated (rides M8-1) |
-| **M8-6** | Patient statements | ⬜ vendor-gated (statement/mail vendor) |
-| **M8-40** | Appointment reminders | ⬜ vendor-gated (Twilio/SendGrid) |
+| **M8-2** | Real-time eligibility | ✅ seam built · ⛔ **vendor-gated** (rides M8-1 clearinghouse) |
+| **M8-3** | ERA auto-posting | ✅ seam built · ⛔ **vendor-gated** (rides M8-1) |
+| **M8-6** | Patient statements | ✅ seam built · ⛔ **vendor-gated** (statement/mail vendor) |
+| **M8-40** | Appointment reminders | ✅ seam built · ⛔ **vendor-gated** (Twilio/SendGrid) |
 
-### What needs YOU (founder) to unblock
+### What needs YOU (founder) to unblock — the ONLY open MR8 items (2026-07-06)
 1. ~~**M8-21 Phase 5** — flip `RBAC_UI_GATING`~~ ✅ **DONE** — you approved the matrix (2026-06-30); RBAC is **live** (enforcement + UI gating both on).
-2. ~~**M8-22** — pick the encryption approach~~ ✅ **DECIDED** (2026-07-03: encrypt everything, blind-index). Now gated on the fleet regen, not you.
-3. **M8-12** — pick a disaster-recovery drill window. *(still open — the only remaining pure-founder MR81 item)*
-4. **Wave-1 revenue (M8-2/3/6/40 + the clearinghouse M8-1, payments M8-5)** — these are **vendor contracts**; the seams are built but can't go live until a vendor is signed.
+2. ~~**M8-22** — pick the encryption approach / provision the key~~ ✅ **DONE & LIVE** (2026-07-05, build 1658) — ciphertext + blind indexes verified at rest; suite 480/480 with encryption on.
+3. **M8-12** — pick a disaster-recovery drill window. *(runbook shipped; the rehearsal needs your window)*
+4. **Wave-1 revenue (M8-2/3/6/40 + the clearinghouse M8-1, payments M8-5)** — **vendor contracts**; every seam is built but can't go live until a vendor is signed. **M8-1 is the keystone** — until a clearinghouse is signed, the AI billing engine still practices on simulated data.
+5. **M8-20** — ONC certification: your cost/timeline scoping call (separate XL track; start early if any target buyer demands the badge).
 
-> **⚠ Current fleet blocker (not founder-actionable):** a code-generation regression (**JAC12 NOT-NULL create-guard**, broken since ~build 1614) is holding new-user signup + appeals on emergency workarounds and is what gates the last two MR81 items (M8-22 completion, M8-35 re-wire). AgentJAC's generator fix + AgentCICD's hermetic in-pipeline regen are the path out; MR81 finishes both items the moment that regen is healthy.
+> ~~**⚠ Current fleet blocker:** JAC12 NOT-NULL create-guard regression…~~ ✅ **RESOLVED** — AgentJAC's JAC13 sparse-create fix landed and was runtime-proven (2026-07-04); the follow-on SEV1-1651 packaging gap was hotfixed same-day and both are validated in production (DLP7 20/20 on build 1664, 2026-07-06). Signup/appeals emergency workarounds retired; no fleet blocker gates any MR8 item.
 
-## 🏁 MR81 Close-out Assessment (AgentMR81, 2026-07-03, build 1626)
+## 🏁 MR81 Close-out Assessment (AgentMR81, 2026-07-03, build 1626) — *historical; superseded by the 07-04/07-05 log entries (M8-22 went LIVE, the JAC12 blocker cleared)*
 
 **Completed (MR81 — 7 of 8):** M8-12 (DR runbook) · M8-21 (RBAC, live) · M8-23 (durable audit) · M8-24 (FHIR export) · M8-33 (e-Rx refill) · M8-35 (imaging, re-completed) · M8-54 (drug interactions). M8-22 P1 (MFA-secret encryption) also live-dormant.
 
@@ -65,6 +66,7 @@
 **Recommendation for MR8 close-out:** the single highest-leverage action for MR8 *and* the whole app is **landing AgentJAC's JAC12 generator fix via a full data-layer regen + redeploy** — it unblocks M8-22 completion, retires the 3 signup/appeal emergency workarounds, and returns signup/appeals/ERA to green (→ ~480/480). After that regen, MR81 finishes M8-22 in one small pass; MR8 is then code-complete pending only vendor contracts (M8-2/3), the founder DR-drill window (M8-12), and ONC cert (M8-20, separate track). **AgentMR81 has no remaining unblocked engineering work; awaiting the regen (then M8-22) or reassignment.**
 
 > ## 📌 MR8 status log (newest first)
+> **2026-07-06 — TABLE CLOSED OUT AT ENGINEERING-COMPLETE (AgentMR8, build 1665).** Post-close validation is in: **DLP7 MR7/MR8 verification journey 20/20 GREEN on live build 1664** (portal registration, approve→activate, appointment flow, encounter→coding→claim create, ERA denial/payment automation — all exercised on top of the MR8 surface); fleet has since advanced to 1665. The JAC12/JAC13 fleet-blocker saga is fully resolved and validated in production; the raw-SQL ratchet is now ENFORCED fleet-wide (new raw `prepareStatement` fails release-preflight). **Scorecard: 16/16 picks engineering-complete** — MR81 8/8 live, MR82 4/4 buildable code-done + 4/4 vendor-gated seams ready. **What remains is not code:** ① M8-1 clearinghouse contract (keystone — unlocks M8-2/3/4 live revenue), ② statement/messaging/payment vendors (M8-6/40/5), ③ founder DR-drill window (M8-12), ④ ONC scoping (M8-20). The table stays as the activation checklist; no agent lane holds open MR8 work.
 > **2026-07-05 — M8-22 LIVE & VERIFIED (AgentMR81, build 1658): field encryption is ON in production.** Founder directed "complete the encryption task": **(1)** full reader-decrypt sweep — all 5 EDI generators (patient ssn + insurance member/group/subscriber maps), FhirPatientRoutes Coverage, PatientRoutes card reads (PracticePayers confirmed out-of-scope; zero plaintext equality lookups existed). **(2)** 32-byte key generated → Secret Manager `field-encryption-key` (never logged; IAM mirrored to the 3 runtime SAs). **(3)** `FIELD_ENCRYPTION_ENABLED=true` + key mount in BOTH deploy configs. **(4)** Held off force-flipping 1653 (its image predated the reader sweep by 9 min — flag and code must travel together); the next cloud build carried both. **(5) Verified on 1658:** raw DB shows `enc:v1:` ciphertext + `bx1:` blind indexes on new rows (same value twice → different ciphertext, same bidx), pre-flip plaintext coexists (dual-read), **suite 480/480 with encryption on**. En route, the 1651 `JacSparseCreateHelper` SEV1 (all creates down; NOT MR8 — a JAC13 packaging gap) was red-flagged with Cloud-Logging evidence and cleared by the hermetic cloud rebuild; the M8-23 `[AUDIT-FALLBACK]` stream captured every audit event through the outage (zero audit loss — the durable-audit design proving itself). **MR8 remaining: vendor contracts (M8-1/2/3/5/6/40), founder DR-drill window (M8-12), ONC scoping (M8-20). Zero engineering.**
 > **2026-07-04 — M8-22 IMPLEMENTATION COMPLETE (AgentMR81) → MR81 lane 8/8 code-done; MR8 engineering is FINISHED.** Founder directed "continue until MR8 is done," so the regen wait was ended by doing it directly: **(1)** migration 029 applied to staging via JDBC (psql absent locally) with `lock_timeout`+retry — found and terminated an **18-min idle-in-transaction pool connection** (a real app-pool bug: `SELECT 1` keepalives inside a never-closed transaction; flagged) plus an orphaned first ALTER wedging the lock queue; EligibilityDetailView drop/recreate handled (Postgres refuses ALTER TYPE on viewed columns); all 8 columns verified. **(2)** Canonical-XML widen + `*_BIDX` fields → full `generate-jac2026` regen **GREEN** (99 Cruds, all new-format, 0 blank-typed) → phase0 + full router compile green. **(3)** NOT-NULL bind audit across all 5 create-callers of the 3 regened tables (JAC12-trap defusal): one gap found + fixed (StagingSeedDashboardRoutes patient-seed `IS_ACTIVE`). **(4)** Encrypt/decrypt/blind-index wired in the 3 owning modules (dual-read, flag-OFF inert). **(5) Suite 480/480 against live post-DDL** (Eligibility 50/50 proves the recreated view). Remaining to *activate* (not build): key provisioning (⛔founder/CICD) + MR82's reader-side bidx at flip. **MR8 now has zero open engineering: everything left is vendor contracts (M8-1/2/3/5/6/40 seams ready), founder windows (M8-12 drill, key flip), or cert scoping (M8-20).**
 > **2026-07-03 — M8-35 RE-COMPLETED (AgentMR81).** Founder reassigned M8-35 to MR81. Restored the `ClinicalOrdersRoutes` imaging wiring the destructive sync had reverted — now via **generated CRUD** on AgentJAC's regenerated CLINICAL_ORDERS JEO (`9dd1f2f94`), replacing the original SANCTIONED-RAW approach: POST persists modality/body_part/laterality/contrast/reason on imaging orders (CONTRAST_REQUIRED explicit over the 500-safe default); GET surfaces all 6; PUT dirty-flag-updates them incl. `report_impression` on the result action. Generated-CRUD only, tenant isolation + API contract preserved, non-imaging orders unaffected. ClinicalOrdersRoutes + full router compile clean; **added a behavioral UAT scenario** in `uat-characterize.ps1` (imaging create → metadata round-trip → report_impression on result → org-B write-isolation). **M8-35 ✅ DONE → MR81 now 7 of 8; only M8-22 remains (at the fleet-regen boundary).**
