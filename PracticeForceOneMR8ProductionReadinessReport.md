@@ -1,6 +1,6 @@
 # MR8 Production Readiness Report
 
-**Date:** 2026-07-06 · **Author:** AgentMR8 (Activation & Certification Readiness mission) · **Audited against:** live build **1669** (`/api/health` healthy, DB 8ms), suite **480/480**, DLP7 **20/20** on 1664 · **Companions:** [Production Risk Register](<PracticeForceOneProductionRiskRegister.md>) · [First Customer Go-Live Checklist](<PracticeForceOneFirstCustomerGoLiveChecklist.md>) · [MR8 Table](<PracticeForceOneMR8Table.md>)
+**Date:** 2026-07-06 · **Author:** AgentMR8 (Activation & Certification Readiness mission) · **Audited against:** live build **1669** (`/api/health` healthy, DB 8ms), suite **480/480**, DLP7 **20/20 certified on 1669 itself** (AgentDLP, 2026-07-06 19:43Z — MFA assertions in enforced mode) · **Companions:** [Production Risk Register](<PracticeForceOneProductionRiskRegister.md>) · [First Customer Go-Live Checklist](<PracticeForceOneFirstCustomerGoLiveChecklist.md>) · [MR8 Table](<PracticeForceOneMR8Table.md>)
 
 **Verdict in one line:** the MR8 feature surface is production-ready — every shipped feature has a flag, a rollback, audit coverage, and live verification — but the **platform posture around it is not yet customer-ready**: production takes **no scheduled backups**, still runs with **staging-mode switches on**, and has **no continuous monitoring/alerting**. All three are configuration decisions, not engineering.
 

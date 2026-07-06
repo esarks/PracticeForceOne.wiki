@@ -6,7 +6,7 @@
 
 ## The one-page version
 
-**MR8 set out to close the critical competitive gaps against eClinicalWorks. It did.** All 16 selected items are engineering-complete, deployed, and verified in production (suite 480/480 with encryption and RBAC enforcing; independent DLP7 journey 20/20 on build 1664; fleet now serving 1669). Along the way the effort also survived — and was hardened by — a generator regression (JAC12→JAC13), a SEV1 packaging outage (1651, zero audit loss thanks to MR8's own audit design), and repeated destructive-sync incidents.
+**MR8 set out to close the critical competitive gaps against eClinicalWorks. It did.** All 16 selected items are engineering-complete, deployed, and verified in production (suite 480/480 with encryption and RBAC enforcing; independent DLP7 journey **20/20 certified on the currently-serving build 1669**, MFA in enforced mode). Along the way the effort also survived — and was hardened by — a generator regression (JAC12→JAC13), a SEV1 packaging outage (1651, zero audit loss thanks to MR8's own audit design), and repeated destructive-sync incidents.
 
 **The product is engineering-complete. It is not yet commercially deployable — and the gap is not code.** Three platform switches (backups, staging posture, alerting), one vendor signature (clearinghouse), and one scheduled rehearsal (restore drill) separate today's system from one you can put a paying practice on. Full accounting: [Production Readiness Report](<PracticeForceOneMR8ProductionReadinessReport.md>) · [Risk Register](<PracticeForceOneProductionRiskRegister.md>).
 
