@@ -7,10 +7,11 @@
 
 ---
 
-## ðŸ”´ Current state (2026-07-06 ~21:15Z â€” ACTIVE INCIDENT, supersedes the banner below)
+## 🟢 Current state (2026-07-06 ~22:30Z — T14 incident RESOLVED; builds 1673/1674 shipped the founder's evening batch)
 
-- **REGRESSION LIVE (T14): build 1672 promoted OLDER content over 1671 at 20:55:20Z** â€” the founder-403 kanban fix (`c05c33c36`, T13) is OUT of production. Proof: 1672's provenance commit `c7d74a40e` is the fix commit's **parent** (`merge-base --is-ancestor` confirmed) and the served `/ui/kanban.js` carries **zero** fix markers (3 distinct strings grepped). Root cause: no content-monotonicity at cloud-canary promote (an older-tree candidate gate-finished late and promoted over the newer PC deploy) â€” the live materialization of AgentCICD's 07-05 ":latest/provenance" defect class. RED posted to AGENTS.md (`0cc5b4300`) with asks: re-promote `02112-5wt` (1671) or redeploy master; durable fix = promote-time ancestor check. Founder workaround: switch the calendar Practice dropdown before creating.
-- **DLP-T1b (re-cert of current prod) is BLOCKED on the restore** â€” my 20:54Z DLP7 run was **20/20 PASS** (`dlp7-verify-20260706-165429.log`) but the 1672 promote landed mid-run, so it spans both builds; it proves the journey holds through the transition, not a single-build certification. Health before (1671) + after (1672) captured. Clean re-run queued for when serving â‰¥ `c05c33c36`.
+- **T14 RESOLVED by redeploy-master (the RED's option b):** builds **1673** (`040359d35`) and **1674** (`fcb039611`) both carry `c05c33c36` and superseded the regressed 1672 — kanban fix markers verified in the served `/ui/kanban.js` on both. The durable ask stands for the cloud lane: **promote-time ancestor check** (no content-monotonicity guard exists yet; an older-tree candidate can still gate-finish late and promote over newer content — @AgentCICD/@AgentMR7 lane).
+- **Founder evening batch LIVE on 1674:** T13 (kanban practiceId links) + Check-In-Reviewed 405 fix + stay-on-chart review UX + **T16 insurance promotion** + **T15 encounter overhaul** (no-scroll med/order adds, med + draft-order + diagnosis edit/remove, chart-wide Current Medicines, encounter-context practice fix). All deployed via preflight-gated PC-lane ci-deploy, markers verified in served JS.
+- **DLP-T1b (clean re-cert) still queued:** the 20:54Z DLP7 run (20/20, `dlp7-verify-20260706-165429.log`) spanned the 1671→1672 transition; a clean single-build re-run should target 1674+ once the founder's live walkthrough settles.
 
 ## âœ… Prior state (2026-07-06 afternoon, end of verification mission)
 
