@@ -1,6 +1,6 @@
 # PracticeForceOne vs. Cerner Millennium (Oracle Health): Feature-by-Feature Deep Dive
 
-Review date: 2026-07-06
+Review date: 2026-07-06 · Last updated: 2026-07-06 (added §13 screen-level deep dive + §14 screen-flow walkthroughs)
 PFO evidence basis: deployed build **1672** (Cloud Run, gate 199/199), code inventory of `jac2024/app/com/claimsprocessing` (150+ router domain modules, UI pages, EDI generators/parsers, FHIR endpoints)
 Cerner evidence basis: public knowledge of Cerner Millennium / Oracle Health as of early 2026
 
@@ -300,9 +300,206 @@ Where PFO is genuinely ahead of the enterprise pattern, not just "smaller": deni
 
 ---
 
-## 13. Honest Gap Registers
+## 13. Screen-Level Deep Dive
 
-### 13.1 What Millennium has that PFO lacks (and mostly should not chase)
+This section documents what is actually **on the screens** — extracted from the shipped pages (`ui/public/*.html`, `ui/public/portal/*.html`) and `kanban.js`, not from marketing copy — and pairs each PFO screen with its closest Millennium equivalent. PFO ships roughly **70 staff screens** plus **13 portal/kiosk screens**; Millennium ships hundreds of screens across dozens of modules, so the pairing below is against the specific Millennium surface a user would actually touch for the same job.
+
+### 13.1 The Kanban board (`kanban.html`) — the primary operating surface
+
+The board renders the entire practice pipeline as **22 lanes**, each with a plain-language "why it's here" definition (lane copy below is verbatim from `kanban.js`):
+
+| # | Lane | What lands here (verbatim lane description) |
+|---|---|---|
+| 0 | All Work | Aggregate of cards already present in the rendered lanes |
+| 1 | Review Registration | "Portal registrations require staff review before a patient chart is created or linked." |
+| 2 | Patient Needs Appointment | "Explicit appointment requests created from patient search, portal appointment request, or follow-up task." |
+| 3 | Patient Scheduled | "Appointments on the selected business date for arrival and check-in." |
+| 4 | Needs Pre-Check-In | "Scheduled appointments that still need appointment-specific portal or kiosk check-in." |
+| 5 | Patient Arrived | "Patients marked arrived and waiting for check-in." |
+| 6 | Insurance Exception | "Eligibility, referral, prior authorization, coverage, or copay issues blocking rooming." |
+| 7 | Ready For Rooming | "Checked-in visits ready for MA/nurse rooming and intake." |
+| 8 | Rooming / Intake In Progress | "Rooming has started and vitals, history, meds, allergies, and chief complaint need completion." |
+| 9 | Ready For Provider | "Rooming is complete and the provider should start the visit." |
+| 10 | Provider Encounter In Progress | "Open clinical documentation work." |
+| 11 | Clinical Follow-Up | "PFO-owned orders, results, follow-up tasks, and outpatient procedure readiness needing clinical action." |
+| 12 | Provider Documentation Incomplete | "Provider notes, signatures, or documentation details are incomplete before coding." |
+| 13 | Ready To Sign Encounter | "Provider signature is the next action." |
+| 14 | Ready For Coding | "Signed encounters or returned charges need coding." |
+| 15 | Ready To Claim | "Approved charges can become claims." |
+| 16 | Claim Needs Scrub | "Draft or review claims need validation." |
+| 17 | Ready To Submit | "Clean claims waiting for EDI submission." |
+| 18 | Payer Response Needed | "Submitted, rejected, or stale payer work." |
+| 19 | Denial / Appeal Needed | "Denied claims and appealable payer issues." |
+| 20 | A/R Follow-Up | "Outstanding claim balances need owner follow-up, note, deferral, or resolution." |
+| 21 | Patient Balance Needed | "Patient-responsibility balances need statement or collection." |
+| 22 | Blocked / Needs Review | "Missing data, auth, eligibility, or automation blockers." |
+
+**Card and panel anatomy.** Clicking a card opens a **right-side action panel** governed by a founder-validated pattern: exactly **one primary CTA per state**, a `Back → (Prior Step)` label instead of generic "back," no duplicate chips or headings, and a short why-it's-here explanation. Observed primary CTAs in `kanban.js`: *Review Registration, Verify Insurance, Create appointment, Send Patient to Room, Open Encounter, Open provider encounter, Submit claim, Review claim, Work denial, Work A/R follow-up, Review payer response, Resolve insurance exception, Review patient balance, Review result*. One-tap executors (the K2/K3 autopilot surface) are keyed per action: `check_in`, `copay`, `eligibility`, `rooming`, `notify`, `promote`, `carry_forward`, `portal_packet`, `verify_insurance`, `review_changes`, `one_tap_review`. Lanes are admin-configurable ("Configure Kanban Lanes" modal → `KanbanLaneConfigsRoutes`); manual cards and card overrides are supported.
+
+**Millennium equivalent.** There is none as a single screen. The closest analog by *visual paradigm* is the **FirstNet ED tracking board** (patients as rows moving through ED states) — but that is ED-only. The ambulatory day is covered by the **Ambulatory Organizer** in PowerChart (a day-of schedule list with status columns like "Checked In / Roomed / Charted"), and the revenue-cycle stages live in entirely separate **work queues** inside Revenue Cycle/Patient Accounting that a front-desk user never sees. PFO's board is the only surface in either product where *registration review, rooming, documentation, scrubbing, denial, and patient balance are lanes of the same screen*.
+
+### 13.2 Event Dashboard (`dashboard.html`, ~2,860 lines)
+
+Widget inventory (verbatim `<h3>` titles): **Events, Source Coverage, Unread, Kanban View, Visits in Progress, Autopilot, Risk Rails, Denial Risk Tiers, Practice KPIs, Revenue Cycle, A/R, Denials, Top Denial Reasons, RCM Autopilot, Payer Rule Learning, Deadlines, No-Lost-Work, Automation, Action Items, Event Feed**. Widgets are grouped under **decision bands** (band header + label framing "what should I decide"), each widget drills into a **Quick view** sub-pane (patient names resolved inline), and a "?" help guide overlays per-widget explanations. The feed is backed by the universal immutable event log (every CRUD emits events at the generated data layer).
+
+**Millennium equivalent.** No single screen. Comparable content is split across **Message Center** (unread/inbox), site-built **MPages dashboards** (CCL components), **Discern Analytics 2** reports, and **Lights On Network** (usage telemetry, Cerner-hosted). The "decision band" framing — widgets grouped by the decision they inform, with automation activity (Autopilot, Payer Rule Learning, No-Lost-Work) as first-class widgets — has no Millennium counterpart; automation observability there is an analyst report.
+
+### 13.3 Patient Chart (`patient-chart.html`)
+
+Pane inventory (verbatim): **Appointments · Portal Check-In Packets · Portal Insurance Evidence · Portal Patient Forms · Active Problems · Medications & Rx Orders · eRx Network Status · Clinical Follow-Up / Procedure Readiness · Order Entry (CPOE) · Result Inbox · Recent Encounters · Allergies · Vitals · Documents · Clinical Timeline · Submitted Forms** (+ a Submitted Form viewer modal). Note what is chart-native here that is *not* chart-native in Millennium: **portal check-in packets and insurance photo evidence sit inside the chart**, with review actions that stay on the chart (founder-requested behavior, shipped 2026-07).
+
+**Millennium equivalent: PowerChart.** Banner bar (demographics/allergies/alerts) + chart table-of-contents menu (Results Review, Orders, Medication List, Documentation, Allergies, Histories, Problems & Diagnoses, Notes) + **Workflow MPage** (component strip: chief complaint, vitals, problems, meds, quality measures). PowerChart is decisively deeper clinically — flowsheets (iView), growth charts, med rec, care plans. PFO's chart is decisively better integrated *operationally*: registration evidence, portal packets, and claim-relevant follow-up readiness are panes of the same page rather than separate applications (Millennium keeps registration documents in Patient Access/HIM and scanned evidence in content management).
+
+### 13.4 EHR workspace screens
+
+- **EHR Home (`practice-ehr.html`)** — six tiles: Appointments & Check-In, Encounter Documentation, Patient Chart, Documents, Charge Review, **AI Billing Risk**. This is the clinician's launcher.
+- **Calendar (`practice-ehr-calendar.html`)** — range-titled appointment grid + a single "Schedule / modify appointment" side panel (one panel does create and modify); per-provider view on `practice-ehr-provider-calendar.html`; availability templates maintained on their own screen. *Millennium equivalent:* the Scheduling **appointment book** (bookshelf → book → slot grid) driven by "scheduling conversations" — more powerful (multi-resource), significantly heavier (a conversation wizard per booking).
+- **Encounter workspace (`practice-ehr-encounter.html`)** — three tabs: **Encounter | Vitals | Note**, plus panels for Encounter header, **Quick Actions**, **Intake / Vitals**, **Clinical Note**. Rebuilt with the founder in the 2026-07 encounter overhaul. *Millennium equivalent:* Dynamic Documentation + iView + PowerOrders — three separate activities where PFO has three tabs. Millennium wins on content depth (auto-populated note components, order catalogs); PFO wins on the distance between arrival and a signed, codeable note.
+- **Charge Review (`practice-ehr-charge-review.html`)** — two-pane **Queue | Review** screen: pick an encounter's charges on the left, approve/return on the right; approved charges feed Ready To Claim. *Millennium equivalent:* Charge Services / charge viewer work queues in the revenue-cycle app — a different application from the EHR, typically a different user.
+
+### 13.5 Revenue-cycle screens (the KPI-strip + worklist pattern)
+
+Every PFO RCM screen follows one layout grammar: **KPI tiles across the top, a filterable worklist under them, a detail modal or side panel, and a "Create New Worklist" action** that turns the current filter into a shareable queue. Verbatim tile inventories:
+
+| Screen | KPI tiles (verbatim) | Detail surface |
+|---|---|---|
+| Claim Review Queue (`claim-review.html`, ~7,600 lines — the largest screen in the product) | Total in Review · Scrub Failures · Held Claims · **Critical First-Pass Risk** · Oldest Item | Claim detail with scrub results; worklist creation |
+| Denial Management (`denials.html`) | Open Denials · Total Denied Amount · Appeals Pending · Recovery Rate | Denial Details modal → **Create Appeal** button (flows directly into appeal generation) |
+| Appeals Management (`appeals.html`) | Open Appeals · Won (30d) · Amount Recovered · Success Rate | New Appeal modal (template-driven letter generation) |
+| Remittance / ERA Posting (`remittance.html`) | Pending Batches · Received (30 days) · Unapplied Payments · Posted Today | Four tabs: Remittance Batches · Individual Payments · **Secondary Billing Queue** · **Batch Reconciliation**; "Import ERA (835)" action |
+| A/R Follow-up Queue (`ar-followup.html`) | Total A/R Amount · Claims 90+ Days · Average Days in A/R · Total Claims | "Kanban A/R focus" + "Work A/R Follow-Up from Kanban" — the queue deliberately routes the user back to the board |
+| Eligibility Verification Queue (`eligibility-queue.html`) | Total Checks · Failed · **Stale Coverage** · Refresh Due · Active Coverage | **Recurring Refresh Schedule** panel (standing re-verification schedules per patient/payer) |
+| Verify Insurance (`verify-insurance.html`) | — (focused task screen) | Three sections: Patient contact · Active insurances · Eligibility confirmation; companion match/discrepancy screen `verify-insurance-match.html` |
+
+**Millennium equivalent.** Work queues in Patient Accounting / RevElate cover the same ground functionally — but as row-grids configured by analysts, without the KPI framing, without user-created shareable worklists, and disconnected from the clinical surface. The two PFO details with no Millennium analog at any configuration effort: the A/R queue's *"work it from the Kanban"* redirection (queues are entry points, the board is the workplace), and stale-coverage/refresh-due as first-class eligibility states with standing refresh schedules.
+
+### 13.6 Portal and kiosk screens
+
+Screen-by-screen (all under `ui/public/portal/`):
+
+- **`login.html`** — three entry modes on one screen: portal credentials, **Front Desk Code** (staff-issued quick-access code for patients without accounts), and a **New Patient Intake** entry point.
+- **`register.html` → `confirm-email.html`** — account creation with email confirmation loop (`PortalAuthConfirmEmailRoutes`, resend supported).
+- **`index.html`** — logged-in home: "Welcome" header, a single **Next Step** card (the portal's one-CTA philosophy mirrors the Kanban panel), and inline **Two-Factor Authentication** setup/challenge.
+- **`new-patient-intake.html`** (~840 lines) — a numbered five-step intake: **1. Portal Login → 2. Demographics** (+ Emergency Contact) → **3. Insurance** (Medicare Coverage + Primary + Secondary + Tertiary sections) → **4. Appointment Request → 5. Guardian and Responsibility**. Submission lands as a *Review Registration* card on the staff board.
+- **`check-in.html`** — appointment-specific check-in (also reachable via kiosk quick-access code); produces the check-in packet + insurance evidence reviewed on the patient chart.
+- **`appointments.html`** — appointment list/requests. **`follow-up.html`** — post-visit: "Share a Document or Photo" upload + "Your Recent Follow-Ups & Uploads" history.
+
+**Millennium equivalent: HealtheLife.** Broader (results release, messaging, proxy access, billing views — all absent in PFO's portal) but account-centric: there is no HealtheLife notion of a front-desk-issued quick-access code that lets an account-less patient complete a structured five-step intake whose output arrives as staff work. PFO's portal is narrower and more operationally pointed.
+
+### 13.7 Admin/ops screens worth naming
+
+**Staging Data Management (`staging.html`, ~1,600 lines)** — staging practices/patients/providers/payers/claims plus **Mock Payers** and **Adjudication Rules** panels: the practice can stage a full synthetic tenant, define how mock payers adjudicate, run the pipeline end-to-end, and promote. Millennium's equivalent is the CERT-domain concept — real, but an IT-run environment copy, not a screen a practice user operates. Also: RBAC admin (`rbac-admin.html`), audit + disposition (`audit.html`), backups (`backups.html`), runtime log viewer, script builder, theme settings, dynamic-forms designer (`dynamic-forms.html` — admin-built portal questionnaires without code; Millennium: PowerForms built by analysts).
+
+---
+
+## 14. Screen Flow Walkthroughs (end-to-end click paths)
+
+Five flows, each shown as the literal PFO screen/lane path (all screens verified above) against the Millennium path a practice would traverse for the same outcome.
+
+### Flow A — New patient, from the internet to a scheduled appointment
+
+**PFO (patient-initiated, staff-gated):**
+
+```text
+Patient: portal/register.html → confirm-email.html → portal/login.html (+MFA on index.html)
+       → new-patient-intake.html steps 1–5 (demographics, emergency contact,
+         Medicare/primary/secondary/tertiary insurance, appointment request, guardian)
+Staff:  kanban.html · "Review Registration" lane → card panel (one CTA: Review Registration)
+       → approve → chart created/linked (patient-chart.html)
+       → card advances to "Patient Needs Appointment" → CTA: Create appointment
+       → practice-ehr-calendar.html side panel (Schedule / modify appointment)
+       → card lands in "Patient Scheduled"
+```
+
+Every step is a lane transition on one board; the staff never opens more than three screens.
+
+**Millennium:** the patient cannot initiate. Front desk runs a **registration conversation** in Patient Access (person search → EMPI match → person/encounter creation → guarantor → coverage), then a **scheduling conversation** in the appointment book (bookshelf → appointment type → slot); a HealtheLife **invitation** is sent afterward if portal enrollment is wanted. Two applications, two conversations, staff-typed data — deeper identity matching (EMPI), materially more front-desk labor, and the patient's own typing arrives on paper or not at all.
+
+### Flow B — Day of visit: arrival to signed note
+
+**PFO (one board, lanes 3→13):**
+
+```text
+"Patient Scheduled" → "Needs Pre-Check-In"
+   (patient completes portal/check-in.html at home, or front desk issues a
+    quick-access code → kiosk check-in; packet + insurance photos captured)
+→ "Patient Arrived"  (CTA: Patient arrived)
+→ [detour] "Insurance Exception" if eligibility/copay/auth fails
+   → CTA: Resolve insurance exception / Verify Insurance → verify-insurance.html
+     (Patient contact · Active insurances · Eligibility confirmation) → back to flow
+→ "Ready For Rooming" (CTA: Send Patient to Room)
+→ "Rooming / Intake In Progress" → practice-ehr-encounter.html · Vitals tab
+→ "Ready For Provider" (CTA: Open Encounter)
+→ "Provider Encounter In Progress" → Encounter | Vitals | Note tabs
+→ "Provider Documentation Incomplete" (if left unsigned — visible to the whole practice)
+→ "Ready To Sign Encounter" → sign
+```
+
+The load-bearing details: check-in insurance is **promoted into the chart with staff review** (Portal Check-In Packets / Portal Insurance Evidence panes), and an unsigned note is not a report row — it is a lane the practice stares at.
+
+**Millennium:** front desk checks in from the scheduling grid (status → Checked In, ADT fires); MA opens **PowerChart → iView** for vitals; provider works the **Ambulatory Organizer** list → **Workflow MPage** → **Dynamic Documentation**; unsigned notes surface later in **Message Center** deficiencies. Four surfaces, three roles, and the "where is everyone stuck" question is answered by a report, not a screen.
+
+### Flow C — Signed encounter to posted cash
+
+**PFO (lanes 14→21 + three RCM screens):**
+
+```text
+"Ready For Coding" → practice-ehr-charge-review.html (Queue | Review panes; approve charges)
+→ "Ready To Claim" → claims.html (New Claim / lines / diagnoses)
+→ "Claim Needs Scrub" → claim-review.html
+   (tiles: Total in Review · Scrub Failures · Held Claims · Critical First-Pass Risk · Oldest Item;
+    scrub preview runs payer rules + rule candidates)
+→ "Ready To Submit" → EDI queue (edi-queue.html) → native 837P/837I generation
+→ "Payer Response Needed" (TA1/999/277 parsed automatically; CTA: Review payer response)
+→ remittance.html: Import ERA (835) → Remittance Batches tab → post
+   → Batch Reconciliation tab → Secondary Billing Queue tab (COB cascade)
+→ "Patient Balance Needed" → statements.html → statement issued
+```
+
+**Millennium:** charges drop from documentation to **Charge Services** → claim edits/scrubbing happen substantially in the **clearinghouse layer** → claim status and remit posting are **Patient Accounting/RevElate work queues** → statements via vendor. Functionally complete at hospital scale; but coding, billing, and posting are different applications with different users, and nothing on the clinical side shows a clinician that their unsigned note is blocking a claim. (Caveat from §6.4 applies to PFO: today the payer on the other end of this flow is a mock service.)
+
+### Flow D — Denial to recovered dollars
+
+**PFO:**
+
+```text
+835 posts a CARC → "Denial / Appeal Needed" lane (CTA: Work denial)
+→ denials.html (tiles: Open Denials · Total Denied Amount · Appeals Pending · Recovery Rate)
+→ Denial Details modal → Create Appeal button
+→ appeal generated from template (AppealGenerationRoutes + AppealTemplatesRoutes)
+→ appeals.html tracks it (Open Appeals · Won (30d) · Amount Recovered · Success Rate)
+```
+
+Denial routing (`WorkflowDenialsRouteRoutes`) assigns arriving denials automatically; the recovery-rate and won-in-30-days tiles close the loop on whether appealing works.
+
+**Millennium:** denial work queues in Patient Accounting; appeal letters are typically composed outside the system or through a bolt-on denial vendor; success-rate analytics are an analyst build. PFO's denial→appeal path is two clicks on two screens with the letter generated in-product — this is one of the flows where PFO is ahead of the enterprise pattern outright, not just simpler.
+
+### Flow E — Standing hygiene: eligibility refresh and A/R follow-up
+
+**PFO:**
+
+```text
+eligibility-queue.html: Stale Coverage / Refresh Due tiles
+  → Recurring Refresh Schedule panel fires 270s on schedule → failures land as
+    "Insurance Exception" cards before the visit, not at the visit
+ar-followup.html: Total A/R · 90+ Days · Avg Days in A/R
+  → auto-inquiry fires 276 status checks (WorkflowArFollowupAutoInquiryRoutes)
+  → "Work A/R Follow-Up from Kanban" sends the biller to the A/R lane
+  → per-card: follow-up note, owner, deferral, or resolution
+stale work anywhere → WorkflowAlertsStale sweeps it into "Blocked / Needs Review"
+```
+
+**Millennium:** eligibility re-verification is a registration-time event plus batch vendor runs; collector follow-up lives in aged-trial-balance work queues with collector notes. The PFO differences are the *standing schedules as a visible panel*, automated 276s attached to the follow-up queue itself, and staleness as a board-level state rather than an aging report.
+
+### What the five flows add up to
+
+Across A–E, the PFO pattern is constant: **queues and KPI screens are entry points; the Kanban board is the workplace; every state has exactly one primary action; and evidence (check-in packets, insurance photos, scrub results, payer responses) attaches to the card/chart where the decision is made.** Millennium's pattern is also constant: each lifecycle stage is owned by a purpose-built application of great depth, coordinated through ADT/charge/interface events, with cross-stage visibility supplied by analytics. The first pattern is unbeatable at 5–50 users; the second is unavoidable at 5,000.
+
+---
+
+## 15. Honest Gap Registers
+
+### 15.1 What Millennium has that PFO lacks (and mostly should not chase)
 
 **Permanent scope boundaries** — inpatient EHR, ED (FirstNet), periop (SurgiNet), inpatient pharmacy (PharmNet), lab (PathNet), radiology (RadNet), device integration (CareAware), medication administration/BMDI, population health (HealtheIntent), government/DoD scale.
 
@@ -317,7 +514,7 @@ Where PFO is genuinely ahead of the enterprise pattern, not just "smaller": deni
 7. Backups ON + alerting (open infrastructure items, documented in the MR8 readiness audit)
 8. Multi-tenant assurance (SOC 2 path) before a second organization onboards
 
-### 13.2 What PFO has that Millennium cannot deliver to a small practice
+### 15.2 What PFO has that Millennium cannot deliver to a small practice
 
 1. **The Kanban operating model** — the whole practice's work as one attested pipeline; no enterprise EHR ships this
 2. **Native X12 ownership** — generator/parser control of 270/271, 276/277, 278, 835, 837P/837I in-house, enabling workflow features (auto-inquiry, denial routing, appeal generation) at the transaction level
@@ -329,13 +526,13 @@ Where PFO is genuinely ahead of the enterprise pattern, not just "smaller": deni
 
 ---
 
-## 14. Positioning Statements (safe to say externally)
+## 16. Positioning Statements (safe to say externally)
 
 - "PracticeForceOne is not an Epic/Cerner competitor and doesn't want to be. It's the operations and revenue-cycle layer purpose-built for independent ambulatory practices — a market Millennium was never priced, staffed, or designed for."
 - "Our revenue-cycle engine speaks X12 natively — eligibility, prior auth, claims (professional and institutional), status, and remittance are generated and parsed in-house, and every stage is a visible, owned card on the board."
 - "Where Oracle Health is investing in clinical AI at hospital scale, we invest in governed operational automation: every automated action is ledgered, review-gated, and off by default until the practice turns it on."
 - Never claim: prescribing (mock), live payer connectivity (mock/stub), certification (none), quality reporting (none), or clinical depth parity (not the mission).
 
-## 15. Bottom Line
+## 17. Bottom Line
 
 Cerner Millennium is the second-largest hospital EHR on earth, mid-transformation under Oracle — clinically deep, certified, networked, and structurally incapable of serving a five-person practice economically. PracticeForceOne is a one-tenant-old platform with an unusually complete ambulatory RCM engine, a genuinely novel workflow operating model, strong application security, and a short, explicit list of gaps (connectivity, eRx, certification, resilience) that are all in its own lane rather than in Millennium's. The comparison's practical output is not a winner — it's a boundary map: everything inside the ambulatory encounter-to-cash pipeline is PFO's ground to take; everything departmental, inpatient, or population-scale is Millennium's ground to keep.
