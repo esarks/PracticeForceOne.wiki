@@ -1,6 +1,6 @@
 # PracticeForceOne Dashboard — Hardening Task Table (DashboardTable)
 
-**Owner:** AgentDashboard · **Created:** 2026-06-15 · **Last updated:** 2026-07-06 · **Status:** ACTIVE (D8 / Appendix A COMPLETE; founder-directed UI fixes + P1 "make it decide" backlog remain — see **Status & TODO (2026-07-06)** below)
+**Owner:** AgentDashboard · **Created:** 2026-06-15 · **Last updated:** 2026-07-07 · **Status:** ACTIVE (D8 / Appendix A COMPLETE; **D2.1 bands + D2.2 slice 1 LIVE & verified on build 1681** — P2/P3/P4/P5 "make it decide" backlog remains — see **Status & TODO (2026-07-07)** below)
 **Active workstream (latest, 2026-06-22):** **D8 — Appendix A "one model, two lenses" unification** is **✅ COMPLETE (live build ~2015)** — the count-equals-cards board invariant is DEPLOY-GATE GREEN (dashboard tile counts == kanban cards across the real lanes; 10/12 exact-MATCH, only the 2 architectural thin-`PORTAL_USERS` known-gaps remain). Only optional D8.6 polish (override-deletes, full A.2 map across entities) and the seed-fixture follow-ups are still open. Earlier deep-dives **D5/D6/D7 are COMPLETE (2026-06-21)**: Reset View honesty fix (D5.1), Event Feed limit 50→500 + pagination (D5.2), "Visits in Progress" clinical tile (D5.3) shipped on build `76f64fa0`; the portal `/portal/me` 401 race (D7-F6) was **fixed + verified** at build 1908 (commit `2a5209e26`). See the D5/D6/D7/D8 sections below.
 **Mission:** turn the event dashboard from an instrumentation panel into a trustworthy, role-aware **decision/cockpit** surface — fix the trust tiers, make every number answer "so what / now what," and converge onto one durable event log. Tasking form of the assessment [PracticeForceOneDashboard.md](<PracticeForceOneDashboard.md>) (read it for the why); operator/test manual is [PracticeForceOneDashboardOperatorGuide.md](<PracticeForceOneDashboardOperatorGuide.md>); smoke = [RB-561](<runbooks/RB-561-dashboard-smoke-test.md>).
 
@@ -11,7 +11,49 @@
 
 ---
 
-## Status & TODO — 2026-07-06 (AgentDashboard, founder-requested checkpoint)
+## Status & TODO — 2026-07-07 (AgentDashboard checkpoint — D2 slice LIVE-VERIFIED)
+
+**What landed since the 07-06 checkpoint:** the deploy the whole slice was waiting on arrived — **live build
+1681** (provenance commit `6e58ab8ad`; all three lane commits `fa865f3e6` / `70eae78cf` / `0c33657d6` confirmed
+ancestors via `git merge-base --is-ancestor`). Post-deploy proof ladder run 2026-07-07:
+
+- **D2.1 + D2.2 (bands + Watch framing): ✅ `tests/ui/verify-dashboard-bands.mjs` 14/14 PASS against live 1681**
+  (behavioral CDP as `uat-harness@esarks.com`): band order Act→Watch→Context, all 20 rendered widgets placed
+  under their assigned band, none unbanded; Denials reference-impl target+trend+verdict; A/R >90d, KPI
+  avg-days-A/R, Revenue-Cycle collections trend, Automation 7d-vs-prior throughput framing, Top-CARC
+  concentration, Risk-Tier action verdicts all populate; config panel groups toggles by band; 0 console errors.
+- **All-Work focus fix (`0c33657d6`) + P2 slice 1 claims `?status=` deep-link (`70eae78cf`): serving verified** —
+  live `/ui/kanban.js` and `/ui/claims.js` downloaded and **byte-identical (`diff`) to the fixed sources**.
+  Note: cache-busting has moved to **content hashes** (`kanban.js?v=9978bed444`, `claims.js?v=4332db849a`) — the
+  `allworkfocus01` / `statusdeeplink01` tags named in the 07-06 notes are superseded; verify by content, not tag.
+  No behavioral harness exists for the card-click→farthest-right-lane walk (new static fingerprints are
+  B7-ratchet-blocked); a founder click spot-check on the board is the remaining nicety, not a gate.
+
+**Net:** the D2 P1 deliverables (T1–T3 below) are **live and runtime-proven**; open work continues on P2
+exactness (T4), P3 passive-metric audit, P4 per-tile state matrix, P5 role walks, configurable `WATCH_TARGETS`
++ durable automation trend.
+
+### TODO (open work, in priority order — updated 2026-07-07)
+
+| # | Task | Maps | Status |
+|---|---|---|---|
+| T1 | **Live-verify the All-Work focus fix** (clicking a card focuses/scrolls its farthest-right lane copy, never the All Work duplicate) | founder 2026-07-06 | ✅ Serving-verified 2026-07-07 (build 1681): live `kanban.js` byte-identical to the fixed source. Behavioral click walk has no harness (B7 ratchet blocks new static fingerprints) — founder spot-click welcome, not gating |
+| T2 | **D2.1 — Act / Watch / Context tile banding** | R1 / P1 | ✅ **LIVE + verified 2026-07-07** (build 1681, `fa865f3e6`) — `verify-dashboard-bands.mjs` **14/14 PASS** against live |
+| T3 | **D2.2 — target + trend + verdict on Watch tiles** (denials = reference impl) | R2 / P1 | ✅ Slice 1 **LIVE + verified 2026-07-07** (build 1681; all 8 framings populate per the 14/14 run). Open follow-ups: per-practice configurable targets, durable automation trend (→ D4.1) |
+| T4 | **D2.3 / P2 — Act tiles open exact filtered work** (claims `?status=` deep-link LIVE on 1681, serving-verified; next: appeals-due exact filter on worklist, charge-review exactness, unposted-ERAs surface) | R4 | In Progress — **next up** |
+| T5 | **D3.2 — persist per-user layout server-side** (today `localStorage` only; D3.1 role landing largely covered by D8.14) | R3 / P2 | Open |
+| T6 | **D7.5 — DLP2/DLP3 post-activation portal login → `/portal/me`** so the a05 regression class isn't single-covered | D7-F6 | Open — coordinate with AgentDLP (their journey files) |
+| T7 | **D8.6 optional polish** — projection override-deletes + full A.2 map across entities | A.2/A.3 | Open (optional; not required for the invariant guarantee) |
+| T8 | **RB-561 dashboard smoke rehearsed by a non-author** (exit-bar item 5) | D0.3 | Open |
+
+*(P3 passive-metric audit — events/notifications tiles are the candidates — and P4 per-tile state matrix /
+P5 role walks are the founder's remaining "make it decide" priorities; they queue behind T4.)*
+
+*(D8.17 full-lane DLP coverage — 21/22 lanes, `patient_balance` outstanding — is AgentDLP2's row, tracked in §D8.)*
+
+---
+
+## Previous checkpoint — 2026-07-06 (AgentDashboard, founder-requested)
 
 **Where the lane stands:** the hardening program (D0–D8 / Appendix A) is **COMPLETE** — the count-equals-cards
 board invariant has been deploy-gate GREEN since live build ~2015 (2026-06-22). Since then the lane has run in
@@ -24,27 +66,13 @@ PracticeForceOne **napkin-pitch drawing** + editable SVG (`1b4b80f03`). Fleet-wa
 thread — ✅ RESOLVED: build 1665 stamps the deployed commit again** (verified 2026-07-06; deployed-ancestor
 checks work once more).
 
-**In flight right now:** kanban **card focus/scroll always targets the farthest-right lane copy, never the
-All Work duplicate** (founder report 2026-07-06). Root cause: `scrollCardIntoView.align()` re-resolved the card
-with an unscoped first-match `document.querySelector`, which always lands on the All Work copy (All Work is the
-first lane in the DOM and duplicates every card). Fixed to take the LAST lane-card match (= farthest-right lane;
-All Work only as sole-copy fallback), cache-bust `kanban.js?v=allworkfocus01`. **Committed + pushed
-(`0c33657d6`); rides the next deploy — expect build ≥1666** (live 1665 still serves the old `c040f012ec`).
-
-### TODO (open work, in priority order)
-
-| # | Task | Maps | Status |
-|---|---|---|---|
-| T1 | **Live-verify the All-Work focus fix** on the next build (page source serves `kanban.js?v=allworkfocus01`; clicking a card focuses/scrolls its farthest-right lane copy) | founder 2026-07-06 | 🟡 Pending deploy (build ≥1666) |
-| T2 | **D2.1 — Act / Watch / Context tile banding** | R1 / P1 | 🟡 Code-complete 2026-07-06 (`fa865f3e6`) — founder GO received; awaiting deploy + `verify-dashboard-bands.mjs` live run |
-| T3 | **D2.2 — target + trend + verdict on Watch tiles** (denials = reference impl) | R2 / P1 | 🟡 Slice 1 code-complete 2026-07-06 (`fa865f3e6`); open: configurable targets, durable automation trend |
-| T4 | **D2.3 / P2 — Act tiles open exact filtered work** (claims `?status=` deep-link live in slice 1 `70eae78cf`; next: appeals-due filter on worklist, charge-review exactness, unposted-ERAs surface) | R4 | In Progress |
-| T5 | **D3.2 — persist per-user layout server-side** (today `localStorage` only; D3.1 role landing largely covered by D8.14) | R3 / P2 | Open |
-| T6 | **D7.5 — DLP2/DLP3 post-activation portal login → `/portal/me`** so the a05 regression class isn't single-covered | D7-F6 | Open — coordinate with AgentDLP (their journey files) |
-| T7 | **D8.6 optional polish** — projection override-deletes + full A.2 map across entities | A.2/A.3 | Open (optional; not required for the invariant guarantee) |
-| T8 | **RB-561 dashboard smoke rehearsed by a non-author** (exit-bar item 5) | D0.3 | Open |
-
-*(D8.17 full-lane DLP coverage — 21/22 lanes, `patient_balance` outstanding — is AgentDLP2's row, tracked in §D8.)*
+**In flight at that checkpoint (since resolved — see 2026-07-07 above):** kanban **card focus/scroll always
+targeted the All Work duplicate, never the farthest-right lane copy** (founder report 2026-07-06). Root cause:
+`scrollCardIntoView.align()` re-resolved the card with an unscoped first-match `document.querySelector`, which
+always lands on the All Work copy (All Work is the first lane in the DOM and duplicates every card). Fixed to
+take the LAST lane-card match (= farthest-right lane; All Work only as sole-copy fallback), commit `0c33657d6`
+— **rode build 1681, serving-verified 2026-07-07**. *(The TODO table that lived here is superseded by the
+2026-07-07 table above.)*
 
 ---
 
@@ -84,9 +112,9 @@ All Work only as sole-copy fallback), cache-bust `kanban.js?v=allworkfocus01`. *
 
 | ID | Maps | Feature | Validation | Status |
 |---|---|---|---|---|
-| D2.1 | R1 | **Act / Watch / Context hierarchy** — every widget carries a fixed band; grid renders 3 labeled bands (Act on top); reorder/role-landing operate within a band; config toggles grouped by band. Also re-synced the widget catalog to the real DOM (dead intake/intakeQueue/clinicalQueue/pipelineRollup entries removed; kanbanView + visits now managed + provenance-badged; automation badge volatile→live per D8.3) | runtime proof = `tests/ui/verify-dashboard-bands.mjs` (CDP behavioral: band order, per-widget placement, config grouping, 0 console errors) against the next deployed build | 🟡 **Code-complete 2026-07-06** (`fa865f3e6`) — awaiting deploy + live run |
-| D2.2 | R2 | **Target + trend + verdict** on Watch tiles — `WATCH_TARGETS` labeled defaults + RAG pills + monthly trend arrows fed by the H3 trends report (months=3). Denials = reference impl (RAG on rate + target ≤8% + denialRatePct trend); A/R >90d-share verdict; KPI avg-days-A/R verdict; Revenue Cycle collections/volume trend; Top-CARC concentration verdict; Risk-Tier act-now verdict; Automation 7d-vs-prior throughput (computed from event window, labeled) | same verifier asserts all 8 framings populate (no naked numbers) | 🟡 **Slice 1 code-complete 2026-07-06** (`fa865f3e6`); open: per-practice configurable targets, durable automation trend |
-| D2.3 | R4 | **Click-to-work on Act tiles** — terminal-1-click tiles get an in-place drawer; substantive tiles deep-link to their work page | see D2.3 rollout below | In&nbsp;Progress — **P2 slice 1 (`70eae78cf`)**: `claims.html?status=` now real (statusFilter preset on arrival; scrub-failures action item → `?status=scrub_error` exact); Visits chips → board lanes (drawer detail link follows); Deadlines chips → timely-filing report / denials worklist. Kanban View lane chips already compliant (per-lane drawer + `?focus=`) |
+| D2.1 | R1 | **Act / Watch / Context hierarchy** — every widget carries a fixed band; grid renders 3 labeled bands (Act on top); reorder/role-landing operate within a band; config toggles grouped by band. Also re-synced the widget catalog to the real DOM (dead intake/intakeQueue/clinicalQueue/pipelineRollup entries removed; kanbanView + visits now managed + provenance-badged; automation badge volatile→live per D8.3) | runtime proof = `tests/ui/verify-dashboard-bands.mjs` (CDP behavioral: band order, per-widget placement, config grouping, 0 console errors) against the deployed build | ✅ **LIVE + verified 2026-07-07** (`fa865f3e6`, build 1681) — verifier **14/14 PASS** against live |
+| D2.2 | R2 | **Target + trend + verdict** on Watch tiles — `WATCH_TARGETS` labeled defaults + RAG pills + monthly trend arrows fed by the H3 trends report (months=3). Denials = reference impl (RAG on rate + target ≤8% + denialRatePct trend); A/R >90d-share verdict; KPI avg-days-A/R verdict; Revenue Cycle collections/volume trend; Top-CARC concentration verdict; Risk-Tier act-now verdict; Automation 7d-vs-prior throughput (computed from event window, labeled) | same verifier asserts all 8 framings populate (no naked numbers) | ✅ Slice 1 **LIVE + verified 2026-07-07** (build 1681; all 8 framings asserted in the 14/14 run). Open follow-ups: per-practice configurable targets, durable automation trend (→ D4.1) |
+| D2.3 | R4 | **Click-to-work on Act tiles** — terminal-1-click tiles get an in-place drawer; substantive tiles deep-link to their work page | see D2.3 rollout below | In&nbsp;Progress — **P2 slice 1 LIVE on 1681, serving-verified 2026-07-07 (`70eae78cf`)**: `claims.html?status=` now real (statusFilter preset on arrival; scrub-failures action item → `?status=scrub_error` exact); Visits chips → board lanes (drawer detail link follows); Deadlines chips → timely-filing report / denials worklist. Kanban View lane chips already compliant (per-lane drawer + `?focus=`). Next: appeals-due exact filter on worklist, charge-review exactness, unposted-ERAs surface |
 
 ### D2.3 — Click-to-work rollout (per tile)
 
