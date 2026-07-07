@@ -63,6 +63,11 @@
 | C2-9 | **A/R follow-up endpoint truncates at `LIMIT 200`** — with a book >200 the page under-shows vs the dashboard count. Also: dashboard riskAmt counts any claim with balance & ≥90d from `/claims`; the endpoint restricts to AR statuses (submitted/pending/acknowledged/partial) — populations can drift at the margins | 🔴 Open — needs a count-first endpoint or paging before the dollar-parity check can be gated |
 | C2-10 | **Clock-source drift (test-only):** summary's eligibility window uses DB `CURRENT_TIMESTAMP`, the queue endpoint uses `ClockHelper` (honors the testing-date override) — equal in production, can drift under a test clock | 🟠 Noted (accepted; only bites with the override active) |
 
+**Deploy log:** first carrier build `803eb8e0` (08:35Z, commit `08b787683`) **FAILED in the brand-new C1.3
+hermetic compile-data step** — `javac invalid flag` from the argfile comma-binding bug; NOT dashboard cargo.
+The CICD lane's fix `6d7a7e499` landed minutes later; **resubmitted from fixed HEAD** which also carries all
+four remaining exactness slices, so one deploy proves the whole C1 set.
+
 **Runtime gate for C1:** `tests/ui/verify-dashboard-exactness.mjs` (behavioral CDP, committed with the slice) —
 follows each deep-link from the rendered dashboard and asserts the destination lands pre-filtered with
 **dashboard count == sidebar count == rendered rows**. Smoke-run against live 1681 (pre-fix): correctly FAILs
