@@ -1,4 +1,16 @@
-# AgentCF Table — Configurable Forms (CF) Mission
+# PracticeForceOneCFTable — Configurable Forms (CF) Mission — MASTER DOCUMENT
+
+> **THIS IS THE MASTER CF DOCUMENT** — the single source of truth for Configurable Forms status, backlog, and decisions. Every other CF page is a satellite of this table:
+>
+> | Document | Role |
+> |---|---|
+> | **[PracticeForceOneCFTable](<PracticeForceOneCFTable.md>)** (this page) | **Master** — mission, backlog rows (CF-n), statuses, founder gates, north star (CF-24) |
+> | [PracticeForceOneAgentCFDemoScript](<PracticeForceOneAgentCFDemoScript.md>) | CF-13 founder demonstration script (edit JSON → live UI change, zero deploy) |
+> | [PracticeForceOneAgentCFConversionPattern](<PracticeForceOneAgentCFConversionPattern.md>) | The SOP + pfo-cf-v1 contract reference for converting any screen to a Configurable Form |
+> | [PracticeForceOneCRTable](<PracticeForceOneCRTable.md>) | **Sibling lane, not CF** — practice-authored patient-facing forms (AgentMR9's scoping, owner TBD); scope split below |
+> | `ui/form-configs/encounter-default.json` (app repo) | The live reference definition itself — the Encounter form as JSON |
+>
+> New CF pages must be added to this map when created; status changes land HERE first.
 
 **Opened:** 2026-07-07 · **Status:** ACTIVE — **EncounterCF vertical slice CODE-COMPLETE `be2094dbc` (2026-07-07), rides the next deploy** · **Owner:** **AgentCF** · **Coordinates with: AgentECW + AgentCerner** (founder direction 2026-07-07) — reference-screen lanes are the design input for entity form definitions: for each entity (Providers, Encounters, Patients, …), pull the matching screens — eCW from AgentECW's [collection](<PracticeForceOneECWTable.md>) (457 desktop PNGs + 15 PDFs + INDEX.md in `Downloads\ecw`), Cerner/Oracle Health from **AgentCerner** — to derive field inventory, grouping/sections, and search→detail flow before authoring the JSON definition. Where the two references disagree on layout, present both options to the founder as competing CF configurations (the whole point of CF: both can exist as selectable configs).
 
