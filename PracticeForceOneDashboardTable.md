@@ -1,6 +1,6 @@
 # PracticeForceOne Dashboard — Hardening Task Table (DashboardTable)
 
-**Owner:** AgentDashboard · **Created:** 2026-06-15 · **Last updated:** 2026-07-07 · **Status:** ACTIVE (D8 / Appendix A COMPLETE; **D2.1 bands + D2.2 slice 1 LIVE & verified on build 1681** — P2/P3/P4/P5 "make it decide" backlog remains — see **Status & TODO (2026-07-07)** below)
+**Owner:** AgentDashboard · **Created:** 2026-06-15 · **Last updated:** 2026-07-07 · **Status:** ACTIVE — **founder mission change 2026-07-07: "Operations Cockpit Perfection"** (stop building features, perfect the command center; see the tasking section below). D8 / Appendix A COMPLETE; D2.1 bands + D2.2 slice 1 LIVE & verified on build 1681; **exactness slice 2 committed (`b50fd0b40`), riding the next deploy**.
 **Active workstream (latest, 2026-06-22):** **D8 — Appendix A "one model, two lenses" unification** is **✅ COMPLETE (live build ~2015)** — the count-equals-cards board invariant is DEPLOY-GATE GREEN (dashboard tile counts == kanban cards across the real lanes; 10/12 exact-MATCH, only the 2 architectural thin-`PORTAL_USERS` known-gaps remain). Only optional D8.6 polish (override-deletes, full A.2 map across entities) and the seed-fixture follow-ups are still open. Earlier deep-dives **D5/D6/D7 are COMPLETE (2026-06-21)**: Reset View honesty fix (D5.1), Event Feed limit 50→500 + pagination (D5.2), "Visits in Progress" clinical tile (D5.3) shipped on build `76f64fa0`; the portal `/portal/me` 401 race (D7-F6) was **fixed + verified** at build 1908 (commit `2a5209e26`). See the D5/D6/D7/D8 sections below.
 **Mission:** turn the event dashboard from an instrumentation panel into a trustworthy, role-aware **decision/cockpit** surface — fix the trust tiers, make every number answer "so what / now what," and converge onto one durable event log. Tasking form of the assessment [PracticeForceOneDashboard.md](<PracticeForceOneDashboard.md>) (read it for the why); operator/test manual is [PracticeForceOneDashboardOperatorGuide.md](<PracticeForceOneDashboardOperatorGuide.md>); smoke = [RB-561](<runbooks/RB-561-dashboard-smoke-test.md>).
 
@@ -8,6 +8,59 @@
 **Convention:** rows map to the assessment's recommendations (R1–R6) and phases (P0–P3). A row is Done only with runtime proof.
 
 **Founder decisions in force:** (1) **one log for everything** — a single append-only `system_events` store, no federation (resolves assessment §15.1); (2) click-to-work: the **in-place drawer is reserved for *terminal 1-click* tiles only**; substantive tiles (denials, charge review, etc.) **deep-link** to their work page (founder, 2026-06-16, superseding the 2026-06-14 "always drawer" decision — the Denials drawer prototype was removed in commit `84bb7a85a`); (3) analysis is graded against **real clinic workflows** (the DLP spine).
+
+---
+
+## FOUNDER TASKING — 2026-07-07: Operations Cockpit Perfection (ACTIVE MISSION)
+
+> **The mission changed.** Stop building dashboard features; start perfecting the operational command
+> center. The single grading question: *"Can a real clinic operate from this dashboard all day without
+> hunting for information?"* The Dashboard is judged by how quickly someone completes real work, not by
+> widget count. No new architecture, no redesign, no new event systems — perfect what exists.
+> Constraints preserved: Appendix A, layout, no new widget categories, no parallel event systems,
+> one-model-two-lenses, Dashboard/Kanban invariant, DLP validation, provenance, role-aware philosophy.
+> **Runtime proof for every completed improvement.** Done = a clinic manager can run an entire shift
+> from this screen with every action flowing to the exact work requiring attention.
+
+**The five priorities (each has its own ledger below):**
+
+| P | Mission | Ledger |
+|---|---|---|
+| **C1** | Complete D2.3 operational exactness — every actionable count opens exactly its work, destination pre-filtered, **dashboard count == worklist count** | §C1 table |
+| **C2** | Eliminate approximation — audit every widget for disagree/stale/over/under-count/partial-failure lies | §C2 audit ledger |
+| **C3** | Operational workflow validation — run full clinic days per role (front desk / MA / provider / biller / denials / admin), record + remove friction | queued behind C1 slice 3 |
+| **C4** | Finish remaining D4 durable-state work — persist automation activity (tenant-scoped), server-side composites, converge on the single `system_events` log | existing D4 rows (D4.1/D4.2/D4.3) |
+| **C5** | Operational quality bar per tile — correct · actionable · explainable · drillable · regression-tested (all five or not done) | applied per tile as C1/C2 close |
+
+### C1 — Exactness ledger (founder examples → state)
+
+| Count | Exact destination | Status |
+|---|---|---|
+| Scrub Failures | `claims.html?status=scrub_error` (statusFilter preset) | ✅ LIVE 1681 (`70eae78cf`, slice 1) |
+| Pending Registrations | `kanban.html?focus=review_registration` (lane focus; count==cards invariant covers parity) | ✅ LIVE (pre-existing) |
+| Appeals Due | `worklist.html?view=approaching-deadline` — view preset on arrival; predicate = due ≤14d **including overdue**, parity-locked to the chip | 🟡 Committed `b50fd0b40` (slice 2) — awaiting deploy + `verify-dashboard-exactness.mjs` |
+| Denials need attention (action item) | `worklist.html?view=needs-attention` — NEW view mirroring workflow-summary's exact status set (open/pending/in_review/new) | 🟡 Committed `b50fd0b40` — awaiting deploy proof |
+| Timely Filing | `reports.html?run=timely_filing_aging` — report already run on arrival | 🟡 Committed `b50fd0b40` — awaiting deploy proof |
+| Unsigned Encounters | "To sign" chip → `kanban.html?focus=ready_to_sign` — but the chip count mixes `documentation_incomplete` (a DIFFERENT lane) with ready_to_sign | 🔴 Open — C2-4 parity question; split the chip count or the focus target |
+| Charge Review | **No tile exists** (D5-F7: `claimReview` counts claims, not the sign→charge-review handoff); destination would be `practice-ehr-charge-review.html` | 🔴 Open — build the exact tile+link (D2.3 rollout row) |
+| Unposted ERAs | **Not a data state today** — ERAs import+post in one motion (`payments.html`); only the RCM-autopilot preview models "unposted" | 🔴 Open — needs a real received-not-posted queue (investigate EDI inbound 835 states) before any tile |
+
+### C2 — Approximation audit ledger (found so far; grows as the audit sweeps all 20 widgets)
+
+| # | Finding | Status |
+|---|---|---|
+| C2-1 | **Appeal-due drift:** dashboard counted overdue appeals (`days ≤ 14`), worklist's Approaching Deadline view excluded them (`> 0`) — the most-urgent items were invisible at the destination | ✅ Fixed in `b50fd0b40` (worklist now includes overdue; shared predicate comment locks parity) |
+| C2-2 | **Denials action-item drift:** `workflow-summary.denials` counts `STATUS IN (open,pending,in_review,new)` but the worklist "All Open" is `NOT IN (resolved,written_off)` — an `appealed` denial appears in one, not the other | ✅ Fixed in `b50fd0b40` (action item now lands on a view with the server's exact status set) |
+| C2-3 | **Cross-practice drift:** worklist always auto-selected `practices[0]`, ignoring the practice chosen on the dashboard (shared `localStorage.practiceId`) — deep-linked counts could compare different practices | ✅ Fixed in `b50fd0b40` (worklist honors + writes the shared practice key) |
+| C2-4 | **Visits "To sign" chip** counts `ready_to_sign + complete + documentation_incomplete + pending_documentation` encounters but opens ONLY the `ready_to_sign` lane — over-count vs destination | 🔴 Open |
+| C2-5 | **Automation counters** in-memory, per-instance, reset on deploy; `arFollowups` slot never increments; `appealsGenerated` misses the real `POST /api/appeals` path (D5-F4/F7) | 🔴 Open — this IS the C4/D4.1 work |
+| C2-6 | Remaining 20-widget sweep (events, notifications, KPIs, aging buckets, risk tiers, source coverage…) — systematic disagree/stale/over/under/partial-failure pass | Open — next after C1 slice 3 |
+
+**Runtime gate for C1:** `tests/ui/verify-dashboard-exactness.mjs` (behavioral CDP, committed with the slice) —
+follows each deep-link from the rendered dashboard and asserts the destination lands pre-filtered with
+**dashboard count == sidebar count == rendered rows**. Smoke-run against live 1681 (pre-fix): correctly FAILs
+the 8 pre-fix checks, 3/11 pass (harness mechanics proven). Full 11/11 expected on the next deploy; re-run
+after a DLP journey populates denials so the parity checks bite on a non-zero book.
 
 ---
 
