@@ -50,10 +50,19 @@ Create `ui/public/form-configs/<entity>-default.json`. Contract reference (all p
           "fields": [
             { "id": "<jsonField>", "label": "…", "type": "lookup", "lookup": "<name>",
               "required": true, "createOnly": true },      // createOnly = editable on create, locked on update
-            { "id": "…", "type": "date|text|textarea|number|range|select|checkbox|tel|email|heading",
+            { "id": "…", "type": "date|text|textarea|number|range|select|checkbox|tel|email|heading|collection",
               "choices": [{ "value": "…", "label": "…" }], // select/radio
               "min": 0, "max": 10, "step": 1, "rows": 3, "placeholder": "…",
-              "placement": { "span": 2 } }                 // UI placement: grid colspan
+              "placement": { "span": 2 } },                // UI placement: grid colspan
+            { "id": "<children>", "label": "…", "type": "collection",   // repeating child rows (diagnoses, meds, claim lines…)
+              "itemLabel": "Diagnosis", "addLabel": "Add Diagnosis",
+              "binding": {
+                "read":   { "method": "GET", "url": "/api/…/{id}", "itemsKey": "<rowsKey>" },   // {patientId} etc. resolve from the entity record
+                "create": { "method": "POST", "url": "/api/…/{id}/<children>", "carry": { "sourceEncounterId": "{id}" } },
+                "delete": { "method": "DELETE", "url": "/api/…/{id}/<children>/{itemId}" },     // optional; omit = read/add only
+                "rowKey": "id" },
+              "columns":    [ { "field": "…", "label": "…" } ],                                 // the rows table ("render":"bool" supported)
+              "itemFields": [ { "id": "…", "label": "…", "type": "<scalar type>", "required": true } ] }  // the inline add-entry form
           ] }
       ]
     },
