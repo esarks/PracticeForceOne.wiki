@@ -1,0 +1,107 @@
+# PracticeForceOne MR9 Table — Active Backlog / To-Do
+
+**Opened:** 2026-07-07 (at MR7 engineering-complete + MR8 mission-complete) · **Status:** ACTIVE — this is the live backlog · **Owner:** TBD (founder assigns; AgentMR7 stewards MR7 surfaces meanwhile) · **Predecessors:** **[MR7 — 🏁 engineering complete](<PracticeForceOneMR7Table.md>)** (2026-07-07) and **[MR8 — 🏁 mission complete](<PracticeForceOneMR8Table.md>)**. Every item **not complete** at MR7 close was pushed here (founder direction 2026-07-07); MR7 IDs are preserved in brackets for traceability, and each pushed MR7 row is stamped `⏩ pushed to MR9`. Full history/detail lives in the [MR7 table](<PracticeForceOneMR7Table.md>) — rows here are deliberately terse.
+
+> **How to read this:** §1 is the founder's own queue (the [Founder Action Checklists](<PracticeForceOneFounderActionChecklists.md>) is its executable form — approve→paste→verify). §2–§7 are grouped by gate: engineering carry, features/vendor, launch-ops, CI/CD residual, toolchain, other-agent tails. **Live risk context:** [Production Risk Register](<PracticeForceOneProductionRiskRegister.md>) (R-numbers cited per row).
+
+---
+
+## §1 — Founder actions & decisions (the ⛔ queue — executable checklists exist for A-items)
+
+| MR9 [MR7] | Item | Gate / state | Checklist |
+|---|---|---|---|
+| **M9-1 [M7-10 Ph2 · R2]** | **Disarm destructive staging ops in prod** — flip `ALLOW_DESTRUCTIVE_STAGING_OPS=false` (+ config sync, AgentMR7 does the follow-through). Sequence AFTER backups (M9-31). | ⛔ founder window | [A3](<PracticeForceOneFounderActionChecklists.md>) |
+| **M9-2 [M7-18 rem-a]** | **Staff MFA enforcement flip** — `MFA_LOGIN_ENFORCEMENT_ENABLED=true` (enrolled-only challenged; code live since 1665). | ⛔ founder window | [A4](<PracticeForceOneFounderActionChecklists.md>) |
+| **M9-3 [CICD item 7]** | **Deployment-model decision** — Option A cloud-only (recommended) vs Option B dual-lane. Unblocks M9-40/41/43. | ⛔ founder decision — [memo](<PracticeForceOneDeploymentModelDecision.md>) | [A5](<PracticeForceOneFounderActionChecklists.md>) |
+| **M9-4 [R3 · CICD item 6]** | **Alerting** — uptime check on `/api/health` + pager channel + build-failure alert. The register's cheapest critical gap. | ⛔ founder (~15 min) | [A1](<PracticeForceOneFounderActionChecklists.md>) |
+| **M9-5 [R-conn]** | **DB connection-ceiling decision** — tier bump (recommended at first customer) vs `max_connections` vs stay. | ⛔ founder decision | [A6](<PracticeForceOneFounderActionChecklists.md>) |
+| **M9-6 [M7-4]** | **401-body call for the final 9 optional-auth modules** — unify to canonical vs preserve as intentional exclusions; then the small implementation. | ⛔ founder call → ~hours of eng | — |
+| **M9-7 [M7-5]** | **Calendar Provider dropdown → searchable typeahead** — needs founder to name WHICH provider control + confirm typeahead (free text breaks appointment creation). | ⛔ founder clarification → eng | — |
+| **M9-8 [M7-90]** | **Patient identity proofing without phone/email** (DOB + clinic-issued single-use PIN, tiered assurance; full design + guardrails in [MR7 §8](<PracticeForceOneMR7Table.md>)). | ⛔ founder/product + compliance sign-off → build | — |
+
+## §2 — Security & architecture engineering carry
+
+| MR9 [MR7] | Item | Gate / owner |
+|---|---|---|
+| **M9-10 [M7-15 Ph2 · R8]** | **SecurityFilter enforcement flip** — after AgentDLP's T2c shadow-corpus rebuild + T2d flip memo (structural `/api/*` coverage live since 1682). | AgentDLP prereq → ⛔ flip approval |
+| **M9-11 [M7-15 Ph3]** | Per-route **body validation** on non-clinical routes after regex tuning (never central — single-read stream + clinical/EDI false-positives). | eng, after M9-10 |
+| **M9-12 [M7-17 rem]** | RBAC **code-default ON** (missing env var fails safe) + `claims:read`↔`claims.view` permission-key unification. | eng, small |
+| **M9-13 [M7-18 rem-b]** | **Staff-side portal-MFA reset** for a lost-device + lost-recovery-codes patient (AdminPortalUsersRoutes is the natural home; today no self-service remedy). | eng, small |
+| **M9-14 [M7-1x rem]** | Security-headers sliver: 14 portal modules + ~9 non-N2 staff inline sites. | eng, small |
+| **M9-15 [M7-62 + M7-61(b2)]** | **Tenant-scope structural enforcement** — `TenantedQuery`/auto-inject layer (or linter) so a forgotten `org_id` can't leak cross-tenant. HIPAA-grade. | eng, ~2–3 sprints |
+| **M9-16 [M7-20]** | In-app **pool/error/latency gauges** at `/api/monitoring` beyond the existing `dbHeal` block. | eng |
+| **M9-17 [M7-82]** | **Error aggregation + request-ID correlation + post-promote auto-rollback** (Cloud Error Reporting; richer than M9-16). | eng |
+| **M9-18 [M7-22]** | Tech debt: dead `_q` AUDIT_LOG JEO · 22.5k-line `CopilotOrchestrator` refactor · ephemeral file logging. *(cache-busting sub-item was delivered — `bust-cache.ps1`)* | eng, low |
+| **M9-19 [M7-64 rem]** | **Shared `api()` fetch wrapper + date helpers** — 552 fetch sites / 193 token reads across 40 pages. Deliberately deferred pre-launch (refactor risk ≫ value); the escapeHtml half shipped in MR7. | eng, MR9-sized |
+| **M9-46 [M7-72 residual · R15]** | **Audit-fallback replay job** — reconcile `[AUDIT-FALLBACK]` Cloud Logging lines into `AUDIT_LOG` (the log-sink half is the founder R15 one-paster). | eng (MR8's M8-23 shipped the capture side) |
+| **M9-44 [R5]** | **Root-cause the idle-in-transaction pool defect** (07-04 finding: 18-min `SELECT 1` keepalive inside a never-closed txn; recurring `25P01` noise since 06-10) before customer volume. | eng, unassigned |
+
+## §3 — Features & vendor remainder
+
+**In-house (ungated):**
+| MR9 [MR7] | Feature |
+|---|---|
+| **M9-20 [M7-25]** | Cross-coverage, handoff, **team inbox**, delegation rules, team-based Kanban views |
+| **M9-21 [M7-26]** | Provider **credentialing** — payer enrollment + license/DEA/NPI tracking with expiration alerts |
+| **M9-22 [M7-27]** | Owner **BI dashboards** — trends by provider/payer/location/visit-type + scheduled/emailed delivery |
+| **M9-23 [M7-28 + M7-78]** | **Stop committing build artifacts + evict ~1.5 GB dead weight** — `.gitignore **/*.class` + `git rm --cached` (~1,245 files) + jacBuild8/13/23 trees, `.bak/.new`, committed node_modules, bundled JDKs. *Repo-wide/risky git op; now safer post-C1.3 (both lanes compile hermetically).* |
+
+**Vendor/contract-gated** *(the single biggest "complete app" gap — can't bill/prescribe/collect on mocks; execution per the [Vendor Activation Playbook](<PracticeForceOneVendorActivationPlaybook.md>); R12 shakeout + R13 blind-index switch are hard checklist items):*
+| MR9 [MR7] | Feature | Gate |
+|---|---|---|
+| **M9-24 [M7-29]** | Real clearinghouse/payer integration (837/835/270-271/276-277/278) replacing mock transports | Clearinghouse contract + sandbox |
+| **M9-25 [M7-29b]** | Direct secure messaging / e-fax for referrals & results, delivery tracking + retry | Direct/eFax vendor |
+| **M9-26 [M7-29c]** | Portal statements + **real payments** + secure two-way messaging | Payment processor |
+| **M9-27 [M7-29d]** | Two-way patient **texting** (compliant vendor + consent) + portal self-scheduling | Texting vendor + consent; email off personal Gmail = R7, same package |
+
+## §4 — Launch-readiness / operations
+
+| MR9 [MR7] | Item | Note |
+|---|---|---|
+| **M9-30 [M7-30 + M7-10 Ph3 + M7-74]** | **Environment split** DEV→PREPROD→PROD: separate Cloud Run + Cloud SQL, `JAC_ENV=production`, staging/mock routes OUT of the prod binary, `PORTAL_TEST_MODE` off in prod (gate-coupled — the deploy gate reads inline verification codes; rehome its scenarios or read codes out-of-band). | before first customer |
+| **M9-31 [M7-31 · R1]** | **Backups/PITR + rehearsed restore** (M8-12 drill). | ⛔ founder switches ([A2](<PracticeForceOneFounderActionChecklists.md>), MR8's package) |
+| **M9-32 [M7-32]** | UAT data-hygiene generalization (fixture tagging, staging sweeper beyond the journey domain). | partially delivered (ClearDLP/run-id) |
+| **M9-33 [M7-33 · R10]** | **Data-tier scaling + load test** (tier-up pairs with M9-5; 10× load, p95 < 2s) during first-customer pilot. | eng + pilot data |
+| **M9-34 [M7-34]** | **Migrations in the pipeline** — `schema_migrations` ledger; deploy applies or refuses; inline-DDL burn-down (ratchet exists). | eng |
+| **M9-35 [M7-35]** | Local/offline stack — docker-compose (app+Postgres+seed); full suite from fresh clone < 30 min. | eng |
+| **M9-36 [M7-36]** | Runbooks + API reference continuation (endpoint inventory v0). | opportunistic |
+| **M9-37 [M7-37]** | Continuity & open-source prep — identity de-monopolization, JAC handbook + 2nd maintainer, OSS prep. | ⛔ founder |
+| **M9-38 [M7-38]** | Commercial readiness — flag graduation (⛔), tenant onboarding productized, pilot-clinic runbook (see MR8's [Go-Live Checklist](<PracticeForceOneFirstCustomerGoLiveChecklist.md>)). | ⛔ founder + eng |
+| **M9-39 [M7-71 rem · R4]** | **2nd-operator deploy drill** — a human other than the founder runs a real deploy unaided (OPERATIONS.md exists; the drill needs a person). Pairs with the restore drill window. | ⛔ founder (needs a person) |
+| **M9-45 [R11]** | **Move the authoritative repo off the OneDrive path** — destructive-sync incident class (reverted commits, conflict copies, .git corruption). | ⛔ founder (dev-machine change) |
+
+## §5 — CI/CD residual (AgentMR7's absorbed lane; source: [CICDMRTable](<PracticeForceOneCICDMRTable.md>))
+
+| MR9 [CICD] | Item | Gate |
+|---|---|---|
+| **M9-40 [item 5]** | **GitHub push trigger** — connection `esarks-github` + repo link exist, zero triggers; needs a repo-rooted pipeline yaml (`dir:` adaptation) first. Structurally fixes provenance (trigger supplies `.git`). | gated on M9-3 = Option A |
+| **M9-41 [item 8]** | **Decommission the legacy queue runner** + archive `.deploy/` conventions (runbook exists). | gated on M9-3 + ALL-AGENTS ack |
+| **M9-42 [item 10]** | Polish: ① `ci-deploy.ps1` misclassifies submit-time INVALID_ARGUMENT as "DEPLOY BYPASSED" ② docker layer caching (C5.3). *(item ②-version-string race noted 07-06 remains cosmetic)* | low; ① is AgentCICD(-PC)'s lane |
+| **M9-43 [M7-63 rem]** | **Deploy from tagged commits** — immutable build→commit mapping (dirty-refusal + `:blessed` + real contentHash already shipped in MR7; the tag discipline folds into M9-40's trigger model). | folds into M9-40 |
+
+## §6 — Toolchain (`jac2026.2` candidates + build hygiene; toolchain rows = AgentJACJEO's lane, ⛔ founder-gated)
+
+| MR9 [MR7] | Item | Why |
+|---|---|---|
+| **M9-50 [M7-51]** | `upsertX()` (`ON CONFLICT`) + `incrementX(field)` | atomic upsert/increment without raw SQL |
+| **M9-51 [M7-52]** | Scalar aggregates `countX/sumX(where)` | kills load-all-rows-for-a-COUNT (M7-14 did it with sanctioned raw SQL; this un-sanctions it) |
+| **M9-52 [M7-53]** | Array/JSONB column support in DDL + emission | un-sanctions `coverage_rules` VARCHAR[]/TEXT[] |
+| **M9-53 [M7-54]** | Shrink wide-table emission | removes the 64KB-per-method headroom risk |
+| **M9-54 [M7-70]** | **De-risk the JAC toolchain** — design doc, golden-output regression tests, 64KB-emitter fix, JDK-past-24 plan | 🔴 single-maintainer compiler under 630K LOC |
+| **M9-55 [M7-75]** | **Fail-loud build** — exit non-zero on skipped files (32K cmdline truncation), BOM detection | *(phase0 failure diagnostics already hardened `4afe29769`)* |
+| **M9-56 [M7-76]** | Single `build.ps1` entry point over the ~250 `bin/` scripts | DX |
+| **M9-57 [M7-77]** | **Generate the router** from the module list (2,523-line hand-maintained dispatch = #1 merge hotspot) + delete the 5.2 MB `.authbak` orphan | maintainability |
+| **M9-58 [M7-79]** | **Purge the JAR museum** (Xerces 2007 / Axis 1.x / ojdbc14 / mysql 5.1.7) + scannable dependency manifest | CVE surface invisible to scanners |
+| **M9-59 [M7-80 rem]** | Docs cleanup tail — sweep residual hardcoded build numbers, archive ~79 dated one-off `.md`s | low |
+
+## §7 — Other-agent tails (visibility only — owned lanes, do not duplicate)
+
+| MR9 [src] | Item | Owner |
+|---|---|---|
+| **M9-70 [M7-21 tail]** | Convert/retire the 51 dormant non-gating static tests (frozen by the B7 ratchet) | A0.4 / Agent4 lane |
+| **M9-71 [M7-15 T2c/T2d]** | Shadow-corpus rebuild + enforcement flip memo (prereq of M9-10) | AgentDLP |
+| **M9-72 [MR8 close]** | MR8 activation-watch items (R13 blind-index reader switch at M8-2/3 activation; vendor packages) | AgentMR8 lane |
+
+---
+
+*Companions: [MR7 table](<PracticeForceOneMR7Table.md>) (history + full row detail) · [Founder Action Checklists](<PracticeForceOneFounderActionChecklists.md>) · [Risk Register](<PracticeForceOneProductionRiskRegister.md>) · [Deployment-Model memo](<PracticeForceOneDeploymentModelDecision.md>) · [CICD table](<PracticeForceOneCICDMRTable.md>) (archived) · MR8's readiness suite.*
