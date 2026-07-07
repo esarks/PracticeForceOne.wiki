@@ -26,20 +26,35 @@ For **every step** this manual now gives you **six** teaching pieces:
    expose a problem.
 6. **Kanban / Dashboard** — the surface deltas observed live during the pinned run.
 
-> **Last verified end-to-end:** runId **`d7px`**, **2026-07-05**, **20/20 steps, 0 non-pass** on build
-> **1659** — run through a **screenshot-capturing headless-browser harness**; the illustrated companion
+> **Last verified end-to-end:** patient **`Ellison-d7px-ngwwzww7`**, **2026-07-07 01:12 UTC**, **20/20
+> steps, 0 non-pass** on build **1681** (`f6cc54498`, health-verified before and after the run) via
+> `bin\dlp7-verify.ps1` — trace `bin/dlp7-results/dlp7-verify-20260706-211246.log`. **This run certifies
+> the founder demo-night build**: everything shipped across builds 1671–1681 (the encounter overhaul —
+> in-place med/order/diagnosis edit + chart-wide med lists, the check-in-review repair + insurance
+> promotion, the kanban↔encounter practice-context fixes, direct eRx send from the board, encounter
+> auto-resume, the billing-page navigation) held under the full journey: portal registration → approval →
+> scheduling → visit → coding → claim (+1 draft) → EDI → ERA payment + denial automation (draft→partial,
+> ediQueue +1, erasProcessed +2, denials +1) → patient balance → symmetric teardown (claims/denials/
+> portal-users all returned to baseline). Live flag modes this run: **RBAC ENFORCEMENT = ON**, **portal
+> MFA = LIVE (enforced-when-enrolled, M7-18)**, staff `MFA_LOGIN_ENFORCEMENT` still founder-window;
+> drug-safety auto-detected per flag. Dashboard note: 5 steps moved a dashboard surface this run (the
+> in-memory automation counters reset with the freshly promoted revision — environmental, not a
+> regression; see the 1669 certification for the same pattern).
+>
+> **Prior milestone run:** runId `d7px`, 2026-07-05, 20/20 on build **1659** through the
+> screenshot-capturing headless-browser harness — the illustrated companion
 > **`PracticeForceOneDLP7Walkthrough.docx`** (in this wiki repo) carries 45 live screenshots of that run
 > (per step: the Kanban board with Marcus's card outlined red + the functional screen — plus the patient
 > portal for Step 1, the RBAC Admin matrix, the Audit page, Settings/MFA, and the literal `/api/health`
-> JSON). **This run found and fixed two real M8-21 enforcement gaps** the earlier passes had not exercised:
-> `POST /encounters/{id}/sign` (clinical.sign) and `POST /erx/prescriptions` (erx.prescribe) were served
-> from self-mounting route contexts that bypass the central RBAC gate, so *any* role could sign an
-> encounter or transmit a prescription. Both were fixed (internal flag-gated `checkPermission`, mirroring
-> AuthorizationsRoutes) and **verified live: front_desk/viewer now get 403 on those writes, 200 on reads**
-> — after which the journey ran clean 20/20. A systematic audit of every self-mounting context was handed
-> to the MR8 owner (many RCM write routes share the same bypass). Live flag modes this run: **RBAC
-> ENFORCEMENT = ON**, **MFA = OFF (built/dormant)**, **drug-safety = OFF (warn-only)**. (Prior baseline:
-> 20/20 on build **1630** `4c7316e26` via `bin\dlp7-verify.ps1`.)
+> JSON). **That run found and fixed two real M8-21 enforcement gaps**: `POST /encounters/{id}/sign`
+> (clinical.sign) and `POST /erx/prescriptions` (erx.prescribe) were served from self-mounting route
+> contexts that bypass the central RBAC gate, so *any* role could sign an encounter or transmit a
+> prescription. Both were fixed (internal flag-gated `checkPermission`, mirroring AuthorizationsRoutes)
+> and verified live: front_desk/viewer get 403 on those writes, 200 on reads. A systematic audit of every
+> self-mounting context was handed to the MR8 owner — and independently re-confirmed on 2026-07-06: the
+> central `JacHttp.guard` covers only static/fallback contexts, so per-route enforcement (as these fixes
+> did) is the correct pattern; see the M7-15 SecurityFilter readiness assessment. (Earlier baselines:
+> 20/20 on builds 1664 and 1669 — see `dlp7-certification-build1669-20260706.md` — and 1630 `4c7316e26`.)
 
 **Durability.** DLP7 is fully self-provisioning and idempotent — it mints a unique `runId`, creates its own
 patient/coverage/encounter/claim, and provisions **disposable role users** (`front_desk`, `biller`,
@@ -469,11 +484,16 @@ in the **Pass/fail** line.
 
 - **The event.** A user enrolls in MFA; then we check what a password-only login gets them.
 - **What is being tested & why.** **M7-18** shipped TOTP MFA behind `MFA_LOGIN_ENFORCEMENT_ENABLED`. The
-  contract has two modes and DLP7 asserts the live one: **OFF** (this run) — enrollment works end-to-end
+  contract has two modes and DLP7 asserts the live one: **OFF** — enrollment works end-to-end
   (secret issued, TOTP code verifies) but a password-only login still returns a **direct token** (feature
   *built but dormant*, so flipping the flag later is a config change, not a development project). **ON** —
   a password-only login for an enrolled user must return **`mfaRequired` and no token** (the step-up).
   Failure mode when ON: an enrolled user's password alone still yields a token → MFA is decorative.
+  *Status update (2026-07-06, build 1665+):* the **patient-portal half of M7-18 is LIVE in
+  enforced-when-enrolled mode** (portal TOTP enroll/verify/step-up + recovery codes, lifecycle validated
+  14/14); the **staff-side flag** this step auto-detects remains a founder-window flip, and DLP7 asserts
+  whichever mode it finds. MFA secrets are stored **encrypted at rest** (M8-22, verified by direct DB
+  read on 2026-07-06 — all enrollments since 07-05 carry `enc:v1:` ciphertext).
 - **Try it yourself.**
   1. As any user: **Settings → Two-Factor Authentication (MFA) → "Set Up MFA."** The enroll panel shows
      the QR/secret; scan it with Google Authenticator/Authy/1Password and enter the 6-digit code to
