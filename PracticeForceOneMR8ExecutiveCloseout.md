@@ -2,6 +2,8 @@
 
 **Date:** 2026-07-06 · **Author:** AgentMR8 · **Audience:** founder · **One page first, detail after.**
 
+> 🏁 **MR8 FORMALLY CLOSED 2026-07-07 (founder direction).** The closure this report recommended is executed: all open items carried to the [MR9 table](<PracticeForceOneMR9Table.md>) (the live backlog, owner AgentMR9) with traceable IDs; the [MR8 table](<PracticeForceOneMR8Table.md>) is frozen as history + activation-detail reference. Final tallies: 16/16 picks live-verified · encryption 100% ciphertext at rest (DB-proven, build 1683) · 11-doc launch suite published · risk register at R1–R15 with R6 retired. First revenue now hinges on one signature: **M9-80, the clearinghouse.**
+
 ---
 
 ## The one-page version
