@@ -1,6 +1,6 @@
 # PracticeForceOne MR9 Table — Active Backlog / To-Do
 
-**Opened:** 2026-07-07 (at MR7 engineering-complete + MR8 mission-complete) · **Status:** ACTIVE — this is the live backlog · **Owner:** TBD (founder assigns; AgentMR7 stewards MR7 surfaces meanwhile) · **Predecessors:** **[MR7 — 🏁 engineering complete](<PracticeForceOneMR7Table.md>)** (2026-07-07) and **[MR8 — 🏁 mission complete](<PracticeForceOneMR8Table.md>)**. Every item **not complete** at MR7 close was pushed here (founder direction 2026-07-07); MR7 IDs are preserved in brackets for traceability, and each pushed MR7 row is stamped `⏩ pushed to MR9`. Full history/detail lives in the [MR7 table](<PracticeForceOneMR7Table.md>) — rows here are deliberately terse.
+**Opened:** 2026-07-07 (at MR7 engineering-complete + MR8 mission-complete) · **Status:** ACTIVE — this is the live backlog · **Owner:** TBD (founder assigns; AgentMR7 stewards MR7 surfaces meanwhile) · **Predecessors:** **[MR7 — 🏁 engineering complete](<PracticeForceOneMR7Table.md>)** (2026-07-07) and **[MR8 — 🏁 mission complete](<PracticeForceOneMR8Table.md>)**. Every item **not complete** at MR7 close was pushed here (founder direction 2026-07-07); MR7 IDs are preserved in brackets for traceability, and each pushed MR7 row is stamped `⏩ pushed to MR9`. **Every item not complete at MR8 mission-close is also here** (same founder direction, same day): explicit rows in **§8** + [M8-x] IDs on the overlapping §3/§4 rows; the [MR8 table](<PracticeForceOneMR8Table.md>) rows are stamped with their M9 destinations. Full history/detail lives in the [MR7](<PracticeForceOneMR7Table.md>)/[MR8](<PracticeForceOneMR8Table.md>) tables — rows here are deliberately terse.
 
 > **How to read this:** §1 is the founder's own queue (the [Founder Action Checklists](<PracticeForceOneFounderActionChecklists.md>) is its executable form — approve→paste→verify). §2–§7 are grouped by gate: engineering carry, features/vendor, launch-ops, CI/CD residual, toolchain, other-agent tails. **Live risk context:** [Production Risk Register](<PracticeForceOneProductionRiskRegister.md>) (R-numbers cited per row).
 
@@ -49,10 +49,10 @@
 **Vendor/contract-gated** *(the single biggest "complete app" gap — can't bill/prescribe/collect on mocks; execution per the [Vendor Activation Playbook](<PracticeForceOneVendorActivationPlaybook.md>); R12 shakeout + R13 blind-index switch are hard checklist items):*
 | MR9 [MR7] | Feature | Gate |
 |---|---|---|
-| **M9-24 [M7-29]** | Real clearinghouse/payer integration (837/835/270-271/276-277/278) replacing mock transports | Clearinghouse contract + sandbox |
+| **M9-24 [M7-29 · M8-1/M8-2/M8-3]** | Real clearinghouse/payer integration (837/835/270-271/276-277/278) replacing mock transports — **the revenue keystone**; activation build ≈2–3 wks after credentials ([Revenue Activation Plan](<PracticeForceOneRevenueActivationPlan.md>)); **hard gate M9-86 (R13) before eligibility/ERA matching goes live** | Clearinghouse contract + sandbox |
 | **M9-25 [M7-29b]** | Direct secure messaging / e-fax for referrals & results, delivery tracking + retry | Direct/eFax vendor |
-| **M9-26 [M7-29c]** | Portal statements + **real payments** + secure two-way messaging | Payment processor |
-| **M9-27 [M7-29d]** | Two-way patient **texting** (compliant vendor + consent) + portal self-scheduling | Texting vendor + consent; email off personal Gmail = R7, same package |
+| **M9-26 [M7-29c · M8-5/M8-6]** | Portal statements + **real payments** + secure two-way messaging (Stripe path + e-statements scoped in the playbook: ~2–3 wks combined) | Payment processor |
+| **M9-27 [M7-29d · M8-40/M8-41]** | Two-way patient **texting** (compliant vendor + consent) + reminders SMS channel (email channel already live) + portal self-scheduling booking-rules config | Texting vendor + consent; email off personal Gmail = R7, same package; A2P 10DLC clock 1–3 wks |
 
 ## §4 — Launch-readiness / operations
 
@@ -61,13 +61,13 @@
 | **M9-30 [M7-30 + M7-10 Ph3 + M7-74]** | **Environment split** DEV→PREPROD→PROD: separate Cloud Run + Cloud SQL, `JAC_ENV=production`, staging/mock routes OUT of the prod binary, `PORTAL_TEST_MODE` off in prod (gate-coupled — the deploy gate reads inline verification codes; rehome its scenarios or read codes out-of-band). | before first customer |
 | **M9-31 [M7-31 · R1]** | **Backups/PITR + rehearsed restore** (M8-12 drill). | ⛔ founder switches ([A2](<PracticeForceOneFounderActionChecklists.md>), MR8's package) |
 | **M9-32 [M7-32]** | UAT data-hygiene generalization (fixture tagging, staging sweeper beyond the journey domain). | partially delivered (ClearDLP/run-id) |
-| **M9-33 [M7-33 · R10]** | **Data-tier scaling + load test** (tier-up pairs with M9-5; 10× load, p95 < 2s) during first-customer pilot. | eng + pilot data |
+| **M9-33 [M7-33 · M8-11 · R10]** | **Data-tier scaling + load test** (tier-up pairs with M9-5; 10× load, p95 < 2s) during first-customer pilot. | eng + pilot data |
 | **M9-34 [M7-34]** | **Migrations in the pipeline** — `schema_migrations` ledger; deploy applies or refuses; inline-DDL burn-down (ratchet exists). | eng |
 | **M9-35 [M7-35]** | Local/offline stack — docker-compose (app+Postgres+seed); full suite from fresh clone < 30 min. | eng |
 | **M9-36 [M7-36]** | Runbooks + API reference continuation (endpoint inventory v0). | opportunistic |
 | **M9-37 [M7-37]** | Continuity & open-source prep — identity de-monopolization, JAC handbook + 2nd maintainer, OSS prep. | ⛔ founder |
 | **M9-38 [M7-38]** | Commercial readiness — flag graduation (⛔), tenant onboarding productized, pilot-clinic runbook (see MR8's [Go-Live Checklist](<PracticeForceOneFirstCustomerGoLiveChecklist.md>)). | ⛔ founder + eng |
-| **M9-39 [M7-71 rem · R4]** | **2nd-operator deploy drill** — a human other than the founder runs a real deploy unaided (OPERATIONS.md exists; the drill needs a person). Pairs with the restore drill window. | ⛔ founder (needs a person) |
+| **M9-39 [M7-71 rem · M8-13 · R4]** | **2nd-operator deploy drill** — a human other than the founder runs a real deploy unaided (OPERATIONS.md exists; the drill needs a person). Pairs with the restore drill window. | ⛔ founder (needs a person) |
 | **M9-45 [R11]** | **Move the authoritative repo off the OneDrive path** — destructive-sync incident class (reverted commits, conflict copies, .git corruption). | ⛔ founder (dev-machine change) |
 
 ## §5 — CI/CD residual (AgentMR7's absorbed lane; source: [CICDMRTable](<PracticeForceOneCICDMRTable.md>))
@@ -100,8 +100,24 @@
 |---|---|---|
 | **M9-70 [M7-21 tail]** | Convert/retire the 51 dormant non-gating static tests (frozen by the B7 ratchet) | A0.4 / Agent4 lane |
 | **M9-71 [M7-15 T2c/T2d]** | Shadow-corpus rebuild + enforcement flip memo (prereq of M9-10) | AgentDLP |
-| **M9-72 [MR8 close]** | MR8 activation-watch items (R13 blind-index reader switch at M8-2/3 activation; vendor packages) | AgentMR8 lane |
+| **M9-72 [MR8 close]** | ~~MR8 activation-watch items~~ → superseded by **§8** (explicit MR8 carry-in rows, added 2026-07-07 per founder direction) | AgentMR8 lane |
+
+## §8 — MR8 carry-in (everything not complete at MR8 mission-close, 2026-07-07 — AgentMR8; per-item detail in the [Vendor Activation Playbook](<PracticeForceOneVendorActivationPlaybook.md>) + [Revenue Activation Plan](<PracticeForceOneRevenueActivationPlan.md>))
+
+*MR8's 16 picks are all engineering-complete and production-verified; these rows are the activation/decision/vendor remainder. Vendor-engineering overlaps with §3 carry their [M8-x] IDs there (M9-24/26/27) rather than duplicating rows here. Backups/drill, load test, and 2nd-operator live in §4 as M9-31/33/39 [M8-12/11/13].*
+
+| MR9 [MR8] | Item | Gate / state |
+|---|---|---|
+| **M9-80 [M8-1]** | **Sign the clearinghouse contract + start payer enrollments** — the only item on the revenue critical path (4–10-wk enrollment clock; short-list + criteria in the playbook). Engineering integration = M9-24. | ⛔ founder signature — **this week's item** |
+| **M9-81 [M8-4]** | **AI denial-recovery loop LIVE** — per-practice real-mode flags + the `ai_autopilot` master flag (AI-flags console; `MR3_AUTOPILOT_ENABLED` env is retired). Hours of work once M9-24's ERA feed streams real denials. | ⛔ founder flag window, after M8-3 activation |
+| **M9-82 [M8-10]** | **First production practice at volume** — multi-provider pilot, a full month of real claims/visits; the reference customer. Runs the [Go-Live Checklist](<PracticeForceOneFirstCustomerGoLiveChecklist.md>); feeds M9-33's load data. | ⛔ founder (a willing practice) + onboarding |
+| **M9-83 [M8-30]** | **Surescripts e-Rx certification + contract** — the #1 table-stake gap in the [Competitive Landscape](<PracticeForceOneCompetitiveLandscape.md>) (eRx workflow built, network simulated). Unlocks M8-31 EPCS / M8-32 PDMP later. | vendor + certification (L) |
+| **M9-84 [M8-20]** | **ONC certification program** — Phase 0 scoping decision + free Inferno baseline first ([ONC Readiness](<PracticeForceOneONCCertificationReadiness.md>) has budget/timeline). | ⛔ founder cost/timeline call → external cert body |
+| **M9-85 [M8-50/M8-55]** | **Partner decisions:** ambient scribe + custom report builder (build-vs-buy evaluations already delivered — sign, don't build). | ⛔ founder (two partner picks) |
+| **M9-86 [R13]** | **Blind-index reader switch** — eligibility/ERA subscriber-ID matching must use `SUBSCRIBER_ID_BIDX` + decrypt. **Hard gate on M9-24's eligibility/ERA go-live; load-bearing since 2026-07-07 (zero plaintext rows remain).** | 🔧 MR82-lane recipe agreed; ships with M9-24 activation |
+| **M9-87 [R14]** | **Support kit — two founder blanks** (inbox address + stated hours); everything else is written ([Support Procedures Kit](<PracticeForceOneSupportProceduresKit.md>)). | ⛔ founder (minutes) |
+| **M9-88 [R9]** | **HIPAA P1 hardening package** — DB private IP / IAM auth / password rotation as one package (rotation consciously deferred by founder 2026-07-05; do not re-raise piecemeal). | deferred by decision; revisit at first enterprise/BAA review |
 
 ---
 
-*Companions: [MR7 table](<PracticeForceOneMR7Table.md>) (history + full row detail) · [Founder Action Checklists](<PracticeForceOneFounderActionChecklists.md>) · [Risk Register](<PracticeForceOneProductionRiskRegister.md>) · [Deployment-Model memo](<PracticeForceOneDeploymentModelDecision.md>) · [CICD table](<PracticeForceOneCICDMRTable.md>) (archived) · MR8's readiness suite.*
+*Companions: [MR7 table](<PracticeForceOneMR7Table.md>) (history + full row detail) · [MR8 table](<PracticeForceOneMR8Table.md>) (activation checklist + history) · [Founder Action Checklists](<PracticeForceOneFounderActionChecklists.md>) · [Risk Register](<PracticeForceOneProductionRiskRegister.md>) · [Deployment-Model memo](<PracticeForceOneDeploymentModelDecision.md>) · [CICD table](<PracticeForceOneCICDMRTable.md>) (archived) · MR8's readiness suite incl. [Revenue Activation Plan](<PracticeForceOneRevenueActivationPlan.md>).*
