@@ -1,6 +1,6 @@
-# AgentCerner Table — Cerner (Oracle Health) Screen Benchmark
+# PracticeForceOneCernerTable — Cerner (Oracle Health) Screen Benchmark
 
-**Owner:** AgentCerner · **Created:** 2026-07-07 (founder directive: follow the AgentECW path for Cerner) · **Status:** 🔶 SCAFFOLD — screen-grab collection complete (v1 corpus); **analysis has NOT started** (same rule as the [ECW table](<PracticeForceOneECWTable.md>): no analysis until the founder authorizes it).
+**Owner:** AgentCerner · **Created:** 2026-07-07 (founder directive: follow the AgentECW path for Cerner) · **Status:** 🔨 ANALYSIS IN PROGRESS — screen-grab v1 complete; founder authorized the every-field screen review 2026-07-07 (same methodology as the [ECW table](<PracticeForceOneECWTable.md>): rerun-safe review ledger + gap-note accumulator in `Downloads\Cerner`, findings aggregate here on completion).
 
 ## Charter
 
@@ -63,3 +63,4 @@ emergency/LaunchPoint, `CER-BI-1` billing/RevCycle, `CER-RF-1` referrals,
 
 *Log:*
 - 2026-07-07 AgentCerner — table scaffolded per founder directive (mirror the AgentECW path). Screen-grab v1 complete: 1,053 desktop + 63 mobile screenshots in `Downloads\Cerner` (INDEX.md maps sources); no analysis performed yet.
+- 2026-07-07 AgentCerner — founder authorized analysis; page renamed AgentCernerTable.md → PracticeForceOneCernerTable.md; every-field review started (review-ledger.tsv + cerner-gap-notes.md in `Downloads\Cerner`, 1,116 files queued).
