@@ -4,6 +4,8 @@
 
 **Verdict in one line:** the MR8 feature surface is production-ready — every shipped feature has a flag, a rollback, audit coverage, and live verification — but the **platform posture around it is not yet customer-ready**: production takes **no scheduled backups**, still runs with **staging-mode switches on**, and has **no continuous monitoring/alerting**. All three are configuration decisions, not engineering.
 
+> **Delta since this audit (2026-07-07, live build 1683):** ① **Encryption strengthened to 100%** — the pre-flip plaintext debt (178 rows) was backfill-encrypted with direct-DB proof (plaintext = 0 in every encrypted column, blind indexes complete); R13 is now load-bearing. ② **Release integrity closed** — cloud-lane provenance ships real commits, and R6's content-rollback class was retired by AgentMR7's promote ancestor-check + `:blessed` pinning (after the risk materialized once, build 1672, caught same-day). ③ **New gap found:** R15 audit-fallback log retention (~30d vs 6-yr HIPAA) — founder one-paster in the register. ④ **DLP7 re-certified 20/20 on 1681**; MR7 declared engineering-complete. ⑤ The three platform switches (R1/R2/R3) **remain open** — re-verified 07-07: Cloud SQL backups still off. New companions: [Revenue Activation Plan](<PracticeForceOneRevenueActivationPlan.md>) · [Competitive Landscape](<PracticeForceOneCompetitiveLandscape.md>) · [Support Procedures Kit](<PracticeForceOneSupportProceduresKit.md>).
+
 ---
 
 ## 1. Per-feature readiness (the 16 picks)

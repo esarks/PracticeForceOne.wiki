@@ -11,9 +11,11 @@
 **The product is engineering-complete. It is not yet commercially deployable — and the gap is not code.** Three platform switches (backups, staging posture, alerting), one vendor signature (clearinghouse), and one scheduled rehearsal (restore drill) separate today's system from one you can put a paying practice on. Full accounting: [Production Readiness Report](<PracticeForceOneMR8ProductionReadinessReport.md>) · [Risk Register](<PracticeForceOneProductionRiskRegister.md>).
 
 **Your decision queue, in order:**
-1. **Tonight-class switches:** backups on + PITR (R1), one uptime alert (R3). Zero engineering, pennies.
-2. **This week:** sign the **M8-1 clearinghouse** — the only item on the critical path to revenue ([Activation Playbook](<PracticeForceOneVendorActivationPlaybook.md>)); schedule the restore drill + staging-posture flip together (R1/R2).
-3. **This month:** ONC Phase 0 decision + free Inferno baseline ([ONC Readiness](<PracticeForceOneONCCertificationReadiness.md>)); pick the [MR9 scope](<PracticeForceOneMR9Roadmap.md>).
+1. **Tonight-class switches:** backups on + PITR (R1), one uptime alert (R3), the 2-min R15 log sink. Zero engineering, pennies.
+2. **This week:** sign the **M8-1 clearinghouse** — the only item on the critical path to revenue (sequenced founder view: [Revenue Activation Plan](<PracticeForceOneRevenueActivationPlan.md>); per-integration detail: [Activation Playbook](<PracticeForceOneVendorActivationPlaybook.md>)); schedule the restore drill + staging-posture flip together (R1/R2); fill the two blanks in the [Support Procedures Kit](<PracticeForceOneSupportProceduresKit.md>) (retires R14).
+3. **This month:** ONC Phase 0 decision + free Inferno baseline ([ONC Readiness](<PracticeForceOneONCCertificationReadiness.md>)); pick the [MR9 scope](<PracticeForceOneMR9Roadmap.md>) (market context: [Competitive Landscape](<PracticeForceOneCompetitiveLandscape.md>)).
+
+> **2026-07-07 update — the commercial-launch doc set is now complete.** Added since this report: [Revenue Activation Plan](<PracticeForceOneRevenueActivationPlan.md>) (sequenced activation w/ code-grounded config inventory), [Competitive Landscape](<PracticeForceOneCompetitiveLandscape.md>) (vs eCW/Athena/AdvancedMD/NextGen/DrChrono), [Support Procedures Kit](<PracticeForceOneSupportProceduresKit.md>) (R14 → two fill-in blanks). Engineering deltas: plaintext debt retired on build 1683 (encryption now 100% at rest, DB-proven); release-integrity risk R6 retired by MR7. **MR8's completion condition is met: every remaining line item requires a vendor contract, a founder decision, customer onboarding, or a certification body — formal closure and MR9 transition recommended.**
 
 ---
 
