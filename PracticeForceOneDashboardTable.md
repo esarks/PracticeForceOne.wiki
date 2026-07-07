@@ -65,10 +65,20 @@
 | C2-11 | **Revenue Cycle pipeline dropped claims:** `renderClaimWidgets`' status keys missed `ready_to_submit` (written by EdiRoutes:888), `appealed`, `closed` — those claims matched no stage and silently vanished from the pipeline sums (under-count) | ✅ Fixed `04cfedafb` (SC_ALIAS maps them to ready/denied/paid) — rides the deploy after 8ed9acd6 |
 | C2-12 | **Pipeline stage links cross entities:** Denied stage counts CLAIMS (now incl. appealed) but links to the DENIALS worklist; Partial → ar-followup shows the wider AR set. Exactness needs grouped-status deep-links on claims.html (`?status=denied,appealed`) | 🔴 Open (Watch-band tile — lower priority than Act tiles) |
 
-**Deploy log:** first carrier build `803eb8e0` (08:35Z, commit `08b787683`) **FAILED in the brand-new C1.3
-hermetic compile-data step** — `javac invalid flag` from the argfile comma-binding bug; NOT dashboard cargo.
-The CICD lane's fix `6d7a7e499` landed minutes later; **resubmitted from fixed HEAD** which also carries all
-four remaining exactness slices, so one deploy proves the whole C1 set.
+**Deploy log:** first carrier build `803eb8e0` (08:35Z) FAILED in the new C1.3 compile-data step (argfile
+comma-binding bug — CICD lane's, fixed `6d7a7e499`; not dashboard cargo). Resubmit `8ed9acd6` queued behind
+another lane's deploy which landed as **live build 1683 (`0e988a937`) carrying ALL dashboard commits**
+(ancestry-verified incl. `04cfedafb`), so `8ed9acd6` was **cancelled as redundant** (its older snapshot would
+have regressed 1683; deploy lock self-heals via the 40-min stale takeover).
+
+## ✅ C1 RUNTIME PROOF — 2026-07-07, live build 1683
+
+- **`verify-dashboard-exactness.mjs` → 19/19 PASS** against live: every deep-link pre-filtered on arrival;
+  **Visits chips == board lanes on a real book (6/0/6 == 6/0/6)**; **charge-review action item == pending
+  queue rows (6 == 6)**; appeal/needs-attention/ERA/eligibility parity held on empty books (0==0 — re-run
+  after a DLP journey for non-zero bite); Timely Filing report pre-run on arrival; 0 console errors.
+- **`verify-dashboard-bands.mjs` → 14/14 PASS** (no D2.1/D2.2 regression).
+- C1 exactness rows below are now **LIVE + runtime-proven** (C2-11 pipeline fix also in 1683).
 
 **Runtime gate for C1:** `tests/ui/verify-dashboard-exactness.mjs` (behavioral CDP, committed with the slice) —
 follows each deep-link from the rendered dashboard and asserts the destination lands pre-filtered with
