@@ -38,6 +38,9 @@
 |---|---|---|
 | Scrub Failures | `claims.html?status=scrub_error` (statusFilter preset) | ✅ LIVE 1681 (`70eae78cf`, slice 1) |
 | Pending Registrations | `kanban.html?focus=review_registration` (lane focus; count==cards invariant covers parity) | ✅ LIVE (pre-existing) |
+| Eligibility needs attention | `eligibility-queue.html?view=failed` — failed view == the summary predicate exactly (audit: claim-review + edi-queue action items already EXACT, identical WHEREs) | 🟡 Committed `f6e933b0d` — awaiting deploy + verifier |
+| Revenue at risk >90d | `ar-followup.html?view=90-plus` — NEW combined 90-119+120+ system view (the exact at-risk population); No-Lost-Work drawer + exception rows land there too | 🟡 Committed `6e41175e2`; dollar-parity gate blocked on C2-9 (LIMIT 200) |
+| Denials / claims pending review / EDI pipeline / A/R follow-up (action items) | `worklist.html?view=needs-attention` · `claim-review.html` · `edi-queue.html` · `ar-followup.html` — the last three audited EXACT as-is (destination endpoint == count query) | ✅ audit pass 2026-07-07 (denials fixed in slice 2) |
 | Appeals Due | `worklist.html?view=approaching-deadline` — view preset on arrival; predicate = due ≤14d **including overdue**, parity-locked to the chip | 🟡 Committed `b50fd0b40` (slice 2) — awaiting deploy + `verify-dashboard-exactness.mjs` |
 | Denials need attention (action item) | `worklist.html?view=needs-attention` — NEW view mirroring workflow-summary's exact status set (open/pending/in_review/new) | 🟡 Committed `b50fd0b40` — awaiting deploy proof |
 | Timely Filing | `reports.html?run=timely_filing_aging` — report already run on arrival | 🟡 Committed `b50fd0b40` — awaiting deploy proof |
@@ -56,6 +59,9 @@
 | C2-7 | **payments.js auto-selected `practices[0]`** ignoring the shared practice key (same class as C2-3) | ✅ Fixed in `3969f07f8` |
 | C2-5 | **Automation counters** in-memory, per-instance, reset on deploy; `arFollowups` slot never increments; `appealsGenerated` misses the real `POST /api/appeals` path (D5-F4/F7) | 🔴 Open — this IS the C4/D4.1 work |
 | C2-6 | Remaining 20-widget sweep (events, notifications, KPIs, aging buckets, risk tiers, source coverage…) — systematic disagree/stale/over/under/partial-failure pass | Open — next after C1 slice 3 |
+| C2-8 | **Eligibility action item** counted problems only (summary: status error OR coverage inactive, 90d) but landed on the queue's "All Checks" default — user had to re-find the problems. `queueCategory==='failed'` is the identical predicate | ✅ Fixed `f6e933b0d` — `eligibility-queue.html?view=failed` preset + exact deep-link + shared practice key. *(Claim-review and EDI-queue audited same pass: already EXACT — identical WHERE clauses to their pages.)* |
+| C2-9 | **A/R follow-up endpoint truncates at `LIMIT 200`** — with a book >200 the page under-shows vs the dashboard count. Also: dashboard riskAmt counts any claim with balance & ≥90d from `/claims`; the endpoint restricts to AR statuses (submitted/pending/acknowledged/partial) — populations can drift at the margins | 🔴 Open — needs a count-first endpoint or paging before the dollar-parity check can be gated |
+| C2-10 | **Clock-source drift (test-only):** summary's eligibility window uses DB `CURRENT_TIMESTAMP`, the queue endpoint uses `ClockHelper` (honors the testing-date override) — equal in production, can drift under a test clock | 🟠 Noted (accepted; only bites with the override active) |
 
 **Runtime gate for C1:** `tests/ui/verify-dashboard-exactness.mjs` (behavioral CDP, committed with the slice) —
 follows each deep-link from the rendered dashboard and asserts the destination lands pre-filtered with
