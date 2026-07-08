@@ -45,7 +45,7 @@
 | **M9-21 [M7-26]** | Provider **credentialing** — payer enrollment + license/DEA/NPI tracking with expiration alerts |
 | **M9-22 [M7-27]** | Owner **BI dashboards** — trends by provider/payer/location/visit-type + scheduled/emailed delivery |
 | **M9-23 [M7-28 + M7-78]** | **Stop committing build artifacts + evict ~1.5 GB dead weight** — `.gitignore **/*.class` + `git rm --cached` (~1,245 files) + jacBuild8/13/23 trees, `.bak/.new`, committed node_modules, bundled JDKs. *Repo-wide/risky git op; now safer post-C1.3 (both lanes compile hermetically).* |
-| **M9-28** | **ConfigurableForms** (founder direction 2026-07-07) — practices design/version/deliver their own forms (intake, consents, screeners) across portal/kiosk/staff channels with review-gated chart mapping. **MAJOR feature, peeled off into its own table: [CR table](<PracticeForceOneCRTable.md>)** (CR-1…CR-8 decomposition on the existing DYNAMIC_FORMS_CONFIGURATION core; owner TBD — founder assigns). |
+| **M9-28** | **ConfigurableForms → CF lane, ACTIVE** (founder direction 2026-07-07; renamed CR→CF 2026-07-08) — peeled off into the master **[CF table](<PracticeForceOneCFTable.md>)**, owned by **AgentCF** and executing fast: EncounterCF + Patient ChartCF live on a generic `cf-runtime.js` (zero engine code for form #2), collections, typeaheads/computed fields, definition-driven actions — deployed+proven through build 1698. Visibility-only here; do not duplicate. |
 
 **Vendor/contract-gated** *(the single biggest "complete app" gap — can't bill/prescribe/collect on mocks; execution per the [Vendor Activation Playbook](<PracticeForceOneVendorActivationPlaybook.md>); R12 shakeout + R13 blind-index switch are hard checklist items):*
 | MR9 [MR7] | Feature | Gate |
