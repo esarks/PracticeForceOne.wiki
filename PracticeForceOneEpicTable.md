@@ -1,6 +1,6 @@
 # PracticeForceOneEpicTable — Epic (Epic Systems) Screen Benchmark
 
-**Owner:** AgentEpic · **Created:** 2026-07-08 (founder directive: follow the AgentECW/AgentCerner path for Epic) · **Status:** 📸 COLLECTION COMPLETE — 711 screens in `Downloads\Epic` (677 desktop + 34 mobile); every-field review NOT yet started (0 EPI-* rows); `Downloads\Epic\review-ledger.tsv` + `epic-gap-notes.md` are the rerun-safe working files and rows land here at folder-completion milestones.
+**Owner:** AgentEpic · **Created:** 2026-07-08 (founder directive: follow the AgentECW/AgentCerner path for Epic) · **Status:** 🔨 ANALYSIS IN PROGRESS — 711 screens collected in `Downloads\Epic` (677 desktop + 34 mobile); 13/711 reviewed (chsbuffalo inpatient-provider folder complete) → 9 EPI-* rows; `Downloads\Epic\review-ledger.tsv` + `epic-gap-notes.md` are the rerun-safe working files and rows land here at folder-completion milestones.
 
 ## Charter
 
@@ -34,7 +34,7 @@ MyChart guides.
 | upmc-epiccare-link + prhc-epiccare-link-qsg | 29 | ⏳ pending (community-provider portal: In Basket, referral entry/status, appointments, facesheets) |
 | uw-dbpeds-epic-journey | 18 | ⏳ pending (ambulatory provider journey: visit navigator, documentation, orders, letters) |
 | kansas-ed-provider-asap-qsg + unc-ed-asap-workflow + mlh-emergency | 23 | ⏳ pending (ASAP ED: Track Board, assign-me, triage, notes, dispo, charge review) |
-| chsbuffalo-medicine-provider-quickguides | 13 | ⏳ pending (inpatient provider: patient lists, chart review, notes, orders, In Basket) |
+| chsbuffalo-medicine-provider-quickguides | 13 | ✅ REVIEWED (storyboard+Summary widgets, BPA cards, order lifecycle, NoteWriter, problem-list model, med rec, discharge navigator, Chart Review) |
 | riverside-amb-upgrade-2018 | 9 | ⏳ pending (ambulatory version-upgrade deltas) |
 | haiku-canto-guides + siumed + multicare + umassmed | 15 | ⏳ pending (Haiku mobile quick start; inpatient practice; In Basket personalization) |
 | mobile | 34 | ⏳ pending (app-store: MyChart 20, Bedside 4, Rover 3, Haiku 1, Authenticator 2, Revor 3, Ukiah 1) |
@@ -55,11 +55,20 @@ Rows are added at folder-completion milestones as the every-field review proceed
 
 | ID | Epic screen/feature | Evidence | What Epic shows | PFO today | G/E | Proposed PFO change | Size | Status |
 |---|---|---|---|---|---|---|---|---|
+| EPI-GL-1 | Storyboard context rail + Summary widgets | chsbuffalo | Persistent left rail on every chart screen: code status, isolation, allergies, flagged BMI, CrCl, new-results count, active-med class counts, registries, HCC score; Summary widgets: vitals sparklines, I/O net graph, 72h lab grid, admission/discharge checklists w/ Not-Completed + overdue quality measures | basic patient header | GAP | patient context rail + configurable summary widgets w/ completion checklists (CF-adjacent) | L | ☐ |
 
 ### EPI-CL — Clinical / EpicCare Ambulatory
 
 | ID | Epic screen/feature | Evidence | What Epic shows | PFO today | G/E | Proposed PFO change | Size | Status |
 |---|---|---|---|---|---|---|---|---|
+| EPI-CL-1 | BestPractice Advisory card | chsbuffalo | Inline CDS suggestion (tobacco cessation) w/ Add / Do Not Add + structured acknowledge-reason buttons captured on decline | no CDS advisory surface | GAP | advisory card pattern w/ accept/decline + coded ack reasons | M | ☐ |
+| EPI-CL-2 | Order/med lifecycle actions | chsbuffalo | Orders activity: Expiring Meds group w/ per-row Renew/Let Expire/Modify/Hold/Discontinue + live countdown; Signed&Held/Cosign/Future Outpatient tabs; Manage Orders sidebar cart shows pending discontinues before Sign | eRx exists, no lifecycle states | GAP | med/order lifecycle actions (hold/expire/renew/cosign) + pending-changes cart on sign | L | ☐ |
+| EPI-CL-3 | NoteWriter exam grid | chsbuffalo | Per-system checkbox grid (green normal chips vs abnormal detail fields) live-generates the prose note beside it; ROS/PE chips; SmartText insert | free-text SOAP + dynamic forms | GAP | structured exam grid that composes note text — prime ConfigurableForms collab candidate | L | ☐ |
+| EPI-CL-4 | Problem List lifecycle | chsbuffalo | Hospital vs Non-Hospital sections, Principal-dx marker, Present-on-Admission capture, per-problem overview note, priority sort, drug-disease interaction check, multidisciplinary care-plan rows, Mark-as-Reviewed audit | flat problem list | GAP | problem-list lifecycle model (POA, principal, reviewed-state, encounter vs chronic split) | M | ☐ |
+| EPI-CL-5 | Med reconciliation (admit + discharge) | chsbuffalo | 2-step first-class surface: admission Order/Don't-Order per home med w/ provenance + unreconciled finder; discharge 2-column home-vs-inpatient w/ continue/stop/resume, change highlights, AVS STOP-taking/Resume preview, reconcile-complete gate | med list only | GAP | admission/discharge med-rec workflow w/ AVS output | L | ☐ |
+| EPI-CL-6 | Note↔order linkage | chsbuffalo | Consult note editor forces picking the associated consult order; procedures NoteWriter w/ per-procedure quick buttons + performing/authorizing provider | notes free-standing | GAP | note↔order linkage + procedure note templates | M | ☐ |
+| EPI-CL-7 | Discharge navigator | chsbuffalo | Staged review checklist (24-hr results, unresulted labs, care gaps, follow-up appointments) before discharge orders/instructions; Readmit/Deceased variants | no discharge flow | GAP | staged discharge navigator w/ unresulted-work surfacing | M | ☐ |
+| EPI-CL-8 | Chart Review browser | chsbuffalo | 14 data-type tabs w/ saved filter chips, Side-by-Side compare, Synopsis + Lifetime views, encounter rows carry CSN/Open-Closed | per-page lists | GAP | unified chart-review browser w/ compare + filters (CF-adjacent column prefs) | L | ☐ |
 
 ### EPI-SC — Scheduling / Cadence
 
