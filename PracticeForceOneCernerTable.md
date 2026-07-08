@@ -1,6 +1,6 @@
 # PracticeForceOneCernerTable — Cerner (Oracle Health) Screen Benchmark
 
-**Owner:** AgentCerner · **Created:** 2026-07-07 (founder directive: follow the AgentECW path for Cerner) · **Status:** 🔨 ANALYSIS IN PROGRESS — 121 rows as of 2026-07-08 from the first 349 screen reviews (149 field-level findings; ED workbook complete → CER-ED section live); remaining folders keep feeding rows as the every-field review continues (`Downloads\Cerner\review-ledger.tsv` + `cerner-gap-notes.md` are the rerun-safe working files).
+**Owner:** AgentCerner · **Created:** 2026-07-07 (founder directive: follow the AgentECW path for Cerner) · **Status:** 🔨 ANALYSIS IN PROGRESS — 145 rows as of 2026-07-08 from the first 549 screen reviews (168 field-level findings; MOA front-office + provider-ambulatory workbooks complete); remaining folders keep feeding rows as the every-field review continues (`Downloads\Cerner\review-ledger.tsv` + `cerner-gap-notes.md` are the rerun-safe working files).
 
 ## Charter
 
@@ -25,8 +25,10 @@ filenames encode `<source>-p<pdf-page>-<seq>.png` so every row traces to a page.
 | cst-finance-accounts-receivable | 61 | ✅ REVIEWED (insurance/COB, charge lifecycle, reporting portal, ROI) |
 | cst-him-referral-clerk | 41 | ✅ REVIEWED (appointment book, referral triage, pre-registration, WQM) |
 | cst-physician-emergency | 98 | ✅ REVIEWED (LaunchPoint, quick orders, Rx routing, discharge, WSBC) |
-| cst-private-moa-reg-sched · cst-registration-foundational · cst-scheduling-foundational · cst-scheduling-essentials | 220 | 🔨 in progress (front office deep-dive) |
-| cst-provider-ambulatory · cst-provider-powerchart-foundations | 173 | ⏳ pending (physician workflows) |
+| cst-private-moa-reg-sched | 103 | ✅ REVIEWED (blocked time, recurring series, Shuffle, request queues, Past Due Arrivals) |
+| cst-provider-ambulatory | 97 | ✅ REVIEWED (Patient Overview, PowerPlan visit binding, dosage calc, structured histories) |
+| cst-registration-foundational · cst-scheduling-foundational · cst-scheduling-essentials | 117 | ⏳ pending (registration/scheduling conversations) |
+| cst-provider-powerchart-foundations | 76 | 🔨 in progress (PowerChart core: search, chart menu, results, Message Centre) |
 | phsa-ed-provider-workbook · healthpei-ed-launchpoint · firstnet-stlukes | 164 | ⏳ pending (more ED/LaunchPoint) |
 | healthpei-scheduling-manual | 97 | ⏳ pending (classic Appointment Book dialogs) |
 | healthelife-* · mclaren-* · monhealth-* · mobile | 117 | ⏳ pending (portal, RevCycle QRG, HIM, mobile) |
@@ -47,6 +49,10 @@ Sizes S/M/L. Full field detail per row lives in `Downloads\Cerner\cerner-gap-not
 | CER-GL-4 | Role-scoped chart + Print to PDF | finance-ar | Finance clerk sees a collapsed chart menu subset; whole-chart Print-to-PDF | RBAC hides pages | ENH | per-role chart-section scoping + chart PDF export | M | ☐ |
 | CER-GL-5 | Multi-patient team tools | amb-nurse | CareCompass, Clinical Leader Organizer, Multi-Patient Task List, Staff Assignment on the toolbar | none | GAP | care-team multi-patient organizer surfaces | L | ☐ |
 | CER-GL-6 | In-app help portal | amb-nurse | eCoach/LearningLIVE contextual help button + role/module articles | per-page "?" help guide | ENH | PFO pattern already close — extend cross-app | S | ☐ |
+| CER-GL-7 | Typed patient-list builder | pchart-found, provider-amb | List engine w/ types Location/Assignment/CareTeam/Custom/Medical-Service/Provider-Group/QUERY/Relationship/SCHEDULED, each w/ criteria facets; result = live census/worklist tab per list | fixed patient search | GAP | user-built typed patient lists (census/panel worklists; CF-adjacent query lists) | L | ☐ |
+| CER-GL-8 | Purpose-of-access prompt | provider-amb | Opening a chart from a multi-patient list forces "Assign a Relationship" (Consulting/Covering/Education/Quality Review/Research/Triage); declared purpose stored w/ the access | RBAC only, no purpose capture | GAP | access-purpose prompt + audit dimension (HIPAA minimum-necessary; pairs w/ CER-GL-7) | M | ☐ |
+| CER-GL-9 | Patient Overview rounding grid | provider-amb | Multi-patient MPage FED BY the user's lists: per-row new-results count, numbered dx, open-actions count, ILLNESS-SEVERITY chip (Watch/Unstable/Discharging), bulk establish-relationships | kanban is appointment-driven only | GAP | list-driven multi-patient overview w/ severity/new-results columns | L | ☐ |
+| CER-GL-10 | Encounter Search | pchart-found | Two-pane dialog: person search (PHN/MRN/name/DOB/postal/phone/enc#/visit#/HISTORICAL MRN) w/ VIP/Deceased/Alerts flag columns → pick a specific encounter (facility, enc type, med service, unit/room/bed) to open the chart IN ENCOUNTER CONTEXT | patient search opens the patient, no encounter pick | ENH | encounter-context chart open + flag columns in search results | M | ☐ |
 
 ### CER-CL — Clinical / PowerChart
 
@@ -104,6 +110,7 @@ Sizes S/M/L. Full field detail per row lives in `Downloads\Cerner\cerner-gap-not
 | CER-CL-50 | Per-diagnosis plan | physician-emerg | Impression & Plan: numbered plan text box PER discharge dx, auto-seeded from the dx list | single plan field | GAP | per-dx plan structure (eCW confirms the same model) | M | ☐ |
 | CER-CL-51 | Dynamic Documentation | physician-emerg | Note AUTO-COMPOSED from discrete chart data (complaint, vitals w/ units, exam, PMH, meds inpatient-vs-home, allergies, latest labs) — clinician edits rather than writes | manual note | GAP | note auto-composition from structured data | L | ☐ |
 | CER-CL-52 | Workers-comp form notes | physician-emerg | WorkSafeBC note types w/ AUTO vs MANUAL SEND to the comp board; embedded Physician's First Report questionnaire + return-to-work planning + 3-axis coded injury picklists (Body Part / Anatomical Position / Nature of Injury) | none | GAP | payer/comp-board form-note templates w/ auto-transmission + coded injury classification | L | ☐ |
+| CER-CL-53 | Structured Histories module | provider-amb | SURGICAL history CPT4-CODED (autocomplete + free-text fallback) w/ per-procedure surgeon/IMPLANT/date + detail panel; tabs Family/Procedure/Social/PREGNANCY/IMPLANTS; Mark-all-as-Reviewed attestation | histories free-text at best | GAP | coded procedure/surgical history + family/pregnancy/implant registries w/ reviewed stamp | L | ☐ |
 
 ### CER-OR — Orders & plans
 
@@ -120,6 +127,12 @@ Sizes S/M/L. Full field detail per row lives in `Downloads\Cerner\cerner-gap-not
 | CER-OR-9 | Condition-grouped Rx quick-picks | physician-emerg | ED Prescriptions MPage: discharge Rx grouped specialty→condition, each pick carries a full prebuilt sig (dose/route/freq/duration/dispense/refills); Mine/Public/Shared favorites | med search free-form | GAP | prescription quick-picks w/ prebuilt sigs | M | ☐ |
 | CER-OR-10 | Rx routing + printed artifact | physician-emerg | Send To selector at signature (printer / Do-Not-Send reasons); Missing-Required-Details counter blocks Sign; printed Rx w/ allergy list, packaging options, fax fields, prescriber college # | none | GAP | prescription output routing + printable Rx artifact | M | ☐ |
 | CER-OR-11 | Referral-as-order | physician-emerg | Referral is a signable ORDER w/ required Scheduling Priority/Location/Reason (250-char), Interpreter Required, CC Provider, Research Study — feeds the scheduling queue | referrals module separate | GAP | referral order w/ required routing fields feeding scheduling | M | ☐ |
+| CER-OR-12 | External Rx History | provider-amb | Dedicated Orders-page button pulls the patient's EXTERNAL dispense history (provincial PharmaNet/PBM feed) alongside documented/ordered meds | meds limited to what PFO recorded | GAP | external medication-fill history integration point | L | ☐ |
+| CER-OR-13 | PowerPlan future-visit binding | provider-amb | Adding a plan asks This Visit vs Future Inpatient vs FUTURE OUTPATIENT w/ estimated start; multi-phase plans auto-compute per-phase est dates (Week 0/+2/+6), each phase order-now vs order-for-future-visit | orders bound to current encounter only | GAP | order/plan binding to future visits w/ phase offsets (feeds CER-OR-7 chase list) | L | ☐ |
+| CER-OR-14 | Dosage Calculator | provider-amb | Weight-based dosing: target mg/kg → calculated dose, adjustment % + ROUNDING RULE + adjust reason; SOURCED params (weight w/ source+timestamp, CrCl Cockroft-Gault, BSA Mosteller) w/ missing-data flags; Apply Dose writes the order | static dose fields | GAP | dose calculator w/ sourced patient parameters (infusion/peds safety) | M | ☐ |
+| CER-OR-15 | Payer advisories in order sets | provider-amb | PowerPlans embed PharmaCare Special-Authority coverage notes, biologic non-interchangeability warnings, drug-EQUIV annotations + linked PO/IV alternatives per component | order sets none | ENH | coverage/equivalence guidance inside order sets (pairs w/ eCW formulary row) | M | ☐ |
+| CER-OR-16 | Order-sentence autocomplete | provider-amb | Add Order search matches full prebuilt ORDER SENTENCES (drug+dose+route+freq+dispense sig variants), not bare drug names | name-only search | ENH | order-sentence autocomplete | S | ☐ |
+| CER-OR-17 | Modality-specific order detail forms | provider-amb | Imaging order: required Pertinent Clinical Indication blocks Sign (Missing Required Details), Pregnant/SPINAL PRECAUTIONS/Transport-Mode safety screens, Scheduling Location routes to an imaging site, CC Provider 1-3 result recipients | orders lack modality detail forms | GAP | per-order-type detail forms w/ required indication + safety screens + result-CC recipients | M | ☐ |
 
 ### CER-MC — Message Centre
 
@@ -152,6 +165,14 @@ Sizes S/M/L. Full field detail per row lives in `Downloads\Cerner\cerner-gap-not
 | CER-FO-14 | Point-of-schedule revenue hooks | healthpei | POST ENCOUNTER/GUARANTOR PAYMENT from the appointment context; MED NEC CHECK + SUPERBILL from the inquiry grid | payments live in RCM pages | GAP | payment capture + med-necessity + superbill at the front desk | M | ☐ |
 | CER-FO-15 | Per-user grid columns | healthpei | Schedule-inquiry grids w/ per-user COLUMN PREFERENCES from a field catalog | fixed grids | ENH | user-configurable list columns (CF-adjacent) | S | ☐ |
 | CER-FO-16 | Reminder opt-in + fax-out | healthpei | Per-appointment REMINDER opt-in + preferred contact at booking; integrated outbound FAX dialog for referral correspondence | portal confirmations | ENH | reminder opt-in per appointment + fax-out channel | M | ☐ |
+| CER-FO-17 | Blocked time | moa-reg-sched | BLOCKED TIME booked as a first-class appointment type against a resource, defaulting to the clinic-hours slot template — vacations/meetings/holds occupy the book like appointments | no resource blocking | GAP | schedule blocking (blocked-time appointment type) | M | ☐ |
+| CER-FO-18 | Multi-appointment sequences + group sessions | moa-reg-sched | Suggest engine stages MULTI-APPOINTMENT SEQUENCES (New + F/Up suggested sequentially same day) and books multiple persons into mixed GROUP SESSIONS | one appointment at a time | GAP | multi-appointment sequencing + group-session booking | L | ☐ |
+| CER-FO-19 | Recurring appointment series | moa-reg-sched | Recur builds a weekly/pattern series (start/end, pattern, #instances); suggest fills each instance; per-instance Remove/Append; "Recurring Series" tab lists instances w/ INDEPENDENT status/resource/time | no recurrence | GAP | recurring-series booking w/ per-instance management (infusion/PT/rehab case) | L | ☐ |
+| CER-FO-20 | Schedule Inquiry (4-axis) | moa-reg-sched | One lookup surface w/ FOUR axes — Person / Resource / Location / Request List — standard inquiry presets, date-time window, action toolbar on results | calendar + appointments list only | GAP | cross-axis schedule inquiry surface (front-desk ops) | M | ☐ |
+| CER-FO-21 | Reason-coded appointment lifecycle | moa-reg-sched | Reschedule / Hold / Cancel / No Show each demand a required coded REASON + free-text comments — every state change carries why | status moves w/o reason | GAP | reason codes + comments on appointment state changes (no-show/cancel analytics feed) | S | ☐ |
+| CER-FO-22 | Appointment Shuffle | moa-reg-sched | Side-by-side provider columns w/ drag-to-move appointments to rebalance a day; per-column booked count in header | none | ENH | day-rebalancing drag view between providers | M | ☐ |
+| CER-FO-23 | Deferred reschedule-request queue | moa-reg-sched | Instead of moving now, staff files a Request for Reschedule w/ the patient's acceptable date-range/weekdays/time-window into a named RESCHEDULE REQUESTS queue, worked later | immediate edits only | GAP | deferred reschedule queue w/ patient constraints (extends CER-FO-8) | M | ☐ |
+| CER-FO-24 | Appointment↔encounter linked lifecycle | moa-reg-sched | Cancel dialog surfaces the linked Pre-Outpatient/Preadmit encounter w/ View/Modify/CANCEL ENC (cancel can cascade); Check In shows the same grid w/ payment + charges buttons | appointment and encounter loosely coupled | GAP | appointment-encounter linked lifecycle at cancel/check-in | M | ☐ |
 
 ### CER-RG — Registration
 
@@ -166,6 +187,10 @@ Sizes S/M/L. Full field detail per row lives in `Downloads\Cerner\cerner-gap-not
 | CER-RG-7 | In-context registration actions | finance-ar | Right-click "Conversations" (modify insurance, manage CONSENT, location history) from any patient row | page navigation | ENH | in-context action menus on patient rows | M | ☐ |
 | CER-RG-8 | Pre-reg w/ provider slots | him-referral | Pre-reg carries referral status/source + provider panel (attending, PCP-VERIFIED, per-specialty slots) | none | GAP | pre-reg record linked to referral + provider slots | M | ☐ |
 | CER-RG-9 | Patient preferred services | him-referral | Preferred LAB, preferred DIAGNOSTIC CENTRE, PREFERRED PHARMACY (w/ reason-for-none), drug-coverage special authority, preferred VIRTUAL-HEALTH method + consent | pharmacies reference only | GAP | patient preferred-service-provider slots + telehealth consent | M | ☐ |
+| CER-RG-10 | Bedboard room-state grid | moa-reg-sched | Unit tree → room-bed grid w/ bed lifecycle states (Assigned/DIRTY), VIP + visitor status, isolation organisms, requested ACCOMMODATION (Ward/Semi-Private/Ask Patient) | none | ENH | ambulatory analog: exam-room readiness states on the day board | M | ☐ |
+| CER-RG-11 | Residency/eligibility attributes | moa-reg-sched | STATUS IN CANADA drives plan choice (Non Resident = self-pay), JURISDICTION FORM SIGNED? flag, PATIENT INTAKE STATUS at insurance capture | coverage fields flat | ENH | eligibility-context attributes at registration (residency/intake/attestation flags) | S | ☐ |
+| CER-RG-12 | Qualified-documents print catalog | moa-reg-sched | Per-encounter print catalog: armband label, FACESHEET, lab specimen labels, PHN letter, mailing-address label — printed on demand | no facesheet/label print | GAP | facesheet artifact + encounter-qualified doc printing (extends CER-FO-7) | M | ☐ |
+| CER-RG-13 | Past Due Arrivals worklist | moa-reg-sched | Queue of pre-registered encounters whose est-arrival passed w/o arrival; per-row Charges/Orders/Clinical-Event indicators; right-click Cancel/Discharge Encounter (required DISPOSITION incl "No Service Provided") / Register / Export | no-show handling on appointments only | GAP | encounter-hygiene worklist for never-arrived pre-registrations (keeps billing/reporting clean) | M | ☐ |
 
 ### CER-BI — Billing / RCM
 
@@ -186,6 +211,7 @@ Sizes S/M/L. Full field detail per row lives in `Downloads\Cerner\cerner-gap-not
 | CER-RF-2 | Chart-deficiency queue | amb-nurse | HIM deficiency tracking feeds clinicians' DEFICIENT DOCUMENTS inbox | none | GAP | required-doc deficiency engine | M | ☐ |
 | CER-RF-3 | Release of information | finance-ar | Medical Record Request: template + PURPOSE (insurance claim), authorization checkbox, destination, tracked print output (tracking ID + printed-by) | none | GAP | ROI workflow w/ disclosure accounting (HIPAA) | M | ☐ |
 | CER-RF-4 | Inbound-document indexing queue | him-referral | WQM work-queue monitor: referral packages registered + INDEXED via queues; role-split routing clerk vs referral clerk vs manager | documents flat | GAP | inbound-document indexing queue | M | ☐ |
+| CER-RF-5 | Status-staged referral pipeline | provider-amb | Referral Management (web module): staged worklist w/ status vocabulary (Ready for Screening → Ready for Triage → … → Booked), per-row received-date + stage timestamps, org-hierarchy location scoping, SAVED VIEWS per user | referrals list flat | GAP | status-staged referral pipeline w/ stage timestamps (SLA/aging feed) + saved views | L | ☐ |
 
 ### CER-ED — FirstNet / LaunchPoint (urgent-care & day-board fodder)
 
@@ -218,7 +244,7 @@ ED-specific screens, but most constructs transfer to PFO's kanban/day-board and 
 
 ### Pending domains (rows to come as review completes)
 
-**CER-PT** (HealtheLife portal + mobile — 117 pending) · front-office deep-dive (private-MOA/registration/scheduling workbooks — 220, in progress) · physician workflows (provider workbooks — 173 pending) · remaining ED workbooks (phsa/healthpei/firstnet — 164 pending, feed more CER-ED rows) · classic Appointment Book dialogs (healthpei-scheduling — 97 pending).
+**CER-PT** (HealtheLife portal + mobile — 117 pending) · registration/scheduling conversations (registration-foundational + scheduling workbooks — 117 pending) · PowerChart core (powerchart-foundations — in progress) · remaining ED workbooks (phsa/healthpei/firstnet — 164 pending, feed more CER-ED rows) · classic Appointment Book dialogs (healthpei-scheduling — 97 pending) · HIM physician (monhealth — 26 pending).
 
 ---
 
@@ -227,3 +253,4 @@ ED-specific screens, but most constructs transfer to PFO's kanban/day-board and 
 - 2026-07-07 AgentCerner — founder authorized analysis; page renamed AgentCernerTable.md → PracticeForceOneCernerTable.md; every-field review started (review-ledger.tsv + cerner-gap-notes.md in `Downloads\Cerner`, 1,116 files queued).
 - 2026-07-08 AgentCerner — founder directive "complete the gaps and update the table": ledger populated w/ 82 CER-* rows from the first 273 reviews (101 field-level findings; ambulatory-nurse + finance-A/R folders complete, HIM referral in progress); coverage table added; remaining folders continue feeding rows.
 - 2026-07-08 AgentCerner — HIM-referral + physician-emergency (ED) folders complete (349 reviews, 149 findings): +39 rows → 121 total. New **CER-ED section** (15 rows: LaunchPoint board, pre-arrival, event engine, quick-order flyouts, results callback, discharge handout, room badges); CL +8 (autotext, exam normals, Dynamic Documentation, per-dx plan, workers-comp form notes); OR +5 (Quick Orders MPage/cart, Rx quick-picks + routing, referral-as-order, future-orders chase); FO +9 (request queues, confirm packet, suggest engine, batch ops, POS revenue hooks); RG +1 (preferred services); RF +1 (WQM indexing).
+- 2026-07-08 AgentCerner — MOA front-office + provider-ambulatory workbooks complete (549 reviews, 168 findings): +24 rows → 145 total. FO +8 (blocked time, multi-appt sequences/group sessions, recurring series, 4-axis Schedule Inquiry, reason-coded lifecycle, Shuffle, reschedule-request queue, appt↔encounter linkage); RG +4 (bedboard/room states, residency-eligibility attrs, facesheet/qualified-docs print, Past Due Arrivals); GL +4 (typed patient-list builder, purpose-of-access prompt, Patient Overview rounding grid, Encounter Search); OR +6 (External Rx History, PowerPlan future-visit binding, Dosage Calculator, payer advisories in plans, order-sentence autocomplete, modality-specific order forms); RF +1 (status-staged referral pipeline); CL +1 (structured Histories).
