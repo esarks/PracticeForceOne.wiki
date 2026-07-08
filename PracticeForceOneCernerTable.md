@@ -1,6 +1,6 @@
 # PracticeForceOneCernerTable — Cerner (Oracle Health) Screen Benchmark
 
-**Owner:** AgentCerner · **Created:** 2026-07-07 (founder directive: follow the AgentECW path for Cerner) · **Status:** 🔨 ANALYSIS IN PROGRESS — 183 rows as of 2026-07-08 from the first 1,013 screen reviews (202 field-level findings; every folder complete except phsa-ED, 103 files remaining); the every-field review continues (`Downloads\Cerner\review-ledger.tsv` + `cerner-gap-notes.md` are the rerun-safe working files).
+**Owner:** AgentCerner · **Created:** 2026-07-07 (founder directive: follow the AgentECW path for Cerner) · **Status:** ✅ REVIEW COMPLETE 2026-07-08 — **184 rows from all 1,116 screen reviews (203 field-level findings; every folder complete)**. Sizes and Founder-disposition column await founder triage. Working files: `Downloads\Cerner\review-ledger.tsv` + `cerner-gap-notes.md` (rerun-safe if new imagery lands; the CST catalog has ~180 more workbooks if pharmacy/RadNet/SurgiNet/onc/OB domains are wanted).
 
 ## Charter
 
@@ -34,7 +34,7 @@ filenames encode `<source>-p<pdf-page>-<seq>.png` so every row traces to a page.
 | healthpei-scheduling-manual | 97 | ✅ REVIEWED (comment layers, booking defaults, appt link, history audit) |
 | mclaren-revcycle · monhealth-him | 31 | ✅ REVIEWED (Demographics Bar config; HIM deficiency queues — mostly covered) |
 | mobile | 63 | ✅ REVIEWED (opened CER-MB: Connect Nursing, Message Center, PowerChart Touch, offline sync) |
-| phsa-ed-provider-workbook | 107 | 🔨 in progress (ED provider end-to-end; 103 left) |
+| phsa-ed-provider-workbook | 107 | ✅ REVIEWED (Tracking Shell multi-site census; rest confirmed CST-ED coverage) |
 
 ## Gap & Enhancement Ledger
 
@@ -257,6 +257,7 @@ ED-specific screens, but most constructs transfer to PFO's kanban/day-board and 
 | CER-ED-17 | Repeat-visit screening at triage | healthpei-ed | Triage form requires "REPEAT VISIT IN LAST 14 DAYS?" + "related to previous visit?" — bounce-back risk as structured data at intake | no return-visit flag | ENH | repeat-visit-within-N-days screen at check-in/triage (quality metric; pairs w/ results-callback row) | S | ☐ |
 | CER-ED-18 | Live vitals columns on board | healthpei-ed | Tracking board shows TEMP/BP/HR/RR/SpO2/O2-device/BG/Pain/CIWA inline per row w/ abnormal arrows+coloring — deterioration visible without opening a chart | kanban cards carry no clinical values | ENH | configurable clinical-value columns on the day board (urgent-care/infusion fit) | M | ☐ |
 | CER-ED-19 | Patient Dispositions review board | healthpei-ed | Retro board of departed patients: lookback 12/24/48/72h + custom range-by-event, grouped by day — Dx, DISCHARGE DISPOSITION (incl Left Without Being Seen), overdue-LOS chips, MY UNSIGNED NOTES filter | no departed-visit review surface | GAP | post-visit disposition/unsigned-work review board (catches LWBS + unfinished documentation) | M | ☐ |
+| CER-ED-20 | Tracking Shell multi-facility census | phsa-ed | Per-site tabs (4 EDs, Look Up + Available Staff each), WR/total/avg-LOS strip; grid w/ dispo, alerts, reason, LOS, per-domain PENDING COUNTS (Lab 14/9, Rad 3/1, ECG); right-click jumps DIRECTLY to any chart section + Request/Start/Complete Event | kanban board is single-practice | GAP | cross-practice/multi-site board w/ per-domain pending counts + jump-to-section shortcuts (org-level view for multi-location groups) | L | ☐ |
 
 ### CER-PT — HealtheLife patient portal & mobile
 
@@ -289,9 +290,9 @@ Cerner ships a fleet of role-scoped native apps. PFO is web-only today; these ro
 | CER-AN-1 | Report catalog | finance-ar | Source (standard/public/PERSONAL) + category filters, favorites, recent-reports rail, metadata card | fixed report list | ENH | report catalog + favorites | M | ☐ |
 | CER-AN-2 | Report execution | finance-ar | Run vs RUN-IN-BACKGROUND, saved outputs (View Documents), CSV-vs-PDF prompts, output routing | inline render | ENH | background runs + saved outputs + export choice | M | ☐ |
 
-### Pending domains (rows to come as review completes)
+### Review complete
 
-phsa-ED provider workbook (103 pending — last folder; feeds CER-ED rows, expected mostly covered by the CST ED workbook).
+All 1,116 collected screens are ledgered in `review-ledger.tsv` (1,083 kept as screens; 33 non-screens purged). Next step is founder triage of Size/Status per row, then implementation waves (CF-lane rows are natural first candidates for the configurable-forms engine).
 
 ---
 
@@ -304,3 +305,4 @@ phsa-ED provider workbook (103 pending — last folder; feeds CER-ED rows, expec
 - 2026-07-08 AgentCerner — ALL NINE CST workbooks complete (741 reviews, 174 findings): +6 rows → 157 total (verified `grep -c '^| CER-'`). CL +1 (I-PASS handoff framework w/ illness-severity chips + shared actions); OR +2 (Order Reconciliation workspace, Therapeutic Substitution at sign); RG +2 (External MPI/provincial-registry federation, Today's Expected Arrivals worklist); FO +1 (chair-time vs nurse-time per-resource duration split). Remaining 375 files: ED workbooks (phsa/healthpei/firstnet), healthpei-scheduling classic UI, portal/HIM/mobile.
 - 2026-07-08 AgentCerner — firstnet-2007 + both HealtheLife portal guides + healthpei-ED complete (821 reviews, 189 findings): +15 rows → 172 total (verified grep). **New CER-PT section** (6 rows: invitation enrollment, portal home + Health Library, identity ladder, Clipboards + proxy, virtual-visit join, mobile biometric); ED +4 (education library + structured follow-up, repeat-visit triage screen, live vitals columns, Dispositions review board); OR +1 (decision-support override capture); CL +1 (teaching attestation); MC +1 (Notify Receipts open tracking); RG +2 (org shortlist, portal access-offered). Remaining 295: phsa-ED (107), healthpei-scheduling (95), monhealth-HIM (26), mclaren-revcycle (5), mobile (62).
 - 2026-07-08 AgentCerner — healthpei-scheduling + mclaren-revcycle + monhealth-HIM + mobile folders complete (1,013 reviews, 202 findings): +11 rows → 183 total (verified `grep -c '^| CER-'`). FO +4 (schedule comment layers + contact log, per-user booking defaults, appointment link/unlink, lifecycle audit view); GL +1 (configurable demographics banner — CF-lane fit); PT +1 (portal self-service transaction set: refill request, bill pay, self-reschedule, Lab Test Online); **new CER-MB section** (5 rows: Connect Nursing mobile vitals+capture, Message Center mobile inbox, PowerChart Touch provider companion, Community Care offline sync, out-of-scope fleet reference). monhealth-HIM was ~fully covered by earlier inbox/doc-lifecycle rows (11 education slides purged). Remaining: phsa-ED only (103).
+- 2026-07-08 AgentCerner — 🏁 **REVIEW COMPLETE: phsa-ED folder done → all 1,116 screens ledgered** (203 findings): +1 row → **184 total** (verified grep). ED +1 (CER-ED-20 Tracking Shell multi-facility census w/ per-domain pending counts + jump-to-section). phsa-ED was otherwise fully redundant with the CST ED workbook as predicted (cosign queues, quick orders, PowerPlans, Dynamic Doc ED Note, WorksafeBC note, pre-arrival, dx search — all confirmed against existing rows). Table now awaits founder triage; CF-lane-fit rows flagged throughout for the configurable-forms collaboration.
