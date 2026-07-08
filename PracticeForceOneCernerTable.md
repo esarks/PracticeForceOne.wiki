@@ -1,6 +1,6 @@
 # PracticeForceOneCernerTable — Cerner (Oracle Health) Screen Benchmark
 
-**Owner:** AgentCerner · **Created:** 2026-07-07 (founder directive: follow the AgentECW path for Cerner) · **Status:** 🔨 ANALYSIS IN PROGRESS — 172 rows as of 2026-07-08 from the first 821 screen reviews (189 field-level findings; all nine CST workbooks + firstnet-2007 + both HealtheLife portal guides + HealthPEI ED complete); remaining folders keep feeding rows as the every-field review continues (`Downloads\Cerner\review-ledger.tsv` + `cerner-gap-notes.md` are the rerun-safe working files).
+**Owner:** AgentCerner · **Created:** 2026-07-07 (founder directive: follow the AgentECW path for Cerner) · **Status:** 🔨 ANALYSIS IN PROGRESS — 183 rows as of 2026-07-08 from the first 1,013 screen reviews (202 field-level findings; every folder complete except phsa-ED, 103 files remaining); the every-field review continues (`Downloads\Cerner\review-ledger.tsv` + `cerner-gap-notes.md` are the rerun-safe working files).
 
 ## Charter
 
@@ -31,9 +31,10 @@ filenames encode `<source>-p<pdf-page>-<seq>.png` so every row traces to a page.
 | cst-provider-powerchart-foundations | 76 | ✅ REVIEWED (Encounter Search, I-PASS handoff, Order Reconciliation, Therapeutic Substitution) |
 | healthpei-ed-launchpoint · firstnet-stlukes | 54 | ✅ REVIEWED (vitals-on-board, Dispositions review board, education library, override capture) |
 | healthelife-mclaren · healthelife-menninger | 23 | ✅ REVIEWED (opened CER-PT: enrollment, Clipboards, virtual visits, Notify Receipts) |
-| phsa-ed-provider-workbook | 107 | ⏳ pending (ED provider end-to-end) |
-| healthpei-scheduling-manual | 97 | 🔨 in progress (classic Appointment Book dialogs) |
-| mclaren-revcycle · monhealth-him · mobile | 94 | ⏳ pending (RevCycle QRG, HIM deficiency, mobile apps) |
+| healthpei-scheduling-manual | 97 | ✅ REVIEWED (comment layers, booking defaults, appt link, history audit) |
+| mclaren-revcycle · monhealth-him | 31 | ✅ REVIEWED (Demographics Bar config; HIM deficiency queues — mostly covered) |
+| mobile | 63 | ✅ REVIEWED (opened CER-MB: Connect Nursing, Message Center, PowerChart Touch, offline sync) |
+| phsa-ed-provider-workbook | 107 | 🔨 in progress (ED provider end-to-end; 103 left) |
 
 ## Gap & Enhancement Ledger
 
@@ -55,6 +56,7 @@ Sizes S/M/L. Full field detail per row lives in `Downloads\Cerner\cerner-gap-not
 | CER-GL-8 | Purpose-of-access prompt | provider-amb | Opening a chart from a multi-patient list forces "Assign a Relationship" (Consulting/Covering/Education/Quality Review/Research/Triage); declared purpose stored w/ the access | RBAC only, no purpose capture | GAP | access-purpose prompt + audit dimension (HIPAA minimum-necessary; pairs w/ CER-GL-7) | M | ☐ |
 | CER-GL-9 | Patient Overview rounding grid | provider-amb | Multi-patient MPage FED BY the user's lists: per-row new-results count, numbered dx, open-actions count, ILLNESS-SEVERITY chip (Watch/Unstable/Discharging), bulk establish-relationships | kanban is appointment-driven only | GAP | list-driven multi-patient overview w/ severity/new-results columns | L | ☐ |
 | CER-GL-10 | Encounter Search | pchart-found | Two-pane dialog: person search (PHN/MRN/name/DOB/postal/phone/enc#/visit#/HISTORICAL MRN) w/ VIP/Deceased/Alerts flag columns → pick a specific encounter (facility, enc type, med service, unit/room/bed) to open the chart IN ENCOUNTER CONTEXT | patient search opens the patient, no encounter pick | ENH | encounter-context chart open + flag columns in search results | M | ☐ |
+| CER-GL-11 | Configurable demographics banner | mclaren-revcycle | Demographics Bar Properties: per-site/user banner LAYOUT EDITOR — each field (Name/MRN/DOB/Ins Carrier/custom fields) placed on a grid w/ position+size+color; add/update/delete fields | fixed patient header | ENH | config-driven banner layout (direct CF-lane fit: banner as a pfo-cf-v1 config; extends CER-GL-1) | M | ☐ |
 
 ### CER-CL — Clinical / PowerChart
 
@@ -182,6 +184,10 @@ Sizes S/M/L. Full field detail per row lives in `Downloads\Cerner\cerner-gap-not
 | CER-FO-23 | Deferred reschedule-request queue | moa-reg-sched | Instead of moving now, staff files a Request for Reschedule w/ the patient's acceptable date-range/weekdays/time-window into a named RESCHEDULE REQUESTS queue, worked later | immediate edits only | GAP | deferred reschedule queue w/ patient constraints (extends CER-FO-8) | M | ☐ |
 | CER-FO-24 | Appointment↔encounter linked lifecycle | moa-reg-sched | Cancel dialog surfaces the linked Pre-Outpatient/Preadmit encounter w/ View/Modify/CANCEL ENC (cancel can cascade); Check In shows the same grid w/ payment + charges buttons | appointment and encounter loosely coupled | GAP | appointment-encounter linked lifecycle at cancel/check-in | M | ☐ |
 | CER-FO-25 | Per-resource duration split | sched-found | Order-linked infusion booking demands separate required CHAIR TIME (80 min) vs NURSE TIME (50 min) durations + alternate scheduling location + Book Follow-Up + order special instructions | single appointment duration | GAP | multi-resource duration model (room/chair vs staff occupancy; utilization + capacity math) — extends CER-FO-1/CER-FO-12 | M | ☐ |
+| CER-FO-26 | Schedule comment layers + contact log | healthpei-sched | SLOT comments, PERSON comments (templated, surfaced in banner), date-ranged RESOURCE comments (time window + days-of-week + exceptions), and per-appointment CONTACT log of date/time-stamped outreach attempts | single appointment note | GAP | comment layers on schedule objects + contact-attempt log (front-desk operational memory) | M | ☐ |
+| CER-FO-27 | Per-user booking defaults | healthpei-sched | Scheduling Options: default location + appointment-type synonym, past/future scheduling range, ordered detail fields, auto-refresh timeout, per-conversation tab set | no user defaults for booking | ENH | per-user scheduling workflow defaults (pairs w/ CER-RG-16 org shortlist + inquiry column prefs) | S | ☐ |
+| CER-FO-28 | Appointment link/unlink | healthpei-sched | Actions > Link ties an appointment to an existing/new appointment or request w/ required coded LINK REASON + comments; linked set visible from either side | appointments independent | GAP | appointment-to-appointment linkage w/ reason (companion/same-day visits; complements CER-FO-17 sequences + CER-FO-24 encounter link) | S | ☐ |
+| CER-FO-29 | Appointment lifecycle audit view | healthpei-sched | Appointment History View: chronological action tree (Schedule → Book → Confirm → Reschedule…) where each node opens the full attribute snapshot at that point + who/when | no appointment audit view | ENH | appointment lifecycle audit viewer (dispute resolution; complements CER-FO-21 reason codes) | S | ☐ |
 
 ### CER-RG — Registration
 
@@ -262,6 +268,19 @@ ED-specific screens, but most constructs transfer to PFO's kanban/day-board and 
 | CER-PT-4 | Clipboards (assigned pre-visit forms) + proxy | hlife-menninger | Dashboard flags "N CLIPBOARDS to complete" — staff-assigned pre-visit questionnaires tied to an upcoming appointment; right-rail Allergies/Latest Results snapshots; "Viewing health record for X" PROXY indicator | check-in wizard exists, forms not assignable per-appointment | GAP | assignable pre-visit form queue + caregiver-proxy switching (CF-lane fit: clipboards = CF form configs assigned to appointments) | L | ☐ |
 | CER-PT-5 | Virtual-visit join UX | hlife-menninger | Portal Appointments lists Virtual Visits w/ "opens in ~N hrs" countdown, TEST YOUR CONNECTION pre-check, per-appt Options, timezone banner, Request Appointment | no telehealth join surface | GAP | patient-side video-visit join w/ readiness pre-check (pairs w/ CER-FO modality + telehealth-consent rows) | L | ☐ |
 | CER-PT-6 | Mobile app biometric sign-in | hlife-menninger | HealtheLife mobile app fronts the federated login w/ Touch ID | portal is web-only | ENH | mobile biometric auth if/when PFO ships a patient app | M | ☐ |
+| CER-PT-7 | Portal self-service transaction set | mobile-store | HealtheLife app: LAB TEST ONLINE (patient-initiated lab ordering), PAY YOUR BILL, pre-visit survey + Clipboard List; per-med REFILL/RENEW request + education links; appointment detail w/ ADD TO CALENDAR / RESCHEDULE / CANCEL + per-appointment BEGIN CLIPBOARD | check-in wizard only, no self-service transactions | GAP | portal transaction set — refill request, self-schedule changes, bill pay, pre-visit forms (extends CER-PT-4/CER-PT-5) | L | ☐ |
+
+### CER-MB — Staff mobile companion apps (reference lane)
+
+Cerner ships a fleet of role-scoped native apps. PFO is web-only today; these rows are the benchmark for any future staff-mobile slice — the first four carry transferable patterns, the last is out-of-scope reference.
+
+| ID | Cerner screen/feature | Evidence | What Cerner shows | PFO today | G/E | Proposed PFO change | Size | Status |
+|---|---|---|---|---|---|---|---|---|
+| CER-MB-1 | Connect Nursing (mobile vitals + capture) | mobile-store | Patient-select → mobile chart review incl 24h vitals list w/ per-vital threshold ranges + abnormal coloring + trend chevrons; camera button for wound/document capture | staff UI desktop-web only | ENH | mobile clinician surface: vitals review + photo capture patterns | L | ☐ |
+| CER-MB-2 | Message Center mobile inbox | mobile-store | Clinician inbox on phone/iPad: folders incl FORWARDED-TO-REVIEW/-SIGN queues w/ unread badges; compose = structured phone-message template (Caller-is, OK-to-leave-voicemail, callback windows) w/ voice dictation | no staff mobile inbox | ENH | mobile inbox + structured phone-triage template (extends CER-MC rows) | L | ☐ |
+| CER-MB-3 | PowerChart Touch (provider companion) | mobile-store | Schedule rows w/ VIDEO VISIT badges; Review tab (chief complaint, last note, flagged vitals w/ age-of-reading); meds w/ ESTIMATED REFILLS REMAINING progress bars; auto-composed note editor w/ per-section dictation | no provider mobile surface | ENH | refill-remaining visualization + provider-side video-visit badge are the transferable ideas | L | ☐ |
+| CER-MB-4 | Community Care offline sync | mobile-store | Home-health iPad worklist w/ per-patient offline SYNC status + RECONCILE action for field visits without connectivity | web-only, no offline | ENH | offline-sync pattern for low-connectivity mobile visits (home-health domain, reference) | L | ☐ |
+| CER-MB-5 | Out-of-scope app fleet (reference) | mobile-store | CareAware Patient Flow (transport dispatch w/ Accept/Reject job queue), FetaLink+ (OB fetal monitoring w/ live strips), Staff Manager (shift calendar + self-service SHIFT SWAP w/ pending-acceptance states) | — | ENH | none — hospital porter/OB/workforce domains, recorded for corpus completeness | — | ☐ |
 
 ### CER-AN — Analytics / reporting
 
@@ -272,7 +291,7 @@ ED-specific screens, but most constructs transfer to PFO's kanban/day-board and 
 
 ### Pending domains (rows to come as review completes)
 
-**CER-PT** (HealtheLife portal + mobile — 117 pending) · registration/scheduling conversations (registration-foundational + scheduling workbooks — 117 pending) · PowerChart core (powerchart-foundations — in progress) · remaining ED workbooks (phsa/healthpei/firstnet — 164 pending, feed more CER-ED rows) · classic Appointment Book dialogs (healthpei-scheduling — 97 pending) · HIM physician (monhealth — 26 pending).
+phsa-ED provider workbook (103 pending — last folder; feeds CER-ED rows, expected mostly covered by the CST ED workbook).
 
 ---
 
@@ -284,3 +303,4 @@ ED-specific screens, but most constructs transfer to PFO's kanban/day-board and 
 - 2026-07-08 AgentCerner — MOA front-office + provider-ambulatory workbooks complete (549 reviews, 168 findings): +24 rows → 151 total (prior log line said 121; actual pre-update count was 127 — corrected). FO +8 (blocked time, multi-appt sequences/group sessions, recurring series, 4-axis Schedule Inquiry, reason-coded lifecycle, Shuffle, reschedule-request queue, appt↔encounter linkage); RG +4 (bedboard/room states, residency-eligibility attrs, facesheet/qualified-docs print, Past Due Arrivals); GL +4 (typed patient-list builder, purpose-of-access prompt, Patient Overview rounding grid, Encounter Search); OR +6 (External Rx History, PowerPlan future-visit binding, Dosage Calculator, payer advisories in plans, order-sentence autocomplete, modality-specific order forms); RF +1 (status-staged referral pipeline); CL +1 (structured Histories).
 - 2026-07-08 AgentCerner — ALL NINE CST workbooks complete (741 reviews, 174 findings): +6 rows → 157 total (verified `grep -c '^| CER-'`). CL +1 (I-PASS handoff framework w/ illness-severity chips + shared actions); OR +2 (Order Reconciliation workspace, Therapeutic Substitution at sign); RG +2 (External MPI/provincial-registry federation, Today's Expected Arrivals worklist); FO +1 (chair-time vs nurse-time per-resource duration split). Remaining 375 files: ED workbooks (phsa/healthpei/firstnet), healthpei-scheduling classic UI, portal/HIM/mobile.
 - 2026-07-08 AgentCerner — firstnet-2007 + both HealtheLife portal guides + healthpei-ED complete (821 reviews, 189 findings): +15 rows → 172 total (verified grep). **New CER-PT section** (6 rows: invitation enrollment, portal home + Health Library, identity ladder, Clipboards + proxy, virtual-visit join, mobile biometric); ED +4 (education library + structured follow-up, repeat-visit triage screen, live vitals columns, Dispositions review board); OR +1 (decision-support override capture); CL +1 (teaching attestation); MC +1 (Notify Receipts open tracking); RG +2 (org shortlist, portal access-offered). Remaining 295: phsa-ED (107), healthpei-scheduling (95), monhealth-HIM (26), mclaren-revcycle (5), mobile (62).
+- 2026-07-08 AgentCerner — healthpei-scheduling + mclaren-revcycle + monhealth-HIM + mobile folders complete (1,013 reviews, 202 findings): +11 rows → 183 total (verified `grep -c '^| CER-'`). FO +4 (schedule comment layers + contact log, per-user booking defaults, appointment link/unlink, lifecycle audit view); GL +1 (configurable demographics banner — CF-lane fit); PT +1 (portal self-service transaction set: refill request, bill pay, self-reschedule, Lab Test Online); **new CER-MB section** (5 rows: Connect Nursing mobile vitals+capture, Message Center mobile inbox, PowerChart Touch provider companion, Community Care offline sync, out-of-scope fleet reference). monhealth-HIM was ~fully covered by earlier inbox/doc-lifecycle rows (11 education slides purged). Remaining: phsa-ED only (103).
