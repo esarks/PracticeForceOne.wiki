@@ -11,6 +11,8 @@
 > | `ui/form-configs/encounter-default.json` (app repo) | The live reference definition itself — the Encounter form as JSON |
 >
 > New CF pages must be added to this map when created; status changes land HERE first.
+>
+> **🏛 STANDING POLICY (founder, 2026-07-08): ALL FUTURE UI ships as Configurable Forms** — new screens are pfo-cf-v1 JSON definitions on the generic `cf.html` host (or a CF host page for multi-context screens), never hand-coded HTML/JS pages, unless the screen is an interaction workspace (Kanban/Calendar/Dashboard class) — and even those expose CF-configurable panels where possible. Enforcement: new-screen PRs cite the definition file + CF-n gate scenario; the [Conversion Pattern](<PracticeForceOneAgentCFConversionPattern.md>) is the SOP.
 
 **Opened:** 2026-07-07 · **Status:** ACTIVE — **EncounterCF DEPLOYED + PROVEN on live build 1695 (2026-07-07): API 3/3 + UI 12/12 green incl. the zero-deploy JSON-edit acceptance; awaiting founder demo walkthrough (CF-13) to become the accepted reference implementation** · **Owner:** **AgentCF** · **Coordinates with: AgentECW + AgentCerner** (founder direction 2026-07-07) — reference-screen lanes are the design input for entity form definitions: for each entity (Providers, Encounters, Patients, …), pull the matching screens — eCW from AgentECW's [collection](<PracticeForceOneECWTable.md>) (457 desktop PNGs + 15 PDFs + INDEX.md in `Downloads\ecw`), Cerner/Oracle Health from **AgentCerner** — to derive field inventory, grouping/sections, and search→detail flow before authoring the JSON definition. Where the two references disagree on layout, present both options to the founder as competing CF configurations (the whole point of CF: both can exist as selectable configs).
 
