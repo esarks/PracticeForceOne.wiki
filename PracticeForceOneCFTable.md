@@ -107,8 +107,8 @@ Model: each theme = a full-stack CF slice (canonical XML table → pipeline-gene
 | **ECW-A** | Visit Types dictionary (theme 6, ECW-SC-5) | APPOINTMENT_TYPES CRUD + `/api/appointment-types` + Visit TypesCF + CF-10 | 🏁 **LIVE build 1706**, suite 10/10 |
 | **ECW-B** | Claim-status workflow codes (theme 15, ECW-BI-29) | CLAIM_STATUS_CODES CRUD (+idempotent ensure, inline-DDL ratchet 348→349 reviewed) + `/api/claim-status-codes` + Claim StatusesCF + CF-11 | 🔨 **deploying** (build `5c5c0400`) |
 | **ECW-C** | Eligibility depth (theme 3, ECW-BI-19..25) — surfaces over the existing 270/271 pipeline | definition-heavy, no new models | ☐ next |
-| **ECW-D** | Payment posting workspace (theme 4) — needs guarantor + payment-batch models | 2 new tables + workspace | ☐ queued |
-| **ECW-E** | Availability engine + booking queues (theme 5) | builds on ECW-A visit types | ☐ queued |
+| **ECW-D** | Payment posting workspace (theme 4) — guarantor + payment-batch models | 2 new tables + workspace | ☐ **2nd** (timing: clearinghouse activation = MR9 critical path; real EOBs need manual posting day one) |
+| **ECW-E** | Availability engine + booking queues (theme 5) | builds on ECW-A visit types | ☐ 4th (feeds portal self-scheduling growth — follows the first customer) |
 | **ECW-F** | Recall / population registry (theme 1 — the shortlist''s #1 by revenue impact) | biggest slice; cohort model + outreach | ☐ queued (founder may want this promoted) |
 | … | remaining 18 themes per the [shortlist](<PracticeForceOneECWTable.md>) | sized per theme | ☐ backlog |
 ## §7 — Founder gates (⛔ queue)
