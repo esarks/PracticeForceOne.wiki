@@ -172,7 +172,9 @@ Model: each theme = a full-stack CF slice (canonical XML table → pipeline-gene
 
 **Governing priority: the AUGUST CLINIC MEETING (founder 07-10) — front-end daily clinic workflows.** August set = **ECW-E** (scheduling surfaces) → **ECW-6 remainder** (booking-form parity) → **ECW-G** (theme 17 front-desk cockpit) + CF-65 demo seed pack; 16/11 slivers if time allows. ECW-D/F deferred (D pulls forward only on clearinghouse activation).
 
-**THE DEMONSTRATION PATH (the operating frame per the superseding 07-10 directive) — per-step state:**
+### Demo Readiness (updated after EVERY milestone — founder directive 2026-07-10: think demo scenarios, not features; every ECW slice states which demo step it improves; cross-step runtime capabilities land before the current feature completes)
+
+**Slice→step ledger:** ECW-C slices 1–3 → step 4 Eligibility (🏁 demo-grade on 1711) · cfr008 unwrapKey + search-actions → steps 4,1,2,7 (cross-step capability, built first per the rule) · ECW-E (next) → steps 1+2 · checkout sliver → step 7 · CF-14 scenario → all 7 steps.
 
 | Step | Surface | State | Gap to demo-grade |
 |---|---|---|---|
