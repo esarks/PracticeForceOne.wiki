@@ -4,6 +4,12 @@
 
 > **How to read this:** §1 is the founder's own queue (the [Founder Action Checklists](<PracticeForceOneFounderActionChecklists.md>) is its executable form — approve→paste→verify). §2–§7 are grouped by gate: engineering carry, features/vendor, launch-ops, CI/CD residual, toolchain, other-agent tails. **Live risk context:** [Production Risk Register](<PracticeForceOneProductionRiskRegister.md>) (R-numbers cited per row).
 
+**🏥 FOUNDER DIRECTIVE 2026-07-10 (SUPERSEDING) — AUGUST CLINIC DEMONSTRATION:** the August clinic meeting is the highest priority across ALL workstreams. Objective = a real clinic operating its daily workflow on PFO, NOT feature completion. Decision rules: workflow over features · demonstration over infrastructure · every item answers *"does this improve the August demonstration?"* or defers unless *required* infrastructure · think complete clinical scenarios. **PRIMARY PATH: Schedule → Appointment Search → Check-In → Eligibility → Patient Chart → Encounter → Checkout.**
+**MR9 demo-lens triage (2026-07-10, AgentMR9):**
+- **⬆ ACTIVE under the directive:** **M9-44** pool/idle-in-txn root-cause (required infra — a DB blip mid-demo is the catastrophic failure mode; AgentMR9's current item). Founder ⛔ items now demo-relevant: **M9-4** alerting (demo-day safety, ~15 min), **M9-7** Calendar Provider typeahead (**it IS the Schedule step** — re-raised, needs the founder to name the control), **M9-31** backups+restore drill.
+- **⏸ DEFERRED until after the demo** (fail the demo question, not required infra): M9-15 tenancy sprints · M9-16 gauges · M9-17 error aggregation · M9-18 tech debt · M9-19 fetch wrapper · M9-20/21/22 features · M9-46 audit replay · M9-30 env split (risky mid-prep) · M9-33 load test · M9-35/36/37 · §6 toolchain. **M9-23 repo surgery explicitly PARKED — no risky git ops during demo prep.**
+- **Unchanged lanes:** demo-path UI surfaces = AgentCF's August set ([CF table](<PracticeForceOneCFTable.md>) §9/§10); DLP demo-loop harness = AgentDLP; CI/CD = AgentMR7 (deploy-lock contention is actively costing August builds — CF lost two). Vendor rows (M9-24..27, M9-80..) stay on the founder's signature clock; the demo's Eligibility step runs on the live 270/271 pipeline + manual-verify without them.
+
 ---
 
 ## §1 — Founder actions & decisions (the ⛔ queue — executable checklists exist for A-items)
