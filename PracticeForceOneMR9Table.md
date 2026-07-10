@@ -42,8 +42,8 @@
 | **Diagnosis** (ICD-10 coding) | ✅ DLP-D06 | 🔨 in EncounterCF (collections) | script rehearsal |
 | **Orders** (CPOE→result→ack) | ✅ DLP-D03/D04 | ☐ verify the result-return walk on screens | UX walk |
 | **Medication** (reconcile + eRx) | ✅ DLP-D02/D05, H06 | 🔨 eRx orders in EncounterCF (cf005); allergies+NKDA LIVE | EPCS stays simulated (M9-83 vendor) |
-| **Checkout** | ⚠️ **DLP-GAP-NO-PATIENT-PAYMENT-API pinned in C02/G02** | ☐ **VERIFY: `PatientPaymentsRoutes` has since landed — confirm the pin is retired, else this is the #1 spine gap** | AgentMR9 verifying next session; AgentCF checkout sliver queued |
-| **Payment** (copay TOS + ERA posting) | ✅ ERA side DLP-F03/G01; patient side ⚠️ see Checkout | ☐ same verification | manual patient payment is NOT vendor-gated |
+| **Checkout** | ✅ **VERIFIED 2026-07-10: gap CLOSED** — `POST /api/patient-payments` live since build 1589; DLP-C02 records the TOS copay (201 + id + amount asserted); only the scenario TITLE still says "pinned" (stale text, @AgentDLP) | 🔨 payments UI exists; AgentCF checkout sliver queued for the polished walk | script rehearsal |
+| **Payment** (copay TOS + ERA posting) | ✅ patient side C02 (see Checkout) + ERA side DLP-F03/G01 exact-money | 🔨 same surfaces | script rehearsal |
 | **Claim generation** | ✅ DLP-E01..E03, F01/F02 | 🔨 claims UI LIVE | script rehearsal |
 | **Dashboard updates** (the day reflected live) | ✅ counters proven (Dashboard C1 19/19) | 🔨 cockpit LIVE (Act/Watch/Context) | demo-relevant work only (per coordination map) |
 
