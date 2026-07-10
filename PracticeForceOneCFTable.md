@@ -115,9 +115,9 @@ Model: each theme = a full-stack CF slice (canonical XML table → pipeline-gene
 
 | CF | Decision | State |
 |---|---|---|
-| **CF-40** | **Example-form pick** — Providers (recommended) vs a brand-new demo table. | ⛔ founder pick — first gate |
-| **CF-41** | **Flag window** — flip `CONFIGURABLE_FORMS_ENABLED` after the CF-12 proof on prod. | ⛔ founder window |
-| **CF-42** | **Wave order** — confirm CF-30's inventory priority + hybrid stance for clinical workspaces. | ⛔ after CF-30 |
+| **CF-40** | **Example-form pick** — Providers (recommended) vs a brand-new demo table. | ✅ RESOLVED 2026-07-07: founder picked **Encounter** (see CF-10) |
+| **CF-41** | **Flag window** — flip `CONFIGURABLE_FORMS_ENABLED` after the CF-12 proof on prod. | ✅ OBE: screens shipped unflagged with founder visibility throughout (13 live); no flag exists to flip |
+| **CF-42** | **Wave order** — confirm CF-30's inventory priority + hybrid stance for clinical workspaces. | 🔨 largely resolved by the 2026-07-09 platform mandate (P4: convert everything; workspaces stay hybrid) + the delegated ECW order (C→D→F→E); CF-30's formal inventory still open |
 | **CF-43** | **Per-tenant customization scope** — may practices edit clinical form content, or only intake/admin/reference forms? (consistency/liability call). | ⛔ before CF-22/CF-52 |
 
 ## §8 — Lane working rules (every CF item clears these)
@@ -129,6 +129,19 @@ Model: each theme = a full-stack CF slice (canonical XML table → pipeline-gene
 - **Coordination:** `AGENTS.md` is the inter-agent channel; portal.js / dynamic-forms.* / sidebar.js are shared surfaces (AgentMR9 + portal lanes touch them) — announce before editing, bump cache tokens. **AgentECW** (eCW) and **AgentCerner** (Cerner/Oracle Health) supply per-entity reference screens (founder direction) — request them per wave via `AGENTS.md`; the **CR lane** ([CR Table](<PracticeForceOneCRTable.md>)) co-owns the definition store — contract/store changes are announced to both.
 
 ---
+
+## §10 — AgentCF state (RESTART HERE — updated 2026-07-10, post-1710)
+
+**Where the lane stands:** live = **build 1710** (`974807ab8`); **13 configurable screens** on one runtime (`ui/js/cf-runtime.js`, token **cfr007**); CF suite = **12/12** (`bin\uat-characterize.ps1 cf`, CF-1..CF-12); P2 engines live+proven (validation cfr006, showIf/roles visibility cfr007 — headless proof 4/4). ECW program per the founder-delegated order **C→D→F→E**: A 🏁 1706 · B 🏁 1709 · C slices 1+2 🏁 1710 (run-270 create, re-check, benefits browser, BI-24 manual verify) · D/F/E queued.
+
+**Next actions (in order):**
+1. **ECW-C phase 3** — demographics compare (BI-25), per-payer 270 flag matrix (AD-24), batch admin console UI (BI-23; `/batch` + scheduled checks already exist server-side), runtime object-unwrap for `{check:{…}}` detail GETs.
+2. **ECW-D payment posting** (guarantor + payment-batch models) — promote ahead of C phase 3 if the clearinghouse contract activates first (revenue critical path).
+3. P2 runtime backlog: configurable list behavior (sort/filter/row actions), labels/i18n, density/theming. P3 Visual Builder (CF-20) after.
+
+**Waiting on the founder (⛔):** CF-13 formal acceptance walkthrough (verbals on record) · CF-43 per-tenant customization scope · CR-1 tenancy (shared with the CR/MR9 lane — configs are org-global today).
+
+**Resume recipe:** lane memory = `agentcf-lane-state.md` (seed/re-seed recipe — PUT raw file bytes, never ConvertTo-Json; re-seed STORED configs after seed-file changes); definitions in `ui/public/form-configs/`; deploy via `bin\cloud-deploy.ps1` (shared-tree lane: check ongoing builds first, a parallel lane's build may carry your cargo); new-table rule: org-scope subqueries cast `practices.id::text`.
 
 *Change log:*
 - 2026-07-10 — **Build 1710: ECW-C slice 2 LIVE — manual eligibility verification (BI-24).** `POST /api/eligibility/{id}/manual-verify` (generated-CRUD update, no schema change, reply-checked) + EligibilityCF v2.1 Manual Verify page (benefit fields showIf coverage-active — first production composition of the P2 engines). CF-12 scenario green in-gate AND on live; suite = 12/12. Clean deploy, no lane contention.
