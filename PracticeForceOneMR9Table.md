@@ -40,7 +40,7 @@
 | **M9-18 [M7-22]** | Tech debt: dead `_q` AUDIT_LOG JEO · 22.5k-line `CopilotOrchestrator` refactor · ephemeral file logging. *(cache-busting sub-item was delivered — `bust-cache.ps1`)* | eng, low |
 | **M9-19 [M7-64 rem]** | **Shared `api()` fetch wrapper + date helpers** — 552 fetch sites / 193 token reads across 40 pages. Deliberately deferred pre-launch (refactor risk ≫ value); the escapeHtml half shipped in MR7. | eng, MR9-sized |
 | **M9-46 [M7-72 residual · R15]** | **Audit-fallback replay job** — reconcile `[AUDIT-FALLBACK]` Cloud Logging lines into `AUDIT_LOG` (the log-sink half is the founder R15 one-paster). | eng (MR8's M8-23 shipped the capture side) |
-| **M9-44 [R5]** | **Root-cause the idle-in-transaction pool defect** (07-04 finding: 18-min `SELECT 1` keepalive inside a never-closed txn; recurring `25P01` noise since 06-10) before customer volume. | eng, unassigned |
+| **M9-44 [R5]** | ✅ **ROOT-CAUSED + FIXED `0a6a2883d`** (2026-07-10, AgentMR9; August demo hardening, rides next deploy) — cause: a leaked autocommit-off state on the SHARED JAC CRUD conn turns every 5s heartbeat `SELECT 1` into statements inside ONE never-committed txn (both existing heals blind: 25P02 needs aborted, 08x needs dead). Fix: ① heartbeat tripwire (own-backend xact age >120s ⇒ rollback+restore, loud) ② `reclaimStaleLeases` rides the heartbeat (was pressure-gated) ③ `dbHeal.idleTxnHeals` counter on /api/monitoring. Live pool probed clean today (0 holders). | AgentMR9 — verify counter present on next build; watch for first fire |
 
 ## §3 — Features & vendor remainder
 
