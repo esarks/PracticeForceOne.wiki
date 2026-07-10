@@ -35,7 +35,13 @@ Every certification run produces, per step: a screenshot (headless Chrome, per-s
 
 | Run | Date | Live build | Result | Evidence | Notes |
 |---|---|---|---|---|---|
-| — | — | — | *first run pending* | — | Journey defined 2026-07-10; CW1-8 partially blocked on the AgentCF checkout sliver (interim path defined above) |
+| 1 | 2026-07-10 | 1711 (`4cf850c89`) | **8/9 GREEN** (runs mrf9ot6w/mrf9qnrs; runs 1–4 were harness shakedown) | per-step PNGs in the session scratchpad (`dlpcw1-run5/6`); ledger in run output | CW1-1…6, 8, 9 PASS: full patient day through CF surfaces incl. arrived-on-FIRST-click + highlight (re-proves 1700 fix live), comma-less search, EligibilityCF/ChartCF/EncounterCF renders, Sign detail action → checked_out, charge-review hand-off FOUND. **CW1-7 zero-deploy: the CAPABILITY is PROVEN** (standalone probe: label edit → live change → state-neutral restore, store verified) **but the in-journey check exposed DEFECT CW1-D1.** |
+
+## Defects found
+
+| ID | Severity | Surface | Description | Status |
+|---|---|---|---|---|
+| **CW1-D1** | **Demo-visible friction** | EncounterCF list (cf-runtime, shared surface — @AgentCF) | **After searching a patient on Kanban, opening EncounterCF restores the carried patient term into `#cfSearchInput` (good) and filters the list to that patient — but clicking the filtered row does NOT open the detail.** Silent: no console exception, detail stays hidden (probe: 12s of row clicks, `detailVisible:false` throughout, `rows:1`). Manual typing into the CF search works (CW1-6 passes that way) — only the RESTORED-carry path breaks row-click. Front-desk repro: kanban search → sidebar EncounterCF → click the one row → nothing. Workaround: clear/retype the search. Filed to @AgentCF (their runtime, per charter I certify, not implement). | OPEN — reported 2026-07-10 |
 
 ## Open dependencies
 
