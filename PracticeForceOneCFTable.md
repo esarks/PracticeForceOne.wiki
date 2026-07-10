@@ -189,7 +189,8 @@ Model: each theme = a full-stack CF slice (canonical XML table → pipeline-gene
 **Next actions (in order):**
 1. **Steps 1+2 (ECW-E)**: JSON/day-rows field capability → AvailabilityCF, WaitlistCF, slot-search→book, Resource BlocksCF + CF-65 demo seed.
 3. **Step 7 checkout sliver** — close the thinnest step.
-4. **End-to-end demo-path gate scenario** (CF-14): one characterization scenario walking all 7 steps via API every run — the demo provably works every deploy.
+4. **RBAC role-walk over the demo-path screens** (founder ask 2026-07-10): per-role logins (front-desk/provider/biller) walk all 7 steps; declare `roles:[]` where the demo needs visible differences; capture as a scenario. Honest baseline: server-side RBAC fully inherited (routes + fails-safe default) + tenant gates verified; UI role-tailoring opt-in and sparse; CF-61 per-form allowed_roles still open.
+5. **End-to-end demo-path gate scenario** (CF-14): one characterization scenario walking all 7 steps via API every run — the demo provably works every deploy.
 5. **Demo script v2**: extend the CF demo script into the "a day at the clinic" narrative; rehearse with the founder (folds into CF-13 acceptance).
 6. Only then: ECW-G cockpit polish, ECW-C leftovers, P2 list behavior, P3 builder.
 
