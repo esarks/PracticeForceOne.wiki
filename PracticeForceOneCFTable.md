@@ -114,8 +114,37 @@ Model: each theme = a full-stack CF slice (canonical XML table → pipeline-gene
 | **ECW-C** | Eligibility depth (theme 3, ECW-BI-19..25) — surfaces over the existing 270/271 pipeline | definition-heavy, no new models | 🔨 **slice 1 LIVE (zero-deploy)**: EligibilityCF v2 seeded on 1709 (suite 11/11) — run-270 create page (`POST /check`), Re-check detail action (`POST /{id}/recheck`), Benefits (271) page over parsed copay/deductible/remaining/coinsurance (BI-20/21 lite). Slice 2 🏁 **LIVE build 1710** (suite 12/12): manual-verify write (BI-24) — `POST /{id}/manual-verify` (phone/portal/fax + reference + benefit figures, `clearinghouse=manual` marker, reply-checked) + v2.1 Manual Verify page whose benefit fields `showIf` coverage-active (P2 engines composing in practice). Phase 3 remaining: demographics compare (BI-25), per-payer 270 flags (AD-24), batch admin console UI (BI-23 — `/batch` + scheduled checks already server-side), runtime `read` object-unwrap for the `{check:{…}}` detail GET. |
 | **ECW-D** | Payment posting workspace (theme 4) — guarantor + payment-batch models | 2 new tables + workspace | ☐ **deferred behind the August clinic-meeting set** (founder 07-10: front-end daily workflows first) — pulls forward only if the clearinghouse activates |
 | **ECW-E** | Availability engine + booking queues (theme 5) + appointment search (SC-26) + family booking (SC-25) — **the scheduling half of the front-desk day** | builds on ECW-A visit types | 🔨 **PROMOTED to next (founder 07-10: clinic-meeting priority)** — starts after ECW-C phase 3 lands |
-| **ECW-F** | Recall / population registry (theme 1 — the shortlist''s #1 by revenue impact) | biggest slice; cohort model + outreach | ☐ queued (founder may want this promoted) |
-| … | remaining 18 themes per the [shortlist](<PracticeForceOneECWTable.md>) | sized per theme | ☐ backlog |
+| **ECW-F** | Recall / population registry (theme 1 — analyst #1 by impact) | cohort model + due-lists + communication log; letters via PdfRenderer, SMS stubbed to the vendor seam | ☐ deferred behind the August clinic-meeting set (was 3rd under the 07-09 C→D→F→E order, superseded by the 07-10 front-end priority) |
+| **ECW-G** | Front-desk cockpit (theme 17: patient hub · tracking board · office-visits day list) | kanban = the seed; office-visits list as a CF screen + CF panels on the board | 🔨 **August set** (joins after ECW-E; surfaced by the founder's 07-10 ECW-table comparison ask) |
+
+**Theme coverage map (1:1 with the [ECW table](<PracticeForceOneECWTable.md>) 24-theme shortlist — added 2026-07-10 after the founder comparison ask exposed theme 17 hiding outside §9):**
+
+| # | Theme | CF plan mapping |
+|---|---|---|
+| 1 | Recall / registry | = ECW-F, deferred post-meeting |
+| 2 | Referrals + pre-auth rules | deferred (pairs w/ existing 278 generator + K-autopilots) |
+| 3 | Eligibility depth | = ECW-C, ~70% live; remaining: BI-25 compare, AD-24 flags, full batch console |
+| 4 | Payment posting | = ECW-D, deferred unless the clearinghouse activates |
+| 5 | Availability + booking queues | = ECW-E, **NEXT (August set)** |
+| 6 | Visit-type + booking-form parity | dictionary half 🏁 (ECW-A); booking-form parity joins ECW-E (**August set**) |
+| 7 | Problem list + histories | deferred; Patient ChartCF problems page = seed |
+| 8 | Dx-anchored plan / order sets | deferred |
+| 9 | Immunizations | deferred |
+| 10 | Telephone encounters | post-meeting candidate (daily workflow, module-sized) |
+| 11 | Document management | sliver in August set if time allows (chart Documents page = seed); full theme deferred |
+| 12 | Note-lock + co-sign | deferred; Sign/Undo Sign detail actions = seed |
+| 13 | Structured capture / smart forms | **ABSORBED BY THE CF RUNTIME** (validation, showIf, computed, collections ARE this theme; grows with every P2 wave) |
+| 14 | E&M / coding assist | deferred |
+| 15 | Claim-status workflow codes | 🏁 **DONE 1709** (ECW-B) |
+| 16 | Demographics parity | sliver in August set if time allows (chart demographics = seed); sliding-fee engine deferred |
+| 17 | Patient hub / tracking board / office-visits list | = **ECW-G, August set** |
+| 18 | Security depth | deferred; live RBAC = seed |
+| 19 | Per-user preferences | deferred; CF competing-configs is a partial answer |
+| 20 | Admin config consoles | **CONTINUOUSLY ABSORBED** — every dictionary ships as a definition + CF screen (visit types, claim statuses live) |
+| 21 | Portal depth | CR-lane adjacency; deferred |
+| 22 | Rx mock seam | deferred; EncounterCF eRx orders page = seed |
+| 23 | Results/jobs mock seam | deferred |
+| 24 | AI surfaces | deferred |
 ## §7 — Founder gates (⛔ queue)
 
 | CF | Decision | State |
