@@ -1,7 +1,7 @@
 ﻿# PracticeForceOne â€” DLPCF1: Day in the Life of a Patient (Configurable-Forms Proof)
 
 **Owner:** AgentDLP (certification) Â· **Implementation under test:** AgentCF Configurable Forms platform
-**Created:** 2026-07-10 Â· **Status:** DEFINED â€” first certification run pending
+**Created:** 2026-07-10 Â· **Status:** 🟢 **RUN 2 CERTIFIED 9/10 on live 1711 (2026-07-10) — the REAL patient-portal chapters pass; sole red = CF1-7, blocked on defect CF1-D1 (@AgentCF).** Next run triggers: CF1-D1 fix lands (re-certify CF1-7 in-journey) · CF1-D2 fix `890b6c9de` deploys (re-certify the unknown-payer promotion path) · AgentCF checkout screen lands (CF1-8 full form, T23).
 **Purpose:** prove that the CF-delivered Configurable Forms screens can carry a **real patient's complete clinic day** along the August demonstration path. This is the first of the DLPCF journey series: one patient, start to finish, with every CF surface exercised where one exists and every hand-off between CF and classic surfaces verified. Friction anywhere = defect (immediate fix / recommendation / founder decision).
 
 **The patient:** *Casey Winters* (new-ish patient, commercial primary insurance, arrives for a problem visit: persistent cough). Fixture rows are journey-created and journey-cleaned â€” never reused from other scenarios.
@@ -9,7 +9,7 @@
 **Canonical path under certification:**
 `Schedule â†’ Appointment Search â†’ Check-In â†’ Eligibility â†’ Patient Chart â†’ Encounter â†’ Checkout`
 
-**📱 PATIENT PORTAL IS MANDATORY (founder, 2026-07-10):** every DLPCF journey includes the patient's own portal experience — this is a *Day in the Life of a **Patient***, not just of the clinic. For DLPCF1 that means CF1-0/CF1-3 run the REAL patient-side flow: portal account + the **pre-check-in packet through the iPad wizard** (`/portal/portal-pages.html`) with insurance answers entered as the patient would, then staff Check-In Review promotes that packet's insurance to the chart. **API shortcuts for the patient-side steps do not count as certification** (run 1 used the API shortcut for insurance — recorded as a coverage gap; run 2 must drive the portal).
+**📱 PATIENT PORTAL IS MANDATORY (founder, 2026-07-10):** every DLPCF journey includes the patient's own portal experience — this is a *Day in the Life of a **Patient***, not just of the clinic. For DLPCF1 that means CF1-0/CF1-3 run the REAL patient-side flow: portal account + the **pre-check-in packet through the iPad wizard** (`/portal/portal-pages.html`) with insurance answers entered as the patient would, then staff Check-In Review promotes that packet's insurance to the chart. **API shortcuts for the patient-side steps do not count as certification** (run 1 used the API shortcut for insurance — recorded as a coverage gap; **run 2 closed it: kiosk-code login + the full 96-field packet driven through the real portal UI, insurance promoted from the patient's own answers**).
 
 ---
 
