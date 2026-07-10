@@ -16,6 +16,8 @@
 
 **Opened:** 2026-07-07 · **Status:** ACTIVE — **13 configurable screens LIVE (build 1710; suite 12/12); P2 engines live+proven; cfr008 build IN FLIGHT (unwrapKey + search-level actions + batch-stale). GOVERNING PRIORITY: the August clinic meeting — front-end daily workflows (August set = ECW-E scheduling → ECW-6 booking parity → ECW-G front-desk cockpit + CF-65 demo seed); full state in §10** · **Owner:** **AgentCF** · **Coordinates with: AgentECW + AgentCerner** (founder direction 2026-07-07) — reference-screen lanes are the design input for entity form definitions: for each entity (Providers, Encounters, Patients, …), pull the matching screens — eCW from AgentECW's [collection](<PracticeForceOneECWTable.md>) (457 desktop PNGs + 15 PDFs + INDEX.md in `Downloads\ecw`), Cerner/Oracle Health from **AgentCerner** — to derive field inventory, grouping/sections, and search→detail flow before authoring the JSON definition. Where the two references disagree on layout, present both options to the founder as competing CF configurations (the whole point of CF: both can exist as selectable configs).
 
+**FOUNDER DIRECTIVE 2026-07-10 (SUPERSEDING) — AUGUST CLINIC DEMONSTRATION: the August clinic meeting is the highest priority across ALL workstreams. The objective is NOT feature completion — it is demonstrating that a real clinic can operate its daily workflow on PracticeForceOne. Decision rule: workflow over features; demonstration over infrastructure. Every completed item must answer "does this improve the August demonstration?" — if not, defer unless required infrastructure. Think in complete clinical scenarios, not isolated features. THE PRIMARY DEMONSTRATION PATH: Schedule → Appointment Search → Check-In → Eligibility → Patient Chart → Encounter → Checkout. Every enhancement makes this path smoother, more intuitive, more impressive.**
+
 **FOUNDER PRIORITY 2026-07-10 — CLINIC MEETING (AUGUST): the focus is FRONT-END DAILY CLINIC WORKFLOWS — the front-desk/clinical day path (schedule → check-in → eligibility at the desk → visit/encounter → checkout) must demo cleanly to the clinic in August. This re-orders §9: scheduling/front-office themes (ECW-E availability + booking, appointment search, check-in flow) jump AHEAD of back-office RCM (ECW-D payment posting defers unless the clearinghouse activation forces it; ECW-F recall defers). Demo-readiness set = Kanban day board (live) + EncounterCF (live) + Patient ChartCF (live) + EligibilityCF at the desk (live) + SchedulingCF surfaces (the gap — build next).**
 
 **FOUNDER DIRECTIVE 2026-07-10 — AUTONOMOUS EXECUTION: this Master Table IS the operational backlog; AgentCF executes it in order without waiting for assignments. Per-theme test: "can this become a reusable platform capability instead of a feature?" — if yes, build the capability FIRST, then the feature on it. Generalize repeated patterns on sight; capabilities that benefit multiple future themes land before the current theme continues; every new screen should need less engineering than the previous one; table updated after every meaningful milestone. The runtime — not the forms — is the product.**
@@ -170,11 +172,25 @@ Model: each theme = a full-stack CF slice (canonical XML table → pipeline-gene
 
 **Governing priority: the AUGUST CLINIC MEETING (founder 07-10) — front-end daily clinic workflows.** August set = **ECW-E** (scheduling surfaces) → **ECW-6 remainder** (booking-form parity) → **ECW-G** (theme 17 front-desk cockpit) + CF-65 demo seed pack; 16/11 slivers if time allows. ECW-D/F deferred (D pulls forward only on clearinghouse activation).
 
+**THE DEMONSTRATION PATH (the operating frame per the superseding 07-10 directive) — per-step state:**
+
+| Step | Surface | State | Gap to demo-grade |
+|---|---|---|---|
+| 1. Schedule | availability templates + day view | 🔨 engine exists server-side (`/api/appointments/*`); **no staff UI** | ECW-E definitions + JSON/day-rows field capability + CF-65 seed |
+| 2. Appointment Search | openings slot search (`source:default` works today) | 🔨 API proven, **no UI** | slot-search→book CF flow (ECW-E) |
+| 3. Check-In | Kanban statuses + Portal Pages iPad wizard | ✅ live | rehearse; polish only |
+| 4. Eligibility | EligibilityCF v2.2 (270/271, manual verify, batch-stale) | ✅ live after cfr008 promote | at-the-desk framing in the demo script |
+| 5. Patient Chart | Patient ChartCF (7 pages) | ✅ live | rehearse; polish only |
+| 6. Encounter | EncounterCF (4 pages, complex entry, sign) | ✅ live | vitals-history/amendments niceties only if time |
+| 7. Checkout | charge gate + checkout consolidation | 🔶 **thinnest step** | checkout sliver: charge review from the encounter + visit-type copay surface |
+
 **Next actions (in order):**
 1. Close out the cfr008 deploy (seed v2.2, suite 13/13, stamp).
-2. **ECW-E scheduling surfaces** — re-scoped: the engine already exists server-side (`SchedulingRoutes`: openings, waitlist, resource-blocks, provider-availability-templates + apply; `SchedulingSlots`; `PROVIDER_AVAILABILITY_TEMPLATES` CRUD). Build = probe payload shapes → **4 definitions at definition speed** (AvailabilityCF, WaitlistCF, slot-search→book, Resource BlocksCF) + CF-65 demo seed (templates for UAT providers) + gate scenarios.
-3. **ECW-G front-desk cockpit** (theme 17): office-visits day list as a CF screen; CF panels on the kanban board.
-4. Then: ECW-C phase 3 leftovers (BI-25 compare capability, AD-24 flags), P2 list behavior (sort/filter/row actions), P3 Visual Builder.
+2. **Steps 1+2 (ECW-E)**: JSON/day-rows field capability → AvailabilityCF, WaitlistCF, slot-search→book, Resource BlocksCF + CF-65 demo seed.
+3. **Step 7 checkout sliver** — close the thinnest step.
+4. **End-to-end demo-path gate scenario** (CF-14): one characterization scenario walking all 7 steps via API every run — the demo provably works every deploy.
+5. **Demo script v2**: extend the CF demo script into the "a day at the clinic" narrative; rehearse with the founder (folds into CF-13 acceptance).
+6. Only then: ECW-G cockpit polish, ECW-C leftovers, P2 list behavior, P3 builder.
 
 **Waiting on the founder (⛔):** CF-13 formal acceptance walkthrough (verbals on record) · CF-43 per-tenant customization scope · CR-1 tenancy (shared with the CR/MR9 lane — configs are org-global today).
 
