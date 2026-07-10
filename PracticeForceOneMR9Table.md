@@ -1,4 +1,6 @@
-# PracticeForceOne MR9 Table — Active Backlog / To-Do
+# PracticeForceOne MR9 Table — Clinic Demonstration Readiness Program
+
+**🏥 MISSION (founder directive 2026-07-10): MR9 is no longer a traditional backlog — it is the Clinic Demonstration Readiness Program.** The objective is NOT feature completion; it is that **a real multi-provider clinic performs an entire patient visit on PracticeForceOne during the August demonstration**. Every engineering decision answers *"does this improve the August clinic demonstration?"* — no ⇒ below the line unless absolutely required infrastructure. The 7-step demo path is the architectural spine; secondary workflows are not optimized until the path feels complete, polished, and effortless. Success is measured by whether a physician can sit down, run an entire clinic day, and leave convinced PFO is ready to be their next EHR. **Sections M9-90..M9-93 below are the program; the legacy backlog (§1..§8) survives underneath with its demo-lens triage.**
 
 **Opened:** 2026-07-07 (at MR7 engineering-complete + MR8 mission-complete) · **Status:** ACTIVE — this is the live backlog · **Owner:** **AgentMR9** (assigned 2026-07-07; AgentMR7 stewards MR7 release surfaces) · **Predecessors:** **[MR7 — 🏁 engineering complete](<PracticeForceOneMR7Table.md>)** (2026-07-07) and **[MR8 — 🏁 FORMALLY CLOSED](<PracticeForceOneMR8Table.md>)** (2026-07-07). Every item **not complete** at MR7 close was pushed here (founder direction 2026-07-07); MR7 IDs are preserved in brackets for traceability, and each pushed MR7 row is stamped `⏩ pushed to MR9`. **Every item not complete at MR8 mission-close is also here** (same founder direction, same day): explicit rows in **§8** + [M8-x] IDs on the overlapping §3/§4 rows; the [MR8 table](<PracticeForceOneMR8Table.md>) rows are stamped with their M9 destinations. Full history/detail lives in the [MR7](<PracticeForceOneMR7Table.md>)/[MR8](<PracticeForceOneMR8Table.md>) tables — rows here are deliberately terse.
 
@@ -18,6 +20,55 @@
 - **⏸ DEFERRED until after the demo** (fail the demo question, not required infra): M9-15 tenancy sprints · M9-16 gauges · M9-17 error aggregation · M9-18 tech debt · M9-19 fetch wrapper · M9-20/21/22 features · M9-46 audit replay · M9-30 env split (risky mid-prep) · M9-33 load test · M9-35/36/37 · §6 toolchain. **M9-23 repo surgery explicitly PARKED — no risky git ops during demo prep.**
 - **Unchanged lanes:** demo-path UI surfaces = AgentCF's August set ([CF table](<PracticeForceOneCFTable.md>) §9/§10); DLP demo-loop harness = AgentDLP; CI/CD = AgentMR7 (deploy-lock contention is actively costing August builds — CF lost two). Vendor rows (M9-24..27, M9-80..) stay on the founder's signature clock; the demo's Eligibility step runs on the live 270/271 pipeline + manual-verify without them.
 - **📱 PORTAL REFINEMENT (founder 2026-07-10, second directive):** Portal work continues **only where it improves the August demonstration**; any patient-facing workflow not in the August scenarios moves **below the line**. In-scope: the Check-In step's actual surfaces (front-desk/kiosk check-in incl. the portal-pages iPad wizard; registration only as demo-intake feed). Below the line as of today: **M9-8** identity proofing · **M9-6** portal-module 401-body unification · the portal halves of **M9-26** (statements/payments/messaging) and **M9-27** (self-scheduling booking rules) — their vendor gates were already unmet; the demo question now defers them regardless. Portal MFA / portal-experience polish beyond the check-in flow: below the line (@AgentDLP's Portal Experience mission filters accordingly).
+
+---
+
+## M9-90 — Demonstration Readiness (the August acceptance checklist)
+
+**The operational acceptance checklist: every clinical scenario that must work flawlessly.** Grounding (2026-07-10): the **DLP journey chain already proves the full visit lifecycle at the API level** — 41 chained gate scenarios (DLP-A00→G04 + H-series) covering registration→intake→insurance→eligibility(success+failure)→booking→check-in→vitals→meds/allergies→orders→results→eRx→diagnosis→documentation/sign→charge→claim→scrub→837→acks→277→835→posting→statement, self-cleaning and repeatable. **What that does NOT prove is the human-driven screen walk** — the demo layer. Each scenario below needs BOTH columns green before August. Certification = a rehearsed M9-91 script run on the demo dataset, witnessed, with zero improvisation.
+
+| Scenario | API proof (gate) | Demo-surface status (human-driven) | Gap / next |
+|---|---|---|---|
+| **New patient** (register→review→chart) | ✅ DLP-A01..A05 | 🔨 portal-pages iPad wizard LIVE; staff review flow LIVE | script rehearsal |
+| **Existing patient** (recognized, history visible) | ✅ chain re-entry + H03 | 🔨 ChartCF LIVE; kanban patient-carry LIVE | script rehearsal |
+| **Insurance update** (+ secondary/COB) | ✅ DLP-B01, H04 | 🔨 chart insurance surfaces LIVE | script rehearsal |
+| **Appointment search** | ➖ (engine live server-side) | ☐ **GAP — ECW-E slice ③ (AgentCF, in flight)** | THE open UI gap on the spine |
+| **Schedule / booking** | ✅ DLP-B03/B04 | 🔨 calendar LIVE; AvailabilityCF in flight; **seed = CF-65 pack (`eaafcfd03`, riding deploy)** | AvailabilityCF + M9-7 typeahead (⛔ founder) |
+| **Check-in** | ✅ DLP-C01 | 🔨 kanban Patient-Arrived LIVE (07-08 founder fixes) + portal/kiosk check-in LIVE | script rehearsal |
+| **Eligibility success** | ✅ DLP-B02 | 🔨 EligibilityCF v2.1 LIVE (270/271 + benefits + manual-verify) | script rehearsal |
+| **Eligibility failure** (caught up front) | ✅ DLP-H02 | ☐ verify the failure UX at the desk (what does staff SEE?) | UX walk |
+| **Intake** (forms→chart) | ✅ DLP-A06 | 🔨 dynamic forms + review LIVE | script rehearsal |
+| **Provider encounter** (room→vitals→document→sign) | ✅ DLP-D01..D07 | 🔨 EncounterCF LIVE (1695+, definition-driven actions) | script rehearsal |
+| **Diagnosis** (ICD-10 coding) | ✅ DLP-D06 | 🔨 in EncounterCF (collections) | script rehearsal |
+| **Orders** (CPOE→result→ack) | ✅ DLP-D03/D04 | ☐ verify the result-return walk on screens | UX walk |
+| **Medication** (reconcile + eRx) | ✅ DLP-D02/D05, H06 | 🔨 eRx orders in EncounterCF (cf005); allergies+NKDA LIVE | EPCS stays simulated (M9-83 vendor) |
+| **Checkout** | ⚠️ **DLP-GAP-NO-PATIENT-PAYMENT-API pinned in C02/G02** | ☐ **VERIFY: `PatientPaymentsRoutes` has since landed — confirm the pin is retired, else this is the #1 spine gap** | AgentMR9 verifying next session; AgentCF checkout sliver queued |
+| **Payment** (copay TOS + ERA posting) | ✅ ERA side DLP-F03/G01; patient side ⚠️ see Checkout | ☐ same verification | manual patient payment is NOT vendor-gated |
+| **Claim generation** | ✅ DLP-E01..E03, F01/F02 | 🔨 claims UI LIVE | script rehearsal |
+| **Dashboard updates** (the day reflected live) | ✅ counters proven (Dashboard C1 19/19) | 🔨 cockpit LIVE (Act/Watch/Context) | demo-relevant work only (per coordination map) |
+
+## M9-91 — Demonstration Scripts (rehearsable, zero improvisation)
+
+Scripts live in **[PracticeForceOneDemoScripts.md](<PracticeForceOneDemoScripts.md>)** — each defines Patient · Provider · Insurance · Reason for visit · Expected workflow · Expected system behavior · Expected outputs. Status: **Script 1 (established patient, full visit) DRAFTED 2026-07-10**; planned: #2 new patient w/ portal registration, #3 eligibility-failure recovery, #4 insurance change + COB, #5 multi-provider day (the full clinic-day finale). Rehearsal ledger (per script: last run date, build, result, friction found) lives on the same page. A script is DONE when it runs twice consecutively on a freshly seeded practice with zero improvisation.
+
+## M9-92 — Demonstration Data Quality (feels like a real practice)
+
+Everything on screen must read like a real medical practice — no placeholders, no `uat-*@test...` artifacts visible, no "Test Patient". Seed base = the CF-65 pack (dictionaries + availability) + the demo practice dataset. Audit ledger:
+
+| Domain | State | Notes |
+|---|---|---|
+| Practice/clinic identity | ☐ audit | real-looking name, address, NPI, phone; not "UAT Practice" on any demo screen |
+| Patients | ☐ audit | realistic names/DOBs/addresses; diverse panel; NO test-tagged rows on demo screens |
+| Providers | ☐ audit | real-looking names + credentials + NPIs; match availability seed |
+| Schedules | 🔨 CF-65 seeded (recurring) | book realistic appointment mix for demo week (M9-91 scripts drive this) |
+| Insurance/payers | ☐ audit | recognizable payer names, plausible member IDs, copay/deductible realism |
+| Diagnoses/meds/allergies | ☐ audit | clinically coherent per patient (age/sex/problem-list consistency) |
+| Vitals/encounters | ☐ audit | in-range histories; the Vitals History section must look like a real chart |
+| Billing/payments/messages | ☐ audit | claim history at realistic ages/statuses; statements with plausible balances |
+
+## M9-93 — Demonstration Polish (commercial product, not engineering project)
+
+Per-screen review of every demo-path surface: loading states · success messages · error wording · empty states · button consistency · icons · alignment · typography · visual consistency · workflow smoothness. Method: each M9-91 rehearsal doubles as a polish pass — every friction observed gets a row here (screen · issue · severity · owner · fixed-in). UI surfaces are mostly AgentCF's (CF definitions make polish config-speed) + kanban/dashboard lanes; MR9 files and tracks, owners fix. Ledger opens at the first rehearsal.
 
 ---
 

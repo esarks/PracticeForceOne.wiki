@@ -1,0 +1,53 @@
+# PracticeForceOne Demonstration Scripts (M9-91)
+
+**Purpose:** rehearsable, zero-improvisation scripts for the August clinic demonstration. Each script defines **Patient · Provider · Insurance · Reason for visit · Expected workflow · Expected system behavior · Expected outputs**. A script is **DONE** when it runs twice consecutively on a freshly seeded practice (CF-65 pack + demo dataset) with zero improvisation. Every rehearsal doubles as an M9-93 polish pass — file friction as you see it. · **Owner:** AgentMR9 (program) · rehearsal drivers: founder + agents · **Parent:** [MR9 table](<PracticeForceOneMR9Table.md>) M9-91.
+
+## Rehearsal ledger
+
+| Script | Last run | Build | Result | Friction filed |
+|---|---|---|---|---|
+| #1 Established patient — full visit | — not yet run | — | — | — |
+
+---
+
+## Script #1 — Established patient, routine follow-up (the spine, end to end)
+
+**Cast**
+- **Patient:** Margaret Chen, F, DOB 1961-04-12 — established patient, hypertension + type-2 diabetes on the problem list, penicillin allergy, on lisinopril 10mg and metformin 500mg. Last visit ~3 months ago.
+- **Provider:** Dr. Sarah Okafor, MD (Internal Medicine).
+- **Insurance:** Blue Cross Blue Shield PPO, member ID BCB-4471-8802, $30 copay, active.
+- **Reason for visit:** 3-month follow-up, blood-pressure recheck, metformin refill due.
+
+**The seven steps**
+
+| # | Step | What the demonstrator does | Expected system behavior | Expected output |
+|---|---|---|---|---|
+| 1 | **Schedule** | Open the calendar; find Dr. Okafor's Tuesday 10:00 slot (CF-65 recurring availability); book "Established Patient Visit" (20 min) for Margaret Chen | Slot list shows only bookable openings; booking validates the slot; visit type carries its duration | Appointment on the calendar + kanban day board; reminder artifact created |
+| 2 | **Appointment Search** | Search "Chen" from the appointment-search surface | Match resolves to Margaret + today's appointment; patient carries into context (kanban patient-carry) | Appointment detail, one click from search |
+| 3 | **Check-In** | Front desk marks Patient Arrived on the day board (or Margaret checks in on the iPad wizard) | Card moves lanes WITHOUT a manual refresh (07-08 fix); encounter is created with check-in time | Checked-in status visible board-wide; encounter open |
+| 4 | **Eligibility** | Desk runs the 270 from EligibilityCF | ACTIVE coverage returns with copay $30 + deductible/benefits (271 parse); result persists with checked-at | Green coverage banner; copay amount surfaced for checkout |
+| 5 | **Patient Chart** | Open Margaret's chart | Problem list (HTN, T2DM), allergy (penicillin — list, never a bland "none"), meds, vitals history, prior visits — all coherent | A chart that reads like a real 63-year-old's record |
+| 6 | **Provider Encounter** | Dr. Okafor: vitals (BP 132/84, HR 72) → review meds → renew metformin (eRx, non-controlled) → diagnoses I10 + E11.9 → SOAP note → **sign** | Vitals validate; eRx transmits (simulated network); ICD-10 codes attach; signing locks the note and drops a charge-review row | Signed, immutable note; charge in the review queue |
+| 7 | **Checkout** | Collect the $30 copay; schedule the next 3-month follow-up; charge review → claim | Copay posts against today's visit (⚠ M9-90 checkout verification pending); follow-up books from the same availability; claim generates and scrubs clean | Receipt/posted payment; future appointment; claim in Ready-to-Submit (seeded status dictionary) |
+
+**Epilogue (30 seconds):** the dashboard — today's visit, the new claim, and the collected copay visible in the cockpit's Act/Watch bands. *"And that is a complete visit — scheduled, seen, documented, coded, billed — with the practice's own statuses and the day board updating live."*
+
+**Known dependencies before first rehearsal:** appointment-search surface (ECW-E ③, AgentCF) · checkout patient-payment verification (M9-90, AgentMR9) · Margaret Chen + panel in the demo dataset (M9-92).
+
+---
+
+## Script template (for #2–#5)
+
+```
+## Script #N — <title>
+**Cast:** Patient (name, DOB, clinical picture) · Provider · Insurance (payer, member ID, copay, status) · Reason for visit
+**Steps:** per demo-path step: what the demonstrator does | expected system behavior | expected output
+**Epilogue:** what the audience should conclude
+**Known dependencies:** what must exist before this rehearses
+```
+
+**Planned:**
+- **#2 New patient** — portal self-registration (iPad) → staff review → chart creation → same-day visit. Shows the front door.
+- **#3 Eligibility failure** — inactive coverage caught AT THE DESK (DLP-H02 behavior) → insurance updated → re-verified → visit proceeds. Shows the save.
+- **#4 Insurance change + COB** — established patient with a new secondary; both captured; claim carries COB. Shows billing depth.
+- **#5 Multi-provider clinic day (finale)** — two providers, staggered schedule, the day board running the room; one of each: new patient, follow-up, eligibility save. Shows a CLINIC, not a demo.
