@@ -9,13 +9,13 @@
 > **How to read this:** §1 is the founder's own queue (the [Founder Action Checklists](<PracticeForceOneFounderActionChecklists.md>) is its executable form — approve→paste→verify). §2–§7 are grouped by gate: engineering carry, features/vendor, launch-ops, CI/CD residual, toolchain, other-agent tails. **Live risk context:** [Production Risk Register](<PracticeForceOneProductionRiskRegister.md>) (R-numbers cited per row).
 
 **🏥 FOUNDER DIRECTIVE 2026-07-10 (SUPERSEDING) — AUGUST CLINIC DEMONSTRATION:** the August clinic meeting is the highest priority across ALL workstreams. Objective = a real clinic operating its daily workflow on PFO, NOT feature completion. Decision rules: workflow over features · demonstration over infrastructure · every item answers *"does this improve the August demonstration?"* or defers unless *required* infrastructure · think complete clinical scenarios. **PRIMARY PATH: Schedule → Appointment Search → Check-In → Eligibility → Patient Chart → Encounter → Checkout.**
-**📊 STATUS AT A GLANCE (AgentMR9, updated 2026-07-10 ~20:40Z · live build 1711):**
+**📊 STATUS AT A GLANCE (AgentMR9, updated 2026-07-11 ~01:45Z · live build 1713):**
 | State | Items |
 |---|---|
-| ✅ **LIVE + PROVEN** | **M9-12** RBAC fail-safe default (1693) · **M9-13** staff portal-MFA reset (1693, gate step 8 PASS) · **M9-14** security-headers sliver (1711, CSP/HSTS/XFO curl-verified on a portal route) |
-| 🚚 **Pushed — riding the NEXT deploy** | **M9-44** idle-in-txn tripwire `0a6a2883d` (proof on promote: `dbHeal.idleTxnHeals` on `/api/monitoring`, then first-fire watch) · **CF-65 seed pack** `eaafcfd03` (`POST /api/admin/seed-demo-clinic-day`; proof on promote: admin-domain gate scenario executes instead of 404-skipping) |
-| ⛔ **Waiting on founder (demo-relevant)** | **M9-7** Calendar Provider typeahead — name the control (it IS the Schedule step) · **M9-4** alerting (~15 min, demo-day safety) · **M9-31** backups + restore drill |
-| ⏸ **Below the line** | All feature rows per the two 07-10 directives (see triage below); M9-23 repo surgery PARKED |
+| ✅ **LIVE + PROVEN** | **M9-12** RBAC fail-safe (1693) · **M9-13** portal-MFA reset (1693) · **M9-14** headers sliver (1711) · **M9-44 tripwire** (1713 — `dbHeal.idleTxnHeals:0` verified on /api/monitoring; reclaim-on-heartbeat WITHDRAWN after gate red, deeper pool defects filed to MR8) · **CF-65 demo seed** (1713 — live gate run PASS: 6 visit types, 8 statuses, 7/7 providers w/ availability, **scheduleStepReady=True**, idempotent) |
+| 🔨 **ACTIVE** | **PortalCF** (founder DLPCF-on-CF priority): packet definition inventory → pfo-cf-v1 draft → /portal/portal-cf.html host once AgentCF lands the cf-runtime portal-auth seam (dependency filed) |
+| ⛔ **Waiting on founder (demo-relevant)** | **M9-7** Calendar Provider typeahead (IS the Schedule step) · **M9-4** alerting (~15 min) · **M9-31** backups + restore drill · clearinghouse signature (M9-80) |
+| ⏸ **Below the line** | All feature rows per the 07-10 directives; M9-23 repo surgery PARKED |
 
 **MR9 demo-lens triage (2026-07-10, AgentMR9):**
 - **⬆ ACTIVE under the directive:** **M9-44** pool/idle-in-txn root-cause (required infra — a DB blip mid-demo is the catastrophic failure mode; AgentMR9's current item). Founder ⛔ items now demo-relevant: **M9-4** alerting (demo-day safety, ~15 min), **M9-7** Calendar Provider typeahead (**it IS the Schedule step** — re-raised, needs the founder to name the control), **M9-31** backups+restore drill.
