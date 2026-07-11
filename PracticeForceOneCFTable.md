@@ -180,7 +180,9 @@ Model: each theme = a full-stack CF slice (canonical XML table → pipeline-gene
 
 ### Demo Readiness (updated after EVERY milestone — founder directive 2026-07-10: think demo scenarios, not features; every ECW slice states which demo step it improves; cross-step runtime capabilities land before the current feature completes)
 
-**Slice→step ledger:** ECW-C slices 1–3 → step 4 Eligibility (🏁 demo-grade on 1711) · cfr008 unwrapKey + search-actions → steps 4,1,2,7 (cross-step capability, built first per the rule) · ECW-E (next) → steps 1+2 · checkout sliver → step 7 · CF-14 scenario → all 7 steps.
+**AppointmentsCF v1 SHIPPED ZERO-DEPLOY 2026-07-11 (DLPCF screens ①+②, demo steps 1+2):** live on 1711 at `cf.html?formType=appointments_cf` — patient-first search over the full appointment history (wide dateFrom/dateTo; API defaults to today-only) + booking create page (POST contract probed live; time-order rule + format patterns via the P2 engines). List binding proven against 143 rows. INTERIM→CF pending AgentDLP re-certification of CF1-1/CF1-2. Next deploy carries: sidebar link + CF-15 search/book gate scenario. Then Check-InCF (③) → CheckoutCF (④).
+
+**Slice→step ledger:** AppointmentsCF v1 → steps 1+2 (seeded 07-11, cert pending) · ECW-C slices 1–3 → step 4 Eligibility (🏁 demo-grade on 1711) · cfr008 unwrapKey + search-actions → steps 4,1,2,7 (cross-step capability, built first per the rule) · ECW-E (next) → steps 1+2 · checkout sliver → step 7 · CF-14 scenario → all 7 steps.
 
 | Step | Surface | State | Gap to demo-grade |
 |---|---|---|---|
