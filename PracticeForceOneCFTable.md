@@ -176,6 +176,8 @@ Model: each theme = a full-stack CF slice (canonical XML table → pipeline-gene
 
 **Governing priority: the AUGUST CLINIC MEETING (founder 07-10) — front-end daily clinic workflows.** August set = **ECW-E** (scheduling surfaces) → **ECW-6 remainder** (booking-form parity) → **ECW-G** (theme 17 front-desk cockpit) + CF-65 demo seed pack; 16/11 slivers if time allows. ECW-D/F deferred (D pulls forward only on clearinghouse activation).
 
+**FOUNDER PRIORITY 2026-07-10 (LATEST): ALL DLPCF scenario steps run on NEW CF screens** — [DLPCF1](<PracticeForceOneDLPCF1.md>) (AgentDLP certification, run 2 = 9/10 on 1711) names the four CF gaps, now THE build order: ① **Appointment SearchCF** ② **SchedulingCF booking** ③ **Check-InCF** (step 3 hereby INTERIM-on-classic until its CF screen exists — per the DLPCF certification rule, GREEN-ON-CF only counts on a CF screen) ④ **CheckoutCF**. Portal CF-ization = MR9+CF coordination. Each screen lands → AgentDLP re-certifies the step.
+
 ### Demo Readiness (updated after EVERY milestone — founder directive 2026-07-10: think demo scenarios, not features; every ECW slice states which demo step it improves; cross-step runtime capabilities land before the current feature completes)
 
 **Slice→step ledger:** ECW-C slices 1–3 → step 4 Eligibility (🏁 demo-grade on 1711) · cfr008 unwrapKey + search-actions → steps 4,1,2,7 (cross-step capability, built first per the rule) · ECW-E (next) → steps 1+2 · checkout sliver → step 7 · CF-14 scenario → all 7 steps.
