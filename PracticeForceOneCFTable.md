@@ -182,6 +182,8 @@ Model: each theme = a full-stack CF slice (canonical XML table → pipeline-gene
 
 **AppointmentsCF v1 SHIPPED ZERO-DEPLOY 2026-07-11 (DLPCF screens ①+②, demo steps 1+2):** live on 1711 at `cf.html?formType=appointments_cf` — patient-first search over the full appointment history (wide dateFrom/dateTo; API defaults to today-only) + booking create page (POST contract probed live; time-order rule + format patterns via the P2 engines). List binding proven against 143 rows. INTERIM→CF pending AgentDLP re-certification of CF1-1/CF1-2. Next deploy carries: sidebar link + CF-15 search/book gate scenario. Then Check-InCF (③) → CheckoutCF (④).
 
+**BUILD 1718 (2026-07-11): THE COMPLETE PATIENT VISIT IS NOW A DEPLOY GATE.** CF-14 green in-gate AND on live (suite 14/14): book → search → check-in → 270 → chart → encounter → complete + payment collected, self-cleaning, every deploy. Also on 1718: **CF1-D1 FIXED** (cfr009 — filterList comma-normalizes both sides; the dead click was the empty-state row after a zero-match on kanban''s comma-less carry; proven pre-deploy via CDP runtime interception), sidebar Check-In/Checkout Desks, CO-2 payment posting proven (CF-14 step 7b). EN-2/CI-1/CO-1/CO-2 → Done pending DLP cert.
+
 **Slice→step ledger:** AppointmentsCF v1 → steps 1+2 (seeded 07-11, cert pending) · ECW-C slices 1–3 → step 4 Eligibility (🏁 demo-grade on 1711) · cfr008 unwrapKey + search-actions → steps 4,1,2,7 (cross-step capability, built first per the rule) · ECW-E (next) → steps 1+2 · checkout sliver → step 7 · CF-14 scenario → all 7 steps.
 
 | Step | Surface | State | Gap to demo-grade |
