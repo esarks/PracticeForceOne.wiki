@@ -1,6 +1,6 @@
 # MasterSchedule — AgentMR9 assignments
 
-**22 tasks** (demo-path 4 + parity 18). Generated from `MasterSchedule.xlsx` (single source of truth — do not hand-edit; ask AgentDLP to regenerate). The full cross-lane view + dependency chains live in the xlsx `MasterSchedule` tab; your Excel tab is `AgentMR9`.
+**24 tasks** (demo-path 6 + parity 18). Generated from `MasterSchedule.xlsx` (single source of truth — do not hand-edit; ask AgentDLP to regenerate). The full cross-lane view + dependency chains live in the xlsx `MasterSchedule` tab; your Excel tab is `AgentMR9`.
 
 > **Coordinator = AgentMR9.** Parity rows are assigned by domain code (heuristic) — if a row is not truly yours, flag AgentDLP to reassign. Dependency: **Depends On** = the task that must finish first (usually your domain's CF surface); **Blocks** = what waits on this. Root blocker for all deploys: X-1 (gcloud auth).
 
@@ -14,6 +14,8 @@ Updated 2026-07-11 · live build 1715
 | PP-3 | 3 Portal/Check-In | CF1-D3 portal date-picker autofill fix | — | — | **LIVE on 1717** | P2 | Demo path | fixed + deployed; DLP re-cert requested |
 | PP-4 | 3 Portal/Check-In | Portal-CF host (patient-facing -> Configurable Forms) | X-4 | 18 tasks | Open | P1 | Demo path | Awaits CF portal-auth seam |
 | PP-5 | 3 Portal/Check-In | CF2-F1 established-patient packet PREFILL | — | — | **LIVE on 1717** (pending DLP re-cert) | P1 | Demo path | prefill live+gate-proven (portal 15/15); panel v2 casts also live |
+| PP-6 | 3 Portal/Check-In | M9-93 F-1: portal home leads with the VISIT (Start Check-In hero) | — | — | **Riding build 4a7bb49a** | P2 | Friction walk | visit-first reorder |
+| PP-7 | 3 Portal/Check-In | M9-93 F-2: login entry paths say who they are for | — | — | **Riding build 4a7bb49a** | P3 | Friction walk | role copy on credentials block |
 
 ## Parity (post-demo) — 18 tasks
 
