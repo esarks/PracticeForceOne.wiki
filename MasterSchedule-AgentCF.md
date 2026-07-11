@@ -21,7 +21,7 @@ Updated 2026-07-11 · live build 1715
 | EN-1 | 6 Encounter | EncounterCF (typeaheads/computed/collections/sign) | X-4 | 210 tasks | Done | P1 | Demo path |  |
 | EN-2 | 6 Encounter | CF1-D1 fix - carried-search row-click dead on EncounterCF | — | — | Open | P1 | Demo path | Blocks in-journey zero-deploy |
 | CO-1 | 7 Checkout | CheckoutCF surface | X-4 | CO-2, CO-3, CERT-3 | In Progress | P0 | Demo path | RENDERS CLEAN on 1715 w/ Complete Visit + Collect Payment (Amount/Method/Note); DLP render-cert PASS 07-11 |
-| CO-2 | 7 Checkout | CF1-F-PAY - patient copay/payment at checkout | CO-1 | CO-3 | In Progress | P0 | Demo path | CheckoutCF now EXPOSES a Collect Payment UI (Amount/Method) on 1715 - verify it posts end-to-end (was: no front-desk endpoint) |
+| CO-2 | 7 Checkout | CF1-F-PAY - patient copay/payment at checkout | CO-1 | CO-3 | Done | P0 | Demo path | CLOSED: AgentCF built /api/patient-payments (front-desk POST, practiceId/patientId/amount/method); DLP verified 201 + persisted on 1715. Note: POST-only, no GET read-back (confirm it surfaces on the patient ledger) |
 | CH-1 | 8 Charge/Coding | Charge ReviewCF + Charge MasterCF | X-4 | CH-2 | Done | P1 | Demo path |  |
 | CL-1 | 9 Claims/EDI | ClaimsCF surface | X-4 | 39 tasks | Done | P1 | Demo path |  |
 | CL-2 | 9 Claims/EDI | Claim scrub view (clean-claim gate surface) | CL-1 | — | Open | P2 | Demo path |  |
