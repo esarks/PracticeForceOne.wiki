@@ -69,6 +69,30 @@
 
 **Known dependencies:** same as Script #1, plus the registration wizard chapters (mine) and the staff review flow (live — DLPCF1-certified).
 
+---
+
+## Script #3 — Eligibility failure caught at the desk (the save)
+
+**Cast**
+- **Patient:** Robert Vance, M, DOB 1957-02-08 — established patient whose employer switched insurance in January; his chart still carries the OLD (now inactive) plan. He doesn't know it lapsed.
+- **Provider:** Dr. Sarah Okafor, MD.
+- **Insurance:** on file: United Healthcare Choice (INACTIVE) → corrected live to Humana Gold Plus, member ID H88-3321-905.
+- **Reason for visit:** knee pain follow-up.
+
+**The steps**
+
+| # | Step | What the demonstrator does | Expected system behavior | Expected output |
+|---|---|---|---|---|
+| 1 | **Check-In** | Robert arrives; Patient Arrived on the board | Card moves on first click | Checked in |
+| 2 | **Eligibility — the failure** | Desk runs the 270 on the on-file plan | **INACTIVE surfaces loudly at the desk** (DLP-H02 contract) — clear red state, no ambiguity, no silent pass-through | The problem is caught BEFORE the visit, not 30 days later as a denial |
+| 3 | **The save** | Desk asks for his current card; updates insurance on the chart (or Robert re-attests "changed" on the iPad packet and the desk promotes it) | New coverage saves cleanly; old plan retained as history, not overwritten | Corrected coverage on file |
+| 4 | **Re-verify** | Run the 270 again on the new plan | ACTIVE returns with benefits | Green — visit proceeds |
+| 5 | **Visit + claim** | Normal encounter + checkout | Claim generates against the CORRECTED payer | The claim that would have denied bills clean |
+
+**Epilogue:** *"That eligibility failure would have become a denial letter in three weeks and a write-off in three months. The desk fixed it in ninety seconds — that's the difference between billing software and a revenue engine."*
+
+**Known dependencies:** an INACTIVE-coverage fixture for Robert (extend the panel seed or use the mock payer's inactive member class — the 270 mock must answer INACTIVE for the on-file member ID; DLP-H02 proves the mechanism exists) · otherwise same as Script #1.
+
 ## Script template (for #2–#5)
 
 ```
