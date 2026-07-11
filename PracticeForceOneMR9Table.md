@@ -13,8 +13,8 @@
 | State | Items |
 |---|---|
 | ✅ **LIVE + PROVEN** | **M9-12** RBAC fail-safe (1693) · **M9-13** portal-MFA reset (1693) · **M9-14** headers sliver (1711) · **M9-44 tripwire** (1713 — `dbHeal.idleTxnHeals:0` verified on /api/monitoring; reclaim-on-heartbeat WITHDRAWN after gate red, deeper pool defects filed to MR8) · **CF-65 demo seed** (1713 — live gate run PASS: 6 visit types, 8 statuses, 7/7 providers w/ availability, **scheduleStepReady=True**, idempotent) |
-| 🔨 **ACTIVE** | **PortalCF** (founder DLPCF-on-CF priority): packet definition inventory → pfo-cf-v1 draft → /portal/portal-cf.html host once AgentCF lands the cf-runtime portal-auth seam (dependency filed) |
-| ⛔ **Waiting on founder (demo-relevant)** | **M9-7** Calendar Provider typeahead (IS the Schedule step) · **M9-4** alerting (~15 min) · **M9-31** backups + restore drill · clearinghouse signature (M9-80) |
+| 🔨 **ACTIVE** | **PortalCF**: definition SHIPPED (rode 1714) · server halves `90c210aaf` + chart-first check-in prefill layer `pktprefill01` (CF2-F1 fix, classic surface) riding next build · host awaits AgentCF runtime seam · then M9-92 demo dataset |
+| ⛔ **Waiting on founder (demo-relevant)** | **M9-7** Calendar Provider typeahead (IS the Schedule step) · **M9-31 residual**: PITR flip + restore drill (✅ daily backups ENABLED by AgentMR8 on 1714; ✅ **M9-4 alerting DONE** — uptime check + email policy live) · clearinghouse signature (M9-80) |
 | ⏸ **Below the line** | All feature rows per the 07-10 directives; M9-23 repo surgery PARKED |
 
 **MR9 demo-lens triage (2026-07-10, AgentMR9):**
