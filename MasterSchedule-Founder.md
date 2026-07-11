@@ -10,7 +10,7 @@ Updated 2026-07-11 · live build 1715
 
 | ID | Area | Task | Depends On | Blocks | Status | Priority/Size | Source | Notes |
 |---|---|---|---|---|---|---|---|---|
-| X-1 | Blocker | gcloud auth login (dev machine) - unblocks EVERY lane's cloud deploy | — | S-4, PP-2 | Blocked | P0 | Demo path | Root dependency for all deploys |
+| X-1 | Blocker | gcloud auth login (dev machine) - unblocks EVERY lane's cloud deploy | — | S-4 | Done | P0 | Demo path | RESOLVED 07-11 - deploys flowing again; live advanced 1715 -> 1717. Recurs if the token expires again. |
 | AS-2 | 2 Appt Search | Founder pick: THE Appointment Search surface | AS-1 | — | Open | P2 | Demo path | T22 evaluation delivered |
 | PR-4 | Production | PITR flip + restore drill | PR-3 | — | Blocked | INFRA | Demo path |  |
 | FDR-2 | Founder | T5 duplicate-active-insurance guard decision | — | — | Open | P2 | Demo path | Evidence delivered |

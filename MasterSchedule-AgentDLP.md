@@ -15,7 +15,7 @@ Updated 2026-07-11 · live build 1715
 | S-5 | 1 Schedule | Certify Schedule on CF -> GREEN-ON-CF | S-1,S-3 | — | Open | P1 | Demo path |  |
 | AS-3 | 2 Appt Search | Certify Appointment Search on CF -> GREEN-ON-CF | AS-1 | — | Open | P1 | Demo path |  |
 | PP-1 | 3 Portal/Check-In | New Patient Intake entry carries clinic into wizard | — | — | Done | P1 | Demo path | portalpages07 |
-| PP-2 | 3 Portal/Check-In | Portal wizard: header Send + visible submit errors | X-1 | — | In Progress | P0 | Demo path | portalpages08; deploy-blocked |
+| PP-2 | 3 Portal/Check-In | Portal wizard: header Send + visible submit errors | — | — | Done | P0 | Demo path | LIVE on 1717 (portalpages08); DLP-verified header Send on every page + error scroll/focus |
 | CI-2 | 3 Portal/Check-In | Certify Check-InCF | CI-1 | — | In Progress | P1 | Demo path | Render-cert PASS on 1715; in-journey GREEN-ON-CF pending (CERT-3) |
 | CI-3 | 3 Portal/Check-In | Check-In review -> insurance promotion (unknown-payer fix) | — | EL-2 | Done | P0 | Demo path | CF1-D2 fixed + re-certified 1713 |
 | EL-2 | 4 Eligibility | Certify Eligibility over promoted coverage | EL-1,CI-3 | — | Done | P1 | Demo path |  |
