@@ -93,7 +93,25 @@
 
 **Known dependencies:** an INACTIVE-coverage fixture for Robert (extend the panel seed or use the mock payer's inactive member class — the 270 mock must answer INACTIVE for the on-file member ID; DLP-H02 proves the mechanism exists) · otherwise same as Script #1.
 
-## Script template (for #2–#5)
+## Script #4 — Insurance change + secondary coverage (billing depth)
+
+**Cast:** Linda Okonkwo, F, DOB 1954-11-30 — established; just turned Medicare-primary with her old employer plan going secondary (COB). · Dr. Okafor · Medicare Part B primary + BCBS secondary · annual wellness visit.
+**Steps (compressed):** check-in → packet re-attest "insurance CHANGED" on the iPad → desk promotes BOTH coverages — primary swap + secondary added; the T5 dedupe rule must NOT duplicate → eligibility on the new primary → visit → claim carries COB with the payer sequence correct.
+**Epilogue:** *"Medicare transitions are where practices bleed denials — the packet captured both plans from the patient herself and the claim sequenced them correctly."*
+**Known dependencies:** panel-seed extension for Linda, or live entry during rehearsal · COB claim path, DLP-H04 proven at the API level.
+
+---
+
+## Script #5 — Multi-provider clinic day (the finale)
+
+**Cast:** both providers — Dr. Okafor + a second seeded provider · Margaret (follow-up), David (new patient), Robert (eligibility save), interleaved across one morning.
+**Steps (compressed):** the day board runs the room — three patients move through staggered scheduled → arrived → checked-in → in-visit → checked-out lanes; eligibility goes green/red-then-saved/green; two signed encounters plus the save; the dashboard epilogue shows the DAY — visits, claims, copays — not a single visit.
+**Epilogue:** *"That was not a demo of features. That was a clinic morning."*
+**Known dependencies:** Scripts #1–#3 individually DONE first · second-provider availability (the CF-65 seed already covers every active provider) · a kanban polish pass.
+
+---
+
+## Script template
 
 ```
 ## Script #N — <title>
