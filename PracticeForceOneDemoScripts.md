@@ -46,6 +46,29 @@
 
 ---
 
+## Script #2 — New patient, same-week appointment (the front door)
+
+**Cast**
+- **Patient:** David Reyes, M, DOB 1988-09-23 — new to the practice, no chart. Seasonal allergies worsening; no regular doctor. Has his insurance card. Uses the iPad in the lobby (or his phone at home).
+- **Provider:** Dr. Sarah Okafor, MD.
+- **Insurance:** Aetna Open Choice PPO, member ID W447-220-118, active.
+- **Reason for visit:** persistent allergic rhinitis, wants evaluation + prescription.
+
+**The steps**
+
+| # | Step | What the demonstrator does | Expected system behavior | Expected output |
+|---|---|---|---|---|
+| 1 | **Registration (patient side)** | David self-registers on the iPad wizard: account + demographics + insurance + reason, paged, no scrolling | Wizard pages fit the iPad frame; validation inline; verification code confirms the account | Registration lands in the staff review queue |
+| 2 | **Staff review → chart** | Front desk opens portal-users review, checks David's packet, clicks Create Patient/Chart | One click creates the chart AND links the portal account; insurance promotes from HIS answers | A real chart born from the patient's own intake — zero staff retyping |
+| 3 | **Schedule** | Book David with Dr. Okafor this week (New Patient Visit, 30 min) | Openings reflect seeded availability; visit type carries duration | Appointment on calendar + day board |
+| 4 | **Check-In + Eligibility (visit day)** | Patient Arrived on the board; desk runs the 270 | Card moves on first click; ACTIVE coverage + benefits return | Green eligibility on a brand-new chart |
+| 5 | **Chart + Encounter** | Dr. Okafor documents: vitals, allergy hx noted, J30.9 diagnosis, eRx loratadine, note, Sign | First-visit chart populates as she works; sign locks + drops the charge | Signed first encounter |
+| 6 | **Checkout** | Collect copay; schedule follow-up if needed; charge → claim | Payment posts; claim generates with the new patient's insurance | The front door ran end-to-end |
+
+**Epilogue:** *"Twenty minutes ago this person didn't exist in the system — no paper, no transcription, and the claim is already queued."*
+
+**Known dependencies:** same as Script #1, plus the registration wizard chapters (mine) and the staff review flow (live — DLPCF1-certified).
+
 ## Script template (for #2–#5)
 
 ```
@@ -57,7 +80,6 @@
 ```
 
 **Planned:**
-- **#2 New patient** — portal self-registration (iPad) → staff review → chart creation → same-day visit. Shows the front door.
 - **#3 Eligibility failure** — inactive coverage caught AT THE DESK (DLP-H02 behavior) → insurance updated → re-verified → visit proceeds. Shows the save.
 - **#4 Insurance change + COB** — established patient with a new secondary; both captured; claim carries COB. Shows billing depth.
 - **#5 Multi-provider clinic day (finale)** — two providers, staggered schedule, the day board running the room; one of each: new patient, follow-up, eligibility save. Shows a CLINIC, not a demo.
