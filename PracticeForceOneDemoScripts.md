@@ -2,11 +2,21 @@
 
 **Purpose:** rehearsable, zero-improvisation scripts for the August clinic demonstration. Each script defines **Patient · Provider · Insurance · Reason for visit · Expected workflow · Expected system behavior · Expected outputs**. A script is **DONE** when it runs twice consecutively on a freshly seeded practice (CF-65 pack + demo dataset) with zero improvisation. Every rehearsal doubles as an M9-93 polish pass — file friction as you see it. · **Owner:** AgentMR9 (program) · rehearsal drivers: founder + agents · **Parent:** [MR9 table](<PracticeForceOneMR9Table.md>) M9-91.
 
+## Rehearsal protocol (setup is scripted too — zero improvisation includes the prep)
+
+1. **Seed the practice (idempotent, safe to re-run):**
+   `POST /api/admin/seed-demo-clinic-day` body `{"practiceId":"<demo practice>"}` → dictionaries + availability (`scheduleStepReady:true` in the response is the go signal).
+2. **Seed the cast:** same endpoint, body `{"practiceId":"<demo practice>","panel":true}` → Margaret Chen (established chart: HTN+T2DM, penicillin allergy, lisinopril+metformin, signed visit −90d with vitals, BCBS primary `BCB-4471-8802`) + Dr. Sarah Okafor + next Tuesday 10:00 follow-up (`panel.appointmentStart` in the response).
+3. **Accounts:** staff walk = the demo staff login; patient chapters = Margaret's portal account (create via the portal-users admin flow once, or run the check-in chapters from the kiosk/iPad wizard with a staff-issued code — matches DLPCF1 CF1-0).
+4. **Walk the seven steps** exactly as written in the script table below; the rehearsal driver reads the *"What the demonstrator does"* column aloud and does nothing else.
+5. **File every friction immediately** in M9-93 (screen · issue · severity) — a rehearsal that files nothing is a rehearsal that wasn't watching.
+6. **Record the run** in the ledger below (date, build, result, friction count). DONE = two consecutive clean runs on a freshly seeded practice.
+
 ## Rehearsal ledger
 
 | Script | Last run | Build | Result | Friction filed |
 |---|---|---|---|---|
-| #1 Established patient — full visit | — not yet run | — | — | — |
+| #1 Established patient — full visit | — awaiting first build with panel cargo | — | — | — |
 
 ---
 
