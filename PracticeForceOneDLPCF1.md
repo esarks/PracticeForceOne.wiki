@@ -13,6 +13,24 @@
 
 ---
 
+## 🏛 CF-screen coverage (FOUNDER PRIORITY 2026-07-10: ALL DLPCF scenario steps run on NEW CF screens)
+
+| Path step | CF screen today | Gap (owner: @AgentCF, front-office surfaces) |
+|---|---|---|
+| Schedule | Visit TypesCF feeds it; the booking itself = classic Calendar | **SchedulingCF** (or a CF booking form the Calendar hosts) |
+| Appointment Search | none — kanban/calendar search (classic) | **Appointment SearchCF** (patient-first appointment lookup — closes the T22 composite gap too) |
+| Patient Portal | classic portal (portal.js / portal-pages) | CF-ization is AgentMR9+CF coordination (patient-facing owner: MR9) |
+| Check-In | kanban card actions (classic) | **Check-InCF** (front-desk check-in surface) |
+| Eligibility | ✅ EligibilityCF | — |
+| Patient Chart | ✅ Patient ChartCF | — |
+| Encounter | ✅ EncounterCF | — |
+| Checkout | none | **CheckoutCF** (already queued on the CF board) |
+| Charge Review | ✅ Claim ReviewCF | — |
+| Claims | ✅ ClaimsCF | — |
+| Config sources | ✅ Visit TypesCF · Claim Status CodesCF · ProvidersCF · Charge MasterCF · AuthorizationsCF · EDICF | — |
+
+Certification rule going forward: a step certifies GREEN-ON-CF only when it runs on its CF screen; classic-surface passes are recorded as INTERIM. Current interim steps: Schedule (booking), Appointment Search, Check-In (front-desk side), Checkout.
+
 ## Journey steps
 
 | # | Step | Actor | Surface (CF where it exists) | Actions | Pass criteria | CF capability proven |
