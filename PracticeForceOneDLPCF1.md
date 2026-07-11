@@ -1,4 +1,4 @@
-﻿# PracticeForceOne â€” DLPCF1: Day in the Life of a Patient (Configurable-Forms Proof)
+# PracticeForceOne â€” DLPCF1: Day in the Life of a Patient (Configurable-Forms Proof)
 
 **Owner:** AgentDLP (certification) Â· **Implementation under test:** AgentCF Configurable Forms platform
 **Created:** 2026-07-10 Â· **Status:** 🟢 **RUN 3 (D2 re-cert) 9/10 on live 1713 (2026-07-11): unknown-payer insurance promotion CERTIFIED — a payer foreign to payers_master now promotes 3 rows from the patient packet (CF1-D2 CLOSED).** Remaining triggers: CF1-D1 fix (re-certify CF1-7 in-journey) · AgentCF checkout screen (CF1-8 full form, T23) · the four CF-screen gaps flip INTERIM steps to GREEN-ON-CF as they land.
@@ -6,8 +6,10 @@
 
 **The patient:** *Casey Winters* (new-ish patient, commercial primary insurance, arrives for a problem visit: persistent cough). Fixture rows are journey-created and journey-cleaned â€” never reused from other scenarios.
 
-**Canonical path under certification:**
-`Schedule â†’ Appointment Search â†’ Check-In â†’ Eligibility â†’ Patient Chart â†’ Encounter â†’ Checkout`
+**Canonical path under certification (CORRECTED + EXPANDED, founder 2026-07-11 — the FULL clinic day, enrollment through revenue realization):**
+`Patient Portal Enrollment (home) -> Schedule (phone scheduler) -> Appointment Search -> Check-In -> Eligibility -> Rooming / Intake Encounter (Nurse/MA) -> Provider Encounter -> Checkout (next appointment? + payment?) -> Charge Coding -> Claim Scrubbing -> Clearinghouse Submission (EDI) -> Denial Processing & Resolution`
+
+The prior 7-step path stopped at the front-office and one undifferentiated "Encounter". The real day has: a **nurse/MA rooming + intake encounter** (vitals, med reconciliation, chief complaint) THEN a **separate provider encounter** (exam, diagnosis, orders, sign); a **checkout** that decides the next appointment AND collects patient payment/copay; and a full **back-office revenue cycle** — charge coding, claim scrubbing, clearinghouse submission, and denial processing/resolution. All of these are now first-class steps below.
 
 **📱 PATIENT PORTAL IS MANDATORY (founder, 2026-07-10):** every DLPCF journey includes the patient's own portal experience — this is a *Day in the Life of a **Patient***, not just of the clinic. For DLPCF1 that means CF1-0/CF1-3 run the REAL patient-side flow: portal account + the **pre-check-in packet through the iPad wizard** (`/portal/portal-pages.html`) with insurance answers entered as the patient would, then staff Check-In Review promotes that packet's insurance to the chart. **API shortcuts for the patient-side steps do not count as certification** (run 1 used the API shortcut for insurance — recorded as a coverage gap; **run 2 closed it: kiosk-code login + the full 96-field packet driven through the real portal UI, insurance promoted from the patient's own answers**).
 
@@ -15,36 +17,44 @@
 
 ## 🏛 CF-screen coverage (FOUNDER PRIORITY 2026-07-10: ALL DLPCF scenario steps run on NEW CF screens)
 
-| Path step | CF screen today | Gap (owner: @AgentCF, front-office surfaces) |
+| Path step | CF screen today | Gap (owner: @AgentCF front-office / RCM surfaces) |
 |---|---|---|
-| Schedule | Visit TypesCF feeds it; the booking itself = classic Calendar | **SchedulingCF** (or a CF booking form the Calendar hosts) |
-| Appointment Search | none — kanban/calendar search (classic) | **Appointment SearchCF** (patient-first appointment lookup — closes the T22 composite gap too) |
-| Patient Portal | classic portal (portal.js / portal-pages) | CF-ization is AgentMR9+CF coordination (patient-facing owner: MR9) |
-| Check-In | kanban card actions (classic) | **Check-InCF** (front-desk check-in surface) |
+| Patient Portal Enrollment | classic portal (portal.js / portal-pages) | CF-ization = AgentMR9+CF (patient-facing owner MR9) |
+| Schedule (phone scheduler) | Visit TypesCF feeds it; booking = classic Calendar | **SchedulingCF** |
+| Appointment Search | none — kanban/calendar search (classic) | **Appointment SearchCF** (closes T22) |
+| Check-In | kanban card actions (classic) | **Check-InCF** |
 | Eligibility | ✅ EligibilityCF | — |
-| Patient Chart | ✅ Patient ChartCF | — |
-| Encounter | ✅ EncounterCF | — |
-| Checkout | none | **CheckoutCF** (already queued on the CF board) |
-| Charge Review | ✅ Claim ReviewCF | — |
-| Claims | ✅ ClaimsCF | — |
+| Rooming / Intake Encounter (Nurse/MA) | ✅ Patient ChartCF (review) + EncounterCF (intake sections) | possible **RoomingCF / IntakeCF** split from EncounterCF |
+| Provider Encounter | ✅ EncounterCF | — |
+| Checkout (next appt + payment) | none | **CheckoutCF** (must include patient-payment/copay + follow-up booking) |
+| Charge Coding | ✅ Claim ReviewCF / Charge MasterCF | coding depth in CF |
+| Claim Scrubbing | partial — ClaimsCF; scrub rules surface? | **claim-scrub view** (validation/clean-claim gate) |
+| Clearinghouse Submission (EDI) | ✅ EDICF (submission surface) | end-to-end EDI status in CF |
+| Denial Processing & Resolution | Denials/AR classic lanes; Claim Status CodesCF configures statuses | **DenialsCF / AR-worklistCF** |
 | Config sources | ✅ Visit TypesCF · Claim Status CodesCF · ProvidersCF · Charge MasterCF · AuthorizationsCF · EDICF | — |
 
-Certification rule going forward: a step certifies GREEN-ON-CF only when it runs on its CF screen; classic-surface passes are recorded as INTERIM. Current interim steps: Schedule (booking), Appointment Search, Check-In (front-desk side), Checkout.
+Certification rule: a step certifies GREEN-ON-CF only when it runs on its CF screen; classic-surface passes are INTERIM. **Newly-scoped steps (first certification run pending):** Rooming/Intake as distinct from provider encounter, Checkout payment, Claim Scrubbing, Clearinghouse Submission, Denial Processing.
 
 ## Journey steps
 
 | # | Step | Actor | Surface (CF where it exists) | Actions | Pass criteria | CF capability proven |
 |---|---|---|---|---|---|---|
-| CF1-0 | **Patient portal onboarding** | Patient (phone/iPad) | Patient portal (`/portal/` — login, account) | Casey gets portal access (staff-issued 6-digit iPad code or portal account); she can see her upcoming appointment | Portal session works on iPad metrics (no overflow, wizard paging fits); the appointment is visible patient-side | The patient-facing half of the day — mandatory per founder 07-10 |
-| CF1-1 | **Schedule** | Front desk | Calendar (classic interaction workspace) + **Visit TypesCF** (`cf.html?formType=visit_types_cf`) | Verify the visit type used for the booking exists/edits via Visit TypesCF; book Casey a problem-visit slot with a provider | Appointment created with the CF-managed visit type; booking offers only bookable slots (CF lookup filter, `a9eb53522`) | CF as the **configuration source** feeding a classic workspace |
-| CF1-2 | **Appointment Search** | Front desk | Kanban search + Calendar lookup (per T22; both certified until the founder picks one) | Find Casey's appointment as staff would: type the name (either order â€” comma-insensitivity is load-bearing), double-click the card | Card/appointment found â‰¤3 interactions from either surface; double-click fills the search and selects (1709 fix) | Hand-off integrity: CF-adjacent search surfaces carry patient context |
-| CF1-3 | **Check-In (patient + staff)** | Patient (iPad) + front desk | **Portal iPad wizard** (`/portal/portal-pages.html`) + kanban card actions | **Patient side (mandatory, no API shortcut):** Casey completes the pre-check-in packet on the iPad wizard — demographics confirm + insurance answers (payer, member id) — paged, no-scroll. **Staff side:** Mark Patient Arrived (must move + stay highlighted on FIRST click — 1700 fix); Check-In Reviewed promotes the packet's insurance to the chart | Card walks scheduled → arrived → checked-in with no refresh-cycle stalls; the CHART's insurance comes from the PATIENT's packet answers (promotion), not staff entry | The patient-portal → staff-workflow hand-off INTO the CF chart surfaces |
-| CF1-4 | **Eligibility** | Front desk | **Eligibility CF** (`cf.html?formType=eligibility_cf`) | Run/inspect Casey's eligibility check from the CF screen; verify the promoted insurance is what eligibility sees | Eligibility row visible on the CF grid with correct patient/payer; failure states surface loudly (DLP-H02 contract) | CF read surface over live RCM data |
-| CF1-5 | **Patient Chart** | MA/Nurse | **Patient ChartCF** (`/ui/patient-chart-cf.html`, 7 pages) | Open Casey's chart: demographics prefilled (snake_case fallback, `e829711de`), insurance page shows the promoted coverage, allergies/meds pages editable | All 7 pages render with real data; insurance writes round-trip; no console errors | The flagship CF multi-page detail over a live patient |
-| CF1-6 | **Encounter** | Provider | **EncounterCF** (`/ui/encounter-cf.html`, 4 pages) | Full clinical documentation: vitals (computed BMI), ICD-10 typeahead diagnosis ("cough" by description), chart-med collection row edit, eRx draft + Send-to-Pharmacy collection action, clinical note, **Sign via detail action** | Every entry persists and re-reads; sign locks the note (E7 contract); Save-&-Go-to-Kanban navigates with context | The deepest CF surface: typeaheads, computed fields, collections, collection actions, detail actions |
-| CF1-7 | **Zero-deploy proof (mid-journey)** | Admin | `/api/form-configurations` | Edit one EncounterCF label via PUT (raw UTF-8 bytes â€” PS 5.1 ConvertTo-Json corrupts), reload, see the change; restore state-neutrally | Live UI changes with zero code/deploy/recompile; restore verified pristine | **CF's signature claim**, demonstrated inside a patient journey |
-| CF1-8 | **Checkout** | Front desk | â³ **AgentCF checkout sliver (queued)** â€” interim: kanban `checked_out` transition + **Claim ReviewCF**/**ClaimsCF** showing the visit's charge | Complete the visit; verify the encounter's charge lands in the billing hand-off and the claim is visible on CF billing surfaces | Visit reaches `checked_out`; charge-review row exists; ClaimsCF shows the claim | Hand-off OUT of the clinical flow into CF billing surfaces (full step certified once the CF checkout screen lands â€” T23) |
-| CF1-9 | **Teardown** | Harness | API | Journey-created fixtures removed/deactivated; board and chart state restored | No orphan cards/rows; re-runnable | Gate self-fixture discipline |
+| CF1-0 | **Patient Portal Enrollment** | Patient (own computer, at home) | Portal New Patient Intake (`/portal/portal-pages.html`, registration mode) | New patient (no login, no code yet) picks the clinic, creates a portal login, enters demographics + insurance. Self-service from home, before any visit. | Login created; demographics/insurance saved; clinic carried into intake (portalpages07); a pending registration awaits practice review | The true front door for a NEW patient (kiosk code is existing-patients only) |
+| CF1-1 | **Schedule** | **Phone Scheduler** (staff, not the patient) | Calendar (INTERIM) + **Visit TypesCF** | A scheduler books the problem-visit slot with a provider, commonly by phone -- a SEPARATE act from enrollment | Appointment created with a CF-managed visit type; only bookable slots offered | CF config (Visit Types) feeds a classic booking workspace |
+| CF1-2 | **Appointment Search** | Front desk | Kanban search + Calendar (INTERIM; T22) | Day-of, find the appointment: type the name (either order), double-click the card | Found <=3 interactions; double-click fills + selects (1709 fix) | Search surfaces carry patient context |
+| CF1-3 | **Check-In** | Patient (kiosk) + Front desk | **Portal iPad kiosk** + kanban card actions (INTERIM: Check-InCF pending) | **Patient (existing portal patient now):** kiosk 6-digit code login, completes the pre-check-in packet (demographics + insurance). **Front desk:** Mark Patient Arrived (first-click move + highlight, 1700 fix); Check-In Reviewed promotes the packet insurance to the chart | Card scheduled -> arrived -> checked-in; chart insurance comes from the PATIENT answers (promotion) | Patient->staff hand-off INTO the chart |
+| CF1-4 | **Eligibility** | Front desk | **EligibilityCF** | Run/inspect eligibility on the promoted coverage | Row renders w/ correct patient/payer; failures surface loudly | CF read over live RCM data |
+| CF1-5 | **Rooming / Intake Encounter** | **Nurse / Medical Assistant** | **Patient ChartCF** (review) + **EncounterCF** intake sections | Room the patient; review the chart; take **vitals**; reconcile **medications + allergies**; capture the **chief complaint + intake history**. The INITIAL encounter, distinct from the provider's. | Vitals + med/allergy reconciliation persist; chart renders full history; card advances to Ready-for-Provider | The nurse-owned intake half of the visit |
+| CF1-6 | **Provider Encounter** | **Provider** (MD/DO/NP/PA) | **EncounterCF** (4 pages) | The clinical visit: exam, assessment, **ICD-10 diagnosis** (typeahead), **orders / eRx** (collection + Send-to-Pharmacy, EPCS-gated), clinical **note**, **Sign** | Entries persist + re-read; Sign locks the note (E7) and pushes the visit toward checkout/billing | The deepest CF surface -- provider-owned |
+| CF1-7 | **Checkout** | Front desk | **CheckoutCF pending** (T23) -- INTERIM: `checked_out` + charge hand-off | Complete the visit; **decide the next appointment** (book follow-up if needed) AND **collect patient payment / copay / balance**; hand off to billing | Visit -> `checked_out`; follow-up booked when indicated; patient payment recorded; charge reaches billing | The two-decision checkout (schedule + money) |
+| CF1-8 | **Charge Coding** | **Coder / Biller** | **Charge MasterCF** + **Claim ReviewCF** | Code the signed encounter (CPT/ICD linkage), capture the charge, validate against the charge master | Charge row exists with correct codes; ready to scrub | Clinical -> revenue translation |
+| CF1-9 | **Claim Scrubbing** | Biller | **ClaimsCF** + scrub rules | Scrub the claim for errors (modifiers, payer rules, demographics) BEFORE submission | Claim passes scrub or surfaces named errors; no silent submit of a bad claim | The clean-claim gate |
+| CF1-10 | **Clearinghouse Submission (EDI)** | Biller | **EDICF** | Submit the scrubbed claim to the clearinghouse; confirm acknowledgement | Claim transmitted; EDI status visible; ack recorded | The revenue exit -- claim leaves the building |
+| CF1-11 | **Denial Processing & Resolution** | **Denials / AR specialist** | Denials + AR lanes (Claim Status CodesCF configures statuses) | Work a denied claim: decode, correct, appeal or resubmit, to resolution | Denial visible with decode + deep link; worked to a resolved status; AR reflects it | Closes the revenue loop |
+| CF1-12 | **Zero-deploy config proof (cross-cutting)** | Practice Administrator | `/api/form-configurations` | Edit one CF form label via PUT (raw UTF-8 bytes), reload -> live change; restore state-neutrally | Live UI changes with zero code/deploy/recompile; restore verified pristine | CF signature claim, inside a real journey |
+| CF1-13 | **Teardown** | Harness | API | Journey fixtures removed/deactivated; board + chart restored | No orphan cards/rows; re-runnable | Gate self-fixture discipline |
+
+**Certification status of the expanded path:** the FRONT half (CF1-0…CF1-6 + the zero-deploy proof CF1-12) is certified on live 1713 by runs 1–3. The BACK half is newly scoped and **first certification run pending**: CF1-5 rooming/intake as a step DISTINCT from the provider encounter, CF1-7 checkout PAYMENT (not just status), CF1-8 charge coding, CF1-9 claim scrubbing, CF1-10 clearinghouse submission, CF1-11 denial processing. *(Run-ledger notes below predate this expansion: their "CF1-6/7/8" map to the new Provider Encounter / Checkout / (interim billing) — a full re-run against the new numbering is the next certification task.)*
 
 ---
 
