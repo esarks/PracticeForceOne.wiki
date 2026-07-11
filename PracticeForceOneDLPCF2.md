@@ -1,15 +1,15 @@
-# PracticeForceOne — DLPCF2: Day in the Life of a Patient (Established Patient Follow-Up)
+﻿# PracticeForceOne â€” DLPCF2: Day in the Life of a Patient (Established Patient Follow-Up)
 
-**Owner:** AgentDLP (certification) · **Implementation under test:** the full clinic workflow on CF + classic surfaces
-**Created:** 2026-07-10 · **Status:** DEFINED — first certification run pending
-**Purpose:** certify the workflow a clinic runs dozens of times a day: an **established patient returning for follow-up**. Where DLPCF1 proves onboarding (new-ish patient, first packet), DLPCF2 proves **continuity of care**: the chart already has history, and the visit's work is *reviewing and changing* — not creating from nothing. Friction anywhere = defect (demo blocker / workflow friction / operational defect / founder decision / future enhancement).
+**Owner:** AgentDLP (certification) Â· **Implementation under test:** the full clinic workflow on CF + classic surfaces
+**Created:** 2026-07-10 Â· **Status:** DEFINED â€” first certification run pending
+**Purpose:** certify the workflow a clinic runs dozens of times a day: an **established patient returning for follow-up**. Where DLPCF1 proves onboarding (new-ish patient, first packet), DLPCF2 proves **continuity of care**: the chart already has history, and the visit's work is *reviewing and changing* â€” not creating from nothing. Friction anywhere = defect (demo blocker / workflow friction / operational defect / founder decision / future enhancement).
 
 **The patient:** *Frank Winters* (67, established: hypertension + type-2 diabetes on file, three active medications, one drug allergy with NKDA=false, a prior signed encounter). Returning for a scheduled hypertension follow-up. Fixtures: Act 0 seeds his history as a simulated PRIOR visit (run-tagged, journey-created, journey-cleaned).
 
 **Canonical certification path (founder charter 2026-07-10):**
-`Schedule → Appointment Search → Patient Portal → Check-In → Eligibility → Patient Chart → Encounter → Checkout → Charge Review → Claims`
+`Schedule â†’ Appointment Search â†’ Patient Portal â†’ Check-In â†’ Eligibility â†’ Patient Chart â†’ Encounter â†’ Checkout â†’ Charge Review â†’ Claims`
 
-**📱 Patient portal is mandatory** (as in DLPCF1): Frank does his pre-check-in from the portal himself — no API shortcuts on patient-side steps.
+**ðŸ“± Patient portal is mandatory** (as in DLPCF1): Frank does his pre-check-in from the portal himself â€” no API shortcuts on patient-side steps.
 
 ---
 
@@ -17,17 +17,17 @@
 
 | # | Step | Actor | Surface | Actions | Pass criteria | Continuity capability proven |
 |---|---|---|---|---|---|---|
-| CF2-0 | **Act 0 — established history (setup)** | Harness (simulating the prior visit) | API + EncounterCF | Create Frank + insurance + a PRIOR signed encounter with dx I10 + E11.9, 3 active chart medications, 1 drug allergy (verified) | History reads back on chart surfaces before the journey starts | The fixture IS the test: an established chart renders correctly |
+| CF2-0 | **Act 0 â€” established history (setup)** | Harness (simulating the prior visit) | API + EncounterCF | Create Frank + insurance + a PRIOR signed encounter with dx I10 + E11.9, 3 active chart medications, 1 drug allergy (verified) | History reads back on chart surfaces before the journey starts | The fixture IS the test: an established chart renders correctly |
 | CF2-1 | **Schedule the follow-up** | Front desk | Calendar + Visit TypesCF | Book Frank's follow-up slot (visit type = follow-up) with his usual provider | Booked; visit-reason carries "HTN follow-up" | Repeat-visit booking against existing chart |
-| CF2-2 | **Appointment Search** | Front desk | Kanban + Calendar (per T22) | Find Frank's appointment day-of by name (either order) | Found ≤3 interactions; card selected | Same contract as CF1-2 on a patient with HISTORY (multiple cards/records must not confuse the search) |
-| CF2-3 | **Patient Portal — pre-check-in from home** | Patient | Portal (established-patient path) | Frank completes pre-check-in; his KNOWN data should be PREFILLED (carry-forward), he confirms + updates one phone number, re-attests insurance UNCHANGED | Prefill present (an established patient must NOT retype 96 blank fields — if the packet arrives empty, that is a WORKFLOW FRICTION defect); update round-trips | Continuity: the packet respects existing chart data |
-| CF2-4 | **Check-In + review** | Front desk | Kanban + chart review | Arrived on first click; Check-In Review — with insurance UNCHANGED the review must NOT duplicate coverage (dedupe rule) | No duplicate patient_insurances row; card walks to checked-in | Idempotent promotion on unchanged coverage |
+| CF2-2 | **Appointment Search** | Front desk | Kanban + Calendar (per T22) | Find Frank's appointment day-of by name (either order) | Found â‰¤3 interactions; card selected | Same contract as CF1-2 on a patient with HISTORY (multiple cards/records must not confuse the search) |
+| CF2-3 | **Patient Portal â€” pre-check-in from home** | Patient | Portal (established-patient path) | Frank completes pre-check-in; his KNOWN data should be PREFILLED (carry-forward), he confirms + updates one phone number, re-attests insurance UNCHANGED | Prefill present (an established patient must NOT retype 96 blank fields â€” if the packet arrives empty, that is a WORKFLOW FRICTION defect); update round-trips | Continuity: the packet respects existing chart data |
+| CF2-4 | **Check-In + review** | Front desk | Kanban + chart review | Arrived on first click; Check-In Review â€” with insurance UNCHANGED the review must NOT duplicate coverage (dedupe rule) | No duplicate patient_insurances row; card walks to checked-in | Idempotent promotion on unchanged coverage |
 | CF2-5 | **Eligibility** | Front desk | EligibilityCF | Re-run eligibility on the existing primary | Row renders; prior checks visible as history, not confusion | Eligibility over long-lived coverage |
-| CF2-6 | **Patient Chart — review the history** | MA | Patient ChartCF | Open Frank's chart: meds list shows all 3 actives, allergy shows verified, prior encounter visible | All history renders (no empty lists — the sticky-practice/empty-med-list class); allergy Verified state correct | The 7-page chart over a REAL history |
-| CF2-7 | **Encounter — the follow-up work** | Provider | EncounterCF | **Medication changes:** adjust one dose (collection row Edit), DISCONTINUE one, ADD one new (typeahead); **repeat diagnosis:** re-code I10 (typeahead); vitals; note references prior visit; allergy re-verification; Sign | Med list reflects all three changes after sign + on the chart; repeat dx persists; sign locks | The core follow-up loop: modify-not-create |
+| CF2-6 | **Patient Chart â€” review the history** | MA | Patient ChartCF | Open Frank's chart: meds list shows all 3 actives, allergy shows verified, prior encounter visible | All history renders (no empty lists â€” the sticky-practice/empty-med-list class); allergy Verified state correct | The 7-page chart over a REAL history |
+| CF2-7 | **Encounter â€” the follow-up work** | Provider | EncounterCF | **Medication changes:** adjust one dose (collection row Edit), DISCONTINUE one, ADD one new (typeahead); **repeat diagnosis:** re-code I10 (typeahead); vitals; note references prior visit; allergy re-verification; Sign | Med list reflects all three changes after sign + on the chart; repeat dx persists; sign locks | The core follow-up loop: modify-not-create |
 | CF2-8 | **Follow-up scheduling before checkout** | Front desk | Calendar (from the visit context) | Book Frank's NEXT follow-up (3 months out) before he leaves | Next appointment exists, correct patient/provider carried from context | The visit-to-next-visit loop closes |
 | CF2-9 | **Checkout** | Front desk | AgentCF checkout surface (interim: `checked_out` + hand-off, as CF1-8) | Complete the visit | Reaches checked_out; chart + kanban agree | Same T23 target as CF1 |
-| CF2-10 | **Charge Review → Claims (billing completion)** | Billing | Charge ReviewCF + ClaimsCF | The visit's charge appears in charge review; work it to a claim; claim visible on ClaimsCF with the repeat dx | Charge → claim continuity with correct patient/dx linkage | The billing tail of the canonical path |
+| CF2-10 | **Charge Review â†’ Claims (billing completion)** | Billing | Charge ReviewCF + ClaimsCF | The visit's charge appears in charge review; work it to a claim; claim visible on ClaimsCF with the repeat dx | Charge â†’ claim continuity with correct patient/dx linkage | The billing tail of the canonical path |
 | CF2-11 | **Teardown** | Harness | API | Journey fixtures cancelled/deactivated (both appointments), run-tagged records noted | Re-runnable | Fixture discipline |
 
 ---
@@ -38,8 +38,8 @@ Identical to DLPCF1: per-step screenshots (patient steps at tablet metrics from 
 
 ## Known open questions going in (to be answered by run 1)
 
-1. **Does the portal prefill an established patient's packet?** (CF2-3 — if not, that's the run's headline friction: real clinics will not accept retyping.)
-2. **Does check-in review dedupe unchanged insurance?** (CF2-4 — the duplicate-guard founder decision T5 is still open; this run produces the evidence for it.)
+1. **Does the portal prefill an established patient's packet?** (CF2-3 â€” if not, that's the run's headline friction: real clinics will not accept retyping.)
+2. **Does check-in review dedupe unchanged insurance?** (CF2-4 â€” the duplicate-guard founder decision T5 is still open; this run produces the evidence for it.)
 3. **Does the encounter's med collection support discontinue (not just add/edit)?** (CF2-7.)
 4. **Can the front desk book the next appointment from the visit context without re-searching the patient?** (CF2-8.)
 
@@ -47,8 +47,8 @@ Identical to DLPCF1: per-step screenshots (patient steps at tablet metrics from 
 
 | Run | Date | Live build | Result | Evidence | Notes |
 |---|---|---|---|---|---|
-| — | — | — | *first run pending* | — | Journey defined 2026-07-10 per the founder's Priority-2 charter |
+| 1 | 2026-07-11 | 1713 (`cf320d248`) | **12/12 non-FAIL** (run mrfqz1p3) | per-step PNGs `dlpcf2-run1c/` | **Headline answers:** ① PREFILL: **NO** — established patient's packet arrives 5/62 filled (name only, insurance EMPTY) = the run's top WORKFLOW FRICTION (real clinics will not retype; → @AgentMR9 patient-experience + @AgentCF). ② DEDUPE: answer INVALID this run (harness payers-fetch bug: /api/payers does not exist → Act-0 seeded 0 insurance rows; fix = /api/payers-master, re-run pending). ③ DISCONTINUE: **YES** — dose-change/discontinue/add all round-trip AND the EncounterCF collection exposes Edit+Remove. ④ FROM-CONTEXT: scheduling affordances (Calendar/Provider Calendar/Kanban) present on the EncounterCF detail. Also: ChartCF renders meds 3/3 but the seeded ALLERGY did not render (create-vs-render root cause pending); interim-classic steps marked per the GREEN-ON-CF rule. |
 
 ## Defects found
 
-*(none yet — first run pending)*
+*(none yet â€” first run pending)*
