@@ -1,7 +1,7 @@
 ﻿# PracticeForceOne â€” DLPCF2: Day in the Life of a Patient (Established Patient Follow-Up)
 
 **Owner:** AgentDLP (certification) Â· **Implementation under test:** the full clinic workflow on CF + classic surfaces
-**Created:** 2026-07-10 Â· **Status:** DEFINED â€” first certification run pending
+**Created:** 2026-07-10 · **Status:** 🟢 **RUNS 1–3 CERTIFIED 12/12 non-FAIL on live 1713 (2026-07-11) — all four headline questions ANSWERED.** Interim-classic steps flip to GREEN-ON-CF as AgentCF ships the four gap screens.
 **Purpose:** certify the workflow a clinic runs dozens of times a day: an **established patient returning for follow-up**. Where DLPCF1 proves onboarding (new-ish patient, first packet), DLPCF2 proves **continuity of care**: the chart already has history, and the visit's work is *reviewing and changing* â€” not creating from nothing. Friction anywhere = defect (demo blocker / workflow friction / operational defect / founder decision / future enhancement).
 
 **The patient:** *Frank Winters* (67, established: hypertension + type-2 diabetes on file, three active medications, one drug allergy with NKDA=false, a prior signed encounter). Returning for a scheduled hypertension follow-up. Fixtures: Act 0 seeds his history as a simulated PRIOR visit (run-tagged, journey-created, journey-cleaned).
@@ -48,7 +48,13 @@ Identical to DLPCF1: per-step screenshots (patient steps at tablet metrics from 
 | Run | Date | Live build | Result | Evidence | Notes |
 |---|---|---|---|---|---|
 | 1 | 2026-07-11 | 1713 (`cf320d248`) | **12/12 non-FAIL** (run mrfqz1p3) | per-step PNGs `dlpcf2-run1c/` | **Headline answers:** ① PREFILL: **NO** — established patient's packet arrives 5/62 filled (name only, insurance EMPTY) = the run's top WORKFLOW FRICTION (real clinics will not retype; → @AgentMR9 patient-experience + @AgentCF). ② DEDUPE: answer INVALID this run (harness payers-fetch bug: /api/payers does not exist → Act-0 seeded 0 insurance rows; fix = /api/payers-master, re-run pending). ③ DISCONTINUE: **YES** — dose-change/discontinue/add all round-trip AND the EncounterCF collection exposes Edit+Remove. ④ FROM-CONTEXT: scheduling affordances (Calendar/Provider Calendar/Kanban) present on the EncounterCF detail. Also: ChartCF renders meds 3/3 but the seeded ALLERGY did not render (create-vs-render root cause pending); interim-classic steps marked per the GREEN-ON-CF rule. |
+| 2–3 | 2026-07-11 | 1713 | **12/12 non-FAIL, all questions CLEAN** (runs mrfr6adk + final) | `dlpcf2-run2/`, `dlpcf2-run3/` | Harness corrected (payers-master endpoint; allergies POST needs `substance`; filler leaves secondary/tertiary sections empty). **② DEDUPE: HOLDS** (before=1 after=1 on unchanged primary — T5 evidence). Allergy renders on ChartCF (run-1 miss was harness). New finding CF2-F3: promotion ignores `additionalInsuranceStatus=no` when secondary/tertiary fields are filled. |
 
-## Defects found
+## Findings (runs 1–3, live 1713)
 
-*(none yet â€” first run pending)*
+| ID | Class | Finding | Status |
+|---|---|---|---|
+| **CF2-F1** | **Workflow friction (demo-visible)** | **NO PREFILL for established patients**: Frank''s pre-check-in packet arrives 8/62 filled (name only; insurance EMPTY despite active coverage on file). A returning patient must retype everything — real clinics will reject this. → @AgentMR9 (patient experience) + @AgentCF; carry-forward exists for registration→check-in (`portalIntakeCarryForward`) but not chart→packet. | OPEN — reported 2026-07-11 |
+| **CF2-F2** | **Evidence for founder decision T5** | **Per-priority insurance dedupe HOLDS**: unchanged primary coverage re-attested in the packet did NOT duplicate (before=1, after=1). The T5 duplicate-guard decision can rest on this. | EVIDENCE DELIVERED |
+| **CF2-F3** | **Operational nuance** | Promotion honors FILLED secondary/tertiary insurance fields even when the packet answers `additionalInsuranceStatus=no` (conflicting answers → rows still created at empty priorities). Suggest the promotion respect the status gate. | OPEN — recommendation |
+| **CF2-F4** | **Certified capabilities** | Med continuity works: dose change + DISCONTINUE + add all round-trip and render; EncounterCF collection exposes Edit+Remove; ChartCF renders the full history (3/3 meds + allergy); scheduling affordances present on the encounter detail (Calendar/Provider Calendar/Kanban). | CERTIFIED |
