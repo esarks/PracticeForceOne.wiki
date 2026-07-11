@@ -77,6 +77,15 @@ Everything on screen must read like a real medical practice — no placeholders,
 
 Per-screen review of every demo-path surface: loading states · success messages · error wording · empty states · button consistency · icons · alignment · typography · visual consistency · workflow smoothness. Method: each M9-91 rehearsal doubles as a polish pass — every friction observed gets a row here (screen · issue · severity · owner · fixed-in). UI surfaces are mostly AgentCF's (CF definitions make polish config-speed) + kanban/dashboard lanes; MR9 files and tracks, owners fix. Ledger opens at the first rehearsal.
 
+**Friction ledger (M9-93) — opened 2026-07-11 by the first think-like-the-patient walk (live 1715, static+DOM audit of Margaret's path):**
+
+| # | Screen | Friction ("what should this user do next?" test) | Severity | Owner | Status |
+|---|---|---|---|---|---|
+| F-1 | Portal home (index.html) | Page leads with ACCOUNT PLUMBING, not the visit: a technical "signed in with patient portal credentials... separate from PracticeForceOne" sentence, email-verification status line + Verify button, and "Checking insurance information..." all sit ABOVE the next-appointment/check-in action. Margaret's what-next answer should be first: "Your visit is Tuesday 10:00 — Start Check-In." | HIGH (demo-visible) | AgentMR9 | OPEN — fix queued (reorder hero: next appointment + primary CTA first; move credentials note to help; verification/insurance status below the fold) |
+| F-2 | Portal login (login.html) | Three entry paths on one page (Front Desk Code / Sign In / New Patient Intake) — order is right (code first) but the page never SAYS who each path is for; a first-time kiosk user must infer. One line of role copy per block ("Checking in for a visit? Use the code from the front desk.") | MED | AgentMR9 | OPEN |
+| F-3 | Check-in (check-in.html) | Clean: clear title, loading state, single Send action (+ DLP's any-page Send). No friction filed. | — | — | VALIDATED |
+
+
 ---
 
 ## §1 — Founder actions & decisions (the ⛔ queue — executable checklists exist for A-items)
