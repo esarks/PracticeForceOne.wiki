@@ -16,7 +16,7 @@ Updated 2026-07-11 · live build 1715
 | AS-3 | 2 Appt Search | Certify Appointment Search on CF -> GREEN-ON-CF | AS-1 | — | Open | P1 | Demo path |  |
 | PP-1 | 3 Portal/Check-In | New Patient Intake entry carries clinic into wizard | — | — | Done | P1 | Demo path | portalpages07 |
 | PP-2 | 3 Portal/Check-In | Portal wizard: header Send + visible submit errors | X-1 | — | In Progress | P0 | Demo path | portalpages08; deploy-blocked |
-| CI-2 | 3 Portal/Check-In | Certify Check-InCF | CI-1 | — | Open | P1 | Demo path |  |
+| CI-2 | 3 Portal/Check-In | Certify Check-InCF | CI-1 | — | In Progress | P1 | Demo path | Render-cert PASS on 1715; in-journey GREEN-ON-CF pending (CERT-3) |
 | CI-3 | 3 Portal/Check-In | Check-In review -> insurance promotion (unknown-payer fix) | — | EL-2 | Done | P0 | Demo path | CF1-D2 fixed + re-certified 1713 |
 | EL-2 | 4 Eligibility | Certify Eligibility over promoted coverage | EL-1,CI-3 | — | Done | P1 | Demo path |  |
 | PC-2 | 5 Chart/Rooming | Certify Rooming/Intake as a distinct nurse step | PC-1 | — | Done | P1 | Demo path | DLPCF1 run 4 |

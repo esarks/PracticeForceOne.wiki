@@ -14,14 +14,14 @@ Updated 2026-07-11 · live build 1715
 | S-1 | 1 Schedule | AppointmentsCF - appointment search + scheduling booking | X-4 | 31 tasks | Done | P1 | Demo path | Live in store 1715 |
 | S-3 | 1 Schedule | SchedulingCF booking depth (openings-driven slot pick) | S-1 | S-5 | Open | P1 | Demo path |  |
 | AS-1 | 2 Appt Search | Appointment SearchCF (patient-first lookup) | S-1 | AS-2, AS-3 | Done | P1 | Demo path | Via AppointmentsCF |
-| CI-1 | 3 Portal/Check-In | Check-InCF (front-desk check-in surface) | X-4 | 90 tasks | In Progress | P1 | Demo path | In sidebar; DLP cert pending |
+| CI-1 | 3 Portal/Check-In | Check-InCF (front-desk check-in surface) | X-4 | 90 tasks | In Progress | P1 | Demo path | RENDERS CLEAN on 1715 (Check In/In Progress/Completed/No Show/Eligibility); DLP render-cert PASS 07-11 |
 | EL-1 | 4 Eligibility | EligibilityCF surface | X-4 | EL-2 | Done | P1 | Demo path |  |
 | PC-1 | 5 Chart/Rooming | Patient ChartCF (7-page detail) | X-4 | 15 tasks | Done | P1 | Demo path |  |
 | PC-3 | 5 Chart/Rooming | RoomingCF/IntakeCF split (optional) | EN-1 | — | Open | P2 | Demo path |  |
 | EN-1 | 6 Encounter | EncounterCF (typeaheads/computed/collections/sign) | X-4 | 210 tasks | Done | P1 | Demo path |  |
 | EN-2 | 6 Encounter | CF1-D1 fix - carried-search row-click dead on EncounterCF | — | — | Open | P1 | Demo path | Blocks in-journey zero-deploy |
-| CO-1 | 7 Checkout | CheckoutCF surface | X-4 | CO-2, CO-3, CERT-3 | In Progress | P0 | Demo path | In sidebar; needs payment+booking |
-| CO-2 | 7 Checkout | CF1-F-PAY - patient copay/payment at checkout (no endpoint today) | CO-1 | CO-3 | Open | P0 | Demo path | payments=GET-only; manual-payments=claim-scoped/biller |
+| CO-1 | 7 Checkout | CheckoutCF surface | X-4 | CO-2, CO-3, CERT-3 | In Progress | P0 | Demo path | RENDERS CLEAN on 1715 w/ Complete Visit + Collect Payment (Amount/Method/Note); DLP render-cert PASS 07-11 |
+| CO-2 | 7 Checkout | CF1-F-PAY - patient copay/payment at checkout | CO-1 | CO-3 | In Progress | P0 | Demo path | CheckoutCF now EXPOSES a Collect Payment UI (Amount/Method) on 1715 - verify it posts end-to-end (was: no front-desk endpoint) |
 | CH-1 | 8 Charge/Coding | Charge ReviewCF + Charge MasterCF | X-4 | CH-2 | Done | P1 | Demo path |  |
 | CL-1 | 9 Claims/EDI | ClaimsCF surface | X-4 | 39 tasks | Done | P1 | Demo path |  |
 | CL-2 | 9 Claims/EDI | Claim scrub view (clean-claim gate surface) | CL-1 | — | Open | P2 | Demo path |  |
