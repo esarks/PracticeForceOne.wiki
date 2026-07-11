@@ -1,12 +1,12 @@
 # MasterSchedule — AgentDLP assignments
 
-**36 tasks** (demo-path 21 + parity 15). Generated from `MasterSchedule.xlsx` (single source of truth — do not hand-edit; ask AgentDLP to regenerate). The full cross-lane view + dependency chains live in the xlsx `MasterSchedule` tab; your Excel tab is `AgentDLP`.
+**41 tasks** (demo-path 26 + parity 15). Generated from `MasterSchedule.xlsx` (single source of truth — do not hand-edit; ask AgentDLP to regenerate). The full cross-lane view + dependency chains live in the xlsx `MasterSchedule` tab; your Excel tab is `AgentDLP`.
 
 > **Coordinator = AgentDLP.** Parity rows are assigned by domain code (heuristic) — if a row is not truly yours, flag AgentDLP to reassign. Dependency: **Depends On** = the task that must finish first (usually your domain's CF surface); **Blocks** = what waits on this. Root blocker for all deploys: X-1 (gcloud auth).
 
 Updated 2026-07-11 · live build 1715
 
-## August-Demo (Phase 1) — 21 tasks
+## August-Demo (Phase 1) — 26 tasks
 
 | ID | Area | Task | Depends On | Blocks | Status | Priority/Size | Source | Notes |
 |---|---|---|---|---|---|---|---|---|
@@ -25,11 +25,16 @@ Updated 2026-07-11 · live build 1715
 | CH-2 | 8 Charge/Coding | Certify Charge Coding (charge-review -> claim) | CH-1,EN-3 | CL-4 | Done | P1 | Demo path | DLPCF1 run 4 |
 | CL-4 | 9 Claims/EDI | Certify Scrubbing + Clearinghouse Submission | CL-1,CL-3,CH-2 | DN-2 | Done | P1 | Demo path | DLPCF1 run 4 |
 | DN-2 | 10 Denials | Certify Denial Processing & Resolution | CL-4 | — | Done | P1 | Demo path | DLPCF1 run 4 |
-| CERT-1 | Certification | DLPCF1 FULL 14-step runner + run | — | CERT-2, CERT-4 | Done | P0 | Demo path | 14/15 on 1715 |
+| CERT-1 | Certification | DLPCF1 FULL 14-step runner + run | — | CERT-2, CERT-4, CERT-7, CERT-8, CERT-9 | Done | P0 | Demo path | 14/15 on 1715 |
 | CERT-2 | Certification | DLPCF2 full runner (established-patient continuity) | CERT-1 | — | Open | P1 | Demo path |  |
 | CERT-3 | Certification | Certify AppointmentsCF/Check-InCF/CheckoutCF in-journey | S-1,CI-1,CO-1 | — | Open | P1 | Demo path |  |
 | CERT-4 | Certification | Illustrated per-step walkthroughs (screenshots -> docx) | CERT-1 | — | Open | P1 | Demo path |  |
 | CERT-5 | Certification | Re-certify on every demo-path build | — | — | In Progress | P1 | Demo path | Standing duty |
+| CERT-6 | Certification | DLPCF Certification Library (scenario index by population x insurance x workflow) | — | — | In Progress | P1 | Demo path | Library framework published; 10-scenario clinic cross-section |
+| CERT-7 | Certification | DLPCF3 Pediatric well-child (Medicaid, guardian) - runner + run | CERT-1 | CERT-10 | Open | P1 | Demo path | New population+payer+workflow; DEFINED |
+| CERT-8 | Certification | DLPCF4 Self-pay/uninsured (time-of-service payment) - runner + run | CERT-1 | CERT-10 | Open | P1 | Demo path | Money path without insurance |
+| CERT-9 | Certification | DLPCF5 Dual coverage (Medicare+secondary) + denial->appeal - runner + run | CERT-1 | CERT-10 | Open | P1 | Demo path | COB + denial depth |
+| CERT-10 | Certification | DLPCF6-10 (workers-comp/auth, telehealth, AWV, walk-in/no-show, complex visit) | CERT-7,CERT-8,CERT-9 | — | Open | P2 | Demo path | Full clinic-week coverage |
 | PR-6 | Production | SecurityFilter enforcement (T2c/T2d) | — | — | Parked | INFRA | Demo path | PARKED until after demo |
 
 ## Parity (post-demo) — 15 tasks
