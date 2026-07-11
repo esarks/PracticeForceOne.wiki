@@ -1,7 +1,14 @@
 # PracticeForceOne, eClinicalWorks, and Practice Fusion Comparison
 
+> **⚠️ Superseded for eCW screen-level detail (2026-07-11).** This three-way comparison
+> (2026-06-05) predates the eCW screen-grab assessment. For the current, screen-evidenced
+> eCW-vs-PFO view — 268 findings with per-row PFO implementation targets — see
+> [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>) and the
+> `PracticeForceOneECWMatrix*` inventory pages. This page remains the positioning
+> reference for the Practice Fusion axis.
+
 Review date: 2026-06-05
-Last updated: 2026-06-05
+Last updated: 2026-06-05 (content) · banner 2026-07-11
 
 ## Purpose
 

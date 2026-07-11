@@ -1,6 +1,15 @@
 # PracticeForceOne vs eClinicalWorks — Deep-Dive Capability Comparison
 
-**Last updated:** 2026-06-26
+> **⚠️ Superseded for screen-level detail (2026-07-11).** This page is the strategic
+> capability comparison, written 2026-06-26 from public documentation — **before** the
+> screen-grab assessment. The current, screen-evidenced view is
+> [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>) (268 findings, 100%-reviewed
+> corpus of 1,778 eCW screens, per-row PFO implementation targets) plus its 10
+> `PracticeForceOneECWMatrix*` screen/field inventory pages. Where this page and the
+> table disagree on eCW specifics, the table wins (it is evidence-traced to screenshots).
+> This page remains useful for market positioning and the executive framing.
+
+**Last updated:** 2026-06-26 (strategy content) · banner 2026-07-11
 **PFO baseline:** codebase-verified, MR6 released (build ~1953+), MR7 active; live build at authoring `1589/618fa3ec4`
 **Comparison subject:** eClinicalWorks (eCW) — ambulatory EHR + Practice Management + RCM + healow patient-engagement suite
 
