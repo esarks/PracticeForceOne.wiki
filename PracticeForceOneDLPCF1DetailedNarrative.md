@@ -6,23 +6,30 @@
 
 **The patient:** Casey Winters — new-ish patient, one commercial insurance, arriving for a problem visit (persistent cough).
 
-**The canonical path (with the mandatory patient-portal + billing-tail extensions):**
-`Schedule → Appointment Search → Patient Portal → Check-In → Eligibility → Patient Chart → Encounter → Checkout → Charge Review → Claims`
+**The canonical path (CORRECTED + EXPANDED, founder 2026-07-11 — the full clinic day, enrollment through revenue realization):**
+`Patient Portal Enrollment (home) → Schedule (phone scheduler) → Appointment Search → Check-In → Eligibility → Rooming / Intake Encounter (Nurse) → Provider Encounter → Checkout (next appt? + payment?) → Charge Coding → Claim Scrubbing → Clearinghouse Submission (EDI) → Denial Processing & Resolution`
+
+This corrects the earlier draft that stopped at one undifferentiated "Encounter": the real day has a **nurse/MA rooming + intake encounter** THEN a **separate provider encounter**; a **checkout** that both books the next appointment and collects patient payment; and the full **back-office revenue cycle** (coding → scrubbing → clearinghouse → denial resolution). See the [DLPCF1 ledger](<PracticeForceOneDLPCF1.md>) step table for the authoritative 14-step list; this narrative walks each with its role, screen, and fields.
 
 ---
 
 # Part 1 — The Roles
 
-A single clinic day touches five staff roles plus the patient. PracticeForceOne models "who does what" three ways at once: **RBAC permissions** (what screens/APIs a login may touch), **the sidebar** (what a role sees, gated by those permissions), and **the Kanban lanes** (how work arrives at a role and moves between them). The Kanban board is the shared operational spine — each lane is owned by a role, and a card moving from one lane to the next *is* the hand-off between roles.
+A single clinic day touches seven staff roles plus the patient (Patient · Scheduler · Front Desk · Nurse/MA · Provider · Billing/Coder · Denials-AR · Administrator). PracticeForceOne models "who does what" three ways at once: **RBAC permissions** (what screens/APIs a login may touch), **the sidebar** (what a role sees, gated by those permissions), and **the Kanban lanes** (how work arrives at a role and moves between them). The Kanban board is the shared operational spine — each lane is owned by a role, and a card moving from one lane to the next *is* the hand-off between roles.
 
 ### 1.1 Patient (Casey)
 - **Responsible for:** her own pre-visit work — confirming identity, entering demographics and insurance, acknowledging consents, before she arrives or from the waiting-room iPad.
-- **System access:** the **Patient Portal only** (`/portal/*`). No clinic-side login, no chart, no Kanban. Reaches the portal either with her own account or a **staff-issued 6-digit kiosk code** scoped to one appointment.
+- **System access:** the **Patient Portal only** (`/portal/*`). No clinic-side login, no chart, no Kanban. **Enrollment (brand-new patient):** New Patient Intake from her own computer at home — she has no login yet, so no kiosk code is possible (the code is an *existing-patient* check-in tool). **Check-in (once enrolled):** a **staff-issued 6-digit kiosk code** scoped to one appointment.
 - **How the system is configured for her:** the portal check-in packet is a configurable questionnaire (`DYNAMIC_FORMS_CONFIGURATION`); her answers land in `portal-staff/check-in-submissions` for staff review, never directly onto the chart — a staff attestation gate stands between patient input and the medical record.
-- **Kanban:** none. Her actions *produce* cards in staff lanes (a submitted packet surfaces as a review item on the front-desk board).
+- **Kanban:** none. Her actions *produce* cards in staff lanes (a new-patient registration surfaces in `review_registration`; a submitted check-in packet raises a review chip).
 
-### 1.2 Front Desk (registration / check-in / scheduling)
-- **Responsible for:** scheduling, finding the patient day-of, issuing the iPad code, marking arrival, reviewing the submitted packet, promoting insurance to the chart, and — at the end — checkout.
+### 1.1a Scheduler (phone booking — a distinct act from enrollment)
+- **Responsible for:** booking the appointment for the patient, commonly by phone, after the patient has enrolled from home. Enrollment and scheduling are **separate acts by different actors** — the patient self-enrolls; the scheduler books.
+- **System access:** Calendar, Patients, Visit TypesCF. Permission family: `appointments.*`, `patients.view`.
+- **Kanban lanes:** feeds `patient_scheduled` (the appointments the front desk works day-of); may work `patient_needs_schedule` for appointment requests.
+
+### 1.2 Front Desk (check-in / arrival / checkout)
+- **Responsible for:** finding the patient day-of, issuing the iPad code, marking arrival, reviewing the submitted packet, promoting insurance to the chart, and — at the end — **checkout (booking the next appointment AND collecting patient payment/copay)**.
 - **System access:** Calendar, Kanban, Patients, EligibilityCF, the portal-staff endpoints, Visit TypesCF. Permission family: `appointments.*`, `patients.view`, `portal.*`, `eligibility.view`.
 - **Kanban lanes owned (front-desk view):** `review_registration` · `patient_needs_schedule` · `patient_scheduled` · `needs_pre_check_in` · `patient_arrived` · `insurance_exception` · `patient_balance` · `blocked_review`.
 - **How work arrives:** appointments for the selected business date populate `patient_scheduled`; a submitted portal packet raises a review chip; marking arrival advances the card to `patient_arrived`, which is the clinical team's cue.
@@ -39,11 +46,17 @@ A single clinic day touches five staff roles plus the patient. PracticeForceOne 
 - **Kanban lanes owned (provider view):** `ready_for_provider` · `visit_in_progress`.
 - **How work arrives:** "Mark Ready for Provider" surfaces the card in `ready_for_provider`; starting the encounter moves it to `visit_in_progress`; **Sign** closes clinical work and pushes the visit toward billing (`checked_out` → charge review).
 
-### 1.5 Billing / Coder
-- **Responsible for:** turning the signed encounter's charges into a clean claim — charge review, coding validation, claim submission.
-- **System access:** Charge ReviewCF (Claim ReviewCF), ClaimsCF, EDICF. Permission family: `claims.*`, `charge_review.*`.
-- **Kanban lanes owned (billing view):** `ready_for_coding` · `clinical_follow_up` (RCM-owned tasks) · the denial/AR lanes downstream.
-- **How work arrives:** signing an encounter creates the charge-review hand-off; the charge appears in `ready_for_coding`; working it produces a claim visible on ClaimsCF.
+### 1.5 Billing / Coder (charge coding → scrubbing → clearinghouse)
+- **Responsible for:** the front of the revenue cycle — **code** the signed encounter (CPT/ICD linkage, validate against the charge master), **scrub** the claim (modifiers, payer rules, demographics — the clean-claim gate), and **submit** it to the **clearinghouse** via EDI.
+- **System access:** Charge MasterCF, Claim ReviewCF, ClaimsCF, EDICF. Permission family: `claims.*`, `charge_review.*`.
+- **Kanban lanes owned (billing view):** `ready_for_coding` · `ready_to_claim` · `claim_needs_scrub` · `ready_to_submit` · `payer_response`.
+- **How work arrives:** signing an encounter creates the charge-review hand-off; the charge appears in `ready_for_coding`; it moves through scrub to `ready_to_submit`; submission sends it and it awaits `payer_response`.
+
+### 1.5a Denials / AR Specialist (resolution — closing the revenue loop)
+- **Responsible for:** working returned/denied claims to resolution — decode the denial reason, correct, appeal or resubmit; work aged receivables until the money is collected or written off.
+- **System access:** Denials worklist, AR follow-up, ClaimsCF; Claim Status CodesCF **configures** the practice's denial/status vocabulary. Permission family: `claims.*`, `denials.*`.
+- **Kanban lanes owned (denial/AR view):** `payer_response` · `denial_appeal` · `ar_follow_up`.
+- **How work arrives:** a denied/underpaid claim surfaces in `payer_response`/`denial_appeal` with the decode + a deep link to the exact denial item; resolution updates AR.
 
 ### 1.6 Practice Administrator (configuration, not in the visit loop)
 - **Responsible for:** the definitions the day runs on — visit types, claim status codes, providers, charge master, payers, and the CF form configurations themselves.
@@ -51,7 +64,7 @@ A single clinic day touches five staff roles plus the patient. PracticeForceOne 
 - **Kanban:** none in the visit loop — the admin configures the surfaces the other roles operate. **This is the zero-deploy power** (Part 3, step 7): the admin can relabel or repage a live CF form with no deploy.
 
 **Role-to-lane hand-off chain (the spine of the demo):**
-`Patient (portal) → Front Desk (scheduled → arrived → checked-in) → MA (rooming → ready for provider) → Provider (in progress → signed) → Billing (coding → claim)`
+`Patient (enroll from home) → Scheduler (books) → Front Desk (arrived → checked-in) → Nurse/MA (rooming → ready for provider) → Provider (in progress → signed) → Front Desk (checkout: next appt + payment) → Billing (coding → scrub → clearinghouse) → Denials/AR (resolution)`
 
 ---
 
@@ -68,124 +81,117 @@ A single clinic day touches five staff roles plus the patient. PracticeForceOne 
 
 Each step: a header, then **Role**, **Screen**, **Forms & fields completed**, **What the system does**, and **Certification note**.
 
-## Step 0 — Patient Portal Onboarding
-**Role:** Patient (Casey), or Front Desk issuing the code.
-**Screen:** `/portal/login.html` (Front Desk Code panel).
+Each step: a header, then **Role**, **Screen**, **Forms & fields completed**, **What the system does**, and **Certification note**.
+
+## Step 0 — Patient Portal Enrollment (from home)
+**Role:** Patient (brand-new, on her own computer). **Screen:** Portal New Patient Intake (`/portal/portal-pages.html`, registration mode — reached from the login page's "New Patient Intake" gateway).
 **Forms & fields completed:**
-- **Front Desk (in Kanban, on Casey's scheduled/arrived card):** clicks **Get portal code** / **Create 6-Digit iPad Code** → the system returns a 6-digit code (`POST /api/portal-staff/check-in-code` with `{practiceId, appointmentId}`).
-- **Patient (portal login, "Front Desk Code" form):**
-  - **Six Digit Code** — the code from the front desk.
-  - **Patient Birthdate** — a date field with a **required mm/dd/yyyy text entry** in front of the native picker (⚠ operator note: fill the visible mm/dd/yyyy box, not just the calendar — defect CF1-D3 covers the autofill edge here).
-  - Button: **Continue**.
-**What the system does:** `POST /api/portal/auth/kiosk-login {code, dateOfBirth, appointmentId}` establishes a scoped portal session and routes Casey straight to her check-in packet.
-**Certification note:** PASS on 1713 — kiosk code → login → packet reached on the first click.
+- **Clinic** — select the practice (required; carried into the wizard, portalpages07 fix).
+- **Create your account:** email, password, confirm password.
+- **About you:** legal name, date of birth, address, phone, marital status, language, gender identity, race, ethnicity.
+- **Your insurance:** payer, member ID, group number, subscriber (name/DOB/relationship).
+- (Appointment request is optional here — booking is usually the scheduler's job, Step 1.)
+**What the system does:** creates the portal login and a **pending registration** the practice reviews before medical-record access opens; no chart yet.
+**Certification note:** the gateway + clinic-carry is verified on live; full enrollment→review is a back-half certification target.
 
 ## Step 1 — Schedule
-**Role:** Front Desk. **Screen:** Calendar (`practice-ehr-calendar.html`) — **INTERIM** (SchedulingCF pending @AgentCF); Visit TypesCF supplies the visit-type vocabulary.
-**Forms & fields completed (New Appointment form):**
-- **Patient** — typeahead (`appointmentPatientSearch`); pick Casey.
-- **Provider** — the rendering/booking provider.
-- **Start / End** — the slot (date + time).
-- **Visit Type** — from Visit TypesCF (e.g. "Problem Visit"); the picker offers only bookable slot types.
-- **Visit Reason** — free text ("Persistent cough").
-**What the system does:** `POST /api/appointments` creates the appointment `status=scheduled`; it appears on the Kanban `patient_scheduled` lane for the business date.
-**Certification note:** PASS (INTERIM) — booking succeeds; Visit TypesCF confirmed feeding it (11 configured types).
+**Role:** Phone Scheduler (staff — NOT the patient). **Screen:** Calendar — **INTERIM** (SchedulingCF pending); Visit TypesCF supplies the visit-type vocabulary.
+**Forms & fields completed (New Appointment):** Patient (typeahead), Provider, Start/End slot, **Visit Type** (from Visit TypesCF), Visit Reason.
+**What the system does:** `POST /api/appointments` → `status=scheduled`; the card appears in Kanban `patient_scheduled` for the business date.
+**Certification note:** PASS (INTERIM); Visit TypesCF confirmed feeding it.
 
 ## Step 2 — Appointment Search
-**Role:** Front Desk. **Screen:** Kanban search (`#kanbanSearch`) — **INTERIM** (Appointment SearchCF pending); Calendar lookup is the alternate.
-**Forms & fields completed:**
-- **Search box** — type the patient name in **either order** ("Winters Casey" or "Casey Winters"); matching is comma-insensitive.
-- **Double-click the card** — fills the search with the canonical "Last, First" and selects the card (the 1709 fix).
-**What the system does:** filters the board to Casey's card and carries her patient context forward to the EHR pages.
-**Certification note:** PASS (INTERIM) — found + selected ≤3 interactions from either name order.
+**Role:** Front Desk. **Screen:** Kanban search — **INTERIM** (Appointment SearchCF pending); Calendar lookup is the alternate.
+**Forms & fields completed:** type the patient name (either order, comma-insensitive); double-click the card to fill + select.
+**What the system does:** filters the board to the patient and carries context forward.
+**Certification note:** PASS (INTERIM) — ≤3 interactions.
 
-## Step 3 — Check-In (patient packet + staff review)
-**Role:** Patient (packet), then Front Desk (arrival + review). **Screen:** Portal check-in (`/portal/check-in.html`) then Kanban card actions — **INTERIM** (Check-InCF pending).
-**Forms & fields completed — PATIENT SIDE (the check-in packet, `#portalCheckInForm`, a configurable questionnaire):**
-- **Demographics:** legal name, date of birth, address (line 1/2, city, state, ZIP), preferred phone, email, marital status, preferred language, gender identity, race, ethnicity.
-- **Insurance (primary, and secondary/tertiary if applicable):** **Payer/Insurance company**, **Member ID**, **Group Number**, subscriber name, subscriber DOB, relationship to subscriber; "additional insurance?" status.
-- **Medical:** allergies, current medications (name/dose/frequency), medical + surgical + family history, pharmacy preference.
-- **Screenings & consents:** depression/suicide/fall-risk/etc. screenings; consent to treat, release of information, HIPAA acknowledgement, assignment of benefits, telehealth consent (checkboxes).
-- Button: **Send Check-In**.
-**Forms & fields completed — STAFF SIDE (Kanban, Casey's card):**
-- **Patient Arrived** (card action) — moves the card to `patient_arrived` on the first click, highlight retained (1700 fix).
-- **Check-In Reviewed** (packet review) — attests the submitted packet.
-**What the system does:** the packet lands in `portal-staff/check-in-submissions`; **Check-In Reviewed promotes the patient's insurance answers to the chart** (`patient_insurances`, encrypted), resolving/creating the payer as needed (the payer_type fix, D2, makes unknown payers promote cleanly); the appointment advances to checked-in and the card moves to `ready_for_intake`.
-**Certification note:** PASS on 1713 — Casey filled 96 fields herself; review promoted 3 insurance rows from HER answers (not staff entry).
+## Step 3 — Check-In (patient kiosk + staff review)
+**Role:** Patient (now an existing portal patient), then Front Desk. **Screen:** Portal kiosk check-in + Kanban card actions — **INTERIM** (Check-InCF pending).
+**Forms & fields completed — PATIENT:** kiosk 6-digit code + birthdate to log in; then the check-in packet — demographics confirm, **insurance (payer / member ID / group / subscriber)**, allergies, medications, history, screenings, consents (checkboxes); **Send Check-In**.
+**Forms & fields completed — FRONT DESK:** **Patient Arrived** (card action, first-click move + highlight); **Check-In Reviewed** (attest the packet).
+**What the system does:** the packet lands in the review queue; **Check-In Reviewed promotes the patient's insurance answers to the chart** (encrypted; unknown payers promote cleanly via the D2 fix); card → `ready_for_intake`.
+**Certification note:** PASS on 1713 — patient filled 96 fields; review promoted 3 insurance rows from HER answers.
 
 ## Step 4 — Eligibility
-**Role:** Front Desk. **Screen:** **EligibilityCF** (`cf.html?formType=eligibility_cf`).
+**Role:** Front Desk. **Screen:** **EligibilityCF**.
+**Forms & fields completed:** find the patient; run/inspect the eligibility check on the **promoted primary insurance** (service type, coverage active, copay, deductible remaining).
+**What the system does:** `POST /api/eligibility/check`; the row renders tied to the patient + promoted payer; failures surface loudly.
+**Certification note:** PASS on 1713.
+
+## Step 5 — Rooming / Intake Encounter (the nurse's initial encounter)
+**Role:** Nurse / Medical Assistant. **Screen:** **Patient ChartCF** (review) + **EncounterCF** intake sections.
 **Forms & fields completed:**
-- **Search** — find Casey on the CF grid.
-- Inspect / run the eligibility check on the **promoted primary insurance** (service type, coverage active, copay, deductible remaining).
-**What the system does:** `POST /api/eligibility/check` records the result; the row renders on the EligibilityCF grid tied to Casey + the promoted payer. Failure states (inactive coverage) surface loudly rather than silently passing.
-**Certification note:** PASS on 1713 — the check reflects the exact insurance the patient's packet produced.
+- **Room the patient** — "Send to Room" (card → `ready_to_encounter`); optional room number.
+- **Review the chart** (ChartCF): demographics, promoted insurance, existing meds/allergies.
+- **Vitals:** heart rate, systolic/diastolic BP, temperature, respiratory rate, O2 sat, weight, height (BMI computes).
+- **Reconcile medications + allergies:** confirm/add/mark verified.
+- **Chief complaint + intake history:** the reason for today's visit and the intake questions.
+- **Mark Ready for Provider** (card → `ready_for_provider`).
+**What the system does:** the intake data persists on the encounter; the visit is now teed up for the provider — a distinct hand-off, nurse → provider.
+**Certification note:** vitals/chart render certified on 1713; rooming-as-a-distinct-step is a back-half re-run target.
 
-## Step 5 — Patient Chart
-**Role:** Medical Assistant. **Screen:** **Patient ChartCF** (`/ui/patient-chart-cf.html`, 7 pages).
-**Forms & fields completed / reviewed:**
-- **Search** → open Casey's chart.
-- **Demographics page** — prefilled from her packet (name, DOB, contact).
-- **Insurance page** — shows the promoted coverage.
-- **Allergies / Medications pages** — reconcile (editable); mark Verified.
-**What the system does:** renders the 7-page detail over the live patient record; edits round-trip through the CF bindings.
-**Certification note:** PASS on 1713 — chart opens with real patient data across the pages.
+## Step 6 — Provider Encounter
+**Role:** Provider (MD/DO/NP/PA). **Screen:** **EncounterCF** (4 pages).
+**Forms & fields completed:** review the nurse's intake; **ICD-10 diagnosis** (typeahead — "cough" → R05.9); **orders / eRx** (medication collection — add via typeahead, Edit, Remove/discontinue; **Send to Pharmacy**, EPCS-gated); **clinical note** (S/O/A/P); **Sign Encounter** (detail action, confirm — locks the note, E7 immutable) or **Save & Go to Kanban**.
+**What the system does:** entries persist and re-read; **Sign** locks the note and transitions the visit toward `checked_out`, creating the charge-review hand-off.
+**Certification note:** PASS on 1713 — dx/note/sign all certified.
 
-## Step 6 — Encounter
-**Role:** Provider. **Screen:** **EncounterCF** (`/ui/encounter-cf.html`, 4 pages).
+## Step 7 — Checkout (next appointment + payment)
+**Role:** Front Desk. **Screen:** **CheckoutCF pending** (@AgentCF, T23) — **INTERIM:** `checked_out` transition + charge hand-off.
 **Forms & fields completed:**
-- **Vitals page:** heart rate, systolic/diastolic BP, temperature, respiratory rate, O2 sat, weight, height (BMI computes).
-- **Diagnoses:** ICD-10 **typeahead** — type "cough" by description, pick R05.9; code + description auto-fill; order.
-- **Medications (collection):** add via typeahead; **Edit** an existing row (dose/frequency); **Remove/discontinue**; eRx draft + **Send to Pharmacy** (collection action; EPCS gate enforced for controlled substances).
-- **Clinical Note:** Subjective / Objective / Assessment / Plan.
-- **Detail action: Sign Encounter** (confirm) — locks the note (immutable, E7 contract); or **Save & Go to Kanban**.
-**What the system does:** every entry persists and re-reads on the CF surface; **Sign** locks the note and transitions the visit toward `checked_out`, creating the charge-review hand-off.
-**Certification note:** PASS on 1713 — vitals/note/diagnosis rendered; Sign detail action drove the encounter to checked_out.
+- **Next appointment?** — if the provider ordered follow-up, book it now (carrying the patient from context — no re-search).
+- **Payment?** — collect the patient's **copay / balance / today's payment** (amount, method); post it to the account.
+- Complete the visit (status → `checked_out`).
+**What the system does:** the visit closes clinically; any follow-up appointment is created; the patient payment is recorded; the charge moves to billing.
+**Certification note:** INTERIM — `checked_out` + charge hand-off PASS; the **payment collection + follow-up-from-context are the newly-scoped parts**, certified when CheckoutCF lands.
 
-## Step 7 — Zero-Deploy Configuration Proof (mid-journey)
-**Role:** Practice Administrator. **Screen:** `/api/form-configurations` (admin) + EncounterCF to observe.
-**Forms & fields completed:**
-- **PUT the EncounterCF definition** with one field's label changed (raw UTF-8 bytes — PS 5.1 `ConvertTo-Json` corrupts the payload).
-- Reload EncounterCF → the new label shows on the **live** form.
-- **PUT the original definition** back → state-neutral restore.
-**What the system does:** the live UI changes with **zero code, zero deploy, zero recompile** — CF's signature claim, demonstrated inside a real patient journey.
-**Certification note:** capability PROVEN standalone; the *in-journey* check is currently blocked by defect **CF1-D1** (after a carried search, EncounterCF's filtered row-click is silently dead — filed to @AgentCF). Re-certifies the moment D1 ships.
+## Step 8 — Charge Coding
+**Role:** Coder / Biller. **Screen:** **Charge MasterCF** + **Claim ReviewCF**.
+**Forms & fields completed:** code the signed encounter (CPT + ICD linkage); validate against the charge master; capture the charge.
+**What the system does:** the encounter's charge appears in `ready_for_coding`; coding produces a claim-ready charge.
+**Certification note:** Claim ReviewCF renders on 1713; coding depth is a back-half target.
 
-## Step 8 — Checkout
-**Role:** Front Desk. **Screen:** **CheckoutCF pending** (@AgentCF, T23) — **INTERIM:** kanban `checked_out` transition + Claim ReviewCF / ClaimsCF showing the visit's charge.
-**Forms & fields completed (interim):**
-- Complete the visit (status → `checked_out`); confirm the encounter's charge reached the billing hand-off.
-**What the system does:** the visit reaches `checked_out`; a charge-review row exists for the encounter; the card leaves the clinical lanes for billing.
-**Certification note:** PASS (INTERIM) — charge-review hand-off row FOUND; full step certifies when CheckoutCF lands.
+## Step 9 — Claim Scrubbing
+**Role:** Biller. **Screen:** **ClaimsCF** + scrub rules.
+**Forms & fields completed:** run the claim through scrub (missing modifiers, payer-specific rules, demographic mismatches); fix flagged errors.
+**What the system does:** the claim passes the **clean-claim gate** or surfaces named errors — no silent submission of a bad claim.
+**Certification note:** newly scoped — first certification run pending.
 
-## Step 9 — Charge Review
-**Role:** Billing. **Screen:** **Claim ReviewCF** (`cf.html?formType=claim_review_cf`).
-**Forms & fields completed:** open the encounter's charge; validate codes/amounts; advance it to a claim.
-**What the system does:** the signed encounter's charge appears in `ready_for_coding`; working it produces a claim.
-**Certification note:** renders on 1713; claim-conversion depth is a subsequent-run target.
+## Step 10 — Clearinghouse Submission (EDI)
+**Role:** Biller. **Screen:** **EDICF**.
+**Forms & fields completed:** submit the scrubbed claim to the clearinghouse; confirm the acknowledgement.
+**What the system does:** the claim transmits; EDI status + acknowledgement are recorded; the claim awaits payer response.
+**Certification note:** EDICF renders on 1713; end-to-end submission is a back-half target.
 
-## Step 10 — Claims
-**Role:** Billing. **Screen:** **ClaimsCF** (`cf.html?formType=claims_cf`).
-**Forms & fields completed:** confirm the claim exists with the correct patient + diagnosis linkage; (submission via EDICF is the downstream step).
-**What the system does:** the claim is visible on the ClaimsCF grid, closing the clinical-to-revenue loop.
-**Certification note:** ClaimsCF renders on 1713; end-to-end claim linkage is a subsequent-run target.
+## Step 11 — Denial Processing & Resolution
+**Role:** Denials / AR Specialist. **Screen:** Denials worklist + AR follow-up (Claim Status CodesCF configures the statuses).
+**Forms & fields completed:** open a denied/underpaid claim; **decode** the denial (CARC/RARC); correct; **appeal or resubmit**; drive it to a resolved status; work the AR balance.
+**What the system does:** the denial surfaces with its decode + a deep link; resolution updates the claim status and AR — the revenue loop closes (paid or written off).
+**Certification note:** newly scoped — first certification run pending; the denials/AR lanes exist on the classic board today.
 
----
+## Step 12 — Zero-Deploy Configuration Proof (cross-cutting)
+**Role:** Practice Administrator. **Screen:** `/api/form-configurations` (admin) + any CF screen to observe.
+**Forms & fields completed:** PUT a CF definition with one label changed (raw UTF-8 bytes — PS 5.1 `ConvertTo-Json` corrupts); reload → the live form shows the new label; PUT the original back → state-neutral restore.
+**What the system does:** the live UI changes with **zero code, zero deploy, zero recompile**.
+**Certification note:** capability PROVEN standalone; the *in-journey* check is blocked by defect **CF1-D1** (carried-search row-click, @AgentCF) — re-certifies when D1 ships.
 
 # Part 4 — Operator quick-reference (the demo cheat-sheet)
 
 | Step | Role | Screen | The one thing they do |
 |---|---|---|---|
-| 0 | Front Desk → Patient | Kanban → Portal | Issue 6-digit code; patient logs in with code + DOB |
-| 1 | Front Desk | Calendar (INTERIM) | Book the slot with a Visit Type |
+| 0 | Patient (home) | Portal New Patient Intake | Pick clinic, create login, enter demographics + insurance |
+| 1 | Phone Scheduler | Calendar (INTERIM) | Book the slot with a Visit Type |
 | 2 | Front Desk | Kanban search (INTERIM) | Type the name (either order), double-click the card |
-| 3 | Patient → Front Desk | Portal packet → Kanban | Patient fills packet; staff: Arrived → Check-In Reviewed (promotes insurance) |
+| 3 | Patient (kiosk) + Front Desk | Portal kiosk -> Kanban | Patient: code login + packet; staff: Arrived -> Check-In Reviewed (promotes insurance) |
 | 4 | Front Desk | EligibilityCF | Run eligibility on the promoted coverage |
-| 5 | MA | Patient ChartCF | Review chart, reconcile allergies/meds |
-| 6 | Provider | EncounterCF | Vitals, ICD-10 dx, meds, note, **Sign** |
-| 7 | Administrator | form-configurations | Relabel a live form, no deploy (zero-deploy proof) |
-| 8 | Front Desk | CheckoutCF (INTERIM) | Complete visit → checked_out |
-| 9 | Billing | Claim ReviewCF | Work the charge to a claim |
-| 10 | Billing | ClaimsCF | Confirm the claim |
+| 5 | Nurse / MA | ChartCF + EncounterCF | Room, vitals, reconcile meds/allergies, chief complaint -> Ready for Provider |
+| 6 | Provider | EncounterCF | ICD-10 dx, orders/eRx, note, **Sign** |
+| 7 | Front Desk | CheckoutCF (INTERIM) | Book next appointment + collect payment/copay -> checked_out |
+| 8 | Coder/Biller | Charge MasterCF + Claim ReviewCF | Code the encounter, capture the charge |
+| 9 | Biller | ClaimsCF | Scrub the claim (clean-claim gate) |
+| 10 | Biller | EDICF | Submit to the clearinghouse |
+| 11 | Denials/AR | Denials + AR lanes | Decode + resolve any denial; work the AR balance |
+| 12 | Administrator | form-configurations | Relabel a live form, no deploy (zero-deploy proof) |
 
-**Interim steps (classic surface pending its CF screen):** 1 Schedule · 2 Appointment Search · 3 Check-In (staff side) · 8 Checkout. **Open demo-visible defects:** CF1-D1 (EncounterCF carried-search row-click, @AgentCF) · CF1-D3 (portal date-picker autofill, @AgentMR9). All certification status lives in the [DLPCF1 ledger](<PracticeForceOneDLPCF1.md>).
+**Interim steps (classic surface pending its CF screen):** 1 Schedule · 2 Appointment Search · 3 Check-In (staff side) · 7 Checkout. **Newly-scoped (first cert run pending):** 5 Rooming distinct from 6 Provider · 7 Checkout PAYMENT · 9 Scrubbing · 10 Clearinghouse · 11 Denials. **Open demo-visible defects:** CF1-D1 (EncounterCF carried-search row-click, @AgentCF) · CF1-D3 (portal date-picker autofill, @AgentMR9). All certification status lives in the [DLPCF1 ledger](<PracticeForceOneDLPCF1.md>).
