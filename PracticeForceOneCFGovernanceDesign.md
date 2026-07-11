@@ -52,6 +52,14 @@ Definition metadata additions (backward-compatible optional keys): `owner` (lane
 ### G-7 · Contract evolution discipline
 The runtime starts enforcing `contract: pfo-cf-v1` (reject unknown contracts loudly instead of best-effort rendering). Contract changes get the JAC-generator treatment: additive within v1; breaking changes = `pfo-cf-v2` with an explicit runtime migration window and a G-5-style report of which stored configs need migration. One `if` today buys the entire future migration story.
 
+## 3b. MR10 folds (accepted 2026-07-11 — the Architecture Upgrade Program's item-1 deltas, single design maintained here)
+
+| MR10 delta | Folded into | Disposition |
+|---|---|---|
+| Formal **JSON Schema** for pfo-cf-v1 | **G-7** | ACCEPTED — the contract gets a machine-checkable schema artifact (validation backstop + docs + future editor tooling). The server's hand-rolled validation remains authoritative; the schema must never be the only gate. |
+| **DB-level one-active-default constraint** (partial unique index on `form_type WHERE status='active'`) | **G-4** | ACCEPTED — turns the single-active invariant from route logic into structure; closes the race window two concurrent set-defaults could exploit. Small migration, G2 phase. |
+| **Clinical approver step** (second person approves clinical-domain forms before activation) | **G-4 / D-4** | ACCEPTED AS AN OPTION — folded into decision D-4, which becomes: for clinical-domain forms, founder picks staged rollout, approver step, or both. Machinery (pending-approval state) only builds if picked. |
+
 ## 4. Founder decisions requested (not before August; listed now so they can settle)
 
 | # | Decision | Options | MR8 recommendation |
@@ -59,7 +67,7 @@ The runtime starts enforcing `contract: pfo-cf-v1` (reject unknown contracts lou
 | D-1 | Config tenancy model (G-2) | ① stay global · ② org-scoped + global defaults · ③ per-practice + org + global | **③** — matches the practice→org→global shape of every other PFO surface; ② is an acceptable first step |
 | D-2 | Who may edit the GLOBAL tier | founder-only · any PFO admin role | founder-only until a steward role exists |
 | D-3 | Version retention | forever (recommended — rows are KB-scale) · N versions | forever |
-| D-4 | Staged rollout (G-4) required for clinical-domain forms? | required · optional | required for `clinical`, optional elsewhere |
+| D-4 | Clinical-domain form activation safety (G-4, expanded by the MR10 fold) | ① staged rollout · ② approver step · ③ both · ④ neither | **③ both** for `clinical`; neither mandatory elsewhere |
 
 ## 5. Phasing (implementation strictly post-demo)
 
