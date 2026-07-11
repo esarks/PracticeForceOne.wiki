@@ -16,7 +16,7 @@
 
 | Script | Last run | Build | Result | Friction filed |
 |---|---|---|---|---|
-| #1 Established patient — full visit | — awaiting first build with panel cargo | — | — | — |
+| #1 Established patient — full visit | setup VERIFIED on live 1715 (seed+panel green, Margaret booked Tue 10:00) — first human walk pending | 1715 | setup ✅ | — |
 
 ---
 

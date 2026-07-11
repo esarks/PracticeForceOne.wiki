@@ -13,7 +13,8 @@
 | State | Items |
 |---|---|
 | ✅ **LIVE + PROVEN** | **M9-12** RBAC fail-safe (1693) · **M9-13** portal-MFA reset (1693) · **M9-14** headers sliver (1711) · **M9-44 tripwire** (1713 — `dbHeal.idleTxnHeals:0` verified on /api/monitoring; reclaim-on-heartbeat WITHDRAWN after gate red, deeper pool defects filed to MR8) · **CF-65 demo seed** (1713 — live gate run PASS: 6 visit types, 8 statuses, 7/7 providers w/ availability, **scheduleStepReady=True**, idempotent) |
-| 🔨 **ACTIVE** | **PortalCF**: definition SHIPPED (rode 1714) · server halves `90c210aaf` + chart-first check-in prefill layer `pktprefill01` (CF2-F1 fix, classic surface) riding next build · host awaits AgentCF runtime seam · then M9-92 demo dataset |
+| ✅ **LIVE + PROVEN on 1715** | **PortalCF packet prefill** (portal gate 15/15: chart-first prefill + flat→primaryInsurance normalization = the CF2-F1 fix) · **M9-92 demo panel** (admin gate 11/11: Margaret Chen live `0e695fc0…`, next visit 2026-07-14 10:00, Dr. Okafor in the 8/8 availability pool) · Script #1 + #2 drafted w/ scripted rehearsal protocol — **Script #1 is rehearsable on production NOW** |
+| 🔨 **ACTIVE** | Script #1 rehearsal walk + M9-93 friction filing · Script #3 draft · portal-cf host (awaits AgentCF runtime seam) |
 | ⛔ **Waiting on founder (demo-relevant)** | **M9-7** Calendar Provider typeahead (IS the Schedule step) · **M9-31 residual**: PITR flip + restore drill (✅ daily backups ENABLED by AgentMR8 on 1714; ✅ **M9-4 alerting DONE** — uptime check + email policy live) · clearinghouse signature (M9-80) |
 | ⏸ **Below the line** | All feature rows per the 07-10 directives; M9-23 repo surgery PARKED |
 
