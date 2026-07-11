@@ -11,9 +11,9 @@ Updated 2026-07-11 · live build 1715
 | ID | Area | Task | Depends On | Blocks | Status | Priority/Size | Source | Notes |
 |---|---|---|---|---|---|---|---|---|
 | S-4 | 1 Schedule | M9-7 Calendar Provider typeahead (the Schedule step) | X-1 | — | Blocked | P1 | Demo path | Founder-gated |
-| PP-3 | 3 Portal/Check-In | CF1-D3 portal date-picker autofill fix | — | — | Open | P2 | Demo path |  |
+| PP-3 | 3 Portal/Check-In | CF1-D3 portal date-picker autofill fix | — | — | **LIVE on 1717** | P2 | Demo path | fixed + deployed; DLP re-cert requested |
 | PP-4 | 3 Portal/Check-In | Portal-CF host (patient-facing -> Configurable Forms) | X-4 | 18 tasks | Open | P1 | Demo path | Awaits CF portal-auth seam |
-| PP-5 | 3 Portal/Check-In | CF2-F1 established-patient packet PREFILL | — | — | In Progress | P1 | Demo path | MR9 prefill layer; DLP re-cert pending |
+| PP-5 | 3 Portal/Check-In | CF2-F1 established-patient packet PREFILL | — | — | **LIVE on 1717** (pending DLP re-cert) | P1 | Demo path | prefill live+gate-proven (portal 15/15); panel v2 casts also live |
 
 ## Parity (post-demo) — 18 tasks
 
