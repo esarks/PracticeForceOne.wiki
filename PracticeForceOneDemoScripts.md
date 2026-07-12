@@ -16,7 +16,7 @@
 
 | Script | Last run | Build | Result | Friction filed |
 |---|---|---|---|---|
-| #1 Established patient — full visit | **RUN 2 (partial, headless) 2026-07-12 ~15:30Z on live 1731-1733** — F-5 config fix applied+verified (schedule/checkout render the cast: before/after sent to founder); **carry-chain walked LIVE: PASS** (appointment open → context set → ChartCF auto-focus); F-11 filed (list date-range shows UAT noise). Remaining for a full Run 2: check-in re-capture, portal chapters, human walk. | 1733 | F-5 ✅ / carry ✅ / F-11 filed | F-11 |
+| #1 Established patient — full visit | **RUN 2 (partial, headless) 2026-07-12 ~15:30Z on live 1731-1733** — F-5 config fix applied+verified (schedule/checkout render the cast: before/after sent to founder); **carry-chain walked LIVE: PASS** (appointment open → context set → ChartCF auto-focus); F-11 filed (list date-range shows UAT noise). Check-in re-captured ✅ (today-only list, full names — all THREE F-5 surfaces visually verified). Remaining: portal chapters, human walk. | 1734 | F-5 ✅×3 / carry ✅ / F-11 filed | F-11 |
 | #1 Established patient — full visit | **REHEARSAL RUN 1 (headless screens, AgentMR9)** 2026-07-12 — 8/8 step screens captured on live 1726; 4 friction filed (F-4 cf-host jargon header HIGH, F-5 schedule lands on list not slots HIGH, F-6 empty contact columns MED, F-7 practice-context pin MED). Human walk still pending. Review CLOSED 07-12: all 8 screens assessed — F-5 visually confirmed on check-in surface too (steps 1/3/7 nameless rows, one config-fix pattern); portal login screen validates F-2 as shipped; harness note: headless capture has no portal session, so Run 2 needs a portal-login capture mode for patient-side steps. | 1726 | screens ✅ (staff 8 + patient-side 4 via new portal-session capture mode; F-1 home validated live with a real session) / friction: F-4, F-5(×3), F-8 open · F-6/F-7 closed | F-4..F-8 |
 
 ---
@@ -55,6 +55,16 @@
 | 5 | **Patient Chart** | Open Margaret's chart | Problem list (HTN, T2DM), allergy (penicillin — list, never a bland "none"), meds, vitals history, prior visits — all coherent | A chart that reads like a real 63-year-old's record |
 | 6 | **Provider Encounter** | Dr. Okafor: vitals (BP 132/84, HR 72) → review meds → renew metformin (eRx, non-controlled) → diagnoses I10 + E11.9 → SOAP note → **sign** | Vitals validate; eRx transmits (simulated network); ICD-10 codes attach; signing locks the note and drops a charge-review row | Signed, immutable note; charge in the review queue |
 | 7 | **Checkout** | Collect the $30 copay; schedule the next 3-month follow-up; charge review → claim | Copay posts against today's visit (⚠ M9-90 checkout verification pending); follow-up books from the same availability; claim generates and scrubs clean | Receipt/posted payment; future appointment; claim in Ready-to-Submit (seeded status dictionary) |
+
+**Narration beats (demo storytelling, founder priority 5 — what the demonstrator SAYS at each step):**
+1. **Schedule:** "This is Tuesday morning at the front desk. Margaret Chen is due for her blood-pressure recheck — here she is at ten o'clock with Dr. Okafor." *(the story is the patient, never the software)*
+2. **Search:** "Any patient, from anywhere — type a name and the whole visit follows you." *(demonstrate the carry: open her appointment, everything after this knows who Margaret is)*
+3. **Check-In:** "Margaret's here. One click — and watch the board move. No refresh, no retyping; the iPad in the lobby feeds the same board."
+4. **Eligibility:** "Before she sits down, we know her Blue Cross is active and her copay is thirty dollars. The desk never guesses."
+5. **Chart:** "Notice we didn't search for her again — the chart opened already looking at Margaret. Problems, allergies — penicillin, not 'none recorded' — meds, last visit's vitals."
+6. **Encounter:** "Dr. Okafor charts vitals, renews the metformin, codes the visit, signs. The moment she signs, the note locks and billing already has the charge."
+7. **Checkout:** "Thirty dollars collected, her next follow-up booked from the same calendar, and the claim is queued — the visit paid for itself before Margaret reached the parking lot."
+*(Epilogue below — the cockpit shows the day happening.)*
 
 **Epilogue (30 seconds):** the dashboard — today's visit, the new claim, and the collected copay visible in the cockpit's Act/Watch bands. *"And that is a complete visit — scheduled, seen, documented, coded, billed — with the practice's own statuses and the day board updating live."*
 
