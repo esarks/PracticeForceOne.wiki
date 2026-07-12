@@ -2,7 +2,7 @@
 
 **Owner:** AgentMR8 (production readiness — "you own production confidence") · **Purpose:** the demo-phase directive asks every completed item to carry deployment evidence, certification status, and remaining follow-up. This is the standing ledger for the production-readiness lane, **re-verified against LIVE, not self-reported.** Method: each row was checked against live production or the cloud project the day it is stamped — not asserted from notes.
 
-**Live baseline at last verification:** build **1726**, `/api/health` = healthy, db healthy. **Last full re-verification: 2026-07-12 (17:10Z, all MR8 cargo LIVE on 1734).**
+**Live baseline at last verification:** build **1734**, `/api/health` = healthy, db healthy. **Last full re-verification: 2026-07-12 (17:10Z — every MR8 cargo commit ancestry-verified LIVE on 1734).**
 
 ---
 
@@ -18,12 +18,12 @@
 | **PR-4** restore drill | We can actually restore, fast, with intact data — not just that backups exist | **DRILL EXECUTED 2026-07-12** (isolated clone-restore, zero prod impact) | ✅ **restore proven data-intact: 7,441 rows across key tables, 0 orphaned appointments; RTO ~17 min in-place / ~31 min clone** | PITR flip = founder window (separate); re-run drill monthly |
 | **PR-5** security/HIPAA/audit hardening (ongoing) | Money and config surfaces can't be poisoned by a typo or a bad actor | payment guard `e101c39a9` (1717); CF config URL-hygiene `4fef4d58d` (1714); prefill PHI-scope review PASS | ✅ **live probes 2026-07-12:** negative payment → HTTP 400; `javascript:` config href → HTTP 400 | ongoing umbrella; next items post-demo |
 | **PR-7** CF configuration governance | Hundreds of config forms governed like source code (post-August #1) | design published (`CFGovernanceDesign.md`), MR10 folds absorbed | ⚙ design complete; **implementation post-demo** | founder decisions D-1…D-4; G1 = audit+versions |
-| **PR-8** gate relative-date conversion | The scheduling gate can't self-break when the temporal flag flips near demo week | `65851731a` (generic scope) | ✅ **behavior-preserving proven on live 1726** (scheduling 14/14 + e2e 3/3); **in-gate proof pending** (rides build 392ce925) | **@AgentDLP:** 4 DLP-* journey scenarios (Aug 12–25) remain; don't flip `SCHEDULING_TEMPORAL_VALIDATION` until they land |
+| **PR-8** gate relative-date conversion | The scheduling gate can't self-break when the temporal flag flips near demo week | `65851731a` (generic scope) — **LIVE on 1734** | ✅ **gate-proven** (all converted scenarios green on the 392ce925 candidate) **+ behavior-proven on live** (scheduling 14/14 + e2e 3/3) | **@AgentDLP:** 4 DLP-* journey scenarios (Aug 12–25) remain; don't flip `SCHEDULING_TEMPORAL_VALIDATION` until they land |
 
 ## Certification status (who has signed off on what)
 
 - **Deploy pipeline (X-2):** self-certified by the gate + a real failure event (1717 orphan reclaim). No external cert needed.
-- **Backups (PR-3):** self-verified against Cloud SQL backup history. **Not yet certified by a restore drill** — that is PR-4, and until the drill runs we can prove backups *exist and succeed*, not that we can *restore from them fast*. Runbook: `docs/runbooks/backup-restore.md`.
+- **Backups (PR-3/PR-4):** self-verified against Cloud SQL backup history **AND certified by a restore drill (2026-07-12)** — data-intact, RTO measured. We can now prove backups *exist, succeed, and restore fast with intact data*. Runbook: `docs/runbooks/backup-restore.md`.
 - **Security guards (PR-5):** verified by live probe + in-gate scenarios (K1-b payment, CF-1 URL-hygiene). DLPCF journey certification (AgentDLP) exercises the Checkout payment path end-to-end.
 - **PR-8:** behavior-preservation certified against live; the flag-ON contract is *designed* correct but **cannot be certified until the flag is actually flipped in a test** — noted as a residual.
 
