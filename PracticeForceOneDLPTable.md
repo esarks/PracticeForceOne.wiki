@@ -7,7 +7,7 @@
 
 ---
 
-## 🟢 Current state (2026-07-12 — heavy founder testing session; SCHEDULING platform shipped; a fleet-wide DEPLOY BLOCKER surfaced)
+## 🟢 Current state (2026-07-12 — SCHEDULING platform + kanban→CF wiring shipped; fleet DEPLOY BLOCKER surfaced AND resolved → build 1731 live; charter shifted to END-TO-END workflow certification)
 
 **Shipped LIVE this session (founder-reported fixes + scheduling platform):**
 - **Portal "Send" errors findable** — 1719 (offsetParent bug blinded submit-validation to hidden pages; now routes to the field + on-page reason). Certified.
@@ -18,13 +18,16 @@
 - **EncounterCF pharmacy dropdown fixed LIVE** (config patch, no deploy): labelFormat `{name}`→`{storeName} — {city}` (endpoint returns storeName, not name → had shown the UID).
 - **Claim blocker fixed (data):** post-restage patients had NO insurance → "send claim" failed the "active insurance with payer" check. Seeded active insurance for the practice's appointment patients.
 
-**Committed but NOT live (blocked by the deploy jam):** kanban future-checkin vanish fix (checked_in encounter had no lane → a future-dated check-in disappeared) + room-number-loss fix (saveRoomNumber PUT to the encounter id instead of the appointment). Commit 09f561a75.
+**NOW LIVE on build 1731 (deploy pipeline unblocked; gate 218/218):**
+- **Kanban → EncounterCF navigation** — cards with an encounter open EncounterCF for THAT encounter (cf-runtime `?recordId=` deep-link + `?practiceId=` pin; was legacy practice-ehr-encounter.html). DLP-certified via injection (opened the specific encounter detail + pinned practice). Commits a48cc074f (+ deep-link cfr012). Founder ask: "wire the cf forms into the kanban navigation."
+- **Kanban future-checkin vanish fix** (checked_in encounter had no lane → a future-dated check-in disappeared) + **room-number-loss fix** (saveRoomNumber PUT the encounter id instead of the appointment). Commit 09f561a75.
+- **Portal acknowledgement copy** "check the box **below**" (was "above"; banner renders above the fields). Commit ae90004e8.
 
-**⛔ FLEET-WIDE DEPLOY BLOCKER (surfaced 07-12, this is why other agents' work — DenialsCF/PayersCF/PatientsCF/MR9 rehearsal — isn't live):**
-1. **The founder's RESTAGE strips the shared staging DB's patient insurance.** The deploy GATE validates claims against staging patients → 11 characterization scenarios fail ("active insurance with payer required") → **no build promotes.** Durable fix = wire patient-insurance seeding into the restage (right now every restage re-breaks the gate). Filed as ST-1/ST-2.
-2. **OneDrive corrupts the git tree mid-deploy** — cloud-deploy aborts on "tree is DIRTY" even when `git status` is clean, because OneDrive re-touches files during the check. Recommended founder action: pause OneDrive sync on `ArchitectsCompanion` during deploys. Until resolved, holding shared-file edits (cf-runtime.js) to avoid clobber during the corruption window.
+**Deploying (rides next promotion):** kanban **duplicate "Open Encounter"** fix on Ready-for-Provider (3+ buttons: dedupeActions now dedupes by normalized visible label; case-insensitive add-guard; label casing consistency). Commit 2bdc103be.
 
-**Next when the pipeline clears:** deploy the room/vanish fixes, confirm the gate green, build the **AvailabilityCF weekly-grid editor** (create templates + provider availability → feeds SchedulingCF slots), + the stale-practice auto-heal (restage changes practice IDs → stale session practiceId 403s every write).
+**✅ DEPLOY BLOCKER RESOLVED (was blocking the whole fleet 07-12):** the gate's insurance failures cleared once I seeded patient insurance + the restage settled; the sole remaining gate failure was **CF-15 (PatientsCF "registered patient missing from roster")**, fixed in HEAD by AgentCF (`e6caeba9e`, read-by-id). The deploy *race* was a combination of OneDrive tree corruption (founder paused OneDrive), multi-agent shared-tree churn, and expired gcloud auth (founder re-authed). Build **1731** promoted the whole fleet's work at once (my fixes + DenialsCF/PayersCF/PatientsCF). **Durable follow-up ST-1:** wire patient-insurance seeding into the restage so it doesn't re-break the gate every restage.
+
+**Charter now = END-TO-END WORKFLOW CERTIFICATION + production-readiness authority** (founder phase-shift + primary success metric 07-12: a PFO-naive provider completes an entire visit schedule→checkout with no workflow break / confusing transition / unfinished feature). Hunting six lenses: edge cases · broken navigation · hidden validation failures · inconsistent terminology · missing audit · workflow dead ends. **Next:** (1) **Check-InCF navigation** — reachable only from the sidebar (dup'd as "Check-In Desk"), not wired into schedule→check-in; (2) **complete the kanban→CF wiring** (appointment/check-in/charge lanes still hit legacy pages → the board is a CF/legacy MIX = a consistency defect); (3) full naive-provider walk of the path. AvailabilityCF weekly-grid editor + stale-practice auto-heal remain below the certification line.
 
 ---
 
