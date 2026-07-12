@@ -10,6 +10,9 @@
 ## 🟢 Current state (2026-07-12 — SCHEDULING platform + kanban→CF wiring shipped; fleet DEPLOY BLOCKER surfaced AND resolved → build 1731 live; charter shifted to END-TO-END workflow certification)
 
 **Shipped LIVE this session (founder-reported fixes + scheduling platform):**
+- **Kanban → Check-InCF wiring — LIVE 1734** (`0940a1b67`, answers founder "how is check-inCF navigated to?"): the front-desk check-in lanes (`patient_scheduled` / `needs_pre_check_in` / `patient_arrived`) open **Check-InCF pinned to THIS appointment** via `checkInCfHref()` (mirrors `encounterCfHref`) — card `contextHref` + visible **"Open Check-In →"** action. Inline one-tap autopilot untouched; only the "full context" nav moved off legacy `practice-ehr-calendar.html` onto the CF surface. **Verified:** served kanban.js `checkInCfHref`×2, `checkin_cf_default` config active w/ correct shape, today's appt present in the CF's list endpoint, deep-link mechanism identical to the browser-certified EncounterCF path. (Browser cert blocked by a local Node→127.0.0.1 CDP env issue — env, not product.)
+- **Kanban → EncounterCF** (deep-link `?recordId=`/`?practiceId=`) — 1731, browser-certified via injection (opened the specific encounter + pinned practice).
+- **Duplicate "Open Encounter" dedup** on Ready-for-Provider — 1733 (served `label|` normalized-dedup confirmed).
 - **Portal "Send" errors findable** — 1719 (offsetParent bug blinded submit-validation to hidden pages; now routes to the field + on-page reason). Certified.
 - **Kanban "Insurance verified" green chip** — 1720 (fetch /api/eligibility, latest per patient). Certified (CERT-C).
 - **Send a stranded no-pharmacy eRx draft from the board** (pick pharmacy + send; works on SIGNED encounters — /transmit is prescription-scoped) — 1721. Certified (CERT-A/B).
