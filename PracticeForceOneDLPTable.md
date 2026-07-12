@@ -7,6 +7,27 @@
 
 ---
 
+## 🟢 Current state (2026-07-12 — heavy founder testing session; SCHEDULING platform shipped; a fleet-wide DEPLOY BLOCKER surfaced)
+
+**Shipped LIVE this session (founder-reported fixes + scheduling platform):**
+- **Portal "Send" errors findable** — 1719 (offsetParent bug blinded submit-validation to hidden pages; now routes to the field + on-page reason). Certified.
+- **Kanban "Insurance verified" green chip** — 1720 (fetch /api/eligibility, latest per patient). Certified (CERT-C).
+- **Send a stranded no-pharmacy eRx draft from the board** (pick pharmacy + send; works on SIGNED encounters — /transmit is prescription-scoped) — 1721. Certified (CERT-A/B).
+- **SchedulingCF** (renamed from AppointmentsCF, 1722) with a **native two-step slot picker** — month calendar (open-slot counts/day via /api/appointments/openings) → click day → day slot cards + 15/30/45/60 duration → click fills start/end → Book. **1725, certified end-to-end.** New `slotgrid` cf-runtime field type (cfr011) + FormConfigurationsRoutes whitelist. Replicated the founder's two reference grids.
+- **ResourceCF** (rooms/equipment blocks) + **AvailabilityCF** (templates browse) — 1726.
+- **EncounterCF pharmacy dropdown fixed LIVE** (config patch, no deploy): labelFormat `{name}`→`{storeName} — {city}` (endpoint returns storeName, not name → had shown the UID).
+- **Claim blocker fixed (data):** post-restage patients had NO insurance → "send claim" failed the "active insurance with payer" check. Seeded active insurance for the practice's appointment patients.
+
+**Committed but NOT live (blocked by the deploy jam):** kanban future-checkin vanish fix (checked_in encounter had no lane → a future-dated check-in disappeared) + room-number-loss fix (saveRoomNumber PUT to the encounter id instead of the appointment). Commit 09f561a75.
+
+**⛔ FLEET-WIDE DEPLOY BLOCKER (surfaced 07-12, this is why other agents' work — DenialsCF/PayersCF/PatientsCF/MR9 rehearsal — isn't live):**
+1. **The founder's RESTAGE strips the shared staging DB's patient insurance.** The deploy GATE validates claims against staging patients → 11 characterization scenarios fail ("active insurance with payer required") → **no build promotes.** Durable fix = wire patient-insurance seeding into the restage (right now every restage re-breaks the gate). Filed as ST-1/ST-2.
+2. **OneDrive corrupts the git tree mid-deploy** — cloud-deploy aborts on "tree is DIRTY" even when `git status` is clean, because OneDrive re-touches files during the check. Recommended founder action: pause OneDrive sync on `ArchitectsCompanion` during deploys. Until resolved, holding shared-file edits (cf-runtime.js) to avoid clobber during the corruption window.
+
+**Next when the pipeline clears:** deploy the room/vanish fixes, confirm the gate green, build the **AvailabilityCF weekly-grid editor** (create templates + provider availability → feeds SchedulingCF slots), + the stale-practice auto-heal (restage changes practice IDs → stale session practiceId 403s every write).
+
+---
+
 ## 🟢 Current state (2026-07-10 EOD — DLPCF1 run 1 EXECUTED: 8/9 GREEN on live 1711; one demo-visible defect filed; run 2 = portal chapters)
 
 - **T24/DLPCF1 run 1 (today):** a complete patient day (Casey Winters) certified through the CF surfaces on live 1711 — 8/9 steps green, evidence per step. The zero-deploy claim proven standalone. **Defect CF1-D1 found and filed to @AgentCF** (kanban-carried search makes EncounterCF's row-click dead — silent front-desk dead end). Run 2 adds the mandatory patient-portal chapters (founder 07-10): staff iPad code → kiosk-login → patient fills the packet herself → Check-In Review promotes HER answers.
