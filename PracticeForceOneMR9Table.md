@@ -38,18 +38,18 @@
 |---|---|---|---|
 | **New patient** (register→review→chart) | ✅ DLP-A01..A05 | 🔨 portal-pages iPad wizard LIVE; staff review flow LIVE | script rehearsal |
 | **Existing patient** (recognized, history visible) | ✅ chain re-entry + H03 | 🔨 ChartCF LIVE; kanban patient-carry LIVE | script rehearsal |
-| **Insurance update** (+ secondary/COB) | ✅ DLP-B01, H04 | 🔨 chart insurance surfaces LIVE | script rehearsal |
+| **Insurance update** (+ secondary/COB) | ✅ DLP-B01, H04 | 🔨 chart insurance surfaces LIVE; COB demo data verified live 07-12 (Linda: Medicare P1 + PPO Retiree P2, both active) | script rehearsal |
 | **Appointment search** | ➖ (engine live server-side) | ☐ **GAP — ECW-E slice ③ (AgentCF, in flight)** | THE open UI gap on the spine |
-| **Schedule / booking** | ✅ DLP-B03/B04 | 🔨 calendar LIVE; AvailabilityCF in flight; **seed = CF-65 pack (`eaafcfd03`, riding deploy)** | AvailabilityCF + M9-7 typeahead (⛔ founder) |
-| **Check-in** | ✅ DLP-C01 | 🔨 kanban Patient-Arrived LIVE (07-08 founder fixes) + portal/kiosk check-in LIVE | script rehearsal |
-| **Eligibility success** | ✅ DLP-B02 | 🔨 EligibilityCF v2.1 LIVE (270/271 + benefits + manual-verify) | script rehearsal |
-| **Eligibility failure** (caught up front) | ✅ DLP-H02 | ☐ verify the failure UX at the desk (what does staff SEE?) | UX walk |
+| **Schedule / booking** | ✅ DLP-B03/B04 | 🔨 calendar LIVE; slotgrid widget landed (cfr010); ⚠ appointments_cf list renders NAMELESS rows (F-5 casing — CF config fix pending); CF-65 seed LIVE+integrity-verified 07-12 | F-5 config fix (CF/DLP) + M9-7 typeahead (⛔ founder) |
+| **Check-in** | ✅ DLP-C01 | 🔨 kanban Patient-Arrived LIVE + portal/kiosk check-in LIVE (patient side verified authenticated 07-12: prefill + dedupe banner); ⚠ staff Check-InCF list nameless (F-5) | F-5 config fix, then script rehearsal |
+| **Eligibility success** | ✅ DLP-B02 | ✅ EligibilityCF list VERIFIED rendering 07-12 (F-10 cleared: names resolve Last, First; benefits columns populate) — F-4 header + F-8 wording polish remain | script rehearsal |
+| **Eligibility failure** (caught up front) | ✅ DLP-H02 | 🔨 half-verified 07-12: Robert's failed check RENDERS in the list (Completed / Active=false / blank benefits — visually distinct); detail-view walk still to do | detail-view UX walk |
 | **Intake** (forms→chart) | ✅ DLP-A06 | 🔨 dynamic forms + review LIVE | script rehearsal |
 | **Provider encounter** (room→vitals→document→sign) | ✅ DLP-D01..D07 | 🔨 EncounterCF LIVE (1695+, definition-driven actions) | script rehearsal |
 | **Diagnosis** (ICD-10 coding) | ✅ DLP-D06 | 🔨 in EncounterCF (collections) | script rehearsal |
 | **Orders** (CPOE→result→ack) | ✅ DLP-D03/D04 | ☐ verify the result-return walk on screens | UX walk |
 | **Medication** (reconcile + eRx) | ✅ DLP-D02/D05, H06 | 🔨 eRx orders in EncounterCF (cf005); allergies+NKDA LIVE | EPCS stays simulated (M9-83 vendor) |
-| **Checkout** | ✅ **VERIFIED 2026-07-10: gap CLOSED** — `POST /api/patient-payments` live since build 1589; DLP-C02 records the TOS copay (201 + id + amount asserted); only the scenario TITLE still says "pinned" (stale text, @AgentDLP) | 🔨 payments UI exists; AgentCF checkout sliver queued for the polished walk | script rehearsal |
+| **Checkout** | ✅ **VERIFIED 2026-07-10: gap CLOSED** — `POST /api/patient-payments` live since build 1589; DLP-C02 records the TOS copay (201 + id + amount asserted); only the scenario TITLE still says "pinned" (stale text, @AgentDLP) | 🔨 payments UI exists; ⚠ CheckoutCF list nameless (F-5); AgentCF checkout sliver queued | F-5 config fix, then script rehearsal |
 | **Payment** (copay TOS + ERA posting) | ✅ patient side C02 (see Checkout) + ERA side DLP-F03/G01 exact-money | 🔨 same surfaces | script rehearsal |
 | **Claim generation** | ✅ DLP-E01..E03, F01/F02 | 🔨 claims UI LIVE | script rehearsal |
 | **Dashboard updates** (the day reflected live) | ✅ counters proven (Dashboard C1 19/19) | 🔨 cockpit LIVE (Act/Watch/Context) | demo-relevant work only (per coordination map) |
