@@ -60,6 +60,8 @@ Scripts live in **[PracticeForceOneDemoScripts.md](<PracticeForceOneDemoScripts.
 
 ## M9-92 — Demonstration Data Quality (feels like a real practice)
 
+
+**Integrity check 2026-07-12 (live 1726):** idempotent panel re-run = second-run-zero on every counter (dictionaries: 7 visit types / 8 claim statuses / 8 providers-with-availability / scheduleStepReady:true / 23 CF definitions; panel: Margaret chart+prior encounter+problems+allergies+meds+vitals, Robert failed-eligibility check, Linda, Tue 2026-07-14 10:00 appointment) — demo staging verified demo-ready. Cast contact info (email+cell) confirmed rendering-ready. Patient-side CF2-F1 prefill + T5 duplicate-submission banner visually confirmed on the authenticated check-in capture.
 Everything on screen must read like a real medical practice — no placeholders, no `uat-*@test...` artifacts visible, no "Test Patient". Seed base = the CF-65 pack (dictionaries + availability) + the demo practice dataset. Audit ledger:
 
 | Domain | State | Notes |
