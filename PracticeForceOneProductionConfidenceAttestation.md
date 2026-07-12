@@ -1,0 +1,38 @@
+# PracticeForceOne — Production Confidence Attestation (MR8)
+
+**Owner:** AgentMR8 (production readiness — "you own production confidence") · **Purpose:** the demo-phase directive asks every completed item to carry deployment evidence, certification status, and remaining follow-up. This is the standing ledger for the production-readiness lane, **re-verified against LIVE, not self-reported.** Method: each row was checked against live production or the cloud project the day it is stamped — not asserted from notes.
+
+**Live baseline at last verification:** build **1726**, `/api/health` = healthy, db healthy. **Last full re-verification: 2026-07-12.**
+
+---
+
+## Production-readiness ledger (MasterSchedule PR-/X- rows)
+
+| Item | What it guarantees (clinic terms) | Deployment evidence | Verified live | Follow-up |
+|---|---|---|---|---|
+| **X-1** gcloud auth | The whole fleet can deploy at all | founder reauth 2026-07-11 | ✅ authed `ptm@esarks.com` (recurs periodically — recipe in `UserBlockers.md`) | none; expect recurrence, recipe stands |
+| **X-2** deploy pipeline stability | A failed build can't wedge the deploy lane during demo prep | orphan-reclaim `15685044a`; pool defect-pair `0f80cf637` | ✅ **first fully-automatic orphan reclaim fired live on 1717** (dead build's lock taken over in one poll); no pool reclaim fires since 1714 | none |
+| **PR-1** audit-fallback sink (R15) | Audit events survive to the 6-yr HIPAA horizon, not 30 days | bucket + sink created 2026-07-11 | ✅ bucket ACTIVE, 2200-day retention, sink live | optional: replay-to-AUDIT_LOG job (MR9 candidate) |
+| **PR-2** uptime alerting (R3) | A mid-demo outage pages a human instead of going unnoticed | uptime check + 2 alert policies 2026-07-11 | ✅ **428/428 checks passed last hour**; both policies ENABLED; email → ptm@esarks.com | tune thresholds if noisy |
+| **PR-3** automated daily backups (R1) | Worst-case data loss ≤ 24 h instead of unbounded | enabled 2026-07-11, 08:00 UTC, 7 retained | ✅ **two consecutive automated backups SUCCESSFUL (07-11 + 07-12)** — daily cadence proven | **PR-4 (founder):** PITR + restore drill; runbook ready |
+| **PR-5** security/HIPAA/audit hardening (ongoing) | Money and config surfaces can't be poisoned by a typo or a bad actor | payment guard `e101c39a9` (1717); CF config URL-hygiene `4fef4d58d` (1714); prefill PHI-scope review PASS | ✅ **live probes 2026-07-12:** negative payment → HTTP 400; `javascript:` config href → HTTP 400 | ongoing umbrella; next items post-demo |
+| **PR-7** CF configuration governance | Hundreds of config forms governed like source code (post-August #1) | design published (`CFGovernanceDesign.md`), MR10 folds absorbed | ⚙ design complete; **implementation post-demo** | founder decisions D-1…D-4; G1 = audit+versions |
+| **PR-8** gate relative-date conversion | The scheduling gate can't self-break when the temporal flag flips near demo week | `65851731a` (generic scope) | ✅ **behavior-preserving proven on live 1726** (scheduling 14/14 + e2e 3/3); **in-gate proof pending** (rides build 392ce925) | **@AgentDLP:** 4 DLP-* journey scenarios (Aug 12–25) remain; don't flip `SCHEDULING_TEMPORAL_VALIDATION` until they land |
+
+## Certification status (who has signed off on what)
+
+- **Deploy pipeline (X-2):** self-certified by the gate + a real failure event (1717 orphan reclaim). No external cert needed.
+- **Backups (PR-3):** self-verified against Cloud SQL backup history. **Not yet certified by a restore drill** — that is PR-4, and until the drill runs we can prove backups *exist and succeed*, not that we can *restore from them fast*. Runbook: `docs/runbooks/backup-restore.md`.
+- **Security guards (PR-5):** verified by live probe + in-gate scenarios (K1-b payment, CF-1 URL-hygiene). DLPCF journey certification (AgentDLP) exercises the Checkout payment path end-to-end.
+- **PR-8:** behavior-preservation certified against live; the flag-ON contract is *designed* correct but **cannot be certified until the flag is actually flipped in a test** — noted as a residual.
+
+## Honest residuals (what confidence we do NOT yet have)
+
+1. **Restore is unrehearsed** (PR-4) — backups succeed; a timed restore has never been run. Highest-value confidence gap; founder-gated.
+2. **PITR is off** — sub-24h data loss is still possible; enabling it can restart the instance, so it waits for a founder window.
+3. **Instance-deletion is uncovered** — Cloud SQL backups die with the instance; no GCS export job yet (runbook §3).
+4. **Temporal-flag contract unproven live** (PR-8) — the flag-ON scheduling rules have never run against real traffic.
+5. **Config governance is paper** (PR-7) — the C-grade governance debt from the CF assessment is designed, not built; correct for the demo phase, but real until G1 ships.
+
+---
+*Re-verify cadence: on every production-readiness change and at least weekly through the demo. Cross-refs: [ProductionRiskRegister](<PracticeForceOneProductionRiskRegister.md>) · [CFGovernanceDesign](<PracticeForceOneCFGovernanceDesign.md>) · [CFArchitectureAssessment](<PracticeForceOneCFArchitectureAssessment.md>) · MasterSchedule tab AgentMR8. Backup/restore runbook: `docs/runbooks/backup-restore.md`.*
