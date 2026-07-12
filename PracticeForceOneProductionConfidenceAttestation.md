@@ -14,7 +14,8 @@
 | **X-2** deploy pipeline stability | A failed build can't wedge the deploy lane during demo prep | orphan-reclaim `15685044a`; pool defect-pair `0f80cf637` | ✅ **first fully-automatic orphan reclaim fired live on 1717** (dead build's lock taken over in one poll); no pool reclaim fires since 1714 | none |
 | **PR-1** audit-fallback sink (R15) | Audit events survive to the 6-yr HIPAA horizon, not 30 days | bucket + sink created 2026-07-11 | ✅ bucket ACTIVE, 2200-day retention, sink live | optional: replay-to-AUDIT_LOG job (MR9 candidate) |
 | **PR-2** uptime alerting (R3) | A mid-demo outage pages a human instead of going unnoticed | uptime check + 2 alert policies 2026-07-11 | ✅ **428/428 checks passed last hour**; both policies ENABLED; email → ptm@esarks.com | tune thresholds if noisy |
-| **PR-3** automated daily backups (R1) | Worst-case data loss ≤ 24 h instead of unbounded | enabled 2026-07-11, 08:00 UTC, 7 retained | ✅ **two consecutive automated backups SUCCESSFUL (07-11 + 07-12)** — daily cadence proven | **PR-4 (founder):** PITR + restore drill; runbook ready |
+| **PR-3** automated daily backups (R1) | Worst-case data loss ≤ 24 h instead of unbounded | enabled 2026-07-11, 08:00 UTC, 7 retained | ✅ **two consecutive automated backups SUCCESSFUL (07-11 + 07-12)** — daily cadence proven | PITR still founder-gated (PR-4) |
+| **PR-4** restore drill | We can actually restore, fast, with intact data — not just that backups exist | **DRILL EXECUTED 2026-07-12** (isolated clone-restore, zero prod impact) | ✅ **restore proven data-intact: 7,441 rows across key tables, 0 orphaned appointments; RTO ~17 min in-place / ~31 min clone** | PITR flip = founder window (separate); re-run drill monthly |
 | **PR-5** security/HIPAA/audit hardening (ongoing) | Money and config surfaces can't be poisoned by a typo or a bad actor | payment guard `e101c39a9` (1717); CF config URL-hygiene `4fef4d58d` (1714); prefill PHI-scope review PASS | ✅ **live probes 2026-07-12:** negative payment → HTTP 400; `javascript:` config href → HTTP 400 | ongoing umbrella; next items post-demo |
 | **PR-7** CF configuration governance | Hundreds of config forms governed like source code (post-August #1) | design published (`CFGovernanceDesign.md`), MR10 folds absorbed | ⚙ design complete; **implementation post-demo** | founder decisions D-1…D-4; G1 = audit+versions |
 | **PR-8** gate relative-date conversion | The scheduling gate can't self-break when the temporal flag flips near demo week | `65851731a` (generic scope) | ✅ **behavior-preserving proven on live 1726** (scheduling 14/14 + e2e 3/3); **in-gate proof pending** (rides build 392ce925) | **@AgentDLP:** 4 DLP-* journey scenarios (Aug 12–25) remain; don't flip `SCHEDULING_TEMPORAL_VALIDATION` until they land |
@@ -28,7 +29,7 @@
 
 ## Honest residuals (what confidence we do NOT yet have)
 
-1. **Restore is unrehearsed** (PR-4) — backups succeed; a timed restore has never been run. Highest-value confidence gap; founder-gated.
+1. ~~**Restore is unrehearsed**~~ **CLOSED 2026-07-12** — restore drill executed: data-intact (7,441 rows, 0 orphans), RTO ~17 min in-place / ~31 min clone. Runbook has the repeatable method; re-run monthly.
 2. **PITR is off** — sub-24h data loss is still possible; enabling it can restart the instance, so it waits for a founder window.
 3. **Instance-deletion is uncovered** — Cloud SQL backups die with the instance; no GCS export job yet (runbook §3).
 4. **Temporal-flag contract unproven live** (PR-8) — the flag-ON scheduling rules have never run against real traffic.
