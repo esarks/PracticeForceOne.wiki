@@ -20,6 +20,21 @@
 
 ---
 
+## Step-Transition Ledger (orchestration walk, first-time-user lens — 2026-07-12, live 1731)
+
+**The founder's metric fails between screens as often as on them.** Per-hop verification of Script #1's transitions (mechanism + evidence, not hope):
+
+| Hop | Mechanism | Evidence | Status |
+|---|---|---|---|
+| 1→2 Schedule → Search | Kanban search + card dblclick fill; SchedulingCF and Kanban are separate sidebar items | founder-validated carry (M6-9); **naming/discoverability**: a first-timer won't equate "Kanban" with appointment search | 🔶 works, discoverability flagged → @AgentDLP (nav) |
+| 2→3 Search → Check-In | Kanban card → right-panel advance CTA; kanban→CF deep-link (?recordId) opens the exact record | `a48cc074f` DLP-certified | ✅ |
+| 3→4 Check-In → Eligibility | Check-InCF v1.1 next-step actions = Open Chart / Start Encounter — **no "Run Eligibility" action**; desk must sidebar-hop to EligibilityCF (carried search auto-fills the patient, but the 270 run is a fresh manual start) | `cb8321a7c` definitions | 🔶 GAP: eligibility next-step action missing → @AgentCF |
+| 4→5 Eligibility → Chart | Opening any CF record sets PatientContext + carried search; ChartCF auto-fills its roster search | cf-runtime consume (L87) + produce (carryPatientFrom) | ✅ (code-verified; Run 2 walks it) |
+| 5→6 Chart → Encounter | Same carry + Check-InCF "Start Encounter" direct action | `cb8321a7c` | ✅ |
+| 6→7 Encounter → Checkout | Sign drops charge; CheckoutCF v1.1 has back/next actions; carried search focuses the patient | `cb8321a7c` | ✅ pending F-5 config fix (row currently nameless) |
+
+**Integration note (verification-phase evidence):** the appointment-row carry only became possible on live 1731 — `carryPatientFrom` reads `patientFirstName`/`patientLastName`, which `/api/appointments` did not emit until MR9's `3c962a2d1`. Three lanes' work (CF journey glue + DLP-certified deep links + MR9 split fields) integrates into the seamless hand-off. Rehearsal Run 2 must walk the carry chain live end-to-end.
+
 ## Script #1 — Established patient, routine follow-up (the spine, end to end)
 
 **Cast**
