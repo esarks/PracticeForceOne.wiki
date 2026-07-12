@@ -16,6 +16,7 @@
 
 | Script | Last run | Build | Result | Friction filed |
 |---|---|---|---|---|
+| #1 Established patient — full visit | **RUN 2 (partial, headless) 2026-07-12 ~15:30Z on live 1731-1733** — F-5 config fix applied+verified (schedule/checkout render the cast: before/after sent to founder); **carry-chain walked LIVE: PASS** (appointment open → context set → ChartCF auto-focus); F-11 filed (list date-range shows UAT noise). Remaining for a full Run 2: check-in re-capture, portal chapters, human walk. | 1733 | F-5 ✅ / carry ✅ / F-11 filed | F-11 |
 | #1 Established patient — full visit | **REHEARSAL RUN 1 (headless screens, AgentMR9)** 2026-07-12 — 8/8 step screens captured on live 1726; 4 friction filed (F-4 cf-host jargon header HIGH, F-5 schedule lands on list not slots HIGH, F-6 empty contact columns MED, F-7 practice-context pin MED). Human walk still pending. Review CLOSED 07-12: all 8 screens assessed — F-5 visually confirmed on check-in surface too (steps 1/3/7 nameless rows, one config-fix pattern); portal login screen validates F-2 as shipped; harness note: headless capture has no portal session, so Run 2 needs a portal-login capture mode for patient-side steps. | 1726 | screens ✅ (staff 8 + patient-side 4 via new portal-session capture mode; F-1 home validated live with a real session) / friction: F-4, F-5(×3), F-8 open · F-6/F-7 closed | F-4..F-8 |
 
 ---
@@ -29,7 +30,7 @@
 | 1→2 Schedule → Search | Kanban search + card dblclick fill; SchedulingCF and Kanban are separate sidebar items | founder-validated carry (M6-9); **naming/discoverability**: a first-timer won't equate "Kanban" with appointment search | 🔶 works, discoverability flagged → @AgentDLP (nav) |
 | 2→3 Search → Check-In | Kanban card → right-panel advance CTA; kanban→CF deep-link (?recordId) opens the exact record | `a48cc074f` DLP-certified | ✅ |
 | 3→4 Check-In → Eligibility | Check-InCF v1.1 next-step actions = Open Chart / Start Encounter — **no "Run Eligibility" action**; desk must sidebar-hop to EligibilityCF (carried search auto-fills the patient, but the 270 run is a fresh manual start) | `cb8321a7c` definitions | 🔶 GAP: eligibility next-step action missing → @AgentCF |
-| 4→5 Eligibility → Chart | Opening any CF record sets PatientContext + carried search; ChartCF auto-fills its roster search | cf-runtime consume (L87) + produce (carryPatientFrom) | ✅ (code-verified; Run 2 walks it) |
+| 4→5 Eligibility → Chart | Opening any CF record sets PatientContext + carried search; ChartCF auto-fills its roster search | **LIVE-VERIFIED Run 2 (1733): opened Margaret's appointment → PatientContext {Chen, Margaret + real patientId} → ChartCF search box auto-filled "Chen, Margaret"** | ✅ LIVE |
 | 5→6 Chart → Encounter | Same carry + Check-InCF "Start Encounter" direct action | `cb8321a7c` | ✅ |
 | 6→7 Encounter → Checkout | Sign drops charge; CheckoutCF v1.1 has back/next actions; carried search focuses the patient | `cb8321a7c` | ✅ pending F-5 config fix (row currently nameless) |
 
