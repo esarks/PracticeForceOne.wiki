@@ -16,7 +16,7 @@
 
 | Script | Last run | Build | Result | Friction filed |
 |---|---|---|---|---|
-| #1 Established patient — full visit | **REHEARSAL RUN 1 (headless screens, AgentMR9)** 2026-07-12 — 8/8 step screens captured on live 1726; 4 friction filed (F-4 cf-host jargon header HIGH, F-5 schedule lands on list not slots HIGH, F-6 empty contact columns MED, F-7 practice-context pin MED). Human walk still pending. Review CLOSED 07-12: all 8 screens assessed — F-5 visually confirmed on check-in surface too (steps 1/3/7 nameless rows, one config-fix pattern); portal login screen validates F-2 as shipped; harness note: headless capture has no portal session, so Run 2 needs a portal-login capture mode for patient-side steps. | 1726 | screens ✅ / friction: F-4, F-5(×3), F-8 open · F-6/F-7 closed | F-4..F-8 |
+| #1 Established patient — full visit | **REHEARSAL RUN 1 (headless screens, AgentMR9)** 2026-07-12 — 8/8 step screens captured on live 1726; 4 friction filed (F-4 cf-host jargon header HIGH, F-5 schedule lands on list not slots HIGH, F-6 empty contact columns MED, F-7 practice-context pin MED). Human walk still pending. Review CLOSED 07-12: all 8 screens assessed — F-5 visually confirmed on check-in surface too (steps 1/3/7 nameless rows, one config-fix pattern); portal login screen validates F-2 as shipped; harness note: headless capture has no portal session, so Run 2 needs a portal-login capture mode for patient-side steps. | 1726 | screens ✅ (staff 8 + patient-side 4 via new portal-session capture mode; F-1 home validated live with a real session) / friction: F-4, F-5(×3), F-8 open · F-6/F-7 closed | F-4..F-8 |
 
 ---
 
