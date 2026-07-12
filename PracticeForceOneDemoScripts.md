@@ -97,6 +97,13 @@
 
 ---
 
+**Narration beats (#2 — the front door):**
+1. **Home enrollment:** "David found the practice online last night. This is him at his kitchen table — account, history, insurance card, all before his first phone call." *(patients do the data entry, correctly, once)*
+2. **Staff review:** "This morning the front desk sees his packet. One click — Create Chart — and David is a patient. Nobody retyped anything."
+3. **Phone booking:** "He calls; the scheduler sees this week's openings and books him Thursday. Enrollment and scheduling are different people doing different jobs — the system doesn't care, the data follows."
+4. **Visit day:** "The kiosk code the desk hands him opens HIS check-in. Insurance verifies active before he sits down."
+5. **First encounter:** "Dr. Okafor has a real chart on a brand-new patient — history he wrote himself at home. Sign, and billing is already moving."
+
 ## Script #3 — Eligibility failure caught at the desk (the save)
 
 **Cast**
@@ -119,6 +126,11 @@
 
 **Known dependencies:** an INACTIVE-coverage fixture for Robert (extend the panel seed or use the mock payer's inactive member class — the 270 mock must answer INACTIVE for the on-file member ID; DLP-H02 proves the mechanism exists) · otherwise same as Script #1.
 
+**Narration beats (#3 — the failure we catch):**
+1. "Robert Vance thinks he has coverage. Watch what happens when we check — INACTIVE, caught at the desk, not six weeks later as a denial."
+2. "The failed check isn't buried — it's right here on the eligibility board, red, with the reason."
+3. "The desk fixes it while Robert is standing there: new card, re-run, active. That conversation used to be a collections letter." *(the money story: eligibility failure up front = a saved claim)*
+
 ## Script #4 — Insurance change + secondary coverage (billing depth)
 
 **Cast:** Linda Okonkwo, F, DOB 1954-11-30 — established; just turned Medicare-primary with her old employer plan going secondary (COB). · Dr. Okafor · Medicare Part B primary + BCBS secondary · annual wellness visit.
@@ -128,6 +140,11 @@
 
 ---
 
+**Narration beats (#4 — Medicare and the second payer):**
+1. "Linda Okonkwo is why billing staff quit: Medicare primary, a retiree PPO second. The system already knows the ORDER — priority one, priority two."
+2. "Her eligibility check runs against Medicare first; the plan card shows both, correctly ranked."
+3. "When her claim goes out, coordination of benefits is automatic — the crossover happens in the pipeline, not in somebody's head."
+
 ## Script #5 — Multi-provider clinic day (the finale)
 
 **Cast:** both providers — Dr. Okafor + a second seeded provider · Margaret (follow-up), David (new patient), Robert (eligibility save), interleaved across one morning.
@@ -136,6 +153,11 @@
 **Known dependencies:** Scripts #1–#3 individually DONE first · second-provider availability (the CF-65 seed already covers every active provider) · a kanban polish pass.
 
 ---
+
+**Narration beats (#5 — the finale, a real clinic morning):**
+1. "Now all of it at once — three providers, a full waiting room. This is the day board running an actual morning."
+2. "Every card is a patient somewhere in the building. Nothing on this screen is staged — you watched us book, arrive, and room these people in the last twenty minutes."
+3. "And the cockpit: today's visits, today's claims, today's money — the practice can see itself operate. That is the product."
 
 ## Script template
 
