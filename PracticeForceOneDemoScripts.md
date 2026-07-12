@@ -27,7 +27,7 @@
 
 | Hop | Mechanism | Evidence | Status |
 |---|---|---|---|
-| 1→2 Schedule → Search | Kanban search + card dblclick fill; SchedulingCF and Kanban are separate sidebar items | founder-validated carry (M6-9); **naming/discoverability**: a first-timer won't equate "Kanban" with appointment search | 🔶 works, discoverability flagged → @AgentDLP (nav) |
+| 1→2 Schedule → Search | Kanban search + card dblclick fill; kanban "Create Appointment" now opens SchedulingCF with URL prefill (7d45186d6, live 1736) — booking and the day board are wired both ways | founder-validated carry (M6-9) + DLP twin-retire batch | 🔶 improved 07-12; naming/discoverability still flagged → @AgentDLP (nav) |
 | 2→3 Search → Check-In | Kanban card → right-panel advance CTA; kanban→CF deep-link (?recordId) opens the exact record | `a48cc074f` DLP-certified | ✅ |
 | 3→4 Check-In → Eligibility | Check-InCF v1.1 next-step actions = Open Chart / Start Encounter — **no "Run Eligibility" action**; desk must sidebar-hop to EligibilityCF (carried search auto-fills the patient, but the 270 run is a fresh manual start) | `cb8321a7c` definitions | 🔶 GAP: eligibility next-step action missing → @AgentCF |
 | 4→5 Eligibility → Chart | Opening any CF record sets PatientContext + carried search; ChartCF auto-fills its roster search | **LIVE-VERIFIED Run 2 (1733): opened Margaret's appointment → PatientContext {Chen, Margaret + real patientId} → ChartCF search box auto-filled "Chen, Margaret"** | ✅ LIVE |
