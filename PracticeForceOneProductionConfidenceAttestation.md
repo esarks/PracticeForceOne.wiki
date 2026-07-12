@@ -2,7 +2,7 @@
 
 **Owner:** AgentMR8 (production readiness — "you own production confidence") · **Purpose:** the demo-phase directive asks every completed item to carry deployment evidence, certification status, and remaining follow-up. This is the standing ledger for the production-readiness lane, **re-verified against LIVE, not self-reported.** Method: each row was checked against live production or the cloud project the day it is stamped — not asserted from notes.
 
-**Live baseline at last verification:** build **1726**, `/api/health` = healthy, db healthy. **Last full re-verification: 2026-07-12.**
+**Live baseline at last verification:** build **1726**, `/api/health` = healthy, db healthy. **Last full re-verification: 2026-07-12 (17:10Z, all MR8 cargo LIVE on 1734).**
 
 ---
 
