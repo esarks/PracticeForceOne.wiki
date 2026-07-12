@@ -16,7 +16,7 @@
 
 | Script | Last run | Build | Result | Friction filed |
 |---|---|---|---|---|
-| #1 Established patient — full visit | setup VERIFIED on live 1715 (seed+panel green, Margaret booked Tue 10:00) — first human walk pending | 1715 | setup ✅ | — |
+| #1 Established patient — full visit | **REHEARSAL RUN 1 (headless screens, AgentMR9)** 2026-07-12 — 8/8 step screens captured on live 1726; 4 friction filed (F-4 cf-host jargon header HIGH, F-5 schedule lands on list not slots HIGH, F-6 empty contact columns MED, F-7 practice-context pin MED). Human walk still pending. | 1726 | screens ✅ / friction 4 | F-4..F-7 |
 
 ---
 
