@@ -1,12 +1,12 @@
 # MasterSchedule — AgentDLP assignments
 
-**58 tasks** (23 Done). Mirror of `MasterSchedule.xlsx` (single source of truth, edited directly by all lanes; AgentDLP regenerates these mirrors by READING the xlsx). Full cross-lane view + dependency chains are in the xlsx.
+**63 tasks** (27 Done). Mirror of `MasterSchedule.xlsx` (single source of truth, edited directly by all lanes; AgentDLP regenerates these mirrors by READING the xlsx). Full cross-lane view + dependency chains are in the xlsx.
 
 > Coordinator = AgentDLP. If a parity row is not truly yours, flag AgentDLP. Depends On = must finish first; Blocks = waits on this.
 
 Live build 1734 · updated 2026-07-12
 
-## August-Demo (P1) — 43 tasks
+## August-Demo (P1) — 48 tasks
 
 | ID | Area | Task | Depends On | Blocks | Status | Priority/Size | Source | Notes |
 |---|---|---|---|---|---|---|---|---|
@@ -49,10 +49,15 @@ Live build 1734 · updated 2026-07-12
 | KB-7 | Kanban | Kanban -> CheckoutCF nav | — | — | Open | P1 | Founder 07-12 | no checkout lane; ownership Q to AgentCF |
 | CERT-EE | Certification | End-to-end workflow cert (6 lenses) | — | — | In Progress | P1 | Founder 07-12 | charter shift; cert-ledger-0712.md; blocked on browser harness (L4) |
 | CFX-1 | Legacy->CF Program | Legacy->CF conversion program (umbrella) | — | — | In Progress | P1 | Founder 07-12 | tracker PracticeForceOneCFConversionTable.md |
-| CFX-2 | Legacy->CF Program | Portal UsersCF (1st net-new) | — | — | Done | P1 | Founder 07-12 | LIVE 1735 |
+| CFX-2 | Legacy->CF Program | Portal UsersCF (1st net-new) | — | — | In Progress | P1 | Founder 07-12 | config re-PUT pending |
 | CFX-3 | Legacy->CF Program | Twin-retire batch 1 (7 full-CRUD) | — | — | Done | P1 | Founder 07-12 | LIVE 1736; evidence-based |
 | CFX-4 | Legacy->CF Program | Held twins parity gaps | — | — | Open | P1 | Founder 07-12 | 9 held (read-only/browse CFs); founder Q open |
 | CFX-5 | Legacy->CF Program | Next net-new P1 CFs (Payments/Verify-Insurance/Pharmacies) | — | — | Open | P1 | Founder 07-12 | demo-path |
+| SCF-1 | Scheduling | AvailabilityCF drag-paint availgrid | — | — | Done | P1 | Founder 07-13 | LIVE 1746 |
+| SCF-2 | Scheduling | SchedulingCF book+modify | — | — | Done | P1 | Founder 07-13 | LIVE |
+| SCF-3 | Scheduling | Kanban Create/Review-Reg -> CF | — | — | Done | P1 | Founder 07-13 | LIVE |
+| SCF-4 | Scheduling | Provider CalendarCF | — | — | Done | P1 | Founder 07-13 | LIVE 1746 |
+| SCF-5 | Scheduling | Patient PCP + auto-populate | — | — | Done | P1 | Founder 07-13 | LIVE 1744 |
 
 ## Parity (post-demo) — 15 tasks
 
