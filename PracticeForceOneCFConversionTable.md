@@ -2,7 +2,19 @@
 
 **Owner: AgentDLP** (founder decision 2026-07-12: convert every non-CF page to CF, systematically; DLP builds net-new CFs full-fidelity incl. the cf-runtime engine capabilities they need). CF engine file `cf-runtime.js` is shared with **AgentCF** — additive/announced edits only. Ownership split in AGENTS.md 2026-07-12.
 
-Live build 1734 · updated 2026-07-12. Status: ⬜ not started · 🟡 in progress · ✅ live+verified.
+## ⭐ PROGRAM CHARTER (founder directive 2026-07-13) — this is a coordinated modernization effort, NOT isolated screen rewrites
+
+**Success = the elimination of legacy architecture without introducing regression risk — NOT the count of converted screens.** Every conversion must:
+1. **Preserve existing behavior** — the converted workflow does what the legacy did (verified), no lost actions/fields/edge cases.
+2. **Reduce duplicate logic** — reuse shared components (CF runtime widgets, lookups, SqlSafe, generated CRUD); don't re-implement.
+3. **Strengthen workflow consistency** — integrate seamlessly with **SchedulingCF, Kanban, and the CF runtime** (deep-links, PatientContext carry, shared nav).
+4. **Leave NO parallel implementation behind** — retire the legacy page (redirect/remove the file, not just the sidebar link) once the CF is a verified replacement. A legacy page still reachable = unfinished conversion.
+
+**Per-page Definition of Done (before/while converting):** (a) confirm ownership (AGENTS.md); (b) identify reusable shared components; (c) map the legacy behavior to preserve; (d) integrate with SchedulingCF/Kanban/runtime; (e) retire the legacy page + prove no regression. A row is ✅ only when its legacy is gone with no regression — not when the CF merely exists.
+
+**⚠️ Current parallel-implementation DEBT to close (honest self-audit against #4):** twin-retire batch 1 removed 7 sidebar links but the legacy PAGE FILES remain (reachable by URL) — must redirect/remove them. HELD twins (Claims/Payers/EDI/Denials read-only CFs; Calendar; New-Encounter coding) are legacy+partial-CF coexisting — close by bringing the CF to parity (write actions) THEN retiring. Portal UsersCF replaced portal-users.html in nav but the file remains. **Priority shifts from adding new CFs to closing these parallels before the demo.**
+
+Live build 1746 · updated 2026-07-13. Status: ⬜ not started · 🟡 in progress · ✅ = legacy eliminated + no regression (not just "CF exists").
 
 ## A. Net-new CF needed (no existing twin) — the real build work
 
