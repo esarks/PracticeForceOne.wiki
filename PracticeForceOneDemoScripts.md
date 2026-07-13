@@ -50,7 +50,7 @@
 |---|---|---|---|---|
 | 1 | **Schedule** | Open the calendar; find Dr. Okafor's Tuesday 10:00 slot (CF-65 recurring availability); book "Established Patient Visit" (20 min) for Margaret Chen | Slot list shows only bookable openings; booking validates the slot; visit type carries its duration | Appointment on the calendar + kanban day board; reminder artifact created |
 | 2 | **Appointment Search** | Search "Chen" from the appointment-search surface | Match resolves to Margaret + today's appointment; patient carries into context (kanban patient-carry) | Appointment detail, one click from search |
-| 3 | **Check-In** | Front desk marks Patient Arrived on the day board (or Margaret checks in on the iPad wizard) | Card moves lanes WITHOUT a manual refresh (07-08 fix); encounter is created with check-in time | Checked-in status visible board-wide; encounter open |
+| 3 | **Check-In** | Front desk clicks **Check-in** on Margaret's card (or she checks in on the iPad wizard), then **Ready for Rooming** → **Send to Room** with the room number *(labels per founder flow 07-13, kanban 1754)* | Card moves Scheduled → Patient Arrived → Ready For Rooming → Rooming WITHOUT manual refresh; encounter created with check-in time | Rooming status visible board-wide; encounter open |
 | 4 | **Eligibility** | Desk runs the 270 from EligibilityCF | ACTIVE coverage returns with copay $30 + deductible/benefits (271 parse); result persists with checked-at | Green coverage banner; copay amount surfaced for checkout |
 | 5 | **Patient Chart** | Open Margaret's chart | Problem list (HTN, T2DM), allergy (penicillin — list, never a bland "none"), meds, vitals history, prior visits — all coherent | A chart that reads like a real 63-year-old's record |
 | 6 | **Provider Encounter** | Dr. Okafor: vitals (BP 132/84, HR 72) → review meds → renew metformin (eRx, non-controlled) → diagnoses I10 + E11.9 → SOAP note → **sign** | Vitals validate; eRx transmits (simulated network); ICD-10 codes attach; signing locks the note and drops a charge-review row | Signed, immutable note; charge in the review queue |
@@ -59,7 +59,7 @@
 **Narration beats (demo storytelling, founder priority 5 — what the demonstrator SAYS at each step):**
 1. **Schedule:** "This is Tuesday morning at the front desk. Margaret Chen is due for her blood-pressure recheck — here she is at ten o'clock with Dr. Okafor." *(the story is the patient, never the software)*
 2. **Search:** "Any patient, from anywhere — type a name and the whole visit follows you." *(demonstrate the carry: open her appointment, everything after this knows who Margaret is)*
-3. **Check-In:** "Margaret's here. One click — and watch the board move. No refresh, no retyping; the iPad in the lobby feeds the same board."
+3. **Check-In:** "Margaret's here — Check-in, Ready for Rooming, Send to Room 4. Three clicks and watch the board tell the whole building where she is. No refresh, no retyping; the iPad in the lobby feeds the same board."
 4. **Eligibility:** "Before she sits down, we know her Blue Cross is active and her copay is thirty dollars. The desk never guesses."
 5. **Chart:** "Notice we didn't search for her again — the chart opened already looking at Margaret. Problems, allergies — penicillin, not 'none recorded' — meds, last visit's vitals."
 6. **Encounter:** "Dr. Okafor charts vitals, renews the metformin, codes the visit, signs. The moment she signs, the note locks and billing already has the charge."
