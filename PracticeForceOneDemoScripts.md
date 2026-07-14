@@ -4,6 +4,8 @@
 
 ## Rehearsal protocol (setup is scripted too — zero improvisation includes the prep)
 
+> **🏥 DEMO PRACTICE (set 2026-07-14 — M9-92-POLLUTION Option A):** the demo runs on **Coastal Internal Medicine** `160e14fa-86dd-4392-929f-fbe0ded735f2` — a dedicated CLEAN practice (cast + dictionaries only, no test junk). The polluted `Bay Area Cardiology` (a7e14cc0) is now the gate's throwaway — do NOT demo on it. Seeded cast (live): Margaret Chen `fd2e9eb5-d866-4325-b44f-7b4edafeb751` (appt Tue 2026-07-21 10:00, "BP recheck; metformin refill due", full chart), Robert Vance (07-22, failed-eligibility check), Linda Okonkwo (07-22 Annual Physical, Medicare COB), Dr. Sarah Okafor (availability applied, scheduleStepReady:true). Re-seed to refresh: `POST /api/admin/seed-demo-clinic-day {"practiceId":"160e14fa-…"}` then again with `"panel":true` (run the plain dictionaries call ONCE MORE after panel so availability applies to the newly-created provider). Portal-side chapters still need Margaret's portal account created once (rehearsal step 3).
+
 1. **Seed the practice (idempotent, safe to re-run):**
    `POST /api/admin/seed-demo-clinic-day` body `{"practiceId":"<demo practice>"}` → dictionaries + availability (`scheduleStepReady:true` in the response is the go signal).
 2. **Seed the cast:** same endpoint, body `{"practiceId":"<demo practice>","panel":true}` → Margaret Chen (established chart: HTN+T2DM, penicillin allergy, lisinopril+metformin, signed visit −90d with vitals, BCBS primary `BCB-4471-8802`) + Dr. Sarah Okafor + next Tuesday 10:00 follow-up (`panel.appointmentStart` in the response).
