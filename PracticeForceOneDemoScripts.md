@@ -56,7 +56,7 @@
 | 3 | **Check-In** | Front desk clicks **Check-in** on Margaret's card (or she checks in on the iPad wizard), then **Ready for Rooming** → **Send to Room** with the room number *(labels per founder flow 07-13, kanban 1754)* | Card moves Scheduled → Patient Arrived → Ready For Rooming → Rooming WITHOUT manual refresh; encounter created with check-in time | Rooming status visible board-wide; encounter open |
 | 4 | **Eligibility** | Desk runs the 270 from EligibilityCF | ACTIVE coverage returns with copay $30 + deductible/benefits (271 parse); result persists with checked-at | Green coverage banner; copay amount surfaced for checkout |
 | 5 | **Patient Chart** | Open Margaret's chart | Problem list (HTN, T2DM), allergy (penicillin — list, never a bland "none"), meds, vitals history, prior visits — all coherent | A chart that reads like a real 63-year-old's record |
-| 6 | **Provider Encounter** | Dr. Okafor: vitals (BP 132/84, HR 72) → review meds → renew metformin (eRx, non-controlled) → diagnoses I10 + E11.9 → SOAP note → **sign** | Vitals validate; eRx transmits (simulated network); ICD-10 codes attach; signing locks the note and drops a charge-review row | Signed, immutable note; charge in the review queue |
+| 6 | **Provider Encounter** | Dr. Okafor: vitals (BP 132/84, HR 72) → review meds → renew metformin (eRx, non-controlled) → diagnoses I10 + E11.9 → SOAP note → **sign** | Vitals validate; eRx transmits (simulated network); **the sent eRx auto-promotes onto the Medication List — Active, start-dated, linked to the order** (med-promotion CF-16, live 1765); ICD-10 codes attach; signing locks the note and drops a charge-review row | Signed, immutable note; renewed med on the med list; charge in the review queue |
 | 7 | **Checkout** | Collect the $30 copay; schedule the next 3-month follow-up; charge review → claim | Copay posts against today's visit (⚠ M9-90 checkout verification pending); follow-up books from the same availability; claim generates and scrubs clean | Receipt/posted payment; future appointment; claim in Ready-to-Submit (seeded status dictionary) |
 
 **Narration beats (demo storytelling, founder priority 5 — what the demonstrator SAYS at each step):**
@@ -65,7 +65,7 @@
 3. **Check-In:** "Margaret's here — Check-in, Ready for Rooming, Send to Room 4. Three clicks and watch the board tell the whole building where she is. No refresh, no retyping; the iPad in the lobby feeds the same board."
 4. **Eligibility:** "Before she sits down, we know her Blue Cross is active and her copay is thirty dollars. The desk never guesses."
 5. **Chart:** "Notice we didn't search for her again — the chart opened already looking at Margaret. Problems, allergies — penicillin, not 'none recorded' — meds, last visit's vitals."
-6. **Encounter:** "Dr. Okafor charts vitals, renews the metformin, codes the visit, signs. The moment she signs, the note locks and billing already has the charge."
+6. **Encounter:** "Dr. Okafor charts vitals, renews the metformin — and it lands right on Margaret's medication list, linked to the order — codes the visit, signs. The moment she signs, the note locks and billing already has the charge."
 7. **Checkout:** "Thirty dollars collected, her next follow-up booked from the same calendar, and the claim is queued — the visit paid for itself before Margaret reached the parking lot."
 *(Epilogue below — the cockpit shows the day happening.)*
 
