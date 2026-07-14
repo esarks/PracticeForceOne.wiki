@@ -14,6 +14,9 @@
 
 ## Rehearsal ledger
 
+**No-regression pass 2026-07-14 (live 1761, headless):** after a full day of founder-paired spine churn (kanban flow relabel Check-in→Ready for Rooming→Send to Room, send-to-room fixes, scheduling-in-CF program, deep-link prefill, appointments_cf v2.4 / checkin_cf v1.5), re-captured all 5 CF spine surfaces. Result: **NO REGRESSION** — F-4 clinical titles hold (Appointments / Check-In / etc.), F-5 named columns intact, rooming statuses (Rooming In Progress / Intake In Progress / Intake Complete) reflect the new flow, demo cast present. One finding: **F-11 strengthened to HIGH** (Check-InCF shows 85 rows of mostly cancelled UAT fixtures under a "today's schedule" label — routed to CF). Artifacts: `build/dlp-artifacts/mr9-noregress-1761/`.
+
+
 | Script | Last run | Build | Result | Friction filed |
 |---|---|---|---|---|
 | #1 Established patient — full visit | **RUN 2 (partial, headless) 2026-07-12 ~15:30Z on live 1731-1733** — F-5 config fix applied+verified (schedule/checkout render the cast: before/after sent to founder); **carry-chain walked LIVE: PASS** (appointment open → context set → ChartCF auto-focus); F-11 filed (list date-range shows UAT noise). Check-in re-captured ✅ (today-only list, full names — all THREE F-5 surfaces visually verified). Remaining: portal chapters, human walk. | 1734 | F-5 ✅×3 / carry ✅ / F-11 filed | F-11 |
