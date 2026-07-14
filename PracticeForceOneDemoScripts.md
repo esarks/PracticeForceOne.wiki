@@ -14,6 +14,8 @@
 
 ## Rehearsal ledger
 
+**No-regression pass 2026-07-14 (live 1768):** re-captured Check-InCF + EncounterCF after the founder-paired CF-surface wave (Check-InCF dead-end fix = 'Ready for Rooming' now returns to the Kanban so the clerk lands back on the board to Send to Room; EncounterCF return-to-Kanban + med-search prefix matching rosuva→rosuvastatin; kanban no longer blanks the patient search mid-flow). **NO REGRESSION** — F-4 clinical titles hold (Check-In / Encounter), F-5 columns intact, demo cast + rooming statuses (Intake In Progress / Intake Complete) render. The Check-InCF→Kanban nav-back improves demo step-3 continuity (clerk isn't stranded on the CF after Ready-for-Rooming). F-11/pollution unchanged (known — CF config + M9-92-POLLUTION founder decision). Artifacts: `build/dlp-artifacts/mr9-noregress-1768/`.
+
 **No-regression pass 2026-07-14 (live 1761, headless):** after a full day of founder-paired spine churn (kanban flow relabel Check-in→Ready for Rooming→Send to Room, send-to-room fixes, scheduling-in-CF program, deep-link prefill, appointments_cf v2.4 / checkin_cf v1.5), re-captured all 5 CF spine surfaces. Result: **NO REGRESSION** — F-4 clinical titles hold (Appointments / Check-In / etc.), F-5 named columns intact, rooming statuses (Rooming In Progress / Intake In Progress / Intake Complete) reflect the new flow, demo cast present. One finding: **F-11 strengthened to HIGH** (Check-InCF shows 85 rows of mostly cancelled UAT fixtures under a "today's schedule" label — routed to CF). Artifacts: `build/dlp-artifacts/mr9-noregress-1761/`.
 
 
