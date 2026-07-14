@@ -10,7 +10,7 @@
 
 | Item | What it guarantees (clinic terms) | Deployment evidence | Verified live | Follow-up |
 |---|---|---|---|---|
-| **X-1** gcloud auth | The whole fleet can deploy at all | founder reauth 2026-07-11 | ✅ authed `ptm@esarks.com` (recurs periodically — recipe in `UserBlockers.md`) | none; expect recurrence, recipe stands |
+| **X-1** gcloud auth | The whole fleet can deploy at all | founder reauth; **auth preflight in `cloud-deploy.ps1` (2026-07-14)** — stale token now fails in ~2s with the exact fix, not a multi-minute hang | ✅ authed `ptm@esarks.com` | **Root cause = Workspace reauth policy on USER creds (lapses ~daily).** Preflight is the demo-phase mitigation; **post-demo permanent fix = service-account or git-push trigger** (esarks-github connection exists) so the deploy stops depending on user login |
 | **X-2** deploy pipeline stability | A failed build can't wedge the deploy lane during demo prep | orphan-reclaim `15685044a`; pool defect-pair `0f80cf637` | ✅ **first fully-automatic orphan reclaim fired live on 1717** (dead build's lock taken over in one poll); no pool reclaim fires since 1714 | none |
 | **PR-1** audit-fallback sink (R15) | Audit events survive to the 6-yr HIPAA horizon, not 30 days | bucket + sink created 2026-07-11 | ✅ bucket ACTIVE, 2200-day retention, sink live | optional: replay-to-AUDIT_LOG job (MR9 candidate) |
 | **PR-2** uptime alerting (R3) | A mid-demo outage pages a human instead of going unnoticed | uptime check + 2 alert policies 2026-07-11 | ✅ **428/428 checks passed last hour**; both policies ENABLED; email → ptm@esarks.com | tune thresholds if noisy |
@@ -34,6 +34,7 @@
 3. **Instance-deletion is uncovered** — Cloud SQL backups die with the instance; no GCS export job yet (runbook §3).
 4. **Temporal-flag contract unproven live** (PR-8) — the flag-ON scheduling rules have never run against real traffic.
 5. **Config governance is paper** (PR-7) — the C-grade governance debt from the CF assessment is designed, not built; correct for the demo phase, but real until G1 ships.
+6. **Deploy auth still on user creds** — the ~daily Workspace reauth lapse is mitigated (fast-fail preflight, 2026-07-14) but not eliminated; the permanent fix (service-account or git-push trigger) is deferred post-demo to avoid deploy-lane churn during prep. Founder decision on which path when we get there.
 
 ---
 *Re-verify cadence: on every production-readiness change and at least weekly through the demo. Cross-refs: [ProductionRiskRegister](<PracticeForceOneProductionRiskRegister.md>) · [CFGovernanceDesign](<PracticeForceOneCFGovernanceDesign.md>) · [CFArchitectureAssessment](<PracticeForceOneCFArchitectureAssessment.md>) · MasterSchedule tab AgentMR8. Backup/restore runbook: `docs/runbooks/backup-restore.md`.*
