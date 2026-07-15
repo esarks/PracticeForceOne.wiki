@@ -14,7 +14,8 @@
 
 ## Pre-demo checklist (do once, before the room)
 
-1. **Data present** — the demo practice has: providers, an availability template, a few of today's appointments, a patient with insurance. (After a restage, ask AgentCF to run the dictionary + demo-day seed.)
+1. **Data present** — the demo practice has: providers, an availability template, a few of today's appointments, a patient with insurance.
+   - **After a restage, the new practice has NO dictionaries** (Charge Master / Visit Types / Claim Statuses show empty — this is data, not a broken screen). **Fix it in one command:** `node bin/restage-recover.mjs [practiceId]` (idempotent; re-seeds from `bin/demo-seed-pack.json`). Use `--dry` first to preview. Then `bin\uat-characterize.ps1 cf` should read 16/16.
 2. **One patient staged for the live visit** — e.g. *Casey Winters*, commercial insurance, here for a persistent cough. Have her registered but with **no medications yet** (so the med-promotion moment lands).
 3. **Sidebar oriented** — the **Today** zone (Dashboard, Kanban, Check-In Desk, Checkout Desk) and the **Configurable Forms** zone are the two you'll use.
 
