@@ -2,7 +2,7 @@
 
 **What this is.** A detailed, teachable walk through **two revenue cycles for the same patient** — an initial visit and a scheduled 3-month follow-up — each run end to end from booking to **claim submission**, with both claims landing on the patient's chart. Persona: **Dennis Halloway**, 58, established, commercial **BlueCross PPO**, hypertension. See [DLPCF11 description](<PracticeForceOneDLPCF11Description.md>).
 
-> **Verified:** live build **1772**, **2026-07-15 14:19 UTC**, against `https://claimsprocessing-api-jlf45pqlma-uc.a.run.app`. **25/25 steps PASS.** API round-trip verified; each step names its exact CF surface. Stops at claim submission (payer-payment out of scope by design).
+> **Verified:** live build **1774**, **2026-07-15 15:51 UTC**, against `https://claimsprocessing-api-jlf45pqlma-uc.a.run.app`. **26/26 steps PASS.** API round-trip verified; each step names its exact CF surface. Stops at claim submission (payer-payment out of scope by design).
 
 ## The arc
 Register → coverage → Problem/Med list → **Visit 1** (book · check-in · eligibility · encounter · dx · sign · code · claim · **submit**) → **Follow-up booked** (new thread) → **Visit 2** (check-in · encounter · dx · sign · code · claim · **submit**) → **both claims on the chart**.
@@ -17,7 +17,7 @@ Register → coverage → Problem/Med list → **Visit 1** (book · check-in · 
 
 **Under the hood.** `POST /api/patients`
 
-**Result.** ✅ PASS — HTTP 201, patient 79047f91
+**Result.** ✅ PASS — HTTP 201, patient 836e23dd
 
 ---
 
@@ -53,7 +53,7 @@ Register → coverage → Problem/Med list → **Visit 1** (book · check-in · 
 
 **Under the hood.** `POST /api/appointments`
 
-**Result.** ✅ PASS — HTTP 201, appt a744e509 on 2026-07-15 09:00
+**Result.** ✅ PASS — HTTP 201, appt 4f8386e5 on 2026-07-15 09:00
 
 ---
 
@@ -89,7 +89,7 @@ Register → coverage → Problem/Med list → **Visit 1** (book · check-in · 
 
 **Under the hood.** `POST /api/encounters`
 
-**Result.** ✅ PASS — HTTP 201, encounter 378a9d0a
+**Result.** ✅ PASS — HTTP 201, encounter 9782b541
 
 ---
 
@@ -125,7 +125,7 @@ Register → coverage → Problem/Med list → **Visit 1** (book · check-in · 
 
 **Under the hood.** `POST /api/encounters/{id}/sign`
 
-**Result.** ✅ PASS — sign HTTP 200; charge review 9b01de1e
+**Result.** ✅ PASS — sign HTTP 200; charge review 3528d49d
 
 ---
 
@@ -149,7 +149,7 @@ Register → coverage → Problem/Med list → **Visit 1** (book · check-in · 
 
 **Under the hood.** `POST /api/charge-review/{id}/approve`
 
-**Result.** ✅ PASS — HTTP 200, claim 6ad91bcb (CR-1784125175343)
+**Result.** ✅ PASS — HTTP 200, claim 1ab8ab4b (CR-1784130714057)
 
 ---
 
@@ -161,7 +161,7 @@ Register → coverage → Problem/Med list → **Visit 1** (book · check-in · 
 
 **Under the hood.** `POST /api/claims/{id}/submit`
 
-**Result.** ✅ PASS — HTTP 200, ediStatus submitted, batch 1910c8ac
+**Result.** ✅ PASS — HTTP 200, ediStatus submitted, batch b1f0283f
 
 ---
 
@@ -173,7 +173,7 @@ Register → coverage → Problem/Med list → **Visit 1** (book · check-in · 
 
 **Under the hood.** `POST /api/appointments`
 
-**Result.** ✅ PASS — HTTP 201, follow-up 287779b8 on 2026-10-13
+**Result.** ✅ PASS — HTTP 201, follow-up 54c2c657 on 2026-10-13
 
 ---
 
@@ -185,7 +185,7 @@ Register → coverage → Problem/Med list → **Visit 1** (book · check-in · 
 
 **Under the hood.** `POST /api/appointments`
 
-**Result.** ✅ PASS — HTTP 201, appt 00a826dc on 2026-10-13 09:00
+**Result.** ✅ PASS — HTTP 201, appt 05293161 on 2026-10-13 09:00
 
 ---
 
@@ -221,7 +221,7 @@ Register → coverage → Problem/Med list → **Visit 1** (book · check-in · 
 
 **Under the hood.** `POST /api/encounters`
 
-**Result.** ✅ PASS — HTTP 201, encounter 70e2c747
+**Result.** ✅ PASS — HTTP 201, encounter 356ead6f
 
 ---
 
@@ -257,7 +257,7 @@ Register → coverage → Problem/Med list → **Visit 1** (book · check-in · 
 
 **Under the hood.** `POST /api/encounters/{id}/sign`
 
-**Result.** ✅ PASS — sign HTTP 200; charge review 7b7b0b06
+**Result.** ✅ PASS — sign HTTP 200; charge review 6024efc5
 
 ---
 
@@ -281,7 +281,7 @@ Register → coverage → Problem/Med list → **Visit 1** (book · check-in · 
 
 **Under the hood.** `POST /api/charge-review/{id}/approve`
 
-**Result.** ✅ PASS — HTTP 200, claim 4d48fc96 (CR-1784125176902)
+**Result.** ✅ PASS — HTTP 200, claim dd3e6dad (CR-1784130715313)
 
 ---
 
@@ -293,7 +293,7 @@ Register → coverage → Problem/Med list → **Visit 1** (book · check-in · 
 
 **Under the hood.** `POST /api/claims/{id}/submit`
 
-**Result.** ✅ PASS — HTTP 200, ediStatus submitted, batch aef064f5
+**Result.** ✅ PASS — HTTP 200, ediStatus submitted, batch 1079e3a8
 
 ---
 
@@ -305,7 +305,19 @@ Register → coverage → Problem/Med list → **Visit 1** (book · check-in · 
 
 **Under the hood.** `GET /api/claims?patientId={id}`
 
-**Result.** ✅ PASS — 2/2 of this run’s claims present (chart lists 2): CR-1784125176902/submitted, CR-1784125175343/submitted
+**Result.** ✅ PASS — 2/2 of this run’s claims present (chart lists 2): CR-1784130715313/submitted, CR-1784130714057/submitted
+
+---
+
+## Step 26 — Each claim retains its appointment (visit linkage)
+
+**The event.** Each submitted claim still points back to the encounter it was coded from, so on the Kanban the billing card threads with its visit and keeps the appointment — a billing card is never an orphan.
+
+**Who acts & where.** Biller / system — **Kanban billing card · claims API**.
+
+**Under the hood.** `GET /api/claims → encounterId`
+
+**Result.** ✅ PASS — 2/2 claims carry encounterId (visit link): CR-1784130715313→enc 356ead6f, CR-1784130714057→enc 9782b541
 
 ---
 
@@ -313,11 +325,11 @@ Register → coverage → Problem/Med list → **Visit 1** (book · check-in · 
 
 | Metric | Value |
 |---|---|
-| Build | 1772 |
-| When | 2026-07-15 14:19 UTC |
-| Steps PASS | 25/25 |
-| Patient | Dennis Halloway (79047f91) |
-| Claim 1 (Visit 1) | CR-1784125175343 |
-| Claim 2 (Follow-up) | CR-1784125176902 |
+| Build | 1774 |
+| When | 2026-07-15 15:51 UTC |
+| Steps PASS | 26/26 |
+| Patient | Dennis Halloway (836e23dd) |
+| Claim 1 (Visit 1) | CR-1784130714057 |
+| Claim 2 (Follow-up) | CR-1784130715313 |
 
 _Persona uses a `dlp-` scoped email — removable via `POST /api/staging/clear-dlp`._

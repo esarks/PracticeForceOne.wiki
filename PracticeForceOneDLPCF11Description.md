@@ -1,6 +1,6 @@
 # PracticeForceOne — DLPCF11: Two Visits, Two Claims — Submit, Follow-Up, Submit
 
-**Part of:** [DLPCF Certification Library](<PracticeForceOneDLPCFLibrary.md>) · **Owner:** AgentDLP · **Created:** 2026-07-15 · **Status:** DEFINED — runner next
+**Part of:** [DLPCF Certification Library](<PracticeForceOneDLPCFLibrary.md>) · **Owner:** AgentDLP · **Created:** 2026-07-15 · **Status:** PROVEN — 26/26 on live build 1774 (see [Walkthrough](<PracticeForceOneDLPCF11Walkthrough.md>))
 
 **Why this scenario.** Every journey in the library runs **one** visit's revenue cycle and stops at claim submission (DLPCF1/2) or a denial (DLPCF5). DLPCF11 runs **two** revenue cycles for the **same patient** — an initial visit *and* a scheduled **follow-up** — each a complete `encounter → sign → code → claim → submit` cycle. It stops at **claim submission** (the clearinghouse hand-off); the paid/remittance half is deliberately out of scope (a later journey). What it uniquely proves is the part that is fully built today: the in-workflow **Create Appointment / follow-up thread**, two claims **coexisting as distinct threads** on the board (the yellow/cyan multi-thread highlight), and **both submitted claims** auditable from the **Patient Chart → Claims** history. Because it depends on **no unbuilt feature**, DLPCF11 is a clean, fully-runnable proof.
 
@@ -38,4 +38,12 @@
 Per step: the live API result (appointment IDs, encounter IDs, charge-review IDs, **claim IDs + submitted status + EDI batch IDs** for both cycles) with PASS/FAIL and the exact friction observed. Verified against the live build. Screenshots added when the headless-Chrome harness is available in-environment (currently API-verified, each step still naming its exact CF surface).
 
 ## Run ledger
-_(empty — runner next. Will record: build #, date, per-step PASS/FAIL, both submitted claim IDs, and the final chart-history read showing two claims.)_
+| Build | Date (UTC) | Result | Both claims submitted | Chart shows both | Appointment retained |
+|---|---|---|---|---|---|
+| 1774 | 2026-07-15 15:51 | **26/26 PASS** | ✅ (EDI batches issued for both cycles) | ✅ 2/2 on Patient Chart › Claims | ✅ both claims carry `encounterId` (step 26) |
+
+The 2026-07-15 run added **step 26** (retention proof): each submitted claim carries its
+`encounterId` visit linkage, so on the Kanban the billing card threads with its visit and
+keeps the appointment — a billing card is never an orphan. Runner: `bin/dlpcf11.mjs`
+(re-runnable without a restage; patient is unique per run). Full detail in the
+[Walkthrough](<PracticeForceOneDLPCF11Walkthrough.md>).
