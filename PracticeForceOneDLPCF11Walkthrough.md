@@ -2,7 +2,7 @@
 
 **What this is.** A detailed, teachable walk through **two revenue cycles for the same patient** — an initial visit and a scheduled 3-month follow-up — each run end to end from booking to **claim submission**, with both claims landing on the patient's chart. Persona: **Dennis Halloway**, 58, established, commercial **BlueCross PPO**, hypertension. See [DLPCF11 description](<PracticeForceOneDLPCF11Description.md>).
 
-> **Verified:** live build **1772**, **2026-07-15 14:14 UTC**, against `https://claimsprocessing-api-jlf45pqlma-uc.a.run.app`. **25/25 steps PASS.** API round-trip verified; each step names its exact CF surface. Stops at claim submission (payer-payment out of scope by design).
+> **Verified:** live build **1772**, **2026-07-15 14:19 UTC**, against `https://claimsprocessing-api-jlf45pqlma-uc.a.run.app`. **25/25 steps PASS.** API round-trip verified; each step names its exact CF surface. Stops at claim submission (payer-payment out of scope by design).
 
 ## The arc
 Register → coverage → Problem/Med list → **Visit 1** (book · check-in · eligibility · encounter · dx · sign · code · claim · **submit**) → **Follow-up booked** (new thread) → **Visit 2** (check-in · encounter · dx · sign · code · claim · **submit**) → **both claims on the chart**.
@@ -17,7 +17,7 @@ Register → coverage → Problem/Med list → **Visit 1** (book · check-in · 
 
 **Under the hood.** `POST /api/patients`
 
-**Result.** ✅ PASS — HTTP 201, patient 0510cb79
+**Result.** ✅ PASS — HTTP 201, patient 79047f91
 
 ---
 
@@ -53,7 +53,7 @@ Register → coverage → Problem/Med list → **Visit 1** (book · check-in · 
 
 **Under the hood.** `POST /api/appointments`
 
-**Result.** ✅ PASS — HTTP 201, appt 35b2c46d on 2026-07-15 09:00
+**Result.** ✅ PASS — HTTP 201, appt a744e509 on 2026-07-15 09:00
 
 ---
 
@@ -89,7 +89,7 @@ Register → coverage → Problem/Med list → **Visit 1** (book · check-in · 
 
 **Under the hood.** `POST /api/encounters`
 
-**Result.** ✅ PASS — HTTP 201, encounter 5d413873
+**Result.** ✅ PASS — HTTP 201, encounter 378a9d0a
 
 ---
 
@@ -125,7 +125,7 @@ Register → coverage → Problem/Med list → **Visit 1** (book · check-in · 
 
 **Under the hood.** `POST /api/encounters/{id}/sign`
 
-**Result.** ✅ PASS — sign HTTP 200; charge review fd44fa5c
+**Result.** ✅ PASS — sign HTTP 200; charge review 9b01de1e
 
 ---
 
@@ -149,7 +149,7 @@ Register → coverage → Problem/Med list → **Visit 1** (book · check-in · 
 
 **Under the hood.** `POST /api/charge-review/{id}/approve`
 
-**Result.** ✅ PASS — HTTP 200, claim f673b843 (CR-1784124898885)
+**Result.** ✅ PASS — HTTP 200, claim 6ad91bcb (CR-1784125175343)
 
 ---
 
@@ -161,7 +161,7 @@ Register → coverage → Problem/Med list → **Visit 1** (book · check-in · 
 
 **Under the hood.** `POST /api/claims/{id}/submit`
 
-**Result.** ✅ PASS — HTTP 200, ediStatus submitted, batch 0c37aeee
+**Result.** ✅ PASS — HTTP 200, ediStatus submitted, batch 1910c8ac
 
 ---
 
@@ -173,7 +173,7 @@ Register → coverage → Problem/Med list → **Visit 1** (book · check-in · 
 
 **Under the hood.** `POST /api/appointments`
 
-**Result.** ✅ PASS — HTTP 201, follow-up e89afd66 on 2026-10-13
+**Result.** ✅ PASS — HTTP 201, follow-up 287779b8 on 2026-10-13
 
 ---
 
@@ -185,7 +185,7 @@ Register → coverage → Problem/Med list → **Visit 1** (book · check-in · 
 
 **Under the hood.** `POST /api/appointments`
 
-**Result.** ✅ PASS — HTTP 201, appt 470ed4d3 on 2026-10-13 09:00
+**Result.** ✅ PASS — HTTP 201, appt 00a826dc on 2026-10-13 09:00
 
 ---
 
@@ -221,7 +221,7 @@ Register → coverage → Problem/Med list → **Visit 1** (book · check-in · 
 
 **Under the hood.** `POST /api/encounters`
 
-**Result.** ✅ PASS — HTTP 201, encounter ae99ae74
+**Result.** ✅ PASS — HTTP 201, encounter 70e2c747
 
 ---
 
@@ -257,7 +257,7 @@ Register → coverage → Problem/Med list → **Visit 1** (book · check-in · 
 
 **Under the hood.** `POST /api/encounters/{id}/sign`
 
-**Result.** ✅ PASS — sign HTTP 200; charge review 5e63436d
+**Result.** ✅ PASS — sign HTTP 200; charge review 7b7b0b06
 
 ---
 
@@ -281,7 +281,7 @@ Register → coverage → Problem/Med list → **Visit 1** (book · check-in · 
 
 **Under the hood.** `POST /api/charge-review/{id}/approve`
 
-**Result.** ✅ PASS — HTTP 200, claim 4fe5c5d3 (CR-1784124900310)
+**Result.** ✅ PASS — HTTP 200, claim 4d48fc96 (CR-1784125176902)
 
 ---
 
@@ -293,7 +293,7 @@ Register → coverage → Problem/Med list → **Visit 1** (book · check-in · 
 
 **Under the hood.** `POST /api/claims/{id}/submit`
 
-**Result.** ✅ PASS — HTTP 200, ediStatus submitted, batch 4df0f024
+**Result.** ✅ PASS — HTTP 200, ediStatus submitted, batch aef064f5
 
 ---
 
@@ -305,7 +305,7 @@ Register → coverage → Problem/Med list → **Visit 1** (book · check-in · 
 
 **Under the hood.** `GET /api/claims?patientId={id}`
 
-**Result.** ✅ PASS — 2/2 of this run’s claims present (chart lists 2): CR-1784124900310/submitted, CR-1784124898885/submitted
+**Result.** ✅ PASS — 2/2 of this run’s claims present (chart lists 2): CR-1784125176902/submitted, CR-1784125175343/submitted
 
 ---
 
@@ -314,10 +314,10 @@ Register → coverage → Problem/Med list → **Visit 1** (book · check-in · 
 | Metric | Value |
 |---|---|
 | Build | 1772 |
-| When | 2026-07-15 14:14 UTC |
+| When | 2026-07-15 14:19 UTC |
 | Steps PASS | 25/25 |
-| Patient | Dennis Halloway (0510cb79) |
-| Claim 1 (Visit 1) | CR-1784124898885 |
-| Claim 2 (Follow-up) | CR-1784124900310 |
+| Patient | Dennis Halloway (79047f91) |
+| Claim 1 (Visit 1) | CR-1784125175343 |
+| Claim 2 (Follow-up) | CR-1784125176902 |
 
 _Persona uses a `dlp-` scoped email — removable via `POST /api/staging/clear-dlp`._
