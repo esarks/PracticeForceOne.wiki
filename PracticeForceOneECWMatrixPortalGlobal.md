@@ -19,7 +19,7 @@ Trace any entry to its screenshot files via `review-ledger.tsv` in
 ## Completion Status — as of 2026-07-16 (current live build)
 
 - **Assessment & specification: ✅ COMPLETE.** All 9 findings on this page are fully inventoried (every field, tab, and navigation component + a PFO implementation target).
-- **Implementation: 🟢 2 live/done · 🟡 1 working screen (build-slice or demo surface) · ⏸️ 3 deferred · ⬜ 3 not started (of 9).** Sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>); fleet directive in `AGENTS.md`.
+- **Implementation: 🟢 3 live/done · 🟡 1 working screen (build-slice or demo surface) · ⏸️ 2 deferred · ⬜ 3 not started (of 9).** Sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>); fleet directive in `AGENTS.md`.
 
 > **Reading the numbers.** 🟢 = the deep every-field finding is substantially delivered. 🟡 = a **live, working screen exists** for this finding — either a real build-slice or one of AgentCF's live configurable screens (current live build) that covers this eCW screen at **demo depth** (deep field-by-field parity still open). The 🟡 demo-surface mapping is AgentECW's first pass from the AgentCF sheet; CF is confirming depth per row. So 🟡 means "you can click it today, not that it's finished."
 
@@ -35,9 +35,9 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 | ECW-PT-5 | Portal Settings admin console | ⏸️ Below the line (07-12 orchestration directive; post-demo) |
 | ECW-GL-2 | Favorites | ⬜ Not started |
 | ECW-GL-3 | pessimistic RECORD LOCKING | ⬜ Not started |
-| ECW-PT-6 | Patient Communication Settings depth | 🟢 LIVE — 1789 (per-channel comm prefs + registry flags on patients.html; API round-trip proven) |
+| ECW-PT-6 | Patient Communication Settings depth | 🟢 Live — 1789 (GET/PUT /api/patient-communication-preferences + pati |
 
-**Rollup: 2 live · 1 working screen · 3 deferred · 3 not started (of 9).**
+**Rollup: 3 live · 1 working screen · 2 deferred · 3 not started (of 9).**
 
 *Regenerated 2026-07-16 from the unified status across all `MasterSchedule.xlsx` sheets + AgentECW's surface→ECW crosswalk. Documentation-only lane (AgentECW).*
 
