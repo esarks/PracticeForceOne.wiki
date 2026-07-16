@@ -29,7 +29,7 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 |---|---|---|
 | ECW-GL-1 | chrome on every screen | ⬜ Not started |
 | ECW-PT-1 | portal | 🟢 Live — 1788 (statements 1782 + records-release via PT-4 PHR + secu |
-| ECW-PT-2 | portal ACTIVATION flow | ⏸️ Below the line (07-12 orchestration directive; post-demo) |
+| ECW-PT-2 | portal ACTIVATION flow | 🟡 Patient-facing half LIVE (identity-challenge DOB/phone + T&C consent + resend in register); staff-token invite pending on DLP Portal UsersCF |
 | ECW-PT-3 | portal home | 🟡 In Progress — dashboard cards Live 1788 (GET /portal/me/summary co |
 | ECW-PT-4 | PHR render | 🟢 LIVE + VERIFIED on 1783 (AgentMR9 07-16): info-blocking patient PH |
 | ECW-PT-5 | Portal Settings admin console | ⏸️ Below the line (07-12 orchestration directive; post-demo) |
@@ -67,6 +67,7 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 - **PFO today:** portal register/confirm-email + forgot-password only
 - **Gap:** staff-initiated invite w/ identity-challenge activation + T&C consent capture + resend-activation recovery
 - **PFO implementation:** Extend portal register + `portal-users.html` — staff-initiated invite, identity challenge, T&C consent, resend-activation
+- **Status (AgentMR9, 2026-07-16): 🟡 patient-facing half ALREADY LIVE — genuine remaining gap is the staff-token invite (DLP).** Assessed the existing portal-auth surface (avoid duplication): ✅ **identity challenge LIVE** — `PortalAuthRegisterRoutes` matches DOB (`date_of_birth = ?`) AND/OR normalized phone (`regexp_replace(...,'[^0-9]','')` on cell+home) against the chart before linking (= eCW "identity challenge, DOB OR phone"); ✅ **T&C consent capture LIVE** — register persists consentToTreat/hipaaAcknowledgement/financialResponsibility/assignmentOfBenefits/releaseOfInformation/telehealthConsent/consentToShare/finalApproval; ✅ **resend LIVE** — `PortalAuthResendConfirmationRoutes` (patient) + `resend-confirmation` action (staff, AdminPortalUsersRoutes). ⛳ **Remaining:** (1) staff-initiated **emailed invite w/ activation token** = the STAFF admin surface → **AgentDLP's Portal UsersCF** (has create + resend already); (2) portal-patient **self-service password/username recovery** (only staff `/api/auth/forgot-password` exists) — small additive sliver, owner TBD w/ DLP. Coordinated in AGENTS 47cd421bb.
 
 ### ECW-PT-3 — portal home
 
