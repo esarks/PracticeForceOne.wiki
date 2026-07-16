@@ -176,6 +176,32 @@
 2. "Every card is a patient somewhere in the building. Nothing on this screen is staged — you watched us book, arrive, and room these people in the last twenty minutes."
 3. "And the cockpit: today's visits, today's claims, today's money — the practice can see itself operate. That is the product."
 
+## Script #6 — Patient Portal Showcase (the patient's side of the visit)
+
+*Added 2026-07-16 (AgentMR9) — showcases the patient-facing portal features that landed on builds 1783–1791. Optional closing chapter: run it after the clinical spine to show the SAME visit from the patient's phone. All steps verified live on 1791 as Margaret.*
+
+**Cast:** Margaret Chen — **margaret.chen.demo@example.net / MargaretChen!2026** (portal account linked to chart `fd2e9eb5`, Coastal). Sign in at `/portal/login.html`.
+**Premise:** *"Everything the practice just did — Margaret sees her side of it on her phone, the same afternoon."*
+
+| # | Demonstrator does | System shows | Output / point |
+|---|---|---|---|
+| 1 | **Portal home** — sign in as Margaret | Visit-first hero ("Start Check-In" + her next visit) **plus** the new **"Your Health, at a Glance" dashboard cards** with live counts (Appointments, Messages, Medications, Lab Results, Statements w/ balance) | One glance answers "what's going on with my care" — counts pulled live from her chart (`/api/portal/me/summary`) |
+| 2 | **My Medical Records** | Info-blocking **PHR** (PT-4): problems w/ ICD-10, allergies, medications, immunizations, visit history, released lab results — date-range filter + Print/Save-PDF | The patient can actually GET her record (21st-Century-Cures info-blocking), not a "call the office" dead-end |
+| 3 | **Account & Statements** | Current balance (red if owed / green if $0) + statement history + front-desk pay guidance | Billing transparency without an online-payment dead-end |
+| 4 | **Messages** | Secure thread: Margaret composes "question about my medication" → it lands in the **staff inbox** (front desk replies) → she sees the reply | Real two-way secure messaging, patient↔practice, HIPAA-scoped |
+| 5 | **Refill & Referral Requests** | Toggle: request a **medication refill** (e.g. metformin — the same one from today's visit), a **specialist referral**, or **family access** (name+DOB → staff verify) → each lands in the staff queue with her name | The portal-home nav a patient expects — and every request is actionable by the front desk |
+| 6 | **(Staff side, optional split-screen)** | Front desk opens the patient-requests / messages queue — Margaret's refill + message appear under "Chen, Margaret" | Closes the loop: what the patient sends, the practice sees |
+
+**Epilogue:** *"The visit doesn't end at checkout. Her records, her bill, her refill, a message to her doctor — she carries the whole thing home in her pocket, and the front desk sees every bit of it."*
+**Known dependencies:** Margaret's portal account provisioned on Coastal (`node bin/demo-portal-recover.mjs` after any restage) · builds ≥1791 · features: PT-1 messaging, PT-3 dashboard cards + refill/referral/family requests, PT-4 PHR, PT-6 comm-prefs (staff-side `patients.html` Communication tab, optional).
+
+**Narration beats (#6 — the patient's side):**
+1. "Everything you just watched — Margaret sees it from her phone. Her records, released to her, not locked in our system."
+2. "She asks for her metformin refill and messages her doctor — and it lands in the front desk's queue, no phone tag."
+3. "That's the whole point: one visit, and the patient leaves holding all of it."
+
+---
+
 ## Script template
 
 ```
