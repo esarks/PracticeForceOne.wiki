@@ -1,12 +1,12 @@
-# PracticeForceOne — DLPCW: The Comprehensive Clinic Day (Documentation)
+# PracticeForceOne — DLPCF13: The Comprehensive Clinic Day (full Day-in-the-Life)
 
-**Owner:** AgentDLP · **Created:** 2026-07-15 · **Status:** PROVEN — 18/18 on live build 1779 (see [Walkthrough](<PracticeForceOneDLPWalkthrough.md>)) · **Runner:** `bin/dlp-walkthrough.mjs`
+**Owner:** AgentDLP · **Created:** 2026-07-15 · **Status:** PROVEN — 18/18 on live build 1779 (see [Walkthrough](<PracticeForceOneDLPCF13Walkthrough.md>)) · **Runner:** `bin/dlp-walkthrough.mjs`
 
-**What the DLPCW is.** The **Day-in-the-Life Complete Walkthrough** — one patient carried through **the entire clinic day, front to back, on the current UI**, from the moment they're registered to the moment their claim is auditable on the chart. Where the DLPCF library zooms into a single surface (DLPCF12 = check-in/check-out in detail), the **DLPCW is the wide shot**: the whole revenue cycle and clinical spine in one continuous journey, so you can review that a real clinic can run its normal day end to end. It is API-driven against the live system, and every step is verified with runtime evidence and named to the surface a real staffer would use.
+**What DLPCF13 is.** The **Comprehensive Day-in-the-Life** (the DLPCW base) — one patient carried through **the entire clinic day, front to back, on the current UI**, from the moment they're registered to the moment their claim is auditable on the chart. Where the DLPCF library zooms into a single surface (DLPCF12 = check-in/check-out in detail), DLPCF13 is the **wide shot**: the whole revenue cycle and clinical spine in one continuous journey, so you can review that a real clinic can run its normal day end to end. It is API-driven against the live system, and every step is verified with runtime evidence and named to the surface a real staffer would use.
 
 **The persona.** *Walter Kensington*, 67, a **new** cardiology patient at **Bay Area Cardiology**, commercial **BlueCross PPO**, seen for a cardiology work-up (hyperlipidemia E78.5 + hypertension I10). New-patient chosen deliberately: it exercises registration, first-time problem/medication reconciliation, first coverage entry, and a brand-new encounter — the fullest version of the day.
 
-## What the DLPCW proves (the certification question)
+## What DLPCF13 proves (the certification question)
 > *"Can a real clinic complete a full patient day — reception, nursing, provider, billing — without friction, on the current screens?"*
 
 It proves the **complete chain** works together, not just each piece in isolation:
@@ -40,7 +40,7 @@ It proves the **complete chain** works together, not just each piece in isolatio
 ## Companion references
 - [CheckInOut.html](</ui/CheckInOut.html>) — the check-in/check-out flow model this journey traverses at steps 6 and 17.
 - [DLPCF12](<PracticeForceOneDLPCF12Description.md>) — the check-in/check-out *deep dive* (the same two steps, broken out).
-- [DLPCF Certification Library](<PracticeForceOneDLPCFLibrary.md>) — the scenario library the DLPCW anchors.
+- [DLPCF Certification Library](<PracticeForceOneDLPCFLibrary.md>) — the scenario library DLPCF13 anchors.
 
 ## Evidence contract
 Per step: the live API result (patient/appointment/encounter/charge-review/claim IDs, statuses, med-list counts, EDI batch) with PASS/FAIL and the exact surface named. Verified against the live build; re-runnable any time via `node bin/dlp-walkthrough.mjs` (writes the Walkthrough.md).
@@ -50,4 +50,4 @@ Per step: the live API result (patient/appointment/encounter/charge-review/claim
 |---|---|---|---|
 | 1779 | 2026-07-15 | **18/18 PASS** | full day clean: continuity carry-forward, eRx→med-list, auto-priced 99214, clean-claim submit (EDI batch), checkout + follow-up, chart audit |
 
-Full step-by-step in the [Walkthrough](<PracticeForceOneDLPWalkthrough.md>).
+Full step-by-step in the [Walkthrough](<PracticeForceOneDLPCF13Walkthrough.md>).

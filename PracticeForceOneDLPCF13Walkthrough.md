@@ -1,4 +1,4 @@
-# PracticeForceOne — DLP Clinic Walkthrough (Current-UI Day-in-the-Life)
+# PracticeForceOne — DLPCF13 Walkthrough: The Comprehensive Clinic Day (Current-UI Day-in-the-Life)
 
 **What this is.** A complete, teachable walk through **one patient's entire journey** — from registration to a paid-ready claim — across the current Configurable-Forms UI. Every step names the **screen the user is on**, **what they click**, the **API under the hood**, and the **live result**. Persona: **Walter Kensington**, a new cardiology patient at **Bay Area Cardiology** seeing the provider.
 

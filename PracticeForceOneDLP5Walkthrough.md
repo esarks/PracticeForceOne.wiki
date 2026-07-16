@@ -560,6 +560,6 @@ deploy state.
   (teardown clears).
 
 *Companion: `PracticeForceOneDLP7Walkthrough.md` (MR7/MR8 security & data-integrity journey),
-`PracticeForceOneDLP6Walkthrough.md` (prior-auth procedure journey), `PracticeForceOneDLPWalkthrough.md`
+`PracticeForceOneDLP6Walkthrough.md` (prior-auth procedure journey), `PracticeForceOneDLPCF13Walkthrough.md`
 (DLP4 clinical base). The daily-operations equivalent lives in the app repo at
 `jac2024/app/com/claimsprocessing/Workflow.md` → "DLP5 End-to-End Step Reference".*

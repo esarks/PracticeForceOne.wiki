@@ -594,5 +594,5 @@ in the **Pass/fail** line.
   `ready_for_coding` → `claim_needs_scrub` → `patient_balance` → (teardown clears).
 
 *Companion: `PracticeForceOneDLP6Walkthrough.md` (prior-auth procedure journey),
-`PracticeForceOneDLP5Walkthrough.md` (AI capabilities), `PracticeForceOneDLPWalkthrough.md` (DLP4 clinical
+`PracticeForceOneDLP5Walkthrough.md` (AI capabilities), `PracticeForceOneDLPCF13Walkthrough.md` (DLP4 clinical
 base). Daily-operations reference: app repo `jac2024/app/com/claimsprocessing/Workflow.md`.*

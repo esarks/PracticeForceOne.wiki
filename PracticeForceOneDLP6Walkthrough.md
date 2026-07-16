@@ -493,6 +493,6 @@ after each step.
   Medigap auto-queued** by the payment.
 
 *Companion: `PracticeForceOneDLP7Walkthrough.md` (MR7/MR8 security & data-integrity journey),
-`PracticeForceOneDLP5Walkthrough.md` (AI-capabilities journey), `PracticeForceOneDLPWalkthrough.md`
+`PracticeForceOneDLP5Walkthrough.md` (AI-capabilities journey), `PracticeForceOneDLPCF13Walkthrough.md`
 (DLP4 clinical base). The daily-operations reference lives in the app repo at
 `jac2024/app/com/claimsprocessing/Workflow.md`.*

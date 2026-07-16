@@ -189,7 +189,7 @@ Step-by-step teaching walkthroughs — each traces one patient through the whole
 - [PracticeForceOneDLP7Walkthrough.md](PracticeForceOneDLP7Walkthrough.md) — **DLP7: MR7 + MR8 security/data-integrity verification** (Marcus Ellison). Asserts portal lockout (423), RBAC Phase-3 403-by-role, write-reply honesty + error sanitization, atomic sign, durable audit + 401, eRx drug-safety, break-glass audit, field-integrity, MFA step-up, health DB probe — each flag-auto-detecting. Verified 20/20.
 - [PracticeForceOneDLP6Walkthrough.md](PracticeForceOneDLP6Walkthrough.md) — **DLP6: prior-authorized in-office procedure** (Eleanor Whitfield). Minimal registration → detailed check-in (Medicare + Medigap) → eligibility → prior auth create + approve → encounter (diagnosis + procedure CPT 20610/99213) → eRx sent → 837 → payment + required write-off → closed. Verified 19/19; durable across restaging.
 - [PracticeForceOneDLP5Walkthrough.md](PracticeForceOneDLP5Walkthrough.md) — **DLP5: AI-capabilities journey** (Robert Castellano). Feature-flag enablement, AI coding, denial-risk scoring, copilot, appeal generation, denial autopilot, self-tuning rules — over a full clinical + financial close.
-- [PracticeForceOneDLPWalkthrough.md](PracticeForceOneDLPWalkthrough.md) — **DLP4: cardiology clinical base** — the happy-path new-patient visit the AI/procedure journeys build on.
+- [PracticeForceOneDLPCF13Walkthrough.md](PracticeForceOneDLPCF13Walkthrough.md) — **DLPCF13: comprehensive clinic day** — the full new-patient day-in-the-life the AI/procedure journeys build on.
 
 ### [PracticeForceOneLinkedIn2.md](PracticeForceOneLinkedIn2.md)
 **LinkedIn Series 2: How to Implement Real Agent AIs in a Working Application**
