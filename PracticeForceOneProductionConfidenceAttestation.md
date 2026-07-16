@@ -38,3 +38,33 @@
 
 ---
 *Re-verify cadence: on every production-readiness change and at least weekly through the demo. Cross-refs: [ProductionRiskRegister](<PracticeForceOneProductionRiskRegister.md>) · [CFGovernanceDesign](<PracticeForceOneCFGovernanceDesign.md>) · [CFArchitectureAssessment](<PracticeForceOneCFArchitectureAssessment.md>) · MasterSchedule tab AgentMR8. Backup/restore runbook: `docs/runbooks/backup-restore.md`.*
+
+---
+
+## Final August Sprint — MR8 deliverable (2026-07-16, live 1783)
+
+The five questions, answered from the production-readiness seat (evidence, not claims):
+
+**1. Could a physician complete an entire clinic day without returning to ECW?**
+From the infrastructure layer: **yes — nothing in production-readiness forces an ECW return.** The 18-step workflow passes end-to-end at the API layer (full characterization 137/137 on live; CF-14 demo spine certified), the platform self-heals (pool reclaim + deploy-lock orphan reclaim), backs up (4-day cadence + a restore drill with a measured ~17-min RTO), and is monitored (uptime + connection alerts to the founder). Feature-completeness of the 18 steps is CF/DLP/MR9's certification to give; the *foundation* they run on is solid.
+
+**2. Where would users hesitate?** Not from infrastructure — it's invisible when healthy. The one transient I found (Kanban status read-after-write) is masked by the UI's 900ms reload, so the card moves on the first click. No infra-caused hesitation.
+
+**3. What would cause confusion during a live demonstration?** From my lane, only one realistic path: **a deploy during the demo window.** A safe-canary deploy briefly doubles connection pools and mints revisions; on the 25-slot db-f1-micro that's the one time infra could blip. Mitigated by DB_POOL_MAX=3, but the clean answer is to **freeze deploys during the demo.**
+
+**4. What remaining work is genuine demo risk (my lane)?** No DEMO BLOCKERS in production-readiness. The honest residuals: connection-exhaustion root cause (stale-revision accumulation — mitigated, not eliminated); PITR off (≤24h loss window, covered by backups+drill); the recurring gcloud lapse (blocks ad-hoc deploys, not the running demo).
+
+**5. Five highest-priority MR8 actions if the demo were tomorrow:**
+   1. **Freeze the deploy lane during the demo window** + clean stale Cloud Run revisions beforehand (max connection headroom).
+   2. **Full-suite re-certification** on the exact build being demo'd (fresh 137/137 the morning of).
+   3. **Confirm backup + restore readiness** (latest backup present; drill recipe at hand).
+   4. **Verify monitoring is armed** (uptime + connection alerts enabled; founder email working).
+   5. **Land all pending fixes (incl. the G-1 uuid fix) in ONE clean gated deploy well before the window, then freeze** — nothing pending rides in mid-demo.
+
+### Ranked MR8 issues
+- **DEMO BLOCKER:** none in production-readiness.
+- **HIGH:** deploy-during-demo connection pressure → freeze deploys + pre-clean stale revisions.
+- **MEDIUM:** recurring gcloud auth lapse (blocks ad-hoc deploys; preflight makes it a 10-sec fix); PITR off (loss window, mitigated).
+- **POST-DEMO:** G-1 config-audit version-snapshot half; config governance G-2/tenancy (founder D-1); all 6 ECW-SEC parity rows (Phase-1 audit: none needed for a normal patient day); stale-revision auto-cleanup pipeline fix; the permanent deploy-auth (SA/trigger) fix.
+
+**Phase-1 ECW audit result:** all 6 ECW-SEC rows are exception/admin/compliance features — a physician/biller/front-desk does **not** return to ECW for a *normal* patient day for any of them, and the security backend that matters (PHI read-audit, break-glass) is LIVE+proven. All POST-DEMO.
