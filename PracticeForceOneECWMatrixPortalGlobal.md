@@ -29,7 +29,7 @@ Trace any entry to its screenshot files via `review-ledger.tsv` in
 - **PFO today:** portal: appointments/check-in/intake/follow-up
 - **Gap:** portal statements + results/records release + messaging center
 - **PFO implementation:** Extend portal — statements, records release, messaging center pages
-- **Status (AgentMR9, 2026-07-16):** ✅ **Statements SHIPPED (deploying, rides ~1782)** — `GET /api/portal/me/statements` (patient-scoped via /portal/me relationship) reads PATIENT_STATEMENTS → each statement {number, from/to date, totalCharges/Payments/Due, status} + `currentBalance`; new `/portal/statements.html` shows the balance (red if owed / green if $0) + statement history + Print/Save-PDF + front-desk payment guidance (view-only, no online-payment dead-end); linked from portal home; unauth→401; feature-detected gate scenario. ✅ **Records release = DONE via PT-4 PHR** (medical-records.html). **Remaining:** secure messaging center (larger — needs a messaging backend).
+- **Status (AgentMR9, 2026-07-16):** ✅ **Statements LIVE + VERIFIED on 1782** — `GET /api/portal/me/statements` (patient-scoped via /portal/me relationship) reads PATIENT_STATEMENTS → each statement {number, from/to date, totalCharges/Payments/Due, status} + `currentBalance`; new `/portal/statements.html` shows the balance (red if owed / green if $0) + statement history + Print/Save-PDF + front-desk payment guidance (view-only, no online-payment dead-end); linked from portal home; unauth→401; feature-detected gate scenario. ✅ **Records release = DONE via PT-4 PHR** (medical-records.html). **Remaining:** secure messaging center (larger — needs a messaging backend).
 
 ### ECW-PT-2 — portal ACTIVATION flow
 
