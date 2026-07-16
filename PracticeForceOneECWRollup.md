@@ -5,6 +5,11 @@ implementation scoreboard, coverage, gaps, and where everything lives. Maintaine
 
 **As of 2026-07-16 · live build 1783.**
 
+> 🚨 **PRIORITY: ACTIVE (founder directive 2026-07-16).** ECW parity is now a **top priority**, no longer
+> deferred behind the August demo. All lanes are allocating capacity to close the gap now — fastest path is
+> AgentCF **deepening the 44 live "working screens" from demo-depth to full parity (🟡→🟢)** plus opening new
+> rows top-down by the 24-theme shortlist. See the amended directive in `AGENTS.md`.
+
 ---
 
 ## At a glance
@@ -81,6 +86,12 @@ Saturation evidence: the final ~180 video frames yielded only 8 new findings; in
 ## 5. Priority — the 24-theme Major Release shortlist
 
 The 268 findings cluster into 24 release-scale themes ranked by revenue/workflow impact (full table in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>)). Top of the list: **Patient Recall/Registry · Referral + pre-auth engine · Eligibility depth · Manual payment posting + guarantors · Availability engine · Problem list + histories · Dx-anchored plan + order sets · Immunizations · Telephone/web encounters · Document management.**
+
+**Fastest ways to move the number (per the 2026-07-16 priority directive):**
+1. **Deepen the 44 🟡 working screens to 🟢** — they already render; converting demo-depth to full every-field parity is the highest-yield, lowest-risk work (CF).
+2. **Attack the 24 CF-binding rows** — they reuse the configurable-forms engine, so they're the cheapest net-new builds.
+3. **Un-defer the 4 portal rows** (MR9) and the ECW-SEC surface (MR8).
+4. **Publish CF's surface→ECW crosswalk** — so the 🟡/🟢 numbers reflect reality and we stop under-reporting real progress.
 
 ---
 
