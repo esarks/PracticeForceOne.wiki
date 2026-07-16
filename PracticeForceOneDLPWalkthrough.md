@@ -2,7 +2,7 @@
 
 **What this is.** A complete, teachable walk through **one patient's entire journey** — from registration to a paid-ready claim — across the current Configurable-Forms UI. Every step names the **screen the user is on**, **what they click**, the **API under the hood**, and the **live result**. Persona: **Walter Kensington**, a new cardiology patient at **Bay Area Cardiology** seeing the provider.
 
-> **Last verified end-to-end:** live build **1769**, **2026-07-14 21:02 UTC**, against `https://claimsprocessing-api-jlf45pqlma-uc.a.run.app`. **18/18 steps PASS.** Verified by API round-trip (headless UI capture is environment-blocked; each step still names its exact CF surface).
+> **Last verified end-to-end:** live build **1779**, **2026-07-16 02:11 UTC**, against `https://claimsprocessing-api-jlf45pqlma-uc.a.run.app`. **18/18 steps PASS.** Verified by API round-trip (headless UI capture is environment-blocked; each step still names its exact CF surface).
 
 ## The clinical-to-financial arc
 Register → Problem/Med list → Coverage → Schedule → Check-In → Eligibility → Rooming → Encounter (vitals · note · diagnosis · Problem List · Meds · eRx) → **Sign** → Charge Coding → **Claim → Scrub → Submit (EDI)** → Checkout (payment + follow-up) → Chart claims history.
@@ -19,7 +19,7 @@ Register → Problem/Med list → Coverage → Schedule → Check-In → Eligibi
 
 **Under the hood.** `POST /api/patients`
 
-**Result.** ✅ PASS — HTTP 201, patientId 1d7894e0
+**Result.** ✅ PASS — HTTP 201, patientId f63f6f6a
 
 ---
 
@@ -59,7 +59,7 @@ Register → Problem/Med list → Coverage → Schedule → Check-In → Eligibi
 
 **Under the hood.** `POST /api/appointments`
 
-**Result.** ✅ PASS — HTTP 201, appt 95d0a9a5, today 09:00
+**Result.** ✅ PASS — HTTP 201, appt a78c160b, today 09:00
 
 ---
 
@@ -99,7 +99,7 @@ Register → Problem/Med list → Coverage → Schedule → Check-In → Eligibi
 
 **Under the hood.** `POST /api/encounters`
 
-**Result.** ✅ PASS — HTTP 201, encounter fe615bc3
+**Result.** ✅ PASS — HTTP 201, encounter 4e3e166e
 
 ---
 
@@ -139,7 +139,7 @@ Register → Problem/Med list → Coverage → Schedule → Check-In → Eligibi
 
 **Under the hood.** `POST /api/encounters/{id}/sign (signed note is immutable; amendments are addenda)`
 
-**Result.** ✅ PASS — sign HTTP 200; charge review 0654af61 in Ready For Coding
+**Result.** ✅ PASS — sign HTTP 200; charge review 2c154ebd in Ready For Coding
 
 ---
 
@@ -159,7 +159,7 @@ Register → Problem/Med list → Coverage → Schedule → Check-In → Eligibi
 
 **Under the hood.** `POST /api/charge-review/{id}/approve`
 
-**Result.** ✅ PASS — HTTP 200, claim 9a307f6a
+**Result.** ✅ PASS — HTTP 200, claim c967a4a4
 
 ---
 
@@ -169,7 +169,7 @@ Register → Problem/Med list → Coverage → Schedule → Check-In → Eligibi
 
 **Under the hood.** `POST /api/claims/{id}/submit (first-pass scrub → EDI NewClaim)`
 
-**Result.** ✅ PASS — HTTP 200, ediStatus submitted, batch 6a32eb87
+**Result.** ✅ PASS — HTTP 200, ediStatus submitted, batch c9468297
 
 ---
 
@@ -189,7 +189,7 @@ Register → Problem/Med list → Coverage → Schedule → Check-In → Eligibi
 
 **Under the hood.** `GET /api/claims?patientId={id} (new server-side patient filter)`
 
-**Result.** ✅ PASS — 1 claim(s) for Walter: CR-1784062976958/submitted
+**Result.** ✅ PASS — 1 claim(s) for Walter: CR-1784167901946/submitted
 
 ---
 
@@ -197,11 +197,11 @@ Register → Problem/Med list → Coverage → Schedule → Check-In → Eligibi
 
 | Metric | Value |
 |---|---|
-| Build | 1769 |
-| When | 2026-07-14 21:02 UTC |
+| Build | 1779 |
+| When | 2026-07-16 02:11 UTC |
 | Steps PASS | 18/18 |
-| Persona | Walter Kensington (patient 1d7894e0) |
-| Encounter | fe615bc3 |
-| Claim | 9a307f6a |
+| Persona | Walter Kensington (patient f63f6f6a) |
+| Encounter | 4e3e166e |
+| Claim | c967a4a4 |
 
 _Cleanup: this run's persona uses a `dlp-` scoped email and is removable via `POST /api/staging/clear-dlp`._
