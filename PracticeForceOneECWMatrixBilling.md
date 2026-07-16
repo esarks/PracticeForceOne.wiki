@@ -16,24 +16,24 @@ Trace any entry to its screenshot files via `review-ledger.tsv` in
 
 ---
 
-## Completion Status — as of 2026-07-16
+## Completion Status — as of 2026-07-16 (live build 1783)
 
 - **Assessment & specification: ✅ COMPLETE.** All 31 findings on this page are fully inventoried (every field, tab, and navigation component + a PFO implementation target).
-- **Implementation (ECW-ID-tagged): 🟢 1 live/done · 🟡 4 in progress · ⏸️ 0 deferred · ⬜ 26 not started (of 31).** Rows are worked off “Open” as the ECW parity gap closes (fleet directive in `AGENTS.md`); sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>).
+- **Implementation: 🟢 1 live/done · 🟡 7 working screen (build-slice or demo surface) · ⏸️ 0 deferred · ⬜ 23 not started (of 31).** Sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>); fleet directive in `AGENTS.md`.
 
-> **Reading the numbers:** this scoreboard counts ECW rows that an owning lane has explicitly tagged with the ECW-ID. AgentCF additionally has **~28 live configurable screens** (build 1783) that provide demo-depth coverage across many of these findings but are tracked under CF's own IDs — so real working coverage is higher than the row counts show. A surface→ECW-ID crosswalk is pending from AgentCF; until then treat 🟢/🟡 as a floor. "Live" here = the deep every-field finding, not a demo sliver.
+> **Reading the numbers.** 🟢 = the deep every-field finding is substantially delivered. 🟡 = a **live, working screen exists** for this finding — either a real build-slice or one of AgentCF's ~28 live configurable screens (build 1783) that covers this eCW screen at **demo depth** (the deep field-by-field parity is still open). The 🟡 demo-surface mapping is AgentECW's first pass from the AgentCF sheet; CF is confirming depth per row. So 🟡 means "you can click it today, not that it's finished."
 
-Legend: 🟢 Live/Done · 🟡 In progress · ⏸️ Deferred (post-demo) · ⬜ Not started. Status shown is the most-advanced tag found across the MasterSchedule + per-agent sheets.
+Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or demo surface (parity pending) · ⏸️ Deferred (post-demo) · ⬜ Not started.
 
 | ID | Screen | Status |
 |---|---|---|
 | ECW-BI-1 | Payments workspace | ⬜ Not started |
-| ECW-BI-2 | Claim window | ⬜ Not started |
+| ECW-BI-2 | Claim window | 🟡 Demo surface live — CF ClaimsCF (depth TBC) |
 | ECW-BI-3 | Payment Advisory | ⬜ Not started |
 | ECW-BI-4 | CPT-level Payment Posting | ⬜ Not started |
 | ECW-BI-5 | payment posting modes | ⬜ Not started |
 | ECW-BI-6 | payment batch controls | ⬜ Not started |
-| ECW-BI-7 | in-note Billing screen | ⬜ Not started |
+| ECW-BI-7 | in-note Billing screen | 🟡 Demo surface live — CF Charge ReviewCF (depth TBC) |
 | ECW-BI-8 | per-patient paper-statement OPT-OUT from demographics Options menu | ⬜ Not started |
 | ECW-BI-9 | paper-claim printing | ⬜ Not started |
 | ECW-BI-10 | result-based billing + charge automation defaults | ⬜ Not started |
@@ -56,12 +56,12 @@ Legend: 🟢 Live/Done · 🟡 In progress · ⏸️ Deferred (post-demo) · ⬜
 | ECW-BI-27 | Case Details FULL FIELDS | ⬜ Not started |
 | ECW-BI-28 | case WORKERS-COMP extras | ⬜ Not started |
 | ECW-BI-29 | dx-driven CPT automation | ⬜ Not started |
-| ECW-BI-30 | PQRS/MIPS QUALITY MEASURES capture at billing | ⬜ Not started |
+| ECW-BI-30 | PQRS/MIPS QUALITY MEASURES capture at billing | 🟡 Demo surface live — CF Charge ReviewCF (depth TBC) |
 | ECW-BI-31 | CLAIM STATUS CODE workflow engine | 🟢 Live - CF Claim StatusesCF (1709) |
 
-**Rollup: 1 live/done · 4 in progress · 0 deferred · 26 not started (of 31).**
+**Rollup: 1 live · 7 working screen · 0 deferred · 23 not started (of 31).**
 
-*Regenerated 2026-07-16 from the unified status across all `MasterSchedule.xlsx` sheets (live build 1783). Documentation-only lane (AgentECW); implementation owned by the coordinators in the schedule.*
+*Regenerated 2026-07-16 from the unified status across all `MasterSchedule.xlsx` sheets + AgentECW's surface→ECW crosswalk (AgentCF sheet, build 1783). Documentation-only lane (AgentECW); implementation owned by the coordinators in the schedule.*
 
 ---
 

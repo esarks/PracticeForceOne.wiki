@@ -16,31 +16,31 @@ Trace any entry to its screenshot files via `review-ledger.tsv` in
 
 ---
 
-## Completion Status — as of 2026-07-16
+## Completion Status — as of 2026-07-16 (live build 1783)
 
 - **Assessment & specification: ✅ COMPLETE.** All 26 findings on this page are fully inventoried (every field, tab, and navigation component + a PFO implementation target).
-- **Implementation (ECW-ID-tagged): 🟢 0 live/done · 🟡 1 in progress · ⏸️ 0 deferred · ⬜ 25 not started (of 26).** Rows are worked off “Open” as the ECW parity gap closes (fleet directive in `AGENTS.md`); sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>).
+- **Implementation: 🟢 0 live/done · 🟡 11 working screen (build-slice or demo surface) · ⏸️ 0 deferred · ⬜ 15 not started (of 26).** Sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>); fleet directive in `AGENTS.md`.
 
-> **Reading the numbers:** this scoreboard counts ECW rows that an owning lane has explicitly tagged with the ECW-ID. AgentCF additionally has **~28 live configurable screens** (build 1783) that provide demo-depth coverage across many of these findings but are tracked under CF's own IDs — so real working coverage is higher than the row counts show. A surface→ECW-ID crosswalk is pending from AgentCF; until then treat 🟢/🟡 as a floor. "Live" here = the deep every-field finding, not a demo sliver.
+> **Reading the numbers.** 🟢 = the deep every-field finding is substantially delivered. 🟡 = a **live, working screen exists** for this finding — either a real build-slice or one of AgentCF's ~28 live configurable screens (build 1783) that covers this eCW screen at **demo depth** (the deep field-by-field parity is still open). The 🟡 demo-surface mapping is AgentECW's first pass from the AgentCF sheet; CF is confirming depth per row. So 🟡 means "you can click it today, not that it's finished."
 
-Legend: 🟢 Live/Done · 🟡 In progress · ⏸️ Deferred (post-demo) · ⬜ Not started. Status shown is the most-advanced tag found across the MasterSchedule + per-agent sheets.
+Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or demo surface (parity pending) · ⏸️ Deferred (post-demo) · ⬜ Not started.
 
 | ID | Screen | Status |
 |---|---|---|
 | ECW-SC-1 | BUMP LIST | ⬜ Not started |
 | ECW-SC-2 | schedule right-click ops | ⬜ Not started |
 | ECW-SC-3 | Appointment window depth | ⬜ Not started |
-| ECW-SC-4 | Visit Type Codes admin | ⬜ Not started |
+| ECW-SC-4 | Visit Type Codes admin | 🟡 Demo surface live — CF Visit TypesCF (depth TBC) |
 | ECW-SC-5 | televisits are booked in the SAME appointment window via a MED VIDEO | 🟡 In Progress - CF Visit TypesCF live (1706) |
-| ECW-SC-6 | Multiple Appointments dialog | ⬜ Not started |
-| ECW-SC-7 | Visit Type Code editor FULL FIELD SET | ⬜ Not started |
-| ECW-SC-8 | scheduling-engine config + modern multi-appt search | ⬜ Not started |
+| ECW-SC-6 | Multiple Appointments dialog | 🟡 Demo surface live — CF WaitlistCF (depth TBC) |
+| ECW-SC-7 | Visit Type Code editor FULL FIELD SET | 🟡 Demo surface live — CF Visit TypesCF (depth TBC) |
+| ECW-SC-8 | scheduling-engine config + modern multi-appt search | 🟡 Demo surface live — CF SchedulingCF (depth TBC) |
 | ECW-SC-9 | Configure Schedule View + eligibility mapping | ⬜ Not started |
-| ECW-SC-10 | Configure Working Hours | ⬜ Not started |
-| ECW-SC-11 | schedule EXCEPTIONS + BLOCK HOURS | ⬜ Not started |
+| ECW-SC-10 | Configure Working Hours | 🟡 Demo surface live — CF AvailabilityCF (depth TBC) |
+| ECW-SC-11 | schedule EXCEPTIONS + BLOCK HOURS | 🟡 Demo surface live — CF Resource BlocksCF (depth TBC) |
 | ECW-SC-12 | Visit Type Reason Mapping + Appointment Limits | ⬜ Not started |
-| ECW-SC-13 | scheduler surface extras | ⬜ Not started |
-| ECW-SC-14 | Appointment dialog | ⬜ Not started |
+| ECW-SC-13 | scheduler surface extras | 🟡 Demo surface live — CF SchedulingCF (depth TBC) |
+| ECW-SC-14 | Appointment dialog | 🟡 Demo surface live — CF AppointmentsCF (depth TBC) |
 | ECW-SC-15 | CARE GROUPS | ⬜ Not started |
 | ECW-SC-16 | booking-form extras | ⬜ Not started |
 | ECW-SC-17 | Patient Orders window | ⬜ Not started |
@@ -48,15 +48,15 @@ Legend: 🟢 Live/Done · 🟡 In progress · ⏸️ Deferred (post-demo) · ⬜
 | ECW-SC-19 | ASAP LIST workflow | ⬜ Not started |
 | ECW-SC-20 | schedule context menu depth | ⬜ Not started |
 | ECW-SC-21 | Multiple-Appointments ADV constraints | ⬜ Not started |
-| ECW-SC-22 | appointment-search MODERN VIEW | ⬜ Not started |
+| ECW-SC-22 | appointment-search MODERN VIEW | 🟡 Demo surface live — CF Appointment SearchCF (depth TBC) |
 | ECW-SC-23 | booking-form long tail | ⬜ Not started |
 | ECW-SC-24 | appointment-DELETE data guards | ⬜ Not started |
 | ECW-SC-25 | FAMILY BOOKING window | ⬜ Not started |
-| ECW-SC-26 | APPOINTMENT SEARCH | ⬜ Not started |
+| ECW-SC-26 | APPOINTMENT SEARCH | 🟡 Demo surface live — CF Appointment SearchCF (depth TBC) |
 
-**Rollup: 0 live/done · 1 in progress · 0 deferred · 25 not started (of 26).**
+**Rollup: 0 live · 11 working screen · 0 deferred · 15 not started (of 26).**
 
-*Regenerated 2026-07-16 from the unified status across all `MasterSchedule.xlsx` sheets (live build 1783). Documentation-only lane (AgentECW); implementation owned by the coordinators in the schedule.*
+*Regenerated 2026-07-16 from the unified status across all `MasterSchedule.xlsx` sheets + AgentECW's surface→ECW crosswalk (AgentCF sheet, build 1783). Documentation-only lane (AgentECW); implementation owned by the coordinators in the schedule.*
 
 ---
 

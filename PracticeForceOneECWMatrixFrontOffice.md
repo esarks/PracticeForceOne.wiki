@@ -16,24 +16,24 @@ Trace any entry to its screenshot files via `review-ledger.tsv` in
 
 ---
 
-## Completion Status — as of 2026-07-16
+## Completion Status — as of 2026-07-16 (live build 1783)
 
 - **Assessment & specification: ✅ COMPLETE.** All 22 findings on this page are fully inventoried (every field, tab, and navigation component + a PFO implementation target).
-- **Implementation (ECW-ID-tagged): ⬜ **0 of 22 tagged as started** — all Open.** Rows are worked off “Open” as the ECW parity gap closes (fleet directive in `AGENTS.md`); sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>).
+- **Implementation: 🟢 0 live/done · 🟡 4 working screen (build-slice or demo surface) · ⏸️ 0 deferred · ⬜ 18 not started (of 22).** Sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>); fleet directive in `AGENTS.md`.
 
-> **Reading the numbers:** this scoreboard counts ECW rows that an owning lane has explicitly tagged with the ECW-ID. AgentCF additionally has **~28 live configurable screens** (build 1783) that provide demo-depth coverage across many of these findings but are tracked under CF's own IDs — so real working coverage is higher than the row counts show. A surface→ECW-ID crosswalk is pending from AgentCF; until then treat 🟢/🟡 as a floor. "Live" here = the deep every-field finding, not a demo sliver.
+> **Reading the numbers.** 🟢 = the deep every-field finding is substantially delivered. 🟡 = a **live, working screen exists** for this finding — either a real build-slice or one of AgentCF's ~28 live configurable screens (build 1783) that covers this eCW screen at **demo depth** (the deep field-by-field parity is still open). The 🟡 demo-surface mapping is AgentECW's first pass from the AgentCF sheet; CF is confirming depth per row. So 🟡 means "you can click it today, not that it's finished."
 
-Legend: 🟢 Live/Done · 🟡 In progress · ⏸️ Deferred (post-demo) · ⬜ Not started. Status shown is the most-advanced tag found across the MasterSchedule + per-agent sheets.
+Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or demo surface (parity pending) · ⏸️ Deferred (post-demo) · ⬜ Not started.
 
 | ID | Screen | Status |
 |---|---|---|
-| ECW-FO-1 | Patient Hub | ⬜ Not started |
-| ECW-FO-2 | Patient Lookup | ⬜ Not started |
+| ECW-FO-1 | Patient Hub | 🟡 Demo surface live — CF Patient ChartCF (depth TBC) |
+| ECW-FO-2 | Patient Lookup | 🟡 Demo surface live — CF PatientsCF (depth TBC) |
 | ECW-FO-3 | patient demographics depth | ⬜ Not started |
 | ECW-FO-4 | patient record extras | ⬜ Not started |
 | ECW-FO-5 | portal demographics-update RECONCILIATION | ⬜ Not started |
 | ECW-FO-6 | appointment right panel | ⬜ Not started |
-| ECW-FO-7 | check-in Alerts popup groups FIVE alert categories in one dialog | ⬜ Not started |
+| ECW-FO-7 | check-in Alerts popup groups FIVE alert categories in one dialog | 🟡 Demo surface live — CF Check-InCF (depth TBC) |
 | ECW-FO-8 | in-office PAGING from the appointment | ⬜ Not started |
 | ECW-FO-9 | S-jellybean dropdown | ⬜ Not started |
 | ECW-FO-10 | Tracking Board detail | ⬜ Not started |
@@ -42,7 +42,7 @@ Legend: 🟢 Live/Done · 🟡 In progress · ⏸️ Deferred (post-demo) · ⬜
 | ECW-FO-13 | Office Visits day list | ⬜ Not started |
 | ECW-FO-14 | FAMILY HUB | ⬜ Not started |
 | ECW-FO-15 | LOOKUP ENCOUNTERS cohort console | ⬜ Not started |
-| ECW-FO-16 | Patient Information FULL screen | ⬜ Not started |
+| ECW-FO-16 | Patient Information FULL screen | 🟡 Demo surface live — CF Patient ChartCF (depth TBC) |
 | ECW-FO-17 | demographics niceties | ⬜ Not started |
 | ECW-FO-18 | ADDRESS MANAGER | ⬜ Not started |
 | ECW-FO-19 | address INTERNATIONALIZATION + county derivation | ⬜ Not started |
@@ -50,9 +50,9 @@ Legend: 🟢 Live/Done · 🟡 In progress · ⏸️ Deferred (post-demo) · ⬜
 | ECW-FO-21 | CIRCLE OF CARE + demographics utilities | ⬜ Not started |
 | ECW-FO-22 | ADDITIONAL INFORMATION screen | ⬜ Not started |
 
-**Rollup: 0 live/done · 0 in progress · 0 deferred · 22 not started (of 22).**
+**Rollup: 0 live · 4 working screen · 0 deferred · 18 not started (of 22).**
 
-*Regenerated 2026-07-16 from the unified status across all `MasterSchedule.xlsx` sheets (live build 1783). Documentation-only lane (AgentECW); implementation owned by the coordinators in the schedule.*
+*Regenerated 2026-07-16 from the unified status across all `MasterSchedule.xlsx` sheets + AgentECW's surface→ECW crosswalk (AgentCF sheet, build 1783). Documentation-only lane (AgentECW); implementation owned by the coordinators in the schedule.*
 
 ---
 

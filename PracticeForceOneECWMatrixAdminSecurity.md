@@ -16,21 +16,21 @@ Trace any entry to its screenshot files via `review-ledger.tsv` in
 
 ---
 
-## Completion Status — as of 2026-07-16
+## Completion Status — as of 2026-07-16 (live build 1783)
 
 - **Assessment & specification: ✅ COMPLETE.** All 34 findings on this page are fully inventoried (every field, tab, and navigation component + a PFO implementation target).
-- **Implementation (ECW-ID-tagged): ⬜ **0 of 34 tagged as started** — all Open.** Rows are worked off “Open” as the ECW parity gap closes (fleet directive in `AGENTS.md`); sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>).
+- **Implementation: 🟢 0 live/done · 🟡 3 working screen (build-slice or demo surface) · ⏸️ 0 deferred · ⬜ 31 not started (of 34).** Sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>); fleet directive in `AGENTS.md`.
 
-> **Reading the numbers:** this scoreboard counts ECW rows that an owning lane has explicitly tagged with the ECW-ID. AgentCF additionally has **~28 live configurable screens** (build 1783) that provide demo-depth coverage across many of these findings but are tracked under CF's own IDs — so real working coverage is higher than the row counts show. A surface→ECW-ID crosswalk is pending from AgentCF; until then treat 🟢/🟡 as a floor. "Live" here = the deep every-field finding, not a demo sliver.
+> **Reading the numbers.** 🟢 = the deep every-field finding is substantially delivered. 🟡 = a **live, working screen exists** for this finding — either a real build-slice or one of AgentCF's ~28 live configurable screens (build 1783) that covers this eCW screen at **demo depth** (the deep field-by-field parity is still open). The 🟡 demo-surface mapping is AgentECW's first pass from the AgentCF sheet; CF is confirming depth per row. So 🟡 means "you can click it today, not that it's finished."
 
-Legend: 🟢 Live/Done · 🟡 In progress · ⏸️ Deferred (post-demo) · ⬜ Not started. Status shown is the most-advanced tag found across the MasterSchedule + per-agent sheets.
+Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or demo surface (parity pending) · ⏸️ Deferred (post-demo) · ⬜ Not started.
 
 | ID | Screen | Status |
 |---|---|---|
 | ECW-AD-1 | config depth | ⬜ Not started |
 | ECW-SEC-1 | PSAC | ⬜ Not started |
 | ECW-AD-2 | reference entities | ⬜ Not started |
-| ECW-AD-3 | immunization ops | ⬜ Not started |
+| ECW-AD-3 | immunization ops | 🟡 Demo surface live — CF ImmunizationsCF (depth TBC) |
 | ECW-AD-4 | Measure Configuration | ⬜ Not started |
 | ECW-AD-5 | staff-side portal account mgmt from the chart | ⬜ Not started |
 | ECW-AD-6 | minor-proxy lifecycle | ⬜ Not started |
@@ -51,7 +51,7 @@ Legend: 🟢 Live/Done · 🟡 In progress · ⏸️ Deferred (post-demo) · ⬜
 | ECW-AD-21 | Devices Configuration console | ⬜ Not started |
 | ECW-AD-22 | GLOBAL ALERTS CONFIGURATION | ⬜ Not started |
 | ECW-AD-23 | PRACTICE DEFAULTS console | ⬜ Not started |
-| ECW-AD-24 | per-payer INSURANCE EDI CONFIG | ⬜ Not started |
+| ECW-AD-24 | per-payer INSURANCE EDI CONFIG | 🟡 Demo surface live — CF PayersCF (depth TBC) |
 | ECW-AD-25 | CONFIGURE STRUCTURED DATA | ⬜ Not started |
 | ECW-AD-26 | VITALS CONFIGURATION engine | ⬜ Not started |
 | ECW-SEC-2 | BREAK-THE-GLASS | ⬜ Not started |
@@ -60,11 +60,11 @@ Legend: 🟢 Live/Done · 🟡 In progress · ⏸️ Deferred (post-demo) · ⬜
 | ECW-SEC-4 | PSAC ADMIN console | ⬜ Not started |
 | ECW-SEC-5 | ADMINISTRATOR LOGS console + PSAC auto-secure | ⬜ Not started |
 | ECW-SEC-6 | LOCK ECLINICALWORKS | ⬜ Not started |
-| ECW-AD-28 | DI/procedure COMPENDIUM CONFIGURATION | ⬜ Not started |
+| ECW-AD-28 | DI/procedure COMPENDIUM CONFIGURATION | 🟡 Demo surface live — CF Charge MasterCF (depth TBC) |
 
-**Rollup: 0 live/done · 0 in progress · 0 deferred · 34 not started (of 34).**
+**Rollup: 0 live · 3 working screen · 0 deferred · 31 not started (of 34).**
 
-*Regenerated 2026-07-16 from the unified status across all `MasterSchedule.xlsx` sheets (live build 1783). Documentation-only lane (AgentECW); implementation owned by the coordinators in the schedule.*
+*Regenerated 2026-07-16 from the unified status across all `MasterSchedule.xlsx` sheets + AgentECW's surface→ECW crosswalk (AgentCF sheet, build 1783). Documentation-only lane (AgentECW); implementation owned by the coordinators in the schedule.*
 
 ---
 
