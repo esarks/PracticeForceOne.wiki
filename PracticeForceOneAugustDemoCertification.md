@@ -27,7 +27,7 @@
 - Attempting a **lab/imaging order** live and finding no clean path.
 
 **4. What remaining work represents genuine demo risk?**
-Lab/imaging **ordering** (scope decision needed); **DB connection headroom** (empty-app risk); **Send-to-Room requiring a room** (not persistence — that works); an **uncertified self-pay** journey. Everything else on the 18-step spine is proven.
+Lab/imaging **ordering** (scope decision needed); **DB connection headroom** (empty-app risk); **Send-to-Room requiring a room** (not persistence — that works); a **self-pay path** (approve blocks no-insurance patients). Everything else on the 18-step spine is proven.
 
 **5. If the demonstration were tomorrow, the five highest-priority actions:**
 1. **Lock the demo script to the proven spine.** DLPCF13 (18/18) IS the rehearsal — run the demo along it and only include lab/imaging ordering if #5 is resolved first. *(Owner: DLP — done: script is the DLPCF13 walkthrough.)*
@@ -50,7 +50,7 @@ Lab/imaging **ordering** (scope decision needed); **DB connection headroom** (em
 | Issue | Impact | Owner | Status |
 |---|---|---|---|
 | **Send-to-Room advances with no room if none typed** | Card can look room-less; nurse friction. NOTE: persistence VERIFIED working (room_number=3 proven); display fix live 1780 | DLP | corrected 2026-07-16 — require/confirm a room on Send |
-| **Self-pay journey uncertified** | A minimum scenario with no runtime proof | DLP | not yet run |
+| **Self-pay NOT SUPPORTED** | Approve & Create Claim hard-requires active insurance+payer (ChargeReviewRoutes:389) -> a self-pay patient cannot complete the revenue cycle. A minimum scenario. Needs a self-pay claim path (allow no-payer claim, route to patient statement/time-of-service). | DLP/CF | confirmed 2026-07-16 |
 | **encounter → Kanban lost the card/appt context** | Returning from the encounter dropped the specific appointment thread | DLP | **fixed, deploying** (kbctx05) |
 
 ### 🟡 MEDIUM
