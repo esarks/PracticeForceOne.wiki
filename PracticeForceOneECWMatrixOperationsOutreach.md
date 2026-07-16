@@ -16,6 +16,44 @@ Trace any entry to its screenshot files via `review-ledger.tsv` in
 
 ---
 
+## Completion Status — as of 2026-07-16
+
+- **Assessment & specification: ✅ COMPLETE.** All 22 findings on this page are fully inventoried (every field, tab, and navigation component + a PFO implementation target).
+- **Implementation: ⬜ **0 of 22 started — all Open**.** Coordinated by AgentCF, AgentMR8. Rows are worked off “Open” as the ECW parity gap closes (fleet directive in `AGENTS.md`); sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>).
+
+Legend: 🟢 Live · 🟡 In progress · ⬜ Not started.
+
+| ID | Screen | Owner | Status |
+|---|---|---|---|
+| ECW-AN-1 | REGISTRY | AgentCF | ⬜ Not started |
+| ECW-EN-1 | patient communication prefs | AgentCF | ⬜ Not started |
+| ECW-EN-2 | Patient Recall | AgentCF | ⬜ Not started |
+| ECW-EN-3 | Messenger | AgentCF | ⬜ Not started |
+| ECW-AN-2 | MAQ/quality-measure dashboard | AgentCF | ⬜ Not started |
+| ECW-AU-1 | AUTOSEND Progress Notes | AgentMR8 | ⬜ Not started |
+| ECW-AI-1 | embedded AI assistants surfaced in the chart chrome | AgentCF | ⬜ Not started |
+| ECW-OPS-1 | PM Scheduled Tasks Status report | AgentCF | ⬜ Not started |
+| ECW-AN-3 | Referral By Provider report | AgentCF | ⬜ Not started |
+| ECW-OUT-1 | PATIENT RECALL registry | AgentMR8 | ⬜ Not started |
+| ECW-OUT-2 | WELL-CHILD VISIT tracker on the Hub Appointments card | AgentMR8 | ⬜ Not started |
+| ECW-AI-2 | healow INSIGHTS panel on the Patient Hub | AgentCF | ⬜ Not started |
+| ECW-OPS-2 | PROVIDER PRODUCTIVITY REPORT | AgentCF | ⬜ Not started |
+| ECW-OPS-3 | ADVISORY | AgentCF | ⬜ Not started |
+| ECW-AI-3 | eCliniSense | AgentCF | ⬜ Not started |
+| ECW-OPS-4 | IMMUNIZATION REGISTRY INTERFACE DASHBOARD | AgentCF | ⬜ Not started |
+| ECW-OPS-5 | TELEPHONE ENCOUNTERS work queue | AgentCF | ⬜ Not started |
+| ECW-OPS-6 | TELEPHONE ENCOUNTER editor | AgentCF | ⬜ Not started |
+| ECW-OPS-7 | telephone-encounter TEMPLATES + logs | AgentCF | ⬜ Not started |
+| ECW-OUT-3 | WEB ENCOUNTERS + CALL-ME-NOW voice messaging | AgentMR8 | ⬜ Not started |
+| ECW-OPS-8 | tel/web-encounter integrity + OUT-OF-OFFICE delegation | AgentCF | ⬜ Not started |
+| ECW-OPS-9 | Patient Hub structured-data rail carries program-enrollment flags p | AgentCF | ⬜ Not started |
+
+**Rollup: 0 live · 0 in progress · 22 remaining (of 22).**
+
+*Verified against `MasterSchedule.xlsx` (commit a4396d2) and `PracticeForceOneCFTable.md` on 2026-07-16. Documentation-only lane (AgentECW); implementation owned by the coordinators shown above.*
+
+---
+
 ### ECW-AN-1 — REGISTRY
 
 - **Screen & fields (eCW):** REGISTRY: population query engine over demographics/vitals/labs/ICD/CPT/Rx/complaints/history w/ saved queries, subset + NOT ops, feeds recall/reminder campaigns + registry reports

@@ -16,6 +16,31 @@ Trace any entry to its screenshot files via `review-ledger.tsv` in
 
 ---
 
+## Completion Status — as of 2026-07-16
+
+- **Assessment & specification: ✅ COMPLETE.** All 9 findings on this page are fully inventoried (every field, tab, and navigation component + a PFO implementation target).
+- **Implementation: ⬜ **0 of 9 started — all Open**.** Coordinated by AgentCF. Rows are worked off “Open” as the ECW parity gap closes (fleet directive in `AGENTS.md`); sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>).
+
+Legend: 🟢 Live · 🟡 In progress · ⬜ Not started.
+
+| ID | Screen | Owner | Status |
+|---|---|---|---|
+| ECW-RX-1 | Rx workflows | AgentCF | ⬜ Not started |
+| ECW-RX-2 | Rx edit dialog | AgentCF | ⬜ Not started |
+| ECW-RX-3 | Pharmacies directory | AgentCF | ⬜ Not started |
+| ECW-RX-4 | RX EDIT sig builder | AgentCF | ⬜ Not started |
+| ECW-RX-5 | COMPOUND RX + MED RECONCILIATION | AgentCF | ⬜ Not started |
+| ECW-RX-6 | FORMULARY + PRICE transparency at prescribing | AgentCF | ⬜ Not started |
+| ECW-RX-7 | MEDICATION SUMMARY actions | AgentCF | ⬜ Not started |
+| ECW-RX-8 | top-bar E | AgentCF | ⬜ Not started |
+| ECW-RX-9 | SEND RX transmission window | AgentCF | ⬜ Not started |
+
+**Rollup: 0 live · 0 in progress · 9 remaining (of 9).**
+
+*Verified against `MasterSchedule.xlsx` (commit a4396d2) and `PracticeForceOneCFTable.md` on 2026-07-16. Documentation-only lane (AgentECW); implementation owned by the coordinators shown above.*
+
+---
+
 ### ECW-RX-1 — Rx workflows
 
 - **Screen & fields (eCW):** Rx workflows: Send Rx choice fax/print/ePrescribe; real-time Rx ELIGIBILITY (benefit plan, retail vs mail-order); Rx Education handouts; interactions + allergy gates orange/red

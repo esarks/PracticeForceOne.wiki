@@ -16,6 +16,56 @@ Trace any entry to its screenshot files via `review-ledger.tsv` in
 
 ---
 
+## Completion Status — as of 2026-07-16
+
+- **Assessment & specification: ✅ COMPLETE.** All 34 findings on this page are fully inventoried (every field, tab, and navigation component + a PFO implementation target).
+- **Implementation: ⬜ **0 of 34 started — all Open**.** Coordinated by AgentCF, AgentMR8. Rows are worked off “Open” as the ECW parity gap closes (fleet directive in `AGENTS.md`); sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>).
+
+Legend: 🟢 Live · 🟡 In progress · ⬜ Not started.
+
+| ID | Screen | Owner | Status |
+|---|---|---|---|
+| ECW-AD-1 | config depth | AgentCF | ⬜ Not started |
+| ECW-SEC-1 | PSAC | AgentMR8 | ⬜ Not started |
+| ECW-AD-2 | reference entities | AgentCF | ⬜ Not started |
+| ECW-AD-3 | immunization ops | AgentCF | ⬜ Not started |
+| ECW-AD-4 | Measure Configuration | AgentCF | ⬜ Not started |
+| ECW-AD-5 | staff-side portal account mgmt from the chart | AgentCF | ⬜ Not started |
+| ECW-AD-6 | minor-proxy lifecycle | AgentCF | ⬜ Not started |
+| ECW-AD-7 | Practice Defaults console | AgentCF | ⬜ Not started |
+| ECW-AD-8 | data-hygiene consoles | AgentCF | ⬜ Not started |
+| ECW-AD-9 | Security Settings console | AgentCF | ⬜ Not started |
+| ECW-AD-10 | per-user Settings console | AgentCF | ⬜ Not started |
+| ECW-AD-11 | User Settings tab | AgentCF | ⬜ Not started |
+| ECW-AD-12 | provider credentialing depth | AgentCF | ⬜ Not started |
+| ECW-AD-13 | staff directory + favorites | AgentCF | ⬜ Not started |
+| ECW-AD-14 | Product Activation hub | AgentCF | ⬜ Not started |
+| ECW-AD-15 | User Logs console | AgentCF | ⬜ Not started |
+| ECW-AD-16 | Letter Designer | AgentCF | ⬜ Not started |
+| ECW-AD-17 | per-user Settings depth | AgentCF | ⬜ Not started |
+| ECW-AD-18 | MANDATORY FIELDS admin | AgentCF | ⬜ Not started |
+| ECW-AD-19 | Out-of-Office + mandatory-fields extensions | AgentCF | ⬜ Not started |
+| ECW-AD-20 | Demographic LOCKED FIELDS + label printing | AgentCF | ⬜ Not started |
+| ECW-AD-21 | Devices Configuration console | AgentCF | ⬜ Not started |
+| ECW-AD-22 | GLOBAL ALERTS CONFIGURATION | AgentCF | ⬜ Not started |
+| ECW-AD-23 | PRACTICE DEFAULTS console | AgentCF | ⬜ Not started |
+| ECW-AD-24 | per-payer INSURANCE EDI CONFIG | AgentCF | ⬜ Not started |
+| ECW-AD-25 | CONFIGURE STRUCTURED DATA | AgentCF | ⬜ Not started |
+| ECW-AD-26 | VITALS CONFIGURATION engine | AgentCF | ⬜ Not started |
+| ECW-SEC-2 | BREAK-THE-GLASS | AgentMR8 | ⬜ Not started |
+| ECW-SEC-3 | PROGRESS NOTE ACCESS LOGS | AgentMR8 | ⬜ Not started |
+| ECW-AD-27 | CONFIGURABLE MANDATORY-FIELD + VALIDATION matrices | AgentCF | ⬜ Not started |
+| ECW-SEC-4 | PSAC ADMIN console | AgentMR8 | ⬜ Not started |
+| ECW-SEC-5 | ADMINISTRATOR LOGS console + PSAC auto-secure | AgentMR8 | ⬜ Not started |
+| ECW-SEC-6 | LOCK ECLINICALWORKS | AgentMR8 | ⬜ Not started |
+| ECW-AD-28 | DI/procedure COMPENDIUM CONFIGURATION | AgentCF | ⬜ Not started |
+
+**Rollup: 0 live · 0 in progress · 34 remaining (of 34).**
+
+*Verified against `MasterSchedule.xlsx` (commit a4396d2) and `PracticeForceOneCFTable.md` on 2026-07-16. Documentation-only lane (AgentECW); implementation owned by the coordinators shown above.*
+
+---
+
 ### ECW-AD-1 — config depth
 
 - **Screen & fields (eCW):** config depth: vitals dictionary (custom vitals, mandatory/display, carry-forward rules, auto-calc flags, growth-chart sources, CPT association), language/ISO + labs/DI/procedures MAPPING wizards

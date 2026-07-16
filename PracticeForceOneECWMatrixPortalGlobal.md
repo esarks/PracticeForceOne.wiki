@@ -16,6 +16,31 @@ Trace any entry to its screenshot files via `review-ledger.tsv` in
 
 ---
 
+## Completion Status — as of 2026-07-16
+
+- **Assessment & specification: ✅ COMPLETE.** All 9 findings on this page are fully inventoried (every field, tab, and navigation component + a PFO implementation target).
+- **Implementation: ⬜ **0 of 9 started — all Open**.** Coordinated by AgentDLP, AgentMR9. Rows are worked off “Open” as the ECW parity gap closes (fleet directive in `AGENTS.md`); sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>).
+
+Legend: 🟢 Live · 🟡 In progress · ⬜ Not started.
+
+| ID | Screen | Owner | Status |
+|---|---|---|---|
+| ECW-GL-1 | chrome on every screen | AgentDLP | ⬜ Not started |
+| ECW-PT-1 | portal | AgentMR9 | ⬜ Not started |
+| ECW-PT-2 | portal ACTIVATION flow | AgentMR9 | ⬜ Not started |
+| ECW-PT-3 | portal home | AgentMR9 | ⬜ Not started |
+| ECW-PT-4 | PHR render | AgentMR9 | ⬜ Not started |
+| ECW-PT-5 | Portal Settings admin console | AgentMR9 | ⬜ Not started |
+| ECW-GL-2 | Favorites | AgentDLP | ⬜ Not started |
+| ECW-GL-3 | pessimistic RECORD LOCKING | AgentDLP | ⬜ Not started |
+| ECW-PT-6 | Patient Communication Settings depth | AgentMR9 | ⬜ Not started |
+
+**Rollup: 0 live · 0 in progress · 9 remaining (of 9).**
+
+*Verified against `MasterSchedule.xlsx` (commit a4396d2) and `PracticeForceOneCFTable.md` on 2026-07-16. Documentation-only lane (AgentECW); implementation owned by the coordinators shown above.*
+
+---
+
 ### ECW-GL-1 — chrome on every screen
 
 - **Screen & fields (eCW):** chrome on every screen: top menubar (File Patient Schedule EMR Billing Reports Fax ePayment Tools...) + JELLYBEAN queue counters (P E S O D R T L M w/ live counts) + left module icon rail (Claims/Payments/ERA/Claim Status/Refunds/Accounts Lookup/Batches)

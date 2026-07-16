@@ -16,6 +16,50 @@ Trace any entry to its screenshot files via `review-ledger.tsv` in
 
 ---
 
+## Completion Status — as of 2026-07-16
+
+- **Assessment & specification: ✅ COMPLETE.** All 26 findings on this page are fully inventoried (every field, tab, and navigation component + a PFO implementation target).
+- **Implementation: 🟢 0 live · 🟡 1 in progress · ⬜ 25 of 26 remaining.** Coordinated by AgentCF. Rows are worked off “Open” as the ECW parity gap closes (fleet directive in `AGENTS.md`); sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>).
+- **Live / in progress:**
+  - ECW-SC-5 — In Progress - CF Visit TypesCF live (1706)
+
+Legend: 🟢 Live · 🟡 In progress · ⬜ Not started.
+
+| ID | Screen | Owner | Status |
+|---|---|---|---|
+| ECW-SC-1 | BUMP LIST | AgentCF | ⬜ Not started |
+| ECW-SC-2 | schedule right-click ops | AgentCF | ⬜ Not started |
+| ECW-SC-3 | Appointment window depth | AgentCF | ⬜ Not started |
+| ECW-SC-4 | Visit Type Codes admin | AgentCF | ⬜ Not started |
+| ECW-SC-5 | televisits are booked in the SAME appointment window via a MED VIDEO | AgentCF | 🟡 In Progress - CF Visit TypesCF live (1706) |
+| ECW-SC-6 | Multiple Appointments dialog | AgentCF | ⬜ Not started |
+| ECW-SC-7 | Visit Type Code editor FULL FIELD SET | AgentCF | ⬜ Not started |
+| ECW-SC-8 | scheduling-engine config + modern multi-appt search | AgentCF | ⬜ Not started |
+| ECW-SC-9 | Configure Schedule View + eligibility mapping | AgentCF | ⬜ Not started |
+| ECW-SC-10 | Configure Working Hours | AgentCF | ⬜ Not started |
+| ECW-SC-11 | schedule EXCEPTIONS + BLOCK HOURS | AgentCF | ⬜ Not started |
+| ECW-SC-12 | Visit Type Reason Mapping + Appointment Limits | AgentCF | ⬜ Not started |
+| ECW-SC-13 | scheduler surface extras | AgentCF | ⬜ Not started |
+| ECW-SC-14 | Appointment dialog | AgentCF | ⬜ Not started |
+| ECW-SC-15 | CARE GROUPS | AgentCF | ⬜ Not started |
+| ECW-SC-16 | booking-form extras | AgentCF | ⬜ Not started |
+| ECW-SC-17 | Patient Orders window | AgentCF | ⬜ Not started |
+| ECW-SC-18 | appointment PATIENT BANNER micro-workflows | AgentCF | ⬜ Not started |
+| ECW-SC-19 | ASAP LIST workflow | AgentCF | ⬜ Not started |
+| ECW-SC-20 | schedule context menu depth | AgentCF | ⬜ Not started |
+| ECW-SC-21 | Multiple-Appointments ADV constraints | AgentCF | ⬜ Not started |
+| ECW-SC-22 | appointment-search MODERN VIEW | AgentCF | ⬜ Not started |
+| ECW-SC-23 | booking-form long tail | AgentCF | ⬜ Not started |
+| ECW-SC-24 | appointment-DELETE data guards | AgentCF | ⬜ Not started |
+| ECW-SC-25 | FAMILY BOOKING window | AgentCF | ⬜ Not started |
+| ECW-SC-26 | APPOINTMENT SEARCH | AgentCF | ⬜ Not started |
+
+**Rollup: 0 live · 1 in progress · 25 remaining (of 26).**
+
+*Verified against `MasterSchedule.xlsx` (commit a4396d2) and `PracticeForceOneCFTable.md` on 2026-07-16. Documentation-only lane (AgentECW); implementation owned by the coordinators shown above.*
+
+---
+
 ### ECW-SC-1 — BUMP LIST
 
 - **Screen & fields (eCW):** BUMP LIST: bumped/displaced appointments tracked w/ restore + reschedule workflow

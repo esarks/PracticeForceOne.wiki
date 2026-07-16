@@ -16,6 +16,59 @@ Trace any entry to its screenshot files via `review-ledger.tsv` in
 
 ---
 
+## Completion Status — as of 2026-07-16
+
+- **Assessment & specification: ✅ COMPLETE.** All 31 findings on this page are fully inventoried (every field, tab, and navigation component + a PFO implementation target).
+- **Implementation: 🟢 1 live · 🟡 4 in progress · ⬜ 26 of 31 remaining.** Coordinated by AgentCF. Rows are worked off “Open” as the ECW parity gap closes (fleet directive in `AGENTS.md`); sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>).
+- **Live / in progress:**
+  - ECW-BI-19 — In Progress - CF EligibilityCF slice (1710)
+  - ECW-BI-20 — In Progress - CF EligibilityCF slice (1710)
+  - ECW-BI-21 — In Progress - CF EligibilityCF slice (1710)
+  - ECW-BI-24 — In Progress - CF EligibilityCF slice (1710)
+  - ECW-BI-31 — Live - CF Claim StatusesCF (1709)
+
+Legend: 🟢 Live · 🟡 In progress · ⬜ Not started.
+
+| ID | Screen | Owner | Status |
+|---|---|---|---|
+| ECW-BI-1 | Payments workspace | AgentCF | ⬜ Not started |
+| ECW-BI-2 | Claim window | AgentCF | ⬜ Not started |
+| ECW-BI-3 | Payment Advisory | AgentCF | ⬜ Not started |
+| ECW-BI-4 | CPT-level Payment Posting | AgentCF | ⬜ Not started |
+| ECW-BI-5 | payment posting modes | AgentCF | ⬜ Not started |
+| ECW-BI-6 | payment batch controls | AgentCF | ⬜ Not started |
+| ECW-BI-7 | in-note Billing screen | AgentCF | ⬜ Not started |
+| ECW-BI-8 | per-patient paper-statement OPT-OUT from demographics Options menu | AgentCF | ⬜ Not started |
+| ECW-BI-9 | paper-claim printing | AgentCF | ⬜ Not started |
+| ECW-BI-10 | result-based billing + charge automation defaults | AgentCF | ⬜ Not started |
+| ECW-BI-11 | payer-specific provider billing overrides | AgentCF | ⬜ Not started |
+| ECW-BI-12 | Guarantor Information dialog | AgentCF | ⬜ Not started |
+| ECW-BI-13 | Guarantor Account Balances view | AgentCF | ⬜ Not started |
+| ECW-BI-14 | televisit claim detail | AgentCF | ⬜ Not started |
+| ECW-BI-15 | Visit Type Charge Configuration | AgentCF | ⬜ Not started |
+| ECW-BI-16 | per-appointment CLAIM PROVIDER override popup | AgentCF | ⬜ Not started |
+| ECW-BI-17 | CASES module | AgentCF | ⬜ Not started |
+| ECW-BI-18 | structured BILLING NOTES | AgentCF | ⬜ Not started |
+| ECW-BI-19 | Patient Charge Details window | AgentCF | 🟡 In Progress - CF EligibilityCF slice (1710) |
+| ECW-BI-20 | REMAINING DEDUCTIBLES on the appointment financial panel | AgentCF | 🟡 In Progress - CF EligibilityCF slice (1710) |
+| ECW-BI-21 | 271 BENEFIT BROWSER on Patient Charge Details | AgentCF | 🟡 In Progress - CF EligibilityCF slice (1710) |
+| ECW-BI-22 | SLIDING FEE SCHEDULE module | AgentCF | ⬜ Not started |
+| ECW-BI-23 | ELIGIBILITY ADMIN + Report Summary | AgentCF | ⬜ Not started |
+| ECW-BI-24 | MANUAL eligibility VERIFICATION | AgentCF | 🟡 In Progress - CF EligibilityCF slice (1710) |
+| ECW-BI-25 | ELIGIBILITY DEMOGRAPHICS COMPARISON | AgentCF | ⬜ Not started |
+| ECW-BI-26 | Patient-Insurance Detail | AgentCF | ⬜ Not started |
+| ECW-BI-27 | Case Details FULL FIELDS | AgentCF | ⬜ Not started |
+| ECW-BI-28 | case WORKERS-COMP extras | AgentCF | ⬜ Not started |
+| ECW-BI-29 | dx-driven CPT automation | AgentCF | ⬜ Not started |
+| ECW-BI-30 | PQRS/MIPS QUALITY MEASURES capture at billing | AgentCF | ⬜ Not started |
+| ECW-BI-31 | CLAIM STATUS CODE workflow engine | AgentCF | 🟢 Live - CF Claim StatusesCF (1709) |
+
+**Rollup: 1 live · 4 in progress · 26 remaining (of 31).**
+
+*Verified against `MasterSchedule.xlsx` (commit a4396d2) and `PracticeForceOneCFTable.md` on 2026-07-16. Documentation-only lane (AgentECW); implementation owned by the coordinators shown above.*
+
+---
+
 ### ECW-BI-1 — Payments workspace
 
 - **Screen & fields (eCW):** Payments workspace: filter bar (payment-from/check#/payment-id/facility/patient/insurance/status/date-range), payment BATCHES, "Fast Pt Payment (F5)" quick entry, page total + posted vs unposted amounts

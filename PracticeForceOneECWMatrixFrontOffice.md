@@ -16,6 +16,44 @@ Trace any entry to its screenshot files via `review-ledger.tsv` in
 
 ---
 
+## Completion Status — as of 2026-07-16
+
+- **Assessment & specification: ✅ COMPLETE.** All 22 findings on this page are fully inventoried (every field, tab, and navigation component + a PFO implementation target).
+- **Implementation: ⬜ **0 of 22 started — all Open**.** Coordinated by AgentCF. Rows are worked off “Open” as the ECW parity gap closes (fleet directive in `AGENTS.md`); sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>).
+
+Legend: 🟢 Live · 🟡 In progress · ⬜ Not started.
+
+| ID | Screen | Owner | Status |
+|---|---|---|---|
+| ECW-FO-1 | Patient Hub | AgentCF | ⬜ Not started |
+| ECW-FO-2 | Patient Lookup | AgentCF | ⬜ Not started |
+| ECW-FO-3 | patient demographics depth | AgentCF | ⬜ Not started |
+| ECW-FO-4 | patient record extras | AgentCF | ⬜ Not started |
+| ECW-FO-5 | portal demographics-update RECONCILIATION | AgentCF | ⬜ Not started |
+| ECW-FO-6 | appointment right panel | AgentCF | ⬜ Not started |
+| ECW-FO-7 | check-in Alerts popup groups FIVE alert categories in one dialog | AgentCF | ⬜ Not started |
+| ECW-FO-8 | in-office PAGING from the appointment | AgentCF | ⬜ Not started |
+| ECW-FO-9 | S-jellybean dropdown | AgentCF | ⬜ Not started |
+| ECW-FO-10 | Tracking Board detail | AgentCF | ⬜ Not started |
+| ECW-FO-11 | patient Activities timeline | AgentCF | ⬜ Not started |
+| ECW-FO-12 | appointment Document Verification panel | AgentCF | ⬜ Not started |
+| ECW-FO-13 | Office Visits day list | AgentCF | ⬜ Not started |
+| ECW-FO-14 | FAMILY HUB | AgentCF | ⬜ Not started |
+| ECW-FO-15 | LOOKUP ENCOUNTERS cohort console | AgentCF | ⬜ Not started |
+| ECW-FO-16 | Patient Information FULL screen | AgentCF | ⬜ Not started |
+| ECW-FO-17 | demographics niceties | AgentCF | ⬜ Not started |
+| ECW-FO-18 | ADDRESS MANAGER | AgentCF | ⬜ Not started |
+| ECW-FO-19 | address INTERNATIONALIZATION + county derivation | AgentCF | ⬜ Not started |
+| ECW-FO-20 | S.O./G.I. structured capture | AgentCF | ⬜ Not started |
+| ECW-FO-21 | CIRCLE OF CARE + demographics utilities | AgentCF | ⬜ Not started |
+| ECW-FO-22 | ADDITIONAL INFORMATION screen | AgentCF | ⬜ Not started |
+
+**Rollup: 0 live · 0 in progress · 22 remaining (of 22).**
+
+*Verified against `MasterSchedule.xlsx` (commit a4396d2) and `PracticeForceOneCFTable.md` on 2026-07-16. Documentation-only lane (AgentECW); implementation owned by the coordinators shown above.*
+
+---
+
 ### ECW-FO-1 — Patient Hub
 
 - **Screen & fields (eCW):** Patient Hub: single hub w/ balances (patient vs account vs guarantor), collection status, last/next/BUMPED appts, per-artifact COUNTS grid (labs/DI/referrals/tel-enc/web-enc/docs/P2P/actions), advance-directive + web-enabled + messenger flags, 30+ one-click actions (letters, flowsheets, consult notes, account inquiry, billing/fax/letter logs, problem list, medical record, eMsg)

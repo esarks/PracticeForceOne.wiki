@@ -16,6 +16,38 @@ Trace any entry to its screenshot files via `review-ledger.tsv` in
 
 ---
 
+## Completion Status — as of 2026-07-16
+
+- **Assessment & specification: ✅ COMPLETE.** All 16 findings on this page are fully inventoried (every field, tab, and navigation component + a PFO implementation target).
+- **Implementation: ⬜ **0 of 16 started — all Open**.** Coordinated by AgentCF. Rows are worked off “Open” as the ECW parity gap closes (fleet directive in `AGENTS.md`); sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>).
+
+Legend: 🟢 Live · 🟡 In progress · ⬜ Not started.
+
+| ID | Screen | Owner | Status |
+|---|---|---|---|
+| ECW-OR-1 | Manage Orders | AgentCF | ⬜ Not started |
+| ECW-OR-2 | order-to-billing glue | AgentCF | ⬜ Not started |
+| ECW-RF-1 | Outgoing Referral | AgentCF | ⬜ Not started |
+| ECW-LB-1 | labs UX | AgentCF | ⬜ Not started |
+| ECW-LB-2 | Labs/DI/Proc work queue | AgentCF | ⬜ Not started |
+| ECW-OR-3 | ORDER SETS | AgentCF | ⬜ Not started |
+| ECW-RF-2 | Referring Provider Lookup directory | AgentCF | ⬜ Not started |
+| ECW-RF-3 | Referrals work-queue console | AgentCF | ⬜ Not started |
+| ECW-RF-4 | Deleted Referral Logs | AgentCF | ⬜ Not started |
+| ECW-RF-5 | eReferral Requests | AgentCF | ⬜ Not started |
+| ECW-RF-6 | referral data-integrity guards | AgentCF | ⬜ Not started |
+| ECW-RF-7 | P2P network exchange | AgentCF | ⬜ Not started |
+| ECW-RF-8 | referral loop-closure compliance | AgentCF | ⬜ Not started |
+| ECW-RF-9 | pre-authorization RULES ENGINE | AgentCF | ⬜ Not started |
+| ECW-RF-10 | referral auditability + e-auth loop | AgentCF | ⬜ Not started |
+| ECW-LB-3 | lab ordering finishers | AgentCF | ⬜ Not started |
+
+**Rollup: 0 live · 0 in progress · 16 remaining (of 16).**
+
+*Verified against `MasterSchedule.xlsx` (commit a4396d2) and `PracticeForceOneCFTable.md` on 2026-07-16. Documentation-only lane (AgentECW); implementation owned by the coordinators shown above.*
+
+---
+
 ### ECW-OR-1 — Manage Orders
 
 - **Screen & fields (eCW):** Manage Orders: unified lab/DI/procedure ordering w/ dx-link, TODAY vs FUTURE orders (standing orders w/ order dates), My Defaults per provider, Lab Hx, CC-results-to, quick transmit (interface) vs print, ABN check, bill-to-physician-account
