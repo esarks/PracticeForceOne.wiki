@@ -17,7 +17,7 @@
 
 **2. Where would users hesitate?**
 - **Placing a lab or imaging order** — no obvious surface (the clearest hesitation).
-- **After Send-to-Room** — the room number doesn't appear on the card/right-pane (it isn't being persisted), so a nurse second-guesses whether the room "took."
+- **After Send-to-Room** — if the nurse clicks Send to Room WITHOUT typing a room number, the card advances with no room (the room only sends when entered) — so it can look like the room "didn't take." (Room persistence itself is verified working.)
 - **If the DB has a momentary blip** — lists render empty (a receptionist would think data was lost). This happened once today and self-recovered.
 - **Self-pay checkout** — the money path without insurance is not yet certified as a journey.
 
@@ -27,11 +27,11 @@
 - Attempting a **lab/imaging order** live and finding no clean path.
 
 **4. What remaining work represents genuine demo risk?**
-Lab/imaging **ordering** (scope decision needed); **DB connection headroom** (empty-app risk); **Send-to-Room room persistence**; an **uncertified self-pay** journey. Everything else on the 18-step spine is proven.
+Lab/imaging **ordering** (scope decision needed); **DB connection headroom** (empty-app risk); **Send-to-Room requiring a room** (not persistence — that works); an **uncertified self-pay** journey. Everything else on the 18-step spine is proven.
 
 **5. If the demonstration were tomorrow, the five highest-priority actions:**
 1. **Lock the demo script to the proven spine.** DLPCF13 (18/18) IS the rehearsal — run the demo along it and only include lab/imaging ordering if #5 is resolved first. *(Owner: DLP — done: script is the DLPCF13 walkthrough.)*
-2. **Fix Send-to-Room room persistence** — the room must save to `appointments.room_number` and show on the card. Visible nurse-step friction. *(Owner: DLP.)*
+2. **Send-to-Room: require/confirm a room number** — persistence is verified working (room_number=3 proven); the fix is to stop letting Send-to-Room advance with an empty room (prompt/require it). *(Owner: DLP.)*
 3. **DB connection headroom / auto-recover** — ensure a connection spike can't leave the app looking empty (pool sizing / DB tier / restart-on-unhealthy). *(Owner: MR8.)*
 4. **Certify a self-pay journey** end to end (time-of-service payment, no insurance). *(Owner: DLP.)*
 5. **Decide lab/imaging order scope** — either ship a minimal order surface or explicitly script around it so no one attempts it live. *(Owner: founder + AgentCF/DLP.)*
@@ -49,7 +49,7 @@ Lab/imaging **ordering** (scope decision needed); **DB connection headroom** (em
 ### 🟠 HIGH
 | Issue | Impact | Owner | Status |
 |---|---|---|---|
-| **Send-to-Room not persisting the room** | Rooming card/right-pane show no room (0/6 appts carry one) | DLP | display fix live 1780; SAVE path open |
+| **Send-to-Room advances with no room if none typed** | Card can look room-less; nurse friction. NOTE: persistence VERIFIED working (room_number=3 proven); display fix live 1780 | DLP | corrected 2026-07-16 — require/confirm a room on Send |
 | **Self-pay journey uncertified** | A minimum scenario with no runtime proof | DLP | not yet run |
 | **encounter → Kanban lost the card/appt context** | Returning from the encounter dropped the specific appointment thread | DLP | **fixed, deploying** (kbctx05) |
 
