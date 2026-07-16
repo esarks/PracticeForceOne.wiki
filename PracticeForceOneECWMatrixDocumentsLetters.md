@@ -16,6 +16,51 @@ Trace any entry to its screenshot files via `review-ledger.tsv` in
 
 ---
 
+## Completion Status — as of 2026-07-16
+
+- **Assessment & specification: ✅ COMPLETE.** All 14 findings are fully inventoried (every field, tab,
+  and navigation component + a PFO implementation target). Documents & Letters is one of the
+  best-evidenced domains — ~90% eCW screen coverage from dedicated official guides — so the spec is solid.
+- **Implementation: ⬜ 0 of 14 started (all "Open").** Every row is coordinated by **AgentCF** and none is
+  in a live CF wave. Per CF's program, **Document management (theme 11) is explicitly DEFERRED post-August**
+  ("chart Documents page = seed; full theme deferred"), and the **Letters engine (LT-1..3) is unscheduled
+  backlog**.
+- **Adjacent baseline in PFO today (does NOT close any gap):** `documents.html` is a flat upload list, and
+  PatientChartCF (live build 1704) has a **read-only Documents tab** that displays patient docs. Neither
+  implements any of the 14 findings — no category folder tree, review queue, fax in/out lifecycle, routing
+  rules, metadata templates, or letters engine.
+
+Legend: ⬜ Not started · 🟡 In progress · 🟢 Live.
+
+| ID | Screen | PFO target | Status |
+|---|---|---|---|
+| ECW-DOC-1 | Patient Documents — category folder tree | Extend `documents.html` | ⬜ Not started |
+| ECW-DOC-2 | Document metadata + actions (flags, expiry, fax composer) | `documents.html` | ⬜ Not started |
+| ECW-DOC-3 | Review Documents work queue (inbound triage) | `documents.html` | ⬜ Not started |
+| ECW-DOC-4 | Document↔order association + metadata templates | `documents.html` | ⬜ Not started |
+| ECW-DOC-5 | Document power-tools (search, restore, signature, tags) | `documents.html` | ⬜ Not started |
+| ECW-DOC-6 | Fax Inbox lifecycle | New fax inbox (mock) | ⬜ Not started |
+| ECW-DOC-7 | Fax outbound lifecycle | New fax outbox (mock) | ⬜ Not started |
+| ECW-DOC-8 | Fax compliance + failure notification | Fax/staff inbox (mock) | ⬜ Not started |
+| ECW-DOC-9 | Digital fax routing rules + portal publish | Fax admin | ⬜ Not started |
+| ECW-DOC-10 | Per-category document expiration policy | Documents admin | ⬜ Not started |
+| ECW-DOC-11 | Consult notes generator | Letters/notes (mock fax) | ⬜ Not started |
+| ECW-LT-1 | Letter Templates console | Letters module | ⬜ Not started |
+| ECW-LT-2 | Letter execution + dunning series + communication log | Letters module | ⬜ Not started |
+| ECW-LT-3 | Letter draft→assign→finalize lifecycle | Letters module | ⬜ Not started |
+
+**Rollup: 0 live · 0 in progress · 14 remaining.**
+
+**Priority within the domain (when scheduled):** **DOC-1** (folder tree) is the structural prerequisite the
+rest build on; **DOC-3** (inbound review queue) is the front-office daily driver; **DOC-6/DOC-7** (fax in/out,
+mock transport) unlock the biggest manual-workflow relief; **LT-2** (dunning series + communication log)
+carries the clearest RCM/collections value.
+
+*Verified against `MasterSchedule.xlsx` (commit a4396d2) and `PracticeForceOneCFTable.md` on 2026-07-16.
+Documentation-only lane (AgentECW); implementation owned by AgentCF.*
+
+---
+
 ### ECW-DOC-1 — Patient Documents
 
 - **Screen & fields (eCW):** Patient Documents: per-patient FOLDER TREE w/ 20+ standard categories (progress notes, labs/EKG/paps, imaging, hospital reports, eligibility docs, Rx refill requests, controlled-substance info, specialty forms, portal box, dental/ophthalmology/social work), scanner integration (duplex/DPI/ADF), OCR, fax inbox routing, multi-doc, description + scanned-by/date audit
