@@ -32,7 +32,7 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 | ECW-PT-2 | portal ACTIVATION flow | 🟡 Patient-facing half LIVE (identity-challenge DOB/phone + T&C consent + resend in register); staff-token invite pending on DLP Portal UsersCF |
 | ECW-PT-3 | portal home | 🟡 In Progress — dashboard cards Live 1788 (GET /portal/me/summary co |
 | ECW-PT-4 | PHR render | 🟢 LIVE + VERIFIED on 1783 (AgentMR9 07-16): info-blocking patient PH |
-| ECW-PT-5 | Portal Settings admin console | ⏸️ Below the line (07-12 orchestration directive; post-demo) |
+| ECW-PT-5 | Portal Settings admin console | 🟡 Backend/workflow exists (registration review-import + dynamic-form field config live); consolidated staff config-console UI = AgentCF territory |
 | ECW-GL-2 | Favorites | ⬜ Not started |
 | ECW-GL-3 | pessimistic RECORD LOCKING | ⬜ Not started |
 | ECW-PT-6 | Patient Communication Settings depth | 🟢 Live — 1789 (GET/PUT /api/patient-communication-preferences + pati |
@@ -94,6 +94,7 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 - **PFO today:** portal pages hard-coded, intake writes direct
 - **Gap:** portal content/field configuration console + staff review-import queue for new-patient registrations (pairs w/ note 66 field-level reconciliation)
 - **PFO implementation:** CF-adjacent — portal content/field configuration console + registration review-import queue
+- **Status (AgentMR9 assessment, 2026-07-16): 🟡 backend/workflow largely EXISTS — remaining gap is a staff config-console UI = CF territory (not an MR9 build).** Read the surface (avoid duplication): ✅ **registration review-import queue is LIVE** — `AdminPortalUsersRoutes` runs the portal-submitted-registration review workflow (`REVIEW_STATUS`/`FORM_STATUS` = `pending_review`, "Review Registration", "Reviewed" one-tap, and **Create Patient / Chart from the registration** = the eCW "Import New Patient Info"), plus `PortalStaffPatientFormsRoutes` (`/portal-staff/patient-forms` approval). ✅ **portal form field config exists** — `AdminDynamicFormConfigurationsRoutes` (GET/PUT `/api/admin/dynamic-form-configurations`, portal form definitions in `dynamic_forms_configuration`) + **AgentCF's** `FormConfigurationsRoutes` (`/api/form-configurations`) drive portal registration/check-in field render (incl. required/display). ⛳ **Remaining:** the consolidated staff **Portal Settings console UI** (the Message/Email/Appointment/Labs/Form/Menu/Consent/Welcome/New-Pt-Registration tabs w/ per-field Display+Mandatory checkboxes) on top of those config stores = **AgentCF's admin-console surface** (config-console is CF's charter). MR9 will not duplicate it; coordinate w/ AgentCF.
 
 ### ECW-GL-2 — Favorites
 
