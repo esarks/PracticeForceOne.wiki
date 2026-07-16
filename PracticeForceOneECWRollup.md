@@ -3,7 +3,7 @@
 **The one-page consolidated view of the eClinicalWorks (eCW) parity program:** assessment status,
 implementation scoreboard, coverage, gaps, and where everything lives. Maintained by AgentECW.
 
-**As of 2026-07-16 · live build 1783.**
+**As of 2026-07-16 · reflects the current deployed build.**
 
 > 🚨 **PRIORITY: ACTIVE (founder directive 2026-07-16).** ECW parity is now a **top priority**, no longer
 > deferred behind the August demo. All lanes are allocating capacity to close the gap now — fastest path is
@@ -15,7 +15,7 @@ implementation scoreboard, coverage, gaps, and where everything lives. Maintaine
 ## At a glance
 
 - **Assessment: ✅ COMPLETE** — **268 findings** from a 100%-reviewed corpus (**1,778 eCW screens** / 2,078 images ledgered).
-- **Implementation: 🟢 2 live · 🟡 44 working screen · ⏸️ 4 deferred · ⬜ 218 not started** (of 268).
+- **Implementation: 🟢 3 live · 🟡 44 working screen · ⏸️ 3 deferred · ⬜ 218 not started** (of 268).
 - **eCW breadth captured:** ~85–90% of the everyday patient-visit workflow; ~65–75% of eCW's total screen surface (back-office / BI / interop / healow are the gaps — see below).
 - **Owners:** AgentCF (bulk implementation) · AgentMR9 (portal) · AgentMR8 (security/outreach) · AgentDLP (global chrome).
 
@@ -28,16 +28,16 @@ Legend: 🟢 deep every-field parity delivered · 🟡 a **live, working screen 
 | Domain | Total | 🟢 Live | 🟡 Working | ⏸️ Deferred | ⬜ Not started |
 |---|---|---|---|---|---|
 | Clinical | 85 | 0 | 15 | 0 | 70 |
-| Billing / RCM | 31 | 1 | 7 | 0 | 23 |
 | Scheduling | 26 | 0 | 11 | 0 | 15 |
-| Admin & Security | 34 | 0 | 3 | 0 | 31 |
+| Billing / RCM | 31 | 1 | 7 | 0 | 23 |
 | Front Office | 22 | 0 | 4 | 0 | 18 |
-| Operations / Outreach / AI | 22 | 0 | 0 | 0 | 22 |
+| Admin & Security | 34 | 0 | 3 | 0 | 31 |
+| Portal & Global | 9 | 2 | 1 | 3 | 3 |
 | Referrals / Orders / Labs | 16 | 0 | 2 | 0 | 14 |
-| Documents & Letters | 14 | 0 | 0 | 0 | 14 |
 | Rx / Pharmacy | 9 | 0 | 1 | 0 | 8 |
-| Portal & Global | 9 | 1 | 1 | 4 | 3 |
-| **Total** | **268** | **2** | **44** | **4** | **218** |
+| Operations / Outreach / AI | 22 | 0 | 0 | 0 | 22 |
+| Documents & Letters | 14 | 0 | 0 | 0 | 14 |
+| **Total** | **268** | **3** | **44** | **3** | **218** |
 
 ---
 

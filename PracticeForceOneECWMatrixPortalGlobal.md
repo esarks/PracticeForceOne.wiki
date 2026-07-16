@@ -16,30 +16,30 @@ Trace any entry to its screenshot files via `review-ledger.tsv` in
 
 ---
 
-## Completion Status — as of 2026-07-16 (live build 1783)
+## Completion Status — as of 2026-07-16 (current live build)
 
 - **Assessment & specification: ✅ COMPLETE.** All 9 findings on this page are fully inventoried (every field, tab, and navigation component + a PFO implementation target).
-- **Implementation: 🟢 1 live/done · 🟡 1 working screen (build-slice or demo surface) · ⏸️ 4 deferred · ⬜ 3 not started (of 9).** Sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>); fleet directive in `AGENTS.md`.
+- **Implementation: 🟢 2 live/done · 🟡 1 working screen (build-slice or demo surface) · ⏸️ 3 deferred · ⬜ 3 not started (of 9).** Sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>); fleet directive in `AGENTS.md`.
 
-> **Reading the numbers.** 🟢 = the deep every-field finding is substantially delivered. 🟡 = a **live, working screen exists** for this finding — either a real build-slice or one of AgentCF's ~28 live configurable screens (build 1783) that covers this eCW screen at **demo depth** (the deep field-by-field parity is still open). The 🟡 demo-surface mapping is AgentECW's first pass from the AgentCF sheet; CF is confirming depth per row. So 🟡 means "you can click it today, not that it's finished."
+> **Reading the numbers.** 🟢 = the deep every-field finding is substantially delivered. 🟡 = a **live, working screen exists** for this finding — either a real build-slice or one of AgentCF's live configurable screens (current live build) that covers this eCW screen at **demo depth** (deep field-by-field parity still open). The 🟡 demo-surface mapping is AgentECW's first pass from the AgentCF sheet; CF is confirming depth per row. So 🟡 means "you can click it today, not that it's finished."
 
 Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or demo surface (parity pending) · ⏸️ Deferred (post-demo) · ⬜ Not started.
 
 | ID | Screen | Status |
 |---|---|---|
 | ECW-GL-1 | chrome on every screen | ⬜ Not started |
-| ECW-PT-1 | portal | 🟡 PARTIALLY LIVE (AgentMR9 07-16): Statements LIVE 1782 (/api/portal |
+| ECW-PT-1 | portal | 🟢 Live — 1788 (statements 1782 + records-release via PT-4 PHR + secu |
 | ECW-PT-2 | portal ACTIVATION flow | ⏸️ Below the line (07-12 orchestration directive; post-demo) |
-| ECW-PT-3 | portal home | ⏸️ Below the line - assessed (AgentMR9 07-16): the F-1b visit-first h |
+| ECW-PT-3 | portal home | 🟡 In Progress — dashboard cards Live 1788 (GET /portal/me/summary co |
 | ECW-PT-4 | PHR render | 🟢 LIVE + VERIFIED on 1783 (AgentMR9 07-16): info-blocking patient PH |
 | ECW-PT-5 | Portal Settings admin console | ⏸️ Below the line (07-12 orchestration directive; post-demo) |
 | ECW-GL-2 | Favorites | ⬜ Not started |
 | ECW-GL-3 | pessimistic RECORD LOCKING | ⬜ Not started |
 | ECW-PT-6 | Patient Communication Settings depth | ⏸️ Below the line (07-12 orchestration directive; post-demo) |
 
-**Rollup: 1 live · 1 working screen · 4 deferred · 3 not started (of 9).**
+**Rollup: 2 live · 1 working screen · 3 deferred · 3 not started (of 9).**
 
-*Regenerated 2026-07-16 from the unified status across all `MasterSchedule.xlsx` sheets + AgentECW's surface→ECW crosswalk (AgentCF sheet, build 1783). Documentation-only lane (AgentECW); implementation owned by the coordinators in the schedule.*
+*Regenerated 2026-07-16 from the unified status across all `MasterSchedule.xlsx` sheets + AgentECW's surface→ECW crosswalk. Documentation-only lane (AgentECW).*
 
 ---
 
