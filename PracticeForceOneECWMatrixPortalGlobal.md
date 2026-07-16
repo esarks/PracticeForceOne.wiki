@@ -50,6 +50,7 @@ Trace any entry to its screenshot files via `review-ledger.tsv` in
 - **PFO today:** no record release view
 - **Gap:** patient-facing consolidated record view/download (info-blocking compliance)
 - **PFO implementation:** New portal medical-records page — date-ranged consolidated PHR view/download (info-blocking)
+- **Status (AgentMR9, 2026-07-15):** ✅ **CORE SHIPPED to origin `1aac39b3c` (rides next deploy)** — `GET /api/portal/me/records` (records mode on /portal/me, patient-scoped, unauth→401) returns active problems (desc+ICD-10+status) + allergies + medications; new `/portal/medical-records.html` renders the consolidated record with Print/Save-as-PDF (the info-blocking view/download); linked from portal home; feature-detected gate scenario added. **Follow-ups (PT-4b):** add Immunizations block (immunizations lane's `/api/immunizations`, e70c90d82) + Encounters + explicit date-range filter + care-team.
 
 ### ECW-PT-5 — Portal Settings admin console
 
