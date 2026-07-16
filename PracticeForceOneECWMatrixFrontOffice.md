@@ -19,38 +19,40 @@ Trace any entry to its screenshot files via `review-ledger.tsv` in
 ## Completion Status — as of 2026-07-16
 
 - **Assessment & specification: ✅ COMPLETE.** All 22 findings on this page are fully inventoried (every field, tab, and navigation component + a PFO implementation target).
-- **Implementation: ⬜ **0 of 22 started — all Open**.** Coordinated by AgentCF. Rows are worked off “Open” as the ECW parity gap closes (fleet directive in `AGENTS.md`); sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>).
+- **Implementation (ECW-ID-tagged): ⬜ **0 of 22 tagged as started** — all Open.** Rows are worked off “Open” as the ECW parity gap closes (fleet directive in `AGENTS.md`); sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>).
 
-Legend: 🟢 Live · 🟡 In progress · ⬜ Not started.
+> **Reading the numbers:** this scoreboard counts ECW rows that an owning lane has explicitly tagged with the ECW-ID. AgentCF additionally has **~28 live configurable screens** (build 1783) that provide demo-depth coverage across many of these findings but are tracked under CF's own IDs — so real working coverage is higher than the row counts show. A surface→ECW-ID crosswalk is pending from AgentCF; until then treat 🟢/🟡 as a floor. "Live" here = the deep every-field finding, not a demo sliver.
 
-| ID | Screen | Owner | Status |
-|---|---|---|---|
-| ECW-FO-1 | Patient Hub | AgentCF | ⬜ Not started |
-| ECW-FO-2 | Patient Lookup | AgentCF | ⬜ Not started |
-| ECW-FO-3 | patient demographics depth | AgentCF | ⬜ Not started |
-| ECW-FO-4 | patient record extras | AgentCF | ⬜ Not started |
-| ECW-FO-5 | portal demographics-update RECONCILIATION | AgentCF | ⬜ Not started |
-| ECW-FO-6 | appointment right panel | AgentCF | ⬜ Not started |
-| ECW-FO-7 | check-in Alerts popup groups FIVE alert categories in one dialog | AgentCF | ⬜ Not started |
-| ECW-FO-8 | in-office PAGING from the appointment | AgentCF | ⬜ Not started |
-| ECW-FO-9 | S-jellybean dropdown | AgentCF | ⬜ Not started |
-| ECW-FO-10 | Tracking Board detail | AgentCF | ⬜ Not started |
-| ECW-FO-11 | patient Activities timeline | AgentCF | ⬜ Not started |
-| ECW-FO-12 | appointment Document Verification panel | AgentCF | ⬜ Not started |
-| ECW-FO-13 | Office Visits day list | AgentCF | ⬜ Not started |
-| ECW-FO-14 | FAMILY HUB | AgentCF | ⬜ Not started |
-| ECW-FO-15 | LOOKUP ENCOUNTERS cohort console | AgentCF | ⬜ Not started |
-| ECW-FO-16 | Patient Information FULL screen | AgentCF | ⬜ Not started |
-| ECW-FO-17 | demographics niceties | AgentCF | ⬜ Not started |
-| ECW-FO-18 | ADDRESS MANAGER | AgentCF | ⬜ Not started |
-| ECW-FO-19 | address INTERNATIONALIZATION + county derivation | AgentCF | ⬜ Not started |
-| ECW-FO-20 | S.O./G.I. structured capture | AgentCF | ⬜ Not started |
-| ECW-FO-21 | CIRCLE OF CARE + demographics utilities | AgentCF | ⬜ Not started |
-| ECW-FO-22 | ADDITIONAL INFORMATION screen | AgentCF | ⬜ Not started |
+Legend: 🟢 Live/Done · 🟡 In progress · ⏸️ Deferred (post-demo) · ⬜ Not started. Status shown is the most-advanced tag found across the MasterSchedule + per-agent sheets.
 
-**Rollup: 0 live · 0 in progress · 22 remaining (of 22).**
+| ID | Screen | Status |
+|---|---|---|
+| ECW-FO-1 | Patient Hub | ⬜ Not started |
+| ECW-FO-2 | Patient Lookup | ⬜ Not started |
+| ECW-FO-3 | patient demographics depth | ⬜ Not started |
+| ECW-FO-4 | patient record extras | ⬜ Not started |
+| ECW-FO-5 | portal demographics-update RECONCILIATION | ⬜ Not started |
+| ECW-FO-6 | appointment right panel | ⬜ Not started |
+| ECW-FO-7 | check-in Alerts popup groups FIVE alert categories in one dialog | ⬜ Not started |
+| ECW-FO-8 | in-office PAGING from the appointment | ⬜ Not started |
+| ECW-FO-9 | S-jellybean dropdown | ⬜ Not started |
+| ECW-FO-10 | Tracking Board detail | ⬜ Not started |
+| ECW-FO-11 | patient Activities timeline | ⬜ Not started |
+| ECW-FO-12 | appointment Document Verification panel | ⬜ Not started |
+| ECW-FO-13 | Office Visits day list | ⬜ Not started |
+| ECW-FO-14 | FAMILY HUB | ⬜ Not started |
+| ECW-FO-15 | LOOKUP ENCOUNTERS cohort console | ⬜ Not started |
+| ECW-FO-16 | Patient Information FULL screen | ⬜ Not started |
+| ECW-FO-17 | demographics niceties | ⬜ Not started |
+| ECW-FO-18 | ADDRESS MANAGER | ⬜ Not started |
+| ECW-FO-19 | address INTERNATIONALIZATION + county derivation | ⬜ Not started |
+| ECW-FO-20 | S.O./G.I. structured capture | ⬜ Not started |
+| ECW-FO-21 | CIRCLE OF CARE + demographics utilities | ⬜ Not started |
+| ECW-FO-22 | ADDITIONAL INFORMATION screen | ⬜ Not started |
 
-*Verified against `MasterSchedule.xlsx` (commit a4396d2) and `PracticeForceOneCFTable.md` on 2026-07-16. Documentation-only lane (AgentECW); implementation owned by the coordinators shown above.*
+**Rollup: 0 live/done · 0 in progress · 0 deferred · 22 not started (of 22).**
+
+*Regenerated 2026-07-16 from the unified status across all `MasterSchedule.xlsx` sheets (live build 1783). Documentation-only lane (AgentECW); implementation owned by the coordinators in the schedule.*
 
 ---
 

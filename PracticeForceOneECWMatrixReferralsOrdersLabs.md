@@ -19,32 +19,34 @@ Trace any entry to its screenshot files via `review-ledger.tsv` in
 ## Completion Status — as of 2026-07-16
 
 - **Assessment & specification: ✅ COMPLETE.** All 16 findings on this page are fully inventoried (every field, tab, and navigation component + a PFO implementation target).
-- **Implementation: ⬜ **0 of 16 started — all Open**.** Coordinated by AgentCF. Rows are worked off “Open” as the ECW parity gap closes (fleet directive in `AGENTS.md`); sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>).
+- **Implementation (ECW-ID-tagged): ⬜ **0 of 16 tagged as started** — all Open.** Rows are worked off “Open” as the ECW parity gap closes (fleet directive in `AGENTS.md`); sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>).
 
-Legend: 🟢 Live · 🟡 In progress · ⬜ Not started.
+> **Reading the numbers:** this scoreboard counts ECW rows that an owning lane has explicitly tagged with the ECW-ID. AgentCF additionally has **~28 live configurable screens** (build 1783) that provide demo-depth coverage across many of these findings but are tracked under CF's own IDs — so real working coverage is higher than the row counts show. A surface→ECW-ID crosswalk is pending from AgentCF; until then treat 🟢/🟡 as a floor. "Live" here = the deep every-field finding, not a demo sliver.
 
-| ID | Screen | Owner | Status |
-|---|---|---|---|
-| ECW-OR-1 | Manage Orders | AgentCF | ⬜ Not started |
-| ECW-OR-2 | order-to-billing glue | AgentCF | ⬜ Not started |
-| ECW-RF-1 | Outgoing Referral | AgentCF | ⬜ Not started |
-| ECW-LB-1 | labs UX | AgentCF | ⬜ Not started |
-| ECW-LB-2 | Labs/DI/Proc work queue | AgentCF | ⬜ Not started |
-| ECW-OR-3 | ORDER SETS | AgentCF | ⬜ Not started |
-| ECW-RF-2 | Referring Provider Lookup directory | AgentCF | ⬜ Not started |
-| ECW-RF-3 | Referrals work-queue console | AgentCF | ⬜ Not started |
-| ECW-RF-4 | Deleted Referral Logs | AgentCF | ⬜ Not started |
-| ECW-RF-5 | eReferral Requests | AgentCF | ⬜ Not started |
-| ECW-RF-6 | referral data-integrity guards | AgentCF | ⬜ Not started |
-| ECW-RF-7 | P2P network exchange | AgentCF | ⬜ Not started |
-| ECW-RF-8 | referral loop-closure compliance | AgentCF | ⬜ Not started |
-| ECW-RF-9 | pre-authorization RULES ENGINE | AgentCF | ⬜ Not started |
-| ECW-RF-10 | referral auditability + e-auth loop | AgentCF | ⬜ Not started |
-| ECW-LB-3 | lab ordering finishers | AgentCF | ⬜ Not started |
+Legend: 🟢 Live/Done · 🟡 In progress · ⏸️ Deferred (post-demo) · ⬜ Not started. Status shown is the most-advanced tag found across the MasterSchedule + per-agent sheets.
 
-**Rollup: 0 live · 0 in progress · 16 remaining (of 16).**
+| ID | Screen | Status |
+|---|---|---|
+| ECW-OR-1 | Manage Orders | ⬜ Not started |
+| ECW-OR-2 | order-to-billing glue | ⬜ Not started |
+| ECW-RF-1 | Outgoing Referral | ⬜ Not started |
+| ECW-LB-1 | labs UX | ⬜ Not started |
+| ECW-LB-2 | Labs/DI/Proc work queue | ⬜ Not started |
+| ECW-OR-3 | ORDER SETS | ⬜ Not started |
+| ECW-RF-2 | Referring Provider Lookup directory | ⬜ Not started |
+| ECW-RF-3 | Referrals work-queue console | ⬜ Not started |
+| ECW-RF-4 | Deleted Referral Logs | ⬜ Not started |
+| ECW-RF-5 | eReferral Requests | ⬜ Not started |
+| ECW-RF-6 | referral data-integrity guards | ⬜ Not started |
+| ECW-RF-7 | P2P network exchange | ⬜ Not started |
+| ECW-RF-8 | referral loop-closure compliance | ⬜ Not started |
+| ECW-RF-9 | pre-authorization RULES ENGINE | ⬜ Not started |
+| ECW-RF-10 | referral auditability + e-auth loop | ⬜ Not started |
+| ECW-LB-3 | lab ordering finishers | ⬜ Not started |
 
-*Verified against `MasterSchedule.xlsx` (commit a4396d2) and `PracticeForceOneCFTable.md` on 2026-07-16. Documentation-only lane (AgentECW); implementation owned by the coordinators shown above.*
+**Rollup: 0 live/done · 0 in progress · 0 deferred · 16 not started (of 16).**
+
+*Regenerated 2026-07-16 from the unified status across all `MasterSchedule.xlsx` sheets (live build 1783). Documentation-only lane (AgentECW); implementation owned by the coordinators in the schedule.*
 
 ---
 

@@ -19,38 +19,40 @@ Trace any entry to its screenshot files via `review-ledger.tsv` in
 ## Completion Status — as of 2026-07-16
 
 - **Assessment & specification: ✅ COMPLETE.** All 22 findings on this page are fully inventoried (every field, tab, and navigation component + a PFO implementation target).
-- **Implementation: ⬜ **0 of 22 started — all Open**.** Coordinated by AgentCF, AgentMR8. Rows are worked off “Open” as the ECW parity gap closes (fleet directive in `AGENTS.md`); sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>).
+- **Implementation (ECW-ID-tagged): ⬜ **0 of 22 tagged as started** — all Open.** Rows are worked off “Open” as the ECW parity gap closes (fleet directive in `AGENTS.md`); sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>).
 
-Legend: 🟢 Live · 🟡 In progress · ⬜ Not started.
+> **Reading the numbers:** this scoreboard counts ECW rows that an owning lane has explicitly tagged with the ECW-ID. AgentCF additionally has **~28 live configurable screens** (build 1783) that provide demo-depth coverage across many of these findings but are tracked under CF's own IDs — so real working coverage is higher than the row counts show. A surface→ECW-ID crosswalk is pending from AgentCF; until then treat 🟢/🟡 as a floor. "Live" here = the deep every-field finding, not a demo sliver.
 
-| ID | Screen | Owner | Status |
-|---|---|---|---|
-| ECW-AN-1 | REGISTRY | AgentCF | ⬜ Not started |
-| ECW-EN-1 | patient communication prefs | AgentCF | ⬜ Not started |
-| ECW-EN-2 | Patient Recall | AgentCF | ⬜ Not started |
-| ECW-EN-3 | Messenger | AgentCF | ⬜ Not started |
-| ECW-AN-2 | MAQ/quality-measure dashboard | AgentCF | ⬜ Not started |
-| ECW-AU-1 | AUTOSEND Progress Notes | AgentMR8 | ⬜ Not started |
-| ECW-AI-1 | embedded AI assistants surfaced in the chart chrome | AgentCF | ⬜ Not started |
-| ECW-OPS-1 | PM Scheduled Tasks Status report | AgentCF | ⬜ Not started |
-| ECW-AN-3 | Referral By Provider report | AgentCF | ⬜ Not started |
-| ECW-OUT-1 | PATIENT RECALL registry | AgentMR8 | ⬜ Not started |
-| ECW-OUT-2 | WELL-CHILD VISIT tracker on the Hub Appointments card | AgentMR8 | ⬜ Not started |
-| ECW-AI-2 | healow INSIGHTS panel on the Patient Hub | AgentCF | ⬜ Not started |
-| ECW-OPS-2 | PROVIDER PRODUCTIVITY REPORT | AgentCF | ⬜ Not started |
-| ECW-OPS-3 | ADVISORY | AgentCF | ⬜ Not started |
-| ECW-AI-3 | eCliniSense | AgentCF | ⬜ Not started |
-| ECW-OPS-4 | IMMUNIZATION REGISTRY INTERFACE DASHBOARD | AgentCF | ⬜ Not started |
-| ECW-OPS-5 | TELEPHONE ENCOUNTERS work queue | AgentCF | ⬜ Not started |
-| ECW-OPS-6 | TELEPHONE ENCOUNTER editor | AgentCF | ⬜ Not started |
-| ECW-OPS-7 | telephone-encounter TEMPLATES + logs | AgentCF | ⬜ Not started |
-| ECW-OUT-3 | WEB ENCOUNTERS + CALL-ME-NOW voice messaging | AgentMR8 | ⬜ Not started |
-| ECW-OPS-8 | tel/web-encounter integrity + OUT-OF-OFFICE delegation | AgentCF | ⬜ Not started |
-| ECW-OPS-9 | Patient Hub structured-data rail carries program-enrollment flags p | AgentCF | ⬜ Not started |
+Legend: 🟢 Live/Done · 🟡 In progress · ⏸️ Deferred (post-demo) · ⬜ Not started. Status shown is the most-advanced tag found across the MasterSchedule + per-agent sheets.
 
-**Rollup: 0 live · 0 in progress · 22 remaining (of 22).**
+| ID | Screen | Status |
+|---|---|---|
+| ECW-AN-1 | REGISTRY | ⬜ Not started |
+| ECW-EN-1 | patient communication prefs | ⬜ Not started |
+| ECW-EN-2 | Patient Recall | ⬜ Not started |
+| ECW-EN-3 | Messenger | ⬜ Not started |
+| ECW-AN-2 | MAQ/quality-measure dashboard | ⬜ Not started |
+| ECW-AU-1 | AUTOSEND Progress Notes | ⬜ Not started |
+| ECW-AI-1 | embedded AI assistants surfaced in the chart chrome | ⬜ Not started |
+| ECW-OPS-1 | PM Scheduled Tasks Status report | ⬜ Not started |
+| ECW-AN-3 | Referral By Provider report | ⬜ Not started |
+| ECW-OUT-1 | PATIENT RECALL registry | ⬜ Not started |
+| ECW-OUT-2 | WELL-CHILD VISIT tracker on the Hub Appointments card | ⬜ Not started |
+| ECW-AI-2 | healow INSIGHTS panel on the Patient Hub | ⬜ Not started |
+| ECW-OPS-2 | PROVIDER PRODUCTIVITY REPORT | ⬜ Not started |
+| ECW-OPS-3 | ADVISORY | ⬜ Not started |
+| ECW-AI-3 | eCliniSense | ⬜ Not started |
+| ECW-OPS-4 | IMMUNIZATION REGISTRY INTERFACE DASHBOARD | ⬜ Not started |
+| ECW-OPS-5 | TELEPHONE ENCOUNTERS work queue | ⬜ Not started |
+| ECW-OPS-6 | TELEPHONE ENCOUNTER editor | ⬜ Not started |
+| ECW-OPS-7 | telephone-encounter TEMPLATES + logs | ⬜ Not started |
+| ECW-OUT-3 | WEB ENCOUNTERS + CALL-ME-NOW voice messaging | ⬜ Not started |
+| ECW-OPS-8 | tel/web-encounter integrity + OUT-OF-OFFICE delegation | ⬜ Not started |
+| ECW-OPS-9 | Patient Hub structured-data rail carries program-enrollment flags p | ⬜ Not started |
 
-*Verified against `MasterSchedule.xlsx` (commit a4396d2) and `PracticeForceOneCFTable.md` on 2026-07-16. Documentation-only lane (AgentECW); implementation owned by the coordinators shown above.*
+**Rollup: 0 live/done · 0 in progress · 0 deferred · 22 not started (of 22).**
+
+*Regenerated 2026-07-16 from the unified status across all `MasterSchedule.xlsx` sheets (live build 1783). Documentation-only lane (AgentECW); implementation owned by the coordinators in the schedule.*
 
 ---
 

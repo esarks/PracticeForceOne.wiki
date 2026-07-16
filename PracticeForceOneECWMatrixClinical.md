@@ -19,101 +19,103 @@ Trace any entry to its screenshot files via `review-ledger.tsv` in
 ## Completion Status — as of 2026-07-16
 
 - **Assessment & specification: ✅ COMPLETE.** All 85 findings on this page are fully inventoried (every field, tab, and navigation component + a PFO implementation target).
-- **Implementation: ⬜ **0 of 85 started — all Open**.** Coordinated by AgentCF. Rows are worked off “Open” as the ECW parity gap closes (fleet directive in `AGENTS.md`); sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>).
+- **Implementation (ECW-ID-tagged): ⬜ **0 of 85 tagged as started** — all Open.** Rows are worked off “Open” as the ECW parity gap closes (fleet directive in `AGENTS.md`); sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>).
 
-Legend: 🟢 Live · 🟡 In progress · ⬜ Not started.
+> **Reading the numbers:** this scoreboard counts ECW rows that an owning lane has explicitly tagged with the ECW-ID. AgentCF additionally has **~28 live configurable screens** (build 1783) that provide demo-depth coverage across many of these findings but are tracked under CF's own IDs — so real working coverage is higher than the row counts show. A surface→ECW-ID crosswalk is pending from AgentCF; until then treat 🟢/🟡 as a floor. "Live" here = the deep every-field finding, not a demo sliver.
 
-| ID | Screen | Owner | Status |
-|---|---|---|---|
-| ECW-CL-1 | Encounters window | AgentCF | ⬜ Not started |
-| ECW-CL-2 | Right Chart Panel | AgentCF | ⬜ Not started |
-| ECW-CL-3 | progress note anatomy | AgentCF | ⬜ Not started |
-| ECW-CL-4 | HPI capture | AgentCF | ⬜ Not started |
-| ECW-CL-5 | Medication Reconciliation | AgentCF | ⬜ Not started |
-| ECW-CL-6 | structured histories | AgentCF | ⬜ Not started |
-| ECW-CL-7 | Vitals | AgentCF | ⬜ Not started |
-| ECW-CL-8 | Examination | AgentCF | ⬜ Not started |
-| ECW-CL-9 | Assessments | AgentCF | ⬜ Not started |
-| ECW-CL-10 | Treatment | AgentCF | ⬜ Not started |
-| ECW-CL-11 | dx search = IMO clinical terminology | AgentCF | ⬜ Not started |
-| ECW-CL-12 | Immunizations | AgentCF | ⬜ Not started |
-| ECW-CL-13 | note LOCK | AgentCF | ⬜ Not started |
-| ECW-CL-14 | Telephone Encounter | AgentCF | ⬜ Not started |
-| ECW-CL-15 | Smart Forms | AgentCF | ⬜ Not started |
-| ECW-CL-16 | after-visit summary | AgentCF | ⬜ Not started |
-| ECW-CL-17 | Telephone/Web Encounters QUEUE | AgentCF | ⬜ Not started |
-| ECW-CL-18 | ROS | AgentCF | ⬜ Not started |
-| ECW-CL-19 | Family History | AgentCF | ⬜ Not started |
-| ECW-CL-20 | Drug Interaction review | AgentCF | ⬜ Not started |
-| ECW-CL-21 | Patient Hub structured-data panel | AgentCF | ⬜ Not started |
-| ECW-CL-22 | staff reply to portal message | AgentCF | ⬜ Not started |
-| ECW-CL-23 | medication summary timeline | AgentCF | ⬜ Not started |
-| ECW-CL-24 | Assessment screen extras | AgentCF | ⬜ Not started |
-| ECW-CL-25 | in-office administration | AgentCF | ⬜ Not started |
-| ECW-CL-26 | Medicare Annual Visit structured template | AgentCF | ⬜ Not started |
-| ECW-CL-27 | Patient Medication Summary pivots | AgentCF | ⬜ Not started |
-| ECW-CL-28 | Implants module | AgentCF | ⬜ Not started |
-| ECW-CL-29 | in-house device integration | AgentCF | ⬜ Not started |
-| ECW-CL-30 | televisit provider workflow | AgentCF | ⬜ Not started |
-| ECW-CL-31 | Common Send dialog | AgentCF | ⬜ Not started |
-| ECW-CL-32 | Patient Orders checkout dialog | AgentCF | ⬜ Not started |
-| ECW-CL-33 | Manage Orders console | AgentCF | ⬜ Not started |
-| ECW-CL-34 | Advance Directive model | AgentCF | ⬜ Not started |
-| ECW-CL-35 | ADVANCE DIRECTIVE registry on demographics | AgentCF | ⬜ Not started |
-| ECW-CL-36 | VITALS flowsheet | AgentCF | ⬜ Not started |
-| ECW-CL-37 | BIRTH VITALS | AgentCF | ⬜ Not started |
-| ECW-CL-38 | vitals ENTRY mechanics | AgentCF | ⬜ Not started |
-| ECW-CL-39 | SPECIALTY vital editors | AgentCF | ⬜ Not started |
-| ECW-CL-40 | GROWTH CHARTS window | AgentCF | ⬜ Not started |
-| ECW-CL-41 | PAST RESULTS into the note | AgentCF | ⬜ Not started |
-| ECW-CL-42 | VISION EXAMINATION module | AgentCF | ⬜ Not started |
-| ECW-CL-43 | KEYWORDS library | AgentCF | ⬜ Not started |
-| ECW-CL-44 | EXAMINATION engine | AgentCF | ⬜ Not started |
-| ECW-CL-45 | MUSCULOSKELETAL exam tooling | AgentCF | ⬜ Not started |
-| ECW-CL-46 | DISEASE-ACTIVITY CALCULATORS on the homunculus exam | AgentCF | ⬜ Not started |
-| ECW-CL-47 | exam-to-BILLING wiring + AUDIOLOGY module | AgentCF | ⬜ Not started |
-| ECW-CL-48 | TREATMENT | AgentCF | ⬜ Not started |
-| ECW-CL-49 | DRUG INTERACTION browser | AgentCF | ⬜ Not started |
-| ECW-CL-50 | OUTGOING REFERRAL field map | AgentCF | ⬜ Not started |
-| ECW-CL-51 | ORDER-DETAILS ICD-ORDER MAPPING | AgentCF | ⬜ Not started |
-| ECW-CL-52 | AOE | AgentCF | ⬜ Not started |
-| ECW-CL-53 | PROCEDURES documentation engine | AgentCF | ⬜ Not started |
-| ECW-CL-54 | IMMUNIZATION SCHEDULES + registry export | AgentCF | ⬜ Not started |
-| ECW-CL-55 | VACCINE INVENTORY + immunization catalog admin | AgentCF | ⬜ Not started |
-| ECW-CL-56 | IMMUNIZATION ADMINISTRATION GUARDS | AgentCF | ⬜ Not started |
-| ECW-CL-57 | VACCINE REFUSAL + forecast SUPPRESSION workflow | AgentCF | ⬜ Not started |
-| ECW-CL-58 | imm completeness details | AgentCF | ⬜ Not started |
-| ECW-CL-59 | vaccine-lot ALERT SETTINGS + registry consent flags | AgentCF | ⬜ Not started |
-| ECW-CL-60 | PREVENTIVE MEDICINE note section | AgentCF | ⬜ Not started |
-| ECW-CL-61 | PROGRESS-NOTE LOCK lifecycle | AgentCF | ⬜ Not started |
-| ECW-CL-62 | chart STICKY NOTES + daily supervising provider + note-output prefs | AgentCF | ⬜ Not started |
-| ECW-CL-63 | CO-SIGN / CHART-REVIEW engine | AgentCF | ⬜ Not started |
-| ECW-CL-64 | SECURE NOTES + MEDICAL SUMMARY window | AgentCF | ⬜ Not started |
-| ECW-CL-65 | TREATMENT TIMELINE | AgentCF | ⬜ Not started |
-| ECW-CL-66 | VISIT SUMMARY generator | AgentCF | ⬜ Not started |
-| ECW-CL-67 | note-content integrity helpers | AgentCF | ⬜ Not started |
-| ECW-CL-68 | SMART FORMS | AgentCF | ⬜ Not started |
-| ECW-CL-69 | smart-form scoring mechanics | AgentCF | ⬜ Not started |
-| ECW-CL-70 | note-adjacent power tools | AgentCF | ⬜ Not started |
-| ECW-CL-71 | ORDERS PROGRESS widget + right-panel TO-DO | AgentCF | ⬜ Not started |
-| ECW-CL-72 | v12 authoring accelerators | AgentCF | ⬜ Not started |
-| ECW-CL-73 | ORDER SETS | AgentCF | ⬜ Not started |
-| ECW-CL-74 | progress-note Subjective carries a "Verify Histories" one-click att | AgentCF | ⬜ Not started |
-| ECW-CL-75 | Therapeutic Injection Details editor | AgentCF | ⬜ Not started |
-| ECW-CL-76 | opening a progress note for a FUTURE-dated encounter throws a confi | AgentCF | ⬜ Not started |
-| ECW-CL-77 | NOTE TEMPLATE engine | AgentCF | ⬜ Not started |
-| ECW-CL-78 | ROS/Exam structured-content CUSTOM dictionary editing in place | AgentCF | ⬜ Not started |
-| ECW-CL-79 | Family History CUSTOMIZE COLUMNS dialog | AgentCF | ⬜ Not started |
-| ECW-CL-80 | histories wizard chain + allergy safety banner | AgentCF | ⬜ Not started |
-| ECW-CL-81 | PROBLEM LIST window | AgentCF | ⬜ Not started |
-| ECW-CL-82 | ADVANCED ICD-10 SEARCH | AgentCF | ⬜ Not started |
-| ECW-CL-83 | CONFIGURE MACROS / SMART NOTES console | AgentCF | ⬜ Not started |
-| ECW-CL-84 | SMART NOTES | AgentCF | ⬜ Not started |
-| ECW-CL-85 | v12 STRUCTURED TEMPLATES on HPI items | AgentCF | ⬜ Not started |
+Legend: 🟢 Live/Done · 🟡 In progress · ⏸️ Deferred (post-demo) · ⬜ Not started. Status shown is the most-advanced tag found across the MasterSchedule + per-agent sheets.
 
-**Rollup: 0 live · 0 in progress · 85 remaining (of 85).**
+| ID | Screen | Status |
+|---|---|---|
+| ECW-CL-1 | Encounters window | ⬜ Not started |
+| ECW-CL-2 | Right Chart Panel | ⬜ Not started |
+| ECW-CL-3 | progress note anatomy | ⬜ Not started |
+| ECW-CL-4 | HPI capture | ⬜ Not started |
+| ECW-CL-5 | Medication Reconciliation | ⬜ Not started |
+| ECW-CL-6 | structured histories | ⬜ Not started |
+| ECW-CL-7 | Vitals | ⬜ Not started |
+| ECW-CL-8 | Examination | ⬜ Not started |
+| ECW-CL-9 | Assessments | ⬜ Not started |
+| ECW-CL-10 | Treatment | ⬜ Not started |
+| ECW-CL-11 | dx search = IMO clinical terminology | ⬜ Not started |
+| ECW-CL-12 | Immunizations | ⬜ Not started |
+| ECW-CL-13 | note LOCK | ⬜ Not started |
+| ECW-CL-14 | Telephone Encounter | ⬜ Not started |
+| ECW-CL-15 | Smart Forms | ⬜ Not started |
+| ECW-CL-16 | after-visit summary | ⬜ Not started |
+| ECW-CL-17 | Telephone/Web Encounters QUEUE | ⬜ Not started |
+| ECW-CL-18 | ROS | ⬜ Not started |
+| ECW-CL-19 | Family History | ⬜ Not started |
+| ECW-CL-20 | Drug Interaction review | ⬜ Not started |
+| ECW-CL-21 | Patient Hub structured-data panel | ⬜ Not started |
+| ECW-CL-22 | staff reply to portal message | ⬜ Not started |
+| ECW-CL-23 | medication summary timeline | ⬜ Not started |
+| ECW-CL-24 | Assessment screen extras | ⬜ Not started |
+| ECW-CL-25 | in-office administration | ⬜ Not started |
+| ECW-CL-26 | Medicare Annual Visit structured template | ⬜ Not started |
+| ECW-CL-27 | Patient Medication Summary pivots | ⬜ Not started |
+| ECW-CL-28 | Implants module | ⬜ Not started |
+| ECW-CL-29 | in-house device integration | ⬜ Not started |
+| ECW-CL-30 | televisit provider workflow | ⬜ Not started |
+| ECW-CL-31 | Common Send dialog | ⬜ Not started |
+| ECW-CL-32 | Patient Orders checkout dialog | ⬜ Not started |
+| ECW-CL-33 | Manage Orders console | ⬜ Not started |
+| ECW-CL-34 | Advance Directive model | ⬜ Not started |
+| ECW-CL-35 | ADVANCE DIRECTIVE registry on demographics | ⬜ Not started |
+| ECW-CL-36 | VITALS flowsheet | ⬜ Not started |
+| ECW-CL-37 | BIRTH VITALS | ⬜ Not started |
+| ECW-CL-38 | vitals ENTRY mechanics | ⬜ Not started |
+| ECW-CL-39 | SPECIALTY vital editors | ⬜ Not started |
+| ECW-CL-40 | GROWTH CHARTS window | ⬜ Not started |
+| ECW-CL-41 | PAST RESULTS into the note | ⬜ Not started |
+| ECW-CL-42 | VISION EXAMINATION module | ⬜ Not started |
+| ECW-CL-43 | KEYWORDS library | ⬜ Not started |
+| ECW-CL-44 | EXAMINATION engine | ⬜ Not started |
+| ECW-CL-45 | MUSCULOSKELETAL exam tooling | ⬜ Not started |
+| ECW-CL-46 | DISEASE-ACTIVITY CALCULATORS on the homunculus exam | ⬜ Not started |
+| ECW-CL-47 | exam-to-BILLING wiring + AUDIOLOGY module | ⬜ Not started |
+| ECW-CL-48 | TREATMENT | ⬜ Not started |
+| ECW-CL-49 | DRUG INTERACTION browser | ⬜ Not started |
+| ECW-CL-50 | OUTGOING REFERRAL field map | ⬜ Not started |
+| ECW-CL-51 | ORDER-DETAILS ICD-ORDER MAPPING | ⬜ Not started |
+| ECW-CL-52 | AOE | ⬜ Not started |
+| ECW-CL-53 | PROCEDURES documentation engine | ⬜ Not started |
+| ECW-CL-54 | IMMUNIZATION SCHEDULES + registry export | ⬜ Not started |
+| ECW-CL-55 | VACCINE INVENTORY + immunization catalog admin | ⬜ Not started |
+| ECW-CL-56 | IMMUNIZATION ADMINISTRATION GUARDS | ⬜ Not started |
+| ECW-CL-57 | VACCINE REFUSAL + forecast SUPPRESSION workflow | ⬜ Not started |
+| ECW-CL-58 | imm completeness details | ⬜ Not started |
+| ECW-CL-59 | vaccine-lot ALERT SETTINGS + registry consent flags | ⬜ Not started |
+| ECW-CL-60 | PREVENTIVE MEDICINE note section | ⬜ Not started |
+| ECW-CL-61 | PROGRESS-NOTE LOCK lifecycle | ⬜ Not started |
+| ECW-CL-62 | chart STICKY NOTES + daily supervising provider + note-output prefs | ⬜ Not started |
+| ECW-CL-63 | CO-SIGN / CHART-REVIEW engine | ⬜ Not started |
+| ECW-CL-64 | SECURE NOTES + MEDICAL SUMMARY window | ⬜ Not started |
+| ECW-CL-65 | TREATMENT TIMELINE | ⬜ Not started |
+| ECW-CL-66 | VISIT SUMMARY generator | ⬜ Not started |
+| ECW-CL-67 | note-content integrity helpers | ⬜ Not started |
+| ECW-CL-68 | SMART FORMS | ⬜ Not started |
+| ECW-CL-69 | smart-form scoring mechanics | ⬜ Not started |
+| ECW-CL-70 | note-adjacent power tools | ⬜ Not started |
+| ECW-CL-71 | ORDERS PROGRESS widget + right-panel TO-DO | ⬜ Not started |
+| ECW-CL-72 | v12 authoring accelerators | ⬜ Not started |
+| ECW-CL-73 | ORDER SETS | ⬜ Not started |
+| ECW-CL-74 | progress-note Subjective carries a "Verify Histories" one-click att | ⬜ Not started |
+| ECW-CL-75 | Therapeutic Injection Details editor | ⬜ Not started |
+| ECW-CL-76 | opening a progress note for a FUTURE-dated encounter throws a confi | ⬜ Not started |
+| ECW-CL-77 | NOTE TEMPLATE engine | ⬜ Not started |
+| ECW-CL-78 | ROS/Exam structured-content CUSTOM dictionary editing in place | ⬜ Not started |
+| ECW-CL-79 | Family History CUSTOMIZE COLUMNS dialog | ⬜ Not started |
+| ECW-CL-80 | histories wizard chain + allergy safety banner | ⬜ Not started |
+| ECW-CL-81 | PROBLEM LIST window | ⬜ Not started |
+| ECW-CL-82 | ADVANCED ICD-10 SEARCH | ⬜ Not started |
+| ECW-CL-83 | CONFIGURE MACROS / SMART NOTES console | ⬜ Not started |
+| ECW-CL-84 | SMART NOTES | ⬜ Not started |
+| ECW-CL-85 | v12 STRUCTURED TEMPLATES on HPI items | ⬜ Not started |
 
-*Verified against `MasterSchedule.xlsx` (commit a4396d2) and `PracticeForceOneCFTable.md` on 2026-07-16. Documentation-only lane (AgentECW); implementation owned by the coordinators shown above.*
+**Rollup: 0 live/done · 0 in progress · 0 deferred · 85 not started (of 85).**
+
+*Regenerated 2026-07-16 from the unified status across all `MasterSchedule.xlsx` sheets (live build 1783). Documentation-only lane (AgentECW); implementation owned by the coordinators in the schedule.*
 
 ---
 

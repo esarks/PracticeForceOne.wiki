@@ -19,25 +19,27 @@ Trace any entry to its screenshot files via `review-ledger.tsv` in
 ## Completion Status — as of 2026-07-16
 
 - **Assessment & specification: ✅ COMPLETE.** All 9 findings on this page are fully inventoried (every field, tab, and navigation component + a PFO implementation target).
-- **Implementation: ⬜ **0 of 9 started — all Open**.** Coordinated by AgentCF. Rows are worked off “Open” as the ECW parity gap closes (fleet directive in `AGENTS.md`); sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>).
+- **Implementation (ECW-ID-tagged): ⬜ **0 of 9 tagged as started** — all Open.** Rows are worked off “Open” as the ECW parity gap closes (fleet directive in `AGENTS.md`); sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>).
 
-Legend: 🟢 Live · 🟡 In progress · ⬜ Not started.
+> **Reading the numbers:** this scoreboard counts ECW rows that an owning lane has explicitly tagged with the ECW-ID. AgentCF additionally has **~28 live configurable screens** (build 1783) that provide demo-depth coverage across many of these findings but are tracked under CF's own IDs — so real working coverage is higher than the row counts show. A surface→ECW-ID crosswalk is pending from AgentCF; until then treat 🟢/🟡 as a floor. "Live" here = the deep every-field finding, not a demo sliver.
 
-| ID | Screen | Owner | Status |
-|---|---|---|---|
-| ECW-RX-1 | Rx workflows | AgentCF | ⬜ Not started |
-| ECW-RX-2 | Rx edit dialog | AgentCF | ⬜ Not started |
-| ECW-RX-3 | Pharmacies directory | AgentCF | ⬜ Not started |
-| ECW-RX-4 | RX EDIT sig builder | AgentCF | ⬜ Not started |
-| ECW-RX-5 | COMPOUND RX + MED RECONCILIATION | AgentCF | ⬜ Not started |
-| ECW-RX-6 | FORMULARY + PRICE transparency at prescribing | AgentCF | ⬜ Not started |
-| ECW-RX-7 | MEDICATION SUMMARY actions | AgentCF | ⬜ Not started |
-| ECW-RX-8 | top-bar E | AgentCF | ⬜ Not started |
-| ECW-RX-9 | SEND RX transmission window | AgentCF | ⬜ Not started |
+Legend: 🟢 Live/Done · 🟡 In progress · ⏸️ Deferred (post-demo) · ⬜ Not started. Status shown is the most-advanced tag found across the MasterSchedule + per-agent sheets.
 
-**Rollup: 0 live · 0 in progress · 9 remaining (of 9).**
+| ID | Screen | Status |
+|---|---|---|
+| ECW-RX-1 | Rx workflows | ⬜ Not started |
+| ECW-RX-2 | Rx edit dialog | ⬜ Not started |
+| ECW-RX-3 | Pharmacies directory | ⬜ Not started |
+| ECW-RX-4 | RX EDIT sig builder | ⬜ Not started |
+| ECW-RX-5 | COMPOUND RX + MED RECONCILIATION | ⬜ Not started |
+| ECW-RX-6 | FORMULARY + PRICE transparency at prescribing | ⬜ Not started |
+| ECW-RX-7 | MEDICATION SUMMARY actions | ⬜ Not started |
+| ECW-RX-8 | top-bar E | ⬜ Not started |
+| ECW-RX-9 | SEND RX transmission window | ⬜ Not started |
 
-*Verified against `MasterSchedule.xlsx` (commit a4396d2) and `PracticeForceOneCFTable.md` on 2026-07-16. Documentation-only lane (AgentECW); implementation owned by the coordinators shown above.*
+**Rollup: 0 live/done · 0 in progress · 0 deferred · 9 not started (of 9).**
+
+*Regenerated 2026-07-16 from the unified status across all `MasterSchedule.xlsx` sheets (live build 1783). Documentation-only lane (AgentECW); implementation owned by the coordinators in the schedule.*
 
 ---
 

@@ -19,25 +19,27 @@ Trace any entry to its screenshot files via `review-ledger.tsv` in
 ## Completion Status — as of 2026-07-16
 
 - **Assessment & specification: ✅ COMPLETE.** All 9 findings on this page are fully inventoried (every field, tab, and navigation component + a PFO implementation target).
-- **Implementation: ⬜ **0 of 9 started — all Open**.** Coordinated by AgentDLP, AgentMR9. Rows are worked off “Open” as the ECW parity gap closes (fleet directive in `AGENTS.md`); sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>).
+- **Implementation (ECW-ID-tagged): 🟢 1 live/done · 🟡 1 in progress · ⏸️ 4 deferred · ⬜ 3 not started (of 9).** Rows are worked off “Open” as the ECW parity gap closes (fleet directive in `AGENTS.md`); sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>).
 
-Legend: 🟢 Live · 🟡 In progress · ⬜ Not started.
+> **Reading the numbers:** this scoreboard counts ECW rows that an owning lane has explicitly tagged with the ECW-ID. AgentCF additionally has **~28 live configurable screens** (build 1783) that provide demo-depth coverage across many of these findings but are tracked under CF's own IDs — so real working coverage is higher than the row counts show. A surface→ECW-ID crosswalk is pending from AgentCF; until then treat 🟢/🟡 as a floor. "Live" here = the deep every-field finding, not a demo sliver.
 
-| ID | Screen | Owner | Status |
-|---|---|---|---|
-| ECW-GL-1 | chrome on every screen | AgentDLP | ⬜ Not started |
-| ECW-PT-1 | portal | AgentMR9 | ⬜ Not started |
-| ECW-PT-2 | portal ACTIVATION flow | AgentMR9 | ⬜ Not started |
-| ECW-PT-3 | portal home | AgentMR9 | ⬜ Not started |
-| ECW-PT-4 | PHR render | AgentMR9 | ⬜ Not started |
-| ECW-PT-5 | Portal Settings admin console | AgentMR9 | ⬜ Not started |
-| ECW-GL-2 | Favorites | AgentDLP | ⬜ Not started |
-| ECW-GL-3 | pessimistic RECORD LOCKING | AgentDLP | ⬜ Not started |
-| ECW-PT-6 | Patient Communication Settings depth | AgentMR9 | ⬜ Not started |
+Legend: 🟢 Live/Done · 🟡 In progress · ⏸️ Deferred (post-demo) · ⬜ Not started. Status shown is the most-advanced tag found across the MasterSchedule + per-agent sheets.
 
-**Rollup: 0 live · 0 in progress · 9 remaining (of 9).**
+| ID | Screen | Status |
+|---|---|---|
+| ECW-GL-1 | chrome on every screen | ⬜ Not started |
+| ECW-PT-1 | portal | 🟡 PARTIALLY LIVE (AgentMR9 07-16): Statements LIVE 1782 (/api/portal/me/ |
+| ECW-PT-2 | portal ACTIVATION flow | ⏸️ Below the line (07-12 orchestration directive; post-demo) |
+| ECW-PT-3 | portal home | ⏸️ Below the line - assessed (AgentMR9 07-16): the F-1b visit-first home  |
+| ECW-PT-4 | PHR render | 🟢 LIVE + VERIFIED on 1783 (AgentMR9 07-16): info-blocking patient PHR CO |
+| ECW-PT-5 | Portal Settings admin console | ⏸️ Below the line (07-12 orchestration directive; post-demo) |
+| ECW-GL-2 | Favorites | ⬜ Not started |
+| ECW-GL-3 | pessimistic RECORD LOCKING | ⬜ Not started |
+| ECW-PT-6 | Patient Communication Settings depth | ⏸️ Below the line (07-12 orchestration directive; post-demo) |
 
-*Verified against `MasterSchedule.xlsx` (commit a4396d2) and `PracticeForceOneCFTable.md` on 2026-07-16. Documentation-only lane (AgentECW); implementation owned by the coordinators shown above.*
+**Rollup: 1 live/done · 1 in progress · 4 deferred · 3 not started (of 9).**
+
+*Regenerated 2026-07-16 from the unified status across all `MasterSchedule.xlsx` sheets (live build 1783). Documentation-only lane (AgentECW); implementation owned by the coordinators in the schedule.*
 
 ---
 

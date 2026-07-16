@@ -18,46 +18,35 @@ Trace any entry to its screenshot files via `review-ledger.tsv` in
 
 ## Completion Status — as of 2026-07-16
 
-- **Assessment & specification: ✅ COMPLETE.** All 14 findings are fully inventoried (every field, tab,
-  and navigation component + a PFO implementation target). Documents & Letters is one of the
-  best-evidenced domains — ~90% eCW screen coverage from dedicated official guides — so the spec is solid.
-- **Implementation: ⬜ 0 of 14 started (all "Open").** Every row is coordinated by **AgentCF** and none is
-  in a live CF wave. Per CF's program, **Document management (theme 11) is explicitly DEFERRED post-August**
-  ("chart Documents page = seed; full theme deferred"), and the **Letters engine (LT-1..3) is unscheduled
-  backlog**.
-- **Adjacent baseline in PFO today (does NOT close any gap):** `documents.html` is a flat upload list, and
-  PatientChartCF (live build 1704) has a **read-only Documents tab** that displays patient docs. Neither
-  implements any of the 14 findings — no category folder tree, review queue, fax in/out lifecycle, routing
-  rules, metadata templates, or letters engine.
+- **Assessment & specification: ✅ COMPLETE.** All 14 findings on this page are fully inventoried (every field, tab, and navigation component + a PFO implementation target).
+- **Implementation (ECW-ID-tagged): ⬜ **0 of 14 tagged as started** — all Open.** Rows are worked off “Open” as the ECW parity gap closes (fleet directive in `AGENTS.md`); sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>).
 
-Legend: ⬜ Not started · 🟡 In progress · 🟢 Live.
+> **Reading the numbers:** this scoreboard counts ECW rows that an owning lane has explicitly tagged with the ECW-ID. AgentCF additionally has **~28 live configurable screens** (build 1783) that provide demo-depth coverage across many of these findings but are tracked under CF's own IDs — so real working coverage is higher than the row counts show. A surface→ECW-ID crosswalk is pending from AgentCF; until then treat 🟢/🟡 as a floor. "Live" here = the deep every-field finding, not a demo sliver.
 
-| ID | Screen | PFO target | Status |
-|---|---|---|---|
-| ECW-DOC-1 | Patient Documents — category folder tree | Extend `documents.html` | ⬜ Not started |
-| ECW-DOC-2 | Document metadata + actions (flags, expiry, fax composer) | `documents.html` | ⬜ Not started |
-| ECW-DOC-3 | Review Documents work queue (inbound triage) | `documents.html` | ⬜ Not started |
-| ECW-DOC-4 | Document↔order association + metadata templates | `documents.html` | ⬜ Not started |
-| ECW-DOC-5 | Document power-tools (search, restore, signature, tags) | `documents.html` | ⬜ Not started |
-| ECW-DOC-6 | Fax Inbox lifecycle | New fax inbox (mock) | ⬜ Not started |
-| ECW-DOC-7 | Fax outbound lifecycle | New fax outbox (mock) | ⬜ Not started |
-| ECW-DOC-8 | Fax compliance + failure notification | Fax/staff inbox (mock) | ⬜ Not started |
-| ECW-DOC-9 | Digital fax routing rules + portal publish | Fax admin | ⬜ Not started |
-| ECW-DOC-10 | Per-category document expiration policy | Documents admin | ⬜ Not started |
-| ECW-DOC-11 | Consult notes generator | Letters/notes (mock fax) | ⬜ Not started |
-| ECW-LT-1 | Letter Templates console | Letters module | ⬜ Not started |
-| ECW-LT-2 | Letter execution + dunning series + communication log | Letters module | ⬜ Not started |
-| ECW-LT-3 | Letter draft→assign→finalize lifecycle | Letters module | ⬜ Not started |
+- **Domain note:** PFO today = flat `documents.html` + a **read-only Documents tab inside PatientChartCF** (build 1783) that *displays* patient docs but implements none of these 14 gaps (no folder tree, review queue, fax in/out lifecycle, routing rules, metadata templates, or letters engine). Per CF's program, **document management (theme 11) is deferred post-August**; the Letters engine (LT-1..3) is unscheduled backlog. Highest-leverage when scheduled: DOC-1 (folder tree, the structural prerequisite), DOC-3 (inbound review queue), DOC-6/7 (fax lifecycle), LT-2 (dunning + communication log).
 
-**Rollup: 0 live · 0 in progress · 14 remaining.**
+Legend: 🟢 Live/Done · 🟡 In progress · ⏸️ Deferred (post-demo) · ⬜ Not started. Status shown is the most-advanced tag found across the MasterSchedule + per-agent sheets.
 
-**Priority within the domain (when scheduled):** **DOC-1** (folder tree) is the structural prerequisite the
-rest build on; **DOC-3** (inbound review queue) is the front-office daily driver; **DOC-6/DOC-7** (fax in/out,
-mock transport) unlock the biggest manual-workflow relief; **LT-2** (dunning series + communication log)
-carries the clearest RCM/collections value.
+| ID | Screen | Status |
+|---|---|---|
+| ECW-DOC-1 | Patient Documents | ⬜ Not started |
+| ECW-DOC-2 | document metadata + actions | ⬜ Not started |
+| ECW-DOC-3 | Review Documents work queue | ⬜ Not started |
+| ECW-DOC-4 | document-to-order association + metadata templates | ⬜ Not started |
+| ECW-DOC-5 | document power-tools | ⬜ Not started |
+| ECW-DOC-6 | Fax Inbox lifecycle | ⬜ Not started |
+| ECW-DOC-7 | fax OUTBOUND lifecycle | ⬜ Not started |
+| ECW-DOC-8 | fax compliance + failure notification | ⬜ Not started |
+| ECW-DOC-9 | digital fax ROUTING RULES + doc portal publish | ⬜ Not started |
+| ECW-DOC-10 | per-category document EXPIRATION policy | ⬜ Not started |
+| ECW-LT-1 | Letter Templates console | ⬜ Not started |
+| ECW-LT-2 | letter EXECUTION surfaces | ⬜ Not started |
+| ECW-LT-3 | letter lifecycle | ⬜ Not started |
+| ECW-DOC-11 | CONSULT NOTES generator | ⬜ Not started |
 
-*Verified against `MasterSchedule.xlsx` (commit a4396d2) and `PracticeForceOneCFTable.md` on 2026-07-16.
-Documentation-only lane (AgentECW); implementation owned by AgentCF.*
+**Rollup: 0 live/done · 0 in progress · 0 deferred · 14 not started (of 14).**
+
+*Regenerated 2026-07-16 from the unified status across all `MasterSchedule.xlsx` sheets (live build 1783). Documentation-only lane (AgentECW); implementation owned by the coordinators in the schedule.*
 
 ---
 

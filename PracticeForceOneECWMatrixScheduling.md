@@ -19,44 +19,44 @@ Trace any entry to its screenshot files via `review-ledger.tsv` in
 ## Completion Status — as of 2026-07-16
 
 - **Assessment & specification: ✅ COMPLETE.** All 26 findings on this page are fully inventoried (every field, tab, and navigation component + a PFO implementation target).
-- **Implementation: 🟢 0 live · 🟡 1 in progress · ⬜ 25 of 26 remaining.** Coordinated by AgentCF. Rows are worked off “Open” as the ECW parity gap closes (fleet directive in `AGENTS.md`); sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>).
-- **Live / in progress:**
-  - ECW-SC-5 — In Progress - CF Visit TypesCF live (1706)
+- **Implementation (ECW-ID-tagged): 🟢 0 live/done · 🟡 1 in progress · ⏸️ 0 deferred · ⬜ 25 not started (of 26).** Rows are worked off “Open” as the ECW parity gap closes (fleet directive in `AGENTS.md`); sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>).
 
-Legend: 🟢 Live · 🟡 In progress · ⬜ Not started.
+> **Reading the numbers:** this scoreboard counts ECW rows that an owning lane has explicitly tagged with the ECW-ID. AgentCF additionally has **~28 live configurable screens** (build 1783) that provide demo-depth coverage across many of these findings but are tracked under CF's own IDs — so real working coverage is higher than the row counts show. A surface→ECW-ID crosswalk is pending from AgentCF; until then treat 🟢/🟡 as a floor. "Live" here = the deep every-field finding, not a demo sliver.
 
-| ID | Screen | Owner | Status |
-|---|---|---|---|
-| ECW-SC-1 | BUMP LIST | AgentCF | ⬜ Not started |
-| ECW-SC-2 | schedule right-click ops | AgentCF | ⬜ Not started |
-| ECW-SC-3 | Appointment window depth | AgentCF | ⬜ Not started |
-| ECW-SC-4 | Visit Type Codes admin | AgentCF | ⬜ Not started |
-| ECW-SC-5 | televisits are booked in the SAME appointment window via a MED VIDEO | AgentCF | 🟡 In Progress - CF Visit TypesCF live (1706) |
-| ECW-SC-6 | Multiple Appointments dialog | AgentCF | ⬜ Not started |
-| ECW-SC-7 | Visit Type Code editor FULL FIELD SET | AgentCF | ⬜ Not started |
-| ECW-SC-8 | scheduling-engine config + modern multi-appt search | AgentCF | ⬜ Not started |
-| ECW-SC-9 | Configure Schedule View + eligibility mapping | AgentCF | ⬜ Not started |
-| ECW-SC-10 | Configure Working Hours | AgentCF | ⬜ Not started |
-| ECW-SC-11 | schedule EXCEPTIONS + BLOCK HOURS | AgentCF | ⬜ Not started |
-| ECW-SC-12 | Visit Type Reason Mapping + Appointment Limits | AgentCF | ⬜ Not started |
-| ECW-SC-13 | scheduler surface extras | AgentCF | ⬜ Not started |
-| ECW-SC-14 | Appointment dialog | AgentCF | ⬜ Not started |
-| ECW-SC-15 | CARE GROUPS | AgentCF | ⬜ Not started |
-| ECW-SC-16 | booking-form extras | AgentCF | ⬜ Not started |
-| ECW-SC-17 | Patient Orders window | AgentCF | ⬜ Not started |
-| ECW-SC-18 | appointment PATIENT BANNER micro-workflows | AgentCF | ⬜ Not started |
-| ECW-SC-19 | ASAP LIST workflow | AgentCF | ⬜ Not started |
-| ECW-SC-20 | schedule context menu depth | AgentCF | ⬜ Not started |
-| ECW-SC-21 | Multiple-Appointments ADV constraints | AgentCF | ⬜ Not started |
-| ECW-SC-22 | appointment-search MODERN VIEW | AgentCF | ⬜ Not started |
-| ECW-SC-23 | booking-form long tail | AgentCF | ⬜ Not started |
-| ECW-SC-24 | appointment-DELETE data guards | AgentCF | ⬜ Not started |
-| ECW-SC-25 | FAMILY BOOKING window | AgentCF | ⬜ Not started |
-| ECW-SC-26 | APPOINTMENT SEARCH | AgentCF | ⬜ Not started |
+Legend: 🟢 Live/Done · 🟡 In progress · ⏸️ Deferred (post-demo) · ⬜ Not started. Status shown is the most-advanced tag found across the MasterSchedule + per-agent sheets.
 
-**Rollup: 0 live · 1 in progress · 25 remaining (of 26).**
+| ID | Screen | Status |
+|---|---|---|
+| ECW-SC-1 | BUMP LIST | ⬜ Not started |
+| ECW-SC-2 | schedule right-click ops | ⬜ Not started |
+| ECW-SC-3 | Appointment window depth | ⬜ Not started |
+| ECW-SC-4 | Visit Type Codes admin | ⬜ Not started |
+| ECW-SC-5 | televisits are booked in the SAME appointment window via a MED VIDEO | 🟡 In Progress - CF Visit TypesCF live (1706) |
+| ECW-SC-6 | Multiple Appointments dialog | ⬜ Not started |
+| ECW-SC-7 | Visit Type Code editor FULL FIELD SET | ⬜ Not started |
+| ECW-SC-8 | scheduling-engine config + modern multi-appt search | ⬜ Not started |
+| ECW-SC-9 | Configure Schedule View + eligibility mapping | ⬜ Not started |
+| ECW-SC-10 | Configure Working Hours | ⬜ Not started |
+| ECW-SC-11 | schedule EXCEPTIONS + BLOCK HOURS | ⬜ Not started |
+| ECW-SC-12 | Visit Type Reason Mapping + Appointment Limits | ⬜ Not started |
+| ECW-SC-13 | scheduler surface extras | ⬜ Not started |
+| ECW-SC-14 | Appointment dialog | ⬜ Not started |
+| ECW-SC-15 | CARE GROUPS | ⬜ Not started |
+| ECW-SC-16 | booking-form extras | ⬜ Not started |
+| ECW-SC-17 | Patient Orders window | ⬜ Not started |
+| ECW-SC-18 | appointment PATIENT BANNER micro-workflows | ⬜ Not started |
+| ECW-SC-19 | ASAP LIST workflow | ⬜ Not started |
+| ECW-SC-20 | schedule context menu depth | ⬜ Not started |
+| ECW-SC-21 | Multiple-Appointments ADV constraints | ⬜ Not started |
+| ECW-SC-22 | appointment-search MODERN VIEW | ⬜ Not started |
+| ECW-SC-23 | booking-form long tail | ⬜ Not started |
+| ECW-SC-24 | appointment-DELETE data guards | ⬜ Not started |
+| ECW-SC-25 | FAMILY BOOKING window | ⬜ Not started |
+| ECW-SC-26 | APPOINTMENT SEARCH | ⬜ Not started |
 
-*Verified against `MasterSchedule.xlsx` (commit a4396d2) and `PracticeForceOneCFTable.md` on 2026-07-16. Documentation-only lane (AgentECW); implementation owned by the coordinators shown above.*
+**Rollup: 0 live/done · 1 in progress · 0 deferred · 25 not started (of 26).**
+
+*Regenerated 2026-07-16 from the unified status across all `MasterSchedule.xlsx` sheets (live build 1783). Documentation-only lane (AgentECW); implementation owned by the coordinators in the schedule.*
 
 ---
 
