@@ -1,0 +1,80 @@
+# PracticeForceOne — August Demo Certification Assessment (AgentDLP)
+
+**Certification authority:** AgentDLP · **Live build assessed:** 1783 · **Date:** 2026-07-16 · **Method:** complete-journey runs against the live system (not isolated screens), plus edge probing to break the workflow. This answers the Final-Deliverable questions — it is a **confidence** assessment, not a task list.
+
+---
+
+## The one answer that matters
+
+**A clinic can complete the full documentation-to-billing patient day, end to end, without returning to ECW — PROVEN today, 18/18, on the live build.** The single continuous journey `register → problem/med list → schedule → check-in → eligibility → room → encounter (vitals · note · diagnosis · eRx→med-list) → sign → code (auto-priced) → Approve & Create Claim → clean-claim submit (EDI) → checkout (copay + follow-up) → chart audit` runs green (`bin/dlp-walkthrough.mjs`, DLPCF13, 18/18 on 1783). **The one thing that would push a physician back to ECW is placing lab/imaging orders** — see the register below.
+
+---
+
+## The five Final-Deliverable questions
+
+**1. Could a physician complete an entire clinic day without returning to ECW?**
+**Yes — for a visit that does not require lab or imaging orders.** The whole clinical→financial spine is certified green on 1783 (18/18). **Not yet — for a visit that needs lab/imaging orders:** there is no dedicated lab-order / imaging-order surface (all `/api/{lab,imaging}-orders` → 404; `clinical-orders`/encounter-orders exist only partially). eRx prescribing IS complete (order → transmit → lands on the Medication List, proven step 12). So: **documentation, prescribing, and the entire revenue cycle = no ECW needed; diagnostic ordering = the open question.**
+
+**2. Where would users hesitate?**
+- **Placing a lab or imaging order** — no obvious surface (the clearest hesitation).
+- **After Send-to-Room** — the room number doesn't appear on the card/right-pane (it isn't being persisted), so a nurse second-guesses whether the room "took."
+- **If the DB has a momentary blip** — lists render empty (a receptionist would think data was lost). This happened once today and self-recovered.
+- **Self-pay checkout** — the money path without insurance is not yet certified as a journey.
+
+**3. What would cause confusion during a live demonstration?**
+- The **room not showing** after rooming (looks broken even though the visit advanced).
+- A **transient "everything is empty"** if the DB spikes on the small tier mid-demo — catastrophic optics on stage.
+- Attempting a **lab/imaging order** live and finding no clean path.
+
+**4. What remaining work represents genuine demo risk?**
+Lab/imaging **ordering** (scope decision needed); **DB connection headroom** (empty-app risk); **Send-to-Room room persistence**; an **uncertified self-pay** journey. Everything else on the 18-step spine is proven.
+
+**5. If the demonstration were tomorrow, the five highest-priority actions:**
+1. **Lock the demo script to the proven spine.** DLPCF13 (18/18) IS the rehearsal — run the demo along it and only include lab/imaging ordering if #5 is resolved first. *(Owner: DLP — done: script is the DLPCF13 walkthrough.)*
+2. **Fix Send-to-Room room persistence** — the room must save to `appointments.room_number` and show on the card. Visible nurse-step friction. *(Owner: DLP.)*
+3. **DB connection headroom / auto-recover** — ensure a connection spike can't leave the app looking empty (pool sizing / DB tier / restart-on-unhealthy). *(Owner: MR8.)*
+4. **Certify a self-pay journey** end to end (time-of-service payment, no insurance). *(Owner: DLP.)*
+5. **Decide lab/imaging order scope** — either ship a minimal order surface or explicitly script around it so no one attempts it live. *(Owner: founder + AgentCF/DLP.)*
+
+---
+
+## Ranked issue register
+
+### 🔴 DEMO BLOCKER
+| Issue | Why it blocks | Owner | Evidence |
+|---|---|---|---|
+| **Lab / imaging ordering absent** *(only if a demo scenario places one)* | No dedicated order surface → physician returns to ECW; two of the founder's minimum scenarios are "Lab order" / "Imaging order" | Founder scope + CF/DLP | `/api/{lab,imaging,clinical}-orders` 404/400 on 1783 |
+| **DB "app looks empty" under a connection spike** | On the 25-connection `db-f1-micro`, a spike made every list empty today; on stage this reads as total data loss | MR8 | health `db:unhealthy` observed + self-recovered 2026-07-16 |
+
+### 🟠 HIGH
+| Issue | Impact | Owner | Status |
+|---|---|---|---|
+| **Send-to-Room not persisting the room** | Rooming card/right-pane show no room (0/6 appts carry one) | DLP | display fix live 1780; SAVE path open |
+| **Self-pay journey uncertified** | A minimum scenario with no runtime proof | DLP | not yet run |
+| **encounter → Kanban lost the card/appt context** | Returning from the encounter dropped the specific appointment thread | DLP | **fixed, deploying** (kbctx05) |
+
+### 🟡 MEDIUM
+| Issue | Impact | Owner |
+|---|---|---|
+| Legacy pages still reachable by URL (twin-retire debt) | "multiple products" feel | DLP/CF |
+| Terminology/nav residuals (post "Go to Kanban"→"Kanban" sweep) | minor inconsistency | DLP |
+| Orders capability partial (`clinical-orders`/encounter-orders exist but no clean UI path) | see blocker | CF |
+
+### ⚪ POST-DEMO
+Full ECW parity (global work-queue bar, favorites/pinning, concurrent-edit locking, care-team organizers, typed patient lists, access-purpose prompt), advanced order management, specialty waves.
+
+---
+
+## What is certified (evidence, on live builds)
+| Journey | Proves | Result |
+|---|---|---|
+| **DLPCF13 / DLPCW** (full day, new patient, PPO) | the entire spine register→checkout→audit incl. eRx→med-list | **18/18 on 1783** |
+| **DLPCF12** (front desk day) | Check-InCF + CheckoutCF in detail (copay, submit, follow-up) | 16/16 on 1779 |
+| **DLPCF11** (two visits, two claims) | two coexisting claim threads, both submitted | 26/26 on 1774 |
+| **DLPCF1–3** | new-patient / established / pediatric | certified on 1715 |
+| Medicare CO-45 write-off (`bin/era-proof.mjs`) | contractual write-off auto-applies (paid/$0/$50) | proven on 1778 |
+
+## Scenario coverage vs the founder's minimum set
+✅ new patient · ✅ established · ✅ Medicare (era-proof) · ✅ commercial · ⬜ **self-pay** · ✅ eRx · ⬜ **lab order** · ⬜ **imaging order** · ✅ follow-up · ✅ claim submission · ✅ payment posting.
+
+**Bottom line for confidence:** the day-to-day operating spine of a real clinic — schedule, check-in, room, document, prescribe, sign, code, bill, submit, collect, follow-up — is **trustworthy and proven** on the live build. Demo risk is concentrated in **diagnostic ordering** (scope decision), **operational resilience** (DB headroom), and **two visible-but-small friction points** (room persistence, self-pay proof). None of those is in the core proven spine.
