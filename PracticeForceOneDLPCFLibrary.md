@@ -36,6 +36,8 @@ Each scenario is chosen so the SET covers the real spread of population, payer, 
 | **DLPCF8** | Annual Wellness Visit | Medicare senior | Medicare Part B | **Preventive AWV** | Preventive-visit coding (G-codes), health-risk assessment, no-copay preventive path | ◻ Planned |
 | **DLPCF9** | Walk-in / no-show reschedule | Mixed | Commercial | **Schedule resilience** | Same-day add, no-show handling, reschedule — the schedule step under real churn | ◻ Planned |
 | **DLPCF10** | Multi-problem complex visit | Older adult, multi-comorbidity | Medicare + Medigap | High-complexity encounter | Deep encounter: multiple diagnoses, multiple orders/eRx, high-level E/M coding | ◻ Planned |
+| **DLPCF11** | Two visits, two claims | Established adult | Commercial PPO | Initial + 3-month follow-up | Two coexisting claim threads, both submitted, both on the chart — [desc](<PracticeForceOneDLPCF11Description.md>) | ✅ Certified 26/26 on 1774 |
+| **DLPCF12** | The Front Desk's Day (Check-In → Check-Out) | Established adult | Commercial PPO | HTN recheck | **Check-InCF + CheckoutCF broken out in detail** — how those two UIs are used front to back — [desc](<PracticeForceOneDLPCF12Description.md>) | ✅ Certified 16/16 on 1779 |
 
 **Coverage rationale (the SET, not the rows):** populations span pediatric → working-age → geriatric; payers span commercial · Medicare · Medicare Advantage · Medicaid · dual/COB · workers-comp · self-pay; workflows span acute · chronic follow-up · preventive/wellness · immunization · telehealth · procedure/auth · walk-in/no-show. A clinic that certifies all ten has proven its normal week, not one lucky patient.
 
