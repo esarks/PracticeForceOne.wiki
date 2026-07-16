@@ -1,19 +1,21 @@
 # PracticeForceOne — August Demo Certification Assessment (AgentDLP)
 
+**CORRECTION 2026-07-16:** lab/imaging orders EXIST (OrdersCF /api/diagnostic-orders, gate CF-18) - earlier "absent" was an endpoint-name probing error. Self-pay is the remaining real revenue-cycle gap.
+
 **Certification authority:** AgentDLP · **Live build assessed:** 1783 · **Date:** 2026-07-16 · **Method:** complete-journey runs against the live system (not isolated screens), plus edge probing to break the workflow. This answers the Final-Deliverable questions — it is a **confidence** assessment, not a task list.
 
 ---
 
 ## The one answer that matters
 
-**A clinic can complete the full documentation-to-billing patient day, end to end, without returning to ECW — PROVEN today, 18/18, on the live build.** The single continuous journey `register → problem/med list → schedule → check-in → eligibility → room → encounter (vitals · note · diagnosis · eRx→med-list) → sign → code (auto-priced) → Approve & Create Claim → clean-claim submit (EDI) → checkout (copay + follow-up) → chart audit` runs green (`bin/dlp-walkthrough.mjs`, DLPCF13, 18/18 on 1783). **The one thing that would push a physician back to ECW is placing lab/imaging orders** — see the register below.
+**A clinic can complete the full documentation-to-billing patient day, end to end, without returning to ECW — PROVEN today, 18/18, on the live build.** The single continuous journey `register → problem/med list → schedule → check-in → eligibility → room → encounter (vitals · note · diagnosis · eRx→med-list) → sign → code (auto-priced) → Approve & Create Claim → clean-claim submit (EDI) → checkout (copay + follow-up) → chart audit` runs green (`bin/dlp-walkthrough.mjs`, DLPCF13, 18/18 on 1783). **Lab/imaging ordering IS supported (OrdersCF / /api/diagnostic-orders, gate-proven CF-18); the remaining real gap is self-pay** — see the register below.
 
 ---
 
 ## The five Final-Deliverable questions
 
 **1. Could a physician complete an entire clinic day without returning to ECW?**
-**Yes — for a visit that does not require lab or imaging orders.** The whole clinical→financial spine is certified green on 1783 (18/18). **Not yet — for a visit that needs lab/imaging orders:** there is no dedicated lab-order / imaging-order surface (all `/api/{lab,imaging}-orders` → 404; `clinical-orders`/encounter-orders exist only partially). eRx prescribing IS complete (order → transmit → lands on the Medication List, proven step 12). So: **documentation, prescribing, and the entire revenue cycle = no ECW needed; diagnostic ordering = the open question.**
+**Yes — for a visit that does not require lab or imaging orders.** The whole clinical→financial spine is certified green on 1783 (18/18). **Lab/imaging ordering IS supported** via OrdersCF (`/api/diagnostic-orders`, gate-proven CF-18) — my earlier "absent" finding was wrong (I probed the wrong endpoint names). eRx prescribing IS complete (order → transmit → lands on the Medication List, proven step 12). So: **documentation, prescribing, and the entire revenue cycle = no ECW needed; diagnostic ordering = the open question.**
 
 **2. Where would users hesitate?**
 - **Placing a lab or imaging order** — no obvious surface (the clearest hesitation).
@@ -75,6 +77,6 @@ Full ECW parity (global work-queue bar, favorites/pinning, concurrent-edit locki
 | Medicare CO-45 write-off (`bin/era-proof.mjs`) | contractual write-off auto-applies (paid/$0/$50) | proven on 1778 |
 
 ## Scenario coverage vs the founder's minimum set
-✅ new patient · ✅ established · ✅ Medicare (era-proof) · ✅ commercial · ⬜ **self-pay** · ✅ eRx · ⬜ **lab order** · ⬜ **imaging order** · ✅ follow-up · ✅ claim submission · ✅ payment posting.
+✅ new patient · ✅ established · ✅ Medicare (era-proof) · ✅ commercial · ⬜ **self-pay** · ✅ eRx · ✅ lab order (OrdersCF) · ✅ imaging order (OrdersCF) · ✅ follow-up · ✅ claim submission · ✅ payment posting.
 
 **Bottom line for confidence:** the day-to-day operating spine of a real clinic — schedule, check-in, room, document, prescribe, sign, code, bill, submit, collect, follow-up — is **trustworthy and proven** on the live build. Demo risk is concentrated in **diagnostic ordering** (scope decision), **operational resilience** (DB headroom), and **two visible-but-small friction points** (room persistence, self-pay proof). None of those is in the core proven spine.
