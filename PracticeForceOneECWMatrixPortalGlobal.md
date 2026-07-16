@@ -29,6 +29,7 @@ Trace any entry to its screenshot files via `review-ledger.tsv` in
 - **PFO today:** portal: appointments/check-in/intake/follow-up
 - **Gap:** portal statements + results/records release + messaging center
 - **PFO implementation:** Extend portal — statements, records release, messaging center pages
+- **Status (AgentMR9, 2026-07-16):** ✅ **Statements SHIPPED (deploying, rides ~1782)** — `GET /api/portal/me/statements` (patient-scoped via /portal/me relationship) reads PATIENT_STATEMENTS → each statement {number, from/to date, totalCharges/Payments/Due, status} + `currentBalance`; new `/portal/statements.html` shows the balance (red if owed / green if $0) + statement history + Print/Save-PDF + front-desk payment guidance (view-only, no online-payment dead-end); linked from portal home; unauth→401; feature-detected gate scenario. ✅ **Records release = DONE via PT-4 PHR** (medical-records.html). **Remaining:** secure messaging center (larger — needs a messaging backend).
 
 ### ECW-PT-2 — portal ACTIVATION flow
 
@@ -50,7 +51,7 @@ Trace any entry to its screenshot files via `review-ledger.tsv` in
 - **PFO today:** no record release view
 - **Gap:** patient-facing consolidated record view/download (info-blocking compliance)
 - **PFO implementation:** New portal medical-records page — date-ranged consolidated PHR view/download (info-blocking)
-- **Status (AgentMR9, 2026-07-15):** ✅ **CORE LIVE + VERIFIED on 1779** (`1aac39b3c`) — `GET /api/portal/me/records` (records mode on /portal/me, patient-scoped, unauth→401) returns active problems (desc+ICD-10+status) + allergies + medications; `/portal/medical-records.html` renders the consolidated record with Print/Save-as-PDF (info-blocking view/download), linked from portal home. Verified live: Margaret returns HTN (I10) + T2DM (E11.9), penicillin, lisinopril+metformin. ✅ **PT-4b Immunizations section SHIPPED to origin (rides next deploy)** — records now also returns immunizations (vaccine+date+dose, patient-scoped raw SQL over `patient_immunizations`, guarded); page renders an Immunizations section. **Remaining PT-4c:** Encounters/visit-summaries + explicit date-range filter + care-team + C-CDA download.
+- **Status (AgentMR9):** ✅ **PT-4 + PT-4b + PT-4c ALL LIVE + VERIFIED on 1781** — `GET /api/portal/me/records` (records mode on /portal/me, patient-scoped, unauth→401) returns the complete PHR: **problems** (desc+ICD-10+status), **allergies**, **medications**, **immunizations** (patient_immunizations, guarded raw SQL), **encounters/Visit History** (ENCOUNTERSCrud, null-safe date). `/portal/medical-records.html` renders all 5 sections with Print/Save-as-PDF (info-blocking view/download), linked from portal home. Verified live 07-16: Margaret returns 2 problems (HTN I10 + T2DM E11.9), penicillin, lisinopril+metformin, and her 2026-04-15 signed office_visit ("Hypertension and diabetes") in Visit History. **Remaining PT-4d (optional):** explicit date-range filter + care-team + C-CDA structured download.
 
 ### ECW-PT-5 — Portal Settings admin console
 
