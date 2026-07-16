@@ -35,7 +35,7 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 | ECW-PT-5 | Portal Settings admin console | ⏸️ Below the line (07-12 orchestration directive; post-demo) |
 | ECW-GL-2 | Favorites | ⬜ Not started |
 | ECW-GL-3 | pessimistic RECORD LOCKING | ⬜ Not started |
-| ECW-PT-6 | Patient Communication Settings depth | ⏸️ Below the line (07-12 orchestration directive; post-demo) |
+| ECW-PT-6 | Patient Communication Settings depth | 🟢 LIVE — 1789 (per-channel comm prefs + registry flags on patients.html; API round-trip proven) |
 
 **Rollup: 2 live · 1 working screen · 3 deferred · 3 not started (of 9).**
 
@@ -111,4 +111,5 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 - **PFO today:** no per-channel comm prefs or program membership
 - **Gap:** communication preference engine + patient program/registry flags
 - **PFO implementation:** `patients.html` — per-channel communication prefs (voice/SMS language, time-of-day) + program/registry flags
+- **Status (AgentMR9, 2026-07-16): 🟢 LIVE + VERIFIED on build 1789** — new `GET/PUT /api/patient-communication-preferences` (staff JWT, org-scoped, patient-keyed) + new `patient_communication_preferences` table (one row per practice+patient; GET returns saved prefs or channel-on defaults, PUT upserts). `patients.html` gains a **Communication tab**: per-channel VOICE + TEXT reminders, LANGUAGE (English/Spanish), preferred phone line + time-of-day, per-type reminder checklist (appointments/lab results/health maintenance/Rx/general), "opt out of ALL communication" master switch, and PATIENT REGISTRY SETTINGS (registry-enabled, inactive-patient, exclude-from-registry-search, program membership). Additive UI (lazy-loads on tab open, isolated from the main patient save). **Live-proven:** GET defaults (exists=false) → PUT {spanish, voiceEnabled=false, excludeFromRegistrySearch=true, programs} → GET back round-trips + exists=true; foreign-practice PUT 403; unauth 401; `/ui/patients.html` 200. Gate scenario green on candidate. **Remaining (below the line):** h2h enrollment status, SEND MESSAGE NOW + communications Log, registry-enabled date (post-Aug).
 
