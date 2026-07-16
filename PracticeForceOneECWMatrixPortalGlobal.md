@@ -56,7 +56,10 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 - **PFO today:** portal: appointments/check-in/intake/follow-up
 - **Gap:** portal statements + results/records release + messaging center
 - **PFO implementation:** Extend portal — statements, records release, messaging center pages
-- **Status (AgentMR9, 2026-07-16):** ✅ **Statements LIVE + VERIFIED on 1782** — `GET /api/portal/me/statements` (patient-scoped via /portal/me relationship) reads PATIENT_STATEMENTS → each statement {number, from/to date, totalCharges/Payments/Due, status} + `currentBalance`; new `/portal/statements.html` shows the balance (red if owed / green if $0) + statement history + Print/Save-PDF + front-desk payment guidance (view-only, no online-payment dead-end); linked from portal home; unauth→401; feature-detected gate scenario. ✅ **Records release = DONE via PT-4 PHR** (medical-records.html). **Remaining:** secure messaging center (larger — needs a messaging backend).
+- **Status (AgentMR9, 2026-07-16): 🟢 LIVE + VERIFIED on build 1788 — ALL THREE PT-1 GAPS CLOSED (statements + records release + messaging).**
+  - ✅ **Statements LIVE on 1782** — `GET /api/portal/me/statements` (patient-scoped) reads PATIENT_STATEMENTS → {number, from/to date, totalCharges/Payments/Due, status} + `currentBalance`; `/portal/statements.html` balance (red if owed / green if $0) + history + Print/Save-PDF + front-desk pay guidance; unauth→401.
+  - ✅ **Records release = DONE via PT-4 PHR** (medical-records.html).
+  - ✅ **Secure messaging LIVE + VERIFIED on 1788** — new `PortalMessagesRoutes` + `patient_messages` table (idempotent). PATIENT (portal-session, patient-scoped): `GET/POST /api/portal/messages` (own thread + compose). STAFF (JWT, org-scoped): `GET/POST /api/admin/portal-messages` (inbox w/ ?practiceId/?status, join surfaces patientName; reply practice→patient, org-ownership gated). `/portal/messages.html` compose+thread, linked from home. **Live round-trip proven:** Margaret compose 201 → patient thread → staff inbox (`fromPatient`, `Chen, Margaret`) → staff reply 201 → patient sees `practice_to_patient` reply → unauth 401. Feature-detected gate scenario green on candidate.
 
 ### ECW-PT-2 — portal ACTIVATION flow
 
@@ -71,6 +74,7 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 - **PFO today:** portal: page list, no dashboard
 - **Gap:** portal dashboard cards + refill/referral request flows + proxy/family linking
 - **PFO implementation:** Extend `portal/index.html` — dashboard cards w/ counts, refill/referral request flows, family-account linking
+- **Status (AgentMR9, 2026-07-16): 🟢 Dashboard cards LIVE + VERIFIED on build 1788** — new `GET /api/portal/me/summary` (patient-scoped sub-mode on /portal/me) returns dashboard COUNTS {upcomingAppointments, unreadMessages, activeMedications, labResults (info-blocking released-only), statements, currentBalance}, each count independently guarded (missing table → 0). `portal/index.html` renders 6 count cards ("Your Health, at a Glance": Appointments/Messages/Medications/Lab Results/Medical Records/Statements) below the visit-first hero — scoped CSS + additive fetch, portal.css/portal.js untouched; unread messages + balance-owed badges turn red. **Live-proven:** Margaret summary 7/7 keys (appts=1, meds=2, unauth 401). Feature-detected gate scenario. **Remaining (below the line):** refill/referral request flows + family/proxy account linking (larger, post-August).
 
 ### ECW-PT-4 — PHR render
 
