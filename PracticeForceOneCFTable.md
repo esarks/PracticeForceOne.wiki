@@ -212,7 +212,40 @@ Model: each theme = a full-stack CF slice (canonical XML table → pipeline-gene
 
 **CONVERSION PROGRAM RULES (founder 2026-07-13 — supersedes screen-count thinking):** the Legacy→CF program is coordinated modernization; success = LEGACY ELIMINATION without regression, not converted-screen count. Per-conversion SOP: ① confirm ownership (AGENTS.md) ② behavior inventory of the legacy page (what must be preserved) ③ reuse shared components (one runtime, no forks) ④ integrate with SchedulingCF/Kanban/journey glue ⑤ parity proof (scenario) ⑥ flip sidebar/links ⑦ RETIRE the legacy page (redirect → CF host) ⑧ tick the burn-down (CF-34 = the program metric, now ACTIVE). **Standing debt registered — parallel pairs currently live (each needs a retirement decision):** patients.html↔PatientsCF · patient-chart.html↔Patient ChartCF · encounters.html + practice-ehr-encounter.html↔EncounterCF · practice-ehr-availability-templates.html↔AvailabilityCF · practice-ehr-charge-review.html↔Claim ReviewCF · eligibility-queue.html↔EligibilityCF · calendar/provider-calendar↔SchedulingCF/Provider CalendarCF (hybrid ruling needed). No NEW conversion starts until its row lists the legacy page it retires.
 
+## §11 — CF surface → ECW-ID CROSSWALK (founder priority 2026-07-16; full field-level version: [CFtoECWCrosswalk](<PracticeForceOneCFtoECWCrosswalk.md>))
+
+**Purpose:** map every live CF screen to the ECW finding IDs it satisfies, so the [ECW Rollup](<PracticeForceOneECWRollup.md>) stops under-reporting. AgentECW flips the matrix rows from this. Legend: 🟢 deep parity · 🟡 live working surface (depth TBC) · ✅gate = gate-proven, pending promote.
+
+| CF screen | ECW ID(s) | Status |
+|---|---|---|
+| EncounterCF | ECW-CL-3, CL-4, CL-5, CL-9, CL-85 | 🟡 (deepening to 🟢 — task 2) |
+| Patient ChartCF | ECW-CL-2, FO-1, FO-16 | 🟡 |
+| ProvidersCF | ECW-AD provider directory | 🟡 |
+| EligibilityCF | ECW-BI-19..25 | 🟡 (deepest) |
+| ClaimsCF | ECW-BI-2 | 🟡 |
+| Charge MasterCF | ECW-BI fee schedule | 🟡 |
+| Claim ReviewCF | ECW-BI-7 | 🟡 |
+| AuthorizationsCF | ECW-BI auth | 🟡 |
+| EDICF / EDI QueueCF | ECW interop/clearinghouse | 🟡 |
+| Visit TypesCF | ECW-SC-4, SC-7 | 🟡 |
+| Claim StatusesCF | ECW-BI-29 | 🟢 |
+| SchedulingCF/AppointmentsCF | ECW-SC-8, SC-13, SC-14 | 🟡 |
+| AvailabilityCF | ECW-SC-10 | 🟡 |
+| ResourceCF | ECW-SC-11 | 🟡 |
+| WaitlistCF | ECW-SC-6 | 🟡 |
+| Check-InCF | ECW-FO-7 | 🟡 |
+| CheckoutCF | ECW-BI checkout/payment | 🟡 |
+| DenialsCF / PayersCF / AppealsCF / RulesCF / RemittanceCF / StatementsCF | ECW-BI worklist/master/rules/ERA/statements | 🟡 |
+| PatientsCF | ECW-FO-2 | 🟡 |
+| DocumentsCF | **ECW-DOC-1** (was ⬜ → flip 🟡) | 🟡 |
+| PharmaciesCF | ECW-RX pharmacy directory | 🟡 |
+| LocationsCF / Care TeamsCF | ECW-AD locations / care teams | 🟡 |
+| **ImmunizationsCF** | **ECW-CL-12, CL-54, CL-55, CL-56..66** | 🟢 (live 1783; deepening — task 3) |
+| **OrdersCF** | **ECW-OR-1, CL-17..23** (was ⬜) | ✅gate → 🟡 |
+| **ReferralsCF** | **ECW-RF-1** (was ⬜) | ✅gate → 🟡 |
+
 *Change log:*
+- 2026-07-16 — **CF→ECW crosswalk PUBLISHED** (§11 here + full field-level [CFtoECWCrosswalk](<PracticeForceOneCFtoECWCrosswalk.md>)); AgentECW pinged to flip under-reported rows (DOC-1/OR-1/RF-1 live but marked not-started; ImmunizationsCF/Claim Statuses → 🟢). ECW parity now top priority (founder), no longer demo-gated.
 - 2026-07-10 (night) — **Build 1711: cfr008 platform capabilities + ECW-C slice 3 LIVE, suite 13/13.** Runtime: `read.unwrapKey` (generic detail-GET unwrap — EligibilityCF now reads the REAL `GET /{id}` incl. X12 TRN + raw 271) + **search-level actions** (definition-driven list verbs — the batch-console primitive). Server: `/api/eligibility/batch scope=stale` derives the stale-patient set (patient-scoped + org-gated). EligibilityCF v2.2 seeded (Batch Refresh Stale button). CF-13 green in-gate + on live; legacy patientIds contract still 400s. Demo-path step 4 (Eligibility) now fully demo-grade.
 - 2026-07-10 (evening consolidation, founder ask) — table brought fully current: **07-10 directives recorded** (autonomous execution + capability-first; August clinic-meeting priority = front-end daily workflows), §9 reordered (E promoted, D/F deferred, **ECW-G** = theme 17 added after the founder's ECW-table comparison exposed it), **24-theme coverage map** added (1:1 with the ECW table), **ECW-E re-scoped** after a ground-truth check (scheduling engine already server-side; slice = 4 CF definitions), **CF-65** staging/restage discipline row (verified: CF definitions survive restage; gap = dictionary demo-seed pack), §10 agent state refreshed. cfr008 build in flight (unwrapKey + search-level actions + eligibility batch-stale + CF-13 scenario). Also fixed: two earlier ECW-F row edits had been silent no-ops (doubled-apostrophe anchor) — row now correct.
 - 2026-07-10 — **Build 1710: ECW-C slice 2 LIVE — manual eligibility verification (BI-24).** `POST /api/eligibility/{id}/manual-verify` (generated-CRUD update, no schema change, reply-checked) + EligibilityCF v2.1 Manual Verify page (benefit fields showIf coverage-active — first production composition of the P2 engines). CF-12 scenario green in-gate AND on live; suite = 12/12. Clean deploy, no lane contention.
