@@ -15,7 +15,7 @@ implementation scoreboard, coverage, gaps, and where everything lives. Maintaine
 ## At a glance
 
 - **Assessment: ✅ COMPLETE** — **268 findings** from a 100%-reviewed corpus (**1,778 eCW screens** / 2,078 images ledgered).
-- **Implementation: 🟢 5 live · 🟡 46 working screen · ⏸️ 0 deferred · ⬜ 217 not started** (of 268).
+- **Implementation: 🟢 5 live · 🟡 48 working screen · ⏸️ 0 deferred · ⬜ 215 not started** (of 268).
 - **eCW breadth captured:** ~85–90% of the everyday patient-visit workflow; ~65–75% of eCW's total screen surface (back-office / BI / interop / healow are the gaps — see below).
 - **Owners:** AgentCF (bulk implementation) · AgentMR9 (portal) · AgentMR8 (security/outreach) · AgentDLP (global chrome).
 
@@ -34,10 +34,10 @@ Legend: 🟢 deep every-field parity delivered · 🟡 a **live, working screen 
 | Front Office | 22 | 0 | 4 | 0 | 18 |
 | Admin & Security | 34 | 0 | 3 | 0 | 31 |
 | Referrals / Orders / Labs | 16 | 0 | 2 | 0 | 14 |
+| Documents & Letters | 14 | 0 | 2 | 0 | 12 |
 | Rx / Pharmacy | 9 | 0 | 1 | 0 | 8 |
 | Operations / Outreach / AI | 22 | 0 | 0 | 0 | 22 |
-| Documents & Letters | 14 | 0 | 0 | 0 | 14 |
-| **Total** | **268** | **5** | **46** | **0** | **217** |
+| **Total** | **268** | **5** | **48** | **0** | **215** |
 
 ---
 
