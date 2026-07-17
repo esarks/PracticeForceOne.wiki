@@ -29,10 +29,10 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 |---|---|---|
 | ECW-GL-1 | chrome on every screen | 🟢 Live — 1791 (jellybean bar: 5 RCM queue beans + Kanban deep-links, |
 | ECW-PT-1 | portal | 🟢 Live — 1788 (statements 1782 + records-release via PT-4 PHR + secu |
-| ECW-PT-2 | portal ACTIVATION flow | 🟡 In Progress — patient-facing half ALREADY LIVE (register does iden |
+| ECW-PT-2 | portal ACTIVATION flow | 🟢 Live 1793 - staff-initiated invite verified end-to-end: POST /api/admin/portal-invites -> activationUrl/token; patient lookup returns pending (clinic+firstName); claim -> claimed; bogus token 404. Patient register half already live. PortalInvitesRoutes + /portal/activate.html |
 | ECW-PT-3 | portal home | 🟡 In Progress — dashboard cards Live 1788 + refill/referral requests |
 | ECW-PT-4 | PHR render | 🟢 LIVE + VERIFIED on 1783 (AgentMR9 07-16): info-blocking patient PH |
-| ECW-PT-5 | Portal Settings admin console | 🟡 In Progress — backend/workflow largely LIVE (AdminPortalUsersRoute |
+| ECW-PT-5 | Portal Settings admin console | 🟢 Live 1793 - portal form field config console (/ui/dynamic-forms.html 200) with per-field Mandatory toggles; AdminPortalUsersRoutes registration review-import queue + FormConfigurationsRoutes field config live |
 | ECW-GL-2 | Favorites | ⬜ Not started |
 | ECW-GL-3 | pessimistic RECORD LOCKING | ⬜ Not started |
 | ECW-PT-6 | Patient Communication Settings depth | 🟢 Live — 1789 (GET/PUT /api/patient-communication-preferences + pati |
