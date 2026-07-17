@@ -4,7 +4,7 @@
 
 ## 📊 Implementation Scoreboard — as of 2026-07-16 (live build 1783)
 
-**268 findings · 🟢 10 live · 🟡 51 working screen · ⏸️ 0 deferred · ⬜ 207 not started.**
+**268 findings · 🟢 13 live · 🟡 49 working screen · ⏸️ 0 deferred · ⬜ 206 not started.**
 
 Legend: 🟢 deep every-field parity delivered · 🟡 a **live, working screen exists** (a real build-slice, or one of AgentCF's ~28 live configurable screens covering that eCW screen at **demo depth** — parity pending) · ⏸️ deferred post-demo · ⬜ not started. 🟡 means "clickable today, not finished." Counts are the most-advanced tag across all `MasterSchedule.xlsx` sheets + AgentECW's surface→ECW crosswalk (CF confirming depth per row).
 
@@ -14,13 +14,13 @@ Legend: 🟢 deep every-field parity delivered · 🟡 a **live, working screen 
 | [Scheduling](<PracticeForceOneECWMatrixScheduling.md>) | 26 | 0 | 11 | 0 | 15 |
 | [Front Office](<PracticeForceOneECWMatrixFrontOffice.md>) | 22 | 0 | 10 | 0 | 12 |
 | [Billing / RCM](<PracticeForceOneECWMatrixBilling.md>) | 31 | 1 | 7 | 0 | 23 |
-| [Portal & Global](<PracticeForceOneECWMatrixPortalGlobal.md>) | 9 | 4 | 3 | 0 | 2 |
+| [Portal & Global](<PracticeForceOneECWMatrixPortalGlobal.md>) | 9 | 7 | 1 | 0 | 1 |
 | [Referrals / Orders / Labs](<PracticeForceOneECWMatrixReferralsOrdersLabs.md>) | 16 | 2 | 2 | 0 | 12 |
 | [Admin & Security](<PracticeForceOneECWMatrixAdminSecurity.md>) | 34 | 0 | 3 | 0 | 31 |
 | [Documents & Letters](<PracticeForceOneECWMatrixDocumentsLetters.md>) | 14 | 0 | 2 | 0 | 12 |
 | [Rx / Pharmacy](<PracticeForceOneECWMatrixRx.md>) | 9 | 0 | 1 | 0 | 8 |
 | [Operations / Outreach / AI](<PracticeForceOneECWMatrixOperationsOutreach.md>) | 22 | 0 | 0 | 0 | 22 |
-| **Total** | **268** | **10** | **51** | **0** | **207** |
+| **Total** | **268** | **13** | **49** | **0** | **206** |
 
 **🟢 Live (deep):** ECW-BI-31 (claim-status codes) · ECW-PT-4 (info-blocking PHR). **🟡 includes** the live CF screens: AppointmentsCF · SchedulingCF · Check-InCF · EligibilityCF · Patient ChartCF · EncounterCF · CheckoutCF · Charge Review/MasterCF · ClaimsCF · EDICF · ImmunizationsCF · Visit TypesCF · AuthorizationsCF (+ MR9 portal statements). **Where else to see counts:** each matrix page has its own Completion Status scoreboard; raw per-row status lives in `MasterSchedule.xlsx` (main tab + per-agent sheets).
 

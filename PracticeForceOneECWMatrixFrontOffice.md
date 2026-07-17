@@ -29,8 +29,8 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 |---|---|---|
 | ECW-FO-1 | Patient Hub | 🟡 Demo surface live — CF Patient ChartCF (depth TBC) |
 | ECW-FO-2 | Patient Lookup | 🟡 Demo surface live — CF PatientsCF (depth TBC) |
-| ECW-FO-3 | patient demographics depth | 🟢 Live 1793 - /api/patient-demographics GET/PUT round-trip verified (race/ethnicity/language +translator, guarantor, alert); patients.html Additional Demographics tab; unauth 401, foreign 403 |
-| ECW-FO-4 | patient record extras | 🟢 Live 1793 - guarantor/emergency-contact/patient-alert/consents persisted via /api/patient-demographics (verified); patients.html Additional Demographics tab |
+| ECW-FO-3 | patient demographics depth | 🟡 In Progress - patients.html Additional Demographics tab committed  |
+| ECW-FO-4 | patient record extras | 🟡 In Progress - patients.html Additional Demographics tab committed  |
 | ECW-FO-5 | portal demographics-update RECONCILIATION | ⬜ Not started |
 | ECW-FO-6 | appointment right panel | ⬜ Not started |
 | ECW-FO-7 | check-in Alerts popup groups FIVE alert categories in one dialog | 🟡 Demo surface live — CF Check-InCF (depth TBC) |
@@ -43,12 +43,12 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 | ECW-FO-14 | FAMILY HUB | ⬜ Not started |
 | ECW-FO-15 | LOOKUP ENCOUNTERS cohort console | ⬜ Not started |
 | ECW-FO-16 | Patient Information FULL screen | 🟡 Demo surface live — CF Patient ChartCF (depth TBC) |
-| ECW-FO-17 | demographics niceties | 🟢 Live 1793 - multi-value race/ethnicity/language + preferred name/pronouns/marital verified round-trip on /api/patient-demographics |
-| ECW-FO-18 | ADDRESS MANAGER | 🟢 Live 1793 - /api/patient-addresses typed multi-address book verified (add/list, single-current-Mailing invariant demotes prior, bad-type 400, foreign 403, unauth 401); patients Address Book tab |
-| ECW-FO-19 | address INTERNATIONALIZATION + county derivation | 🟢 Live 1793 - International address + country i18n + county capture verified on /api/patient-addresses; patients Address Book tab |
+| ECW-FO-17 | demographics niceties | 🟡 In Progress - multi-value race/ethnicity/language committed (393a6 |
+| ECW-FO-18 | ADDRESS MANAGER | 🟡 In Progress - patient Address Manager (typed multi-address) commit |
+| ECW-FO-19 | address INTERNATIONALIZATION + county derivation | 🟡 In Progress - international address + county committed (ba1683bcf) |
 | ECW-FO-20 | S.O./G.I. structured capture | ⬜ Not started |
 | ECW-FO-21 | CIRCLE OF CARE + demographics utilities | ⬜ Not started |
-| ECW-FO-22 | ADDITIONAL INFORMATION screen | 🟢 Live 1793 - preferred/previous name, pronouns, marital/employment/student status, gestational age verified on /api/patient-demographics; patients Additional Demographics tab |
+| ECW-FO-22 | ADDITIONAL INFORMATION screen | 🟡 In Progress - Additional Information page-2 committed (393a6a806); |
 
 **Rollup: 0 live · 10 working screen · 0 deferred · 12 not started (of 22).**
 
