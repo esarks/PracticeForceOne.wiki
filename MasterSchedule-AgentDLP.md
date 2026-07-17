@@ -63,7 +63,7 @@ Live build 1734 · updated 2026-07-12
 
 | ID | Area | Task | Depends On | Blocks | Status | Priority/Size | Source | Notes |
 |---|---|---|---|---|---|---|---|---|
-| ECW-GL-1 | GL Global/nav | global work-queue jellybean bar + consistent module rail | X-3 | — | Live — 1791 | — | ECW | LIVE+VERIFIED 1791: workflow-summary bean deep-links, every screen, 60s-cached; sidebar.js 0bd91c7d0 |
+| ECW-GL-1 | GL Global/nav | global work-queue jellybean bar + consistent module rail | X-3 | — | Live — 1794 | — | ECW | LIVE+PROVEN 1794: 3 front-desk beans (Sched/Arr/Room = today's board) + 5 RCM queue beans, workflow-ordered, Kanban deep-links, 60s-cached; gl1-deepen-proof 5/5; sidebar.js 0bd91c7d0 + 545ec4208 |
 | ECW-GL-2 | GL Global/nav | per-user favorites/pinning (belongs to the per-user preferences engine gap) | X-3 | — | Open | — | ECW | global · Favorites |
 | ECW-GL-3 | GL Global/nav | concurrent-edit locking (or at least conflict detection) on patient demographics + shared entities | X-3 | — | Live — 1793 | — | ECW | LIVE+PROVEN 1793: gl3-proof 8/8 (acquire/renew/check/cross-user-conflict/holder-only-release/tenancy-403); /api/record-locks + patients.js hook; RecordLocksRoutes 776364021 |
 | CER-GL-1 | GL Global/nav | banner w/ code-status + safety/process/isolation alerts + encounter status | X-3 | — | Open | M | Cerner | Demographics banner |
