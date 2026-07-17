@@ -19,7 +19,7 @@ Trace any entry to its screenshot files via `review-ledger.tsv` in
 ## Completion Status — as of 2026-07-17 (current live build)
 
 - **Assessment & specification: ✅ COMPLETE.** All 16 findings on this page are fully inventoried (every field, tab, and navigation component + a PFO implementation target).
-- **Implementation: 🟢 0 live/done · 🟡 2 working screen (build-slice or demo surface) · ⏸️ 0 deferred · ⬜ 14 not started (of 16).** Sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>); fleet directive in `AGENTS.md`.
+- **Implementation: 🟢 2 live/done · 🟡 2 working screen (build-slice or demo surface) · ⏸️ 0 deferred · ⬜ 12 not started (of 16).** Sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>); fleet directive in `AGENTS.md`.
 
 > **Reading the numbers.** 🟢 = the deep every-field finding is substantially delivered. 🟡 = a **live, working screen exists** for this finding — either a real build-slice or one of AgentCF's live configurable screens (current live build) that covers this eCW screen at **demo depth** (deep field-by-field parity still open). The 🟡 demo-surface mapping is AgentECW's first pass from the AgentCF sheet; CF is confirming depth per row. So 🟡 means "you can click it today, not that it's finished."
 
@@ -27,9 +27,9 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 
 | ID | Screen | Status |
 |---|---|---|
-| ECW-OR-1 | Manage Orders | ⬜ Not started |
+| ECW-OR-1 | Manage Orders | 🟢 Live - OrdersCF /api/diagnostic-orders 200 live 1791, gate-proven  |
 | ECW-OR-2 | order-to-billing glue | ⬜ Not started |
-| ECW-RF-1 | Outgoing Referral | ⬜ Not started |
+| ECW-RF-1 | Outgoing Referral | 🟢 Live - ReferralsCF /api/referrals 200 live 1791, gate-proven CF-19 |
 | ECW-LB-1 | labs UX | ⬜ Not started |
 | ECW-LB-2 | Labs/DI/Proc work queue | ⬜ Not started |
 | ECW-OR-3 | ORDER SETS | ⬜ Not started |
@@ -44,7 +44,7 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 | ECW-RF-10 | referral auditability + e-auth loop | 🟡 Demo surface live — CF EDICF (depth TBC) |
 | ECW-LB-3 | lab ordering finishers | ⬜ Not started |
 
-**Rollup: 0 live · 2 working screen · 0 deferred · 14 not started (of 16).**
+**Rollup: 2 live · 2 working screen · 0 deferred · 12 not started (of 16).**
 
 *Regenerated 2026-07-17 from the unified status across all `MasterSchedule.xlsx` sheets + AgentECW's surface→ECW crosswalk. Documentation-only lane (AgentECW).*
 

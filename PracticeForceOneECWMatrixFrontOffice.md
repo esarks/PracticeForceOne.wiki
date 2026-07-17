@@ -19,7 +19,7 @@ Trace any entry to its screenshot files via `review-ledger.tsv` in
 ## Completion Status — as of 2026-07-17 (current live build)
 
 - **Assessment & specification: ✅ COMPLETE.** All 22 findings on this page are fully inventoried (every field, tab, and navigation component + a PFO implementation target).
-- **Implementation: 🟢 0 live/done · 🟡 4 working screen (build-slice or demo surface) · ⏸️ 0 deferred · ⬜ 18 not started (of 22).** Sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>); fleet directive in `AGENTS.md`.
+- **Implementation: 🟢 0 live/done · 🟡 10 working screen (build-slice or demo surface) · ⏸️ 0 deferred · ⬜ 12 not started (of 22).** Sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>); fleet directive in `AGENTS.md`.
 
 > **Reading the numbers.** 🟢 = the deep every-field finding is substantially delivered. 🟡 = a **live, working screen exists** for this finding — either a real build-slice or one of AgentCF's live configurable screens (current live build) that covers this eCW screen at **demo depth** (deep field-by-field parity still open). The 🟡 demo-surface mapping is AgentECW's first pass from the AgentCF sheet; CF is confirming depth per row. So 🟡 means "you can click it today, not that it's finished."
 
@@ -29,8 +29,8 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 |---|---|---|
 | ECW-FO-1 | Patient Hub | 🟡 Demo surface live — CF Patient ChartCF (depth TBC) |
 | ECW-FO-2 | Patient Lookup | 🟡 Demo surface live — CF PatientsCF (depth TBC) |
-| ECW-FO-3 | patient demographics depth | ⬜ Not started |
-| ECW-FO-4 | patient record extras | ⬜ Not started |
+| ECW-FO-3 | patient demographics depth | 🟡 In Progress - patients.html Additional Demographics tab committed  |
+| ECW-FO-4 | patient record extras | 🟡 In Progress - patients.html Additional Demographics tab committed  |
 | ECW-FO-5 | portal demographics-update RECONCILIATION | ⬜ Not started |
 | ECW-FO-6 | appointment right panel | ⬜ Not started |
 | ECW-FO-7 | check-in Alerts popup groups FIVE alert categories in one dialog | 🟡 Demo surface live — CF Check-InCF (depth TBC) |
@@ -43,14 +43,14 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 | ECW-FO-14 | FAMILY HUB | ⬜ Not started |
 | ECW-FO-15 | LOOKUP ENCOUNTERS cohort console | ⬜ Not started |
 | ECW-FO-16 | Patient Information FULL screen | 🟡 Demo surface live — CF Patient ChartCF (depth TBC) |
-| ECW-FO-17 | demographics niceties | ⬜ Not started |
-| ECW-FO-18 | ADDRESS MANAGER | ⬜ Not started |
-| ECW-FO-19 | address INTERNATIONALIZATION + county derivation | ⬜ Not started |
+| ECW-FO-17 | demographics niceties | 🟡 In Progress - multi-value race/ethnicity/language committed (393a6 |
+| ECW-FO-18 | ADDRESS MANAGER | 🟡 In Progress - patient Address Manager (typed multi-address) commit |
+| ECW-FO-19 | address INTERNATIONALIZATION + county derivation | 🟡 In Progress - international address + county committed (ba1683bcf) |
 | ECW-FO-20 | S.O./G.I. structured capture | ⬜ Not started |
 | ECW-FO-21 | CIRCLE OF CARE + demographics utilities | ⬜ Not started |
-| ECW-FO-22 | ADDITIONAL INFORMATION screen | ⬜ Not started |
+| ECW-FO-22 | ADDITIONAL INFORMATION screen | 🟡 In Progress - Additional Information page-2 committed (393a6a806); |
 
-**Rollup: 0 live · 4 working screen · 0 deferred · 18 not started (of 22).**
+**Rollup: 0 live · 10 working screen · 0 deferred · 12 not started (of 22).**
 
 *Regenerated 2026-07-17 from the unified status across all `MasterSchedule.xlsx` sheets + AgentECW's surface→ECW crosswalk. Documentation-only lane (AgentECW).*
 

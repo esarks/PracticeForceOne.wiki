@@ -19,7 +19,7 @@ Trace any entry to its screenshot files via `review-ledger.tsv` in
 ## Completion Status — as of 2026-07-17 (current live build)
 
 - **Assessment & specification: ✅ COMPLETE.** All 85 findings on this page are fully inventoried (every field, tab, and navigation component + a PFO implementation target).
-- **Implementation: 🟢 0 live/done · 🟡 15 working screen (build-slice or demo surface) · ⏸️ 0 deferred · ⬜ 70 not started (of 85).** Sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>); fleet directive in `AGENTS.md`.
+- **Implementation: 🟢 3 live/done · 🟡 12 working screen (build-slice or demo surface) · ⏸️ 0 deferred · ⬜ 70 not started (of 85).** Sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>); fleet directive in `AGENTS.md`.
 
 > **Reading the numbers.** 🟢 = the deep every-field finding is substantially delivered. 🟡 = a **live, working screen exists** for this finding — either a real build-slice or one of AgentCF's live configurable screens (current live build) that covers this eCW screen at **demo depth** (deep field-by-field parity still open). The 🟡 demo-surface mapping is AgentECW's first pass from the AgentCF sheet; CF is confirming depth per row. So 🟡 means "you can click it today, not that it's finished."
 
@@ -29,8 +29,8 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 |---|---|---|
 | ECW-CL-1 | Encounters window | ⬜ Not started |
 | ECW-CL-2 | Right Chart Panel | 🟡 Demo surface live — CF Patient ChartCF (depth TBC) |
-| ECW-CL-3 | progress note anatomy | 🟡 Demo surface live — CF EncounterCF (depth TBC) |
-| ECW-CL-4 | HPI capture | 🟡 Demo surface live — CF EncounterCF (depth TBC) |
+| ECW-CL-3 | progress note anatomy | 🟢 Live - EncounterCF full progress-note anatomy (structured SOAP), p |
+| ECW-CL-4 | HPI capture | 🟢 Live - EncounterCF structured HPI in SOAP subjective, proven live  |
 | ECW-CL-5 | Medication Reconciliation | 🟡 Demo surface live — CF eRx/Med promotion (depth TBC) |
 | ECW-CL-6 | structured histories | ⬜ Not started |
 | ECW-CL-7 | Vitals | ⬜ Not started |
@@ -38,7 +38,7 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 | ECW-CL-9 | Assessments | ⬜ Not started |
 | ECW-CL-10 | Treatment | ⬜ Not started |
 | ECW-CL-11 | dx search = IMO clinical terminology | ⬜ Not started |
-| ECW-CL-12 | Immunizations | 🟡 Demo surface live — CF ImmunizationsCF (depth TBC) |
+| ECW-CL-12 | Immunizations | 🟢 Live - ImmunizationsCF full admin record (CVX/dose/lot/route/site/ |
 | ECW-CL-13 | note LOCK | 🟡 Demo surface live — CF EncounterCF (depth TBC) |
 | ECW-CL-14 | Telephone Encounter | ⬜ Not started |
 | ECW-CL-15 | Smart Forms | ⬜ Not started |
@@ -113,7 +113,7 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 | ECW-CL-84 | SMART NOTES | ⬜ Not started |
 | ECW-CL-85 | v12 STRUCTURED TEMPLATES on HPI items | 🟡 Demo surface live — CF EncounterCF (depth TBC) |
 
-**Rollup: 0 live · 15 working screen · 0 deferred · 70 not started (of 85).**
+**Rollup: 3 live · 12 working screen · 0 deferred · 70 not started (of 85).**
 
 *Regenerated 2026-07-17 from the unified status across all `MasterSchedule.xlsx` sheets + AgentECW's surface→ECW crosswalk. Documentation-only lane (AgentECW).*
 
