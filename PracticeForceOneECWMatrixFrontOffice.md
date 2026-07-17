@@ -44,8 +44,8 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 | ECW-FO-15 | LOOKUP ENCOUNTERS cohort console | ⬜ Not started |
 | ECW-FO-16 | Patient Information FULL screen | 🟡 Demo surface live — CF Patient ChartCF (depth TBC) |
 | ECW-FO-17 | demographics niceties | 🟡 In Progress - multi-value race/ethnicity/language committed (393a6 |
-| ECW-FO-18 | ADDRESS MANAGER | 🟡 In Progress - patient Address Manager (typed multi-address) commit |
-| ECW-FO-19 | address INTERNATIONALIZATION + county derivation | 🟡 In Progress - international address + county committed (ba1683bcf) |
+| ECW-FO-18 | ADDRESS MANAGER | 🟡 In Progress - COMPLETE front-to-back (backend+gate ba1683bcf: typed multi-address book, single-current-Mailing invariant; UI 1052f0e68: patients Address Book tab). Awaiting deploy (live 1791). |
+| ECW-FO-19 | address INTERNATIONALIZATION + county derivation | 🟡 In Progress - COMPLETE front-to-back (country i18n + county capture, backend+gate ba1683bcf, UI 1052f0e68). Awaiting deploy (live 1791). |
 | ECW-FO-20 | S.O./G.I. structured capture | ⬜ Not started |
 | ECW-FO-21 | CIRCLE OF CARE + demographics utilities | ⬜ Not started |
 | ECW-FO-22 | ADDITIONAL INFORMATION screen | 🟡 In Progress - Additional Information page-2 committed (393a6a806); |
