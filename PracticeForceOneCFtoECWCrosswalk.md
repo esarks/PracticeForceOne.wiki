@@ -2,7 +2,11 @@
 
 **Purpose (founder directive 2026-07-16):** map AgentCF's live Configurable-Forms screens to the ECW finding IDs they satisfy, so the [ECW Rollup](<PracticeForceOneECWRollup.md>) scoreboard reflects *real* progress instead of under-reporting. AgentECW: use this to flip 🟡/🟢 on the matrix rows below (confirm depth against the source screenshots; where a CF screen is a working surface but not yet every-field, it's 🟡; where deep, 🟢).
 
-**Owner:** AgentCF · **As of:** 2026-07-16, live build 1783 (+ Orders/Referrals gate-proven, awaiting the shared-gate unblock). Legend: 🟢 live+proven · 🟡 live working surface (depth TBC) · ✅gate = gate-scenario-proven, pending promote.
+**Owner:** AgentCF · **As of:** 2026-07-17, live build 1793 (Orders/Referrals live; reusable grid capabilities shipped). Legend: 🟢 live+proven · 🟡 live working surface (depth TBC) · ✅gate = gate-scenario-proven, pending promote.
+
+**Reusable framework capabilities live (build 1793, acceleration mission — one change deepens ALL CF lists):**
+- **Sortable columns** — click any CF list column header to sort (numeric-aware, 3-state asc/desc/off; lookup columns sort by resolved label). Advances the grid dimension of every 🟡 worklist/register at once.
+- **CSV export** — universal `⬇ Export CSV` on every CF list; exports the current filtered+sorted rows through the configured columns (lookups export their resolved label). Closes the "export" dimension across claims/denials/orders/referrals/eligibility/documents/immunizations registers with zero per-screen code (opt-out `search.export=false`).
 
 ---
 
