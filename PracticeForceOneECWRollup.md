@@ -43,9 +43,9 @@ Legend: 🟢 deep every-field parity delivered · 🟡 a **live, working screen 
 
 ## 2. What's live / working now
 
-- **🟢 Live (deep parity):** ECW-BI-31 (claim-status workflow codes) · ECW-PT-4 (info-blocking patient record / PHR).
-- **🟡 Working screens (AgentCF live configurable screens, build 1783 — demo depth):** AppointmentsCF · SchedulingCF · Appointment SearchCF · Check-InCF · EligibilityCF · Patient ChartCF (7-page) · EncounterCF · CheckoutCF · Charge ReviewCF · Charge MasterCF · ClaimsCF · EDICF · ImmunizationsCF · Visit TypesCF · AuthorizationsCF · DenialsCF/AR (+ eRx med-promotion). Plus **MR9 portal statements** (ECW-PT-1) and the **eligibility slices** (ECW-BI-19/20/21/24).
-- **⏸️ Deferred post-demo:** ECW-PT-2/3/5/6 (remaining portal), plus MR8's ECW-SEC confidential-chart backend (built, flag-gated, no UI).
+- **🟢 Live (4):** ECW-BI-31 (claim-status workflow codes) · ECW-PT-1 (portal statements, build 1788) · ECW-PT-4 (info-blocking PHR, build 1783) · ECW-PT-6 (patient communication prefs, build 1789).
+- **🟡 Working screens (44 — AgentCF live configurable screens at demo depth):** AppointmentsCF · SchedulingCF · Appointment SearchCF · Check-InCF · EligibilityCF · Patient ChartCF (7-page) · EncounterCF · CheckoutCF · Charge ReviewCF · Charge MasterCF · ClaimsCF · EDICF · ImmunizationsCF · Visit TypesCF · AuthorizationsCF · DenialsCF/AR · eRx med-promotion — plus the eligibility slices (ECW-BI-19/20/21/24).
+- **⏸️ Deferred (2):** ECW-PT-2 (portal activation) · ECW-PT-5 (portal settings console) — MR9 rows the 2026-07-16 directive un-deferred, but their MasterSchedule status still reads "Below the line" so the count lags reality (see §6; flagged to MR9). MR8's ECW-SEC confidential-chart backend is built (flag-gated, no UI) and sits under Admin & Security.
 
 > The 🟡 count reflects AgentECW's first-pass surface→ECW crosswalk; AgentCF is confirming field-level depth per row. Real coverage will firm up (up or down) once CF signs off. See §6.
 
