@@ -93,6 +93,25 @@ The 268 findings cluster into 24 release-scale themes ranked by revenue/workflow
 3. **Un-defer the 4 portal rows** (MR9) and the ECW-SEC surface (MR8).
 4. **Publish CF's surface→ECW crosswalk** — so the 🟡/🟢 numbers reflect reality and we stop under-reporting real progress.
 
+### 5b. Fastest path by reusable engine (2026-07-18 founder directive: findings-closed-per-week, engines over features)
+
+Findings cluster into five reusable engines. Ranked by **findings each engine would close** (open+working rows it subsumes, from the live `MasterSchedule.xlsx` scan) × **workflow-completion value**:
+
+| Engine | Closes (domains) | ~Findings | Owner | Status |
+|---|---|---|---|---|
+| **Clinical Documentation** (structured hx · vitals · assessment · templates · macros · CDS) | CL | ~82 open | AgentCF / EncounterCF | 🟡 deepening — **the single biggest lever** |
+| **Scheduling** (availability · resources · blocks · series · families · waitlists · search) | SC | ~25 open | AgentCF (SchedulingCF/AvailabilityCF live) | 🟡 deepening |
+| **Diagnostic Order** (labs · imaging · procedures · referrals · one lifecycle · OrderTransport seam) | RF · OR · LB + CL order-sets | ~16 | AgentCF (§9-DOE, task #23) | 🟡 OR-1/RF-1 live; lifecycle building |
+| **Results** (inbox · abnormal flags · ack · provider review · trending · patient notification) | LB results · OPS inbox · CL review | ~10–15 | **UNOWNED** | ⬜ — the inbound half of the order loop |
+| **Medication Lifecycle** (ordering · list · reconcile · refill · discontinue · interactions · history) | RX · CL meds | ~9–15 | partial (eRx/Med-promotion live) | ⬜ RX is 0/9 live |
+
+**The two highest-ROI architectural moves that are currently unowned or cold:**
+
+1. **Stand up the Results Engine** *(biggest unowned lever, completes a whole workflow)*. CF's Diagnostic Order Engine sends orders *out*; nothing brings results *back*. A single results inbox — where **labs, imaging, and referral responses** all land, get abnormal-flagged, acknowledged, provider-reviewed, trended, and trigger patient notification — closes the `Order → Result → Review → Notify` tail (Rule 3), reuses across all order types (Rule 4), and helps the nurse (triage), provider (review/ack), and front desk (notify) at once (Rule 5). It plugs into the DOE lifecycle rather than forking a parallel stack. **Needs an owner + a coordinate-with-CF handshake.**
+2. **Generalize eRx/Med-promotion into the Medication Lifecycle Engine** — RX is 0/9 live despite eRx surfaces existing; one lifecycle (order→list→reconcile→refill→discontinue→interactions) turns scattered med screens into a closed loop.
+
+**Rule 2 (finish before expand):** 14 rows sit 🟡 working — converting those to 🟢 outranks any net-new screen. **Rule 7 (leverage):** the Clinical Documentation Engine (82 CL rows) is the largest single number to move; the Results Engine is the largest *unowned* workflow to close.
+
 ---
 
 ## 6. How the numbers are sourced (caveats)
