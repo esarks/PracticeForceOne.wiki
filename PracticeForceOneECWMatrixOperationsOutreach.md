@@ -36,7 +36,7 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 | ECW-AI-1 | embedded AI assistants surfaced in the chart chrome | ⬜ Not started |
 | ECW-OPS-1 | PM Scheduled Tasks Status report | ⬜ Not started |
 | ECW-AN-3 | Referral By Provider report | ⬜ Not started |
-| ECW-OUT-1 | PATIENT RECALL registry | ⬜ Not started |
+| ECW-OUT-1 | PATIENT RECALL registry | 🟡 First slice LIVE 1796 (overdue-recall cohort + worklist; full cohorts/letters follow) |
 | ECW-OUT-2 | WELL-CHILD VISIT tracker on the Hub Appointments card | ⬜ Not started |
 | ECW-AI-2 | healow INSIGHTS panel on the Patient Hub | ⬜ Not started |
 | ECW-OPS-2 | PROVIDER PRODUCTIVITY REPORT | ⬜ Not started |

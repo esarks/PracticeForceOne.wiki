@@ -28,7 +28,7 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 | ID | Screen | Status |
 |---|---|---|
 | ECW-AD-1 | config depth | ⬜ Not started |
-| ECW-SEC-1 | PSAC | ⬜ Not started |
+| ECW-SEC-1 | PSAC | 🟡 Usable surface LIVE 1796 (confidential-chart mark/list/unmark UI + break-glass backend; Rx delegation/access-groups follow) |
 | ECW-AD-2 | reference entities | ⬜ Not started |
 | ECW-AD-3 | immunization ops | 🟡 Demo surface live — CF ImmunizationsCF (depth TBC) |
 | ECW-AD-4 | Measure Configuration | ⬜ Not started |
