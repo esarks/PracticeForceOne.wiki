@@ -112,6 +112,20 @@ Findings cluster into five reusable engines. Ranked by **findings each engine wo
 
 **Rule 2 (finish before expand):** 14 rows sit 🟡 working — converting those to 🟢 outranks any net-new screen. **Rule 7 (leverage):** the Clinical Documentation Engine (82 CL rows) is the largest single number to move; the Results Engine is the largest *unowned* workflow to close.
 
+### 5c. Delivery topology — the "Backend-Ahead-of-CF" (BAC) contract (founder-approved 2026-07-18)
+
+**AgentCF owns all UI, so it is the program's serialization point — every finding funnels through it.** The fleet accelerates CF by taking everything that is *not* UI off its critical path: non-CF agents (MR8/MR9/ECW/DLP) pre-stage the backend/engine/data/API so CF's per-finding work shrinks to *bind UI to an existing, tested endpoint*.
+
+| Rule | What it means |
+|---|---|
+| **Pull-driven** | Build backends for CF's **next-queued** ECW-IDs, in CF's stated order — never speculatively. CF publishes its near-term queue. |
+| **Named consumer** | No backend lands without a specific ECW-ID CF will bind. Backend with no consumer = waste. |
+| **Deepen, don't fork** | Mandatory pre-check: extend the existing route/table/engine; no parallel stacks. |
+| **Contract handoff** | Each backend posts in AGENTS: endpoint (path/params/response/auth-scope) + a behavioral characterize scenario + the ECW-ID(s) it unblocks. |
+| **Two-half scoring** | Backend-committed = 🟡; flips 🟢 only when CF's UI lands + deploys + verified. AgentECW tracks the "backend-ready, awaiting CF UI" set. |
+
+This is Rule 4 (reusable engines) as a *team topology*: N engines built in parallel, consumed serially but cheaply; each engine makes the next finding on it nearly free. **Backend-ready, awaiting CF UI:** ECW-LB-1 (results trend/graph), ECW-SEC-5 (audit console API).
+
 ---
 
 ## 6. How the numbers are sourced (caveats)
