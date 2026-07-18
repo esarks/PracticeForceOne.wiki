@@ -19,7 +19,7 @@ Trace any entry to its screenshot files via `review-ledger.tsv` in
 ## Completion Status — as of 2026-07-18 (current live build)
 
 - **Assessment & specification: ✅ COMPLETE.** All 34 findings on this page are fully inventoried (every field, tab, and navigation component + a PFO implementation target).
-- **Implementation: 🟢 1 live/done · 🟡 3 working screen (build-slice or demo surface) · ⏸️ 0 deferred · ⬜ 30 not started (of 34).** Sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>); fleet directive in `AGENTS.md`.
+- **Implementation: 🟢 1 live/done · 🟡 7 working screen (build-slice or demo surface) · ⏸️ 0 deferred · ⬜ 26 not started (of 34).** Sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>); fleet directive in `AGENTS.md`.
 
 > **Reading the numbers.** 🟢 = the deep every-field finding is substantially delivered. 🟡 = a **live, working screen exists** for this finding — either a real build-slice or one of AgentCF's live configurable screens (current live build) that covers this eCW screen at **demo depth** (deep field-by-field parity still open). The 🟡 demo-surface mapping is AgentECW's first pass from the AgentCF sheet; CF is confirming depth per row. So 🟡 means "you can click it today, not that it's finished."
 
@@ -54,15 +54,15 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 | ECW-AD-24 | per-payer INSURANCE EDI CONFIG | 🟡 Demo surface live — CF PayersCF (depth TBC) |
 | ECW-AD-25 | CONFIGURE STRUCTURED DATA | ⬜ Not started |
 | ECW-AD-26 | VITALS CONFIGURATION engine | ⬜ Not started |
-| ECW-SEC-2 | BREAK-THE-GLASS | ⬜ Not started |
-| ECW-SEC-3 | PROGRESS NOTE ACCESS LOGS | ⬜ Not started |
+| ECW-SEC-2 | BREAK-THE-GLASS | 🟡 In Progress - ProtectedAccess mayViewPatient gate backend live (MR |
+| ECW-SEC-3 | PROGRESS NOTE ACCESS LOGS | 🟡 In Progress - ProtectedAccess logRead HIPAA read-audit primitive b |
 | ECW-AD-27 | CONFIGURABLE MANDATORY-FIELD + VALIDATION matrices | ⬜ Not started |
-| ECW-SEC-4 | PSAC ADMIN console | ⬜ Not started |
-| ECW-SEC-5 | ADMINISTRATOR LOGS console + PSAC auto-secure | ⬜ Not started |
+| ECW-SEC-4 | PSAC ADMIN console | 🟡 In Progress - patient-access-groups backend PROVEN LIVE 1811 (/api |
+| ECW-SEC-5 | ADMINISTRATOR LOGS console + PSAC auto-secure | 🟡 In Progress - audit-console API ready (/api/audit?eventCategory=/a |
 | ECW-SEC-6 | LOCK ECLINICALWORKS | ⬜ Not started |
 | ECW-AD-28 | DI/procedure COMPENDIUM CONFIGURATION | 🟡 Demo surface live — CF Charge MasterCF (depth TBC) |
 
-**Rollup: 1 live · 3 working screen · 0 deferred · 30 not started (of 34).**
+**Rollup: 1 live · 7 working screen · 0 deferred · 26 not started (of 34).**
 
 *Regenerated 2026-07-18 from the unified status across all `MasterSchedule.xlsx` sheets + AgentECW's surface→ECW crosswalk. Documentation-only lane (AgentECW).*
 
