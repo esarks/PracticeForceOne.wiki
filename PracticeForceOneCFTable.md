@@ -189,7 +189,14 @@ Model: each theme = a full-stack CF slice (canonical XML table → pipeline-gene
 
 ---
 
-## §10 — AgentCF state (RESTART HERE — updated 2026-07-10, post-1710)
+## §10 — AgentCF state (RESTART HERE — updated 2026-07-18)
+
+**Update 2026-07-18 — ECW MIGRATION DEFINITIONS SPRINT (founder scope: build ECW migration defs into the repo as fast as possible; DLP owns the workflow engine; menu becomes a dynamic launcher; CF stamps every def with `nav` metadata).**
+- **Diagnostic Order Engine unified + LIVE (from 1806):** OrdersCF repointed off the duplicate `diagnostic_orders` onto the real `clinical_orders` engine; practice-wide work-queue list + `statusIn` filter added to `/api/clinical-orders` (additive). New reusable cf-runtime primitives (`cfgrid03`, LIVE): opt-in **column-filters** + per-row **lifecycle row-actions** + a **`workqueue` archetype expander**. Gate: **CF-OR-WQ**.
+- **10 standalone ECW migration definitions LIVE via config PUT only (ZERO deploy):** `clinical_tasks_cf`, `referring_providers_cf`, `recall_registry_cf`, `cds_rules_cf` (85), `practice_payers_cf` (13), `care_roles_cf`, `patient_access_groups_cf`, `charge_review_wq_cf` (89), `appeal_templates_cf`, `users_admin_cf` — each launches at `/ui/cf.html?formType=<t>`, nav-metadata-stamped.
+- **2 PatientChartCF tabs (zero-deploy merge):** Orders (unified) + Results (103 results, bulk Acknowledge).
+- **CF render modes for the workflow engine (cf-runtime `cfgrid04`, committed `6c3c43d75`):** `renderCard(config,row,{card})` (lane-dependent card face) + `renderDetailInto(el,config,id)` (read-only embeddable detail). Contract: `claimsprocessing/CFRenderModesContract.md`. ⚠ NOT live — deploy blocked by the shared-tree compile break (WorkflowsRoutes/UserPreferencesRoutes). cf.html token diverged (live `f0c1729d48`) — reconcile at deploy.
+- **Populated practice-scoped endpoint universe largely EXHAUSTED**; remaining ECW screens need data-seeding / more chart tabs / backend-ahead endpoints.
 
 **Where the lane stands (updated 2026-07-10 night):** live = **build 1711** (`4cf850c89`); **13 configurable screens** on one runtime (token cfr008); CF suite = **13/13** (CF-1..CF-13); P2 engines live+proven. **LANDED on build 1711 (suite 13/13, EligibilityCF v2.2 seeded): the cfr008 build** carrying two new runtime capabilities born of the capability-first directive — `read.unwrapKey` (generic detail-GET object unwrap) and **search-level actions** (definition-driven list verbs) — plus `/api/eligibility/batch scope=stale` (server derives the stale-patient set), EligibilityCF v2.2 (real `GET /{id}` detail w/ X12 TRN + raw 271, Batch Refresh Stale button), and the CF-13 batch-stale scenario (suite goes to 13). ECW-C slice 3 stamped 🏁 1711.
 
