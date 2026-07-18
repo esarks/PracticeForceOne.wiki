@@ -30,8 +30,8 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 | ECW-OR-1 | Manage Orders | 🟢 Live - OrdersCF /api/diagnostic-orders 200 live 1791, gate-proven  |
 | ECW-OR-2 | order-to-billing glue | ⬜ Not started |
 | ECW-RF-1 | Outgoing Referral | 🟢 Live - ReferralsCF /api/referrals 200 live 1791, gate-proven CF-19 |
-| ECW-LB-1 | labs UX | 🟡 In Progress - results trend/cumulative backend committed (GET /cli |
-| ECW-LB-2 | Labs/DI/Proc work queue | 🟡 In Progress - work-queue bucket API committed (GET /clinical-order |
+| ECW-LB-1 | labs UX | 🟡 In Progress - results trend/cumulative backend LIVE+PROVEN 1818 (G |
+| ECW-LB-2 | Labs/DI/Proc work queue | 🟡 In Progress - orders/results work-queue backend LIVE+PROVEN 1818 ( |
 | ECW-OR-3 | ORDER SETS | ⬜ Not started |
 | ECW-RF-2 | Referring Provider Lookup directory | ⬜ Not started |
 | ECW-RF-3 | Referrals work-queue console | 🟡 Demo surface live — CF AuthorizationsCF (depth TBC) |

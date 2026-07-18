@@ -28,7 +28,7 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 | ID | Screen | Status |
 |---|---|---|
 | ECW-AD-1 | config depth | ⬜ Not started |
-| ECW-SEC-1 | PSAC | 🟢 Live (usable surface) - 1796 |
+| ECW-SEC-1 | PSAC | 🟢 Live-proven 1811 - confidential charts + ProtectedAccess gate (MR8 |
 | ECW-AD-2 | reference entities | ⬜ Not started |
 | ECW-AD-3 | immunization ops | 🟡 Demo surface live — CF ImmunizationsCF (depth TBC) |
 | ECW-AD-4 | Measure Configuration | ⬜ Not started |
@@ -54,11 +54,11 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 | ECW-AD-24 | per-payer INSURANCE EDI CONFIG | 🟡 Demo surface live — CF PayersCF (depth TBC) |
 | ECW-AD-25 | CONFIGURE STRUCTURED DATA | ⬜ Not started |
 | ECW-AD-26 | VITALS CONFIGURATION engine | ⬜ Not started |
-| ECW-SEC-2 | BREAK-THE-GLASS | 🟡 In Progress - ProtectedAccess mayViewPatient gate backend live (MR |
-| ECW-SEC-3 | PROGRESS NOTE ACCESS LOGS | 🟡 In Progress - ProtectedAccess logRead HIPAA read-audit primitive b |
+| ECW-SEC-2 | BREAK-THE-GLASS | 🟡 Backend LIVE 1811 (MR8 CONFIRMED) - confidential-flag + audited br |
+| ECW-SEC-3 | PROGRESS NOTE ACCESS LOGS | 🟡 Backend LIVE 1811 (MR8 CONFIRMED) - logRead read-audit primitive + |
 | ECW-AD-27 | CONFIGURABLE MANDATORY-FIELD + VALIDATION matrices | ⬜ Not started |
-| ECW-SEC-4 | PSAC ADMIN console | 🟡 In Progress - patient-access-groups backend PROVEN LIVE 1811 (/api |
-| ECW-SEC-5 | ADMINISTRATOR LOGS console + PSAC auto-secure | 🟡 In Progress - audit-console API ready (/api/audit?eventCategory=/a |
+| ECW-SEC-4 | PSAC ADMIN console | 🟡 Backend PROVEN LIVE 1811 (MR8 e2e verified) - full-CRUD /api/patie |
+| ECW-SEC-5 | ADMINISTRATOR LOGS console + PSAC auto-secure | 🟡 Backend PROVEN LIVE 1811 (MR8 e2e verified) - /api/audit gained ev |
 | ECW-SEC-6 | LOCK ECLINICALWORKS | ⬜ Not started |
 | ECW-AD-28 | DI/procedure COMPENDIUM CONFIGURATION | 🟡 Demo surface live — CF Charge MasterCF (depth TBC) |
 
