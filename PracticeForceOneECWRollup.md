@@ -15,7 +15,7 @@ implementation scoreboard, coverage, gaps, and where everything lives. Maintaine
 ## At a glance
 
 - **Assessment: ✅ COMPLETE** — **268 findings** from a 100%-reviewed corpus (**1,778 eCW screens** / 2,078 images ledgered).
-- **Implementation: 🟢 14 live · 🟡 50 working screen · ⏸️ 0 deferred · ⬜ 204 not started** (of 268).
+- **Implementation: 🟢 15 live · 🟡 49 working screen · ⏸️ 0 deferred · ⬜ 204 not started** (of 268).
 - **eCW breadth captured:** ~85–90% of the everyday patient-visit workflow; ~65–75% of eCW's total screen surface (back-office / BI / interop / healow are the gaps — see below).
 - **Owners:** AgentCF (bulk implementation) · AgentMR9 (portal) · AgentMR8 (security/outreach) · AgentDLP (global chrome).
 
@@ -35,15 +35,15 @@ Legend: 🟢 deep every-field parity delivered · 🟡 a **live, working screen 
 | Admin & Security | 34 | 1 | 3 | 0 | 30 |
 | Referrals / Orders / Labs | 16 | 2 | 2 | 0 | 12 |
 | Documents & Letters | 14 | 0 | 2 | 0 | 12 |
-| Operations / Outreach / AI | 22 | 0 | 1 | 0 | 21 |
+| Operations / Outreach / AI | 22 | 1 | 0 | 0 | 21 |
 | Rx / Pharmacy | 9 | 0 | 1 | 0 | 8 |
-| **Total** | **268** | **14** | **50** | **0** | **204** |
+| **Total** | **268** | **15** | **49** | **0** | **204** |
 
 ---
 
 ## 2. What's live / working now
 
-- **🟢 Live (14):** ECW-CL-3 (Live - EncounterCF full progress-note anatomy) · ECW-CL-4 (Live - EncounterCF structured HPI in SOAP subj) · ECW-CL-12 (Live - ImmunizationsCF full admin record) · ECW-BI-31 (Live - CF Claim StatusesCF) · ECW-SEC-1 (Live) · ECW-OR-1 (Live - OrdersCF /api/diagnostic-orders 200 liv) · ECW-RF-1 (Live - ReferralsCF /api/referrals 200 live 179) · ECW-GL-1 (Live — 1794) · ECW-PT-1 (Live — 1788) · ECW-PT-2 (Live — 1793) · ECW-PT-4 (LIVE + VERIFIED on 1783) · ECW-PT-5 (Live — 1793) · ECW-GL-3 (Live — 1793) · ECW-PT-6 (Live — 1789)
+- **🟢 Live (15):** ECW-CL-3 (Live - EncounterCF full progress-note anatomy) · ECW-CL-4 (Live - EncounterCF structured HPI in SOAP subj) · ECW-CL-12 (Live - ImmunizationsCF full admin record) · ECW-BI-31 (Live - CF Claim StatusesCF) · ECW-SEC-1 (Live) · ECW-OR-1 (Live - OrdersCF /api/diagnostic-orders 200 liv) · ECW-RF-1 (Live - ReferralsCF /api/referrals 200 live 179) · ECW-OUT-1 (Live) · ECW-GL-1 (Live — 1794) · ECW-PT-1 (Live — 1788) · ECW-PT-2 (Live — 1793) · ECW-PT-4 (LIVE + VERIFIED on 1783) · ECW-PT-5 (Live — 1793) · ECW-GL-3 (Live — 1793) · ECW-PT-6 (Live — 1789)
 - **🟡 Working screens (44 — AgentCF live configurable screens at demo depth):** AppointmentsCF · SchedulingCF · Appointment SearchCF · Check-InCF · EligibilityCF · Patient ChartCF (7-page) · EncounterCF · CheckoutCF · Charge ReviewCF · Charge MasterCF · ClaimsCF · EDICF · ImmunizationsCF · Visit TypesCF · AuthorizationsCF · DenialsCF/AR · eRx med-promotion — plus the eligibility slices (ECW-BI-19/20/21/24).
 - **⏸️ Deferred (0):** none — no ECW rows currently deferred
 
