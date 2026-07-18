@@ -16,10 +16,10 @@ Trace any entry to its screenshot files via `review-ledger.tsv` in
 
 ---
 
-## Completion Status — as of 2026-07-17 (current live build)
+## Completion Status — as of 2026-07-18 (current live build)
 
 - **Assessment & specification: ✅ COMPLETE.** All 22 findings on this page are fully inventoried (every field, tab, and navigation component + a PFO implementation target).
-- **Implementation: 🟢 0 live/done · 🟡 0 working screen (build-slice or demo surface) · ⏸️ 0 deferred · ⬜ 22 not started (of 22).** Sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>); fleet directive in `AGENTS.md`.
+- **Implementation: 🟢 0 live/done · 🟡 1 working screen (build-slice or demo surface) · ⏸️ 0 deferred · ⬜ 21 not started (of 22).** Sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>); fleet directive in `AGENTS.md`.
 
 > **Reading the numbers.** 🟢 = the deep every-field finding is substantially delivered. 🟡 = a **live, working screen exists** for this finding — either a real build-slice or one of AgentCF's live configurable screens (current live build) that covers this eCW screen at **demo depth** (deep field-by-field parity still open). The 🟡 demo-surface mapping is AgentECW's first pass from the AgentCF sheet; CF is confirming depth per row. So 🟡 means "you can click it today, not that it's finished."
 
@@ -36,7 +36,7 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 | ECW-AI-1 | embedded AI assistants surfaced in the chart chrome | ⬜ Not started |
 | ECW-OPS-1 | PM Scheduled Tasks Status report | ⬜ Not started |
 | ECW-AN-3 | Referral By Provider report | ⬜ Not started |
-| ECW-OUT-1 | PATIENT RECALL registry | 🟡 First slice LIVE 1796 (overdue-recall cohort + worklist; full cohorts/letters follow) |
+| ECW-OUT-1 | PATIENT RECALL registry | 🟡 Live (first slice) - 1796 |
 | ECW-OUT-2 | WELL-CHILD VISIT tracker on the Hub Appointments card | ⬜ Not started |
 | ECW-AI-2 | healow INSIGHTS panel on the Patient Hub | ⬜ Not started |
 | ECW-OPS-2 | PROVIDER PRODUCTIVITY REPORT | ⬜ Not started |
@@ -50,9 +50,9 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 | ECW-OPS-8 | tel/web-encounter integrity + OUT-OF-OFFICE delegation | ⬜ Not started |
 | ECW-OPS-9 | Patient Hub structured-data rail carries program-enrollment flags p | ⬜ Not started |
 
-**Rollup: 0 live · 0 working screen · 0 deferred · 22 not started (of 22).**
+**Rollup: 0 live · 1 working screen · 0 deferred · 21 not started (of 22).**
 
-*Regenerated 2026-07-17 from the unified status across all `MasterSchedule.xlsx` sheets + AgentECW's surface→ECW crosswalk. Documentation-only lane (AgentECW).*
+*Regenerated 2026-07-18 from the unified status across all `MasterSchedule.xlsx` sheets + AgentECW's surface→ECW crosswalk. Documentation-only lane (AgentECW).*
 
 ---
 

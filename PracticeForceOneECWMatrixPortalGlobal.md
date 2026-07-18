@@ -16,7 +16,7 @@ Trace any entry to its screenshot files via `review-ledger.tsv` in
 
 ---
 
-## Completion Status — as of 2026-07-17 (current live build)
+## Completion Status — as of 2026-07-18 (current live build)
 
 - **Assessment & specification: ✅ COMPLETE.** All 9 findings on this page are fully inventoried (every field, tab, and navigation component + a PFO implementation target).
 - **Implementation: 🟢 7 live/done · 🟡 1 working screen (build-slice or demo surface) · ⏸️ 0 deferred · ⬜ 1 not started (of 9).** Sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>); fleet directive in `AGENTS.md`.
@@ -27,7 +27,7 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 
 | ID | Screen | Status |
 |---|---|---|
-| ECW-GL-1 | chrome on every screen | 🟢 Live — 1791 (jellybean bar: 5 RCM queue beans + Kanban deep-links, |
+| ECW-GL-1 | chrome on every screen | 🟢 Live — 1794 (jellybean work-queue bar: 3 front-desk beans [Sched/A |
 | ECW-PT-1 | portal | 🟢 Live — 1788 (statements 1782 + records-release via PT-4 PHR + secu |
 | ECW-PT-2 | portal ACTIVATION flow | 🟢 Live — 1793 (2026-07-17). Staff-initiated activation invite VERIFI |
 | ECW-PT-3 | portal home | 🟡 In Progress — dashboard cards Live 1788 + refill/referral requests |
@@ -39,7 +39,7 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 
 **Rollup: 7 live · 1 working screen · 0 deferred · 1 not started (of 9).**
 
-*Regenerated 2026-07-17 from the unified status across all `MasterSchedule.xlsx` sheets + AgentECW's surface→ECW crosswalk. Documentation-only lane (AgentECW).*
+*Regenerated 2026-07-18 from the unified status across all `MasterSchedule.xlsx` sheets + AgentECW's surface→ECW crosswalk. Documentation-only lane (AgentECW).*
 
 ---
 

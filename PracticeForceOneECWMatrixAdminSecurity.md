@@ -16,10 +16,10 @@ Trace any entry to its screenshot files via `review-ledger.tsv` in
 
 ---
 
-## Completion Status — as of 2026-07-17 (current live build)
+## Completion Status — as of 2026-07-18 (current live build)
 
 - **Assessment & specification: ✅ COMPLETE.** All 34 findings on this page are fully inventoried (every field, tab, and navigation component + a PFO implementation target).
-- **Implementation: 🟢 0 live/done · 🟡 3 working screen (build-slice or demo surface) · ⏸️ 0 deferred · ⬜ 31 not started (of 34).** Sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>); fleet directive in `AGENTS.md`.
+- **Implementation: 🟢 1 live/done · 🟡 3 working screen (build-slice or demo surface) · ⏸️ 0 deferred · ⬜ 30 not started (of 34).** Sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>); fleet directive in `AGENTS.md`.
 
 > **Reading the numbers.** 🟢 = the deep every-field finding is substantially delivered. 🟡 = a **live, working screen exists** for this finding — either a real build-slice or one of AgentCF's live configurable screens (current live build) that covers this eCW screen at **demo depth** (deep field-by-field parity still open). The 🟡 demo-surface mapping is AgentECW's first pass from the AgentCF sheet; CF is confirming depth per row. So 🟡 means "you can click it today, not that it's finished."
 
@@ -28,7 +28,7 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 | ID | Screen | Status |
 |---|---|---|
 | ECW-AD-1 | config depth | ⬜ Not started |
-| ECW-SEC-1 | PSAC | 🟡 Usable surface LIVE 1796 (confidential-chart mark/list/unmark UI + break-glass backend; Rx delegation/access-groups follow) |
+| ECW-SEC-1 | PSAC | 🟢 Live (usable surface) - 1796 |
 | ECW-AD-2 | reference entities | ⬜ Not started |
 | ECW-AD-3 | immunization ops | 🟡 Demo surface live — CF ImmunizationsCF (depth TBC) |
 | ECW-AD-4 | Measure Configuration | ⬜ Not started |
@@ -62,9 +62,9 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 | ECW-SEC-6 | LOCK ECLINICALWORKS | ⬜ Not started |
 | ECW-AD-28 | DI/procedure COMPENDIUM CONFIGURATION | 🟡 Demo surface live — CF Charge MasterCF (depth TBC) |
 
-**Rollup: 0 live · 3 working screen · 0 deferred · 31 not started (of 34).**
+**Rollup: 1 live · 3 working screen · 0 deferred · 30 not started (of 34).**
 
-*Regenerated 2026-07-17 from the unified status across all `MasterSchedule.xlsx` sheets + AgentECW's surface→ECW crosswalk. Documentation-only lane (AgentECW).*
+*Regenerated 2026-07-18 from the unified status across all `MasterSchedule.xlsx` sheets + AgentECW's surface→ECW crosswalk. Documentation-only lane (AgentECW).*
 
 ---
 
