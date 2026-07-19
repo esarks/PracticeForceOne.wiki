@@ -31,9 +31,9 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 | ECW-OR-2 | order-to-billing glue | ⬜ Not started |
 | ECW-RF-1 | Outgoing Referral | 🟢 Live - ReferralsCF /api/referrals 200 live 1791, gate-proven CF-19 |
 | ECW-LB-1 | labs UX | 🟡 In Progress - results trend/cumulative backend LIVE+PROVEN 1831 (G |
-| ECW-LB-2 | Labs/DI/Proc work queue | 🟢 Live FULL PARITY - results_review_cf TABBED console: Outstanding/To-review/Reviewed/Future/Cancelled tabs with live badge counts (search.tabs capability) + per-row Mark Reviewed lifecycle, over AgentECW work-queue-summary + ?bucket= backend. Reusable tabbed-work-queue engine now available to denials/tasks/referrals queues |
+| ECW-LB-2 | Labs/DI/Proc work queue | 🟡 In Progress - orders/results work-queue backend LIVE+PROVEN 1831 ( |
 | ECW-OR-3 | ORDER SETS | ⬜ Not started |
-| ECW-RF-2 | Referring Provider Lookup directory | 🟢 Live - Referring Providers directory CF (referring_providers_cf) over /api/referring-providers; register archetype (terse definition); in the Form Launcher |
+| ECW-RF-2 | Referring Provider Lookup directory | ⬜ Not started |
 | ECW-RF-3 | Referrals work-queue console | 🟡 Demo surface live — CF AuthorizationsCF (depth TBC) |
 | ECW-RF-4 | Deleted Referral Logs | ⬜ Not started |
 | ECW-RF-5 | eReferral Requests | ⬜ Not started |

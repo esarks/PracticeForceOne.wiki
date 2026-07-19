@@ -28,7 +28,7 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 | ID | Screen | Status |
 |---|---|---|
 | ECW-AD-1 | config depth | ⬜ Not started |
-| ECW-SEC-1 | PSAC | 🟢 Live-proven 1811 - confidential charts + ProtectedAccess gate (MR8 |
+| ECW-SEC-1 | PSAC | 🟢 Live-proven 1834 - confidential charts + generic Security Engine g |
 | ECW-AD-2 | reference entities | ⬜ Not started |
 | ECW-AD-3 | immunization ops | 🟡 Demo surface live — CF ImmunizationsCF (depth TBC) |
 | ECW-AD-4 | Measure Configuration | ⬜ Not started |
@@ -54,11 +54,11 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 | ECW-AD-24 | per-payer INSURANCE EDI CONFIG | 🟡 Demo surface live — CF PayersCF (depth TBC) |
 | ECW-AD-25 | CONFIGURE STRUCTURED DATA | ⬜ Not started |
 | ECW-AD-26 | VITALS CONFIGURATION engine | ⬜ Not started |
-| ECW-SEC-2 | BREAK-THE-GLASS | 🟡 Backend LIVE 1811 (MR8 CONFIRMED) - confidential-flag + audited br |
-| ECW-SEC-3 | PROGRESS NOTE ACCESS LOGS | 🟡 Backend LIVE 1811 (MR8 CONFIRMED) - logRead read-audit primitive + |
+| ECW-SEC-2 | BREAK-THE-GLASS | 🟡 Backend LIVE 1834 (MR8) - confidential-flag + audited break-glass  |
+| ECW-SEC-3 | PROGRESS NOTE ACCESS LOGS | 🟡 Backend LIVE 1834 (MR8) - logRead read-audit primitive + /api/audi |
 | ECW-AD-27 | CONFIGURABLE MANDATORY-FIELD + VALIDATION matrices | ⬜ Not started |
-| ECW-SEC-4 | PSAC ADMIN console | 🟡 CF UI LIVE (patient_access_groups_cf register over /api/patient-access-groups, in the Form Launcher) on MR8's PROVEN backend — both halves delivered; DEEP-PARITY PENDING (break-glass override admin + facility/provider/visit-type scoping not surfaced yet) |
-| ECW-SEC-5 | ADMINISTRATOR LOGS console + PSAC auto-secure | 🟡 CF UI LIVE (audit_console_cf register over /api/audit — filterable/exportable audit log, 100 rows) on MR8's PROVEN backend — both halves delivered; DEEP-PARITY PENDING (eCW's ~30 named log tabs not yet a tabbed console) |
+| ECW-SEC-4 | PSAC ADMIN console | 🟡 Backend PROVEN LIVE 1834 (MR8 e2e verified) - full-CRUD /api/patie |
+| ECW-SEC-5 | ADMINISTRATOR LOGS console + PSAC auto-secure | 🟡 Backend PROVEN LIVE 1834 (MR8 e2e verified) - /api/audit eventCate |
 | ECW-SEC-6 | LOCK ECLINICALWORKS | ⬜ Not started |
 | ECW-AD-28 | DI/procedure COMPENDIUM CONFIGURATION | 🟡 Demo surface live — CF Charge MasterCF (depth TBC) |
 
