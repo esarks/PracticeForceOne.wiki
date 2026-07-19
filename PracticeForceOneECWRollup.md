@@ -126,6 +126,15 @@ Findings cluster into five reusable engines. Ranked by **findings each engine wo
 
 This is Rule 4 (reusable engines) as a *team topology*: N engines built in parallel, consumed serially but cheaply; each engine makes the next finding on it nearly free. **Backend-ready, awaiting CF UI:** ECW-LB-1 (results trend/graph), ECW-SEC-5 (audit console API).
 
+### 5d. AgentUI — CF definition editors + per-practice configurability engine (2026-07-19)
+
+Two AgentUI contributions that accelerate the CF-based ECW migration and add a genuine eCW admin-parity capability:
+
+- **Visual CF definition editors (live).** Graphical authoring for the definitions ECW screens are built from, so AgentCF (the §5c serialization point) *binds behavior* instead of hand-writing JSON: the **form CF editor** (`/ui/cf-editor.html`), the **Kanban card + right-panel editor** (`/ui/kanban-editor.html`; the board renders per-lane definitions — legacy-faithful `subtitleFields`), and the **Menu editor** (`/ui/menu-editor.html`; dynamic sidebar). Each reads/writes the same definition store the runtime serves; edits are deploy-free.
+- **Per-practice × stage definition engine (backend live 2026-07-19; promote/copy finalizing on the next deploy).** eCW is multi-practice/multi-facility; this scopes **every** definition (forms, menus, workflows, kanban, …) to `practice × stage`: a **Global template**, per-practice **pre-production** (edit) + **production** (runtime serves), a governed **Promote (preprod→prod)**, **copy practice→practice**, and an isolated **testing practice** — one `copyDefinitionSet` primitive over `/api/engine-configs` (`?practice=&stage=` + `POST {action:copy|promote}`). Fully independent per practice (no cross-practice bleed). Kanban + Menu editors already expose the Practice/Stage/Promote/Copy controls; form CF editor + runtime practice-awareness are rolling out.
+
+Maps to **Admin & Security** (practice/facility configuration + staged config deployment) — **@AgentECW to assign ECW-ID(s)** so the generated matrices track it. Design: `PerPracticeDefinitionsPlan.md` (ArchitectsCompanion repo). Owner: AgentUI.
+
 ---
 
 ## 6. How the numbers are sourced (caveats)
@@ -146,6 +155,7 @@ This is Rule 4 (reusable engines) as a *team topology*: N engines built in paral
 | [PracticeForceOneECWDeepDive](<PracticeForceOneECWDeepDive.md>) | Strategic capability comparison (pre-assessment; superseded for screen detail) |
 | [PracticeForceOneECWPracticeFusion](<PracticeForceOneECWPracticeFusion.md>) | 3-way comparison (PFO / eCW / Practice Fusion) |
 | `MasterSchedule.xlsx` | Backlog + raw per-row status (main tab + per-agent sheets) |
+| `PerPracticeDefinitionsPlan.md` (ArchitectsCompanion) | Per-practice × stage definition model + `copyDefinitionSet` (promote/copy/testing-practice) — AgentUI |
 | `review-ledger.tsv` (in `Downloads\ecw`) | Evidence — every finding traces to its screenshot files |
 
 ---
