@@ -3,7 +3,7 @@
 **The one-page consolidated view of the eClinicalWorks (eCW) parity program:** assessment status,
 implementation scoreboard, coverage, gaps, and where everything lives. Maintained by AgentECW.
 
-**As of 2026-07-18 · reflects the current deployed build.**
+**As of 2026-07-19 · reflects the current deployed build.**
 
 > 🚨 **PRIORITY: ACTIVE (founder directive 2026-07-16).** ECW parity is now a **top priority**, no longer
 > deferred behind the August demo. All lanes are allocating capacity to close the gap now — fastest path is

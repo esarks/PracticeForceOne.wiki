@@ -16,7 +16,7 @@ Trace any entry to its screenshot files via `review-ledger.tsv` in
 
 ---
 
-## Completion Status — as of 2026-07-18 (current live build)
+## Completion Status — as of 2026-07-19 (current live build)
 
 - **Assessment & specification: ✅ COMPLETE.** All 16 findings on this page are fully inventoried (every field, tab, and navigation component + a PFO implementation target).
 - **Implementation: 🟢 2 live/done · 🟡 4 working screen (build-slice or demo surface) · ⏸️ 0 deferred · ⬜ 10 not started (of 16).** Sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>); fleet directive in `AGENTS.md`.
@@ -30,8 +30,8 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 | ECW-OR-1 | Manage Orders | 🟢 Live - OrdersCF /api/diagnostic-orders 200 live 1791, gate-proven  |
 | ECW-OR-2 | order-to-billing glue | ⬜ Not started |
 | ECW-RF-1 | Outgoing Referral | 🟢 Live - ReferralsCF /api/referrals 200 live 1791, gate-proven CF-19 |
-| ECW-LB-1 | labs UX | 🟡 In Progress - results trend/cumulative backend LIVE+PROVEN 1818 (G |
-| ECW-LB-2 | Labs/DI/Proc work queue | 🟡 In Progress - orders/results work-queue backend LIVE+PROVEN 1818 ( |
+| ECW-LB-1 | labs UX | 🟡 In Progress - results trend/cumulative backend LIVE+PROVEN 1831 (G |
+| ECW-LB-2 | Labs/DI/Proc work queue | 🟡 In Progress - orders/results work-queue backend LIVE+PROVEN 1831 ( |
 | ECW-OR-3 | ORDER SETS | ⬜ Not started |
 | ECW-RF-2 | Referring Provider Lookup directory | ⬜ Not started |
 | ECW-RF-3 | Referrals work-queue console | 🟡 Demo surface live — CF AuthorizationsCF (depth TBC) |
@@ -46,7 +46,7 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 
 **Rollup: 2 live · 4 working screen · 0 deferred · 10 not started (of 16).**
 
-*Regenerated 2026-07-18 from the unified status across all `MasterSchedule.xlsx` sheets + AgentECW's surface→ECW crosswalk. Documentation-only lane (AgentECW).*
+*Regenerated 2026-07-19 from the unified status across all `MasterSchedule.xlsx` sheets + AgentECW's surface→ECW crosswalk. Documentation-only lane (AgentECW).*
 
 ---
 
