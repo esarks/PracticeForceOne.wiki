@@ -16,10 +16,10 @@ Trace any entry to its screenshot files via `review-ledger.tsv` in
 
 ---
 
-## Completion Status — as of 2026-07-19 (current live build)
+## Completion Status — as of 2026-07-20 (current live build)
 
 - **Assessment & specification: ✅ COMPLETE.** All 26 findings on this page are fully inventoried (every field, tab, and navigation component + a PFO implementation target).
-- **Implementation: 🟢 0 live/done · 🟡 11 working screen (build-slice or demo surface) · ⏸️ 0 deferred · ⬜ 15 not started (of 26).** Sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>); fleet directive in `AGENTS.md`.
+- **Implementation: 🟢 0 live/done · 🟡 17 working screen (build-slice or demo surface) · ⏸️ 0 deferred · ⬜ 9 not started (of 26).** Sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>); fleet directive in `AGENTS.md`.
 
 > **Reading the numbers.** 🟢 = the deep every-field finding is substantially delivered. 🟡 = a **live, working screen exists** for this finding — either a real build-slice or one of AgentCF's live configurable screens (current live build) that covers this eCW screen at **demo depth** (deep field-by-field parity still open). The 🟡 demo-surface mapping is AgentECW's first pass from the AgentCF sheet; CF is confirming depth per row. So 🟡 means "you can click it today, not that it's finished."
 
@@ -29,34 +29,34 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 |---|---|---|
 | ECW-SC-1 | BUMP LIST | ⬜ Not started |
 | ECW-SC-2 | schedule right-click ops | ⬜ Not started |
-| ECW-SC-3 | Appointment window depth | ⬜ Not started |
-| ECW-SC-4 | Visit Type Codes admin | 🟡 Demo surface live — CF Visit TypesCF (depth TBC) |
+| ECW-SC-3 | Appointment window depth | 🟡 Done |
+| ECW-SC-4 | Visit Type Codes admin | 🟡 Done |
 | ECW-SC-5 | televisits are booked in the SAME appointment window via a MED VIDEO | 🟡 In Progress - CF Visit TypesCF live (1706) |
 | ECW-SC-6 | Multiple Appointments dialog | 🟡 Demo surface live — CF WaitlistCF (depth TBC) |
-| ECW-SC-7 | Visit Type Code editor FULL FIELD SET | 🟡 Demo surface live — CF Visit TypesCF (depth TBC) |
-| ECW-SC-8 | scheduling-engine config + modern multi-appt search | 🟡 Demo surface live — CF SchedulingCF (depth TBC) |
+| ECW-SC-7 | Visit Type Code editor FULL FIELD SET | 🟡 Done |
+| ECW-SC-8 | scheduling-engine config + modern multi-appt search | 🟡 Done |
 | ECW-SC-9 | Configure Schedule View + eligibility mapping | ⬜ Not started |
-| ECW-SC-10 | Configure Working Hours | 🟡 Demo surface live — CF AvailabilityCF (depth TBC) |
-| ECW-SC-11 | schedule EXCEPTIONS + BLOCK HOURS | 🟡 Demo surface live — CF Resource BlocksCF (depth TBC) |
-| ECW-SC-12 | Visit Type Reason Mapping + Appointment Limits | ⬜ Not started |
-| ECW-SC-13 | scheduler surface extras | 🟡 Demo surface live — CF SchedulingCF (depth TBC) |
-| ECW-SC-14 | Appointment dialog | 🟡 Demo surface live — CF AppointmentsCF (depth TBC) |
+| ECW-SC-10 | Configure Working Hours | 🟡 Done |
+| ECW-SC-11 | schedule EXCEPTIONS + BLOCK HOURS | 🟡 Done |
+| ECW-SC-12 | Visit Type Reason Mapping + Appointment Limits | 🟡 Done |
+| ECW-SC-13 | scheduler surface extras | 🟡 Done |
+| ECW-SC-14 | Appointment dialog | 🟡 Done |
 | ECW-SC-15 | CARE GROUPS | ⬜ Not started |
-| ECW-SC-16 | booking-form extras | ⬜ Not started |
-| ECW-SC-17 | Patient Orders window | ⬜ Not started |
+| ECW-SC-16 | booking-form extras | 🟡 Done |
+| ECW-SC-17 | Patient Orders window | 🟡 Done |
 | ECW-SC-18 | appointment PATIENT BANNER micro-workflows | ⬜ Not started |
 | ECW-SC-19 | ASAP LIST workflow | ⬜ Not started |
 | ECW-SC-20 | schedule context menu depth | ⬜ Not started |
 | ECW-SC-21 | Multiple-Appointments ADV constraints | ⬜ Not started |
-| ECW-SC-22 | appointment-search MODERN VIEW | 🟡 Demo surface live — CF Appointment SearchCF (depth TBC) |
-| ECW-SC-23 | booking-form long tail | ⬜ Not started |
-| ECW-SC-24 | appointment-DELETE data guards | ⬜ Not started |
+| ECW-SC-22 | appointment-search MODERN VIEW | 🟡 Done |
+| ECW-SC-23 | booking-form long tail | 🟡 Done |
+| ECW-SC-24 | appointment-DELETE data guards | 🟡 Done |
 | ECW-SC-25 | FAMILY BOOKING window | ⬜ Not started |
-| ECW-SC-26 | APPOINTMENT SEARCH | 🟡 Demo surface live — CF Appointment SearchCF (depth TBC) |
+| ECW-SC-26 | APPOINTMENT SEARCH | 🟡 Done |
 
-**Rollup: 0 live · 11 working screen · 0 deferred · 15 not started (of 26).**
+**Rollup: 0 live · 17 working screen · 0 deferred · 9 not started (of 26).**
 
-*Regenerated 2026-07-19 from the unified status across all `MasterSchedule.xlsx` sheets + AgentECW's surface→ECW crosswalk. Documentation-only lane (AgentECW).*
+*Regenerated 2026-07-20 from the unified status across all `MasterSchedule.xlsx` sheets + AgentECW's surface→ECW crosswalk. Documentation-only lane (AgentECW).*
 
 ---
 

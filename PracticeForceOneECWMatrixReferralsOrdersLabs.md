@@ -16,10 +16,10 @@ Trace any entry to its screenshot files via `review-ledger.tsv` in
 
 ---
 
-## Completion Status — as of 2026-07-19 (current live build)
+## Completion Status — as of 2026-07-20 (current live build)
 
 - **Assessment & specification: ✅ COMPLETE.** All 16 findings on this page are fully inventoried (every field, tab, and navigation component + a PFO implementation target).
-- **Implementation: 🟢 2 live/done · 🟡 4 working screen (build-slice or demo surface) · ⏸️ 0 deferred · ⬜ 10 not started (of 16).** Sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>); fleet directive in `AGENTS.md`.
+- **Implementation: 🟢 2 live/done · 🟡 6 working screen (build-slice or demo surface) · ⏸️ 0 deferred · ⬜ 8 not started (of 16).** Sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>); fleet directive in `AGENTS.md`.
 
 > **Reading the numbers.** 🟢 = the deep every-field finding is substantially delivered. 🟡 = a **live, working screen exists** for this finding — either a real build-slice or one of AgentCF's live configurable screens (current live build) that covers this eCW screen at **demo depth** (deep field-by-field parity still open). The 🟡 demo-surface mapping is AgentECW's first pass from the AgentCF sheet; CF is confirming depth per row. So 🟡 means "you can click it today, not that it's finished."
 
@@ -33,20 +33,20 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 | ECW-LB-1 | labs UX | 🟡 In Progress - results trend/cumulative backend LIVE+PROVEN 1831 (G |
 | ECW-LB-2 | Labs/DI/Proc work queue | 🟡 In Progress - orders/results work-queue backend LIVE+PROVEN 1831 ( |
 | ECW-OR-3 | ORDER SETS | ⬜ Not started |
-| ECW-RF-2 | Referring Provider Lookup directory | ⬜ Not started |
-| ECW-RF-3 | Referrals work-queue console | 🟡 Demo surface live — CF AuthorizationsCF (depth TBC) |
+| ECW-RF-2 | Referring Provider Lookup directory | 🟡 Done |
+| ECW-RF-3 | Referrals work-queue console | 🟡 Done |
 | ECW-RF-4 | Deleted Referral Logs | ⬜ Not started |
 | ECW-RF-5 | eReferral Requests | ⬜ Not started |
 | ECW-RF-6 | referral data-integrity guards | ⬜ Not started |
 | ECW-RF-7 | P2P network exchange | ⬜ Not started |
 | ECW-RF-8 | referral loop-closure compliance | ⬜ Not started |
 | ECW-RF-9 | pre-authorization RULES ENGINE | ⬜ Not started |
-| ECW-RF-10 | referral auditability + e-auth loop | 🟡 Demo surface live — CF EDICF (depth TBC) |
-| ECW-LB-3 | lab ordering finishers | ⬜ Not started |
+| ECW-RF-10 | referral auditability + e-auth loop | 🟡 Done |
+| ECW-LB-3 | lab ordering finishers | 🟡 Done |
 
-**Rollup: 2 live · 4 working screen · 0 deferred · 10 not started (of 16).**
+**Rollup: 2 live · 6 working screen · 0 deferred · 8 not started (of 16).**
 
-*Regenerated 2026-07-19 from the unified status across all `MasterSchedule.xlsx` sheets + AgentECW's surface→ECW crosswalk. Documentation-only lane (AgentECW).*
+*Regenerated 2026-07-20 from the unified status across all `MasterSchedule.xlsx` sheets + AgentECW's surface→ECW crosswalk. Documentation-only lane (AgentECW).*
 
 ---
 

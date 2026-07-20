@@ -16,7 +16,7 @@ Trace any entry to its screenshot files via `review-ledger.tsv` in
 
 ---
 
-## Completion Status — as of 2026-07-19 (current live build)
+## Completion Status — as of 2026-07-20 (current live build)
 
 - **Assessment & specification: ✅ COMPLETE.** All 22 findings on this page are fully inventoried (every field, tab, and navigation component + a PFO implementation target).
 - **Implementation: 🟢 0 live/done · 🟡 22 working screen (build-slice or demo surface) · ⏸️ 0 deferred · ⬜ 0 not started (of 22).** Sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>); fleet directive in `AGENTS.md`.
@@ -27,32 +27,32 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 
 | ID | Screen | Status |
 |---|---|---|
-| ECW-FO-1 | Patient Hub | 🟡 Demo surface live — CF Patient ChartCF (depth TBC) |
-| ECW-FO-2 | Patient Lookup | 🟡 Demo surface live — CF PatientsCF (depth TBC) |
-| ECW-FO-3 | patient demographics depth | 🟡 In Progress - patients.html Additional Demographics tab committed  |
-| ECW-FO-4 | patient record extras | 🟡 In Progress - patients.html Additional Demographics tab committed  |
-| ECW-FO-5 | portal demographics-update RECONCILIATION | 🟡 Backend LIVE 1826 (MR9) - PortalDemographicUpdatesRoutes: patient  |
+| ECW-FO-1 | Patient Hub | 🟡 Done |
+| ECW-FO-2 | Patient Lookup | 🟡 Done |
+| ECW-FO-3 | patient demographics depth | 🟡 Done |
+| ECW-FO-4 | patient record extras | 🟡 Done |
+| ECW-FO-5 | portal demographics-update RECONCILIATION | 🟡 Done |
 | ECW-FO-6 | appointment right panel | 🟡 Backend LIVE 1826 (MR9) - /api/patient-readiness registration-read |
-| ECW-FO-7 | check-in Alerts popup groups FIVE alert categories in one dialog | 🟡 Backend LIVE 1826 (MR9) - /api/patient-alerts 5 categories + activ |
-| ECW-FO-8 | in-office PAGING from the appointment | 🟡 Backend LIVE 1826 (MR9) - /api/patient-pages send/openCount/ack/re |
-| ECW-FO-9 | S-jellybean dropdown | 🟡 Backend LIVE 1826 (MR9) - /api/patient-visit-status stage machine  |
+| ECW-FO-7 | check-in Alerts popup groups FIVE alert categories in one dialog | 🟡 Done |
+| ECW-FO-8 | in-office PAGING from the appointment | 🟡 Done |
+| ECW-FO-9 | S-jellybean dropdown | 🟡 Done |
 | ECW-FO-10 | Tracking Board detail | 🟡 Backend LIVE 1826 (MR9) - /api/tracking-board stages + timers + ro |
-| ECW-FO-11 | patient Activities timeline | 🟡 Backend LIVE 1826 (MR9) - /api/patient-activities cross-artifact t |
-| ECW-FO-12 | appointment Document Verification panel | 🟡 Backend LIVE 1826 (MR9) - /api/patient-document-verifications pend |
+| ECW-FO-11 | patient Activities timeline | 🟡 Done |
+| ECW-FO-12 | appointment Document Verification panel | 🟡 Done |
 | ECW-FO-13 | Office Visits day list | 🟡 Backend LIVE 1826 (MR9) - /api/office-visits day list + stage/time |
-| ECW-FO-14 | FAMILY HUB | 🟡 Backend LIVE (MR9) - /api/patient-family-links household grid + gu |
+| ECW-FO-14 | FAMILY HUB | 🟡 Done |
 | ECW-FO-15 | LOOKUP ENCOUNTERS cohort console | 🟡 Backend LIVE 1826 (MR9) - /api/encounter-cohort provider/date/stat |
-| ECW-FO-16 | Patient Information FULL screen | 🟡 Demo surface live — CF Patient ChartCF (depth TBC) |
+| ECW-FO-16 | Patient Information FULL screen | 🟡 Done |
 | ECW-FO-17 | demographics niceties | 🟡 In Progress - multi-value race/ethnicity/language committed (393a6 |
-| ECW-FO-18 | ADDRESS MANAGER | 🟡 In Progress - patient Address Manager (typed multi-address) commit |
-| ECW-FO-19 | address INTERNATIONALIZATION + county derivation | 🟡 In Progress - international address + county committed (ba1683bcf) |
-| ECW-FO-20 | S.O./G.I. structured capture | 🟡 Backend LIVE (MR9) - patient_demographics_ext SOGI (birth sex/orie |
-| ECW-FO-21 | CIRCLE OF CARE + demographics utilities | 🟡 Backend LIVE (MR9) - /api/patient-family-links circle-of-care sing |
+| ECW-FO-18 | ADDRESS MANAGER | 🟡 Done |
+| ECW-FO-19 | address INTERNATIONALIZATION + county derivation | 🟡 Done |
+| ECW-FO-20 | S.O./G.I. structured capture | 🟡 Done |
+| ECW-FO-21 | CIRCLE OF CARE + demographics utilities | 🟡 Done |
 | ECW-FO-22 | ADDITIONAL INFORMATION screen | 🟡 In Progress - Additional Information page-2 committed (393a6a806); |
 
 **Rollup: 0 live · 22 working screen · 0 deferred · 0 not started (of 22).**
 
-*Regenerated 2026-07-19 from the unified status across all `MasterSchedule.xlsx` sheets + AgentECW's surface→ECW crosswalk. Documentation-only lane (AgentECW).*
+*Regenerated 2026-07-20 from the unified status across all `MasterSchedule.xlsx` sheets + AgentECW's surface→ECW crosswalk. Documentation-only lane (AgentECW).*
 
 ---
 

@@ -16,10 +16,10 @@ Trace any entry to its screenshot files via `review-ledger.tsv` in
 
 ---
 
-## Completion Status — as of 2026-07-19 (current live build)
+## Completion Status — as of 2026-07-20 (current live build)
 
 - **Assessment & specification: ✅ COMPLETE.** All 22 findings on this page are fully inventoried (every field, tab, and navigation component + a PFO implementation target).
-- **Implementation: 🟢 1 live/done · 🟡 0 working screen (build-slice or demo surface) · ⏸️ 0 deferred · ⬜ 21 not started (of 22).** Sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>); fleet directive in `AGENTS.md`.
+- **Implementation: 🟢 1 live/done · 🟡 4 working screen (build-slice or demo surface) · ⏸️ 0 deferred · ⬜ 17 not started (of 22).** Sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>); fleet directive in `AGENTS.md`.
 
 > **Reading the numbers.** 🟢 = the deep every-field finding is substantially delivered. 🟡 = a **live, working screen exists** for this finding — either a real build-slice or one of AgentCF's live configurable screens (current live build) that covers this eCW screen at **demo depth** (deep field-by-field parity still open). The 🟡 demo-surface mapping is AgentECW's first pass from the AgentCF sheet; CF is confirming depth per row. So 🟡 means "you can click it today, not that it's finished."
 
@@ -28,10 +28,10 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 | ID | Screen | Status |
 |---|---|---|
 | ECW-AN-1 | REGISTRY | ⬜ Not started |
-| ECW-EN-1 | patient communication prefs | ⬜ Not started |
-| ECW-EN-2 | Patient Recall | ⬜ Not started |
+| ECW-EN-1 | patient communication prefs | 🟡 Done |
+| ECW-EN-2 | Patient Recall | 🟡 Done |
 | ECW-EN-3 | Messenger | ⬜ Not started |
-| ECW-AN-2 | MAQ/quality-measure dashboard | ⬜ Not started |
+| ECW-AN-2 | MAQ/quality-measure dashboard | 🟡 Done |
 | ECW-AU-1 | AUTOSEND Progress Notes | ⬜ Not started |
 | ECW-AI-1 | embedded AI assistants surfaced in the chart chrome | ⬜ Not started |
 | ECW-OPS-1 | PM Scheduled Tasks Status report | ⬜ Not started |
@@ -48,11 +48,11 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 | ECW-OPS-7 | telephone-encounter TEMPLATES + logs | ⬜ Not started |
 | ECW-OUT-3 | WEB ENCOUNTERS + CALL-ME-NOW voice messaging | ⬜ Not started |
 | ECW-OPS-8 | tel/web-encounter integrity + OUT-OF-OFFICE delegation | ⬜ Not started |
-| ECW-OPS-9 | Patient Hub structured-data rail carries program-enrollment flags p | ⬜ Not started |
+| ECW-OPS-9 | Patient Hub structured-data rail carries program-enrollment flags p | 🟡 Done |
 
-**Rollup: 1 live · 0 working screen · 0 deferred · 21 not started (of 22).**
+**Rollup: 1 live · 4 working screen · 0 deferred · 17 not started (of 22).**
 
-*Regenerated 2026-07-19 from the unified status across all `MasterSchedule.xlsx` sheets + AgentECW's surface→ECW crosswalk. Documentation-only lane (AgentECW).*
+*Regenerated 2026-07-20 from the unified status across all `MasterSchedule.xlsx` sheets + AgentECW's surface→ECW crosswalk. Documentation-only lane (AgentECW).*
 
 ---
 

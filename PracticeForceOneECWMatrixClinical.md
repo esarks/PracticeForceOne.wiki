@@ -16,10 +16,10 @@ Trace any entry to its screenshot files via `review-ledger.tsv` in
 
 ---
 
-## Completion Status — as of 2026-07-19 (current live build)
+## Completion Status — as of 2026-07-20 (current live build)
 
 - **Assessment & specification: ✅ COMPLETE.** All 85 findings on this page are fully inventoried (every field, tab, and navigation component + a PFO implementation target).
-- **Implementation: 🟢 3 live/done · 🟡 12 working screen (build-slice or demo surface) · ⏸️ 0 deferred · ⬜ 70 not started (of 85).** Sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>); fleet directive in `AGENTS.md`.
+- **Implementation: 🟢 3 live/done · 🟡 51 working screen (build-slice or demo surface) · ⏸️ 0 deferred · ⬜ 31 not started (of 85).** Sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>); fleet directive in `AGENTS.md`.
 
 > **Reading the numbers.** 🟢 = the deep every-field finding is substantially delivered. 🟡 = a **live, working screen exists** for this finding — either a real build-slice or one of AgentCF's live configurable screens (current live build) that covers this eCW screen at **demo depth** (deep field-by-field parity still open). The 🟡 demo-surface mapping is AgentECW's first pass from the AgentCF sheet; CF is confirming depth per row. So 🟡 means "you can click it today, not that it's finished."
 
@@ -27,95 +27,95 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 
 | ID | Screen | Status |
 |---|---|---|
-| ECW-CL-1 | Encounters window | ⬜ Not started |
-| ECW-CL-2 | Right Chart Panel | 🟡 Demo surface live — CF Patient ChartCF (depth TBC) |
+| ECW-CL-1 | Encounters window | 🟡 Done |
+| ECW-CL-2 | Right Chart Panel | 🟡 Done |
 | ECW-CL-3 | progress note anatomy | 🟢 Live - EncounterCF full progress-note anatomy (structured SOAP), p |
 | ECW-CL-4 | HPI capture | 🟢 Live - EncounterCF structured HPI in SOAP subjective, proven live  |
-| ECW-CL-5 | Medication Reconciliation | 🟡 Demo surface live — CF eRx/Med promotion (depth TBC) |
-| ECW-CL-6 | structured histories | ⬜ Not started |
-| ECW-CL-7 | Vitals | ⬜ Not started |
-| ECW-CL-8 | Examination | ⬜ Not started |
-| ECW-CL-9 | Assessments | ⬜ Not started |
-| ECW-CL-10 | Treatment | ⬜ Not started |
-| ECW-CL-11 | dx search = IMO clinical terminology | ⬜ Not started |
+| ECW-CL-5 | Medication Reconciliation | 🟡 Done |
+| ECW-CL-6 | structured histories | 🟡 Done |
+| ECW-CL-7 | Vitals | 🟡 Done |
+| ECW-CL-8 | Examination | 🟡 Done |
+| ECW-CL-9 | Assessments | 🟡 Done |
+| ECW-CL-10 | Treatment | 🟡 Done |
+| ECW-CL-11 | dx search = IMO clinical terminology | 🟡 Done |
 | ECW-CL-12 | Immunizations | 🟢 Live - ImmunizationsCF full admin record (CVX/dose/lot/route/site/ |
-| ECW-CL-13 | note LOCK | 🟡 Demo surface live — CF EncounterCF (depth TBC) |
+| ECW-CL-13 | note LOCK | 🟡 Done |
 | ECW-CL-14 | Telephone Encounter | ⬜ Not started |
-| ECW-CL-15 | Smart Forms | ⬜ Not started |
-| ECW-CL-16 | after-visit summary | ⬜ Not started |
+| ECW-CL-15 | Smart Forms | 🟡 Done |
+| ECW-CL-16 | after-visit summary | 🟡 Done |
 | ECW-CL-17 | Telephone/Web Encounters QUEUE | ⬜ Not started |
-| ECW-CL-18 | ROS | ⬜ Not started |
-| ECW-CL-19 | Family History | ⬜ Not started |
+| ECW-CL-18 | ROS | 🟡 Done |
+| ECW-CL-19 | Family History | 🟡 Done |
 | ECW-CL-20 | Drug Interaction review | ⬜ Not started |
-| ECW-CL-21 | Patient Hub structured-data panel | ⬜ Not started |
-| ECW-CL-22 | staff reply to portal message | ⬜ Not started |
-| ECW-CL-23 | medication summary timeline | 🟡 Demo surface live — CF eRx/Med promotion (depth TBC) |
-| ECW-CL-24 | Assessment screen extras | ⬜ Not started |
-| ECW-CL-25 | in-office administration | ⬜ Not started |
-| ECW-CL-26 | Medicare Annual Visit structured template | ⬜ Not started |
+| ECW-CL-21 | Patient Hub structured-data panel | 🟡 Done |
+| ECW-CL-22 | staff reply to portal message | 🟡 Done |
+| ECW-CL-23 | medication summary timeline | 🟡 Done |
+| ECW-CL-24 | Assessment screen extras | 🟡 Done |
+| ECW-CL-25 | in-office administration | 🟡 Done |
+| ECW-CL-26 | Medicare Annual Visit structured template | 🟡 Done |
 | ECW-CL-27 | Patient Medication Summary pivots | ⬜ Not started |
-| ECW-CL-28 | Implants module | ⬜ Not started |
+| ECW-CL-28 | Implants module | 🟡 Done |
 | ECW-CL-29 | in-house device integration | ⬜ Not started |
-| ECW-CL-30 | televisit provider workflow | ⬜ Not started |
-| ECW-CL-31 | Common Send dialog | ⬜ Not started |
-| ECW-CL-32 | Patient Orders checkout dialog | ⬜ Not started |
-| ECW-CL-33 | Manage Orders console | ⬜ Not started |
-| ECW-CL-34 | Advance Directive model | ⬜ Not started |
-| ECW-CL-35 | ADVANCE DIRECTIVE registry on demographics | ⬜ Not started |
-| ECW-CL-36 | VITALS flowsheet | ⬜ Not started |
+| ECW-CL-30 | televisit provider workflow | 🟡 Done |
+| ECW-CL-31 | Common Send dialog | 🟡 Done |
+| ECW-CL-32 | Patient Orders checkout dialog | 🟡 Done |
+| ECW-CL-33 | Manage Orders console | 🟡 Done |
+| ECW-CL-34 | Advance Directive model | 🟡 Done |
+| ECW-CL-35 | ADVANCE DIRECTIVE registry on demographics | 🟡 Done |
+| ECW-CL-36 | VITALS flowsheet | 🟡 Done |
 | ECW-CL-37 | BIRTH VITALS | ⬜ Not started |
-| ECW-CL-38 | vitals ENTRY mechanics | ⬜ Not started |
+| ECW-CL-38 | vitals ENTRY mechanics | 🟡 Done |
 | ECW-CL-39 | SPECIALTY vital editors | ⬜ Not started |
 | ECW-CL-40 | GROWTH CHARTS window | ⬜ Not started |
-| ECW-CL-41 | PAST RESULTS into the note | ⬜ Not started |
-| ECW-CL-42 | VISION EXAMINATION module | ⬜ Not started |
+| ECW-CL-41 | PAST RESULTS into the note | 🟡 Done |
+| ECW-CL-42 | VISION EXAMINATION module | 🟡 Done |
 | ECW-CL-43 | KEYWORDS library | ⬜ Not started |
-| ECW-CL-44 | EXAMINATION engine | ⬜ Not started |
+| ECW-CL-44 | EXAMINATION engine | 🟡 Done |
 | ECW-CL-45 | MUSCULOSKELETAL exam tooling | ⬜ Not started |
-| ECW-CL-46 | DISEASE-ACTIVITY CALCULATORS on the homunculus exam | ⬜ Not started |
+| ECW-CL-46 | DISEASE-ACTIVITY CALCULATORS on the homunculus exam | 🟡 Done |
 | ECW-CL-47 | exam-to-BILLING wiring + AUDIOLOGY module | ⬜ Not started |
-| ECW-CL-48 | TREATMENT | 🟡 Demo surface live — CF EncounterCF (depth TBC) |
+| ECW-CL-48 | TREATMENT | 🟡 Done |
 | ECW-CL-49 | DRUG INTERACTION browser | ⬜ Not started |
 | ECW-CL-50 | OUTGOING REFERRAL field map | ⬜ Not started |
 | ECW-CL-51 | ORDER-DETAILS ICD-ORDER MAPPING | ⬜ Not started |
 | ECW-CL-52 | AOE | ⬜ Not started |
-| ECW-CL-53 | PROCEDURES documentation engine | ⬜ Not started |
-| ECW-CL-54 | IMMUNIZATION SCHEDULES + registry export | 🟡 Demo surface live — CF ImmunizationsCF (depth TBC) |
-| ECW-CL-55 | VACCINE INVENTORY + immunization catalog admin | 🟡 Demo surface live — CF ImmunizationsCF (depth TBC) |
-| ECW-CL-56 | IMMUNIZATION ADMINISTRATION GUARDS | 🟡 Demo surface live — CF ImmunizationsCF (depth TBC) |
-| ECW-CL-57 | VACCINE REFUSAL + forecast SUPPRESSION workflow | 🟡 Demo surface live — CF ImmunizationsCF (depth TBC) |
+| ECW-CL-53 | PROCEDURES documentation engine | 🟡 Done |
+| ECW-CL-54 | IMMUNIZATION SCHEDULES + registry export | 🟡 Done |
+| ECW-CL-55 | VACCINE INVENTORY + immunization catalog admin | 🟡 Done |
+| ECW-CL-56 | IMMUNIZATION ADMINISTRATION GUARDS | 🟡 Done |
+| ECW-CL-57 | VACCINE REFUSAL + forecast SUPPRESSION workflow | 🟡 Done |
 | ECW-CL-58 | imm completeness details | ⬜ Not started |
 | ECW-CL-59 | vaccine-lot ALERT SETTINGS + registry consent flags | ⬜ Not started |
-| ECW-CL-60 | PREVENTIVE MEDICINE note section | ⬜ Not started |
-| ECW-CL-61 | PROGRESS-NOTE LOCK lifecycle | 🟡 Demo surface live — CF EncounterCF (depth TBC) |
-| ECW-CL-62 | chart STICKY NOTES + daily supervising provider + note-output prefs | ⬜ Not started |
+| ECW-CL-60 | PREVENTIVE MEDICINE note section | 🟡 Done |
+| ECW-CL-61 | PROGRESS-NOTE LOCK lifecycle | 🟡 Done |
+| ECW-CL-62 | chart STICKY NOTES + daily supervising provider + note-output prefs | 🟡 Done |
 | ECW-CL-63 | CO-SIGN / CHART-REVIEW engine | ⬜ Not started |
 | ECW-CL-64 | SECURE NOTES + MEDICAL SUMMARY window | ⬜ Not started |
 | ECW-CL-65 | TREATMENT TIMELINE | ⬜ Not started |
-| ECW-CL-66 | VISIT SUMMARY generator | ⬜ Not started |
+| ECW-CL-66 | VISIT SUMMARY generator | 🟡 Done |
 | ECW-CL-67 | note-content integrity helpers | ⬜ Not started |
-| ECW-CL-68 | SMART FORMS | ⬜ Not started |
-| ECW-CL-69 | smart-form scoring mechanics | ⬜ Not started |
+| ECW-CL-68 | SMART FORMS | 🟡 Done |
+| ECW-CL-69 | smart-form scoring mechanics | 🟡 Done |
 | ECW-CL-70 | note-adjacent power tools | ⬜ Not started |
-| ECW-CL-71 | ORDERS PROGRESS widget + right-panel TO-DO | ⬜ Not started |
+| ECW-CL-71 | ORDERS PROGRESS widget + right-panel TO-DO | 🟡 Done |
 | ECW-CL-72 | v12 authoring accelerators | ⬜ Not started |
 | ECW-CL-73 | ORDER SETS | ⬜ Not started |
-| ECW-CL-74 | progress-note Subjective carries a "Verify Histories" one-click att | ⬜ Not started |
-| ECW-CL-75 | Therapeutic Injection Details editor | 🟡 Demo surface live — CF ImmunizationsCF (depth TBC) |
+| ECW-CL-74 | progress-note Subjective carries a "Verify Histories" one-click att | 🟡 Done |
+| ECW-CL-75 | Therapeutic Injection Details editor | 🟡 Done |
 | ECW-CL-76 | opening a progress note for a FUTURE-dated encounter throws a confi | ⬜ Not started |
 | ECW-CL-77 | NOTE TEMPLATE engine | ⬜ Not started |
-| ECW-CL-78 | ROS/Exam structured-content CUSTOM dictionary editing in place | ⬜ Not started |
+| ECW-CL-78 | ROS/Exam structured-content CUSTOM dictionary editing in place | 🟡 Done |
 | ECW-CL-79 | Family History CUSTOMIZE COLUMNS dialog | ⬜ Not started |
 | ECW-CL-80 | histories wizard chain + allergy safety banner | ⬜ Not started |
-| ECW-CL-81 | PROBLEM LIST window | ⬜ Not started |
+| ECW-CL-81 | PROBLEM LIST window | 🟡 Done |
 | ECW-CL-82 | ADVANCED ICD-10 SEARCH | ⬜ Not started |
 | ECW-CL-83 | CONFIGURE MACROS / SMART NOTES console | ⬜ Not started |
 | ECW-CL-84 | SMART NOTES | ⬜ Not started |
-| ECW-CL-85 | v12 STRUCTURED TEMPLATES on HPI items | 🟡 Demo surface live — CF EncounterCF (depth TBC) |
+| ECW-CL-85 | v12 STRUCTURED TEMPLATES on HPI items | 🟡 Done |
 
-**Rollup: 3 live · 12 working screen · 0 deferred · 70 not started (of 85).**
+**Rollup: 3 live · 51 working screen · 0 deferred · 31 not started (of 85).**
 
-*Regenerated 2026-07-19 from the unified status across all `MasterSchedule.xlsx` sheets + AgentECW's surface→ECW crosswalk. Documentation-only lane (AgentECW).*
+*Regenerated 2026-07-20 from the unified status across all `MasterSchedule.xlsx` sheets + AgentECW's surface→ECW crosswalk. Documentation-only lane (AgentECW).*
 
 ---
 

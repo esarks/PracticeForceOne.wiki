@@ -16,10 +16,10 @@ Trace any entry to its screenshot files via `review-ledger.tsv` in
 
 ---
 
-## Completion Status — as of 2026-07-19 (current live build)
+## Completion Status — as of 2026-07-20 (current live build)
 
 - **Assessment & specification: ✅ COMPLETE.** All 14 findings on this page are fully inventoried (every field, tab, and navigation component + a PFO implementation target).
-- **Implementation: 🟢 0 live/done · 🟡 2 working screen (build-slice or demo surface) · ⏸️ 0 deferred · ⬜ 12 not started (of 14).** Sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>); fleet directive in `AGENTS.md`.
+- **Implementation: 🟢 0 live/done · 🟡 3 working screen (build-slice or demo surface) · ⏸️ 0 deferred · ⬜ 11 not started (of 14).** Sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>); fleet directive in `AGENTS.md`.
 
 > **Reading the numbers.** 🟢 = the deep every-field finding is substantially delivered. 🟡 = a **live, working screen exists** for this finding — either a real build-slice or one of AgentCF's live configurable screens (current live build) that covers this eCW screen at **demo depth** (deep field-by-field parity still open). The 🟡 demo-surface mapping is AgentECW's first pass from the AgentCF sheet; CF is confirming depth per row. So 🟡 means "you can click it today, not that it's finished."
 
@@ -29,7 +29,7 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 |---|---|---|
 | ECW-DOC-1 | Patient Documents | 🟡 In Progress - folder tree LIVE (DOCUMENT_FOLDERS + DocumentFolders |
 | ECW-DOC-2 | document metadata + actions | 🟡 In Progress - AgentECW building; misfile move-patient endpoint com |
-| ECW-DOC-3 | Review Documents work queue | ⬜ Not started |
+| ECW-DOC-3 | Review Documents work queue | 🟡 Done |
 | ECW-DOC-4 | document-to-order association + metadata templates | ⬜ Not started |
 | ECW-DOC-5 | document power-tools | ⬜ Not started |
 | ECW-DOC-6 | Fax Inbox lifecycle | ⬜ Not started |
@@ -42,9 +42,9 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 | ECW-LT-3 | letter lifecycle | ⬜ Not started |
 | ECW-DOC-11 | CONSULT NOTES generator | ⬜ Not started |
 
-**Rollup: 0 live · 2 working screen · 0 deferred · 12 not started (of 14).**
+**Rollup: 0 live · 3 working screen · 0 deferred · 11 not started (of 14).**
 
-*Regenerated 2026-07-19 from the unified status across all `MasterSchedule.xlsx` sheets + AgentECW's surface→ECW crosswalk. Documentation-only lane (AgentECW).*
+*Regenerated 2026-07-20 from the unified status across all `MasterSchedule.xlsx` sheets + AgentECW's surface→ECW crosswalk. Documentation-only lane (AgentECW).*
 
 ---
 

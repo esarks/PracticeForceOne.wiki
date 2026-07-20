@@ -16,10 +16,10 @@ Trace any entry to its screenshot files via `review-ledger.tsv` in
 
 ---
 
-## Completion Status — as of 2026-07-19 (current live build)
+## Completion Status — as of 2026-07-20 (current live build)
 
 - **Assessment & specification: ✅ COMPLETE.** All 34 findings on this page are fully inventoried (every field, tab, and navigation component + a PFO implementation target).
-- **Implementation: 🟢 1 live/done · 🟡 7 working screen (build-slice or demo surface) · ⏸️ 0 deferred · ⬜ 26 not started (of 34).** Sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>); fleet directive in `AGENTS.md`.
+- **Implementation: 🟢 1 live/done · 🟡 16 working screen (build-slice or demo surface) · ⏸️ 0 deferred · ⬜ 17 not started (of 34).** Sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>); fleet directive in `AGENTS.md`.
 
 > **Reading the numbers.** 🟢 = the deep every-field finding is substantially delivered. 🟡 = a **live, working screen exists** for this finding — either a real build-slice or one of AgentCF's live configurable screens (current live build) that covers this eCW screen at **demo depth** (deep field-by-field parity still open). The 🟡 demo-surface mapping is AgentECW's first pass from the AgentCF sheet; CF is confirming depth per row. So 🟡 means "you can click it today, not that it's finished."
 
@@ -30,28 +30,28 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 | ECW-AD-1 | config depth | ⬜ Not started |
 | ECW-SEC-1 | PSAC | 🟢 Live-proven 1834 - confidential charts + generic Security Engine g |
 | ECW-AD-2 | reference entities | ⬜ Not started |
-| ECW-AD-3 | immunization ops | 🟡 Demo surface live — CF ImmunizationsCF (depth TBC) |
+| ECW-AD-3 | immunization ops | 🟡 Done |
 | ECW-AD-4 | Measure Configuration | ⬜ Not started |
 | ECW-AD-5 | staff-side portal account mgmt from the chart | ⬜ Not started |
 | ECW-AD-6 | minor-proxy lifecycle | ⬜ Not started |
-| ECW-AD-7 | Practice Defaults console | ⬜ Not started |
+| ECW-AD-7 | Practice Defaults console | 🟡 Done |
 | ECW-AD-8 | data-hygiene consoles | ⬜ Not started |
 | ECW-AD-9 | Security Settings console | ⬜ Not started |
-| ECW-AD-10 | per-user Settings console | ⬜ Not started |
-| ECW-AD-11 | User Settings tab | ⬜ Not started |
-| ECW-AD-12 | provider credentialing depth | ⬜ Not started |
-| ECW-AD-13 | staff directory + favorites | ⬜ Not started |
+| ECW-AD-10 | per-user Settings console | 🟡 Done |
+| ECW-AD-11 | User Settings tab | 🟡 Done |
+| ECW-AD-12 | provider credentialing depth | 🟡 Done |
+| ECW-AD-13 | staff directory + favorites | 🟡 Done |
 | ECW-AD-14 | Product Activation hub | ⬜ Not started |
-| ECW-AD-15 | User Logs console | ⬜ Not started |
+| ECW-AD-15 | User Logs console | 🟡 Done |
 | ECW-AD-16 | Letter Designer | ⬜ Not started |
-| ECW-AD-17 | per-user Settings depth | ⬜ Not started |
+| ECW-AD-17 | per-user Settings depth | 🟡 Done |
 | ECW-AD-18 | MANDATORY FIELDS admin | ⬜ Not started |
 | ECW-AD-19 | Out-of-Office + mandatory-fields extensions | ⬜ Not started |
 | ECW-AD-20 | Demographic LOCKED FIELDS + label printing | ⬜ Not started |
 | ECW-AD-21 | Devices Configuration console | ⬜ Not started |
-| ECW-AD-22 | GLOBAL ALERTS CONFIGURATION | ⬜ Not started |
-| ECW-AD-23 | PRACTICE DEFAULTS console | ⬜ Not started |
-| ECW-AD-24 | per-payer INSURANCE EDI CONFIG | 🟡 Demo surface live — CF PayersCF (depth TBC) |
+| ECW-AD-22 | GLOBAL ALERTS CONFIGURATION | 🟡 Done |
+| ECW-AD-23 | PRACTICE DEFAULTS console | 🟡 Done |
+| ECW-AD-24 | per-payer INSURANCE EDI CONFIG | 🟡 Done |
 | ECW-AD-25 | CONFIGURE STRUCTURED DATA | ⬜ Not started |
 | ECW-AD-26 | VITALS CONFIGURATION engine | ⬜ Not started |
 | ECW-SEC-2 | BREAK-THE-GLASS | 🟡 Backend LIVE 1834 (MR8) - confidential-flag + audited break-glass  |
@@ -60,11 +60,11 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 | ECW-SEC-4 | PSAC ADMIN console | 🟡 Backend PROVEN LIVE 1834 (MR8 e2e verified) - full-CRUD /api/patie |
 | ECW-SEC-5 | ADMINISTRATOR LOGS console + PSAC auto-secure | 🟡 Backend PROVEN LIVE 1834 (MR8 e2e verified) - /api/audit eventCate |
 | ECW-SEC-6 | LOCK ECLINICALWORKS | ⬜ Not started |
-| ECW-AD-28 | DI/procedure COMPENDIUM CONFIGURATION | 🟡 Demo surface live — CF Charge MasterCF (depth TBC) |
+| ECW-AD-28 | DI/procedure COMPENDIUM CONFIGURATION | 🟡 Done |
 
-**Rollup: 1 live · 7 working screen · 0 deferred · 26 not started (of 34).**
+**Rollup: 1 live · 16 working screen · 0 deferred · 17 not started (of 34).**
 
-*Regenerated 2026-07-19 from the unified status across all `MasterSchedule.xlsx` sheets + AgentECW's surface→ECW crosswalk. Documentation-only lane (AgentECW).*
+*Regenerated 2026-07-20 from the unified status across all `MasterSchedule.xlsx` sheets + AgentECW's surface→ECW crosswalk. Documentation-only lane (AgentECW).*
 
 ---
 

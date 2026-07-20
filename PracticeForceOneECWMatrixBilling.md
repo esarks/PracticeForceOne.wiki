@@ -16,10 +16,10 @@ Trace any entry to its screenshot files via `review-ledger.tsv` in
 
 ---
 
-## Completion Status — as of 2026-07-19 (current live build)
+## Completion Status — as of 2026-07-20 (current live build)
 
 - **Assessment & specification: ✅ COMPLETE.** All 31 findings on this page are fully inventoried (every field, tab, and navigation component + a PFO implementation target).
-- **Implementation: 🟢 1 live/done · 🟡 7 working screen (build-slice or demo surface) · ⏸️ 0 deferred · ⬜ 23 not started (of 31).** Sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>); fleet directive in `AGENTS.md`.
+- **Implementation: 🟢 1 live/done · 🟡 15 working screen (build-slice or demo surface) · ⏸️ 0 deferred · ⬜ 15 not started (of 31).** Sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>); fleet directive in `AGENTS.md`.
 
 > **Reading the numbers.** 🟢 = the deep every-field finding is substantially delivered. 🟡 = a **live, working screen exists** for this finding — either a real build-slice or one of AgentCF's live configurable screens (current live build) that covers this eCW screen at **demo depth** (deep field-by-field parity still open). The 🟡 demo-surface mapping is AgentECW's first pass from the AgentCF sheet; CF is confirming depth per row. So 🟡 means "you can click it today, not that it's finished."
 
@@ -27,14 +27,14 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 
 | ID | Screen | Status |
 |---|---|---|
-| ECW-BI-1 | Payments workspace | ⬜ Not started |
-| ECW-BI-2 | Claim window | 🟡 Demo surface live — CF ClaimsCF (depth TBC) |
-| ECW-BI-3 | Payment Advisory | ⬜ Not started |
-| ECW-BI-4 | CPT-level Payment Posting | ⬜ Not started |
-| ECW-BI-5 | payment posting modes | ⬜ Not started |
-| ECW-BI-6 | payment batch controls | ⬜ Not started |
-| ECW-BI-7 | in-note Billing screen | 🟡 Demo surface live — CF Charge ReviewCF (depth TBC) |
-| ECW-BI-8 | per-patient paper-statement OPT-OUT from demographics Options menu | ⬜ Not started |
+| ECW-BI-1 | Payments workspace | 🟡 Done |
+| ECW-BI-2 | Claim window | 🟡 Done |
+| ECW-BI-3 | Payment Advisory | 🟡 Done |
+| ECW-BI-4 | CPT-level Payment Posting | 🟡 Done |
+| ECW-BI-5 | payment posting modes | 🟡 Done |
+| ECW-BI-6 | payment batch controls | 🟡 Done |
+| ECW-BI-7 | in-note Billing screen | 🟡 Done |
+| ECW-BI-8 | per-patient paper-statement OPT-OUT from demographics Options menu | 🟡 Done |
 | ECW-BI-9 | paper-claim printing | ⬜ Not started |
 | ECW-BI-10 | result-based billing + charge automation defaults | ⬜ Not started |
 | ECW-BI-11 | payer-specific provider billing overrides | ⬜ Not started |
@@ -49,19 +49,19 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 | ECW-BI-20 | REMAINING DEDUCTIBLES on the appointment financial panel | 🟡 In Progress - CF EligibilityCF slice (1710) |
 | ECW-BI-21 | 271 BENEFIT BROWSER on Patient Charge Details | 🟡 In Progress - CF EligibilityCF slice (1710) |
 | ECW-BI-22 | SLIDING FEE SCHEDULE module | ⬜ Not started |
-| ECW-BI-23 | ELIGIBILITY ADMIN + Report Summary | ⬜ Not started |
+| ECW-BI-23 | ELIGIBILITY ADMIN + Report Summary | 🟡 Done |
 | ECW-BI-24 | MANUAL eligibility VERIFICATION | 🟡 In Progress - CF EligibilityCF slice (1710) |
 | ECW-BI-25 | ELIGIBILITY DEMOGRAPHICS COMPARISON | ⬜ Not started |
-| ECW-BI-26 | Patient-Insurance Detail | ⬜ Not started |
+| ECW-BI-26 | Patient-Insurance Detail | 🟡 Done |
 | ECW-BI-27 | Case Details FULL FIELDS | ⬜ Not started |
 | ECW-BI-28 | case WORKERS-COMP extras | ⬜ Not started |
 | ECW-BI-29 | dx-driven CPT automation | ⬜ Not started |
-| ECW-BI-30 | PQRS/MIPS QUALITY MEASURES capture at billing | 🟡 Demo surface live — CF Charge ReviewCF (depth TBC) |
+| ECW-BI-30 | PQRS/MIPS QUALITY MEASURES capture at billing | 🟡 Done |
 | ECW-BI-31 | CLAIM STATUS CODE workflow engine | 🟢 Live - CF Claim StatusesCF (1709) |
 
-**Rollup: 1 live · 7 working screen · 0 deferred · 23 not started (of 31).**
+**Rollup: 1 live · 15 working screen · 0 deferred · 15 not started (of 31).**
 
-*Regenerated 2026-07-19 from the unified status across all `MasterSchedule.xlsx` sheets + AgentECW's surface→ECW crosswalk. Documentation-only lane (AgentECW).*
+*Regenerated 2026-07-20 from the unified status across all `MasterSchedule.xlsx` sheets + AgentECW's surface→ECW crosswalk. Documentation-only lane (AgentECW).*
 
 ---
 

@@ -3,7 +3,7 @@
 **The one-page consolidated view of the eClinicalWorks (eCW) parity program:** assessment status,
 implementation scoreboard, coverage, gaps, and where everything lives. Maintained by AgentECW.
 
-**As of 2026-07-19 · reflects the current deployed build.**
+**As of 2026-07-20 · reflects the current deployed build.**
 
 > 🚨 **PRIORITY: ACTIVE (founder directive 2026-07-16).** ECW parity is now a **top priority**, no longer
 > deferred behind the August demo. All lanes are allocating capacity to close the gap now — fastest path is
@@ -15,7 +15,7 @@ implementation scoreboard, coverage, gaps, and where everything lives. Maintaine
 ## At a glance
 
 - **Assessment: ✅ COMPLETE** — **268 findings** from a 100%-reviewed corpus (**1,778 eCW screens** / 2,078 images ledgered).
-- **Implementation: 🟢 15 live · 🟡 67 working screen · ⏸️ 0 deferred · ⬜ 186 not started** (of 268).
+- **Implementation: 🟢 15 live · 🟡 137 working screen · ⏸️ 0 deferred · ⬜ 116 not started** (of 268).
 - **eCW breadth captured:** ~85–90% of the everyday patient-visit workflow; ~65–75% of eCW's total screen surface (back-office / BI / interop / healow are the gaps — see below).
 - **Owners:** AgentCF (bulk implementation) · AgentMR9 (portal) · AgentMR8 (security/outreach) · AgentDLP (global chrome).
 
@@ -27,17 +27,17 @@ Legend: 🟢 deep every-field parity delivered · 🟡 a **live, working screen 
 
 | Domain | Total | 🟢 Live | 🟡 Working | ⏸️ Deferred | ⬜ Not started |
 |---|---|---|---|---|---|
+| Clinical | 85 | 3 | 51 | 0 | 31 |
 | Front Office | 22 | 0 | 22 | 0 | 0 |
-| Clinical | 85 | 3 | 12 | 0 | 70 |
-| Scheduling | 26 | 0 | 11 | 0 | 15 |
-| Admin & Security | 34 | 1 | 7 | 0 | 26 |
-| Billing / RCM | 31 | 1 | 7 | 0 | 23 |
+| Admin & Security | 34 | 1 | 16 | 0 | 17 |
+| Scheduling | 26 | 0 | 17 | 0 | 9 |
+| Billing / RCM | 31 | 1 | 15 | 0 | 15 |
+| Referrals / Orders / Labs | 16 | 2 | 6 | 0 | 8 |
 | Portal & Global | 9 | 7 | 1 | 0 | 1 |
-| Referrals / Orders / Labs | 16 | 2 | 4 | 0 | 10 |
-| Documents & Letters | 14 | 0 | 2 | 0 | 12 |
-| Operations / Outreach / AI | 22 | 1 | 0 | 0 | 21 |
-| Rx / Pharmacy | 9 | 0 | 1 | 0 | 8 |
-| **Total** | **268** | **15** | **67** | **0** | **186** |
+| Operations / Outreach / AI | 22 | 1 | 4 | 0 | 17 |
+| Documents & Letters | 14 | 0 | 3 | 0 | 11 |
+| Rx / Pharmacy | 9 | 0 | 2 | 0 | 7 |
+| **Total** | **268** | **15** | **137** | **0** | **116** |
 
 ---
 

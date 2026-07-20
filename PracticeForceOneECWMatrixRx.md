@@ -16,10 +16,10 @@ Trace any entry to its screenshot files via `review-ledger.tsv` in
 
 ---
 
-## Completion Status — as of 2026-07-19 (current live build)
+## Completion Status — as of 2026-07-20 (current live build)
 
 - **Assessment & specification: ✅ COMPLETE.** All 9 findings on this page are fully inventoried (every field, tab, and navigation component + a PFO implementation target).
-- **Implementation: 🟢 0 live/done · 🟡 1 working screen (build-slice or demo surface) · ⏸️ 0 deferred · ⬜ 8 not started (of 9).** Sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>); fleet directive in `AGENTS.md`.
+- **Implementation: 🟢 0 live/done · 🟡 2 working screen (build-slice or demo surface) · ⏸️ 0 deferred · ⬜ 7 not started (of 9).** Sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>); fleet directive in `AGENTS.md`.
 
 > **Reading the numbers.** 🟢 = the deep every-field finding is substantially delivered. 🟡 = a **live, working screen exists** for this finding — either a real build-slice or one of AgentCF's live configurable screens (current live build) that covers this eCW screen at **demo depth** (deep field-by-field parity still open). The 🟡 demo-surface mapping is AgentECW's first pass from the AgentCF sheet; CF is confirming depth per row. So 🟡 means "you can click it today, not that it's finished."
 
@@ -29,17 +29,17 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 |---|---|---|
 | ECW-RX-1 | Rx workflows | ⬜ Not started |
 | ECW-RX-2 | Rx edit dialog | ⬜ Not started |
-| ECW-RX-3 | Pharmacies directory | ⬜ Not started |
+| ECW-RX-3 | Pharmacies directory | 🟡 Done |
 | ECW-RX-4 | RX EDIT sig builder | ⬜ Not started |
 | ECW-RX-5 | COMPOUND RX + MED RECONCILIATION | ⬜ Not started |
 | ECW-RX-6 | FORMULARY + PRICE transparency at prescribing | ⬜ Not started |
-| ECW-RX-7 | MEDICATION SUMMARY actions | 🟡 Demo surface live — CF eRx/Med promotion (depth TBC) |
+| ECW-RX-7 | MEDICATION SUMMARY actions | 🟡 Done |
 | ECW-RX-8 | top-bar E | ⬜ Not started |
 | ECW-RX-9 | SEND RX transmission window | ⬜ Not started |
 
-**Rollup: 0 live · 1 working screen · 0 deferred · 8 not started (of 9).**
+**Rollup: 0 live · 2 working screen · 0 deferred · 7 not started (of 9).**
 
-*Regenerated 2026-07-19 from the unified status across all `MasterSchedule.xlsx` sheets + AgentECW's surface→ECW crosswalk. Documentation-only lane (AgentECW).*
+*Regenerated 2026-07-20 from the unified status across all `MasterSchedule.xlsx` sheets + AgentECW's surface→ECW crosswalk. Documentation-only lane (AgentECW).*
 
 ---
 
