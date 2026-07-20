@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PracticeForceOne — Platform Architecture (v3)</title>
+<style>
+  :root{
+    --ink:#1f2a44; --sub:#5b6b8c; --line:#d7deea; --bg:#f7f9fc;
+    --author:#2e7d32; --authorbg:#eef7ee;
+    --meta:#5e35b1; --metabg:#f1ebfb;
+    --ctx:#00838f; --ctxbg:#e4f4f6;
+    --engine:#1565c0; --enginebg:#eaf2fc;
+    --orch:#546e7a; --orchbg:#eef1f3;
+    --svc:#00695c; --svcbg:#e7f3f0;
+    --integ:#8e24aa; --integbg:#f7ecfb;
+    --data:#2e7d32; --databg:#eef7ee;
+    --gov:#455a64; --govbg:#eceff1;
+    --pkg:#c2410c; --pkgbg:#fdf1e9;
+    --ext:#00695c; --extbg:#e7f3f0;
+    --mkt:#b8860b; --mktbg:#fbf5e3;
+    --live:#2e9e4f; --build:#e39a12; --plan:#9aa7bd;
+  }
+  *{box-sizing:border-box;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;}
+  body{margin:0;background:var(--bg);color:var(--ink);padding:24px 30px 40px;}
+  .wrap{max-width:1580px;margin:0 auto;}
+  h1{font-size:29px;margin:0;text-align:center;letter-spacing:.2px;}
+  .hero{text-align:center;font-size:22px;font-weight:800;margin:10px auto 3px;color:var(--meta);letter-spacing:.2px;}
+  .hero span{color:var(--engine);} .hero em{font-style:normal;color:var(--pkg);}
+  .tag2{text-align:center;color:var(--sub);font-size:13px;margin:0 0 4px;}
+  .ehr{text-align:center;font-size:12.5px;margin:2px 0 14px;}
+  .ehr b{background:#fff3e0;color:#c2410c;padding:2px 8px;border-radius:5px;border:1px solid #f3d3b3;}
+  .legend{display:flex;gap:16px;justify-content:center;font-size:12px;color:var(--sub);margin:0 0 16px;flex-wrap:wrap;align-items:center;}
+  .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:middle;}
+  .d-live{background:var(--live);} .d-build{background:var(--build);} .d-plan{background:var(--plan);}
+  .flow{display:flex;justify-content:center;gap:6px;margin:0 0 16px;flex-wrap:wrap;}
+  .flow .step{background:#fff;border:1px solid var(--line);border-radius:20px;padding:6px 15px;font-weight:700;font-size:12.5px;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.04);}
+  .flow .step small{display:block;font-weight:400;color:var(--sub);font-size:10.5px;}
+  .flow .arw{align-self:center;color:var(--sub);font-weight:800;font-size:16px;}
+  .grid{display:grid;grid-template-columns:1fr 322px;gap:16px;align-items:start;}
+  .band{border-radius:12px;padding:12px 14px;margin-bottom:8px;border:1px solid var(--line);background:#fff;position:relative;}
+  .band>.lbl{position:absolute;top:10px;left:14px;font-weight:800;font-size:12px;letter-spacing:.4px;text-transform:uppercase;}
+  .band>.lbl small{font-weight:600;text-transform:none;color:var(--sub);letter-spacing:0;}
+  .band .body{margin-top:26px;}
+  .conn{display:flex;justify-content:center;align-items:center;gap:10px;margin:2px 0 8px;color:var(--meta);font-weight:700;font-size:11.5px;}
+  .conn .v{font-size:15px;line-height:1;}
+  .conn.small{color:var(--ctx);}
+  .cards{display:grid;gap:9px;}
+  .c4{grid-template-columns:repeat(4,1fr);}
+  .card{border:1px solid var(--line);border-radius:9px;padding:9px 10px;background:#fff;font-size:12px;position:relative;}
+  .card h4{margin:0 0 4px;font-size:12.5px;display:flex;align-items:center;gap:6px;}
+  .card ul{margin:3px 0 0;padding-left:15px;color:var(--sub);line-height:1.4;font-size:11px;}
+  .reads{margin-top:6px;font-size:10px;color:var(--meta);border-top:1px dashed #ddd0f2;padding-top:4px;font-weight:600;}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;}
+  .chip{border:1px solid var(--line);border-radius:7px;padding:6px 8px;font-size:11.5px;background:#fff;display:flex;align-items:center;gap:6px;}
+  .cross{margin-top:9px;font-size:11px;color:var(--sub);text-align:center;border-top:1px dashed var(--line);padding-top:7px;}
+  .b-experience{background:var(--enginebg);border-color:#cfe0f6;} .b-experience .lbl{color:var(--engine);}
+  .b-author{background:var(--authorbg);border-color:#cfe6cf;} .b-author .lbl{color:var(--author);}
+  .b-meta{background:var(--metabg);border-color:#ddd0f2;border-width:2px;} .b-meta .lbl{color:var(--meta);}
+  .b-ctx{background:var(--ctxbg);border-color:#bfe6ea;border-width:2px;} .b-ctx .lbl{color:var(--ctx);}
+  .b-engine{background:var(--enginebg);border-color:#cfe0f6;} .b-engine .lbl{color:var(--engine);}
+  .b-orch{background:var(--orchbg);border-color:#d6dee2;} .b-orch .lbl{color:var(--orch);}
+  .b-svc{background:var(--svcbg);border-color:#c9e6de;} .b-svc .lbl{color:var(--svc);}
+  .b-integ{background:var(--integbg);border-color:#e6cef2;} .b-integ .lbl{color:var(--integ);}
+  .b-fabric{background:#eef0fb;border-color:#c8cdf0;border-width:2px;} .b-fabric .lbl{color:#3949ab;}
+  .fabric-reads{margin-top:6px;font-size:10px;color:#3949ab;border-top:1px dashed #c8cdf0;padding-top:4px;font-weight:600;}
+  .pcontract{background:#fff;border:2px solid #3949ab;border-radius:9px;padding:9px 11px;margin-bottom:11px;}
+  .pcintro{font-size:11.5px;color:#283593;font-weight:700;margin-bottom:7px;}
+  .pcmethods{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;}
+  .pcm{font-family:Consolas,'Courier New',monospace;font-size:12px;background:#eef0fb;border:1px solid #b9c0ec;border-radius:6px;padding:6px 10px;color:#283593;font-weight:700;}
+  .pcnote{font-size:10.5px;color:var(--sub);margin-top:7px;text-align:center;}
+  .pcnote code{font-family:Consolas,monospace;background:#fbeaea;color:#a33;padding:1px 5px;border-radius:3px;}
+  .verline{margin-top:8px;font-size:10.8px;color:#3949ab;border-top:1px dashed #c8cdf0;padding-top:7px;text-align:center;}
+  .b-data{background:var(--databg);border-color:#cfe6cf;} .b-data .lbl{color:var(--data);}
+  .b-gov{background:var(--govbg);border-color:#d3dade;} .b-gov .lbl{color:var(--gov);}
+  .b-pkg{background:var(--pkgbg);border-color:#f3d3b3;} .b-pkg .lbl{color:var(--pkg);}
+  .b-ext{background:var(--extbg);border-color:#c9e6de;} .b-ext .lbl{color:var(--ext);}
+  .b-mkt{background:var(--mktbg);border-color:#ecdca6;} .b-mkt .lbl{color:var(--mkt);}
+  .pkgrow{display:flex;align-items:center;gap:8px;font-size:12px;padding:6px 8px;border:1px solid #f0dcc8;border-radius:8px;background:#fff;margin-bottom:6px;}
+  .subhd{font-size:11px;font-weight:800;color:var(--pkg);text-transform:uppercase;letter-spacing:.4px;margin:8px 0 6px;}
+  .subhd.m{color:var(--mkt);} .subhd.e{color:var(--ext);}
+  .tier{display:flex;align-items:center;gap:8px;font-size:11.5px;padding:6px 8px;border:1px solid #c9e6de;border-radius:8px;background:#fff;margin-bottom:5px;}
+  .tier b{color:var(--ext);}
+  .vision{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:6px;}
+  .vitem{background:#fff;border:1px solid var(--line);border-radius:9px;padding:9px 10px;font-size:11.5px;}
+  .vitem b{display:block;color:var(--ink);margin-bottom:2px;font-size:12px;}
+  .outcome{margin-top:12px;background:#101c33;color:#eaf0fb;border-radius:11px;padding:14px 18px;font-size:13px;display:flex;gap:14px;align-items:center;}
+  .outcome b{color:#ffd479;}
+  .note{font-size:10.5px;color:var(--sub);margin-top:4px;}
+  small.m{font-size:10px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>PracticeForceOne — Configurable Healthcare Application Platform</h1>
+  <div class="hero"><span>Metadata is the Platform.</span> Runtime Executes. <em>Applications Emerge.</em></div>
+  <div class="tag2">Healthcare software becomes <b>configuration, not code</b>.</div>
+  <div class="ehr">The EHR is just the <b>first package</b>. Specialties and non-EHR apps are installs, not projects.</div>
+  <div class="legend">
+    <span><b>Maturity (from the live codebase):</b></span>
+    <span><i class="dot d-live"></i>live</span><span><i class="dot d-build"></i>building</span><span><i class="dot d-plan"></i>planned</span>
+  </div>
+
+  <div class="flow">
+    <div class="step">① AUTHOR<small>no-code studio</small></div><div class="arw">›</div>
+    <div class="step">② DEFINE<small>definitions = source of truth</small></div><div class="arw">›</div>
+    <div class="step">③ RESOLVE<small>context selects definitions</small></div><div class="arw">›</div>
+    <div class="step">④ COMPOSE<small>runtime assembles the app</small></div><div class="arw">›</div>
+    <div class="step">⑤ SERVE + INTEGRATE<small>domain services · FHIR/HL7/EDI</small></div><div class="arw">»</div>
+    <div class="step">⑥ PACKAGE &amp; PUBLISH<small>version → marketplace</small></div>
+  </div>
+
+  <div class="grid">
+    <div class="main">
+
+      <!-- EXPERIENCE -->
+      <div class="band b-experience">
+        <div class="lbl">Experience Layer <small>channels &amp; interfaces — one definition renders to all</small></div>
+        <div class="body">
+          <div class="chips">
+            <span class="chip">🖥️ Staff Web</span><span class="chip">🩺 Provider Web</span>
+            <span class="chip">📱 Mobile</span><span class="chip">🌐 Patient Portal</span>
+            <span class="chip">📊 Role Dashboards</span><span class="chip">🤖 AI Copilot / Ambient Scribe</span>
+          </div>
+          <div class="cross">Woven across every channel: <b>Identity · SSO/MFA · Tenant Context · Theme · Preferences · Accessibility · Localization</b></div>
+        </div>
+      </div>
+
+      <!-- AUTHORING -->
+      <div class="band b-author">
+        <div class="lbl">① No-Code Authoring Studio <small>designers write DEFINITIONS — never code</small></div>
+        <div class="body">
+          <div class="chips">
+            <span class="chip">Application Builder</span><span class="chip">Workflow Designer</span>
+            <span class="chip">Menu &amp; Navigation</span><span class="chip">Rule Builder</span>
+            <span class="chip">Dashboard Designer</span><span class="chip">Task &amp; Queue Designer</span>
+            <span class="chip">Search Designer</span><span class="chip">Terminology Manager</span>
+            <span class="chip">Security &amp; Policy Designer</span><span class="chip">Entity / Data Modeler</span>
+            <span class="chip">API &amp; Integration Designer</span><span class="chip">📦 Package Manager</span>
+          </div>
+          <div class="cross">Every tool ✎ <b>writes into the Definition Repository below</b> — the one source of truth.</div>
+        </div>
+      </div>
+
+      <!-- DEFINITION REPOSITORY -->
+      <div class="band b-meta">
+        <div class="lbl">② Platform Definition Repository <small>the metadata system &amp; single source of truth — every engine queries it (there is no separate "metadata engine": the repository IS it)</small></div>
+        <div class="body">
+          <div class="chips">
+            <span class="chip">Entities</span><span class="chip">Fields</span><span class="chip">Relationships</span>
+            <span class="chip">Layouts</span><span class="chip">Components</span><span class="chip">Menus &amp; Nav</span>
+            <span class="chip">Workflows</span><span class="chip">Business Rules</span><span class="chip">Validations</span>
+            <span class="chip">Tasks &amp; Queues</span><span class="chip">Dashboards</span><span class="chip">Reports</span>
+            <span class="chip">Search &amp; Filters</span><span class="chip">Terminology</span><span class="chip">Permissions / Policies</span>
+            <span class="chip">Localization</span><span class="chip">API Contracts</span><span class="chip">Tenant &amp; Specialty Overrides</span>
+          </div>
+          <div class="cross" style="color:var(--pkg);border-color:#f3d3b3;">
+            📦 <b>Packaging &amp; Lifecycle:</b> Versioning &amp; History · Change Sets · <b>Packages (install/upgrade)</b> · Dependency Resolution &amp; Runtime Binding · Namespaced Overrides (upgrade-safe) · Dev→Test→Prod Promotion
+          </div>
+        </div>
+      </div>
+
+      <div class="conn"><span class="v">▼</span> every engine binds to definitions here <span class="v">▼</span></div>
+
+      <!-- CONTEXT -->
+      <div class="band b-ctx">
+        <div class="lbl">③ Context Engine <small>resolves WHICH definitions apply — almost as central as the repository itself</small></div>
+        <div class="body">
+          <div class="chips">
+            <span class="chip"><i class="dot d-build"></i>Who is the user? (role)</span><span class="chip">Which tenant?</span>
+            <span class="chip">Which specialty / package?</span><span class="chip">Which device / channel?</span>
+            <span class="chip">Which patient / encounter?</span><span class="chip">Which workflow step?</span>
+          </div>
+          <div class="cross">Context selects the exact definition set the runtime composes — the same runtime becomes a different application per user, tenant, and specialty.</div>
+        </div>
+      </div>
+
+      <div class="conn small"><span class="v">▼</span> resolved definitions feed the runtime <span class="v">▼</span></div>
+
+      <!-- COMPOSITION RUNTIME -->
+      <div class="band b-engine">
+        <div class="lbl">④ Application Composition Runtime <small>generic engines that ASSEMBLE applications from definitions — they know as little about healthcare as possible</small></div>
+        <div class="body">
+          <div class="cards c4">
+            <div class="card"><h4><i class="dot d-live"></i>Forms Runtime (CF)</h4><ul><li>Render from definitions</li><li>Components &amp; validations</li><li>Conditional logic</li></ul><div class="reads">▲ executes Form / Layout defs</div></div>
+            <div class="card"><h4><i class="dot d-build"></i>Workflow Engine</h4><ul><li>State machines</li><li>Transitions &amp; guards</li><li>Entry/exit actions</li></ul><div class="reads">▲ executes Workflow defs</div></div>
+            <div class="card"><h4><i class="dot d-build"></i>Menu / Navigation</h4><ul><li>Role/context menus</li><li>Dynamic nav</li><li>Feature flags</li></ul><div class="reads">▲ executes Menu defs</div></div>
+            <div class="card"><h4><i class="dot d-live"></i>Dashboard Engine</h4><ul><li>Widget library</li><li>Role layouts</li><li>Drill-downs</li></ul><div class="reads">▲ executes Dashboard defs</div></div>
+            <div class="card"><h4><i class="dot d-build"></i>Task / Queue Engine</h4><ul><li>Work queues + SLAs</li><li>Assignment &amp; routing</li><li>Escalations</li></ul><div class="reads">▲ executes Task / Queue defs</div></div>
+            <div class="card"><h4><i class="dot d-build"></i>Business Rules Engine</h4><ul><li>Rule execution</li><li>Calculations / scoring</li><li>Edits &amp; eligibility</li></ul><div class="reads">▲ executes Rule / Validation defs</div></div>
+            <div class="card"><h4><i class="dot d-build"></i>Search Engine</h4><ul><li>Lookup dialogs · global search</li><li>Dynamic filters · relevance</li><li>Saved / favorite searches</li></ul><div class="reads">▲ executes Search / Filter defs</div></div>
+            <div class="card"><h4><i class="dot d-live"></i>Security Engine</h4><ul><li>RBAC/ABAC + policies</li><li>Break-glass + audit</li><li>Resource-generic gate</li></ul><div class="reads">▲ executes Permission / Policy defs</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ORCHESTRATION -->
+      <div class="band b-orch">
+        <div class="lbl">Runtime Orchestration <small>coordinates the engines while an app runs</small></div>
+        <div class="body">
+          <div class="chips">
+            <span class="chip">Event Bus / Messaging</span><span class="chip">Workflow Orchestration</span>
+            <span class="chip">Document &amp; Data Orchestration</span><span class="chip">Audit &amp; Activity Tracking</span>
+            <span class="chip">Notification &amp; Alert Orchestration</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- DOMAIN SERVICES -->
+      <div class="band b-svc">
+        <div class="lbl">⑤ Healthcare Domain Services <small>reusable domain knowledge · expose APIs · own NO presentation · specialty-neutral (every package reuses them)</small></div>
+        <div class="body">
+          <div class="chips">
+            <span class="chip"><i class="dot d-live"></i>Patient</span><span class="chip"><i class="dot d-live"></i>Encounter</span>
+            <span class="chip"><i class="dot d-live"></i>Scheduling</span><span class="chip"><i class="dot d-live"></i>Orders / Results</span>
+            <span class="chip"><i class="dot d-live"></i>Medication</span><span class="chip"><i class="dot d-live"></i>Billing / Claims</span>
+            <span class="chip"><i class="dot d-live"></i>Eligibility</span><span class="chip"><i class="dot d-live"></i>Referral</span>
+            <span class="chip"><i class="dot d-live"></i>Document</span><span class="chip"><i class="dot d-build"></i>Communication</span>
+            <span class="chip"><i class="dot d-build"></i>Payment</span><span class="chip"><i class="dot d-plan"></i>…pluggable</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTEGRATION -->
+      <div class="band b-integ">
+        <div class="lbl">Integration Services <small>adapters &amp; gateways — the outside world is pluggable</small></div>
+        <div class="body">
+          <div class="chips">
+            <span class="chip"><i class="dot d-build"></i>EHR / HIE / Registry Adapters</span>
+            <span class="chip"><i class="dot d-live"></i>Claims / Payer (EDI · 27x · ERA)</span>
+            <span class="chip"><i class="dot d-live"></i>Patient Portal Gateway</span>
+            <span class="chip"><i class="dot d-build"></i>Comms (SMS · Email · Voice · Fax)</span>
+            <span class="chip"><i class="dot d-build"></i>AI / ML Services</span>
+            <span class="chip"><i class="dot d-plan"></i>FHIR · HL7 · REST · Webhooks</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONFIGURABLE DATA LAYER (Entity/Field -> Storage binding) -->
+      <div class="band b-fabric">
+        <div class="lbl">Data-Layer Integration — Unified Persistence Contract → Storage Binding <small>the missing bridge: how an "Entity / Field" defined at the top ▲ becomes real storage below ▼</small></div>
+        <div class="body">
+          <div class="pcontract">
+            <div class="pcintro">Forms · Rules · Search · Domain Services call ONE logical contract — never branching on storage:</div>
+            <div class="pcmethods">
+              <span class="pcm">read(entity, id, field)</span>
+              <span class="pcm">write(entity, id, field, value)</span>
+              <span class="pcm">query(entity, criteria)</span>
+              <span class="pcm">validate(entity, values)</span>
+              <span class="pcm">audit(entity, change)</span>
+            </div>
+            <div class="pcnote">No consumer contains <code>if native / else if JSON / else if custom object</code> — the binding layer below resolves the physical strategy. <b>This is the non-negotiable that keeps the platform honest.</b></div>
+          </div>
+          <div class="cards c4">
+            <div class="card"><h4><i class="dot d-live"></i>JAC-Generated CRUD</h4><ul><li>Native typed columns — the stable domain spine</li><li>XML schema → generated JEO + CRUD</li><li>Tenant-scoped, indexed; system of record</li></ul><div class="fabric-reads">▲ binds Entities · Fields · Relationships</div></div>
+            <div class="card"><h4><i class="dot d-plan"></i>JSON Extension Fields</h4><ul><li><code>custom_data</code> JSONB per entity</li><li>Per-tenant / per-package fields, no DDL</li><li>GIN-indexed → add a field instantly</li></ul><div class="fabric-reads">▲ binds Custom Fields (metadata)</div></div>
+            <div class="card"><h4><i class="dot d-plan"></i>Custom Objects (EAV)</h4><ul><li>Generic entity/attribute/value store</li><li>Entirely new objects as DATA rows</li><li>Define a new entity by configuration</li></ul><div class="fabric-reads">▲ binds Custom Entities (metadata)</div></div>
+            <div class="card"><h4><i class="dot d-plan"></i>Governed Migration Pipeline</h4><ul><li>Designer change → schema XML → auto-regen JAC CRUD</li><li>Change-Set → Dev→Test→Prod</li><li>Native columns as a versioned, packaged migration</li></ul><div class="fabric-reads">▲ runs on Package install/upgrade</div></div>
+          </div>
+          <div class="cross" style="color:#3949ab;border-color:#c8cdf0;"><b>Behind the contract, the binding layer resolves the physical strategy</b> — the same metadata field participates identically in forms, workflows, rules, APIs, search, dashboards, reporting, auditing &amp; interoperability. Today JAC CRUD is the live stable core; the extension strategies are how the data model itself becomes configurable. <b>That is what makes the DATA configurable, not just the screens.</b></div>
+          <div class="verline"><b>Version &amp; Upgrade Compatibility</b> — a package upgrade changes behavior AND stored data, promoted together: definition version · storage-schema version · package version · backward-compatibility · rollback feasibility · data transformation · search-index rebuild · analytics-model refresh</div>
+        </div>
+      </div>
+
+      <!-- DATA -->
+      <div class="band b-data">
+        <div class="lbl">Data &amp; Infrastructure</div>
+        <div class="body">
+          <div class="chips">
+            <span class="chip">Operational DB (relational)</span><span class="chip">Document / Blob Store</span>
+            <span class="chip">Cache / Session</span><span class="chip">Search Index</span>
+            <span class="chip">Analytics / Data Warehouse</span>
+          </div>
+          <div class="cross">Cross-cutting: <b>Tenant Isolation · Encryption · Backup/DR · Monitoring · Observability · Data Governance</b></div>
+        </div>
+      </div>
+
+      <!-- GOVERNANCE -->
+      <div class="band b-gov">
+        <div class="lbl">Platform Administration &amp; Governance</div>
+        <div class="body">
+          <div class="chips">
+            <span class="chip">Tenant Management</span><span class="chip">User &amp; Role Mgmt</span>
+            <span class="chip">Config Mgmt (export/import/version)</span><span class="chip">📦 Package &amp; App Mgmt (install/upgrade/marketplace)</span>
+            <span class="chip">Change Control (approval/audit)</span><span class="chip">Monitoring &amp; Health</span>
+            <span class="chip">Backup &amp; Recovery</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT RAIL -->
+    <div class="rail">
+      <div class="band b-pkg">
+        <div class="lbl">Application Layer <small>apps = installable packages of definitions</small></div>
+        <div class="body">
+          <div class="subhd">Clinical / Specialty packages</div>
+          <div class="pkgrow"><i class="dot d-build"></i><b>Family Practice</b> — reference package</div>
+          <div class="pkgrow"><i class="dot d-plan"></i>Cardiology</div>
+          <div class="pkgrow"><i class="dot d-plan"></i>Pediatrics · Behavioral Health</div>
+          <div class="pkgrow"><i class="dot d-plan"></i>Physical Therapy</div>
+          <div class="pkgrow"><i class="dot d-plan"></i>Urgent Care · Occ Med</div>
+          <div class="subhd">Non-EHR applications</div>
+          <div class="pkgrow"><i class="dot d-plan"></i>Call Center</div>
+          <div class="pkgrow"><i class="dot d-plan"></i>Referral Management</div>
+          <div class="pkgrow"><i class="dot d-plan"></i>Care Coordination · Pop Health</div>
+          <div class="pkgrow"><i class="dot d-build"></i>Revenue Cycle</div>
+          <div class="pkgrow"><i class="dot d-plan"></i>Prior Auth · Quality Reporting</div>
+        </div>
+      </div>
+
+      <!-- EXTENSIBILITY (first-class) -->
+      <div class="band b-ext">
+        <div class="lbl">⑥ Extensibility Model <small>extend the core without modifying it</small></div>
+        <div class="body">
+          <div class="tier"><b>PACKAGES</b> — full applications / specialties</div>
+          <div class="tier"><b>EXTENSIONS</b> — add to an existing package (extend, don't fork)</div>
+          <div class="tier"><b>PLUGINS</b> — drop-in components &amp; adapters</div>
+          <div class="note">Third parties contribute <b>AI agents · workflows · dashboards · business rules · UI components · integrations · specialty packages</b> — all as definitions, none touching core code.</div>
+        </div>
+      </div>
+
+      <div class="band b-mkt">
+        <div class="lbl">Marketplace &amp; Ecosystem <small>where the market is created</small></div>
+        <div class="body">
+          <div class="subhd m">Publish → Install (AppExchange model)</div>
+          <div class="pkgrow" style="border-color:#ecdca6;">🧴 Dermatology workflow</div>
+          <div class="pkgrow" style="border-color:#ecdca6;">🩺 Medicare AWV package</div>
+          <div class="pkgrow" style="border-color:#ecdca6;">💉 Diabetes management</div>
+          <div class="pkgrow" style="border-color:#ecdca6;">🤖 AI coding assistant</div>
+          <div class="note"><b>Customers install instead of commissioning custom development.</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VISION -->
+  <div class="band b-gov" style="margin-top:6px;">
+    <div class="lbl">The Vision</div>
+    <div class="body">
+      <div class="vision">
+        <div class="vitem"><b>Metadata is the platform</b>the repository is the OS</div>
+        <div class="vitem"><b>Context selects</b>which app you get</div>
+        <div class="vitem"><b>Runtime composes</b>it doesn't hardcode</div>
+        <div class="vitem"><b>Configure, don't code</b>definitions replace code</div>
+        <div class="vitem"><b>Open &amp; interoperable</b>FHIR / HL7 native</div>
+        <div class="vitem"><b>Extend &amp; publish</b>an ecosystem, not an app</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="outcome">
+    <div>🎯 <b>OUTCOME:</b></div>
+    <div>Any organization can <b>build, configure, and evolve</b> the exact healthcare application it needs — and a whole ecosystem can <b>extend, publish, and install</b> specialties, modules, and workflows. Prove it with one install: <b>"Family Practice onto a fresh tenant, zero code."</b> Every specialty after that is a package, not a project.</div>
+  </div>
+</div>
+</body>
+</html>
