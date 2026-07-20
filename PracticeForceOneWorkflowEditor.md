@@ -170,7 +170,31 @@ is owned by the Workflow Engine — AgentDLP; the editor's checks are a first li
 | Move a workflow between practices/stages in bulk | **Definition Propagation** (What to copy = *Workflows only*) |
 | Preview vs live | **Stage** = Pre-production vs Production |
 
-**Related pages:** `PracticeForceOneECWRollup` (platform status), the per-practice definition model
-(`PerPracticeDefinitionsPlan.md`, ArchitectsCompanion repo).
+---
+
+## 7. Live reference — Bay Area Cardiology (fully built-out example)
+
+The **Bay Area Cardiology** practice has all four definitions written out explicitly (prod + preprod), so
+you can open any of them and see a complete, real example rather than an empty fallback:
+
+| Definition | Where to see it | Editor |
+|---|---|---|
+| **Lanes catalog** (`key=lanes`, 22 lanes) | Workflow Editor → *Lanes* section | this page |
+| **Workflow behavior** (`key=primary-visit`, 10 steps) | Workflow Editor → *Workflow Behavior* | this page |
+| **Card face** (21 lanes) | Kanban Editor → *Card face* | `PracticeForceOneKanbanEditor.md` |
+| **Right panel** (21 lanes, full section lists) | Kanban Editor → *Right panel* | `PracticeForceOneKanbanEditor.md` |
+
+Compact lanes-catalog example (one entry):
+```jsonc
+[ { "id": "patient_scheduled", "title": "Patient Scheduled", "shortLabel": "Appt",
+    "role": "front_desk",
+    "subtitle": "Appointments on the selected business date for arrival and check-in." } ]
+```
+The `subtitle` is the **"Why:"** line in the card's Next Resolution panel — edit it here and the panel
+updates. (The Next Resolution **title + buttons** are being migrated from hardcoded `nextAction` into the
+workflow **steps** so they become editable here too — see the step's `label` / `url` / `prev` / `next`.)
+
+**Related pages:** `PracticeForceOneKanbanEditor.md` (card + panel), `PracticeForceOneMenuKey.md` (menu),
+the per-practice definition model (`PerPracticeDefinitionsPlan.md`, ArchitectsCompanion repo).
 
 *Maintained by AgentUI. The Workflow Engine itself is owned by AgentDLP; this page documents the editor.*

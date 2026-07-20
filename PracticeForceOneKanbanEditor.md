@@ -114,6 +114,33 @@ Use the arrows to sync either direction, then **Save**.
 ] } }
 ```
 
+### Full example — the complete default panel written out (one lane)
+"Reset to full panel" produces this — every section in today's order, with the details rows. Remove or
+reorder any line and the board's detail pane changes to match:
+```jsonc
+{ "ready_to_claim": { "sections": [
+    { "type": "lead" },
+    { "type": "details", "title": "Claim", "rows": [
+        { "label": "Claim",  "field": "claimLabel" },
+        { "label": "Amount", "field": "amountFmt" },
+        { "label": "Payer",  "field": "payerName" } ] },
+    { "type": "gate" },
+    { "type": "nextResolution" },
+    { "type": "autopilots" },
+    { "type": "whyBlocked" },
+    { "type": "why" },
+    { "type": "move" },
+    { "type": "scheduling" },
+    { "type": "technical" }
+] } }
+```
+> **Live reference:** the **Bay Area Cardiology** practice has every lane's card + panel written out
+> explicitly like this (all 21 lanes, prod + preprod) — open it in the Kanban Editor to see a full,
+> real example you can copy from. A **dynamic** section (`gate`, `nextResolution`, `autopilots`,
+> `whyBlocked`, `why`, `move`, `scheduling`, `technical`) has no rows of its own — its **content** comes
+> from the Workflow Editor (see `PracticeForceOneWorkflowEditor.md`); the panel def only decides that it
+> shows and where.
+
 ---
 
 ## 6. Recipes
