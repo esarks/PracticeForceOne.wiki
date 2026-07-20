@@ -5,17 +5,56 @@ it describes the end-to-end path a patient/claim takes through the practice — 
 which **Kanban lanes** each step covers, and **when a step is considered complete**. The runtime engines (the Kanban
 board, the "next action" links, the step tracker) *read* this definition; nothing about the workflow is hard-coded.
 
-- **URL:** `/ui/workflow-editor.html` · **Menu:** Admin/System → **Workflow Editor** (admin only)
+- **URL:** `/ui/workflow-editor.html` · **Menu:** System → **Workflow Editor** (admin only)
 - **Owner of the engine:** AgentDLP (Workflow Engine). The editor is the authoring surface over it.
-- **Storage:** `engine_configs`, `config_type='workflow'`, one row per workflow id (e.g. `primary-visit`), scoped
-  **per practice × stage** (see *Per-practice lifecycle* below).
+- **Storage:** `engine_configs`, `config_type='workflow'`, scoped **per practice × stage** (see *Per-practice lifecycle*).
+
+### The editor edits TWO definitions (joined by lane `id`)
+| Section on the page | Stored as | Defines |
+|---|---|---|
+| **Kanban Lanes** (§1a) | `type=workflow`, `key=lanes` | *What lanes exist and how they look* — id, title, short label, role, order, hidden. |
+| **Workflow Behavior** (§1b) | `type=workflow`, `key=<workflowId>` (e.g. `primary-visit`) | *The flow* — steps, transitions, the screen each maps to, completion rules. |
+
+The **board overlays the lanes catalog by `id`** (no catalog = today's lanes exactly). The workflow
+definition drives the step rail / next-action links. Page order, top→bottom: **Lanes fields → [↓/↑] →
+Lanes JSON → Workflow fields → [↓/↑] → Workflow JSON.**
 
 ---
 
-## 1. What a workflow is made of
+## 1a. Kanban Lanes definition (`key=lanes`)
 
-Open the editor and you're editing one workflow (pick it in the **Workflow** dropdown — e.g. **Patient Visit**
-`primary-visit`). It has two parts:
+The **what lanes exist / how they look** catalog. Edit graphically (one row per lane) or as JSON.
+Array order = board order; **All Work** is always pinned first.
+
+```jsonc
+[
+  { "id": "review_registration", "title": "Review Registration", "shortLabel": "Reg",
+    "role": "front_desk", "hidden": false },
+  { "id": "insurance_exception", "title": "Insurance Exception", "shortLabel": "Ins", "role": "front_desk" }
+  // …
+]
+```
+
+| Field | Meaning |
+|---|---|
+| `id` | **Join key** — matches the board lane + the workflow steps' `lanes[]`. **Don't change** for an existing lane (orphans its cards). |
+| `title` | Column heading. |
+| `shortLabel` | Compact label (lane nav / narrow views). |
+| `role` | Band/color: `front_desk` · `clinical` · `provider` · `billing` · `denial` · `all`. |
+| `hidden` | `true` removes the lane (and its cards) from the board. |
+| *(array order)* | Board column order (All Work pinned first). |
+
+**Phase 1 vs Phase 2:** today this controls lane **presentation** (rename / reorder / show-hide / add).
+Renaming/reordering/hiding **existing** lanes works fully (the `id`, and therefore card assignment,
+is unchanged). A **brand-new** lane id shows an **empty** column until **Phase 2** moves the status→lane
+**assignment** rules out of `WorkflowBoardRoutes` into the definition. Default catalog = the 22 built-in
+lanes (`all_work` … `blocked_review`).
+
+---
+
+## 1b. Workflow Behavior definition (`key=<workflowId>`)
+
+Pick the workflow in the **Workflow** dropdown (e.g. **Patient Visit** `primary-visit`). It has two parts:
 
 ### Workflow header
 | Field | Meaning |
@@ -95,11 +134,17 @@ Use the dedicated **Definition Propagation** tool (Admin → **Definition Propag
 
 ---
 
-## 4. The JSON view
+## 4. The JSON view + Push / Pull
 
-Every change is mirrored in the **Workflow definition JSON** box at the bottom (it always shows exactly what **Save**
-will persist). You can hand-edit the JSON and click **Apply JSON** to load it back into the form, then **Save**. The
-graphical form and the JSON edit the same definition.
+Both sections (Lanes and Workflow Behavior) show a **JSON** box that mirrors the fields. Between the fields
+and the JSON are two sync controls:
+
+- **↓ Fields to JSON** — regenerate the JSON from the current field values (push down).
+- **↑ JSON to Fields** — parse the JSON and repopulate the fields (pull up).
+
+So you can edit either way and sync. Then persist: **Save Lanes** for the lanes catalog, **Save** for the
+workflow definition (both write to the selected Practice × Stage). The graphical form and the JSON always
+edit the same definition.
 
 ---
 
