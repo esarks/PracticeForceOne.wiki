@@ -32,14 +32,14 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 | ECW-DOC-3 | Review Documents work queue | 🟡 Done |
 | ECW-DOC-4 | document-to-order association + metadata templates | ⬜ Not started |
 | ECW-DOC-5 | document power-tools | ⬜ Not started |
-| ECW-DOC-6 | Fax Inbox lifecycle | ⬜ Not started |
-| ECW-DOC-7 | fax OUTBOUND lifecycle | ⬜ Not started |
-| ECW-DOC-8 | fax compliance + failure notification | ⬜ Not started |
-| ECW-DOC-9 | digital fax ROUTING RULES + doc portal publish | ⬜ Not started |
+| ECW-DOC-6 | Fax Inbox lifecycle | 🟡 Backend pre-staged — FaxRoutes /api/fax-documents (inbound triage, soft-delete) |
+| ECW-DOC-7 | fax OUTBOUND lifecycle | 🟡 Backend pre-staged — FaxRoutes outbound queue + retry |
+| ECW-DOC-8 | fax compliance + failure notification | 🟡 Backend pre-staged — FaxRoutes failure-reason + staff-inbox messages |
+| ECW-DOC-9 | digital fax ROUTING RULES + doc portal publish | 🟡 Backend pre-staged — FaxRoutes routing_rule + portal_publish flag |
 | ECW-DOC-10 | per-category document EXPIRATION policy | ⬜ Not started |
-| ECW-LT-1 | Letter Templates console | ⬜ Not started |
-| ECW-LT-2 | letter EXECUTION surfaces | ⬜ Not started |
-| ECW-LT-3 | letter lifecycle | ⬜ Not started |
+| ECW-LT-1 | Letter Templates console | 🟡 Backend pre-staged — /api/letter-templates CRUD (pending deploy) |
+| ECW-LT-2 | letter EXECUTION surfaces | 🟡 Backend pre-staged — /api/patient-letters + /api/letter-dunning-series (pending deploy) |
+| ECW-LT-3 | letter lifecycle | 🟡 Backend pre-staged — /assign + /finalize + /log lifecycle (pending deploy) |
 | ECW-DOC-11 | CONSULT NOTES generator | ⬜ Not started |
 
 **Rollup: 0 live · 3 working screen · 0 deferred · 11 not started (of 14).**
