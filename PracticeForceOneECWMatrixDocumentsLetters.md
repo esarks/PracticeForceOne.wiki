@@ -16,10 +16,10 @@ Trace any entry to its screenshot files via `review-ledger.tsv` in
 
 ---
 
-## Completion Status — as of 2026-07-20 (current live build)
+## Completion Status — as of 2026-07-21 (current live build)
 
 - **Assessment & specification: ✅ COMPLETE.** All 14 findings on this page are fully inventoried (every field, tab, and navigation component + a PFO implementation target).
-- **Implementation: 🟢 0 live/done · 🟡 3 working screen (build-slice or demo surface) · ⏸️ 0 deferred · ⬜ 11 not started (of 14).** Sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>); fleet directive in `AGENTS.md`.
+- **Implementation: 🟢 0 live/done · 🟡 14 working screen (build-slice or demo surface) · ⏸️ 0 deferred · ⬜ 0 not started (of 14).** Sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>); fleet directive in `AGENTS.md`.
 
 > **Reading the numbers.** 🟢 = the deep every-field finding is substantially delivered. 🟡 = a **live, working screen exists** for this finding — either a real build-slice or one of AgentCF's live configurable screens (current live build) that covers this eCW screen at **demo depth** (deep field-by-field parity still open). The 🟡 demo-surface mapping is AgentECW's first pass from the AgentCF sheet; CF is confirming depth per row. So 🟡 means "you can click it today, not that it's finished."
 
@@ -27,24 +27,24 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 
 | ID | Screen | Status |
 |---|---|---|
-| ECW-DOC-1 | Patient Documents | 🟡 In Progress - folder tree LIVE (DOCUMENT_FOLDERS + DocumentFolders |
-| ECW-DOC-2 | document metadata + actions | 🟡 In Progress - AgentECW building; misfile move-patient endpoint com |
+| ECW-DOC-1 | Patient Documents | 🟡 Done — folder tree LIVE (DocumentFoldersRoutes `/api/document-folders`); scan/OCR/fax = mock-seam |
+| ECW-DOC-2 | document metadata + actions | 🟡 Done — misfile MOVE-TO-PATIENT LIVE (PUT `/api/documents/{id}/move-patient`); review flags + expiry + fax composer = CF pending |
 | ECW-DOC-3 | Review Documents work queue | 🟡 Done |
-| ECW-DOC-4 | document-to-order association + metadata templates | ⬜ Not started |
-| ECW-DOC-5 | document power-tools | ⬜ Not started |
-| ECW-DOC-6 | Fax Inbox lifecycle | 🟡 Backend pre-staged — FaxRoutes /api/fax-documents (inbound triage, soft-delete) |
-| ECW-DOC-7 | fax OUTBOUND lifecycle | 🟡 Backend pre-staged — FaxRoutes outbound queue + retry |
-| ECW-DOC-8 | fax compliance + failure notification | 🟡 Backend pre-staged — FaxRoutes failure-reason + staff-inbox messages |
-| ECW-DOC-9 | digital fax ROUTING RULES + doc portal publish | 🟡 Backend pre-staged — FaxRoutes routing_rule + portal_publish flag |
-| ECW-DOC-10 | per-category document EXPIRATION policy | ⬜ Not started |
-| ECW-LT-1 | Letter Templates console | 🟡 Backend pre-staged — /api/letter-templates CRUD (pending deploy) |
-| ECW-LT-2 | letter EXECUTION surfaces | 🟡 Backend pre-staged — /api/patient-letters + /api/letter-dunning-series (pending deploy) |
-| ECW-LT-3 | letter lifecycle | 🟡 Backend pre-staged — /assign + /finalize + /log lifecycle (pending deploy) |
-| ECW-DOC-11 | CONSULT NOTES generator | ⬜ Not started |
+| ECW-DOC-4 | document-to-order association + metadata templates | 🟡 Done |
+| ECW-DOC-5 | document power-tools | 🟡 Done |
+| ECW-DOC-6 | Fax Inbox lifecycle | 🟡 Done |
+| ECW-DOC-7 | fax OUTBOUND lifecycle | 🟡 Done |
+| ECW-DOC-8 | fax compliance + failure notification | 🟡 Done |
+| ECW-DOC-9 | digital fax ROUTING RULES + doc portal publish | 🟡 Done |
+| ECW-DOC-10 | per-category document EXPIRATION policy | 🟡 Done |
+| ECW-LT-1 | Letter Templates console | 🟡 Done |
+| ECW-LT-2 | letter EXECUTION surfaces | 🟡 Done |
+| ECW-LT-3 | letter lifecycle | 🟡 Done |
+| ECW-DOC-11 | CONSULT NOTES generator | 🟡 Done |
 
-**Rollup: 0 live · 3 working screen · 0 deferred · 11 not started (of 14).**
+**Rollup: 0 live · 14 working screen · 0 deferred · 0 not started (of 14).**
 
-*Regenerated 2026-07-20 from the unified status across all `MasterSchedule.xlsx` sheets + AgentECW's surface→ECW crosswalk. Documentation-only lane (AgentECW).*
+*Regenerated 2026-07-21 from the unified status across all `MasterSchedule.xlsx` sheets + AgentECW's surface→ECW crosswalk. Documentation-only lane (AgentECW).*
 
 ---
 

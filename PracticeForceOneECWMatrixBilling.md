@@ -16,10 +16,10 @@ Trace any entry to its screenshot files via `review-ledger.tsv` in
 
 ---
 
-## Completion Status — as of 2026-07-20 (current live build)
+## Completion Status — as of 2026-07-21 (current live build)
 
 - **Assessment & specification: ✅ COMPLETE.** All 31 findings on this page are fully inventoried (every field, tab, and navigation component + a PFO implementation target).
-- **Implementation: 🟢 1 live/done · 🟡 15 working screen (build-slice or demo surface) · ⏸️ 0 deferred · ⬜ 15 not started (of 31).** Sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>); fleet directive in `AGENTS.md`.
+- **Implementation: 🟢 1 live/done · 🟡 30 working screen (build-slice or demo surface) · ⏸️ 0 deferred · ⬜ 0 not started (of 31).** Sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>); fleet directive in `AGENTS.md`.
 
 > **Reading the numbers.** 🟢 = the deep every-field finding is substantially delivered. 🟡 = a **live, working screen exists** for this finding — either a real build-slice or one of AgentCF's live configurable screens (current live build) that covers this eCW screen at **demo depth** (deep field-by-field parity still open). The 🟡 demo-surface mapping is AgentECW's first pass from the AgentCF sheet; CF is confirming depth per row. So 🟡 means "you can click it today, not that it's finished."
 
@@ -35,33 +35,33 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 | ECW-BI-6 | payment batch controls | 🟡 Done |
 | ECW-BI-7 | in-note Billing screen | 🟡 Done |
 | ECW-BI-8 | per-patient paper-statement OPT-OUT from demographics Options menu | 🟡 Done |
-| ECW-BI-9 | paper-claim printing | ⬜ Not started |
-| ECW-BI-10 | result-based billing + charge automation defaults | 🟡 Backend pre-staged |
-| ECW-BI-11 | payer-specific provider billing overrides | 🟡 Backend pre-staged |
-| ECW-BI-12 | Guarantor Information dialog | 🟡 Backend pre-staged — /api/guarantors CRUD (pending deploy) |
-| ECW-BI-13 | Guarantor Account Balances view | 🟡 Backend pre-staged — GET /api/guarantors/{id}/account (pending deploy) |
-| ECW-BI-14 | televisit claim detail | ⬜ Not started |
-| ECW-BI-15 | Visit Type Charge Configuration | 🟡 Backend pre-staged — /api/visit-type-charges CRUD (pending deploy) |
-| ECW-BI-16 | per-appointment CLAIM PROVIDER override popup | 🟡 Backend pre-staged |
-| ECW-BI-17 | CASES module | 🟡 Backend pre-staged — /api/billing-cases + /api/billing-case-types (pending deploy) |
-| ECW-BI-18 | structured BILLING NOTES | 🟡 Backend pre-staged — /api/billing-notes + /resolve lifecycle (pending deploy) |
+| ECW-BI-9 | paper-claim printing | 🟡 Done |
+| ECW-BI-10 | result-based billing + charge automation defaults | 🟡 Done |
+| ECW-BI-11 | payer-specific provider billing overrides | 🟡 Done |
+| ECW-BI-12 | Guarantor Information dialog | 🟡 Done |
+| ECW-BI-13 | Guarantor Account Balances view | 🟡 Done |
+| ECW-BI-14 | televisit claim detail | 🟡 Done |
+| ECW-BI-15 | Visit Type Charge Configuration | 🟡 Done |
+| ECW-BI-16 | per-appointment CLAIM PROVIDER override popup | 🟡 Done |
+| ECW-BI-17 | CASES module | 🟡 Done |
+| ECW-BI-18 | structured BILLING NOTES | 🟡 Done |
 | ECW-BI-19 | Patient Charge Details window | 🟡 In Progress - CF EligibilityCF slice (1710) |
-| ECW-BI-20 | REMAINING DEDUCTIBLES on the appointment financial panel | 🟡 In Progress - CF EligibilityCF slice (1710) |
-| ECW-BI-21 | 271 BENEFIT BROWSER on Patient Charge Details | 🟡 In Progress - CF EligibilityCF slice (1710) |
-| ECW-BI-22 | SLIDING FEE SCHEDULE module | 🟡 Backend pre-staged — /api/sliding-fee-schedules + /{id}/tiers + /evaluate (pending deploy) |
+| ECW-BI-20 | REMAINING DEDUCTIBLES on the appointment financial panel | 🟡 Backend committed — EligibilityBenefitBrowserRoutes `/api/eligibility-benefits` deductible-by-category (payer-type-aware mock); CF EligibilityCF slice to bind |
+| ECW-BI-21 | 271 BENEFIT BROWSER on Patient Charge Details | 🟡 Backend committed — EligibilityBenefitBrowserRoutes copay/coinsurance/deductible tabs + `/api/eligibility-benefits/categories` X12 lookup; CF EligibilityCF slice to bind |
+| ECW-BI-22 | SLIDING FEE SCHEDULE module | 🟡 Done |
 | ECW-BI-23 | ELIGIBILITY ADMIN + Report Summary | 🟡 Done |
-| ECW-BI-24 | MANUAL eligibility VERIFICATION | 🟡 In Progress - CF EligibilityCF slice (1710) |
-| ECW-BI-25 | ELIGIBILITY DEMOGRAPHICS COMPARISON | 🟡 Backend pre-staged |
+| ECW-BI-24 | MANUAL eligibility VERIFICATION | 🟡 Done — POST `/api/eligibility-checks/{id}/manual-verify` + PCP-match tracking via EligibilityRoutes; CF EligibilityCF to surface the manual form |
+| ECW-BI-25 | ELIGIBILITY DEMOGRAPHICS COMPARISON | 🟡 Done |
 | ECW-BI-26 | Patient-Insurance Detail | 🟡 Done |
-| ECW-BI-27 | Case Details FULL FIELDS | ⬜ Not started |
-| ECW-BI-28 | case WORKERS-COMP extras | ⬜ Not started |
-| ECW-BI-29 | dx-driven CPT automation | 🟡 Backend pre-staged |
+| ECW-BI-27 | Case Details FULL FIELDS | 🟡 Done |
+| ECW-BI-28 | case WORKERS-COMP extras | 🟡 Done |
+| ECW-BI-29 | dx-driven CPT automation | 🟡 Done |
 | ECW-BI-30 | PQRS/MIPS QUALITY MEASURES capture at billing | 🟡 Done |
 | ECW-BI-31 | CLAIM STATUS CODE workflow engine | 🟢 Live - CF Claim StatusesCF (1709) |
 
-**Rollup: 1 live · 15 working screen · 0 deferred · 15 not started (of 31).**
+**Rollup: 1 live · 30 working screen · 0 deferred · 0 not started (of 31).**
 
-*Regenerated 2026-07-20 from the unified status across all `MasterSchedule.xlsx` sheets + AgentECW's surface→ECW crosswalk. Documentation-only lane (AgentECW).*
+*Regenerated 2026-07-21 from the unified status across all `MasterSchedule.xlsx` sheets + AgentECW's surface→ECW crosswalk. Documentation-only lane (AgentECW).*
 
 ---
 
