@@ -40,10 +40,10 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 | ECW-CL-11 | dx search = IMO clinical terminology | 🟡 Done |
 | ECW-CL-12 | Immunizations | 🟢 Live - ImmunizationsCF full admin record (CVX/dose/lot/route/site/ |
 | ECW-CL-13 | note LOCK | 🟡 Done |
-| ECW-CL-14 | Telephone Encounter | ⬜ Not started |
+| ECW-CL-14 | Telephone Encounter | 🟡 Backend pre-staged — /api/telephone-encounters CRUD + /address + /complete + /log + /addendum (pending deploy) |
 | ECW-CL-15 | Smart Forms | 🟡 Done |
 | ECW-CL-16 | after-visit summary | 🟡 Done |
-| ECW-CL-17 | Telephone/Web Encounters QUEUE | ⬜ Not started |
+| ECW-CL-17 | Telephone/Web Encounters QUEUE | 🟡 Backend pre-staged — GET /api/telephone-encounters/queue with status/assignedTo/highPriority filters (pending deploy) |
 | ECW-CL-18 | ROS | 🟡 Done |
 | ECW-CL-19 | Family History | 🟡 Done |
 | ECW-CL-20 | Drug Interaction review | ⬜ Not started |
