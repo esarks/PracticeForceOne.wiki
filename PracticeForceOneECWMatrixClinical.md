@@ -69,16 +69,16 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 | ECW-CL-40 | GROWTH CHARTS window | ⬜ Not started |
 | ECW-CL-41 | PAST RESULTS into the note | 🟡 Done |
 | ECW-CL-42 | VISION EXAMINATION module | 🟡 Done |
-| ECW-CL-43 | KEYWORDS library | ⬜ Not started |
+| ECW-CL-43 | KEYWORDS library | 🟡 Backend pre-staged |
 | ECW-CL-44 | EXAMINATION engine | 🟡 Done |
 | ECW-CL-45 | MUSCULOSKELETAL exam tooling | ⬜ Not started |
 | ECW-CL-46 | DISEASE-ACTIVITY CALCULATORS on the homunculus exam | 🟡 Done |
 | ECW-CL-47 | exam-to-BILLING wiring + AUDIOLOGY module | ⬜ Not started |
 | ECW-CL-48 | TREATMENT | 🟡 Done |
 | ECW-CL-49 | DRUG INTERACTION browser | 🟡 Backend pre-staged — POST /api/drug-interactions/override + GET /api/drug-interactions/overrides (pending deploy) |
-| ECW-CL-50 | OUTGOING REFERRAL field map | ⬜ Not started |
-| ECW-CL-51 | ORDER-DETAILS ICD-ORDER MAPPING | ⬜ Not started |
-| ECW-CL-52 | AOE | ⬜ Not started |
+| ECW-CL-50 | OUTGOING REFERRAL field map | 🟡 Backend pre-staged |
+| ECW-CL-51 | ORDER-DETAILS ICD-ORDER MAPPING | 🟡 Backend pre-staged |
+| ECW-CL-52 | AOE | 🟡 Backend pre-staged |
 | ECW-CL-53 | PROCEDURES documentation engine | 🟡 Done |
 | ECW-CL-54 | IMMUNIZATION SCHEDULES + registry export | 🟡 Done |
 | ECW-CL-55 | VACCINE INVENTORY + immunization catalog admin | 🟡 Done |
