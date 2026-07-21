@@ -109,8 +109,8 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 | ECW-CL-80 | histories wizard chain + allergy safety banner | ⬜ Not started |
 | ECW-CL-81 | PROBLEM LIST window | 🟡 Done |
 | ECW-CL-82 | ADVANCED ICD-10 SEARCH | ⬜ Not started |
-| ECW-CL-83 | CONFIGURE MACROS / SMART NOTES console | ⬜ Not started |
-| ECW-CL-84 | SMART NOTES | ⬜ Not started |
+| ECW-CL-83 | CONFIGURE MACROS / SMART NOTES console | 🟡 Backend pre-staged — /api/note-macros CRUD + POST /expand (shortcut→content+prompts, pending deploy) |
+| ECW-CL-84 | SMART NOTES | 🟡 Backend pre-staged — /api/note-macros/{id}/prompts CRUD (yes_no/pick_list/education tokens + choices JSON, pending deploy) |
 | ECW-CL-85 | v12 STRUCTURED TEMPLATES on HPI items | 🟡 Done |
 
 **Rollup: 3 live · 51 working screen · 0 deferred · 31 not started (of 85).**
