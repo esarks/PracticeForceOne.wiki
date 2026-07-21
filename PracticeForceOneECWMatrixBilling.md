@@ -36,7 +36,7 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 | ECW-BI-7 | in-note Billing screen | 🟡 Done |
 | ECW-BI-8 | per-patient paper-statement OPT-OUT from demographics Options menu | 🟡 Done |
 | ECW-BI-9 | paper-claim printing | ⬜ Not started |
-| ECW-BI-10 | result-based billing + charge automation defaults | ⬜ Not started |
+| ECW-BI-10 | result-based billing + charge automation defaults | 🟡 Backend pre-staged |
 | ECW-BI-11 | payer-specific provider billing overrides | ⬜ Not started |
 | ECW-BI-12 | Guarantor Information dialog | 🟡 Backend pre-staged — /api/guarantors CRUD (pending deploy) |
 | ECW-BI-13 | Guarantor Account Balances view | 🟡 Backend pre-staged — GET /api/guarantors/{id}/account (pending deploy) |
@@ -51,11 +51,11 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 | ECW-BI-22 | SLIDING FEE SCHEDULE module | 🟡 Backend pre-staged — /api/sliding-fee-schedules + /{id}/tiers + /evaluate (pending deploy) |
 | ECW-BI-23 | ELIGIBILITY ADMIN + Report Summary | 🟡 Done |
 | ECW-BI-24 | MANUAL eligibility VERIFICATION | 🟡 In Progress - CF EligibilityCF slice (1710) |
-| ECW-BI-25 | ELIGIBILITY DEMOGRAPHICS COMPARISON | ⬜ Not started |
+| ECW-BI-25 | ELIGIBILITY DEMOGRAPHICS COMPARISON | 🟡 Backend pre-staged |
 | ECW-BI-26 | Patient-Insurance Detail | 🟡 Done |
 | ECW-BI-27 | Case Details FULL FIELDS | ⬜ Not started |
 | ECW-BI-28 | case WORKERS-COMP extras | ⬜ Not started |
-| ECW-BI-29 | dx-driven CPT automation | ⬜ Not started |
+| ECW-BI-29 | dx-driven CPT automation | 🟡 Backend pre-staged |
 | ECW-BI-30 | PQRS/MIPS QUALITY MEASURES capture at billing | 🟡 Done |
 | ECW-BI-31 | CLAIM STATUS CODE workflow engine | 🟢 Live - CF Claim StatusesCF (1709) |
 
