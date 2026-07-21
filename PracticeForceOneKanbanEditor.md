@@ -53,25 +53,112 @@ Each section row: a **checkbox** (show/hide), the section name, **↑ ↓** (reo
 **+ Add section** (with the type dropdown) adds one; **Reset to full panel** restores the full default set.
 
 ### Section types
-| Section | Editable? | What it is |
+| Section type | Editable? | What it is |
 |---|---|---|
-| **Lead — patient, chips, Next Resolution** | dynamic | Lane label, patient name/subtitle, priority/AI/blocker chips, and the primary action. |
-| **Details (custom rows)** | ✅ rows | A titled block of `label + field` rows you define. |
-| **Custom section (rows)** | ✅ rows | Another titled rows block (add as many as you like). |
-| **Review Gate** | dynamic | The lane's sign-off checklist / "Advance blocked" gate. |
-| **Next Resolution panel** | dynamic | The full next-action panel (bound to the workflow step). |
-| **Autopilot one-taps** | dynamic | Pre-check-in / check-in / post-visit one-tap actions. |
-| **Why blocked** | dynamic | Blocker root-cause panel. |
-| **Why it's here** | dynamic | The reasons list. |
-| **Move / advance controls** | dynamic | Advance / revert buttons. |
-| **Scheduling** | dynamic | Appointment info + "Schedule appointment". |
-| **Technical details** | dynamic | Collapsed patient/technical fields. |
+| `lead` | ✅ controls | Lane label badge, patient name, priority/AI/blocker chips, primary action button. |
+| `details` | ✅ rows | A titled block of `label + field` rows you define. |
+| `custom` | ✅ rows | Another titled rows block (add as many as you like). |
+| `gate` | dynamic | The lane's sign-off checklist / "Advance blocked" gate. |
+| `nextResolution` | ✅ controls | The full next-action panel (title, subtitle, action buttons). |
+| `autopilots` | dynamic | Pre-check-in / check-in / post-visit one-tap actions. |
+| `whyBlocked` | dynamic | Blocker root-cause panel. |
+| `why` | dynamic | The reasons list. |
+| `move` | dynamic | Advance / revert buttons. |
+| `scheduling` | ✅ controls | Appointment data rows + navigate button(s). |
+| `technical` | dynamic | Collapsed patient/technical fields. |
 
-- **Editable (rows)** sections — you add `label + field` rows (e.g. Details → Provider / Reason / Room).
-- **Dynamic** sections — no fields to edit; they render live from the card / workflow / gate. You just
-  choose **whether** to include them and **where** in the order.
+- **Editable (rows)** sections — add `label + field` rows (e.g. Details → Provider / Reason / Room).
+- **Editable (controls)** sections — can carry a `controls[]` array that defines each individual UI element
+  (labels, chips, buttons, text inputs, data rows) — see §3a below.
+- **Dynamic** sections — fixed rendering from the card / workflow / gate. Choose **whether** they show and **where**.
 
 **No sections configured for a lane → the board renders today's exact default panel.**
+
+---
+
+### 3a. Control-level definitions — `controls[]` within a section
+
+Sections that accept a `controls[]` array let you define the exact UI elements inside them.
+If a section has no `controls`, it falls back to the hardcoded renderer. When `controls` is present,
+the `renderControls` engine drives rendering entirely from the definition — no code, no deploy.
+
+**Control kinds**
+
+| `kind` | What it renders | Key fields |
+|---|---|---|
+| `lane-badge` | Colored lane label chip in the header | `field` (field path on card) |
+| `h3` | Section heading `<h3>` | `field` or `text` (literal) |
+| `subtitle` | Secondary `<p>` line | `field` or `text` |
+| `chip-row` | A horizontal row of chips | `items[]` (see chip item kinds below) |
+| `label` | Inline styled span | `field` or `text`; optional `class` |
+| `strong` | Bold inline text | `field` or `text` |
+| `reason` | Italic reason/subtitle line | `field` or `text` |
+| `action-button` | Primary action button | `action`: `advance` (next step) or `room` (save room number) |
+| `text-input` | Room number / free-text input | `id`, `placeholder` |
+| `data-row` | Label + value row | `label`, `field` |
+| `navigate-button` | Link/button to another screen | `label`, `href`, optional `class` |
+
+**Chip item kinds** (inside `chip-row.items[]`)
+
+| `kind` | What it renders |
+|---|---|
+| `chip` | Always-visible chip — `label` (literal) or `field` (card field path) |
+| `chip-if` | Conditional chip — shown only if `field` is truthy |
+| `chip-blockers` | Expands into one chip per blocker code on the card |
+
+**Field path syntax** — `field` values are dot-notation paths on the card object
+(`nextAction.label`, `providerName`) or array index (`reasons[0]`). A missing or empty value
+suppresses the control silently.
+
+**Example — `nextResolution` section with full controls:**
+
+```jsonc
+{
+  "type": "nextResolution",
+  "controls": [
+    { "kind": "lane-badge",    "field": "lane" },
+    { "kind": "h3",            "field": "nextAction.label" },
+    { "kind": "subtitle",      "field": "subtitle" },
+    { "kind": "chip-row", "items": [
+        { "kind": "chip",          "label": "Priority",  "field": "priority" },
+        { "kind": "chip-if",       "field": "aiFlag" },
+        { "kind": "chip-blockers" }
+    ]},
+    { "kind": "label",         "text": "Next Resolution" },
+    { "kind": "reason",        "field": "reasons[0]" },
+    { "kind": "action-button", "action": "advance" }
+  ]
+}
+```
+
+**Example — `scheduling` section with data rows and a navigate button:**
+
+```jsonc
+{
+  "type": "scheduling",
+  "controls": [
+    { "kind": "data-row",       "label": "Next appt",  "field": "apptWhen" },
+    { "kind": "data-row",       "label": "Provider",   "field": "providerName" },
+    { "kind": "navigate-button","label": "Schedule",   "href": "/ui/cf.html?formType=appointments_cf&patientId={patientId}" }
+  ]
+}
+```
+
+**Example — `lead` section with room-number capture (used in the Rooming lane):**
+
+```jsonc
+{
+  "type": "lead",
+  "controls": [
+    { "kind": "lane-badge",    "field": "lane" },
+    { "kind": "h3",            "field": "patientName" },
+    { "kind": "chip-row", "items": [{ "kind": "chip-if", "field": "priority" }] },
+    { "kind": "label",         "text": "Room" },
+    { "kind": "text-input",    "id": "kanbanRoomNumberEdit", "placeholder": "Room #" },
+    { "kind": "action-button", "action": "room" }
+  ]
+}
+```
 
 ---
 
@@ -104,13 +191,33 @@ Use the arrows to sync either direction, then **Save**.
 { "ready_to_encounter": { "subtitleFields": ["apptWhen","providerName","visitReason"],
                           "separator": " | ", "extraFields": [{ "label":"Room", "field":"room" }] } }
 
-// kanban_panel (key=default) — section-based
+// kanban_panel (key=default) — section-based, minimal (dynamic sections, no controls)
 { "review_registration": { "sections": [
     { "type": "lead" },
     { "type": "details", "title": "Patient", "rows": [{ "label":"Patient", "field":"patientName" }] },
     { "type": "gate" },
     { "type": "nextResolution" },
     { "type": "scheduling" }
+] } }
+
+// kanban_panel — section with controls[] (fully definition-driven rendering)
+{ "patient_arrived": { "sections": [
+    { "type": "lead", "controls": [
+        { "kind": "lane-badge", "field": "lane" },
+        { "kind": "h3",         "field": "patientName" },
+        { "kind": "chip-row", "items": [
+            { "kind": "chip-if",       "field": "priority" },
+            { "kind": "chip-blockers" }
+        ]},
+        { "kind": "label",       "text": "Room" },
+        { "kind": "text-input",  "id": "kanbanRoomNumberEdit", "placeholder": "Room #" },
+        { "kind": "action-button", "action": "room" }
+    ]},
+    { "type": "nextResolution", "controls": [
+        { "kind": "h3",          "field": "nextAction.label" },
+        { "kind": "reason",      "field": "reasons[0]" },
+        { "kind": "action-button", "action": "advance" }
+    ]}
 ] } }
 ```
 
