@@ -34,12 +34,12 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 | ECW-AN-2 | MAQ/quality-measure dashboard | 🟡 Done |
 | ECW-AU-1 | AUTOSEND Progress Notes | ⬜ Not started |
 | ECW-AI-1 | embedded AI assistants surfaced in the chart chrome | ⬜ Not started |
-| ECW-OPS-1 | PM Scheduled Tasks Status report | ⬜ Not started |
+| ECW-OPS-1 | PM Scheduled Tasks Status report | 🟡 Backend pre-staged — /api/pm-task-status + /summary (pending deploy) |
 | ECW-AN-3 | Referral By Provider report | ⬜ Not started |
 | ECW-OUT-1 | PATIENT RECALL registry | 🟢 Live (first slice) - 1796 |
 | ECW-OUT-2 | WELL-CHILD VISIT tracker on the Hub Appointments card | ⬜ Not started |
 | ECW-AI-2 | healow INSIGHTS panel on the Patient Hub | ⬜ Not started |
-| ECW-OPS-2 | PROVIDER PRODUCTIVITY REPORT | ⬜ Not started |
+| ECW-OPS-2 | PROVIDER PRODUCTIVITY REPORT | 🟡 Backend pre-staged — GET /api/provider-productivity (pending deploy) |
 | ECW-OPS-3 | ADVISORY | ⬜ Not started |
 | ECW-AI-3 | eCliniSense | ⬜ Not started |
 | ECW-OPS-4 | IMMUNIZATION REGISTRY INTERFACE DASHBOARD | ⬜ Not started |

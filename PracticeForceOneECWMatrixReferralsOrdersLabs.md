@@ -35,9 +35,9 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 | ECW-OR-3 | ORDER SETS | ⬜ Not started |
 | ECW-RF-2 | Referring Provider Lookup directory | 🟡 Done |
 | ECW-RF-3 | Referrals work-queue console | 🟡 Done |
-| ECW-RF-4 | Deleted Referral Logs | ⬜ Not started |
-| ECW-RF-5 | eReferral Requests | ⬜ Not started |
-| ECW-RF-6 | referral data-integrity guards | ⬜ Not started |
+| ECW-RF-4 | Deleted Referral Logs | 🟡 Backend pre-staged — /api/referrals/deleted + soft-delete (pending deploy) |
+| ECW-RF-5 | eReferral Requests | 🟡 Backend pre-staged — /api/ereferral-requests mock-seam (pending deploy) |
+| ECW-RF-6 | referral data-integrity guards | 🟡 Backend pre-staged — GET /api/referrals/check-duplicate (pending deploy) |
 | ECW-RF-7 | P2P network exchange | ⬜ Not started |
 | ECW-RF-8 | referral loop-closure compliance | ⬜ Not started |
 | ECW-RF-9 | pre-authorization RULES ENGINE | ⬜ Not started |

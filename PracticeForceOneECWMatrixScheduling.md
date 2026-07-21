@@ -27,7 +27,7 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 
 | ID | Screen | Status |
 |---|---|---|
-| ECW-SC-1 | BUMP LIST | ⬜ Not started |
+| ECW-SC-1 | BUMP LIST | 🟡 Backend pre-staged — /api/appointment-bump-list (build pending deploy) |
 | ECW-SC-2 | schedule right-click ops | ⬜ Not started |
 | ECW-SC-3 | Appointment window depth | 🟡 Done |
 | ECW-SC-4 | Visit Type Codes admin | 🟡 Done |
@@ -41,11 +41,11 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 | ECW-SC-12 | Visit Type Reason Mapping + Appointment Limits | 🟡 Done |
 | ECW-SC-13 | scheduler surface extras | 🟡 Done |
 | ECW-SC-14 | Appointment dialog | 🟡 Done |
-| ECW-SC-15 | CARE GROUPS | ⬜ Not started |
+| ECW-SC-15 | CARE GROUPS | 🟡 Backend pre-staged — /api/care-groups CRUD (build pending deploy) |
 | ECW-SC-16 | booking-form extras | 🟡 Done |
 | ECW-SC-17 | Patient Orders window | 🟡 Done |
 | ECW-SC-18 | appointment PATIENT BANNER micro-workflows | ⬜ Not started |
-| ECW-SC-19 | ASAP LIST workflow | ⬜ Not started |
+| ECW-SC-19 | ASAP LIST workflow | 🟡 Backend pre-staged — /api/appointment-asap-list (build pending deploy) |
 | ECW-SC-20 | schedule context menu depth | ⬜ Not started |
 | ECW-SC-21 | Multiple-Appointments ADV constraints | ⬜ Not started |
 | ECW-SC-22 | appointment-search MODERN VIEW | 🟡 Done |
