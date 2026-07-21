@@ -35,7 +35,7 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 | ECW-SC-6 | Multiple Appointments dialog | 🟡 Demo surface live — CF WaitlistCF (depth TBC) |
 | ECW-SC-7 | Visit Type Code editor FULL FIELD SET | 🟡 Done |
 | ECW-SC-8 | scheduling-engine config + modern multi-appt search | 🟡 Done |
-| ECW-SC-9 | Configure Schedule View + eligibility mapping | ⬜ Not started |
+| ECW-SC-9 | Configure Schedule View + eligibility mapping | 🟡 Backend pre-staged |
 | ECW-SC-10 | Configure Working Hours | 🟡 Done |
 | ECW-SC-11 | schedule EXCEPTIONS + BLOCK HOURS | 🟡 Done |
 | ECW-SC-12 | Visit Type Reason Mapping + Appointment Limits | 🟡 Done |
@@ -44,14 +44,14 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 | ECW-SC-15 | CARE GROUPS | 🟡 Backend pre-staged — /api/care-groups CRUD (build pending deploy) |
 | ECW-SC-16 | booking-form extras | 🟡 Done |
 | ECW-SC-17 | Patient Orders window | 🟡 Done |
-| ECW-SC-18 | appointment PATIENT BANNER micro-workflows | ⬜ Not started |
+| ECW-SC-18 | appointment PATIENT BANNER micro-workflows | 🟡 Backend pre-staged |
 | ECW-SC-19 | ASAP LIST workflow | 🟡 Backend pre-staged — /api/appointment-asap-list (build pending deploy) |
 | ECW-SC-20 | schedule context menu depth | ⬜ Not started |
 | ECW-SC-21 | Multiple-Appointments ADV constraints | ⬜ Not started |
 | ECW-SC-22 | appointment-search MODERN VIEW | 🟡 Done |
 | ECW-SC-23 | booking-form long tail | 🟡 Done |
 | ECW-SC-24 | appointment-DELETE data guards | 🟡 Done |
-| ECW-SC-25 | FAMILY BOOKING window | ⬜ Not started |
+| ECW-SC-25 | FAMILY BOOKING window | 🟡 Backend pre-staged |
 | ECW-SC-26 | APPOINTMENT SEARCH | 🟡 Done |
 
 **Rollup: 0 live · 17 working screen · 0 deferred · 9 not started (of 26).**
