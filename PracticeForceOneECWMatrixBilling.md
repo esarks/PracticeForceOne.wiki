@@ -45,7 +45,7 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 | ECW-BI-16 | per-appointment CLAIM PROVIDER override popup | 🟡 Done |
 | ECW-BI-17 | CASES module | 🟡 Done |
 | ECW-BI-18 | structured BILLING NOTES | 🟡 Done |
-| ECW-BI-19 | Patient Charge Details window | 🟡 In Progress - CF EligibilityCF slice (1710) |
+| ECW-BI-19 | Patient Charge Details window | 🟡 Backend committed — PatientChargeDetailsRoutes PC/SC split + fee-schedule override; CF to render popup |
 | ECW-BI-20 | REMAINING DEDUCTIBLES on the appointment financial panel | 🟡 Backend committed — EligibilityBenefitBrowserRoutes `/api/eligibility-benefits` deductible-by-category (payer-type-aware mock); CF EligibilityCF slice to bind |
 | ECW-BI-21 | 271 BENEFIT BROWSER on Patient Charge Details | 🟡 Backend committed — EligibilityBenefitBrowserRoutes copay/coinsurance/deductible tabs + `/api/eligibility-benefits/categories` X12 lookup; CF EligibilityCF slice to bind |
 | ECW-BI-22 | SLIDING FEE SCHEDULE module | 🟡 Done |
@@ -194,9 +194,9 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 ### ECW-BI-19 — Patient Charge Details window
 
 - **Screen & fields (eCW):** Patient Charge Details window (enriches the appointment financial-panel note): Charges & Co-Pay detail = encounter date w/ CLAIM jump, total charges, ALLOWED FEE, co-pay, patient portion, patient total + MULTIPLE CO-PAY split rows (PC / SC / Other each w/ amount); OVERRIDE APPOINTMENT FEE SCHEDULE dropdown (per-visit fee-schedule swap; blank = default) + FollowUp Visit; Patient Account Summary (account balance + Details, patient balance + GUARANTOR BALANCE, unposted payments) and a CO-PAY collect button; deleting a search-built series warns "N appointment(s) associated — delete each separately"
-- **PFO today:** co-pay single field, no fee-schedule override or PC/SC split
-- **Gap:** visit-level charge/copay detail + per-visit fee-schedule override
-- **PFO implementation:** Extend booking financial panel — charge/copay detail, PC/SC copay split, per-visit fee-schedule override
+- **PFO today:** Backend committed — `PatientChargeDetailsRoutes` (commit a65c35136): `GET/POST/PUT /api/patient-charge-details` (PC charge, SC charge, total_charge GENERATED, copay collection/waiver, write-off, patient responsibility), `GET /api/fee-schedules` + `/api/fee-schedules/{id}/rate?cptCode=` (fee-schedule override picker + rate lookup). Tables: visit_charge_details + fee_schedules + fee_schedule_rates.
+- **Gap:** CF UI — charge detail popup (PC/SC split fields, fee-schedule override dropdown, copay waiver, write-off, patient responsibility)
+- **PFO implementation:** CF calls GET /api/patient-charge-details?appointmentId= to hydrate, GET /api/fee-schedules for override picker, POST/PUT to save charges
 
 ### ECW-BI-20 — REMAINING DEDUCTIBLES on the appointment financial panel
 
