@@ -103,7 +103,7 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 | ECW-CL-74 | progress-note Subjective carries a "Verify Histories" one-click att | 🟡 Done |
 | ECW-CL-75 | Therapeutic Injection Details editor | 🟡 Done |
 | ECW-CL-76 | opening a progress note for a FUTURE-dated encounter throws a confi | ⬜ Not started |
-| ECW-CL-77 | NOTE TEMPLATE engine | ⬜ Not started |
+| ECW-CL-77 | NOTE TEMPLATE engine | 🟡 Backend pre-staged — /api/note-templates CRUD + /categories + /merge (section-scoped) + /{id}/sections + /{id}/favorite (pending deploy) |
 | ECW-CL-78 | ROS/Exam structured-content CUSTOM dictionary editing in place | 🟡 Done |
 | ECW-CL-79 | Family History CUSTOMIZE COLUMNS dialog | ⬜ Not started |
 | ECW-CL-80 | histories wizard chain + allergy safety banner | ⬜ Not started |
