@@ -91,7 +91,7 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 | ECW-CL-62 | chart STICKY NOTES + daily supervising provider + note-output prefs | 🟡 Done |
 | ECW-CL-63 | CO-SIGN / CHART-REVIEW engine | 🟡 Backend pre-staged — /api/clinical-notes CRUD + cosign-queue + review-queue + request-cosign/cosign/reject/chart-review/finalize (pending deploy) |
 | ECW-CL-64 | SECURE NOTES + MEDICAL SUMMARY window | 🟡 Backend pre-staged — /api/patient-chart-notes CRUD (sticky+secure, role-gated) + GET /api/medical-summary aggregate (pending deploy) |
-| ECW-CL-65 | TREATMENT TIMELINE | ⬜ Not started |
+| ECW-CL-65 | TREATMENT TIMELINE | 🟡 Backend pre-staged — GET /api/treatment-timeline (locked notes longitudinal grid + same-date meds/referrals, pending deploy) |
 | ECW-CL-66 | VISIT SUMMARY generator | 🟡 Done |
 | ECW-CL-67 | note-content integrity helpers | ⬜ Not started |
 | ECW-CL-68 | SMART FORMS | 🟡 Done |
