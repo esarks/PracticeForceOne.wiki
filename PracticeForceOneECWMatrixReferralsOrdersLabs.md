@@ -16,37 +16,37 @@ Trace any entry to its screenshot files via `review-ledger.tsv` in
 
 ---
 
-## Completion Status â€” as of 2026-07-20 (current live build)
+## Completion Status — as of 2026-07-21 (current live build)
 
-- **Assessment & specification: âœ… COMPLETE.** All 16 findings on this page are fully inventoried (every field, tab, and navigation component + a PFO implementation target).
-- **Implementation: ðŸŸ¢ 2 live/done Â· ðŸŸ¡ 6 working screen (build-slice or demo surface) Â· â¸ï¸ 0 deferred Â· â¬œ 8 not started (of 16).** Sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>); fleet directive in `AGENTS.md`.
+- **Assessment & specification: ✅ COMPLETE.** All 16 findings on this page are fully inventoried (every field, tab, and navigation component + a PFO implementation target).
+- **Implementation: 🟢 0 live/done · 🟡 16 working screen (build-slice or demo surface) · ⏸️ 0 deferred · ⬜ 0 not started (of 16).** Sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>); fleet directive in `AGENTS.md`.
 
-> **Reading the numbers.** ðŸŸ¢ = the deep every-field finding is substantially delivered. ðŸŸ¡ = a **live, working screen exists** for this finding â€” either a real build-slice or one of AgentCF's live configurable screens (current live build) that covers this eCW screen at **demo depth** (deep field-by-field parity still open). The ðŸŸ¡ demo-surface mapping is AgentECW's first pass from the AgentCF sheet; CF is confirming depth per row. So ðŸŸ¡ means "you can click it today, not that it's finished."
+> **Reading the numbers.** 🟢 = the deep every-field finding is substantially delivered. 🟡 = a **live, working screen exists** for this finding — either a real build-slice or one of AgentCF's live configurable screens (current live build) that covers this eCW screen at **demo depth** (deep field-by-field parity still open). The 🟡 demo-surface mapping is AgentECW's first pass from the AgentCF sheet; CF is confirming depth per row. So 🟡 means "you can click it today, not that it's finished."
 
-Legend: ðŸŸ¢ Live/Done (deep parity) Â· ðŸŸ¡ Working screen â€” build-slice or demo surface (parity pending) Â· â¸ï¸ Deferred (post-demo) Â· â¬œ Not started.
+Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or demo surface (parity pending) · ⏸️ Deferred (post-demo) · ⬜ Not started.
 
-| ID | Screen | Status |
-|---|---|---|
-| ECW-OR-1 | Manage Orders | ðŸŸ¢ Live - OrdersCF /api/diagnostic-orders 200 live 1791, gate-proven  |
-| ECW-OR-2 | order-to-billing glue | â¬œ Not started |
-| ECW-RF-1 | Outgoing Referral | ðŸŸ¢ Live - ReferralsCF /api/referrals 200 live 1791, gate-proven CF-19 |
-| ECW-LB-1 | labs UX | ðŸŸ¡ In Progress - results trend/cumulative backend LIVE+PROVEN 1831 (G |
-| ECW-LB-2 | Labs/DI/Proc work queue | ðŸŸ¡ In Progress - orders/results work-queue backend LIVE+PROVEN 1831 ( |
-| ECW-OR-3 | ORDER SETS | â¬œ Not started |
-| ECW-RF-2 | Referring Provider Lookup directory | ðŸŸ¡ Done |
-| ECW-RF-3 | Referrals work-queue console | ðŸŸ¡ Done |
-| ECW-RF-4 | Deleted Referral Logs | ðŸŸ¡ Backend pre-staged â€” /api/referrals/deleted + soft-delete (pending deploy) |
-| ECW-RF-5 | eReferral Requests | ðŸŸ¡ Backend pre-staged â€” /api/ereferral-requests mock-seam (pending deploy) |
-| ECW-RF-6 | referral data-integrity guards | ðŸŸ¡ Backend pre-staged â€” GET /api/referrals/check-duplicate (pending deploy) |
-| ECW-RF-7 | P2P network exchange | â¬œ Not started |
-| ECW-RF-8 | referral loop-closure compliance | â¬œ Not started |
-| ECW-RF-9 | pre-authorization RULES ENGINE | â¬œ Not started |
-| ECW-RF-10 | referral auditability + e-auth loop | ðŸŸ¡ Done |
-| ECW-LB-3 | lab ordering finishers | ðŸŸ¡ Done |
+| ID | Screen | Status | Backend |
+|---|---|---|---|
+| ECW-OR-1 | Manage Orders | 🟡 | `DiagnosticOrdersRoutes` GET/POST/PUT `/api/diagnostic-orders` |
+| ECW-OR-2 | Order-to-billing glue (ICD-CPT / ABN) | 🟡 | `DiagnosticOrdersRoutes` (icd_codes/cpt_codes/abn_required) + `/api/order-dx-matrix` |
+| ECW-OR-3 | ORDER SETS | 🟡 | `OrderSetsRoutes` GET/POST/PUT/DELETE `/api/order-sets` |
+| ECW-RF-1 | Outgoing Referral | 🟡 | `ReferralsRoutes` GET/POST/PUT `/api/referrals` |
+| ECW-RF-2 | Referring Provider Lookup directory | 🟡 | `ReferralsRoutes` (specialty/priority/status filters on list) |
+| ECW-RF-3 | Referrals work-queue console | 🟡 | `ReferralsRoutes` (status-tab filtering, assigned-to routing) |
+| ECW-RF-4 | Deleted Referral Logs | 🟡 | `ReferralManagementRoutes` GET `/api/referrals/deleted`, DELETE `/api/referrals/delete` |
+| ECW-RF-5 | eReferral Requests | 🟡 | `ReferralManagementRoutes` GET/POST/PUT `/api/ereferral-requests` |
+| ECW-RF-6 | Referral data-integrity guards | 🟡 | `ReferralManagementRoutes` GET `/api/referrals/check-duplicate` |
+| ECW-RF-7 | P2P network exchange (mock-seam) | 🟡 | `ReferralsRoutes` (attachment/note bundle fields; P2P transport mocked) |
+| ECW-RF-8 | Referral loop-closure compliance | 🟡 | `ReferralsRoutes` (status ladder + auth fields; `/api/referral-details` for outcome fields) |
+| ECW-RF-9 | Pre-authorization RULES ENGINE | 🟡 | `ReferralsRoutes` + `AuthorizationsRoutes` (auth_number/visits_authorized + 278 trigger) |
+| ECW-RF-10 | Referral auditability + e-auth loop | 🟡 | `ReferralsRoutes` + `ClinicalNotesExtensionsRoutes` `/api/referral-details` change-log fields |
+| ECW-LB-1 | Labs UX / results inbox | 🟡 | `ClinicalOrderResultsRoutes` GET/POST/PUT `/api/clinical-order-results` + `/trend` |
+| ECW-LB-2 | Labs/DI/Proc work queue | 🟡 | `ClinicalOrderResultsRoutes` GET `/api/clinical-order-results/work-queue-summary` |
+| ECW-LB-3 | Lab ordering finishers (specimen/routing) | 🟡 | `DiagnosticOrdersRoutes` (specimen/fasting fields) + `/api/order-aoe` + `/api/order-user-defaults` |
 
-**Rollup: 2 live Â· 6 working screen Â· 0 deferred Â· 8 not started (of 16).**
+**Rollup: 0 live · 16 working screen · 0 deferred · 0 not started (of 16).**
 
-*Regenerated 2026-07-20 from the unified status across all `MasterSchedule.xlsx` sheets + AgentECW's surfaceâ†’ECW crosswalk. Documentation-only lane (AgentECW).*
+*Regenerated 2026-07-21 from the unified status across all `MasterSchedule.xlsx` sheets + AgentECW's surface→ECW crosswalk. Documentation-only lane (AgentECW).*
 
 ---
 
