@@ -27,15 +27,15 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 
 | ID | Screen | Status |
 |---|---|---|
-| ECW-RX-1 | Rx workflows | ⬜ Not started |
+| ECW-RX-1 | Rx workflows | 🟡 Backend pre-staged |
 | ECW-RX-2 | Rx edit dialog | ⬜ Not started |
 | ECW-RX-3 | Pharmacies directory | 🟡 Done |
-| ECW-RX-4 | RX EDIT sig builder | ⬜ Not started |
+| ECW-RX-4 | RX EDIT sig builder | 🟡 Backend pre-staged |
 | ECW-RX-5 | COMPOUND RX + MED RECONCILIATION | ⬜ Not started |
-| ECW-RX-6 | FORMULARY + PRICE transparency at prescribing | ⬜ Not started |
+| ECW-RX-6 | FORMULARY + PRICE transparency at prescribing | 🟡 Backend pre-staged |
 | ECW-RX-7 | MEDICATION SUMMARY actions | 🟡 Done |
 | ECW-RX-8 | top-bar E | ⬜ Not started |
-| ECW-RX-9 | SEND RX transmission window | ⬜ Not started |
+| ECW-RX-9 | SEND RX transmission window | 🟡 Backend pre-staged |
 
 **Rollup: 0 live · 2 working screen · 0 deferred · 7 not started (of 9).**
 
