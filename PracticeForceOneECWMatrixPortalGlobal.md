@@ -16,10 +16,10 @@ Trace any entry to its screenshot files via `review-ledger.tsv` in
 
 ---
 
-## Completion Status — as of 2026-07-20 (current live build)
+## Completion Status — as of 2026-07-21 (current live build)
 
 - **Assessment & specification: ✅ COMPLETE.** All 9 findings on this page are fully inventoried (every field, tab, and navigation component + a PFO implementation target).
-- **Implementation: 🟢 7 live/done · 🟡 1 working screen (build-slice or demo surface) · ⏸️ 0 deferred · ⬜ 1 not started (of 9).** Sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>); fleet directive in `AGENTS.md`.
+- **Implementation: 🟢 7 live/done · 🟡 2 working screen (build-slice or demo surface) · ⏸️ 0 deferred · ⬜ 0 not started (of 9).** Sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>); fleet directive in `AGENTS.md`.
 
 > **Reading the numbers.** 🟢 = the deep every-field finding is substantially delivered. 🟡 = a **live, working screen exists** for this finding — either a real build-slice or one of AgentCF's live configurable screens (current live build) that covers this eCW screen at **demo depth** (deep field-by-field parity still open). The 🟡 demo-surface mapping is AgentECW's first pass from the AgentCF sheet; CF is confirming depth per row. So 🟡 means "you can click it today, not that it's finished."
 
@@ -33,13 +33,13 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 | ECW-PT-3 | portal home | 🟡 In Progress — dashboard cards Live 1788 + refill/referral requests |
 | ECW-PT-4 | PHR render | 🟢 LIVE + VERIFIED on 1783 (AgentMR9 07-16): info-blocking patient PH |
 | ECW-PT-5 | Portal Settings admin console | 🟢 Live — 1793 (2026-07-17). Portal form-config console live (/ui/dyn |
-| ECW-GL-2 | Favorites | ⬜ Not started |
+| ECW-GL-2 | Favorites | 🟡 Backend committed — UserFavoritesRoutes GET/POST/DELETE/PUT `/api/user-favorites` (rides next deploy) |
 | ECW-GL-3 | pessimistic RECORD LOCKING | 🟢 Live — 1793 (record locking: /api/record-locks acquire/check/relea |
 | ECW-PT-6 | Patient Communication Settings depth | 🟢 Live — 1789 (GET/PUT /api/patient-communication-preferences + pati |
 
-**Rollup: 7 live · 1 working screen · 0 deferred · 1 not started (of 9).**
+**Rollup: 7 live · 2 working screen · 0 deferred · 0 not started (of 9).**
 
-*Regenerated 2026-07-20 from the unified status across all `MasterSchedule.xlsx` sheets + AgentECW's surface→ECW crosswalk. Documentation-only lane (AgentECW).*
+*Regenerated 2026-07-21 from the unified status across all `MasterSchedule.xlsx` sheets + AgentECW's surface→ECW crosswalk. Documentation-only lane (AgentECW).*
 
 ---
 

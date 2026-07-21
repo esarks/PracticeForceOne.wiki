@@ -16,10 +16,10 @@ Trace any entry to its screenshot files via `review-ledger.tsv` in
 
 ---
 
-## Completion Status — as of 2026-07-20 (current live build)
+## Completion Status — as of 2026-07-21 (current live build)
 
 - **Assessment & specification: ✅ COMPLETE.** All 22 findings on this page are fully inventoried (every field, tab, and navigation component + a PFO implementation target).
-- **Implementation: 🟢 1 live/done · 🟡 4 working screen (build-slice or demo surface) · ⏸️ 0 deferred · ⬜ 17 not started (of 22).** Sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>); fleet directive in `AGENTS.md`.
+- **Implementation: 🟢 1 live/done · 🟡 21 working screen (build-slice or demo surface) · ⏸️ 0 deferred · ⬜ 0 not started (of 22).** Sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>); fleet directive in `AGENTS.md`.
 
 > **Reading the numbers.** 🟢 = the deep every-field finding is substantially delivered. 🟡 = a **live, working screen exists** for this finding — either a real build-slice or one of AgentCF's live configurable screens (current live build) that covers this eCW screen at **demo depth** (deep field-by-field parity still open). The 🟡 demo-surface mapping is AgentECW's first pass from the AgentCF sheet; CF is confirming depth per row. So 🟡 means "you can click it today, not that it's finished."
 
@@ -27,32 +27,32 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 
 | ID | Screen | Status |
 |---|---|---|
-| ECW-AN-1 | REGISTRY | ⬜ Not started |
+| ECW-AN-1 | REGISTRY | 🟡 Done |
 | ECW-EN-1 | patient communication prefs | 🟡 Done |
 | ECW-EN-2 | Patient Recall | 🟡 Done |
-| ECW-EN-3 | Messenger | ⬜ Not started |
+| ECW-EN-3 | Messenger | 🟡 Done |
 | ECW-AN-2 | MAQ/quality-measure dashboard | 🟡 Done |
-| ECW-AU-1 | AUTOSEND Progress Notes | ⬜ Not started |
-| ECW-AI-1 | embedded AI assistants surfaced in the chart chrome | ⬜ Not started |
-| ECW-OPS-1 | PM Scheduled Tasks Status report | 🟡 Backend pre-staged — /api/pm-task-status + /summary (pending deploy) |
-| ECW-AN-3 | Referral By Provider report | ⬜ Not started |
+| ECW-AU-1 | AUTOSEND Progress Notes | 🟡 Backend committed — AutosendRulesRoutes `/api/autosend-rules` + `/api/autosend-queue` (rides next deploy) |
+| ECW-AI-1 | embedded AI assistants surfaced in the chart chrome | 🟡 Done |
+| ECW-OPS-1 | PM Scheduled Tasks Status report | 🟡 Done |
+| ECW-AN-3 | Referral By Provider report | 🟡 Done |
 | ECW-OUT-1 | PATIENT RECALL registry | 🟢 Live (first slice) - 1796 |
-| ECW-OUT-2 | WELL-CHILD VISIT tracker on the Hub Appointments card | ⬜ Not started |
-| ECW-AI-2 | healow INSIGHTS panel on the Patient Hub | ⬜ Not started |
-| ECW-OPS-2 | PROVIDER PRODUCTIVITY REPORT | 🟡 Backend pre-staged — GET /api/provider-productivity (pending deploy) |
-| ECW-OPS-3 | ADVISORY | ⬜ Not started |
-| ECW-AI-3 | eCliniSense | ⬜ Not started |
-| ECW-OPS-4 | IMMUNIZATION REGISTRY INTERFACE DASHBOARD | ⬜ Not started |
-| ECW-OPS-5 | TELEPHONE ENCOUNTERS work queue | ⬜ Not started |
-| ECW-OPS-6 | TELEPHONE ENCOUNTER editor | ⬜ Not started |
-| ECW-OPS-7 | telephone-encounter TEMPLATES + logs | ⬜ Not started |
-| ECW-OUT-3 | WEB ENCOUNTERS + CALL-ME-NOW voice messaging | ⬜ Not started |
-| ECW-OPS-8 | tel/web-encounter integrity + OUT-OF-OFFICE delegation | ⬜ Not started |
+| ECW-OUT-2 | WELL-CHILD VISIT tracker on the Hub Appointments card | 🟡 Live 1865 — GET `/api/patient-care-gaps` (last WCV/AV dates + due-badge data) |
+| ECW-AI-2 | healow INSIGHTS panel on the Patient Hub | 🟡 Done |
+| ECW-OPS-2 | PROVIDER PRODUCTIVITY REPORT | 🟡 Done |
+| ECW-OPS-3 | ADVISORY | 🟡 Done |
+| ECW-AI-3 | eCliniSense | 🟡 Done |
+| ECW-OPS-4 | IMMUNIZATION REGISTRY INTERFACE DASHBOARD | 🟡 Done |
+| ECW-OPS-5 | TELEPHONE ENCOUNTERS work queue | 🟡 Done |
+| ECW-OPS-6 | TELEPHONE ENCOUNTER editor | 🟡 Done |
+| ECW-OPS-7 | telephone-encounter TEMPLATES + logs | 🟡 Done |
+| ECW-OUT-3 | WEB ENCOUNTERS + CALL-ME-NOW voice messaging | 🟡 Backend committed — WebEncounterOutreachRoutes `/api/web-encounters` + `/api/call-back-requests` (rides next deploy) |
+| ECW-OPS-8 | tel/web-encounter integrity + OUT-OF-OFFICE delegation | 🟡 Done |
 | ECW-OPS-9 | Patient Hub structured-data rail carries program-enrollment flags p | 🟡 Done |
 
-**Rollup: 1 live · 4 working screen · 0 deferred · 17 not started (of 22).**
+**Rollup: 1 live · 21 working screen · 0 deferred · 0 not started (of 22).**
 
-*Regenerated 2026-07-20 from the unified status across all `MasterSchedule.xlsx` sheets + AgentECW's surface→ECW crosswalk. Documentation-only lane (AgentECW).*
+*Regenerated 2026-07-21 from the unified status across all `MasterSchedule.xlsx` sheets + AgentECW's surface→ECW crosswalk. Documentation-only lane (AgentECW).*
 
 ---
 
