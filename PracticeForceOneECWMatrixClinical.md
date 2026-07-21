@@ -105,7 +105,7 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 | ECW-CL-76 | opening a progress note for a FUTURE-dated encounter throws a confi | 🟡 Done |
 | ECW-CL-77 | NOTE TEMPLATE engine | 🟡 Done |
 | ECW-CL-78 | ROS/Exam structured-content CUSTOM dictionary editing in place | 🟡 Done |
-| ECW-CL-79 | Family History CUSTOMIZE COLUMNS dialog | 🟡 Done |
+| ECW-CL-79 | Family History CUSTOMIZE COLUMNS dialog | 🟡 Backend — FamilyHistoryRoutes committed; CF to render condition grid + customize dialog |
 | ECW-CL-80 | histories wizard chain + allergy safety banner | 🟡 Done |
 | ECW-CL-81 | PROBLEM LIST window | 🟡 Done |
 | ECW-CL-82 | ADVANCED ICD-10 SEARCH | 🟡 Done |
@@ -668,9 +668,9 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 ### ECW-CL-79 — Family History CUSTOMIZE COLUMNS dialog
 
 - **Screen & fields (eCW):** Family History CUSTOMIZE COLUMNS dialog: the condition checkbox columns of the relatives grid are user-configurable rows — each = ICD Code + Diagnosis + SNOMED Code mapping + CUSTOM NAME (short label, e.g. 310.9 "Unspecified nonpsychotic mental disorder..." -> "Mental Illness") + My Fav toggle + delete; "Show custom names in progress note" checkbox; SNOMED Logs button
-- **PFO today:** no family hx
-- **Gap:** family-history condition columns should be a code-mapped configurable dictionary (custom display names flow into the note text)
-- **PFO implementation:** CF binding — family-history condition columns as code-mapped configurable dictionary
+- **PFO today:** Backend committed — `FamilyHistoryRoutes` (commit d4362657a): `/api/patient-family-history` full member×condition grid, `/condition-dictionary` (27 standard conditions auto-seeded, org-customizable), member CRUD, condition checkbox CRUD with ON CONFLICT guard, Non-Contributory + "Family History Verified" attestations.
+- **Gap:** CF UI — condition customize columns dialog (ICD→SNOMED mapping, custom display name, My Fav toggle) + member grid rendering
+- **PFO implementation:** CF calls `GET /api/patient-family-history/condition-dictionary` for columns, `POST /conditions` per checkbox change
 
 ### ECW-CL-80 — histories wizard chain + allergy safety banner
 
