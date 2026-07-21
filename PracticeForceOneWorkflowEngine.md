@@ -1,10 +1,11 @@
 # PracticeForceOne — Engine Configuration Reference
 
-> **How to learn to configure any engine on the platform.**
+> All runtime engines read their behavior from **`engine_configs`** — the Definition Repository.
+> This document lists every **recognizable** `config_type` and `config_key` that actually exists
+> in the live system, with the real values and schemas.
 >
-> All runtime engines (Kanban, Workflow, Menu, Forms, Search, Metadata) read their
-> behavior from **`engine_configs`** — a single DB table that is the **Definition
-> Repository**. Nothing is hard-coded in the runtime when a config_type is listed here.
+> **Note on CF Forms:** Configurable Form definitions live in the separate **`form_configurations`**
+> table, not in `engine_configs`. They are accessed via `/api/form-configurations?formType=X`.
 
 ---
 
@@ -12,62 +13,104 @@
 
 | Column | Type | Meaning |
 |---|---|---|
-| `config_type` | VARCHAR 60 | Which engine this record drives (see catalogue below). |
-| `config_key` | VARCHAR 160 | Sub-key within that engine (lane, form type, workflow id, "default", …). |
-| `config_json` | TEXT (JSON) | The definition body. Parsed at read-time; the runtime never mutates it. |
-| `practice_id` | UUID / NULL | Practice scope. NULL = org-level global template. |
+| `config_type` | VARCHAR 60 | Which engine this record drives. |
+| `config_key` | VARCHAR 160 | Sub-key within that engine. |
+| `config_json` | TEXT (JSON) | The definition body. |
+| `practice_id` | UUID / NULL | Practice scope. **NULL = global org template** (fallback for all practices). |
 | `org_id` | UUID | Organisation scope. |
 | `stage` | VARCHAR | `preprod` (draft) · `prod` (live). |
-| `version` | INT | Monotonic version (auto-incremented on PUT). |
-| `updated_by` | UUID | User who last saved this record. |
-| `updated_at` | TIMESTAMP | Last write time. |
 
-**Lookup order (runtime reads):**  
-practice_id + stage → org_id template → built-in defaults.
+**Lookup order:** practice_id + stage → org global → built-in defaults.
 
 **API:**
 - `GET /api/engine-configs?type=X&key=Y[&practice=UUID&stage=preprod|prod]`
-- `PUT /api/engine-configs` `{ type, key, value, [practice, stage] }` (admin role)
-- `POST /api/engine-configs` `{ action:copy|promote, srcPractice, srcStage, dstPractice, dstStage, configType? }`
+- `PUT /api/engine-configs { type, key, value, [practice, stage] }` *(admin role)*
+- `POST /api/engine-configs { action:copy|promote, srcPractice, srcStage, dstPractice, dstStage, configType? }`
 
 ---
 
-## Master config_type / config_key Catalogue
+## All Recognised config_types (live in DB, 2026-07-21)
 
-### 1. `workflow` — Workflow Engine
+| `config_type` | `config_key` | Scope | Status |
+|---|---|---|---|
+| `workflow` | `lanes` | global + per-practice | ✅ live |
+| `workflow` | `primary-visit` | global + per-practice | ✅ live (global); per-practice optional |
+| `workflow` | `blockers` | global + per-practice | ✅ live (global); per-practice optional |
+| `workflow` | `review_gate` | global + per-practice | ✅ live (global); per-practice optional |
+| `kanban_card` | `default` | global + per-practice | ✅ live |
+| `kanban_panel` | `default` | global + per-practice | ✅ live |
+| `menu` | `default` | global + per-practice | ✅ live |
+| `metadata` | `vocab.claim_status` | global | ✅ live |
+| `metadata` | `vocab.appointment_status` | global | ✅ live |
+| `metadata` | `vocab.encounter_status` | global | ✅ live |
+| `metadata` | `vocab.board_lanes` | global | ✅ live |
+| `metadata` | `vocab.doc_verification_status` | global | ✅ live |
+| `metadata` | `vocab.doc_expiry_status` | global | ✅ live |
+| `metadata` | `vocab.alert_category` | global | ✅ live |
+| `metadata` | `vocab.message_direction` | global | ✅ live |
+| `metadata` | `vocab.message_status` | global | ✅ live |
+| `metadata` | `vocab.portal_request_type` | global | ✅ live |
+| `metadata` | `vocab.portal_request_status` | global | ✅ live |
+| `metadata` | `entity.patient` | global | ✅ live |
+| `metadata` | `entity.appointment` | global | ✅ live |
+| `metadata` | `entity.encounter` | global | ✅ live |
+| `metadata` | `entity.claim` | global | ✅ live |
+| `metadata` | `entity.documentVerification` | global | ✅ live |
+| `metadata` | `entity.patientAlert` | global | ✅ live |
+| `metadata` | `entity.portalMessage` | global | ✅ live |
+| `metadata` | `entity.portalRequest` | global | ✅ live |
+| `search` | `default` | global | ✅ live |
+| `worklist` | `claims` | global | ✅ live |
+| `operations` | `default` | global | ✅ live |
+| `form` | `<formType>` | **NOT in engine_configs** — see form_configurations table | — |
 
-Drives the **step rail, next-action links, Kanban column catalog, blockers, and review gates**.  
-See full walkthrough: [PracticeForceOneWorkflowEditor.md](PracticeForceOneWorkflowEditor.md)
+---
 
-| `config_key` | Shape | What it defines |
-|---|---|---|
-| `lanes` | `Array<LaneDef>` | Which lanes exist, their labels, roles, board order, visibility. |
-| `<workflowId>` e.g. `primary-visit` | `WorkflowDef` | Steps, transitions, completion rules, screen mappings. |
-| `blockers` | `Object<blockerId, BlockerDef>` | Blocker chip labels, explanation text, fix button + root-cause bucket. |
-| `review_gate` | `ReviewGateDef` | Which review types each lane requires before advancing; review labels. |
+## 1. `workflow` — Workflow Engine
 
-#### `workflow/lanes` — LaneDef schema
+### `workflow/lanes` (global + per-practice override)
+
+What lanes exist on the Kanban board: id, title, short label, role band, order, visibility.
+
+**Global default (22 lanes, live):**
+```
+review_registration, patient_needs_schedule, patient_scheduled, needs_pre_check_in,
+patient_arrived, insurance_exception, ready_for_intake, ready_to_encounter,
+ready_for_provider, visit_in_progress, clinical_follow_up, documentation_incomplete,
+ready_to_sign, ready_for_coding, ready_to_claim, claim_needs_scrub, ready_to_submit,
+payer_response, denial_appeal, ar_follow_up, patient_balance, blocked_review
+```
+
+**Schema:**
 ```jsonc
 [
   {
-    "id": "patient_arrived",       // join key — drives card assignment and panel lookup
+    "id": "patient_arrived",       // join key — card assignment + panel lookup
     "title": "Patient Arrived",    // column heading
     "shortLabel": "Arrived",       // compact nav label
     "role": "front_desk",          // band: front_desk | clinical | provider | billing | denial | all
-    "hidden": false,               // true = remove from board (cards stay assigned)
-    "ownerRole": "front_desk",     // for workflow board ownership UI
+    "hidden": false,               // true = remove column from board (cards stay assigned)
+    "ownerRole": "front_desk",     // ownership display
     "description": "Check patient in"
   }
 ]
 ```
 
-#### `workflow/<workflowId>` — WorkflowDef schema
+---
+
+### `workflow/primary-visit` (global + per-practice override)
+
+The **Patient Visit** workflow definition — steps, transitions, completion rules, screen mappings.
+
+**Global content (live):** fields `laneOrder`, `name`, `description`, `id`.
+
+**Schema:**
 ```jsonc
 {
   "id": "primary-visit",
-  "label": "Patient Visit",
+  "name": "Patient Visit",
   "description": "Front-desk to check-out flow",
-  "laneOrder": ["patient_arrived", "ready_for_intake", "ready_to_encounter"],
+  "laneOrder": ["patient_arrived", "ready_for_intake", "ready_to_encounter", "..."],
   "crossCuttingLanes": ["blocked_review"],
   "steps": [
     {
@@ -88,7 +131,15 @@ See full walkthrough: [PracticeForceOneWorkflowEditor.md](PracticeForceOneWorkfl
 }
 ```
 
-#### `workflow/blockers` — BlockerDef schema
+---
+
+### `workflow/blockers` (global + per-practice override)
+
+The "Why Blocked" catalog — per blocker id: label shown in chip, explanation text, fix button, root-cause bucket.
+
+**Global content (live keys):** `denial`, `clearance_required`, `pending_email`, `prior_auth`
+
+**Schema:**
 ```jsonc
 {
   "portal_registration": {
@@ -99,18 +150,29 @@ See full walkthrough: [PracticeForceOneWorkflowEditor.md](PracticeForceOneWorkfl
   },
   "eligibility": {
     "label": "Eligibility not cleared",
-    "explanation": "Coverage or eligibility evidence is missing or not cleared for rooming.",
+    "explanation": "Coverage or eligibility evidence is missing.",
     "fix": { "label": "Fix insurance", "url": "{nextHref}" },
     "rootCause": "insurance_auth"
   }
 }
 ```
 
-#### `workflow/review_gate` — ReviewGateDef schema
+Blocker key = exact id match, or substring match against the card's blocker codes. Unmatched blockers use built-in labels.
+
+---
+
+### `workflow/review_gate` (global + per-practice override)
+
+Which review types each lane requires before a card can advance; the display labels for each type.
+
+**Global content (live):** keys `lanes`, `labels`
+
+**Schema:**
 ```jsonc
 {
   "lanes": {
     "review_registration": ["registration", "chart"],
+    "needs_pre_check_in":  ["check_in"],
     "patient_arrived":     ["check_in"],
     "insurance_exception": ["insurance"]
   },
@@ -125,21 +187,21 @@ See full walkthrough: [PracticeForceOneWorkflowEditor.md](PracticeForceOneWorkfl
 
 ---
 
-### 2. `kanban_card` — Kanban Card Face
+## 2. `kanban_card` — Kanban Card Face
 
-Drives the **card face** in each Kanban column (patient name, subtitle, extra field rows, chips).  
-One record per practice×stage; key is always `default`.
+Per-lane subtitle template and extra field rows rendered on every card in the Kanban column.
+Key is always `default`. Global template provides defaults; practice override wins.
 
-| `config_key` | Shape | What it defines |
-|---|---|---|
-| `default` | `Object<laneId, CardLaneDef>` | Per-lane card subtitle template + extra field rows. |
+**Global content (live lanes):** `ready_to_encounter`, `ready_to_claim`, `claim_needs_scrub`, `patient_needs_schedule`
 
-#### CardLaneDef schema
+**Bay Area Cardiology prod (8 lanes):** `ready_to_encounter`, `ready_to_claim`, `ar_follow_up`, `ready_for_intake`, `ready_to_submit`, `denial_appeal`, `patient_arrived`, `ready_for_coding`
+
+**Schema:**
 ```jsonc
 {
   "patient_arrived": {
-    "subtitle": "{appointmentWhen}",       // field-token template rendered as the card subtitle line
-    "extraFields": [                       // grid rows below the subtitle
+    "subtitle": "{appointmentWhen}",        // {field} tokens replaced at render time
+    "extraFields": [
       { "label": "Provider", "field": "providerName" },
       { "label": "Visit",    "field": "appointmentTypeName" }
     ]
@@ -149,53 +211,55 @@ One record per practice×stage; key is always `default`.
     "extraFields": [
       { "label": "Total", "field": "totalCharge" }
     ]
+  },
+  "ready_for_intake": {
+    "subtitle": "Room {roomNumber}",
+    "extraFields": [
+      { "label": "Provider", "field": "providerName" }
+    ]
   }
 }
 ```
 
-**Field tokens:** `{field}` in `subtitle` is replaced with the card data value at render time.  
-A lane id with no entry uses the card built-in `title` property from the server.
+A lane with no entry uses the card's built-in `title` from the server.
 
 ---
 
-### 3. `kanban_panel` — Kanban Right Panel
+## 3. `kanban_panel` — Kanban Right Panel
 
-Drives the **right-panel that opens when a card is selected**. The panel is composed of **sections**.
-Each section has a `type` (which renderer handles it) and — for full control-level configurability —
-an explicit `controls` array that defines every UI element inside the section.
+The right panel that opens when a card is selected. Composed of **sections** in order.
+Each section has a `type` that names the renderer, and optionally a `controls` array that
+defines every individual UI element in that section at control level.
 
-One record per practice×stage; key is always `default`.
+Key is always `default`. Practice override wins over global.
 
-| `config_key` | Shape | What it defines |
-|---|---|---|
-| `default` | `Object<laneId, PanelLaneDef>` | Per-lane panel: which sections appear, in what order, with what controls. |
+**Global content (live lanes):** `ready_to_encounter`, `ready_to_claim`, `claim_needs_scrub`, `patient_needs_schedule`
 
-#### PanelLaneDef schema
+**Bay Area Cardiology prod (6 lanes with full control definitions):**
+`patient_arrived`, `ready_for_intake`, `ready_to_encounter`, `ready_for_coding`, `ready_to_submit`, `denial_appeal`
+
+**Schema:**
 ```jsonc
 {
   "patient_arrived": {
     "sections": [
       { "type": "lead",          "controls": [...] },
-      { "type": "nextResolution","title": "...", "controls": [...] },
-      { "type": "details",       "title": "...", "rows": [...] },
+      { "type": "nextResolution","title": "Next Resolution", "controls": [...] },
+      { "type": "details",       "title": "Appointment Details", "rows": [...] },
       { "type": "gate",          "enabled": true },
       { "type": "autopilots",    "enabled": true },
       { "type": "why",           "title": "Why it's here" },
       { "type": "move",          "enabled": true },
-      { "type": "scheduling",    "title": "...", "controls": [...] },
+      { "type": "scheduling",    "title": "Scheduling", "controls": [...] },
       { "type": "technical",     "enabled": true }
     ]
   }
 }
 ```
 
-#### Section types and their control-level definitions
+### Section types
 
----
-
-##### Section type: `lead`
-The **colored header** at the top of the panel — lane badge, patient name, subtitle, chip row.
-
+#### `lead` — Patient identity header
 ```jsonc
 {
   "type": "lead",
@@ -213,12 +277,8 @@ The **colored header** at the top of the panel — lane badge, patient name, sub
 }
 ```
 
----
-
-##### Section type: `nextResolution`
-The **primary call-to-action block** — what happens next, and the main button.
-
-Standard advance CTA:
+#### `nextResolution` — Primary call-to-action block
+Standard advance:
 ```jsonc
 {
   "type": "nextResolution",
@@ -232,7 +292,7 @@ Standard advance CTA:
 }
 ```
 
-Room-entry variant (e.g. Ready for Rooming lane):
+Room-entry variant (Ready for Rooming):
 ```jsonc
 {
   "type": "nextResolution",
@@ -245,11 +305,7 @@ Room-entry variant (e.g. Ready for Rooming lane):
 }
 ```
 
----
-
-##### Section type: `details`
-A **label : value grid** of arbitrary field rows.
-
+#### `details` — Label : value data grid
 ```jsonc
 {
   "type": "details",
@@ -265,11 +321,7 @@ A **label : value grid** of arbitrary field rows.
 }
 ```
 
----
-
-##### Section type: `scheduling`
-The **scheduling action block** — shows appointment time and a "Schedule appointment" button.
-
+#### `scheduling` — Scheduling block with navigate button
 ```jsonc
 {
   "type": "scheduling",
@@ -282,77 +334,28 @@ The **scheduling action block** — shows appointment time and a "Schedule appoi
 }
 ```
 
----
-
-##### Section type: `gate`
-The **review gate checklist** (Registration / Chart / Check-in / Insurance reviews).  
-Content comes from `workflow/review_gate`; no controls needed here.
-
+#### Pass-through sections (no controls needed)
 ```jsonc
-{ "type": "gate", "enabled": true }
+{ "type": "gate",       "enabled": true }   // review gate checklist from workflow/review_gate
+{ "type": "autopilots", "enabled": true }   // autopilot one-tap buttons
+{ "type": "whyBlocked", "enabled": true }   // blocker rows from workflow/blockers
+{ "type": "why",        "title": "Why it's here" }  // reasons narrative
+{ "type": "move",       "enabled": true }   // advance / revert controls
+{ "type": "technical",  "enabled": true }   // patient & system debug details
 ```
 
----
+### Control kind reference
 
-##### Section type: `autopilots`
-The **autopilot one-tap buttons** (pre-check-in automation, etc.).  
-Content comes from the autopilot engine; no controls needed here.
-
-```jsonc
-{ "type": "autopilots", "enabled": true }
-```
-
----
-
-##### Section type: `whyBlocked`
-The **blocker explanation rows** (label / explanation / fix button).  
-Content comes from `workflow/blockers` joined to the card current blockers.
-
-```jsonc
-{ "type": "whyBlocked", "enabled": true }
-```
-
----
-
-##### Section type: `why`
-The **"Why it's here" narrative** — a summary sentence about why this card is in this lane.
-
-```jsonc
-{ "type": "why", "title": "Why it's here" }
-```
-
----
-
-##### Section type: `move`
-The **Advance / Revert controls** — move the card forward or backward a lane.
-
-```jsonc
-{ "type": "move", "enabled": true }
-```
-
----
-
-##### Section type: `technical`
-**Debug / system details** — timestamps, IDs, raw status. Admin / developer use.
-
-```jsonc
-{ "type": "technical", "enabled": true }
-```
-
----
-
-#### Control kind reference
-
-| `kind` | Where used | Required fields | Optional fields |
+| `kind` | Used in | Required | Optional |
 |---|---|---|---|
 | `lane-badge` | `lead` | — | — |
 | `h3` | `lead` | `field` | `class` |
 | `subtitle` | `lead` | `field` | `class` |
 | `chip-row` | `lead` | `items[]` | — |
-| `chip` | inside `chip-row.items` | `field` | `class` |
-| `chip-if` | inside `chip-row.items` | `condition`, `label` | `class` |
-| `chip-blockers` | inside `chip-row.items` | `field` | `class` |
-| `label` | `nextResolution`, `scheduling` | `text` | `class` |
+| `chip` | chip-row item | `field` | `class` |
+| `chip-if` | chip-row item | `condition`, `label` | `class` |
+| `chip-blockers` | chip-row item | `field` | `class` |
+| `label` | `nextResolution` | `text` | `class` |
 | `strong` | `nextResolution` | `field` | `class` |
 | `reason` | `nextResolution` | `field` | `prefix`, `class` |
 | `action-button` | `nextResolution` | `action` | `label` |
@@ -360,21 +363,22 @@ The **Advance / Revert controls** — move the card forward or backward a lane.
 | `data-row` | `scheduling` | `label`, `field` | — |
 | `navigate-button` | `scheduling` | `href`, `label` | `class` |
 
-**`action` values:** `advance` (default primary CTA) · `room` (send-to-room action) · any custom action id.  
-**`condition` values:** `isDueNow` · `isStale` (evaluated from card data at render time).  
-**`field` paths:** dot notation (`nextAction.label`) and array index (`reasons[0]`) are supported.
+**`action` values:** `advance` (primary CTA) · `room` (send-to-room)  
+**`condition` values:** `isDueNow` · `isStale`  
+**`field` paths:** dot notation (`nextAction.label`) · array index (`reasons[0]`)
 
 ---
 
-### 4. `menu` — Navigation Engine
+## 4. `menu` — Navigation Engine
 
-Drives the **sidebar navigation menu** for each practice. Replaces the 108-entry static `sidebar.js`.
+Sidebar navigation menu per practice. Replaces the static 108-entry `sidebar.js`.
+Key is always `default`.
 
-| `config_key` | Shape | What it defines |
-|---|---|---|
-| `default` | `MenuDef` | Navigation zones, each with a list of items. |
+**Global content (live):** 8 items (single flat list)
 
-#### MenuDef schema
+**Bay Area Cardiology prod:** 4 zones — Today (4 items) · Clinical (4 items) · Billing & RCM (5 items) · Administration (4 items)
+
+**Schema:**
 ```jsonc
 {
   "zones": [
@@ -382,18 +386,18 @@ Drives the **sidebar navigation menu** for each practice. Replaces the 108-entry
       "id": "today",
       "label": "Today",
       "items": [
-        { "id": "dashboard",    "label": "Dashboard",        "href": "/ui/dashboard.html",                          "icon": "home" },
-        { "id": "schedule",     "label": "Today's Schedule", "href": "/ui/cf.html?formType=scheduling_cf",          "icon": "calendar" },
-        { "id": "kanban",       "label": "Workflow Board",   "href": "/ui/kanban.html",                             "icon": "kanban" },
-        { "id": "patient-visit","label": "Patient Visit",    "type": "workflow", "workflowId": "primary-visit",     "icon": "stethoscope" }
+        { "id": "dashboard",    "label": "Dashboard",       "href": "/ui/dashboard.html",                       "icon": "home" },
+        { "id": "schedule",     "label": "Today's Schedule","href": "/ui/cf.html?formType=scheduling_cf",       "icon": "calendar" },
+        { "id": "kanban",       "label": "Workflow Board",  "href": "/ui/kanban.html",                          "icon": "kanban" },
+        { "id": "patient-visit","label": "Patient Visit",   "type": "workflow", "workflowId": "primary-visit",  "icon": "stethoscope" }
       ]
     },
     {
       "id": "billing",
       "label": "Billing & RCM",
       "items": [
-        { "id": "claims",       "label": "Claims",           "href": "/ui/claims.html",                             "icon": "file" },
-        { "id": "denials",      "label": "Denials",          "href": "/ui/worklist.html?source=denials",            "icon": "alert-triangle" }
+        { "id": "claims",   "label": "Claims",   "href": "/ui/claims.html",                        "icon": "file" },
+        { "id": "denials",  "label": "Denials",  "href": "/ui/worklist.html?source=denials",        "icon": "alert-triangle" }
       ]
     }
   ]
@@ -402,156 +406,236 @@ Drives the **sidebar navigation menu** for each practice. Replaces the 108-entry
 
 | Field | Meaning |
 |---|---|
-| `zones[].id` | Zone identifier (unique). |
-| `zones[].label` | Section heading in the sidebar. |
-| `items[].id` | Nav item id (unique within the menu). |
-| `items[].label` | Display text. |
-| `items[].href` | Direct URL (page-type items). |
-| `items[].icon` | Icon name (Feather icon set). |
-| `items[].type` | `"workflow"` — open the named workflow step rail instead of a fixed URL. |
-| `items[].workflowId` | Used when `type = "workflow"` — must match a `workflow/<id>` key. |
+| `zones[].label` | Section heading. |
+| `items[].href` | Direct navigation URL. |
+| `items[].type` = `"workflow"` | Opens the named workflow's step rail. |
+| `items[].workflowId` | Must match a `workflow/<id>` key. |
+| `items[].icon` | Feather icon name. |
 
 ---
 
-### 5. `form` — Configurable Forms Engine
+## 5. `metadata` — Metadata Engine
 
-Drives every **CF screen** (patient chart, scheduling, eligibility, encounters, …).  
-Managed via the **CF Editor** (`/ui/cf-editor.html`) or the API directly.
+Vocabularies (code/label tables) and entity schemas. Always global (org template). Seeded by `DefinitionSeeds.ensureCoreSeeds()`.
 
-| `config_key` | Shape | What it defines |
-|---|---|---|
-| `<formType>` e.g. `appointments_cf` | `FormDef` | Form layout: tabs, sections, fields, field types, validation rules. |
+### Vocabularies (all `config_type = metadata`, `config_key = vocab.<name>`)
 
-Form definitions are large; see [PracticeForceOneCFEditor.md](PracticeForceOneCFEditor.md) for the full schema.  
-Complete list of live formTypes: `GET /api/engine-configs?type=form` (admin) — currently 57 form configs live.
+| Key | Live values |
+|---|---|
+| `vocab.claim_status` | `draft`, `ready`, `submitted`, `accepted`, `partial`, `paid`, `denied`, `closed`, `written_off` |
+| `vocab.appointment_status` | `scheduled`, `checked_in`, `rooming`, `roomed`, `in_exam`, `with_provider`, `checked_out`, `completed`, `cancelled`, `no_show` |
+| `vocab.encounter_status` | `draft`, `in_progress`, `ready_for_provider`, `ready_to_sign`, `signed`, `completed`, `billed`, `closed` |
+| `vocab.board_lanes` | 22 lane ids (the canonical board lane order — see `workflow/lanes` for details) |
+| `vocab.doc_verification_status` | `pending`, `received`, `verified`, `waived` |
+| `vocab.doc_expiry_status` | `none`, `current`, `expiring`, `expired` |
+| `vocab.alert_category` | `Global`, `Billing`, `Insurance`, `MU`, `PaymentPlan` |
+| `vocab.message_direction` | `patient_to_practice`, `practice_to_patient` |
+| `vocab.message_status` | `unread`, `read`, `replied` |
+| `vocab.portal_request_type` | `refill`, `referral`, `family_link` |
+| `vocab.portal_request_status` | `submitted`, `in_review`, `fulfilled`, `closed` |
+
+**Vocab schema** — a vocab is just the array of code strings (labels are derived at render time):
+```jsonc
+["draft", "ready", "submitted", "accepted", "partial", "paid", "denied", "closed", "written_off"]
+```
 
 ---
 
-### 6. `metadata` — Metadata Engine
+### Entities (all `config_type = metadata`, `config_key = entity.<name>`)
 
-Drives **vocabularies** (code tables) and **entity schemas** (what fields a domain record has).  
-Seeded globally by `DefinitionSeeds.ensureCoreSeeds()`.
+| Key | Fields (live) |
+|---|---|
+| `entity.patient` | `firstName` · `lastName` · `dob` (date) · `mrn` (text) · `sex` (text) |
+| `entity.appointment` | `startAt` (datetime) · `status` (vocab:appointment_status) · `appointmentTypeName` · `providerName` · `roomNumber` |
+| `entity.encounter` | `status` (vocab:encounter_status) · `encounterDate` (date) · `providerName` |
+| `entity.claim` | `claimNumber` · `status` (vocab:claim_status) · `totalCharge` (currency) · `balance` (currency) · `payerName` · `patientName` |
+| `entity.documentVerification` | `docType` (text) · `status` (vocab:doc_verification_status) · `expiresOn` (date) · `expiryStatus` (vocab:doc_expiry_status) |
+| `entity.patientAlert` | `category` (vocab:alert_category) · `alertText` (text) · `active` (boolean) |
+| `entity.portalMessage` | `subject` · `body` · `direction` (vocab:message_direction) · `status` (vocab:message_status) |
+| `entity.portalRequest` | `requestType` (vocab:portal_request_type) · `status` (vocab:portal_request_status) · `detail` (text) |
 
-| `config_key` | Shape | What it defines |
-|---|---|---|
-| `vocab.appointment_status` | Vocab | Code → label map for appointment status codes. |
-| `vocab.insurance_type` | Vocab | Insurance type codes. |
-| `vocab.encounter_status` | Vocab | Encounter status codes. |
-| `vocab.claim_status` | Vocab | Claim status codes. |
-| `vocab.priority` | Vocab | Priority level codes (routine / urgent / stat). |
-| `vocab.gender` | Vocab | Gender codes. |
-| `vocab.relationship` | Vocab | Patient relationship codes. |
-| `vocab.state` | Vocab | US state abbreviations. |
-| `entity.patient` | EntitySchema | Patient domain fields, types, relationships. |
-| `entity.appointment` | EntitySchema | Appointment domain fields and status lifecycle. |
-| `entity.encounter` | EntitySchema | Encounter domain fields and status lifecycle. |
-| `entity.claim` | EntitySchema | Claim domain fields, status lifecycle, RCM stages. |
-| `entity.insurance` | EntitySchema | Insurance entity fields and payer relationship. |
-| `entity.provider` | EntitySchema | Provider domain fields and role codes. |
-| `entity.practice` | EntitySchema | Practice entity fields and settings schema. |
-| `entity.order` | EntitySchema | Order domain (lab / imaging / procedure / referral) fields. |
-
-#### Vocab schema
+**EntitySchema:**
 ```jsonc
 {
-  "codes": [
-    { "code": "checked_in",  "label": "Checked In",  "active": true },
-    { "code": "checked_out", "label": "Checked Out", "active": true },
-    { "code": "cancelled",   "label": "Cancelled",   "active": true }
+  "entity": "appointment",
+  "label": "Appointment",
+  "fields": [
+    { "id": "startAt",              "label": "Time",       "type": "datetime" },
+    { "id": "status",               "label": "Status",     "type": "select", "vocab": "appointment_status" },
+    { "id": "appointmentTypeName",  "label": "Visit Type", "type": "text" },
+    { "id": "providerName",         "label": "Provider",   "type": "text" },
+    { "id": "roomNumber",           "label": "Room",       "type": "text" }
   ]
 }
 ```
 
-#### EntitySchema schema (abbreviated)
+**Field types:** `text` · `date` · `datetime` · `select` (vocab-backed) · `currency` · `boolean`
+
+---
+
+## 6. `search` — Search Engine
+
+Global search bar and command palette. Declares which entities are searchable, how results map to a uniform card.
+
+**`config_key = default` (global, live)**  
+**2 sources live:** `patient`, `claim`
+
+**Schema:**
 ```jsonc
 {
-  "name": "appointment",
-  "label": "Appointment",
-  "fields": [
-    { "id": "status",          "type": "vocab",    "vocabKey": "appointment_status", "required": true },
-    { "id": "patientId",       "type": "uuid",     "label": "Patient",               "required": true },
-    { "id": "appointmentWhen", "type": "datetime", "label": "Appointment Time",       "required": true },
-    { "id": "appointmentType", "type": "string",   "label": "Visit Type" }
+  "sources": [
+    {
+      "entity": "patient",
+      "type": "Patient",
+      "icon": "users",
+      "listUrl": "/api/patients?practiceId={practiceId}&search={query}&limit=8",
+      "itemsPath": ["patients", "data.patients", "items"],
+      "requireField": ["id", "patientId"],
+      "clientFilter": false,
+      "limit": 6,
+      "map": {
+        "href": "/ui/patient-chart-cf.html?recordId={id|patientId}&patientId={id|patientId}",
+        "label": ["{lastName}, {firstName}", "{name}", "Patient"],
+        "meta": [
+          { "text": "Patient" },
+          { "prefix": " - DOB ", "field": "dateOfBirth|date_of_birth" },
+          { "prefix": " - MRN ", "field": "mrn|accountNumber" }
+        ],
+        "keywords": "{lastName} {firstName} {dateOfBirth} {mrn} {email} {phoneCell}",
+        "context": {
+          "patientId": "{id|patientId}",
+          "patientName": "@label",
+          "patientMrn": "{mrn|accountNumber}",
+          "patientDob": "{dateOfBirth|date_of_birth}"
+        }
+      }
+    }
+  ]
+}
+```
+
+Adding a new entity to global search = add a source entry with `listUrl`, `itemsPath`, `map` and save to `search/default`.
+
+---
+
+## 7. `worklist` — Worklist Engine
+
+Declarative work-queue: columns, views, filters, row actions. Proves a worklist is a DEFINITION, not code.
+
+**`config_key = claims` (global, live)**
+
+**Schema:**
+```jsonc
+{
+  "id": "claims",
+  "label": "Claims",
+  "listUrl": "/api/claims?practiceId={practiceId}",
+  "itemsPath": "claims",
+  "columns": [
+    { "header": "Claim #",   "field": "claimNumber", "kind": "link",     "link": "/ui/claims.html?id={id}" },
+    { "header": "Patient",   "field": "patientName", "kind": "text" },
+    { "header": "Status",    "field": "status",      "kind": "badge" },
+    { "header": "Total",     "field": "totalCharge", "kind": "currency" },
+    { "header": "Balance",   "field": "balance",     "kind": "currency" }
   ],
-  "statusLifecycle": ["scheduled", "checked_in", "roomed", "checked_out", "completed", "cancelled"]
+  "views": [
+    { "id": "ready", "name": "Ready to Submit", "filter": { "field": "status", "op": "in", "value": ["draft","ready"] } },
+    { "id": "all",   "name": "All Claims" }
+  ],
+  "rowActionUrl": "/ui/claims.html?id={id}",
+  "rowActionLabel": "View"
+}
+```
+
+**Column kinds:** `text` · `link` (clickable with `link` template) · `badge` · `currency`  
+**View filter ops:** `in` · `eq` · `gt` · `lt`
+
+---
+
+## 8. `operations` — Business Operations Registry
+
+Named operations (automations): their API endpoint, inputs, what they produce, which workflow step they complete, what event they emit.
+
+**`config_key = default` (global, live keys):** `eligibility.check`, `claim.createFromReview`
+
+**Schema:**
+```jsonc
+{
+  "eligibility.check": {
+    "endpoint": "POST /api/eligibility/check",
+    "input": ["patientId", "insuranceId"],
+    "produces": { "entity": "eligibilityCheck", "status": "active" },
+    "completesStep": "eligibility"
+  },
+  "claim.createFromReview": {
+    "endpoint": "POST /api/charge-review/{reviewId}/approve",
+    "input": ["reviewId"],
+    "produces": { "entity": "claim", "status": "draft" },
+    "completesStep": "claim",
+    "emitsEvent": "claim.created",
+    "component": "ClaimBusinessLogic.createClaimFromReview"
+  }
 }
 ```
 
 ---
 
-### 7. `search` — Search Engine
+## 9. `form` / Configurable Forms
 
-Drives the **global search bar** (patient name / DOB / ID quick search + advanced field filters).
+CF form definitions are **NOT stored in `engine_configs`**. They live in the **`form_configurations`** table.
 
-| `config_key` | Shape | What it defines |
-|---|---|---|
-| `default` | SearchDef | Which entity types are searchable, which fields are indexed, result card shape. |
+- **API:** `GET /api/form-configurations?formType=X[&practiceId=UUID]`
+- **PUT:** `PUT /api/form-configurations` `{ formType, definition, [practiceId] }`
+- **Editor:** `/ui/cf-editor.html`
+- **Runtime:** `/ui/js/cf-runtime.js` reads the stored config at form load time
 
----
-
-### 8. `worklist` — Worklist Engine
-
-Drives **worklist views** (claims A/R, denial queue, etc.).
-
-| `config_key` | Shape | What it defines |
-|---|---|---|
-| `claims` | WorklistDef | Column definitions, default filters, sort, row actions. |
+See [PracticeForceOneCFEditor.md](PracticeForceOneCFEditor.md) for the full form definition schema.  
+57+ CF form configs are live (patient chart, scheduling, eligibility, encounters, orders, providers, payers, etc.).
 
 ---
 
-### 9. `operations` — Business Operations Engine
+## Bay Area Cardiology (prod) — Live Inventory
 
-The **operations definition registry** — which automated operations exist, their schedules, and triggers.
+Practice `18eb2605-cb43-4565-9eaf-29488fc72e5d` — what's in the DB right now:
 
-| `config_key` | Shape | What it defines |
-|---|---|---|
-| `default` | OperationsDef | Named operations (eligibility_check, claim_submit, …), their triggers and retry rules. |
-
----
-
-## Quick Reference — All config_types
-
-| `config_type` | `config_key` | Engine | Scope |
+| config_type | config_key | In prod | Notes |
 |---|---|---|---|
-| `workflow` | `lanes` | Workflow Engine | per-practice × stage |
-| `workflow` | `<workflowId>` | Workflow Engine | per-practice × stage |
-| `workflow` | `blockers` | Workflow Engine | per-practice × stage |
-| `workflow` | `review_gate` | Workflow Engine | per-practice × stage |
-| `kanban_card` | `default` | Kanban Card Renderer | per-practice × stage |
-| `kanban_panel` | `default` | Kanban Panel Renderer | per-practice × stage |
-| `menu` | `default` | Navigation Engine | per-practice × stage |
-| `form` | `<formType>` | Configurable Forms Engine | per-practice × stage |
-| `metadata` | `vocab.<name>` | Metadata Engine | global (org template) |
-| `metadata` | `entity.<name>` | Metadata Engine | global (org template) |
-| `search` | `default` | Search Engine | global (org template) |
-| `worklist` | `claims` | Worklist Engine | global (org template) |
-| `operations` | `default` | Business Operations Engine | global (org template) |
+| `workflow` | `lanes` | ✅ 22 lanes | Cardiology-specific labels (Registration Review → Patient Balance) |
+| `workflow` | `primary-visit` | ❌ uses global | Global primary-visit workflow; no cardiology override yet |
+| `workflow` | `blockers` | ❌ uses global | Global blocker catalog (denial, clearance_required, pending_email, prior_auth) |
+| `workflow` | `review_gate` | ❌ uses global | Global review gate (registration/chart/check_in/insurance) |
+| `kanban_card` | `default` | ✅ 8 lanes | Cardiology subtitle templates + extra fields per lane |
+| `kanban_panel` | `default` | ✅ 6 lanes | Full control-level section definitions per lane |
+| `menu` | `default` | ✅ 4 zones | Today / Clinical / Billing & RCM / Administration |
+
+**Query all 7 from the live API:**
+```
+/api/engine-configs?type=workflow&key=lanes&practice=18eb2605-cb43-4565-9eaf-29488fc72e5d&stage=prod
+/api/engine-configs?type=kanban_card&key=default&practice=18eb2605-cb43-4565-9eaf-29488fc72e5d&stage=prod
+/api/engine-configs?type=kanban_panel&key=default&practice=18eb2605-cb43-4565-9eaf-29488fc72e5d&stage=prod
+/api/engine-configs?type=menu&key=default&practice=18eb2605-cb43-4565-9eaf-29488fc72e5d&stage=prod
+```
+
+**`kanban_panel` patient_arrived sections (control-level, in prod now):**
+
+| Section | Controls |
+|---|---|
+| `lead` | `lane-badge` · `h3(patientName)` · `subtitle(title)` · `chip-row[chip(priority), chip-if(isDueNow), chip-if(isStale), chip-blockers(blockers)]` |
+| `nextResolution` | `label("Next Resolution")` · `strong(nextAction.label)` · `reason(reasons[0], "Why: ")` · `action-button(advance)` |
+| `details` | 6 rows: Appointment Time, Visit Type, Provider, Room, Insurance, Copay |
+| `gate` | enabled (reads from workflow/review_gate) |
+| `autopilots` | enabled |
+| `why` | "Why it's here" |
+| `move` | enabled |
+| `scheduling` | `data-row(appointmentWhen)` · `navigate-button(/ui/cf.html?formType=appointments_cf&new=1)` |
+| `technical` | enabled |
+
+**`kanban_panel` ready_for_intake (room-entry nextResolution):**
+
+| Section | Controls |
+|---|---|
+| `nextResolution` | `label("Send to Room")` · `text-input(roomNumber, action=room, maxlength=20)` · `action-button(room, "Send to Room")` |
 
 ---
 
-## Bay Area Cardiology — Live Example in DB (preprod)
-
-Practice `18eb2605-cb43-4565-9eaf-29488fc72e5d`.  
-These four definitions are live in `engine_configs` right now — look them up in the DB or via the API:
-
-```
-GET /api/engine-configs?type=kanban_panel&key=default&practice=18eb2605-cb43-4565-9eaf-29488fc72e5d&stage=preprod
-GET /api/engine-configs?type=kanban_card&key=default&practice=18eb2605-cb43-4565-9eaf-29488fc72e5d&stage=preprod
-GET /api/engine-configs?type=workflow&key=lanes&practice=18eb2605-cb43-4565-9eaf-29488fc72e5d&stage=preprod
-GET /api/engine-configs?type=menu&key=default&practice=18eb2605-cb43-4565-9eaf-29488fc72e5d&stage=preprod
-```
-
-What the `kanban_panel` demonstrates:
-- **6 lanes** have full control-level section definitions: `patient_arrived`, `ready_for_intake`, `ready_to_encounter`, `ready_for_coding`, `ready_to_submit`, `denial_appeal`.
-- Each `lead` section defines: `lane-badge + h3(patientName) + subtitle(title) + chip-row[chip(priority), chip-if(isDueNow), chip-blockers(blockers)]`
-- Each `nextResolution` section defines: `label + strong(nextAction.label) + reason(reasons[0]) + action-button(advance)`
-- The `ready_for_intake` lane shows a **room-entry** nextResolution: `label + text-input(roomNumber, action=room, maxlength=20) + action-button(room)` — this replaces the current hardcoded room-input special case in kanban.js
-- Each `details` section has cardiology-specific rows (insurance copay for arrived, chief complaint for encounter, denial code for appeals)
-- The `workflow/lanes` defines 22 cardiology lanes from registration review through patient balance collection
-- The `menu` has 4 zones — Today / Clinical / Billing & RCM / Administration — with cardiology-specific nav items
-
-**The runtime gap:** `kanban.js` `PANEL_SECTION_RENDERERS` currently maps `section.type` → hardcoded JS functions. The `controls` array in each section is not yet consumed. The next platform step is to implement a generic `renderControls(controls, card, ctx)` dispatcher in `kanban.js` so any section's controls are rendered from the definition, not from code.
-
----
-
-*Last updated: 2026-07-21 — AgentDLP.*
+*Last updated: 2026-07-21 — AgentDLP. All config_types and values verified against live build 1865.*
