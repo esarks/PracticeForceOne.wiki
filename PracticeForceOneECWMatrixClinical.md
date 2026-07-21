@@ -46,7 +46,7 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 | ECW-CL-17 | Telephone/Web Encounters QUEUE | 🟡 Backend pre-staged — GET /api/telephone-encounters/queue with status/assignedTo/highPriority filters (pending deploy) |
 | ECW-CL-18 | ROS | 🟡 Done |
 | ECW-CL-19 | Family History | 🟡 Done |
-| ECW-CL-20 | Drug Interaction review | ⬜ Not started |
+| ECW-CL-20 | Drug Interaction review | 🟡 Backend pre-staged — POST /api/drug-interactions/check (ONC-curated 28-pair engine, pending deploy) |
 | ECW-CL-21 | Patient Hub structured-data panel | 🟡 Done |
 | ECW-CL-22 | staff reply to portal message | 🟡 Done |
 | ECW-CL-23 | medication summary timeline | 🟡 Done |
@@ -75,7 +75,7 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 | ECW-CL-46 | DISEASE-ACTIVITY CALCULATORS on the homunculus exam | 🟡 Done |
 | ECW-CL-47 | exam-to-BILLING wiring + AUDIOLOGY module | ⬜ Not started |
 | ECW-CL-48 | TREATMENT | 🟡 Done |
-| ECW-CL-49 | DRUG INTERACTION browser | ⬜ Not started |
+| ECW-CL-49 | DRUG INTERACTION browser | 🟡 Backend pre-staged — POST /api/drug-interactions/override + GET /api/drug-interactions/overrides (pending deploy) |
 | ECW-CL-50 | OUTGOING REFERRAL field map | ⬜ Not started |
 | ECW-CL-51 | ORDER-DETAILS ICD-ORDER MAPPING | ⬜ Not started |
 | ECW-CL-52 | AOE | ⬜ Not started |
@@ -99,7 +99,7 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 | ECW-CL-70 | note-adjacent power tools | ⬜ Not started |
 | ECW-CL-71 | ORDERS PROGRESS widget + right-panel TO-DO | 🟡 Done |
 | ECW-CL-72 | v12 authoring accelerators | ⬜ Not started |
-| ECW-CL-73 | ORDER SETS | ⬜ Not started |
+| ECW-CL-73 | ORDER SETS | 🟡 Backend pre-staged — /api/order-sets CRUD + search + /{id}/items + /{id}/apply (pending deploy) |
 | ECW-CL-74 | progress-note Subjective carries a "Verify Histories" one-click att | 🟡 Done |
 | ECW-CL-75 | Therapeutic Injection Details editor | 🟡 Done |
 | ECW-CL-76 | opening a progress note for a FUTURE-dated encounter throws a confi | ⬜ Not started |
