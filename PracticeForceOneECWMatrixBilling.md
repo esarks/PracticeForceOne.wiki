@@ -38,12 +38,12 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 | ECW-BI-9 | paper-claim printing | ⬜ Not started |
 | ECW-BI-10 | result-based billing + charge automation defaults | ⬜ Not started |
 | ECW-BI-11 | payer-specific provider billing overrides | ⬜ Not started |
-| ECW-BI-12 | Guarantor Information dialog | ⬜ Not started |
-| ECW-BI-13 | Guarantor Account Balances view | ⬜ Not started |
+| ECW-BI-12 | Guarantor Information dialog | 🟡 Backend pre-staged — /api/guarantors CRUD (pending deploy) |
+| ECW-BI-13 | Guarantor Account Balances view | 🟡 Backend pre-staged — GET /api/guarantors/{id}/account (pending deploy) |
 | ECW-BI-14 | televisit claim detail | ⬜ Not started |
 | ECW-BI-15 | Visit Type Charge Configuration | ⬜ Not started |
 | ECW-BI-16 | per-appointment CLAIM PROVIDER override popup | ⬜ Not started |
-| ECW-BI-17 | CASES module | ⬜ Not started |
+| ECW-BI-17 | CASES module | 🟡 Backend pre-staged — /api/billing-cases + /api/billing-case-types (pending deploy) |
 | ECW-BI-18 | structured BILLING NOTES | ⬜ Not started |
 | ECW-BI-19 | Patient Charge Details window | 🟡 In Progress - CF EligibilityCF slice (1710) |
 | ECW-BI-20 | REMAINING DEDUCTIBLES on the appointment financial panel | 🟡 In Progress - CF EligibilityCF slice (1710) |
