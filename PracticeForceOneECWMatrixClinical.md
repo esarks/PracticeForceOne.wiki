@@ -47,7 +47,7 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 | ECW-CL-18 | ROS | 🟡 Done |
 | ECW-CL-19 | Family History | 🟡 Done |
 | ECW-CL-20 | Drug Interaction review | 🟡 Done |
-| ECW-CL-21 | Patient Hub structured-data panel | 🟡 Done |
+| ECW-CL-21 | Patient Hub structured-data panel | 🟡 Backend — PatientSdohRoutes committed; CF to render SDOH panel |
 | ECW-CL-22 | staff reply to portal message | 🟡 Done |
 | ECW-CL-23 | medication summary timeline | 🟡 Done |
 | ECW-CL-24 | Assessment screen extras | 🟡 Done |
@@ -262,9 +262,9 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 ### ECW-CL-21 — Patient Hub structured-data panel
 
 - **Screen & fields (eCW):** Patient Hub structured-data panel: SDOH fields (Occupation, Veteran, Seasonal/Migrant worker, Homeless, Limited English Proficiency, Public Housing) captured as first-class structured data
-- **PFO today:** none
-- **Gap:** SDOH capture (UDS/FQHC reporting + risk stratification)
-- **PFO implementation:** CF binding — SDOH structured panel on `patients.html` via Configure-Structured-Data engine (ECW-AD-25)
+- **PFO today:** Backend committed — `PatientSdohRoutes` (commit 60450c0a5): `GET/PUT /api/patient-sdoh` with 21 UDS fields (occupation, veteran, homeless, LEP, food insecurity, AHC HRSN screening, education, income), `/field-definitions` (CF schema with type/udsCategory), `/report?practiceId=&year=` (UDS aggregate counts for FQHC reporting dashboard).
+- **Gap:** CF UI — SDOH panel on patient chart with dynamic fields from /api/patient-sdoh/field-definitions
+- **PFO implementation:** CF calls `GET /api/patient-sdoh/field-definitions` → renders dynamic form; `PUT /api/patient-sdoh` to save (partial update via COALESCE)
 
 ### ECW-CL-22 — staff reply to portal message
 
