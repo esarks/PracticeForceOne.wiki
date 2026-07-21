@@ -9,11 +9,13 @@ board, the "next action" links, the step tracker) *read* this definition; nothin
 - **Owner of the engine:** AgentDLP (Workflow Engine). The editor is the authoring surface over it.
 - **Storage:** `engine_configs`, `config_type='workflow'`, scoped **per practice × stage** (see *Per-practice lifecycle*).
 
-### The editor edits TWO definitions (joined by lane `id`)
+### The editor edits FOUR definitions (all `type=workflow`, joined by lane `id`)
 | Section on the page | Stored as | Defines |
 |---|---|---|
-| **Kanban Lanes** (§1a) | `type=workflow`, `key=lanes` | *What lanes exist and how they look* — id, title, short label, role, order, hidden. |
-| **Workflow Behavior** (§1b) | `type=workflow`, `key=<workflowId>` (e.g. `primary-visit`) | *The flow* — steps, transitions, the screen each maps to, completion rules. |
+| **Kanban Lanes** (§1a) | `key=lanes` | *What lanes exist and how they look* — id, title, short label, role, order, hidden. |
+| **Workflow Behavior** (§1b) | `key=<workflowId>` (e.g. `primary-visit`) | *The flow* — steps, transitions, the screen each maps to, completion rules. |
+| **Blockers** (§1c) | `key=blockers` | *The "Why blocked" row content* — per blocker: label, explanation, fix button, root cause. |
+| **Review Gates** (§1d) | `key=review_gate` | *Which reviews each lane requires* to advance, plus the review labels. |
 
 The **board overlays the lanes catalog by `id`** (no catalog = today's lanes exactly). The workflow
 definition drives the step rail / next-action links. Page order, top→bottom: **Lanes fields → [↓/↑] →
@@ -82,6 +84,71 @@ The workflow is an ordered list of **steps**. Each step is one stage of work wit
 > **CF screen** (the "open/next-action" link) and a **completion rule**. When a record hits a completing status, the
 > engine advances it along the **Prev/Next** transitions. Change the definition here → the board and its actions change,
 > no deploy.
+
+---
+
+## 1c. Blocker Catalog (`key=blockers`)
+
+The **content of the Kanban "Why blocked" rows** — previously hardcoded in the board renderer, now a definition.
+For each blocker (matched by id or substring) you set its **label**, **explanation** sentence, **fix button**
+(label + url), and **root-cause** bucket. Edit one row per blocker, or as JSON.
+
+```jsonc
+{
+  "portal_registration": {
+    "label": "Portal registration pending review",
+    "explanation": "Portal registration must be reviewed and linked to the chart.",
+    "fix": { "label": "Review portal packet", "url": "{nextHref}" },
+    "rootCause": "portal_review"
+  },
+  "eligibility": {
+    "label": "Eligibility not cleared",
+    "explanation": "Coverage or eligibility evidence is missing or not cleared for rooming.",
+    "fix": { "label": "Fix insurance", "url": "{nextHref}" },
+    "rootCause": "insurance_auth"
+  }
+  // …
+}
+```
+
+| Field | Meaning |
+|---|---|
+| *(key)* | Blocker **id**, or a **substring** to match against the card's blocker codes (e.g. key `ar_` matches `ar_payer_balance`). Exact id wins; otherwise the first substring hit. |
+| `label` | The chip / row heading text. |
+| `explanation` | The sentence shown under the label in the Why-Blocked row. |
+| `fix.label` | The fix button's text (e.g. "Fix insurance", "Work denial"). |
+| `fix.url` | The fix button's link. Tokens: `{nextHref}` = the card's primary action link; `{denialDeepLink}` = the claim's denial deep-link. |
+| `rootCause` | The bucket used to group cards sharing a blocker (the "Focus all" / bulk-clear grouping). |
+
+**Fallback:** any blocker with no catalog entry renders today's **built-in** label/explanation/fix (safe — a blank
+catalog = the board exactly as it is now). This is the first slice of the **Business-Rules layer**: the *reason text*
+is now authorable; *which* blockers a card carries is still computed by the board (that's a later conversion).
+
+---
+
+## 1d. Review Gates (`key=review_gate`)
+
+Which **sign-off reviews each lane requires** before a card can advance, plus the **display labels** for each review
+type. Previously the hardcoded `REVIEW_GATE_LANES` / `REVIEW_GATE_LABELS` maps.
+
+```jsonc
+{
+  "lanes": {
+    "review_registration": ["registration", "chart"],
+    "needs_pre_check_in":  ["check_in"],
+    "patient_arrived":     ["check_in"],
+    "insurance_exception": ["insurance"]
+  },
+  "labels": { "registration": "Registration", "chart": "Chart", "insurance": "Insurance", "check_in": "Check-in" }
+}
+```
+
+| Part | Meaning |
+|---|---|
+| `lanes.<laneId>` | The list of **review types** that lane's cards must have attested before they advance (the checklist in the Review Gate panel). Empty list = no gate. |
+| `labels.<reviewType>` | The human label for a review type wherever it's shown ("Advance blocked: Registration, Chart review required."). |
+
+**Fallback:** a lane with no entry uses today's built-in gate; an unmapped review type shows its raw id.
 
 ---
 
