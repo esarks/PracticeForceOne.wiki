@@ -56,7 +56,7 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 | ECW-BI-27 | Case Details FULL FIELDS | 🟡 Done |
 | ECW-BI-28 | case WORKERS-COMP extras | 🟡 Done |
 | ECW-BI-29 | dx-driven CPT automation | 🟡 Done |
-| ECW-BI-30 | PQRS/MIPS QUALITY MEASURES capture at billing | 🟡 Done |
+| ECW-BI-30 | PQRS/MIPS QUALITY MEASURES capture at billing | 🟡 Backend — QualityMeasuresRoutes committed; CF to render popup |
 | ECW-BI-31 | CLAIM STATUS CODE workflow engine | 🟢 Live - CF Claim StatusesCF (1709) |
 
 **Rollup: 1 live · 30 working screen · 0 deferred · 0 not started (of 31).**
@@ -271,9 +271,9 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 ### ECW-BI-30 — PQRS/MIPS QUALITY MEASURES capture at billing
 
 - **Screen & fields (eCW):** PQRS/MIPS QUALITY MEASURES capture at billing: popup lists applicable measures per visit (110 influenza imm, 128 BMI screening+follow-up, 130 current-med documentation, 182 functional outcome, 226 tobacco screening/cessation, 236 controlling high BP, 317 BP screening) w/ per-measure MEASURED checkbox feeding quality reporting
-- **PFO today:** none
-- **Gap:** quality-measure attestation at charge time
-- **PFO implementation:** Extend `practice-ehr-charge-review.html` — applicable quality-measure attestation popup at charge time
+- **PFO today:** Backend committed — `QualityMeasuresRoutes` (commit be71c505a): `POST /api/quality-measures/suggest` (CPT+ICD→applicable measures), `/attestations` CRUD, auto-seed 15 standard CMS/HEDIS measures (CMS110/128/130/147/165/182/226/236/317/349) per org on first call. CF to render checkbox popup at charge time.
+- **Gap:** CF UI — popup during charge entry showing applicable measures with per-measure MEASURED checkbox
+- **PFO implementation:** CF calls `POST /api/quality-measures/suggest {encounterId,cptCodes,icd10Codes}` → checkbox list; `POST /api/quality-measures/attestations` per checkbox save
 
 ### ECW-BI-31 — CLAIM STATUS CODE workflow engine
 
