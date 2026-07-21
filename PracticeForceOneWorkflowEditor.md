@@ -250,6 +250,36 @@ you can open any of them and see a complete, real example rather than an empty f
 | **Workflow behavior** (`key=primary-visit`, 10 steps) | Workflow Editor → *Workflow Behavior* | this page |
 | **Card face** (21 lanes) | Kanban Editor → *Card face* | `PracticeForceOneKanbanEditor.md` |
 | **Right panel** (21 lanes, full section lists) | Kanban Editor → *Right panel* | `PracticeForceOneKanbanEditor.md` |
+| **Every lane's card + panel JSON** (all 21, live) | full copy-from reference | **`PracticeForceOneKanbanLaneReference.md`** |
+
+### Per-lane card + panel JSON — see every current setting
+
+**`PracticeForceOneKanbanLaneReference.md`** lists, for **all 21 lanes**, the live `kanban_card` and the
+full `kanban_panel` **sections** JSON — including the dynamic **Next Resolution** (`nextResolution`) and
+**Review Gate** (`gate`) sections. Below is one lane inline so you can see the shape (Review Registration —
+the only front-desk lane that carries a Review Gate):
+
+```jsonc
+// kanban_panel["review_registration"]  — the ordered section list = the whole right panel
+{ "sections": [
+    { "type": "lead" },                                  // name + chips + Next Resolution header
+    { "type": "details", "title": "Registration", "rows": [
+        { "label": "Patient",            "field": "patientName" },
+        { "label": "DOB",                "field": "patientDob" },
+        { "label": "Phone",              "field": "phone" },
+        { "label": "Requested provider", "field": "providerName" },
+        { "label": "Requested reason",   "field": "visitReason" } ] },
+    { "type": "gate" },            // ← Review Gate checklist (which reviews from key=review_gate)
+    { "type": "nextResolution" },  // ← Next Resolution panel (label from the workflow step)
+    { "type": "autopilots" }, { "type": "whyBlocked" }, { "type": "why" },
+    { "type": "move" }, { "type": "scheduling" }, { "type": "technical" }
+] }
+```
+
+The `details` **rows** are yours to define (`label` + `field`). The `gate` and `nextResolution` sections have
+no rows of their own — their **content** comes from the other definitions: the **Review Gate** checklist from
+`key=review_gate` (§1d), the **Next Resolution** label from the workflow step (§1b), and any **Why-blocked**
+rows from `key=blockers` (§1c). The panel def only decides that a section **shows** and **where**.
 
 Compact lanes-catalog example (one entry):
 ```jsonc
