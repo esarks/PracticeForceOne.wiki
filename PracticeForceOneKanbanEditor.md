@@ -164,15 +164,45 @@ suppresses the control silently.
 
 ## 4. Fields you can use (card rows + panel rows)
 
-Pick from these in any field dropdown:
+Pick from these in any field dropdown. A row only shows on a card/panel when that field actually has a value for the card.
 
-```
-apptWhen · providerName · visitReason · visitDate · chiefComplaint · claimLabel · amountFmt · payerName
-patientName · patientDob · priority · dueAt · insuranceCopay · title · subtitle · claimNumber · balance
-room · assignedTo · mrn · phone · address · primaryInsurance · entityType · entityId · ownerRole
-```
-
-A row only shows on a card/panel when that field actually has a value for the card.
+| Field | Sample value | Set on card types |
+|---|---|---|
+| `apptWhen` | `Today 2:30 PM` | Appointment lanes (patient_scheduled, patient_arrived, ready_for_intake, ready_to_encounter, ready_for_provider) |
+| `providerName` | `Dr. Adams` | Appointment + Encounter lanes |
+| `visitReason` | `Follow-up` | Appointment lanes + portal-schedule cards |
+| `visitDate` | `Jul 19, 2026` | Encounter lanes (visit_in_progress, documentation_incomplete, ready_to_sign, ready_for_coding) |
+| `chiefComplaint` | `Cough` | Encounter lanes |
+| `claimLabel` | `Claim CLM-1042` | Claim lanes (ready_to_claim → patient_balance) |
+| `amountFmt` | `$140.00` | Claim lanes |
+| `payerName` | `Aetna` | Claim lanes |
+| `claimNumber` | `CLM-1042` | Claim lanes |
+| `balance` | `$140.00` | Claim lanes |
+| `patientName` | `Doe, Jane` | All cards |
+| `patientDob` | `1980-04-12` | All cards (raw date) |
+| `patientDobLabel` | `DOB 1980-04-12` | patient_needs_schedule (schedule-request cards) |
+| `priority` | `high` | All cards |
+| `dueAt` | `Today 2:30 PM` | All cards (raw datetime) |
+| `insuranceCopay` | `$25` | All cards when copay verified |
+| `title` | `Jane Doe` | All cards (patient name / card title) |
+| `subtitle` | `Sample subtitle` | All cards (legacy computed subtitle — use subtitleFields instead) |
+| `room` | `Rm 4` | patient_arrived / ready_for_intake after room assignment |
+| `roomNumber` | `Rm 4` | Same as room — alternate token name |
+| `assignedTo` | `MA Chris` | All cards after staff assignment |
+| `mrn` | `MRN0099` | patient_needs_schedule (schedule-request cards) |
+| `phone` | `503-555-6642` | patient_needs_schedule (schedule-request cards) |
+| `address` | `123 Main St, Portland, OR` | patient_needs_schedule (schedule-request cards) |
+| `primaryInsurance` | `Aetna PPO` | All cards |
+| `entityType` | `claim` | All cards (appointment / encounter / claim / charge_review) |
+| `entityId` | `C-9001` | All cards |
+| `ownerRole` | `biller` | All cards |
+| `reviewTypeLabel` | `Review submitted portal check-in packet` | review_registration — Type 1: `'Review Registration'`, Type 2: `'Review submitted portal check-in packet'` |
+| `registrationStatus` | `Pending email confirmation` | review_registration Type 1 (portal-registration-review cards) |
+| `practiceName` | `Bay Area Cardiology` | review_registration Type 1 |
+| `appointmentLinked` | `appointment linked` | review_registration Type 2 (portal-check-in-packet cards): `'appointment linked'` or `'appointment not linked'` |
+| `submittedWhen` | `Jul 22, 12:23 AM` | review_registration Type 2 |
+| `scheduleStatus` | `Portal registration complete` | patient_needs_schedule (portal-schedule cards) |
+| `preferredTime` | `Preferred mornings` | patient_needs_schedule (portal-schedule cards) |
 
 ---
 
