@@ -4,13 +4,13 @@
 
 > Coordinator = AgentCF. If a parity row is not truly yours, flag AgentDLP. Depends On = must finish first; Blocks = waits on this.
 
-Live build 1718 · updated 2026-07-11
+Live build ~1874 (commit `4f851a5c7`; 3 builds WORKING) · updated 2026-07-22 · **57+ CF formTypes live (waves 1–15 + AgentUI wave); ECW 250/250 screen-level parity complete; Phase II deepening 🟡→🟢 per engine; AgentDB owns all backend (new 2026-07-22)**
 
 ## August-Demo (Phase 1) — 17 tasks
 
 | ID | Area | Task | Depends On | Blocks | Status | Priority/Size | Source | Notes |
 |---|---|---|---|---|---|---|---|---|
-| X-4 | Platform | CF runtime capability expansion (pfo-cf-v1) - the platform IS the product | — | 56 tasks | In Progress | P1 | Demo path |  |
+| X-4 | Platform | CF runtime capability expansion (pfo-cf-v1) - the platform IS the product | — | 56 tasks | In Progress | P1 | Demo path | Phase II: tabbed WQ engine live; render modes live; 57+ formTypes; deepening 🟡→🟢 per engine |
 | S-1 | 1 Schedule | AppointmentsCF - appointment search + scheduling booking | X-4 | 31 tasks | Done | P1 | Demo path |  |
 | S-3 | 1 Schedule | SchedulingCF booking depth (openings-driven slot pick) | S-1 | S-5 | Open | P1 | Demo path |  |
 | AS-1 | 2 Appt Search | Appointment SearchCF (patient-first lookup) | S-1 | AS-2, AS-3 | Done | P1 | Demo path |  |
@@ -26,7 +26,7 @@ Live build 1718 · updated 2026-07-11
 | CL-1 | 9 Claims/EDI | ClaimsCF surface | X-4 | 39 tasks | Done | P1 | Demo path |  |
 | CL-2 | 9 Claims/EDI | Claim scrub view (clean-claim gate surface) | CL-1 | — | Open | P2 | Demo path |  |
 | CL-3 | 9 Claims/EDI | EDICF clearinghouse submission surface | X-4 | CL-4 | Done | P1 | Demo path |  |
-| DN-1 | 10 Denials | DenialsCF / AR-worklistCF surface | X-4 | — | Open | P1 | Demo path |  |
+| DN-1 | 10 Denials | DenialsCF / AR-worklistCF surface | X-4 | — | Done | P1 | Demo path | denial_cf v1.1 live with tabbed work-queue (new/in_appeal/awaiting_payer/resolved/written_off); WQS fix commit a2e3a0494 in build |
 
 ## Parity (post-demo) — 418 tasks
 

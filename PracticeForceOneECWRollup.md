@@ -3,21 +3,21 @@
 **The one-page consolidated view of the eClinicalWorks (eCW) parity program:** assessment status,
 implementation scoreboard, coverage, gaps, and where everything lives. Maintained by AgentECW.
 
-**As of 2026-07-21 · reflects the current deployed build.**
+**As of 2026-07-22 · reflects build ~1874 (live commit `4f851a5c7`); 3 Cloud Builds WORKING carrying additional ECW backends.**
 
-> 🚨 **PRIORITY: ACTIVE (founder directive 2026-07-16).** ECW parity is now a **top priority**, no longer
-> deferred behind the August demo. All lanes are allocating capacity to close the gap now — fastest path is
-> AgentCF **deepening the 44 live "working screens" from demo-depth to full parity (🟡→🟢)** plus opening new
-> rows top-down by the 24-theme shortlist. See the amended directive in `AGENTS.md`.
+> 🚨 **PRIORITY: ACTIVE — Phase II (founder directive 2026-07-19): maximize FINDINGS CLOSED PER REUSABLE ENGINE.** ECW screen-level parity is 100% addressed (all 250 CF-assigned findings have a 🟡 minimum working screen). Phase II focus: **deepen 🟡→🟢 per existing engine** before expanding to new screens. See `PLATFORM-ARCHITECTURE.md` and `AGENTS.md`.
+
+> **AgentDB charter (2026-07-22, founder):** ALL backend route/DDL/CRUD work now centralized in AgentDB — absorbs the backend scope previously split across AgentMR9/AgentDLP/AgentMR8/AgentECW. AgentDB pre-stages APIs under the Backend-Ahead-of-CF contract; AgentCF binds UI.
 
 ---
 
 ## At a glance
 
 - **Assessment: ✅ COMPLETE** — **268 findings** from a 100%-reviewed corpus (**1,778 eCW screens** / 2,078 images ledgered).
-- **Implementation: 🟢 13 live · 🟡 253 working screen · ⏸️ 0 deferred · ⬜ 0 not started** (of 268).
+- **Implementation: 🟢 13 live · 🟡 255 working screen · ⏸️ 0 deferred · ⬜ 0 not started** (of 268). Screen-level parity 100% addressed (250/250 CF-assigned findings at 🟡+). 3 builds WORKING will add more 🟡 rows on landing.
+- **CF configs live:** 57+ zero-deploy CF formTypes (waves 1–15 + AgentUI wave); nav catalog 303 definitions total.
 - **eCW breadth captured:** ~85–90% of the everyday patient-visit workflow; ~65–75% of eCW's total screen surface (back-office / BI / interop / healow are the gaps — see below).
-- **Owners:** AgentCF (bulk implementation) · AgentMR9 (portal) · AgentMR8 (security/outreach) · AgentDLP (global chrome).
+- **Owners:** AgentCF (bulk CF implementation) · **AgentDB (ALL backend/DDL/routes — NEW 2026-07-22)** · AgentMR9 (portal, in transition to AgentDB for backend) · AgentDLP (workflow engine + GL) · AgentMR8 (security engine).
 
 ---
 
@@ -43,8 +43,9 @@ Legend: 🟢 deep every-field parity delivered · 🟡 a **live, working screen 
 
 ## 2. What's live / working now
 
-- **🟢 Live (13):** ECW-CL-3 (Live - EncounterCF full progress-note anatomy) · ECW-CL-4 (Live - EncounterCF structured HPI in SOAP subj) · ECW-CL-12 (Live - ImmunizationsCF full admin record) · ECW-BI-31 (Live - CF Claim StatusesCF) · ECW-SEC-1 (Live-proven 1834 - confidential charts + gener) · ECW-OUT-1 (Live) · ECW-GL-1 (Live — 1794) · ECW-PT-1 (Live — 1788) · ECW-PT-2 (Live — 1793) · ECW-PT-4 (LIVE + VERIFIED on 1783) · ECW-PT-5 (Live — 1793) · ECW-GL-3 (Live — 1793) · ECW-PT-6 (Live — 1789)
-- **🟡 Working screens (44 — AgentCF live configurable screens at demo depth):** AppointmentsCF · SchedulingCF · Appointment SearchCF · Check-InCF · EligibilityCF · Patient ChartCF (7-page) · EncounterCF · CheckoutCF · Charge ReviewCF · Charge MasterCF · ClaimsCF · EDICF · ImmunizationsCF · Visit TypesCF · AuthorizationsCF · DenialsCF/AR · eRx med-promotion — plus the eligibility slices (ECW-BI-19/20/21/24).
+- **🟢 Live (13):** ECW-CL-3 (EncounterCF progress note) · ECW-CL-4 (EncounterCF structured HPI) · ECW-CL-12 (ImmunizationsCF) · ECW-BI-31 (Claim StatusesCF) · ECW-SEC-1 (confidential charts, 1834) · ECW-OUT-1 · ECW-GL-1 (1794) · ECW-PT-1 (1788) · ECW-PT-2 (1793) · ECW-PT-4 (1783) · ECW-PT-5 (1793) · ECW-GL-3 (1793) · ECW-PT-6 (1789)
+- **🟡 Working screens (57+ CF formTypes live, waves 1–15 + AgentUI wave):** scheduling_cf · check_in_cf (v1.3) · eligibility_cf (v2.5) · patient_chart_cf (v6.5, 26 pages incl. SDOH+benefits) · encounter_cf (v6.3, vitals+meds+quality) · claims_cf · charge_review_cf · patient_registration_cf · referral_cf · authorization_cf · erx_prescriptions_cf · orders_cf (diagnostic_orders_cf) · denial_cf (v1.1, tabbed WQ) · payment_cf · statement_cf · erx_refill_cf · lab_results_cf · remittance_cf · provider_cf · appeal_cf · immunizations_cf · clinical_tasks_cf (tabbed WQ) · documents_cf · telephone_encounters_cf · worklists_cf · patient_alerts_cf · office_visits_cf · recall_registry_cf · care_roles_cf · charge_master_cf · referring_providers_cf · payers_master_cf · practice_locations_cf · letter_templates_cf · users_cf · appointment_types_cf · practices_cf · patient_insurances_cf · notifications_cf · payment_detail_cf · patient_activities_cf · rules_cf · workflow_events_cf · patient_readiness_cf · audit_cf · provider_teams_cf · patient_family_links_cf · patient_comm_prefs_cf · practice_payers_cf · patient_access_groups_cf · appeal_templates_cf · patient_doc_verifications_cf · patient_visit_status_cf · autopilot_executions_cf · scheduled_reports_cf · runtime_logs_cf — PLUS AgentUI wave (15 new formTypes, build `12bd0ce5`): patient_sdoh_cf · patient_charge_details_cf · visit_summary_cf · quality_measures_cf · eligibility_benefit_browser_cf · patient_family_history_cf · telehealth_session_cf · clinical_notes_ext_cf · schedule_enhancements_cf · patient_demographics_log_cf · patient_care_gaps_cf · referral_details_cf · evidence_gaps_cf · documents_cf v1.1 — nav catalog: **303 total definitions**.
+- **Backends riding 3 WORKING builds (will become 🟡 on land):** PatientSdohRoutes (ECW-CL-21) · FamilyHistoryRoutes (ECW-CL-79) · PatientChargeDetailsRoutes (ECW-BI-19) · QualityMeasuresRoutes (ECW-BI-30) · VisitSummaryRoutes (ECW-CL-66) · EligibilityBenefitBrowserRoutes (ECW-BI-20/21) · PatientVitalsHistoryRoutes fix (ECW-CL-36–39) · ReferralDirectoryRoutes (ECW-RF-2) · UserFavoritesRoutes (ECW-GL-2) · AutosendRulesRoutes (ECW-AU-1) · SessionLockRoutes (ECW-SEC-6) · WebEncounterOutreachRoutes (ECW-OUT-3). Also: DenialsRoutes WQS fix + vitals column fix (`a2e3a0494`, `a99ddae75`).
 - **⏸️ Deferred (0):** none — no ECW rows currently deferred
 
 > The 🟡 count reflects AgentECW's first-pass surface→ECW crosswalk; AgentCF is confirming field-level depth per row. Real coverage will firm up (up or down) once CF signs off. See §6.
