@@ -42,6 +42,49 @@ Controls what each card shows on the board. For the selected lane:
 
 **Leave everything blank → the card renders like today.**
 
+### 2a. Card action buttons — `actions` object
+
+The `actions` key in the lane definition controls every action button on the card face.
+When `actions` is set, it replaces the hardcoded defaults; when omitted, defaults apply.
+
+| Key | Type | What it controls |
+|---|---|---|
+| `next.label` | string | Override the primary button label only (API path/method kept from card builder) |
+| `secondary[]` | array | Replace secondary action buttons. Each item: `{ label, href, showWhen?, hideWhen? }` |
+| `backward` | object | Replace the "Back → …" button: `{ label, href }` |
+| `showEvents` | boolean | Show/hide the **Events** button (default `true`) |
+| `showJourney` | boolean | Show/hide the **Journey** button (default `true`; auto-hidden if no patientId) |
+
+**`href` templates** — `{field}` placeholders are resolved from the card object at render time:
+```
+/ui/cf.html?formType=appointments_cf&recordId={appointmentId}&practiceId={practiceId}
+```
+
+**`showWhen` / `hideWhen`** — field name on the card; the button is shown only when that field is truthy (`showWhen`) or hidden when truthy (`hideWhen`):
+```jsonc
+{ "label": "Open Appointment", "href": "...", "showWhen": "appointmentId" }
+{ "label": "Schedule Patient", "href": "...", "showWhen": "patientId", "hideWhen": "appointmentId" }
+```
+
+**Example — appointment lane with Modify button and no Journey:**
+```jsonc
+{
+  "subtitleFields": ["apptWhen", "providerName", "visitReason"],
+  "separator": " | ",
+  "actions": {
+    "secondary": [
+      { "label": "Modify appointment",
+        "href": "/ui/cf.html?formType=appointments_cf&recordId={appointmentId}&practiceId={practiceId}&label=Appointment&seed=/ui/form-configs/appointments-default.json",
+        "showWhen": "appointmentId" }
+    ],
+    "backward": { "label": "Back → (Modify Appointment)",
+                  "href": "/ui/cf.html?formType=appointments_cf&recordId={appointmentId}&practiceId={practiceId}&label=Appointment&seed=/ui/form-configs/appointments-default.json" },
+    "showEvents": true,
+    "showJourney": false
+  }
+}
+```
+
 ---
 
 ## 3. Right panel (detail) — the section builder
@@ -218,8 +261,18 @@ Use the arrows to sync either direction, then **Save**.
 ### Definition shapes
 ```jsonc
 // kanban_card (key=default) — one entry per lane
-{ "ready_to_encounter": { "subtitleFields": ["apptWhen","providerName","visitReason"],
-                          "separator": " | ", "extraFields": [{ "label":"Room", "field":"room" }] } }
+{ "ready_to_encounter": {
+    "subtitleFields": ["apptWhen","providerName","visitReason"],
+    "separator": " | ",
+    "extraFields": [{ "label":"Room", "field":"room" }],
+    "actions": {
+      "secondary": [{ "label": "Modify appointment",
+                      "href": "/ui/cf.html?formType=appointments_cf&recordId={appointmentId}&practiceId={practiceId}&label=Appointment&seed=/ui/form-configs/appointments-default.json",
+                      "showWhen": "appointmentId" }],
+      "showEvents": true,
+      "showJourney": true
+    }
+} }
 
 // kanban_panel (key=default) — section-based, minimal (dynamic sections, no controls)
 { "review_registration": { "sections": [
