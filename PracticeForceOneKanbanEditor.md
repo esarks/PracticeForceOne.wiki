@@ -25,6 +25,36 @@ directly via `/api/engine-configs`.
 
 ## 1. Lane Catalog — `kanban_card` key=`lanes`
 
+### Where lanes are defined
+
+Lane definitions live in two places, resolved at runtime in this order:
+
+1. **DB override (per practice/stage):** `engine_configs` row with `type=kanban_card`, `key=lanes`.
+   The Kanban Editor's **Lanes** mode writes here. This is the canonical location for any
+   per-practice customization of lane order, titles, roles, or transitions.
+
+2. **Code fallback (`DEFAULT_LANES` in `kanban-editor.js`):** When no DB row exists for a practice,
+   the engine falls back to the hardcoded `DEFAULT_LANES` array in
+   `ui/public/js/kanban-editor.js`. This defines the global workflow sequence and all lane IDs.
+   Editing `DEFAULT_LANES` requires a code deploy; editing the DB row does not.
+
+**Rule:** always PUT a `kanban_card/lanes` row for a practice before changing lane order or adding
+lane-specific card/panel definitions — the fallback is global, not practice-aware.
+
+The full `DEFAULT_LANES` sequence (code baseline as of 2026-07-23):
+
+```
+review_registration, patient_needs_schedule, patient_scheduled, patient_arrived,
+insurance_exception, ready_for_intake, ready_to_encounter, ready_for_provider,
+visit_in_progress, in_room, provider_visit_complete, clinical_follow_up,
+documentation_incomplete, ready_to_sign, discharge_pending, post_visit_paperwork,
+ready_for_coding, ready_to_claim, claim_needs_scrub, ready_to_submit,
+claim_submitted, claim_in_adjudication, claim_payment_received, claim_exception,
+payer_response, billing_hold, prior_auth_pending, denial_appeal, ar_follow_up,
+awaiting_scheduling, appointment_confirmed, needs_pre_check_in, patient_balance,
+blocked_review
+```
+
 The `value` is an **ordered array** of lane objects. Array order is the canonical workflow sequence
 (left → right on the board); `advance`/`revert` on each lane drive the definition-based forward and
 backward transitions rendered by the `move` panel section and `action-button`/`undo-button` controls.
