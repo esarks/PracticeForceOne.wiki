@@ -778,12 +778,47 @@ move → scheduling → technical
 
 ---
 
-## 8. Complete right panel example — `example_review`
+## 8. Complete example — adding `example_review` lane + right panel
 
-A custom review lane inserted between *Patient Needs Appointment* and *Patient Scheduled*.
-Staff open the panel, optionally open the chart, then click **Example Review Completed** to
-advance the card. The `action-button` fires `advance.to = patient_scheduled` automatically
-from the lane catalog; no extra wiring is needed.
+This example adds a custom review lane between *Patient Needs Appointment* and *Patient Scheduled*.
+
+### Step 1 — Lanes catalog (`kanban_card` key=`lanes`)
+
+The lanes array uses four fields per entry: `id`, `title`, `shortLabel`, `role`.
+Add your new lane at the position you want it to appear on the board.
+The full array with `example_review` inserted after `patient_needs_schedule`:
+
+```json
+[
+  { "role": "all",        "shortLabel": "All",   "id": "all_work",              "title": "All Work" },
+  { "role": "front_desk", "shortLabel": "Reg",   "id": "review_registration",   "title": "Review Registration" },
+  { "role": "front_desk", "shortLabel": "Appt?", "id": "patient_needs_schedule","title": "Patient Needs Appointment" },
+  { "role": "front_desk", "shortLabel": "ExRev", "id": "example_review",        "title": "Example Review" },
+  { "role": "front_desk", "shortLabel": "Appt",  "id": "patient_scheduled",     "title": "Patient Scheduled" },
+  { "role": "front_desk", "shortLabel": "Arr",   "id": "patient_arrived",       "title": "Patient Arrived" },
+  { "role": "front_desk", "shortLabel": "Ins",   "id": "insurance_exception",   "title": "Insurance Exception" },
+  { "role": "clinical",   "shortLabel": "Room",  "id": "ready_for_intake",      "title": "Ready For Rooming" },
+  { "role": "clinical",   "shortLabel": "Intk",  "id": "ready_to_encounter",    "title": "Rooming / Intake In Progress" },
+  { "role": "provider",   "shortLabel": "Prov",  "id": "ready_for_provider",    "title": "Ready For Provider" },
+  { "role": "provider",   "shortLabel": "Enc",   "id": "visit_in_progress",     "title": "Provider Encounter In Progress" },
+  { "role": "clinical",   "shortLabel": "F/U",   "id": "clinical_follow_up",    "title": "Clinical Follow-Up" },
+  { "role": "provider",   "shortLabel": "Doc",   "id": "documentation_incomplete","title": "Provider Documentation Incomplete" },
+  { "role": "provider",   "shortLabel": "Sign",  "id": "ready_to_sign",         "title": "Ready To Sign Encounter" },
+  { "role": "billing",    "shortLabel": "Code",  "id": "ready_for_coding",      "title": "Ready For Coding" },
+  { "role": "billing",    "shortLabel": "Claim", "id": "ready_to_claim",        "title": "Ready To Claim" },
+  { "role": "billing",    "shortLabel": "Scrub", "id": "claim_needs_scrub",     "title": "Claim Needs Scrub" },
+  { "role": "billing",    "shortLabel": "Sub",   "id": "ready_to_submit",       "title": "Ready To Submit" },
+  { "role": "billing",    "shortLabel": "Payer", "id": "payer_response",        "title": "Payer Response Needed" },
+  { "role": "denial",     "shortLabel": "Den",   "id": "denial_appeal",         "title": "Denial / Appeal Needed" },
+  { "role": "billing",    "shortLabel": "A/R",   "id": "ar_follow_up",          "title": "A/R Follow-Up" },
+  { "role": "front_desk", "shortLabel": "Bal",   "id": "patient_balance",       "title": "Patient Balance Needed" },
+  { "role": "all",        "shortLabel": "Blk",   "id": "blocked_review",        "title": "Blocked / Needs Review" }
+]
+```
+
+The new entry is the only change from the base catalog — position in the array controls column order on the board.
+
+### Step 2 — Right panel (`kanban_panel` key=`example_review`)
 
 ```json
 {
@@ -822,18 +857,11 @@ from the lane catalog; no extra wiring is needed.
 }
 ```
 
-Required lane catalog entry (`kanban_card` key=`lanes`):
+### Notes
 
-```json
-{
-  "id": "example_review",
-  "title": "Example Review",
-  "shortLabel": "ExRev",
-  "role": "front_desk",
-  "advance": { "to": "patient_scheduled",     "label": "Mark Review Complete" },
-  "revert":  { "to": "patient_needs_schedule","label": "Return to Needs Appointment" }
-}
-```
+- The lane entry only needs `id`, `title`, `shortLabel`, `role` — no `advance`/`revert` required.
+- The `action-button` and `undo-button` in the right panel fire the backend-computed next/undo action for the card, or fall back to prompting the user to move the card manually via the `move` section.
+- Save the lanes array first, then save the right panel definition. Both must be saved under **Pre-production** before you promote.
 
 ---
 
