@@ -778,7 +778,7 @@ move → scheduling → technical
 
 ---
 
-## 8. Complete example — adding `example_review` lane + right panel
+## 8. Complete example — adding `test_review_lane` lane + right panel
 
 This example adds a custom review lane between *Patient Needs Appointment* and *Patient Scheduled*.
 
@@ -786,14 +786,14 @@ This example adds a custom review lane between *Patient Needs Appointment* and *
 
 The lanes array uses four fields per entry: `id`, `title`, `shortLabel`, `role`.
 Add your new lane at the position you want it to appear on the board.
-The full array with `example_review` inserted after `patient_needs_schedule`:
+The full array with `test_review_lane` inserted after `patient_needs_schedule`:
 
 ```json
 [
   { "role": "all",        "shortLabel": "All",   "id": "all_work",              "title": "All Work" },
   { "role": "front_desk", "shortLabel": "Reg",   "id": "review_registration",   "title": "Review Registration" },
   { "role": "front_desk", "shortLabel": "Appt?", "id": "patient_needs_schedule","title": "Patient Needs Appointment" },
-  { "role": "front_desk", "shortLabel": "ExRev", "id": "example_review",        "title": "Example Review" },
+  { "id": "test_review_lane", "title": "Test Review Lane", "shortLabel": "Test", "role": "all" },
   { "role": "front_desk", "shortLabel": "Appt",  "id": "patient_scheduled",     "title": "Patient Scheduled" },
   { "role": "front_desk", "shortLabel": "Arr",   "id": "patient_arrived",       "title": "Patient Arrived" },
   { "role": "front_desk", "shortLabel": "Ins",   "id": "insurance_exception",   "title": "Insurance Exception" },
@@ -818,7 +818,7 @@ The full array with `example_review` inserted after `patient_needs_schedule`:
 
 The new entry is the only change from the base catalog — position in the array controls column order on the board.
 
-### Step 2 — Right panel (`kanban_panel` key=`example_review`)
+### Step 2 — Right panel (`kanban_panel` key=`test_review_lane`)
 
 ```json
 {
@@ -845,10 +845,10 @@ The new entry is the only change from the base catalog — position in the array
       "type": "nextResolution",
       "enabled": true,
       "controls": [
-        { "kind": "heading",         "text": "Chart Review" },
+        { "kind": "heading",         "text": "Test Review" },
         { "kind": "paragraph",       "text": "Review the patient chart, verify demographics and insurance, then mark complete to schedule the appointment." },
         { "kind": "navigate-button", "label": "Open Chart", "href": "/ui/chart.html?patientId={patientId}", "showWhen": "patientId" },
-        { "kind": "action-button",   "label": "Example Review Completed" },
+        { "kind": "action-button",   "label": "Test Review Completed" },
         { "kind": "undo-button" }
       ]
     },
