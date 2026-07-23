@@ -1,349 +1,766 @@
-# PracticeForceOne Kanban Editor
+# PracticeForceOne Kanban Editor — Definition Reference
 
-**Purpose:** customize, per lane, **how a Kanban card looks** (the board tile) and **what the right
-detail panel shows** — as *definitions*, no code, no deploy. Edited **per practice × stage**.
+Last updated: 2026-07-23
+Status: Authoritative reference for every tag and sub-tag recognized by the Kanban Engine.
 
-**URL:** `/ui/kanban-editor.html` — sidebar **System → Kanban Editor** (admin only).
-
-**Golden rule:** **leave a lane blank and it renders exactly like today.** You only override the lanes
-you choose. Storage: `engine_configs`, `config_type='kanban_card'` (card face) and `'kanban_panel'`
-(right panel), each keyed by lane id.
+Related: [PracticeForceOneKanban.md](PracticeForceOneKanban.md)
 
 ---
 
-## 1. The toolbar (top of the page)
+## Overview
 
-| Control | What it does |
-|---|---|
-| **Practice** | *Global default (template)* or a specific clinic. Definitions are per-practice. |
-| **Stage** | **Pre-production** (draft) or **Production** (live). Hidden on the Global template. |
-| **Copy from…** | Seed this practice's config from another practice or the template (dropdown). |
-| **▶ Promote to Production** | Publish this practice's pre-production kanban config to production (live). |
-| **What to edit** | **Card face (board tile)** or **Right panel (detail)** — the two things you can customize. |
-| **Lane** | Which lane you're editing (All Work, Review Registration, …, Blocked / Needs Review). |
-| **Save** | Persist the current mode's definition to the selected Practice × Stage. |
+The Kanban Engine is definition-driven. All card face layouts, right-panel section orders, action
+buttons, lane transitions, and chip sets come from three rows in `engine_configs`:
 
-**Workflow:** pick Practice = your clinic, Stage = **Pre-production** → edit → **Save** → check it →
-**Promote to Production**. To preview your own pre-prod live, set **Settings → Definition Stage =
-Pre-production**.
-
----
-
-## 2. Card face (board tile)
-
-Controls what each card shows on the board. For the selected lane:
-
-- **Subtitle fields** — pick fields (in order); their values are joined by the **Separator** (empties
-  dropped). This is the card's main line. Reorder with ↑ ↓, remove with ✕, add with **+ Field**.
-- **Separator** — the text between subtitle fields (default ` | `).
-- **Advanced: subtitle template** — an alternative free-form line using `{field}` tokens
-  (e.g. `{patientName} · {payerName}`). Used **only when no subtitle fields** are set.
-- **Extra detail rows on the card** — additional `label + field` lines under the subtitle.
-
-**Leave everything blank → the card renders like today.**
-
-### 2a. Card action buttons — `actions` object
-
-The `actions` key in the lane definition controls every action button on the card face.
-When `actions` is set, it replaces the hardcoded defaults; when omitted, defaults apply.
-
-| Key | Type | What it controls |
+| `engine_configs.type` | `engine_configs.key` | Controls |
 |---|---|---|
-| `next.label` | string | Override the primary button label only (API path/method kept from card builder) |
-| `secondary[]` | array | Replace secondary action buttons. Each item: `{ label, href, showWhen?, hideWhen? }` |
-| `backward` | object | Replace the "Back → …" button: `{ label, href }` |
-| `showEvents` | boolean | Show/hide the **Events** button (default `true`) |
-| `showJourney` | boolean | Show/hide the **Journey** button (default `true`; auto-hidden if no patientId) |
+| `kanban_card` | `lanes` | Lane catalog (order, titles, roles, transitions) |
+| `kanban_card` | `<laneId>` | Card face layout (rows, actions, subtitle) |
+| `kanban_panel` | `<laneId>` | Right-panel section order and content |
 
-**`href` templates** — `{field}` placeholders are resolved from the card object at render time:
-```
-/ui/cf.html?formType=appointments_cf&recordId={appointmentId}&practiceId={practiceId}
-```
+The Kanban Editor at `/ui/kanban-editor.html` writes and reads these rows. You can also PUT them
+directly via `/api/engine-configs`.
 
-**`showWhen` / `hideWhen`** — field name on the card; the button is shown only when that field is truthy (`showWhen`) or hidden when truthy (`hideWhen`):
-```jsonc
-{ "label": "Open Appointment", "href": "...", "showWhen": "appointmentId" }
-{ "label": "Schedule Patient", "href": "...", "showWhen": "patientId", "hideWhen": "appointmentId" }
-```
+---
 
-**Example — appointment lane with Modify button and no Journey:**
-```jsonc
+## 1. Lane Catalog — `kanban_card` key=`lanes`
+
+The `value` is an **ordered array** of lane objects. Array order is the canonical workflow sequence
+(left → right on the board); `advance`/`revert` on each lane drive the definition-based forward and
+backward transitions rendered by the `move` panel section and `action-button`/`undo-button` controls.
+
+### Lane object
+
+| Tag | Type | Required | Description |
+|---|---|---|---|
+| `id` | string | yes | Unique lane identifier — must match `kanban_card` and `kanban_panel` keys |
+| `title` | string | yes | Display name shown in lane headers and right-panel lead |
+| `shortLabel` | string | | Abbreviated label for narrow board columns |
+| `role` | string | | Staff role that owns this lane: `all`, `front_desk`, `clinical`, `provider`, `billing`, `admin`, `denial` |
+| `hidden` | boolean | | `true` hides the lane column from the board view |
+| `advance` | object | | Forward transition (see below) |
+| `revert` | object | | Backward transition (see below) |
+
+### `advance` / `revert` objects
+
+| Tag | Type | Description |
+|---|---|---|
+| `to` | string | Destination lane ID |
+| `label` | string | Button label (default: `"Advance"` or `"Undo"`) |
+| `requireInputs` | string[] | Field keys that must be non-empty before the transition fires; the engine shows an error and focuses the first empty input |
+
+Example:
+```json
 {
-  "subtitleFields": ["apptWhen", "providerName", "visitReason"],
-  "separator": " | ",
-  "actions": {
-    "secondary": [
-      { "label": "Modify appointment",
-        "href": "/ui/cf.html?formType=appointments_cf&recordId={appointmentId}&practiceId={practiceId}&label=Appointment&seed=/ui/form-configs/appointments-default.json",
-        "showWhen": "appointmentId" }
-    ],
-    "backward": { "label": "Back → (Modify Appointment)",
-                  "href": "/ui/cf.html?formType=appointments_cf&recordId={appointmentId}&practiceId={practiceId}&label=Appointment&seed=/ui/form-configs/appointments-default.json" },
-    "showEvents": true,
-    "showJourney": false
-  }
+  "id": "ready_for_intake",
+  "title": "Ready For Rooming",
+  "role": "clinical",
+  "advance": { "to": "ready_to_encounter", "label": "Send to Room", "requireInputs": ["roomNumber"] },
+  "revert":  { "to": "patient_arrived",    "label": "Undo Check-In" }
 }
 ```
 
 ---
 
-## 3. Right panel (detail) — the section builder
+## 2. Card Face Definition — `kanban_card` key=`<laneId>`
 
-The right detail panel is built from an **ordered list of sections**. Click **"Reset to full panel"** to
-load today's complete layout, then **toggle / reorder / remove** sections to taste.
+The `value` object controls what appears on each card in the board column.
 
-Each section row: a **checkbox** (show/hide), the section name, **↑ ↓** (reorder), **✕** (remove).
-**+ Add section** (with the type dropdown) adds one; **Reset to full panel** restores the full default set.
+### Top-level tags
 
-### Section types
-| Section type | Editable? | What it is |
+| Tag | Type | Description |
 |---|---|---|
-| `lead` | ✅ controls | Lane label badge, patient name, priority/AI/blocker chips, primary action button. |
-| `details` | ✅ rows | A titled block of `label + field` rows you define. |
-| `custom` | ✅ rows | Another titled rows block (add as many as you like). |
-| `gate` | dynamic | The lane's sign-off checklist / "Advance blocked" gate. |
-| `nextResolution` | ✅ controls | The full next-action panel (title, subtitle, action buttons). |
-| `autopilots` | dynamic | Pre-check-in / check-in / post-visit one-tap actions. |
-| `whyBlocked` | dynamic | Blocker root-cause panel. |
-| `why` | dynamic | The reasons list. |
-| `move` | dynamic | Advance / revert buttons. |
-| `scheduling` | ✅ controls | Appointment data rows + navigate button(s). |
-| `technical` | dynamic | Collapsed patient/technical fields. |
+| `rows[]` | array | **Primary layout.** Ordered list of row objects (see §2.1). When present, replaces the legacy layout entirely. |
+| `subtitleFields[]` | string[] | Legacy. Field names joined into the subtitle line. Superseded by a `subtitle` row in `rows[]`. |
+| `separator` | string | Separator for `subtitleFields` (default: `" | "`). |
+| `subtitle` | string | Legacy. Static subtitle template with `{fieldName}` tokens. |
+| `extraFields[]` | object[] | Legacy. Extra meta rows `{field, label}`. |
+| `actions` | object | Button overrides (see §2.2). |
 
-- **Editable (rows)** sections — add `label + field` rows (e.g. Details → Provider / Reason / Room).
-- **Editable (controls)** sections — can carry a `controls[]` array that defines each individual UI element
-  (labels, chips, buttons, text inputs, data rows) — see §3a below.
-- **Dynamic** sections — fixed rendering from the card / workflow / gate. Choose **whether** they show and **where**.
+### 2.1 `rows[]` — card face rows
 
-**No sections configured for a lane → the board renders today's exact default panel.**
+Each row renders one visual line on the card. Rows are rendered in order.
 
 ---
 
-### 3a. Control-level definitions — `controls[]` within a section
+#### `type: "title"`
 
-Sections that accept a `controls[]` array let you define the exact UI elements inside them.
-If a section has no `controls`, it falls back to the hardcoded renderer. When `controls` is present,
-the `renderControls` engine drives rendering entirely from the definition — no code, no deploy.
+The card's primary identity line (patient name or record title) with an assignment chip.
 
-**Control kinds**
+| Tag | Type | Default | Description |
+|---|---|---|---|
+| `field` | string | `"title"` | Card field to render as the bold title |
+| `showAssignment` | boolean | `true` | When true, renders the assignment chip (assigned-to name or role) next to the title |
 
-| `kind` | What it renders | Key fields |
+```json
+{ "type": "title", "field": "title", "showAssignment": true }
+```
+
+---
+
+#### `type: "field"`
+
+A single field value rendered as a meta line, optionally with a label prefix.
+
+| Tag | Type | Description |
 |---|---|---|
-| `lane-badge` | Colored lane label chip in the header | `field` (field path on card) |
-| `h3` | Section heading `<h3>` | `field` or `text` (literal) |
-| `subtitle` | Secondary `<p>` line | `field` or `text` |
-| `chip-row` | A horizontal row of chips | `items[]` (see chip item kinds below) |
-| `label` | Inline styled span | `field` or `text`; optional `class` |
-| `strong` | Bold inline text | `field` or `text` |
-| `reason` | Italic reason/subtitle line | `field` or `text` |
-| `action-button` | Primary action button | `action`: `advance` (next step) or `room` (save room number) |
-| `text-input` | Room number / free-text input | `id`, `placeholder` |
-| `data-row` | Label + value row | `label`, `field` |
-| `navigate-button` | Link/button to another screen | `label`, `href`, optional `class` |
+| `field` | string | Card field name (see §5 for available token fields) |
+| `label` | string | Optional prefix label (e.g. `"DOB"`) |
+| `format` | string | `"date"` formats the value as a short date (`Jul 19, 2026`) |
 
-**Chip item kinds** (inside `chip-row.items[]`)
+```json
+{ "type": "field", "field": "patientDob", "label": "DOB", "format": "date" }
+```
 
-| `kind` | What it renders |
+---
+
+#### `type: "subtitle"`
+
+Multiple fields joined into a single meta line.
+
+| Tag | Type | Default | Description |
+|---|---|---|---|
+| `fields` | string[] | | Card field names to join; empty/null values are skipped |
+| `separator` | string | `" | "` | Join separator |
+
+```json
+{ "type": "subtitle", "fields": ["visitDate", "chiefComplaint", "providerName"], "separator": " | " }
+```
+
+---
+
+#### `type: "chips"`
+
+Status chip badges row.
+
+| Tag | Type | Description |
+|---|---|---|
+| `fields` | string[] | Chip categories to include (ordered). Omit `fields` to render all chips. |
+
+Available chip categories:
+
+| Category | Renders |
 |---|---|
-| `chip` | Always-visible chip — `label` (literal) or `field` (card field path) |
-| `chip-if` | Conditional chip — shown only if `field` is truthy |
-| `chip-blockers` | Expands into one chip per blocker code on the card |
+| `status` | `card.chipStatus` — e.g. appointment status |
+| `date` | `card.chipDate` — e.g. appointment date/time |
+| `provider` | `card.chipProvider` — provider name chip |
+| `room` | `card.chipRoom` — room assignment (styled blue) |
+| `insurance` | Insurance-verified badge with copay (green checkmark) |
+| `ai_priority` | AI priority score + factor chips (only when AI sort is active) |
+| `due_now` | Red "due now" chip when the card is overdue |
+| `stale` | Red "stale" chip when the card has not moved in too long |
+| `blockers` | One red chip per active blocker |
 
-**Field path syntax** — `field` values are dot-notation paths on the card object
-(`nextAction.label`, `providerName`) or array index (`reasons[0]`). A missing or empty value
-suppresses the control silently.
+```json
+{ "type": "chips", "fields": ["status", "date", "provider", "blockers"] }
+```
 
-**Example — `nextResolution` section with full controls:**
+---
 
-```jsonc
+### 2.2 `actions` — button overrides
+
+The `actions` object overrides the default button rendering on the card face and in the right-panel
+lead block. The definition takes precedence over the backend-computed `card.nextAction`.
+
+| Tag | Type | Description |
+|---|---|---|
+| `next` | object or object[] | Primary action button override (see below) |
+| `secondary[]` | object[] | Secondary action links (up to 2 shown on card) |
+| `backward` | object | Backward navigation link |
+| `showEvents` | boolean | `false` hides the Events button (default: `true`) |
+| `showJourney` | boolean | `false` hides the Journey button (default: `true`) |
+| `showDelete` | boolean | `false` hides the Delete button (default: `true`) |
+
+#### `next` / `secondary[]` / `backward` objects
+
+| Tag | Type | Description |
+|---|---|---|
+| `label` | string | Button/link label |
+| `href` | string | URL template with `{fieldName}` tokens; when set, renders as an `<a>` link instead of a button |
+| `showWhen` | string | Card field name; item only renders when that field is truthy |
+| `hideWhen` | string | Card field name; item is hidden when that field is truthy |
+
+`next` may be an array — the engine picks the first entry whose `showWhen`/`hideWhen` conditions pass.
+
+```json
+"actions": {
+  "next": [
+    { "label": "Open Chart", "href": "/ui/chart.html?patientId={patientId}", "showWhen": "patientId" },
+    { "label": "Create Patient", "href": "/ui/patient-new.html" }
+  ],
+  "secondary": [
+    { "label": "Schedule", "href": "/ui/calendar.html?patientId={patientId}" }
+  ],
+  "backward": { "label": "Back to Arrived", "href": "#" },
+  "showEvents": true,
+  "showJourney": true,
+  "showDelete": false
+}
+```
+
+---
+
+## 3. Right-Panel Definition — `kanban_panel` key=`<laneId>`
+
+The `value` object controls the right panel shown when a card is selected.
+
+### Top-level tags
+
+| Tag | Type | Description |
+|---|---|---|
+| `sections[]` | array | Ordered list of panel section objects. The engine renders each section in order. |
+
+### Section object — common fields
+
+Every section supports:
+
+| Tag | Type | Default | Description |
+|---|---|---|---|
+| `type` | string | | Section type key (required) — see §3.1 |
+| `enabled` | boolean | `true` | Set `false` to hide this section without removing it from the definition |
+| `title` | string | | Custom section heading (only used by sections that render a heading) |
+
+### 3.1 Section types
+
+---
+
+#### `lead` — patient header
+
+Renders: lane label, patient name (h3), card subtitle (p), and a chip row.
+
+| Tag | Type | Description |
+|---|---|---|
+| `fields[]` | string[] | Chip categories to show in the lead chip row (same values as card-face `chips` row). Omit for all chips. |
+| `controls[]` | array | When present, **replaces** the entire auto-rendered lead with custom controls (same control kinds as `nextResolution`). |
+
+```json
+{ "type": "lead", "fields": ["status", "date", "provider", "insurance", "blockers"] }
+```
+
+---
+
+#### `details` — custom detail rows
+
+Renders: a labeled grid of field/value pairs. Also aliased as `custom`.
+
+| Tag | Type | Description |
+|---|---|---|
+| `title` | string | Section heading (default: `"Details"`) |
+| `rows[]` | object[] | Each `{field, label}`: `field` is the card field name, `label` is the display label |
+
+```json
 {
-  "type": "nextResolution",
-  "controls": [
-    { "kind": "lane-badge",    "field": "lane" },
-    { "kind": "h3",            "field": "nextAction.label" },
-    { "kind": "subtitle",      "field": "subtitle" },
-    { "kind": "chip-row", "items": [
-        { "kind": "chip",          "label": "Priority",  "field": "priority" },
-        { "kind": "chip-if",       "field": "aiFlag" },
-        { "kind": "chip-blockers" }
-    ]},
-    { "kind": "label",         "text": "Next Resolution" },
-    { "kind": "reason",        "field": "reasons[0]" },
-    { "kind": "action-button", "action": "advance" }
+  "type": "details",
+  "title": "Claim Info",
+  "rows": [
+    { "field": "claimNumber", "label": "Claim #" },
+    { "field": "payerName",   "label": "Payer" },
+    { "field": "amountFmt",   "label": "Amount" }
   ]
 }
 ```
 
-**Example — `scheduling` section with data rows and a navigate button:**
+---
 
-```jsonc
+#### `gate` — eligibility check panel *(auto)*
+
+Renders: review gate checklist (sign-off required before advance) + registration review panel.
+No configurable sub-tags. Include or exclude to show/hide the gate.
+
+```json
+{ "type": "gate" }
+```
+
+---
+
+#### `nextResolution` — primary action section
+
+Renders: the heading, instructions, inputs, and action buttons for moving the card.
+
+| Tag | Type | Description |
+|---|---|---|
+| `controls[]` | array | Ordered controls. If empty or absent, the engine falls back to the legacy hardcoded panel for this lane. |
+
+##### Control kinds
+
+Controls are objects with a required `kind` field.
+
+---
+
+**`lane-badge`** — lane title label
+
+Renders the lane's display title as a small label span. No other tags.
+
+```json
+{ "kind": "lane-badge" }
+```
+
+---
+
+**`h3`** — patient name heading
+
+| Tag | Type | Description |
+|---|---|---|
+| `field` | string | Card field to render; falls back to `patientName` then `title` |
+
+```json
+{ "kind": "h3" }
+```
+
+---
+
+**`subtitle`** — subtitle paragraph
+
+| Tag | Type | Description |
+|---|---|---|
+| `field` | string | Card field to render; falls back to `subtitle` |
+
+```json
+{ "kind": "subtitle" }
+```
+
+---
+
+**`chip-row`** — inline chip badges
+
+| Tag | Type | Description |
+|---|---|---|
+| `items[]` | array | Chip item objects (see below) |
+
+Chip item kinds:
+
+| `kind` | Tags | Description |
+|---|---|---|
+| `chip` | `field`, `class?` | Renders `card[field]` as a chip span |
+| `chip-if` | `condition`, `label`, `class?` | Renders if condition is met: `"isDueNow"` or `"isStale"` |
+| `chip-blockers` | `class?` | Renders one chip per active blocker |
+
+```json
+{
+  "kind": "chip-row",
+  "items": [
+    { "kind": "chip",      "field": "priority" },
+    { "kind": "chip-if",   "condition": "isDueNow", "label": "due now", "class": "kanban-chip blocker" },
+    { "kind": "chip-blockers" }
+  ]
+}
+```
+
+---
+
+**`heading`** — section heading
+
+| Tag | Type | Description |
+|---|---|---|
+| `text` | string | Static heading text; renders as `<h4>` |
+
+```json
+{ "kind": "heading", "text": "Review Registration" }
+```
+
+---
+
+**`paragraph`** — instruction paragraph
+
+| Tag | Type | Description |
+|---|---|---|
+| `text` | string | Static paragraph text |
+
+```json
+{ "kind": "paragraph", "text": "Review the submitted registration, then approve or return." }
+```
+
+---
+
+**`label`** — inline label span
+
+| Tag | Type | Default | Description |
+|---|---|---|---|
+| `text` | string | | Static label text |
+| `class` | string | `"kanban-next-resolution-label"` | CSS class |
+
+```json
+{ "kind": "label", "text": "Next step:" }
+```
+
+---
+
+**`strong`** — bold card field value
+
+| Tag | Type | Default | Description |
+|---|---|---|---|
+| `field` | string | | Card field path; dot-notation supported (e.g. `"nextAction.label"`) |
+| `class` | string | `"kanban-next-resolution-action"` | CSS class |
+
+```json
+{ "kind": "strong", "field": "nextAction.label" }
+```
+
+---
+
+**`reason`** — workflow reason text
+
+| Tag | Type | Default | Description |
+|---|---|---|---|
+| `field` | string | | Card field path; falls back to the first workflow reason (`ctx.allReasons[0]`) |
+| `prefix` | string | `""` | Static text prepended to the value |
+| `class` | string | `"kanban-next-resolution-why"` | CSS class |
+
+```json
+{ "kind": "reason", "prefix": "Reason: " }
+```
+
+---
+
+**`text-input`** — text input field
+
+| Tag | Type | Default | Description |
+|---|---|---|---|
+| `field` | string | `"val"` | Key written to `data-ctrl-input-field`; referenced by `requireInputs` in lane transitions |
+| `label` | string | | Visible input label |
+| `placeholder` | string | `""` | Placeholder text |
+| `maxlength` | number | `50` | Maximum character length |
+
+Pre-populated from `card[field]` when a value exists.
+
+```json
+{ "kind": "text-input", "field": "roomNumber", "label": "Room #", "placeholder": "e.g. 3, B12", "maxlength": 20 }
+```
+
+---
+
+**`action-button`** — primary advance button
+
+| Tag | Type | Description |
+|---|---|---|
+| `label` | string | Button label; overrides lane catalog `advance.label` and default `"Advance"` |
+| `action` | string | Special action: `"room"` fires the save-room endpoint instead of the lane transition |
+
+Resolution order:
+1. Lane catalog has `advance.to` → fires `executeDefinedTransition` (respects `requireInputs`)
+2. `action: "room"` → fires save-room action
+3. Neither configured → falls back to `renderDetailAction(card)` (backend-computed `nextAction`)
+
+The `move` section is automatically suppressed when this control is present, to prevent duplicate buttons.
+
+```json
+{ "kind": "action-button", "label": "Mark Pre-Check-In Complete" }
+```
+
+---
+
+**`undo-button`** — revert button
+
+| Tag | Type | Description |
+|---|---|---|
+| `label` | string | Button label; overrides lane catalog `revert.label` and default `"Undo"` |
+
+Resolution order:
+1. Lane catalog has `revert.to` → fires `executeDefinedTransition` with revert
+2. Otherwise → renders `card.undoAction` button if available
+
+The `move` section is automatically suppressed when this control is present.
+
+```json
+{ "kind": "undo-button", "label": "Return to Scheduled" }
+```
+
+---
+
+**`navigate-button`** — link / navigation button
+
+| Tag | Type | Default | Description |
+|---|---|---|---|
+| `label` | string | `"Go"` | Link label |
+| `href` | string | `"#"` | URL template with `{fieldName}` tokens |
+| `class` | string | `"btn btn-secondary"` | CSS class |
+| `showWhen` | string | | Card field name; renders only when truthy |
+| `hideWhen` | string | | Card field name; hides when truthy |
+
+```json
+{ "kind": "navigate-button", "label": "Open Chart", "href": "/ui/chart.html?patientId={patientId}", "showWhen": "patientId" }
+```
+
+---
+
+**`data-row`** — label/value row
+
+| Tag | Type | Description |
+|---|---|---|
+| `field` | string | Card field path; dot-notation supported; row is omitted when the resolved value is empty |
+| `label` | string | Row label; falls back to `field` name |
+
+```json
+{ "kind": "data-row", "field": "payerName", "label": "Payer" }
+```
+
+---
+
+**`portal-arrival`** — portal arrival button
+
+Renders the "Patient Arrived" button wired to the portal arrival action. Produces no output for
+any lane other than `review_registration`. No configurable sub-tags.
+
+```json
+{ "kind": "portal-arrival" }
+```
+
+---
+
+#### `autopilots` — one-tap automation *(auto)*
+
+Renders: pre check-in, check-in, post-visit, portal kiosk, and eRx draft automation panels where
+applicable. No configurable sub-tags.
+
+```json
+{ "type": "autopilots" }
+```
+
+---
+
+#### `whyBlocked` — active blockers *(auto)*
+
+Renders: a list of active blockers preventing the card from progressing. No configurable sub-tags.
+
+```json
+{ "type": "whyBlocked" }
+```
+
+---
+
+#### `why` — workflow context
+
+Renders: a bulleted list of workflow reasons explaining why the card is in this lane.
+
+| Tag | Type | Default | Description |
+|---|---|---|---|
+| `title` | string | `"Why it's here"` | Section heading |
+
+```json
+{ "type": "why", "title": "Why this claim is here" }
+```
+
+---
+
+#### `denial` — denial resolution panel *(auto)*
+
+Renders: CARC code decode, denial category, appeal deadline countdown, denied amount, and action
+buttons (Create denial record / Mark resolved / Write-off). Drawn from card denial data.
+Intended for the `denial_appeal` lane. No configurable sub-tags.
+
+```json
+{ "type": "denial" }
+```
+
+---
+
+#### `arFollowup` — A/R resolution panel *(auto)*
+
+Renders: outstanding balance, days in A/R, follow-up note input, and action buttons (Status inquiry /
+Add follow-up note). Drawn from card A/R data. Intended for the `ar_followup` lane.
+No configurable sub-tags.
+
+```json
+{ "type": "arFollowup" }
+```
+
+---
+
+#### `visitInProgress` — encounter action panel *(auto)*
+
+Renders: primary encounter action (Open Encounter) and "Mark Ready to Sign" button when available.
+Intended for the `visit_in_progress` lane. No configurable sub-tags.
+
+```json
+{ "type": "visitInProgress" }
+```
+
+---
+
+#### `readyToSign` — signature panel *(auto)*
+
+Renders: primary encounter action, "Open Encounter" link, and "Return to In Progress" button when
+available. Intended for the `ready_to_sign` lane. No configurable sub-tags.
+
+```json
+{ "type": "readyToSign" }
+```
+
+---
+
+#### `clinicalFollowUp` — task action panel *(auto)*
+
+Renders: due date (when present), "Complete Task" / "Cancel Task" / "Open Chart" buttons for
+`entityType = clinical_follow_up` cards, or primary action + resolve button for generic follow-ups.
+Intended for the `clinical_follow_up` lane. No configurable sub-tags.
+
+```json
+{ "type": "clinicalFollowUp" }
+```
+
+---
+
+#### `move` — advance / revert *(auto)*
+
+Renders: the Advance and Revert buttons from the lane catalog (`advance.to` / `revert.to`).
+
+**Suppressed automatically** when the `nextResolution` section already contains `action-button` or
+`undo-button` controls, to prevent duplicate buttons.
+
+No configurable sub-tags.
+
+```json
+{ "type": "move" }
+```
+
+---
+
+#### `scheduling` — scheduling panel
+
+Renders a scheduling context block.
+
+| Tag | Type | Default | Description |
+|---|---|---|---|
+| `title` | string | `"Scheduling"` | Section heading |
+| `controls[]` | array | | When present, renders only `data-row` and `navigate-button` items (other kinds filtered out). Omit for the default panel (appointment date + "Schedule appointment" link). |
+
+```json
 {
   "type": "scheduling",
+  "title": "Appointment",
   "controls": [
-    { "kind": "data-row",       "label": "Next appt",  "field": "apptWhen" },
-    { "kind": "data-row",       "label": "Provider",   "field": "providerName" },
-    { "kind": "navigate-button","label": "Schedule",   "href": "/ui/cf.html?formType=appointments_cf&patientId={patientId}" }
-  ]
-}
-```
-
-**Example — `lead` section with room-number capture (used in the Rooming lane):**
-
-```jsonc
-{
-  "type": "lead",
-  "controls": [
-    { "kind": "lane-badge",    "field": "lane" },
-    { "kind": "h3",            "field": "patientName" },
-    { "kind": "chip-row", "items": [{ "kind": "chip-if", "field": "priority" }] },
-    { "kind": "label",         "text": "Room" },
-    { "kind": "text-input",    "id": "kanbanRoomNumberEdit", "placeholder": "Room #" },
-    { "kind": "action-button", "action": "room" }
+    { "kind": "data-row",        "field": "apptWhen", "label": "Appointment" },
+    { "kind": "navigate-button", "label": "Open Calendar", "href": "/ui/calendar.html?patientId={patientId}" }
   ]
 }
 ```
 
 ---
 
-## 4. Fields you can use (card rows + panel rows)
+#### `technical` — patient & card details
 
-Pick from these in any field dropdown. A row only shows on a card/panel when that field actually has a value for the card.
+Renders a collapsible `<details>` block of patient and card data.
 
-| Field | Sample value | Set on card types |
+| Tag | Type | Default | Description |
+|---|---|---|---|
+| `title` | string | `"Patient & technical details"` | Summary label for the `<details>` element |
+| `rows[]` | array | (all fields) | Named technical fields to show. Each entry is a string key or `{field, label}`. Omit for the full default set. |
+
+Available technical field keys:
+
+| Key | Default label | Value |
 |---|---|---|
-| `apptWhen` | `Today 2:30 PM` | Appointment lanes (patient_scheduled, patient_arrived, ready_for_intake, ready_to_encounter, ready_for_provider) |
-| `providerName` | `Dr. Adams` | Appointment + Encounter lanes |
-| `visitReason` | `Follow-up` | Appointment lanes + portal-schedule cards |
-| `visitDate` | `Jul 19, 2026` | Encounter lanes (visit_in_progress, documentation_incomplete, ready_to_sign, ready_for_coding) |
-| `chiefComplaint` | `Cough` | Encounter lanes |
-| `claimLabel` | `Claim CLM-1042` | Claim lanes (ready_to_claim → patient_balance) |
-| `amountFmt` | `$140.00` | Claim lanes |
-| `payerName` | `Aetna` | Claim lanes |
-| `claimNumber` | `CLM-1042` | Claim lanes |
-| `balance` | `$140.00` | Claim lanes |
-| `patientName` | `Doe, Jane` | All cards |
-| `patientDob` | `1980-04-12` | All cards (raw date) |
-| `patientDobLabel` | `DOB 1980-04-12` | patient_needs_schedule (schedule-request cards) |
-| `priority` | `high` | All cards |
-| `dueAt` | `Today 2:30 PM` | All cards (raw datetime) |
-| `insuranceCopay` | `$25` | All cards when copay verified |
-| `title` | `Jane Doe` | All cards (patient name / card title) |
-| `subtitle` | `Sample subtitle` | All cards (legacy computed subtitle — use subtitleFields instead) |
-| `room` | `Rm 4` | patient_arrived / ready_for_intake after room assignment |
-| `roomNumber` | `Rm 4` | Same as room — alternate token name |
-| `assignedTo` | `MA Chris` | All cards after staff assignment |
-| `mrn` | `MRN0099` | patient_needs_schedule (schedule-request cards) |
-| `phone` | `503-555-6642` | patient_needs_schedule (schedule-request cards) |
-| `address` | `123 Main St, Portland, OR` | patient_needs_schedule (schedule-request cards) |
-| `primaryInsurance` | `Aetna PPO` | All cards |
-| `entityType` | `claim` | All cards (appointment / encounter / claim / charge_review) |
-| `entityId` | `C-9001` | All cards |
-| `ownerRole` | `biller` | All cards |
-| `reviewTypeLabel` | `Review submitted portal check-in packet` | review_registration — Type 1: `'Review Registration'`, Type 2: `'Review submitted portal check-in packet'` |
-| `registrationStatus` | `Pending email confirmation` | review_registration Type 1 (portal-registration-review cards) |
-| `practiceName` | `Bay Area Cardiology` | review_registration Type 1 |
-| `appointmentLinked` | `appointment linked` | review_registration Type 2 (portal-check-in-packet cards): `'appointment linked'` or `'appointment not linked'` |
-| `submittedWhen` | `Jul 22, 12:23 AM` | review_registration Type 2 |
-| `scheduleStatus` | `Portal registration complete` | patient_needs_schedule (portal-schedule cards) |
-| `preferredTime` | `Preferred mornings` | patient_needs_schedule (portal-schedule cards) |
+| `name` | Name | Patient name / card title |
+| `phone` | Phone | Patient phone from directory |
+| `address` | Address | Patient address from directory |
+| `insurance` | Insurance | Patient primary insurance |
+| `entity` | Entity | `entityType` + `entityId` |
+| `sourceMarker` | Source marker | Source ownership marker |
+| `cardId` | Card identity | `sourceRecordKey` / `cardId` / `id` |
+| `ownerRole` | Owner role | Card owner role |
+| `assignment` | Assignment | Assigned-to text |
+| `dueAt` | Due / event date | Formatted due date |
+| `ageMinutes` | Age in workflow | Human-readable age (e.g. `"3h 12m"`) |
+| `sourceRecord` | Source record | Source record summary label |
+
+```json
+{
+  "type": "technical",
+  "title": "Card details",
+  "rows": ["name", "phone", "insurance", "entity", "cardId", "dueAt"]
+}
+```
 
 ---
 
-## 5. Preview + JSON + Push / Pull
+## 4. `resolveField` — field path syntax
 
-- **Preview** — a live sample of what you're building (card tile, or the panel's section stack).
-- **Definition JSON** — the exact config that **Save** will persist (the whole mode, keyed by lane).
-- **↓ Fields to JSON** — copy the graphical fields down into the JSON.
-- **↑ JSON to Fields** — apply hand-edited JSON up into the fields.
+The `field` tag in controls and rows uses a resolver that looks up values in this order:
 
-Use the arrows to sync either direction, then **Save**.
+1. `card[field]` — direct card property
+2. `card.nested.path` — dot-notation traversal (e.g. `"nextAction.label"`)
+3. `reasons[0]` → `ctx.allReasons[0]` — indexed array notation for workflow reasons
+4. `ctx[field]` — rendering context: `appointmentWhen`, `patientPhone`, `patientAddress`, `patientInsurance`, `allReasons`
+5. `ctx.p[field]` — patient directory row
 
-### Definition shapes
-```jsonc
-// kanban_card (key=default) — one entry per lane
-{ "ready_to_encounter": {
-    "subtitleFields": ["apptWhen","providerName","visitReason"],
-    "separator": " | ",
-    "extraFields": [{ "label":"Room", "field":"room" }],
-    "actions": {
-      "secondary": [{ "label": "Modify appointment",
-                      "href": "/ui/cf.html?formType=appointments_cf&recordId={appointmentId}&practiceId={practiceId}&label=Appointment&seed=/ui/form-configs/appointments-default.json",
-                      "showWhen": "appointmentId" }],
-      "showEvents": true,
-      "showJourney": true
-    }
-} }
+Returns empty string when not found.
 
-// kanban_panel (key=default) — section-based, minimal (dynamic sections, no controls)
-{ "review_registration": { "sections": [
-    { "type": "lead" },
-    { "type": "details", "title": "Patient", "rows": [{ "label":"Patient", "field":"patientName" }] },
-    { "type": "gate" },
-    { "type": "nextResolution" },
-    { "type": "scheduling" }
-] } }
+---
 
-// kanban_panel — section with controls[] (fully definition-driven rendering)
-{ "patient_arrived": { "sections": [
-    { "type": "lead", "controls": [
-        { "kind": "lane-badge", "field": "lane" },
-        { "kind": "h3",         "field": "patientName" },
-        { "kind": "chip-row", "items": [
-            { "kind": "chip-if",       "field": "priority" },
-            { "kind": "chip-blockers" }
-        ]},
-        { "kind": "label",       "text": "Room" },
-        { "kind": "text-input",  "id": "kanbanRoomNumberEdit", "placeholder": "Room #" },
-        { "kind": "action-button", "action": "room" }
-    ]},
-    { "type": "nextResolution", "controls": [
-        { "kind": "h3",          "field": "nextAction.label" },
-        { "kind": "reason",      "field": "reasons[0]" },
-        { "kind": "action-button", "action": "advance" }
-    ]}
-] } }
+## 5. Token fields — `{fieldName}` in `href` templates
+
+`resolveHref` replaces `{fieldName}` with `encodeURIComponent(card[fieldName])`.
+
+```
+apptWhen          providerName       visitReason        visitDate
+chiefComplaint    claimLabel         amountFmt          payerName
+patientName       patientDob         priority           dueAt
+insuranceCopay    title              claimNumber        balance
+room              roomNumber         assignedTo         mrn
+phone             address            primaryInsurance   entityType
+entityId          ownerRole          reviewTypeLabel    registrationStatus
+practiceName      appointmentLinked  submittedWhen      scheduleStatus
+preferredTime     patientDobLabel    subjectLabel       providerNameDisplay
+formattedDueAt    stateLabel         roomDisplay        cardNote
+checkInId         appointmentId      encounterId        patientId
+practiceId        portalUserId
 ```
 
-### Full example — the complete default panel written out (one lane)
-"Reset to full panel" produces this — every section in today's order, with the details rows. Remove or
-reorder any line and the board's detail pane changes to match:
-```jsonc
-{ "ready_to_claim": { "sections": [
-    { "type": "lead" },
-    { "type": "details", "title": "Claim", "rows": [
-        { "label": "Claim",  "field": "claimLabel" },
-        { "label": "Amount", "field": "amountFmt" },
-        { "label": "Payer",  "field": "payerName" } ] },
+---
+
+## 6. Canonical section order
+
+The editor's "Insert default template" button uses this order. Sections not in `sections[]` are not rendered.
+
+```
+lead → details → gate → nextResolution → autopilots → whyBlocked → why →
+denial → arFollowup → visitInProgress → readyToSign → clinicalFollowUp →
+move → scheduling → technical
+```
+
+---
+
+## 7. Complete panel example — `needs_pre_check_in`
+
+```json
+{
+  "sections": [
+    { "type": "lead", "fields": ["status", "date", "provider", "insurance", "blockers"] },
     { "type": "gate" },
-    { "type": "nextResolution" },
+    {
+      "type": "nextResolution",
+      "controls": [
+        { "kind": "heading",       "text": "Pre Check-In" },
+        { "kind": "paragraph",     "text": "Verify demographics, insurance, and consent forms before the patient arrives." },
+        { "kind": "action-button", "label": "Mark Pre-Check-In Complete" },
+        { "kind": "undo-button",   "label": "Back to Scheduled" }
+      ]
+    },
     { "type": "autopilots" },
     { "type": "whyBlocked" },
     { "type": "why" },
     { "type": "move" },
     { "type": "scheduling" },
     { "type": "technical" }
-] } }
+  ]
+}
 ```
-> **Live reference:** the **Bay Area Cardiology** practice has every lane's card + panel written out
-> explicitly like this (all 21 lanes, prod + preprod) — open it in the Kanban Editor to see a full,
-> real example you can copy from. A **dynamic** section (`gate`, `nextResolution`, `autopilots`,
-> `whyBlocked`, `why`, `move`, `scheduling`, `technical`) has no rows of its own — its **content** comes
-> from the Workflow Editor (see `PracticeForceOneWorkflowEditor.md`); the panel def only decides that it
-> shows and where.
 
 ---
 
-## 6. Recipes
+## 8. Complete card face example — `needs_pre_check_in`
 
-- **Reproduce today's panel, then trim it:** Right panel → **Reset to full panel** → uncheck/remove the
-  sections you don't want → reorder → **Save** → **Promote**.
-- **Add a custom info block:** Right panel → **+ Add section → Details** → set a heading + rows → Save.
-- **Change a card's line:** Card face → set **Subtitle fields** (e.g. apptWhen, providerName) → Save.
-- **Give one clinic its own kanban:** Practice = clinic, Stage = Pre-production → **Copy from…** (template)
-  → edit → **Promote to Production**.
-- **Revert a lane to default:** clear its fields / remove all its sections → Save (an empty def = today's default).
-
----
-
-*Related: `PracticeForceOneWorkflowEditor.md` (lanes + workflow behavior), `PracticeForceOneMenuKey.md`
-(menu links). The lane names/order come from the Workflow Editor's **Lanes** section.*
+```json
+{
+  "rows": [
+    { "type": "title",    "field": "title", "showAssignment": true },
+    { "type": "field",    "field": "patientDob", "label": "DOB", "format": "date" },
+    { "type": "subtitle", "fields": ["apptWhen", "providerName", "visitReason"], "separator": " | " },
+    { "type": "chips",    "fields": ["status", "date", "insurance", "blockers"] }
+  ],
+  "actions": {
+    "next": { "label": "Open Chart", "href": "/ui/chart.html?patientId={patientId}" },
+    "showDelete": false
+  }
+}
+```
