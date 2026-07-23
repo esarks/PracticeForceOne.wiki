@@ -778,6 +778,139 @@ move → scheduling → technical
 
 ---
 
+## 8. Adding a right panel to a new lane — step by step
+
+When you create a new lane (added to the lanes catalog, card face configured), the right panel
+starts empty. Without a panel definition the board falls back to a generic `move` section showing
+raw Advance/Revert buttons. Here is the minimal path to get a proper action button:
+
+### Step 1 — Open the panel editor
+
+In the Kanban Editor (`/ui/kanban-editor.html`):
+
+1. **What to edit** → `Right panel (detail)`
+2. **Lane** → select your new lane
+3. **Stage** → Pre-production
+
+An empty JSON textarea appears. Paste the minimal template below.
+
+### Step 2 — Paste the minimal panel JSON
+
+Replace the textarea contents with this, substituting your own text:
+
+```json
+{
+  "sections": [
+    { "type": "lead", "enabled": true },
+    {
+      "type": "nextResolution",
+      "enabled": true,
+      "controls": [
+        { "kind": "heading",       "text": "YOUR HEADING" },
+        { "kind": "paragraph",     "text": "Staff instructions before clicking complete." },
+        { "kind": "action-button", "label": "YOUR COMPLETION LABEL" },
+        { "kind": "undo-button" }
+      ]
+    }
+  ]
+}
+```
+
+- Replace `YOUR HEADING` with e.g. `"Pre-Authorization Review"`
+- Replace `YOUR COMPLETION LABEL` with e.g. `"Mark Review Complete"`
+- The `action-button` automatically fires your lane's `advance.to` destination
+- The `undo-button` automatically fires your lane's `revert.to` destination
+- No extra wiring — both read from the lane catalog entry you already defined
+
+### Step 3 — Add optional context sections
+
+Insert these between `lead` and `nextResolution` to give staff more context:
+
+**Show a "why it's here" note:**
+```json
+{ "type": "why", "title": "Reason this card needs review" }
+```
+
+**Show patient data rows:**
+```json
+{
+  "type": "details",
+  "title": "Patient details",
+  "rows": [
+    { "field": "apptWhen",        "label": "Appointment" },
+    { "field": "providerName",    "label": "Provider" },
+    { "field": "visitReason",     "label": "Visit reason" },
+    { "field": "patientDobLabel", "label": "Date of birth" },
+    { "field": "primaryInsurance","label": "Insurance" }
+  ]
+}
+```
+
+**Add a chart link:**
+```json
+{ "kind": "navigate-button", "label": "Open Chart", "href": "/ui/chart.html?patientId={patientId}", "showWhen": "patientId" }
+```
+(Add this as a control inside `nextResolution.controls[]`, before the `action-button`.)
+
+### Step 4 — Save and promote
+
+1. Click **Save**
+2. Verify the panel in the board preview (Pre-production)
+3. Click **▶ Promote to Production** when ready
+
+### Complete worked example — `example_review` lane
+
+A review lane between *Patient Needs Appointment* and *Patient Scheduled*:
+
+```json
+{
+  "sections": [
+    { "type": "lead", "enabled": true },
+    {
+      "type": "why",
+      "enabled": true,
+      "title": "Chart review required before scheduling"
+    },
+    {
+      "type": "details",
+      "enabled": true,
+      "title": "Patient details",
+      "rows": [
+        { "field": "apptWhen",         "label": "Appointment" },
+        { "field": "providerName",     "label": "Provider" },
+        { "field": "visitReason",      "label": "Visit reason" },
+        { "field": "patientDobLabel",  "label": "Date of birth" },
+        { "field": "primaryInsurance", "label": "Insurance" }
+      ]
+    },
+    {
+      "type": "nextResolution",
+      "enabled": true,
+      "controls": [
+        { "kind": "heading",          "text": "Chart Review" },
+        { "kind": "paragraph",        "text": "Review chart, verify demographics and insurance, then mark complete." },
+        { "kind": "navigate-button",  "label": "Open Chart", "href": "/ui/chart.html?patientId={patientId}", "showWhen": "patientId" },
+        { "kind": "action-button",    "label": "Example Review Completed" },
+        { "kind": "undo-button" }
+      ]
+    },
+    { "type": "technical", "enabled": true }
+  ]
+}
+```
+
+The corresponding lane catalog entry (in `kanban_card` key=`lanes`) must have:
+```json
+{
+  "id": "example_review",
+  "title": "Example Review",
+  "advance": { "to": "patient_scheduled",     "label": "Mark Review Complete" },
+  "revert":  { "to": "patient_needs_schedule","label": "Return to Needs Appointment" }
+}
+```
+
+---
+
 ## 8. Complete card face example — `needs_pre_check_in`
 
 ```json
