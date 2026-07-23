@@ -778,7 +778,85 @@ move → scheduling → technical
 
 ---
 
-## 8. Adding a right panel to a new lane — step by step
+## 8. Complete right panel example — `example_review`
+
+A custom review lane inserted between *Patient Needs Appointment* and *Patient Scheduled*.
+Staff open the panel, optionally open the chart, then click **Example Review Completed** to
+advance the card. The `action-button` fires `advance.to = patient_scheduled` automatically
+from the lane catalog; no extra wiring is needed.
+
+```json
+{
+  "sections": [
+    { "type": "lead", "enabled": true },
+    {
+      "type": "why",
+      "enabled": true,
+      "title": "Chart review required before scheduling"
+    },
+    {
+      "type": "details",
+      "enabled": true,
+      "title": "Patient details",
+      "rows": [
+        { "field": "apptWhen",         "label": "Appointment" },
+        { "field": "providerName",     "label": "Provider" },
+        { "field": "visitReason",      "label": "Visit reason" },
+        { "field": "patientDobLabel",  "label": "Date of birth" },
+        { "field": "primaryInsurance", "label": "Insurance" }
+      ]
+    },
+    {
+      "type": "nextResolution",
+      "enabled": true,
+      "controls": [
+        { "kind": "heading",         "text": "Chart Review" },
+        { "kind": "paragraph",       "text": "Review the patient chart, verify demographics and insurance, then mark complete to schedule the appointment." },
+        { "kind": "navigate-button", "label": "Open Chart", "href": "/ui/chart.html?patientId={patientId}", "showWhen": "patientId" },
+        { "kind": "action-button",   "label": "Example Review Completed" },
+        { "kind": "undo-button" }
+      ]
+    },
+    { "type": "technical", "enabled": true }
+  ]
+}
+```
+
+Required lane catalog entry (`kanban_card` key=`lanes`):
+
+```json
+{
+  "id": "example_review",
+  "title": "Example Review",
+  "shortLabel": "ExRev",
+  "role": "front_desk",
+  "advance": { "to": "patient_scheduled",     "label": "Mark Review Complete" },
+  "revert":  { "to": "patient_needs_schedule","label": "Return to Needs Appointment" }
+}
+```
+
+---
+
+## 9. Complete card face example — `needs_pre_check_in`
+
+```json
+{
+  "rows": [
+    { "type": "title",    "field": "title", "showAssignment": true },
+    { "type": "field",    "field": "patientDob", "label": "DOB", "format": "date" },
+    { "type": "subtitle", "fields": ["apptWhen", "providerName", "visitReason"], "separator": " | " },
+    { "type": "chips",    "fields": ["status", "date", "insurance", "blockers"] }
+  ],
+  "actions": {
+    "next": { "label": "Open Chart", "href": "/ui/chart.html?patientId={patientId}" },
+    "showDelete": false
+  }
+}
+```
+
+---
+
+## 10. Adding a right panel to a new lane — step by step
 
 When you create a new lane (added to the lanes catalog, card face configured), the right panel
 starts empty. Without a panel definition the board falls back to a generic `move` section showing
@@ -858,72 +936,4 @@ Insert these between `lead` and `nextResolution` to give staff more context:
 2. Verify the panel in the board preview (Pre-production)
 3. Click **▶ Promote to Production** when ready
 
-### Complete worked example — `example_review` lane
-
-A review lane between *Patient Needs Appointment* and *Patient Scheduled*:
-
-```json
-{
-  "sections": [
-    { "type": "lead", "enabled": true },
-    {
-      "type": "why",
-      "enabled": true,
-      "title": "Chart review required before scheduling"
-    },
-    {
-      "type": "details",
-      "enabled": true,
-      "title": "Patient details",
-      "rows": [
-        { "field": "apptWhen",         "label": "Appointment" },
-        { "field": "providerName",     "label": "Provider" },
-        { "field": "visitReason",      "label": "Visit reason" },
-        { "field": "patientDobLabel",  "label": "Date of birth" },
-        { "field": "primaryInsurance", "label": "Insurance" }
-      ]
-    },
-    {
-      "type": "nextResolution",
-      "enabled": true,
-      "controls": [
-        { "kind": "heading",          "text": "Chart Review" },
-        { "kind": "paragraph",        "text": "Review chart, verify demographics and insurance, then mark complete." },
-        { "kind": "navigate-button",  "label": "Open Chart", "href": "/ui/chart.html?patientId={patientId}", "showWhen": "patientId" },
-        { "kind": "action-button",    "label": "Example Review Completed" },
-        { "kind": "undo-button" }
-      ]
-    },
-    { "type": "technical", "enabled": true }
-  ]
-}
-```
-
-The corresponding lane catalog entry (in `kanban_card` key=`lanes`) must have:
-```json
-{
-  "id": "example_review",
-  "title": "Example Review",
-  "advance": { "to": "patient_scheduled",     "label": "Mark Review Complete" },
-  "revert":  { "to": "patient_needs_schedule","label": "Return to Needs Appointment" }
-}
-```
-
----
-
-## 8. Complete card face example — `needs_pre_check_in`
-
-```json
-{
-  "rows": [
-    { "type": "title",    "field": "title", "showAssignment": true },
-    { "type": "field",    "field": "patientDob", "label": "DOB", "format": "date" },
-    { "type": "subtitle", "fields": ["apptWhen", "providerName", "visitReason"], "separator": " | " },
-    { "type": "chips",    "fields": ["status", "date", "insurance", "blockers"] }
-  ],
-  "actions": {
-    "next": { "label": "Open Chart", "href": "/ui/chart.html?patientId={patientId}" },
-    "showDelete": false
-  }
-}
-```
+See §8 for the complete `example_review` right panel definition.
