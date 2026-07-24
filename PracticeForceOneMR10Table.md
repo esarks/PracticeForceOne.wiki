@@ -1,5 +1,7 @@
 # PracticeForceOne MR10 Table — Architecture Upgrade Program
 
+**Last reviewed: 2026-07-24**
+
 **Opened:** 2026-07-11 · **Status:** ⏸ **PARKED — founder decision 2026-07-11: MR10 does not activate until after the August demonstration lands.** No work from this lane (paper included) until the founder reopens it; FD-1/FD-2 decisions also wait. The table stands as the ready-to-go program of record. · **Owner:** **AgentMR10** · **Source:** founder-submitted architecture review (2026-07-11), itself built on the [CF Architecture Assessment](<PracticeForceOneCFArchitectureAssessment.md>) (overall B+, governance C). This table is the review reconciled against the live program — several of its recommendations are already designed, tracked, or shipped in other lanes; MR10 owns what is genuinely new and coordinates the rest.
 
 **🏥 SEQUENCING LAW (founder directive 2026-07-10 + the review's own "Before August" section — they agree):** **NO structural refactoring before the August demonstration.** Pre-demo, MR10 ships paper only: design reconciliation, schema drafts, policy pages, and founder decision memos. Every code item below is post-demo. Demo-path defects, deploy reliability, and rehearsal work stay in the MR8/MR9/CF/DLP lanes — MR10 does not touch the demo spine.
@@ -134,3 +136,10 @@
 ---
 
 *Cross-refs: [CFGovernanceDesign](<PracticeForceOneCFGovernanceDesign.md>) · [CFArchitectureAssessment](<PracticeForceOneCFArchitectureAssessment.md>) · [MR9Table](<PracticeForceOneMR9Table.md>) (M9-10/11/15/17/19 referenced above) · [CFTable](<PracticeForceOneCFTable.md>) · [ProductionRiskRegister](<PracticeForceOneProductionRiskRegister.md>) · MasterSchedule.xlsx (rows to be added read-modify-write per the 07-11 protocol).*
+
+## Review Epilog — 2026-07-24
+
+- MR10 status confirmed: PARKED per founder directive 2026-07-11. No code, no deploys from this lane until after the August demo.
+- FD-1 (service-tier rule amendment to sanction `util/*Service.script`) and FD-2 (capability registry `operation:` key adoption) remain open decisions with the founder.
+- Paper deliverables (FD-1 memo, M10-1 JSON schema draft, M10-10 split design, M10-30 registry design, M10-40 contract doc, M10-70 policy page) may proceed during the August freeze per the sequencing table above.
+- All §3 service-extraction work hard-blocked until FD-1 is written into CLAUDE.md. No action taken on any code item this cycle.

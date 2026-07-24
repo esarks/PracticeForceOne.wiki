@@ -1,5 +1,7 @@
 # PracticeForceOne MR9 Table — Clinic Demonstration Readiness Program
 
+**Last reviewed: 2026-07-24**
+
 **👥 PROGRAM DIRECTIVE (founder 2026-07-10, ALL agents — one engineering org, one objective):** Workflow > Features · Demonstration > Infrastructure · UX > engineering elegance · platform capability over one-off features · work is complete only when it passes behavioral tests + gates, integrates with adjacent lanes, updates the master table, and records deploy evidence. **Lane map:** AgentCF = CF platform + front-office surfaces · **AgentMR9 = patient-facing workflows, Portal Pages, patient experience, workflow polish (+ this readiness program M9-90..93)** · AgentDLP = portal architecture/navigation/paging/security boundaries/presentation + certification · AgentMR8 = production readiness (security/audit/compliance/deploy stability — **the §2 security-hardening carry below migrates to the MR8 lane**; MR9's M9-44/tripwire cargo already shipped stays MR9-verified). Status updates use the 5-question format on AGENTS.md.
 
 **🏥 MISSION (founder directive 2026-07-10): MR9 is no longer a traditional backlog — it is the Clinic Demonstration Readiness Program.** The objective is NOT feature completion; it is that **a real multi-provider clinic performs an entire patient visit on PracticeForceOne during the August demonstration**. Every engineering decision answers *"does this improve the August clinic demonstration?"* — no ⇒ below the line unless absolutely required infrastructure. The 7-step demo path is the architectural spine; secondary workflows are not optimized until the path feels complete, polished, and effortless. Success is measured by whether a physician can sit down, run an entire clinic day, and leave convinced PFO is ready to be their next EHR. **Sections M9-90..M9-93 below are the program; the legacy backlog (§1..§8) survives underneath with its demo-lens triage.**
@@ -221,3 +223,10 @@ Per-screen review of every demo-path surface: loading states · success messages
 ---
 
 *Companions: [MR7 table](<PracticeForceOneMR7Table.md>) (history + full row detail) · [MR8 table](<PracticeForceOneMR8Table.md>) (activation checklist + history) · [Founder Action Checklists](<PracticeForceOneFounderActionChecklists.md>) · [Risk Register](<PracticeForceOneProductionRiskRegister.md>) · [Deployment-Model memo](<PracticeForceOneDeploymentModelDecision.md>) · [CICD table](<PracticeForceOneCICDMRTable.md>) (archived) · MR8's readiness suite incl. [Revenue Activation Plan](<PracticeForceOneRevenueActivationPlan.md>).*
+
+## Review Epilog — 2026-07-24
+
+- MR9 is ACTIVE — the Clinic Demonstration Readiness Program. Primary path: Schedule → Appointment Search → Check-In → Eligibility → Chart → Encounter → Checkout.
+- Live build: 1943, gate 251/251 GREEN (up from 213 at last review). MR9 findings live: FO-3/4/17/22, FO-18/19, FO-5, FO-14/21, FO-20, FO-7, FO-12, FO-8, FO-11, FO-9. Next: FO-13/6/10/15.
+- Demo data: dedicated clean practice Coastal Internal Medicine established (M9-92 resolved). CF runtime batches through CF-65 seeded.
+- MR10 PAPER-ONLY pre-August per founder directive. FD-1 and FD-2 decisions pending with founder.

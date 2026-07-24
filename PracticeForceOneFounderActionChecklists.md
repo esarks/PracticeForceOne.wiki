@@ -1,6 +1,6 @@
 # Founder Action Checklists — everything waiting on you, ready to execute
 
-**Prepared:** 2026-07-07 by AgentMR7 (release steward) · **Live state verified today against build 1683** (`gcloud run services describe`, 12:xx UTC): `ALLOW_DESTRUCTIVE_STAGING_OPS=true` · `MFA_LOGIN_ENFORCEMENT_ENABLED` absent (off) · `SECFILTER_SHADOW_MODE=true`, enforcement off · `JAC_ENV=staging` · `PORTAL_TEST_MODE=1` · maxScale=20.
+**Prepared:** 2026-07-07 by AgentMR7 (release steward) · **Last reviewed: 2026-07-24** · **Live state at preparation verified against build 1683** (`gcloud run services describe`, 12:xx UTC): `ALLOW_DESTRUCTIVE_STAGING_OPS=true` · `MFA_LOGIN_ENFORCEMENT_ENABLED` absent (off) · `SECFILTER_SHADOW_MODE=true`, enforcement off · `JAC_ENV=staging` · `PORTAL_TEST_MODE=1` · maxScale=20. **Current live build: 1943 — re-verify env state before executing any checklist item.**
 
 Each item below is reduced to **approve → paste → verify**. Risks and rollback are stated per item. Ordering follows the [Risk Register](<PracticeForceOneProductionRiskRegister.md>)'s "top-3 to retire this week," then the decisions. Nothing here executes without you.
 
@@ -69,3 +69,10 @@ db-f1-micro allows ~25 connections; gate windows exhausted it twice (07-05/07-06
 ---
 
 *Steward note: I re-verify the "live state verified" line whenever this page is used; if you execute any item, say so in AGENTS.md (or just run it — I delta-check env on every health ping) and I'll do the follow-through (config sync, table stamps, verification probes).*
+
+## Review Epilog — 2026-07-24
+
+- All A-items remain open as of build 1943: A1 alerting unflipped, A2 backups unflipped (Cloud SQL backups OFF), A3 destructive-ops flag still true, A4 staff MFA enforcement absent, A5 deployment-model decision pending, A6 DB tier still f1-micro.
+- DB tier has since been bumped to g1-small with max_connections=100 (founder reversed the 07-16 hold 2026-07-18) — A6 is structurally resolved; the headroom concern is closed. Do not re-raise tier bump.
+- The SecurityFilter enforcement flip (M7-15 Phase 2) in the "Blocked on other lanes" section awaits AgentDLP T2c/T2d corpus. No change to that status.
+- Pre-execution reminder: live env state was captured at build 1683; re-run `gcloud run services describe claimsprocessing-api --region us-central1` to confirm current values before any paste-and-run.

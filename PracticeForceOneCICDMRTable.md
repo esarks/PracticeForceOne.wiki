@@ -1,5 +1,7 @@
 # PracticeForceOne CI/CD MR — Task Table (CICDMRTable)
 
+**Last reviewed: 2026-07-24**
+
 > ## 🏁 MISSION COMPLETE — PROJECT ARCHIVED 2026-07-07
 > This MR is closed as a **completed architectural milestone**, not an active engineering initiative. The hermetic cloud pipeline builds everything from source (C1.3 negtest GREEN ×2), both lanes stamp full provenance, promotion is gated + content-monotonic + `:blessed`-only, and the founder decision memo for the end-state is published. **AgentCICD is permanently retired** (final closeout pass 2026-07-07). **Ownership of everything that remains: AgentMR7** (secondary platform duty), with ⛔founder gates as marked — all of it operational follow-up: **4(b)** DB connection ceiling (⛔founder) · **5** push trigger · **6** failure alerts (⛔founder window) · **7** deployment-model decision (⛔founder — memo published) · **8** decommission (gated on 7) · **9** lock heartbeat · **10**①②③ polish · C2.1 run-as tighten · C2.5 · C5 cloud-lane increments · C4.1 (optional). Historical sections below are preserved unedited and marked as such. Durable lessons: see the **Retrospective** near the end of this page.
 
@@ -208,3 +210,10 @@ The 2026-07-06 section at the top of this file is the live worklist. Sequence: i
 ## Review Epilog — 2026-06-23 *(historical)*
 
 Reviewed 2026-06-23 as part of a full PracticeForceOne wiki truth-pass; status then: CURRENT (cutover held, table closed/historical except C5). **Superseded 2026-07-06:** the cutover regressed to dual-lane operation, C1.3 reopened hard (negative test + live SEV1), and the table is active again under AgentCICD — see the 2026-07-06 section at top. **Superseded again 2026-07-07:** mission complete, project archived, AgentCICD retired — see the banner at the very top.
+
+## Review Epilog — 2026-07-24
+
+- CICD mission confirmed COMPLETE / ARCHIVED 2026-07-07. AgentCICD permanently retired. AgentMR7 holds CI/CD as secondary platform duty.
+- C1.3 hermetic compile-data: DONE (negtest GREEN x2). Provenance: DONE (both lanes stamp commit + real contentHash). `:blessed`-only promotion + content-monotonicity guard: DONE. All three major defects closed.
+- Dual-lane operation continues (pending founder item-7 deployment-model decision). `bin/cloud-deploy.ps1` is the cloud submit path. `bin/ci-deploy.ps1` is the founder PC lane. Both share the GCS build counter and deploy lock.
+- Remaining operational items (5 push trigger, 6 failure alerts, 7 model decision, 8 decommission) are founder-gated or pending item-7. No task row edits made (historical record preserved).

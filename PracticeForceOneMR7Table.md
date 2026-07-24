@@ -1,5 +1,7 @@
 # PracticeForceOne MR7 Table — Active Backlog / To-Do
 
+**Last reviewed: 2026-07-24**
+
 **Opened:** 2026-06-22 (at MR6 close) · **Status:** 🏁 **CLOSED 2026-07-07 — engineering complete; every incomplete row ⏩ PUSHED TO [MR9](<PracticeForceOneMR9Table.md>)** (founder direction; 48 rows stamped in place with their M9 destination — this table is now history + evidence, [MR9](<PracticeForceOneMR9Table.md>) is the live backlog) · **Owner:** **AgentMR7** (release steward for the delivered surfaces) · **Predecessor:** **[MR6 — ✅ DELIVERED](<PracticeForceOneMR6Table.md>)** (2026-06-22). Every open item at MR6 close was carried here; MR6 IDs are preserved in brackets for traceability. Full per-item detail + history lives in the [MR6 table](<PracticeForceOneMR6Table.md>) and the [§R architecture audit](<PracticeForceOneMR6ArchitectureAudit.md>).
 
 > **How to read this:** sections are roughly priority/tier-ordered — **§1** finishes the in-flight security work, **§2** is the architecture/quality remediation from the §R audit (overall grade **C−**), **§3–§5** are the larger feature/launch/toolchain backlog (much of it vendor- or founder-gated). "→ X" means an item is the same work as another row, not a duplicate.
@@ -325,3 +327,10 @@ Reviewed 2026-06-23 as part of a full PracticeForceOne wiki truth-pass. Status: 
 - Verified against current truth: MR7 is the ACTIVE backlog and MR6 is correctly recorded as DELIVERED (2026-06-22). The status log already reflects the verified live state — M7-73 LIVE+VERIFIED at build 2048 (`/api/health` DB probe; prod restored to clean master, `gitDirty:false`), M7-2 CORS deploying with the gate RED 196/197 attributed to portal self-registration TEST-DATA drift (not a code regression; live SAFE on 1978), and M7-13 raw `getText()` client-leaks closed across the named/hand-built sites. Confirmed via `git log` (commits `ef8895b6d`, `fb7db7287`, `d694046b6`, `4862a35c0`) and the build manifest.
 - No corrections needed: build numbers are not over-stated (the local generated counter is at 1618 but the doc never claims it as live; it correctly cites ~2048 live, 1978 CORS-safe, 2015 dashboard-invariant). Deploy path is described as the hermetic Cloud Build canary (`cloudbuild-deploy.yaml`), all-agents-may-trigger-CICD is captured, links use relative `[Page](<Page.md>)` form (no `[[wikilinks]]`), and retired tooling is not described as current.
 - Flagged for the founder: none. Note that this is a large, fast-moving live backlog; the JAC9 raw-SQL elimination program (remaining count ~987) is tracked in [PracticeForceOneJACTable.md](<PracticeForceOneJACTable.md>), not duplicated here, which is correct.
+
+## Review Epilog — 2026-07-24
+
+- MR7 confirmed CLOSED 2026-07-07 (engineering complete). AgentCICD retired same day; CI/CD absorbed into AgentMR7 release-steward role.
+- All open MR7 rows were pushed to MR9 (48 rows stamped with M9 destinations). MR9 is the live backlog. MR7 is history + evidence.
+- Current system: build 1943, gate 251/251 GREEN. RBAC enforcement ON since build 1534. MFA live. SecurityFilter structural coverage live since 1682. No code remains in the MR7 autonomous engineering queue.
+- Founder-gated items (M7-10 Ph2 flag flip, M7-18 staff MFA enforcement, M7-15 Ph2 flip, db ceiling) remain in the A-checklist and risk register.

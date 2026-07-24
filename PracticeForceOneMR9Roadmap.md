@@ -1,6 +1,6 @@
 # Recommended MR9 Roadmap — Activation & First Customer
 
-**Date:** 2026-07-06 · **Author:** AgentMR8 · **Thesis:** MR9 is an **activation-and-hardening release, not a feature release.** MR8 finished the product; MR9 puts a paying practice on it safely and turns the AI billing engine loose on real money. · **Sources:** [Executive MR8 Closeout](<PracticeForceOneMR8ExecutiveCloseout.md>) · [Risk Register](<PracticeForceOneProductionRiskRegister.md>) · [Vendor Activation Playbook](<PracticeForceOneVendorActivationPlaybook.md>) · [ONC Readiness](<PracticeForceOneONCCertificationReadiness.md>) · [Go-Live Checklist](<PracticeForceOneFirstCustomerGoLiveChecklist.md>)
+**Date:** 2026-07-06 · **Last reviewed: 2026-07-24** · **Author:** AgentMR8 · **Thesis:** MR9 is an **activation-and-hardening release, not a feature release.** MR8 finished the product; MR9 puts a paying practice on it safely and turns the AI billing engine loose on real money. · **Sources:** [Executive MR8 Closeout](<PracticeForceOneMR8ExecutiveCloseout.md>) · [Risk Register](<PracticeForceOneProductionRiskRegister.md>) · [Vendor Activation Playbook](<PracticeForceOneVendorActivationPlaybook.md>) · [ONC Readiness](<PracticeForceOneONCCertificationReadiness.md>) · [Go-Live Checklist](<PracticeForceOneFirstCustomerGoLiveChecklist.md>)
 
 **Selection key (same as MR8):** ☐ pick · 💰 makes/recovers money · 🧱 table-stakes · ⛔ founder decision · 🤝 vendor/contract · Size: S=days M=weeks L=months.
 
@@ -58,3 +58,10 @@ Month 3+      │ M9-13/14 money+messaging · M9-23 drill · M9-32 SMART │
 ```
 
 **Definition of MR9 done:** one practice running daily operations on PFO, real claims flowing through a live clearinghouse, the AI denial loop acting on real denials with its audit ledger, backups+alerts+drills all green, and a costed ONC go/no-go decision made. That is the moment PracticeForceOne stops being a project and becomes a company.
+
+## Review Epilog — 2026-07-24
+
+- Roadmap authored 2026-07-06 by AgentMR8 as the MR9 transition document. The original framing (activation-and-hardening) was superseded by the 2026-07-10 founder directive making MR9 the August Clinic Demonstration Readiness Program.
+- Wave 1 safety switches (M9-1..4) remain unflipped: Cloud SQL backups OFF, staging posture still ON in prod, alerting not yet wired. These are the highest-risk founder-gated items.
+- Live build 1943, gate 251/251 GREEN. Active CF platform runtime drives demo surfaces. August demo prep is the current mission priority across all lanes.
+- Revenue activation (Wave 2+) awaits vendor contracts; clearinghouse M9-80 signature remains the revenue keystone.

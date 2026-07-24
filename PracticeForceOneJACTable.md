@@ -1,5 +1,7 @@
 # PracticeForceOne — JAC Enhancement Lane (AgentJAC)
 
+**Last reviewed: 2026-07-24**
+
 **Owner:** AgentJAC
 **Started:** 2026-06-22
 **Scope:** Make write-failure handling **intrinsic, safe end-to-end, and boilerplate-free** in the JAC generated-CRUD architecture — and retire the per-route manual checks it makes redundant.
@@ -274,3 +276,10 @@ Reviewed 2026-06-23 as part of a full PracticeForceOne wiki truth-pass. Status: 
 - Verified against repo evidence: commit `5da73b772` (J9.3 STRICT flip) and `750c7f8bc` (JAC1/JAC2 JacHttp mechanism) both exist in git log; `util/JacHttp.script` is present; raw-SQL ratchet baseline = 979 (`bin/raw-sql-baseline.json`, total 979) and the latest live count of 987 matches the most recent AgentJAC commit (`d6573d6c3`); JAC9 batches 1-3 (8 named modules) confirmed in git history. No stale build numbers (doc never stamps the local generated counter as live).
 - No corrections needed: links already use relative `[Page](Page.md)` form (no `[[wikilinks]]`); deploy guidance in section 6 already uses the hermetic Cloud Build path (`cloudbuild-deploy.yaml ... _RUN_SERVICE=claimsprocessing-api`); MR/platform references are consistent with current truth (MR6 delivered, MR7 active; STRICT default).
 - Flag: the "build 1591" attribution for the STRICT flip is a historical/when-shipped reference and could not be independently re-confirmed (commit `5da73b772` is verified; the exact build number is not). Left as-is; non-load-bearing for current state.
+
+## Review Epilog — 2026-07-24
+
+- JAC lane queue confirmed empty as of 2026-07-06. JAC13 (sparse create) production-validated on build 1664 (DLP7 20/20 GREEN). SEV1-1651 packaging gap closed by preflight constant-pool gate (`f2dd3511f`). Raw-SQL ratchet ENFORCED (baseline 1018, release-preflight hard-fail).
+- Status banner in §0 is accurate: route-layer CONVERTIBLE=0, ratchet enforced, write-reply ratchet at uncheckedCeiling:0.
+- Remaining open buckets (Views program 162 join reads, txn conversions 58, CopilotOrchestrator 272) are volume work, not risk. Toolchain is complete for all of them.
+- JAC4 (injector/patch layer) and JAC8 (boundary heuristic) both verified ABSENT from bin/ — correctly closed. JAC6 (stale ServiceJeo source) remains open as noted.

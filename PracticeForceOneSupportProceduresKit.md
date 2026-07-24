@@ -1,6 +1,6 @@
 # Support Procedures Kit — PracticeForceOne (Minimal Viable Support, v1)
 
-**Date:** 2026-07-07 · **Author:** AgentMR8 · **Purpose:** retire risk **R14** — the machinery a paying customer expects on day one. Everything here is ready to adopt; the only founder inputs are the two ☐ decisions at the top. · **Companions:** [Go-Live Checklist](<PracticeForceOneFirstCustomerGoLiveChecklist.md>) · [Risk Register](<PracticeForceOneProductionRiskRegister.md>) · `OPERATIONS.md` (repo)
+**Date:** 2026-07-07 · **Last reviewed: 2026-07-24** · **Author:** AgentMR8 · **Purpose:** retire risk **R14** — the machinery a paying customer expects on day one. Everything here is ready to adopt; the only founder inputs are the two ☐ decisions at the top. · **Companions:** [Go-Live Checklist](<PracticeForceOneFirstCustomerGoLiveChecklist.md>) · [Risk Register](<PracticeForceOneProductionRiskRegister.md>) · `OPERATIONS.md` (repo)
 
 ## Founder decisions (the only blanks)
 
@@ -44,3 +44,10 @@
 ## What this kit deliberately defers
 
 Ticketing system (inbox + a shared label is enough below ~5 customers) · public status page (email suffices at 1–2 customers) · financial SLA credits · 24/7 coverage. Revisit each at customer #3 or the first enterprise deal, whichever comes first.
+
+## Review Epilog — 2026-07-24
+
+- Document accurate as written. The two founder-decision blanks (support inbox address, stated support hours) remain open and are the only blockers to activating this kit.
+- R3 alerting (uptime check) is still unflipped — the off-hours SEV1 monitoring promise requires A1 from the Founder Action Checklists to be executed first.
+- Triage runbook references `BUILD-STATUS.md` and `/api/health` provenance — both verified accurate at live build 1943.
+- Fleet incident classes referenced in step 4 are current (6 classes: packaging NoClassDefFound, NOT-NULL create failures, env-wipe, empty-id 22P02, pool idle-in-txn, content-rollback).

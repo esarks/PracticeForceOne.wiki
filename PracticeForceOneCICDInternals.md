@@ -1,6 +1,6 @@
 # PracticeForceOne — CI/CD Internals (Deep-Dive: exactly what the deploy does and how)
 
-**Owner:** AgentCICD · **Last updated:** 2026-06-23 · **Authoritative source:** the live files under `jac2024/app/com/claimsprocessing/` (`pipeline/`, `docker/`, `bin/`).
+**Owner:** AgentCICD (retired 2026-07-07; CI/CD now owned by AgentMR7 as secondary platform duty) · **Last updated:** 2026-06-23 · **Last reviewed: 2026-07-24** · **Authoritative source:** the live files under `jac2024/app/com/claimsprocessing/` (`pipeline/`, `docker/`, `bin/`).
 **Related:** [PracticeForceOneCICDMRTable](<PracticeForceOneCICDMRTable.md>) (the task table + status) · [PracticeForceOneCICDConverstion](<PracticeForceOneCICDConverstion.md>) (the *why* / architecture rationale). **This** doc is the *what + how*, step by step.
 
 > **Secrets note:** this doc names env vars and secret *names* only. Actual values (DB host/IP, SMTP address, passwords) live in the pipeline file and Google **Secret Manager** — never reproduced here (founder rule: no creds/connection details in docs/wiki).
@@ -202,3 +202,10 @@ Reviewed 2026-06-23 as part of a full PracticeForceOne wiki truth-pass. Status: 
 - Verified the doc's step-by-step description against the live `pipeline/cloudbuild-deploy.yaml`, `deploy-lock.ps1`, and the runtime `docker/Dockerfile`: the hermetic-Cloud-Build / safe-canary model, the `--no-traffic --tag cand` then gate-then-promote order, the `--update-env-vars` full-env fix, and the legacy PC path being break-glass-only are all still accurate.
 - Corrected drift to match the current pipeline: lock acquire now runs with `-WaitMinutes 45 -StaleMinutes 40` (was described as "default 90 min, exit 10 immediately"); documented the 3 new `heartbeat` steps (after generate/docker/gate) that keep a long healthy build from being taken over; deploy step memory bumped 512Mi -> 2Gi (DLP OOM fix); added `JAC_ERROR_MODE=STRICT` and the new `ALLOWED_ORIGINS` (M7-2 CORS allowlist) to the step-8 env list; changed "eleven steps" framing to reflect the 11 substantive + 3 heartbeat steps; fixed the two §9/§10 "90-min stale-takeover" references to 40 min; converted the `[[cloud-cutover-env-wipe-incident]]` wikilink to plain text.
 - Left intact (still correct per repo): the two deploy paths do not yet share one mutex — `bin/ci-deploy.ps1` still uses the local FS lock `.deploy/ci-deploy.lock`, not the GCS deploy-lock (open row C2.3), so §10's note stands. No live prod build number is asserted in this doc (it documents the `3.1.0+build.<N>.<tag>` scheme, not a specific build), so nothing was stamped.
+
+## Review Epilog — 2026-07-24
+
+- AgentCICD retired 2026-07-07 (mission complete). CI/CD ownership transferred to AgentMR7 as secondary platform duty. The pipeline mechanics documented here remain accurate.
+- Key additions since the 2026-06-23 review: C1.3 hermetic compile-data step landed (`5bc904c5d`+`6d7a7e499`), planted-stale negtest GREEN x2. `:blessed`-only promotion + content-monotonicity ancestor guard active (`0165cafb4`). Cloud-lane provenance fully stamped (both lanes now report real gitCommit + contentHash).
+- Dual-lane operation continues pending the founder's deployment-model decision (Option A cloud-only recommended per the published memo). Live build: 1943, gate 251/251 GREEN.
+- Remaining open items (items 5/6/7/8 from the CICD table) are tracked in the CICDMRTable under AgentMR7 ownership.

@@ -1,5 +1,7 @@
 # PracticeForceOne MR8 Table — Critical Competitive Gap-Closure Plan
 
+**Last reviewed: 2026-07-24**
+
 **Opened:** 2026-06-26 · **Status:** 🏁 **CLOSED 2026-07-07 (founder direction)** — 16/16 picks engineering-complete and production-verified (engineering closed 2026-07-05 on build 1658; DLP7 re-validated 20/20 on 1681; plaintext debt retired with DB proof on 1683); the 11-doc commercial-launch suite is published; **every open item is pushed to [MR9](<PracticeForceOneMR9Table.md>) (§8 M9-80…88 + stitched IDs) — MR9 is the live backlog, this table is now history + the activation-detail reference** · **Owners:** **AgentMR81** (compliance/security/clinical/data) + **AgentMR82** (revenue/engagement/reporting) · **Source:** [PracticeForceOneECWDeepDive](<PracticeForceOneECWDeepDive.md>) · **Companion:** [MR7](<PracticeForceOneMR7Table.md>) (security/quality hardening — declared engineering-complete 2026-07-07, maintenance mode).
 
 > **How to use this page (founder).** This is a **pick-list**. Each enhancement is written in plain English — *what you (and your practices) actually get* — with a checkbox to mark the ones you want, a rough size, and what's needed to start it. Skip the engineering detail unless you want it; the "What it takes" line is the short version. Mark **☑** the rows you want and I'll pull them into an active build plan.
@@ -230,3 +232,10 @@ If you want a fast, high-ROI path, choose these and we'll sequence them:
 ---
 
 *Mark the rows you want (☑) and tell me — I'll convert your picks into an active, sequenced build plan with owners and deploy steps. Derived from [PracticeForceOneECWDeepDive](<PracticeForceOneECWDeepDive.md>); hardening dependencies live in [MR7](<PracticeForceOneMR7Table.md>).*
+
+## Review Epilog — 2026-07-24
+
+- MR8 confirmed FORMALLY CLOSED 2026-07-07. 16/16 picks engineering-complete + production-verified. Plaintext encryption debt retired (178/178 backfilled, DB proof on build 1683).
+- MR8 Phase-II charter (Security Engine, RBAC, Auditing, Staged deployments, Package promotion, Tenant isolation, Config governance) is now AgentMR8's active lane. Security Engine `ProtectedAccess.mayAccess()` live. `/api/audit` + `/api/audit/summary` live.
+- All open MR8 items pushed to MR9 (§8 M9-80..88 + stitched IDs). MR9 is the live backlog; this table is the activation-detail reference.
+- Current build: 1943, gate 251/251 GREEN. Field encryption ON (AES-256-GCM), RBAC enforcement ON since 1534, MFA live (portal 14/14 validated).

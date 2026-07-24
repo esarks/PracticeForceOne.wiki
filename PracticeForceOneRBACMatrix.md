@@ -1,5 +1,7 @@
 # PracticeForceOne — RBAC Permission Matrix (decision-ready for sign-off)
 
+**Last reviewed: 2026-07-24**
+
 **For:** founder · **From:** AgentMR81 · **Date:** 2026-06-26 · **Unblocks:** MR8 **M8-21** (= MR7 **M7-17**) — *turn on role-based permissions in production.*
 
 > **What this is.** Role-based permissions are **built and live in code** but **switched OFF** (`RBAC_ENFORCEMENT_ENABLED` unset → every signed-in user is allowed, exactly as today). To turn it on safely I need you to **approve the role→permission matrix below** (or tweak it). Once you sign, the flip is two env vars and a verify — no code change. An **emergency kill-switch** is already in place (`RBAC_KILL_SWITCH=true` instantly reverts to allow-all without a redeploy, committed `2eb55660a`).
@@ -56,3 +58,10 @@ Every distinct `role` value returned must appear in the table above (as itself o
 4. Verify a biller / front-desk / viewer each see the right allow/deny on the key endpoints; if anything's off, set `RBAC_KILL_SWITCH=true` (instant revert) and we adjust.
 
 *Note: enforcement currently covers the endpoints that call `checkPermission` (~claims/denials/users/providers/practices/eligibility/payments). Extending the gate to every write endpoint is the remaining part of M8-21/M7-17 and is tracked separately — it does not block this first flip.*
+
+## Review Epilog — 2026-07-24
+
+- RBAC enforcement is LIVE and ON since build 1534 (`RBAC_ENFORCEMENT_ENABLED=true` + `RBAC_UI_GATING=true` both in `cloudbuild.yaml`). The 5 decisions from this page have been resolved: founder approved the matrix 2026-06-30.
+- Universal `JacHttp → RbacGate` enforcement at the central guard choke point. Fail-open with `RBAC_KILL_SWITCH`. 29/29 route-map tests green. Per-practice toggle live.
+- `uat-harness@esarks.com` has admin role and no MFA. `ptm@esarks.com` has MFA enrolled.
+- This document is retained as the plain-English reference for the role matrix. The machine-readable mapping lives in `util/PermissionHelper.script`.
