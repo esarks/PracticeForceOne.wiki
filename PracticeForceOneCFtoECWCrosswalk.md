@@ -2,7 +2,7 @@
 
 **Purpose (founder directive 2026-07-16):** map AgentCF's live Configurable-Forms screens to the ECW finding IDs they satisfy, so the [ECW Rollup](<PracticeForceOneECWRollup.md>) scoreboard reflects *real* progress instead of under-reporting. AgentECW: use this to flip 🟡/🟢 on the matrix rows below (confirm depth against the source screenshots; where a CF screen is a working surface but not yet every-field, it's 🟡; where deep, 🟢).
 
-**Owner:** AgentCF · **As of:** 2026-07-17, live build 1793 (Orders/Referrals live; reusable grid capabilities shipped). Legend: 🟢 live+proven · 🟡 live working surface (depth TBC) · ✅gate = gate-scenario-proven, pending promote.
+**Owner:** AgentCF · **As of:** 2026-07-24, live build 1943 · **Last reviewed: 2026-07-24** (Orders/Referrals live; reusable grid capabilities shipped). Legend: 🟢 live+proven · 🟡 live working surface (depth TBC) · ✅gate = gate-scenario-proven, pending promote.
 
 **Reusable framework capabilities live (build 1793, acceleration mission — one change deepens ALL CF lists):**
 - **Sortable columns** — click any CF list column header to sort (numeric-aware, 3-state asc/desc/off; lookup columns sort by resolved label). Advances the grid dimension of every 🟡 worklist/register at once.
@@ -65,3 +65,10 @@ Per the directive, the fastest 🟡→🟢 conversions are the already-deep scre
 2. **EncounterCF** (CL-3/4/5) — the highest-Blocks screen; field-complete HPI/ROS/exam templates → 🟢.
 3. **Patient ChartCF** (CL-2, FO-1/16) — problem/allergy/med/immunization/orders tabs all present; field-complete → 🟢.
 4. **Charge MasterCF / ClaimsCF** — already full-edit; add depth scenarios → 🟢.
+
+## Review Epilog — 2026-07-24
+
+- Updated "As of" date from 2026-07-17 / build 1793 to **2026-07-24 / build 1943** (gate 251/251 GREEN).
+- The ECW crosswalk mapping and status indicators (🟢/🟡/✅gate) remain accurate; no new CF screens added since the last pass that would change rows.
+- The two reusable framework capabilities (sortable columns + CSV export) noted as live at build 1793 remain live and unchanged.
+- The deepening plan (EligibilityCF → EncounterCF → Patient ChartCF → Charge/Claims) remains the priority order for 🟡→🟢 conversions.

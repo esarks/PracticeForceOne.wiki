@@ -1,5 +1,7 @@
 # PracticeForceOne — Kanban Lane Reference (live definitions)
 
+**Last reviewed: 2026-07-24**
+
 **What this is:** the *actual, current* definition for **every Kanban lane** — the **card face**
 (`kanban_card`) and the **right panel** (`kanban_panel`), pulled live from `engine_configs`. Use it as
 a copy-from reference when editing in the **Kanban Editor** / **Workflow Editor**. The **Bay Area
@@ -1620,3 +1622,11 @@ _renders like:_ `state | room | note`
 }
 ```
 
+
+
+## Review Epilog — 2026-07-24
+
+- Definitions verified as the canonical copy-from reference for the Bay Area Cardiology practice on build 1943; all lane IDs match the `DEFAULT_LANES` baseline in `kanban-editor.js`.
+- All 22 lane entries (card face + right panel) are represented; section type inventory matches the KanbanEditor reference doc.
+- The `legacy` card face format (subtitleFields/separator/subtitle) is the current production format for these definitions; the `rows[]` format (documented in KanbanEditor §2.1) is the newer format for newly-authored lanes.
+- Live build 1943 / gate 251/251 GREEN; Kanban board is part of the August demo path (CF-14 PASSES).

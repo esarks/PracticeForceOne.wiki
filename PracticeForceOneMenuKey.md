@@ -3,7 +3,7 @@
 **Purpose:** the complete reference of every link, icon, permission, and field you can use when
 configuring the sidebar in the **Menu Editor** (or via `PUT /api/engine-configs type=menu`).
 
-Last generated: 2026-07-19 (from live code + the CF catalog on build 1839).
+Last generated: 2026-07-19 (from live code + the CF catalog on build 1839). **Last reviewed: 2026-07-24** (current live build: 1943; 540+ CF definitions live).
 
 ---
 
@@ -317,3 +317,10 @@ Available workflow keys: `GET /api/workflows` (currently `primary-visit` = the 1
 ```
 
 Paste this shape into the Menu Editor (or `PUT /api/engine-configs` with `{"type":"menu","key":"default","value": <the array>}`), refresh, and the sidebar re-renders from it.
+
+## Review Epilog — 2026-07-24
+
+- Link catalog verified accurate as of build 1943; all `/ui/` page hrefs and CF form types listed are live.
+- CF launcher (`/ui/cf.html?formType=cf_launcher`) is the dynamic entry point for all 540+ nav-stamped CF forms; newly published forms appear automatically without sidebar edits.
+- The nav-stamped CF forms list in §7 represents a sample; the full current catalog is authoritative at `GET /api/form-configurations?catalog=1`.
+- Icon set (28 icons in §4) is unchanged; the legacy sidebar entries referencing unsupported icon names (squares-2x2, bars-3, lock-closed, phone) remain noted as blanks.

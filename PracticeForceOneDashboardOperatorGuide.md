@@ -1,5 +1,7 @@
 # PracticeForceOne™ Operator & Test Guide
 
+**Last reviewed: 2026-07-24**
+
 **Audience:** anyone **operating** or **testing** PracticeForceOne — front desk, MA, provider, biller, denial specialist, admin, owner, QA.
 **Scope:** the command dashboard **plus every operator-facing workflow** — the full clinic spine (registration → A/R) and the off-spine workflows. This is the practical "how do I drive it, and exactly how do I test it" manual, page by page, with the real on-screen labels, endpoints, and error contracts.
 **Companions:** [PracticeForceOneWorkflowProof.md](PracticeForceOneWorkflowProof.md) (**the end-to-end PROOF the full cycle functions** — registration→payment→denials, via the DLP chain, with the dashboard as witness) · [PracticeForceOneDLPStepByStep.md](PracticeForceOneDLPStepByStep.md) (**every step of every DLP journey + what you see on screen** when you run it) · [PracticeForceOneDashboard.md](PracticeForceOneDashboard.md) (dashboard *assessment*) · [PracticeForceOneMR5ScenariosInventory.md](PracticeForceOneMR5ScenariosInventory.md) (the DLP scenario IDs) · [runbooks/README.md](<runbooks/README.md>) (the tester's-desk runbooks) · [RB-561](<runbooks/RB-561-dashboard-smoke-test.md>) (dashboard smoke test).
@@ -1080,3 +1082,10 @@ Reviewed 2026-06-23 as part of a full PracticeForceOne wiki truth-pass. Status: 
 - The doc correctly tells operators to read the live build from `GET /api/health` (`provenance.buildNumber`) rather than hard-coding a build number, so no stale-build edits were needed (live prod is ~2048; the local counter at build-manifest.json 1618 is a local counter, not live).
 - Corrected a duplicated `### 3.3 Trust tiers` heading (the section header was emitted twice back-to-back) — removed the duplicate.
 - No body-prose, endpoint, or error-contract drift found; the trust-tier model (Automation 🟠 in-memory/per-instance/resets-on-deploy) matches the known dashboard in-memory-counter caveat. Left the 2026-06-14 "Authored" date as-is (it records original authorship; this pass did not re-verify every page's on-screen labels against the live UI).
+
+## Review Epilog — 2026-07-24
+
+- Live build is now **1943** (gate 251/251 GREEN); the operator guide's endpoint contracts and role-page table remain accurate.
+- Several legacy pages listed in the Role → pages table (patients.html, patient-chart.html, encounters.html, eligibility.html, etc.) now have Configurable Form equivalents (540+ CF definitions live). Operators should note the CF launcher at `/ui/cf.html?formType=cf_launcher` surfaces all nav-stamped CF forms — no sidebar edit required.
+- The August demo path (Schedule → Check-In → Eligibility → Chart → Encounter → Checkout) is fully CF-backed and gate-proven on build 1943.
+- MR2–MR7 DELIVERED; RBAC enforcement ON in production since build 1534; MR8/MR9/MR10 active.

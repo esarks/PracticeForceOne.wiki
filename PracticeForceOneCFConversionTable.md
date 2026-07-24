@@ -14,7 +14,7 @@
 
 **⚠️ Current parallel-implementation DEBT to close (honest self-audit against #4):** twin-retire batch 1 removed 7 sidebar links but the legacy PAGE FILES remain (reachable by URL) — must redirect/remove them. HELD twins (Claims/Payers/EDI/Denials read-only CFs; Calendar; New-Encounter coding) are legacy+partial-CF coexisting — close by bringing the CF to parity (write actions) THEN retiring. Portal UsersCF replaced portal-users.html in nav but the file remains. **Priority shifts from adding new CFs to closing these parallels before the demo.**
 
-Live build 1746 · updated 2026-07-13. Status: ⬜ not started · 🟡 in progress · ✅ = legacy eliminated + no regression (not just "CF exists").
+Live build 1943 · updated 2026-07-24 · **Last reviewed: 2026-07-24**. Status: ⬜ not started · 🟡 in progress · ✅ = legacy eliminated + no regression (not just "CF exists").
 
 ## A. Net-new CF needed (no existing twin) — the real build work
 
@@ -81,3 +81,10 @@ Live build 1746 · updated 2026-07-13. Status: ⬜ not started · 🟡 in progre
 
 Excluded from the program (auth, dashboard cockpit, kanban board, EHR-home hub, CF wrappers): `login, register, forgot/reset-password, dashboard, kanban, practice-ehr, cf/encounter-cf/patient-chart-cf wrappers, worklist, button-tactile-demo`.
 
+
+## Review Epilog — 2026-07-24
+
+- Live build updated from 1746 to **1943** (gate 251/251 GREEN).
+- Section A: portal_users_cf (P1) remains the only ✅ completed conversion; remaining P1 items (payments_cf, pharmacies_cf, verify_insurance_cf) still ⬜ open.
+- Section B: Batch 1 sidebar retirements shipped (7 full-CRUD twins); HELD twins (Claims/Payers/EDI/Denials/Calendar) remain on hold pending write-parity.
+- The parallel-implementation debt note remains accurate: retiring the sidebar link but leaving the legacy page file reachable by URL is still an open obligation for all HELD items.

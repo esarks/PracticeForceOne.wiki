@@ -1,5 +1,7 @@
 # PracticeForceOne — Dashboard & Kanban Effectiveness Assessment
 
+**Last reviewed: 2026-07-24**
+
 **Author:** AgentDLP · **Date:** 2026-06-21 · **Live build at assessment:** 1898 → fixes deploying
 **Evidence base:** the per-step live runs in [PracticeForceOneDashboardTable](<PracticeForceOneDashboardTable.md>) (sections **D5** dashboard-per-step, **D6** 20-card coverage matrix, **D7** unified Dashboard+Kanban per-step for DLP1/DLP2/DLP3). All runs drove the **real in-app DLP runner** against the live app and read the **real** dashboard endpoints + the **real rendered** kanban board.
 
@@ -218,3 +220,10 @@ Reviewed 2026-06-23 as part of a full PracticeForceOne wiki truth-pass. Status: 
 - Verified this is a retrospective assessment authored 2026-06-21 at live build 1898 with fixes then deploying; the historical build references (D7-F6 portal fix + D5-F7 counter fixes + D7-F7 lane-map fix all "build 1908") are point-in-time snapshots and were left intact.
 - Confirmed Appendix A's "IMPLEMENTED + COMPLETE (2026-06-22, live build 2015)" status matches current ground truth: the shared Work-Item projection (GET /api/workflow/board) backs both surfaces and the count-equals-cards invariant is DEPLOY-GATE GREEN (tile counts == kanban card counts). The deploy-resetting in-memory automation-counter caveat (durable rewrite still pending, persist-to-system_events) remains accurate.
 - Confirmed the D7-F6 portal-login root cause (shared-JAC-connection autocommit race under DB_POOL_ENABLED, fix = keep the session write on the pooled connection) aligns with the jac-shared-connection-no-heal family; links are correct relative-markdown form ([Page](<Page.md>)), no [[wikilinks]]; platform/architecture claims (system_events durable source, Cloud Run, kanban.js buildCards) are consistent. No factual drift found; no body edits warranted.
+
+## Review Epilog — 2026-07-24
+
+- Live build is now **1943** (gate 251/251 GREEN); assessment remains a valid historical effectiveness study as of build 1898.
+- The four defects identified in §2 are all confirmed fixed; the two structural gaps (D8 lane-map / C4 durable counters) remain open as of this review.
+- The Appendix-A "one model, two lenses" invariant confirmed GREEN on build 1943: dashboard tile counts == kanban card counts.
+- August demo path (CF-14) PASSES on build 1943 — the Kanban board and Dashboard together satisfy the clinic-day demonstration requirements.

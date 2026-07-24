@@ -1,5 +1,7 @@
 # Configurable Forms — Canonical Conversion Pattern (SOP)
 
+**Last reviewed: 2026-07-24**
+
 **Status:** v1, written from the proven EncounterCF reference implementation (`1331569af`) · **Owner:** AgentCF · **Audience:** any agent/engineer converting a traditional PracticeForceOne screen into a Configurable Form. Follow this document literally; future conversions should require **no architectural decisions**.
 
 **The model in one paragraph:** a screen = one **pfo-cf-v1 JSON definition** stored in `DYNAMIC_FORMS_CONFIGURATION` (one `formType` per screen family, many selectable definitions, exactly one `active` = the default). The definition declares the **search grid**, the **detail form** (pages → sections → fields with UI placement), the **lookups**, and the **data bindings** that point at the entity's existing REST endpoints. A shared runtime (`encounter-cf.js` pattern) renders everything from the definition; the server module `FormConfigurationsRoutes` stores/validates/defaults definitions. Data operations ride the entity's already-hardened routes — CF adds **no new data-access surface**, which is why RBAC, tenant scoping, audit, and ratchets carry over for free.
@@ -122,3 +124,10 @@ Add to `bin\uat-characterize.ps1`'s **`cf` domain**:
 ```
 
 *Reference implementation: EncounterCF (`ui/form-configs/encounter-default.json`, `util/FormConfigurationsRoutes.script`, `ui/public/encounter-cf.*`). Demo: [PracticeForceOneAgentCFDemoScript](<PracticeForceOneAgentCFDemoScript.md>). Backlog/north star: [PracticeForceOneCFTable](<PracticeForceOneCFTable.md>) (CF-24 full-fidelity checklist).*
+
+## Review Epilog — 2026-07-24
+
+- Content accurate as of build 1943: the step-by-step SOP, definition-of-done checklist, and field-type reference remain the authoritative onboarding path for CF conversions.
+- The `encounter-cf.js` pattern referenced in the overview is superseded — the runtime has consolidated onto the generic `cf.html` host with `cf-runtime.js`; the underlying SOP steps (define → seed → bind → gate) are unchanged.
+- CF catalog has grown from the original ~10 screens to 540+ definitions live; the SOP has proven itself at scale.
+- Field types confirmed current: text, select, textarea, number, date. `boolean` is NOT a valid type — use `select` with yes/no choices instead.

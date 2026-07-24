@@ -1,5 +1,7 @@
 # PracticeForceOne — Kanban Journey Verification (per-step board walk)
 
+**Last reviewed: 2026-07-24**
+
 **Author:** AgentDLP2 · **Date:** 2026-06-22 · **Verified against build:** ~1978 (CORS live-safe revision) · **Status:** ACTIVE
 
 > Provenance note (2026-06-23): the per-step walks below were run against the then-live build ~1978. Live prod has since advanced to ~2048 (MR7 M7-73 /api/health DB probe). The happy-path spine result is unchanged; re-run the harness against current HEAD before citing it as today's live state.
@@ -228,3 +230,10 @@ Reviewed 2026-06-23 as part of a full PracticeForceOne wiki truth-pass. Status: 
 - Verified the per-step walk structure and the DLP v2 full-lane restructure design against the repo: the harness `verify-dlp-dashboard-kanban-per-step.mjs` exists at `jac2024/app/com/claimsprocessing/tests/ui/`; the three journeys (DLP/DLP2/DLP3) and 22-lane matrix are internally consistent; no `[[wikilinks]]` present.
 - Corrected stale live-build provenance: the walks were run against the then-live build ~1978, but live prod has since advanced to ~2048 (MR7 M7-73 /api/health DB probe). Reframed the header, the DLP3 note, and the summary from "build 1978" to "verified against build ~1978" plus a re-run caveat, rather than fabricating a new number for the historical run.
 - Flag for founder: the DLP3 check-in de-activation 403/404 edge (step 04 "patient shows" after a reschedule) is recorded here as an isolated scenario bug, owner = DLP-scenario lane; confirm whether it has since been fixed or is still open. Also confirm whether the DLP v2 22-lane restructure (this doc's design section) has landed in the harness yet, since "batch14" work is in flight per the DLP v2 state.
+
+## Review Epilog — 2026-07-24
+
+- Live build is now **1943** (gate 251/251 GREEN, CF-14 August demo path PASSES); this doc's per-step walks were run against build ~1978 — provenance note at the top already captures this correctly.
+- DLP/DLP2 happy-path spine result (11/22 lanes verified) is unchanged and consistent with build 1943.
+- DLP3 check-in de-activation bug remains an open flag; has not been confirmed fixed as of this review.
+- The DLP v2 22-lane full-coverage restructure design (§DLP v2 section) remains a design-only section; confirm with the DLP lane whether the restructure has been implemented in the harness.

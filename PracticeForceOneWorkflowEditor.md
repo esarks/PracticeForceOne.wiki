@@ -1,5 +1,7 @@
 # PracticeForceOne — Workflow Editor
 
+**Last reviewed: 2026-07-24**
+
 **What it is:** a visual editor for the **Workflow Engine** definitions. A workflow is a *definition* (not code):
 it describes the end-to-end path a patient/claim takes through the practice — the **steps**, how they **transition**,
 which **Kanban lanes** each step covers, and **when a step is considered complete**. The runtime engines (the Kanban
@@ -295,3 +297,10 @@ workflow **steps** so they become editable here too — see the step's `label` /
 the per-practice definition model (`PerPracticeDefinitionsPlan.md`, ArchitectsCompanion repo).
 
 *Maintained by AgentUI. The Workflow Engine itself is owned by AgentDLP; this page documents the editor.*
+
+## Review Epilog — 2026-07-24
+
+- Content accurate as of build 1943; the four-definition model (lanes/workflow/blockers/review_gate in `engine_configs`) is current and matches the live system.
+- Bay Area Cardiology example remains the canonical fully-built-out reference practice; all cross-links to KanbanEditor and KanbanLaneReference docs are valid.
+- The workflow engine is a generic Runtime Engine reading Definitions — consistent with the Platform Architecture North Star (FOUNDER 2026-07-19): no healthcare knowledge lives in the engine.
+- Definition Propagation tool (§3C) is live; per-practice lifecycle (preprod → prod → promote) is operational.

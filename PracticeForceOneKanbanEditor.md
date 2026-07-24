@@ -1,6 +1,7 @@
 # PracticeForceOne Kanban Editor — Definition Reference
 
-Last updated: 2026-07-23
+Last updated: 2026-07-24
+**Last reviewed: 2026-07-24**
 Status: Authoritative reference for every tag and sub-tag recognized by the Kanban Engine.
 
 Related: [PracticeForceOneKanban.md](PracticeForceOneKanban.md)
@@ -965,3 +966,10 @@ Insert these between `lead` and `nextResolution` to give staff more context:
 3. Click **▶ Promote to Production** when ready
 
 See §8 for the complete `example_review` right panel definition.
+
+## Review Epilog — 2026-07-24
+
+- Document verified accurate as of build 1943; all section types, control kinds, and token fields documented in §3/§5 match the live Kanban Engine.
+- The lane catalog baseline (`DEFAULT_LANES` in `kanban-editor.js`) is current — 34 lanes listed in §1. The canonical workflow lane sequence (review_registration → … → blocked_review) is unchanged.
+- The CF-based lane editor (`/ui/kanban-editor.html`) writes `engine_configs` rows directly; all edits are definition-driven with no deploy required.
+- The `then.navigate` template() resolution fix (build 1943-family) affects `navigate-button` href tokens — `{id}` resolves from `currentRecordId` per the CF template() contract.
