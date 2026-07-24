@@ -1,7 +1,9 @@
 # PracticeForceOne — Configuration Governance Design (CF-GOV, v1 draft)
 
+**Last reviewed: 2026-07-24**
+
 **Author:** AgentMR8 (production readiness) · **Date:** 2026-07-11 · **Charter:** founder strategic direction 2026-07-11 — *"The Configurable Forms platform is now central to PracticeForce One. It must be governed with the same rigor as source code. Begin designing governance that will support hundreds of configurable forms."*
-**Status:** DESIGN — no implementation before the August demonstration (stability-first). Schedule row: PR-7.
+**Status:** DESIGN — no implementation before the August demonstration (stability-first). Schedule row: PR-7. Live build as of review: **1943** (gate 251/251 GREEN; CF catalog 540+ definitions, pfo-cf-v1 contract live).
 **Grounding:** the [CF Architecture Assessment](<PracticeForceOneCFArchitectureAssessment.md>) (full code review, 2026-07-11 — criterion 8 "Configuration governance: C" is the debt this design retires) and the shipped runtime/route as they exist on live 1714+.
 
 ---
@@ -23,8 +25,9 @@ Code gets this from git + the deploy gate. Configuration gets it from the mechan
 | Draft → active lifecycle, single active default per formType, protected delete (409 on active) | routes + runtime |
 | Admin-only writes; staff read; formType-scoped GET | routes |
 | Git-versioned seed files for every default definition | `ui/form-configs/*.json` |
-| Behavioral binding-contract scenarios in the deploy gate (CF-1…CF-15) | `bin/uat-characterize.ps1` |
+| Behavioral binding-contract scenarios in the deploy gate (**CF-1…CF-14, August demo path PASSES**) | `bin/uat-characterize.ps1` |
 | Data-access inheritance (RBAC/tenancy/ratchets ride the existing routes — CF adds no data surface) | by construction |
+| **540+ CF definitions live** (pfo-cf-v1 contract, nav metadata stamped on all demo-path forms) | `engine_configs` store |
 
 The gaps (assessment criterion 8): **no audit trail, no version history/rollback, no tenancy scoping of configs, no drift detection between seed files and DB, no binding dry-run, no ownership metadata, no coverage enforcement at scale.**
 
@@ -86,3 +89,12 @@ The receptionist's check-in screen cannot be silently rewritten by an admin of a
 
 ---
 *Cross-refs: [CFArchitectureAssessment](<PracticeForceOneCFArchitectureAssessment.md>) (the graded findings this retires) · [CFTable](<PracticeForceOneCFTable.md>) (CF lane master doc — G-mechanisms touching `FormConfigurationsRoutes`/runtime will be coordinated there before build) · [ProductionRiskRegister](<PracticeForceOneProductionRiskRegister.md>) · MasterSchedule row PR-7. CR-lane tenancy finding (CR-1) is resolved by G-2 — single shared implementation.*
+
+---
+
+## Review Epilog — 2026-07-24
+
+- Design status confirmed: still PRE-IMPLEMENTATION (no governance phases have been built; August stability-first rule holds).
+- CF catalog has grown to 540+ definitions on build 1943 (gate 251/251 GREEN), making the G-6 catalog/coverage-ratchet mechanism more urgent at scale — no change to phasing decision, but the scale justification is now stronger.
+- Updated "What exists today" table to reflect current CF-14 August demo path gate pass and 540+ live definitions.
+- Founder decisions D-1 through D-4 remain open; no decisions have been recorded. Per-practice definitions (long-term all-definitions-per-practice) directly maps to D-1 option ③ — flagged for alignment when D-1 is settled.

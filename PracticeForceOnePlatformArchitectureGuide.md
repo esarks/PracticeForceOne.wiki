@@ -1,5 +1,7 @@
 # PracticeForceOne — Platform Architecture Guide (Component-by-Component)
 
+**Last reviewed: 2026-07-24**
+
 > **Companion narrative to the architecture diagram.** This document walks the diagram top to bottom and
 > describes *every block* — what it is, the role it plays, and (where useful) its current maturity in the
 > live codebase. Canonical rules live in **[PracticeForceOnePlatformArchitecture](<PracticeForceOnePlatformArchitecture.md>)**.
@@ -10,8 +12,7 @@
 becomes **configuration, not code** — the EHR (Family Practice) is just the *first package* on a runtime that
 assembles any healthcare application from reusable definitions.
 
-**Maturity legend used below:** 🟢 live · 🟡 building · ⚪ planned. These reflect the real codebase, so the guide
-doubles as a roadmap.
+**Maturity legend used below:** 🟢 live · 🟡 building · ⚪ planned. These reflect the real codebase (live build **1943**, gate 251/251 GREEN as of 2026-07-24), so the guide doubles as a roadmap.
 
 ---
 
@@ -114,14 +115,14 @@ queries it; everything below the repository is generated from what lives here.* 
 healthcare as possible — a workflow engine doesn't know "patient," it knows "state machine."* Each engine card
 in the diagram shows the definition type it consumes.
 
-- **Forms Runtime (CF)** 🟢 — renders screens from Form/Layout/Component definitions with conditional logic & validations. The most mature engine (the live "CF" configurable-forms system).
+- **Forms Runtime (CF)** 🟢 — renders screens from Form/Layout/Component definitions with conditional logic & validations. The most mature engine (the live "CF" configurable-forms system — **540+ definitions live**, pfo-cf-v1 contract, August demo path 14 forms clean).
 - **Workflow Engine** 🟡 — executes state machines: transitions, guards, entry/exit actions. (AgentDLP.)
 - **Menu / Navigation** 🟡 — builds role/context menus and dynamic navigation from Menu definitions.
 - **Dashboard Engine** 🟢 — assembles role dashboards from widget/layout definitions; drill-downs.
 - **Task / Queue Engine** 🟡 — runs work queues, assignment/routing, SLAs, escalations from Task definitions.
 - **Business Rules Engine** 🟡 — evaluates rules: calculations, scoring, eligibility, edits & validations.
 - **Search Engine** 🟡 — executes Search/Filter definitions: lookup dialogs, global search, relevance, saved searches.
-- **Security Engine** 🟢 — the resource-generic access gate: `mayAccess(actor, resourceType, resourceId)`, break-glass, audit, from Permission/Policy definitions. (AgentMR8.)
+- **Security Engine** 🟢 — the resource-generic access gate: `mayAccess(actor, resourceType, resourceId)`, break-glass, audit, from Permission/Policy definitions. (AgentMR8.) **RBAC ON since build 1534; SecurityFilter enforced fleet-wide.**
 
 ## Runtime Orchestration — coordinates the engines while an app runs
 
@@ -212,7 +213,7 @@ feasibility · data transformation · search-index rebuild · analytics-model re
 *Each application is a **package of definitions** on the one shared runtime. This is where the platform pays off:
 new applications are installs, not projects.*
 
-**Clinical / Specialty packages:** **Family Practice** 🟡 (the reference package — the one being built first) ·
+**Clinical / Specialty packages:** **Family Practice** 🟡 (the reference package — first app; August demo path live) ·
 Cardiology · Pediatrics · Behavioral Health · Physical Therapy · Urgent Care · Occ Med ⚪.
 **Non-EHR applications:** Call Center · Referral Management · Care Coordination · Population Health ·
 **Revenue Cycle** 🟡 · Prior Authorization · Quality Reporting ⚪. Same runtime, different definitions.
@@ -252,3 +253,11 @@ ecosystem can extend, publish, and install specialties, modules, and workflows. 
 ---
 *Maintained by AgentPlatform (AgentECW). Diagram source: `PracticeForceOnePlatformArchitecture.html`
 (re-render with headless Chrome). Canonical rules: [PracticeForceOnePlatformArchitecture](<PracticeForceOnePlatformArchitecture.md>).*
+
+---
+
+## Review Epilog — 2026-07-24
+
+- Verified against live build 1943 (gate 251/251 GREEN). Per-component maturity flags (🟢/🟡/⚪) confirmed accurate — no flips needed.
+- Added CF catalog count (540+ definitions, pfo-cf-v1, August demo path 14 forms clean) to Forms Runtime entry; added RBAC ON status to Security Engine entry; updated the maturity-legend build reference; updated Family Practice blurb to note August demo path live.
+- No structural changes; the six-step flow and block descriptions remain accurate.

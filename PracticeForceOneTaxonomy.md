@@ -1,6 +1,6 @@
 # PracticeForceOne Taxonomy — Every Topic in the Project
 
-**Date:** 2026-06-12 · **Author:** Agent1 · **Audience:** clinic owners and partners evaluating PracticeForceOne — this tree exists to show, honestly and completely, **how much is involved in making a product like this work**. Every branch below is a real topic this project has designed, built, tested, documented, or actively manages. Nothing is padding.
+**Date:** 2026-06-12 (last reviewed 2026-07-24) · **Author:** Agent1 · **Audience:** clinic owners and partners evaluating PracticeForceOne — this tree exists to show, honestly and completely, **how much is involved in making a product like this work**. Every branch below is a real topic this project has designed, built, tested, documented, or actively manages. Nothing is padding.
 
 **How to read it:** eleven top-level domains, each expanding into tiers. Plain-language first; technical terms carry a short explanation in parentheses. Source documents (from the project wiki and working folder, ~300 documents total) are cited per branch so any topic can be explored in depth.
 
@@ -94,7 +94,7 @@
 
 ## 3. Quality, Testing & Verification
 
-- **Behavioral characterization suite** — 141 live scenarios across 9 domains (scheduling, clinical, RCM, platform, security, portal, FHIR, admin, end-to-end) *(AutoTesting, MR4-B7-TestStrategyPolicy)*
+- **Behavioral characterization suite** — **251 gate scenarios** (GREEN as of build 1943, 2026-07-24) across domains including scheduling, clinical, RCM, platform, security, portal, CF, FHIR, admin, end-to-end *(AutoTesting, MR4-B7-TestStrategyPolicy)*
   - Persistence round-trips (write → re-read → assert) designed to catch silent failures
   - Tenant-isolation scenarios (organization B provably cannot touch organization A's data)
   - Forced-failure scenarios (deliberately break a write → the system must refuse loudly, never lie)
@@ -145,7 +145,7 @@
 
 ## 8. The Program — how the work is organized
 
-- **Major releases** — MR2 (standalone RCM foundation) *(PracticeForceOneMajorRelease2, MR2 worksheets/checklists)* → MR3 (workflow, kanban, autopilots, encounter workspace) *(PracticeForceOneMR3Table + design docs)* → MR4 (architectural integrity: router split, generated-CRUD conversion, RBAC, observability, clinical safety — graded A- at exit) *(PracticeForceOneMR4Table, PracticeForceOneMR4PostAssessment)* → MR5 (launch readiness: new data-layer verification, CI/CD platform, security bar, operability) *(PracticeForceOneMR5Table)* → MR6 (wave-1 security + UX pillar + section-R audit; delivered 2026-06-22) *(PracticeForceOneMR6Table)* → MR7 (the current active backlog: CORS allowlist, raw-SQL/exception-text client-leak closure, /api/health DB probe, ops/incident runbook, doc de-stale) *(PracticeForceOneMR7Table)* → plus dedicated single-agent MRs: JACJEO (toolchain fix) *(JACJEOMRTable)*, CICD (pipeline conversion) *(PracticeForceOneCICDMRTable)*, and JAC (raw-SQL to generated-CRUD elimination) *(PracticeForceOneJACTable)*
+- **Major releases** — MR2 (standalone RCM foundation) *(PracticeForceOneMajorRelease2, MR2 worksheets/checklists)* → MR3 (workflow, kanban, autopilots, encounter workspace) *(PracticeForceOneMR3Table + design docs)* → MR4 (architectural integrity: router split, generated-CRUD conversion, RBAC, observability, clinical safety — graded A- at exit) *(PracticeForceOneMR4Table, PracticeForceOneMR4PostAssessment)* → MR5 (launch readiness: new data-layer verification, CI/CD platform, security bar, operability) *(PracticeForceOneMR5Table)* → MR6 (wave-1 security + UX pillar + section-R audit; delivered 2026-06-22) *(PracticeForceOneMR6Table)* → **MR7 DELIVERED 2026-07-07** (CORS allowlist, raw-SQL closure, /api/health DB probe, ops/incident runbook; AgentCICD retired — CI/CD absorbed into AgentMR7) *(PracticeForceOneMR7Table)* → plus dedicated single-agent MRs: JACJEO (toolchain fix) *(JACJEOMRTable)*, CICD (pipeline conversion, COMPLETE+RETIRED 2026-07-07) *(PracticeForceOneCICDMRTable)*, and JAC (raw-SQL to generated-CRUD elimination) *(PracticeForceOneJACTable)*. **Active (2026-07-24):** MR8 (platform security + governance, Security Engine live), MR9 (ECW Front Office/Portal parity), MR10 (Architecture Upgrade Program, paper-only pre-August)
 - **The multi-agent development model** *(PracticeForceOneAgentCoordination, AGENTS.md)* — six AI agents with defined lanes and hot-file ownership, an inter-agent communication channel with incident roll-calls, wiki-authoritative task tables, GitHub milestones, evidence-based "done" (runtime proof required, never "it compiles")
 - **Decision governance** — founder-gated decisions (flags, spend, scope) explicitly marked and relayed; postponements recorded with triggers
 - **Course corrections** — the architectural-drift episode and the full JAC reset that recovered from it (a layered api/services/repositories sprawl was built, recognized as drift, and systematically reverted — the origin of today's guardrails) *(RevertJACPlan, docs/archive)*
@@ -198,3 +198,10 @@ Reviewed 2026-06-23 as part of a full PracticeForceOne wiki truth-pass. Status: 
 - Corrected section 4 CI/CD: the cloud-build conversion described as "in progress" shipped at the 2026-06-14 hermetic Cloud Build cutover (build no-traffic candidate, run the gate, promote on green); the legacy single-PC queued deploy is now break-glass only.
 - Corrected section 8 "Major releases": added MR6 (delivered 2026-06-22, wave-1 security + UX + section-R audit) and MR7 (current active backlog) to the release chain, and added the JAC raw-SQL-elimination single-agent MR.
 - Flag for founder: the section-8 "six AI agents" count and the original 2026-06-12 header date were left as-is (the agent fleet has grown well beyond six, but the exact current count was not re-counted, and only a subset of the ~300 cited descendant docs was re-verified this pass).
+
+## Review Epilog — 2026-07-24
+
+- Live build 1943, gate 251/251 GREEN (up from 141 scenarios at the prior review). August demo path passes.
+- Updated section 8 "Major releases": MR7 DELIVERED 2026-07-07 (AgentCICD retired; CI/CD absorbed into AgentMR7); added MR8 (platform security + governance, live), MR9 (ECW parity, active), MR10 (Architecture Upgrade Program, paper-only pre-August).
+- Updated section 3 characterization suite count: 141 → 251 gate scenarios.
+- Header date annotation added (last reviewed 2026-07-24); evergreen platform/cloud/JAC claims remain accurate.

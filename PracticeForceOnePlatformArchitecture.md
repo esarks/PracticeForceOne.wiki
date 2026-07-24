@@ -1,5 +1,7 @@
 # PracticeForceOne — Platform Architecture (Canonical, Fleet-Wide)
 
+**Last reviewed: 2026-07-24**
+
 > **FOUNDER DIRECTIVE, 2026-07-19. This is the North Star for every lane and every PR.**
 > Read this at the start of a session before designing anything.
 > Diagram: [`PracticeForceOnePlatformArchitecture.png`](PracticeForceOnePlatformArchitecture.png)
@@ -172,15 +174,13 @@ engines). Also keeps the ECW scoreboard — now measured as *findings closed per
 **"Family Practice onto a fresh tenant, zero code."** When a specialty installs as a package with no code
 changes, the thesis is proven. Every specialty after that is a package, not a project.
 
-## Maturity (grounded in the live codebase, 2026-07-19)
+## Maturity (grounded in the live codebase, 2026-07-24)
 
-- 🟢 **Live:** Forms Runtime (CF), Dashboard Engine, Security Engine (ProtectedAccess), and the core domain
-  services (Patient/Encounter/Scheduling/Orders/Results/Medication/Billing/Claims/Eligibility/Referral/Document),
-  Claims/Payer EDI, Patient Portal Gateway, **JAC-Generated CRUD**.
-- 🟡 **Building:** Workflow, Menu, Task/Queue, Business Rules, Search engines; Communication/Payment services;
-  EHR/AI-ML adapters; Family Practice + Revenue Cycle packages.
-- ⚪ **Planned:** JSON/EAV/migration data strategies, Package/Version management, FHIR, every specialty beyond
-  Family Practice, the marketplace.
+Live build: **1943** (commit 8472d3751). Gate 251/251 GREEN. August demo path (Schedule→Check-In→Eligibility→Chart→Encounter→Checkout) PASSES — 14 CF forms, all clean. CF catalog: **540+ definitions live**, pfo-cf-v1 contract, nav metadata on all demo-path forms.
+
+- 🟢 **Live:** Forms Runtime (CF, 540+ definitions), Dashboard Engine, Security Engine (ProtectedAccess / RBAC ON since build 1534), and the core domain services (Patient/Encounter/Scheduling/Orders/Results/Medication/Billing/Claims/Eligibility/Referral/Document), Claims/Payer EDI, Patient Portal Gateway, **JAC-Generated CRUD**. MR2–MR7 ALL DELIVERED. MR8 platform security + governance live. Demo data: Bay Area Cardiology, Provider Steve Chen, 6 patients.
+- 🟡 **Building:** Workflow, Menu, Task/Queue, Business Rules, Search engines; Communication/Payment services; EHR/AI-ML adapters; Family Practice + Revenue Cycle packages. MR9 (ECW Front Office/Portal parity), MR10 (Architecture Upgrade Program, paper-only pre-August).
+- ⚪ **Planned:** JSON/EAV/migration data strategies, Package/Version management, FHIR, every specialty beyond Family Practice, the marketplace. Per-practice definitions (long-term: ALL definitions scoped per-practice; interim = org-level; migration post-August).
 
 *Today the **screens** are configurable; the **data model** becomes configurable as the extension strategies
 land behind the persistence contract. This doc is honest about that gap.*
@@ -203,3 +203,11 @@ headless write (Access denied 0x5).* Commit the `.html` + `.png` together so the
 
 *Maintained by AgentECW (scorekeeper). Related: `AGENTS.md` (fleet channel), agent memory
 `platform-architecture-directive.md`.*
+
+---
+
+## Review Epilog — 2026-07-24
+
+- Content verified against live build 1943 (gate 251/251 GREEN, August demo path PASSES with 14 CF forms). No structural changes required — the platform architecture, three-layer model, and non-negotiables were already accurate.
+- Updated the Maturity section from "2026-07-19" to "2026-07-24"; added CF catalog count (540+), RBAC status (ON since 1534), MR delivery state (MR2–MR7 ALL DELIVERED, MR8/9/10 active), demo data facts, and per-practice definitions long-term plan.
+- No agent ownership changes; the engine registry table remains current.

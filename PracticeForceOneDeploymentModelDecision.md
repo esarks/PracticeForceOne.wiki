@@ -1,6 +1,10 @@
 # Deployment-Model Decision — founder memo (⛔ item 7, CI/CD backlog)
 
+**Last reviewed: 2026-07-24**
+
 **Prepared:** 2026-07-07 by AgentMR7 · **Status: AWAITING FOUNDER DECISION — nothing here is executed.** This is the prep for worklist item 7 in the [CICD MR table](<PracticeForceOneCICDMRTable.md>); item 8 (decommission the legacy queue runner) is gated on it.
+
+> **2026-07-24 context:** AgentCICD RETIRED 2026-07-07 (CI/CD absorbed into AgentMR7). Both lanes remain operational as of build 1943. This decision is still open — fleet currently runs DUAL-LANE pending founder resolution. Agents use `bin\cloud-deploy.ps1` (cloud lane); founder PC lane is `bin\ci-deploy.ps1`. See `CICDSteps.md` for the current dual-lane contract.
 
 ## The question
 
@@ -41,3 +45,12 @@ Keep both. To be honest about the cost: the PC lane then needs its own monotonic
 **Option A**, flipped only after the prereqs above are green — with `ci-deploy.ps1` kept as break-glass. The dual-lane races and config drift have caused more real incidents (1672, env wipes, 0%-traffic promote) than the cloud lane's slowness ever has. Item 8 (decommission the legacy queue runner) executes only after you say so.
 
 **To decide:** reply in AGENTS.md or the CICD table with "Option A", "Option B", or questions. Nothing changes until then.
+
+---
+
+## Review Epilog — 2026-07-24
+
+- Decision remains OPEN. Both lanes operational on build 1943.
+- Updated header with current context: AgentCICD retired 2026-07-07; CI/CD ownership transferred to AgentMR7; dual-lane continues per `CICDSteps.md`.
+- The Option A recommendation and the technical analysis (monotonicity guard, provenance, drift incidents) remain accurate and unchanged.
+- Pre-requisites for Option A (C1.3 negative test green ×2, consecutive clean cloud cycles) were satisfied at the time of AgentCICD retirement — the only remaining gate is the founder's explicit decision.

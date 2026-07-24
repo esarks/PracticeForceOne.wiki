@@ -1,7 +1,7 @@
 # PracticeForceOne Database Schema
 
-Review date: 2026-06-23
-Last updated: 2026-06-23
+Review date: 2026-07-24
+Last updated: 2026-07-24
 
 ## Overview
 
@@ -11,7 +11,7 @@ PracticeForceOne uses PostgreSQL 15+ with the following extensions:
 - **vector** - RAG embeddings (pgvector)
 - **pg_trgm** - Fuzzy text matching
 
-**Database**: Google Cloud SQL for PostgreSQL (region us-central1)
+**Database**: Google Cloud SQL for PostgreSQL **g1-small tier**, max_connections=100 (region us-central1; tier bumped 2026-07-18 — connection-exhaustion incident class structurally closed). Daily backups active.
 **Instance host**: 34.57.207.175 (port 5432)
 **Database Name**: claimsprocessing
 
@@ -548,8 +548,8 @@ psql -h 34.57.207.175 -U postgres -d claimsprocessing -f ddl/schema/02_organizat
 # ... continue through the latest ddl/schema/*.sql file, then ddl/migrations/*.sql
 
 
-*Document Version: 1.1*
-*Last Updated: 2026-06-23*
+*Document Version: 1.2*
+*Last Updated: 2026-07-24*
 
 ---
 
@@ -560,3 +560,9 @@ Reviewed 2026-06-23 as part of a full PracticeForceOne wiki truth-pass. Status: 
 - Verified the DB platform against repo evidence: Google Cloud SQL for PostgreSQL, instance host 34.57.207.175:5432, database `claimsprocessing` (confirmed in PracticeForceOneGCP.md, cloudbuild-deploy.yaml, and bin/apply-migration-24.ps1). Extensions (uuid-ossp, pgcrypto, vector, pg_trgm) confirmed against ddl/schema/01_extensions.sql. The documented core table definitions still match the foundational DDL files and are evergreen reference content.
 - Corrected drift: refreshed header/footer dates (was 2026-06-05 / "January 7, 2026", doc version 1.0 -> 1.1); added Cloud Run application-tier context with a relative link to PracticeForceOneGCP; noted the live schema has grown to 50+ DDL files (through 56_document_folders.sql) with the ddl/schema/ directory as the source of truth; fixed the migration apply command to use the `postgres` superuser (was `-U claimsprocessing`) and clarified that hermetic Cloud Build deploy does not run schema DDL.
 - Flag for founder: the doc states "PostgreSQL 15+"; CLAUDE.md references PostgreSQL 17 as the default and apply-migration-24.ps1 invokes a local PostgreSQL 18 psql client. The "15+" floor is not strictly wrong (it is a minimum), so it was left as-is -- confirm the actual Cloud SQL major version if a precise pin is wanted.
+
+## Review Epilog -- 2026-07-24
+
+- Live build 1943, gate 251/251 GREEN. Core table definitions and connection details remain accurate.
+- Updated DB tier: g1-small + max_connections=100 (bumped 2026-07-18; connection-exhaustion incident class structurally closed). Daily backups confirmed active.
+- No schema table changes needed; the 50+ DDL file note and ddl/schema/ source-of-truth statement remain accurate. Demo data: Bay Area Cardiology, Provider Steve Chen, 6 patients (`node bin/demo-setup.mjs` resets).

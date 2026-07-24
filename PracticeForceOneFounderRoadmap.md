@@ -1,11 +1,11 @@
 # PracticeForceOne Founder Roadmap
 
-Review date: 2026-06-23
-Last updated: 2026-06-23
+Review date: 2026-07-24
+Last updated: 2026-07-24
 
 ## Purpose
 
-This roadmap prioritizes PracticeForceOne as a founder-led, AI-assisted healthcare operations and revenue platform with growing ambulatory clinical depth. It was originally written against the product state through MR2; since then MR3-MR6 have been delivered (MR6 delivered 2026-06-22) and MR7 is the active backlog. The strategic priorities below remain the founder's operating frame; per-release tracking lives in the MR tables ([PracticeForceOneMR6Table](<PracticeForceOneMR6Table.md>), [PracticeForceOneMR7Table](<PracticeForceOneMR7Table.md>)).
+This roadmap prioritizes PracticeForceOne as a founder-led, AI-assisted **configurable healthcare application platform** (FOUNDER DIRECTIVE 2026-07-19) with growing ambulatory clinical depth. It was originally written against the product state through MR2; since then MR3-MR7 have ALL been delivered (MR7 closed 2026-07-07). Active MRs as of 2026-07-24: MR8 (platform security + governance), MR9 (ECW Front Office/Portal parity), MR10 (Architecture Upgrade Program, paper-only pre-August). The **August clinic demo** (Schedule→Check-In→Eligibility→Chart→Encounter→Checkout, 14 CF forms, gate 251/251 GREEN on build 1943) is the current TOP priority. The strategic priorities below remain the founder's operating frame; per-release tracking lives in the MR tables ([PracticeForceOneMR8Table](<PracticeForceOneMR8Table.md>), [PracticeForceOneMR9Table](<PracticeForceOneMR9Table.md>)).
 
 ## Current Product Baseline
 
@@ -104,3 +104,10 @@ Reviewed 2026-06-23 as part of a full PracticeForceOne wiki truth-pass. Status: 
 - Verified the strategic narrative (founder priority, customer-ready definition, sales narrative, build discipline) is evergreen and still accurate; no changes to that prose.
 - Corrected the stale "product state through MR2" framing in Purpose: MR3-MR6 are delivered (MR6 delivered 2026-06-22, live build ~1953) and MR7 is the active backlog; added pointers to the MR6/MR7 tables. Refreshed Review/Last-updated dates to 2026-06-23. Converted the Related Documents links from bare wiki-style to relative [Page](<Page.md>) form.
 - Flag: the "Immediate Roadmap" priority table is written from the MR2 runtime-UAT era. Most of those outcomes (credentialed runtime UAT, image-evidence hardening, Kanban duplicate/invalid-state prevention, encounter context preservation, charge-review search) have since been addressed across MR3-MR6. Left the table as the founder's prioritization frame rather than rewrite it; founder may want to re-cut it against the live MR7 backlog.
+
+## Review Epilog -- 2026-07-24
+
+- Live build 1943, gate 251/251 GREEN. August demo path (14 CF forms) PASSES — this is now the active top priority, not runtime UAT.
+- Updated Purpose section: MR7 DELIVERED 2026-07-07; active MRs now MR8/MR9/MR10; platform is a "configurable healthcare application platform" (FOUNDER DIRECTIVE 2026-07-19, not merely a revenue platform); updated table pointers to MR8/MR9 tables.
+- "Immediate Roadmap" table retained as historical founder prioritization frame (the MR2-era items have been substantially addressed). Founder should re-cut against current August demo + MR8/MR9 backlog.
+- Strategic narrative, customer-ready definition, build discipline, and sales guidance remain accurate and were not changed.

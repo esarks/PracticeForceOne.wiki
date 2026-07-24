@@ -1,5 +1,7 @@
 # PracticeForceOne — Practice Configuration
 
+**Last reviewed: 2026-07-24**
+
 **What it is:** a **generic, per-practice configuration console**. It's *one* screen that renders a **schema**
 (sections + fields) for any group of practice settings, backed by the per-practice × stage definition engine.
 Its first schema is **Practice Defaults** — the practice-wide behavior toggles eCW calls the *Practice Defaults*
@@ -135,3 +137,11 @@ gets Save / Copy / Promote for free. This is how eCW **AD-22 (Global Alerts)**, 
 `PracticeForceOneECWRollup` (AD-7/AD-23 status), `PerPracticeDefinitionsPlan.md` (ArchitectsCompanion repo).
 
 *Maintained by AgentUI.*
+
+---
+
+## Review Epilog — 2026-07-24
+
+- Live build 1943, gate 251/251 GREEN. The console, per-practice×stage lifecycle, and Definition Propagation workflow are all live and accurate as described.
+- Platform context note: per-practice definitions are the long-term goal (ALL definitions scoped per-practice); the current interim scope is org-level. The migration is planned post-August. This console is a leading edge of the per-practice model.
+- No content changes needed — the schema-driven console architecture, field descriptions, and walkthrough steps remain accurate.
