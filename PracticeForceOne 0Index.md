@@ -1,11 +1,11 @@
 # PracticeForceOne Wiki Index
 
-Review date: 2026-06-23
-Last updated: 2026-06-23
+Review date: 2026-07-24
+Last updated: 2026-07-24
 
 This index lists the markdown pages in the ArchitectsCompanion wiki with direct wiki links, extracted descriptions, and the best available last-updated date. PracticeForceOne pages are listed first because they are the active product documentation set under deep-dive review.
 
-> NOTE (2026-06-23 truth-pass): The itemized PracticeForceOne table below was generated in the MR2 era (dates frozen at 2026-06-05) and is now PARTIAL. The product has advanced well past MR2: MR2-MR6 are delivered (MR6 DELIVERED 2026-06-22) and MR7 is the active backlog. Many newer pages exist in `ArchitectsCompanion.wiki/` that are NOT yet rowed below -- see "Newer PracticeForceOne Pages (not yet itemized)" at the end of the PracticeForceOne section. Per-row "Last Updated" dates of 2026-06-05 reflect when this index was generated, not necessarily the current state of each page. The "through MR2" phrasing in several descriptions denotes the release boundary at generation time, not a current product ceiling.
+> NOTE (2026-07-24 truth-pass): **MR2-MR7 are all DELIVERED** (MR7 closed 2026-07-07, CI/CD absorbed into MR7 lane). Active lanes: **MR8** (platform security + governance), **MR9** (ECW Front Office/Portal parity), **MR10** (Architecture Upgrade Program, paper-only pre-August). **FOUNDER DIRECTIVE 2026-07-19:** PracticeForceOne is a **configurable healthcare app platform** — not screens, not an EHR. Definitions + generic runtime engines assemble applications; the Definition Repository is the single source of truth. Platform architecture is codified in [PracticeForceOnePlatformArchitecture](<PracticeForceOnePlatformArchitecture.md>) (NORTH STAR — read before designing anything). Live build: **1943** (Gate 251/251 GREEN; CF-14 AUGUST DEMO PATH PASSES). August 2026 demo path (Schedule→Check-In→Eligibility→Chart→Encounter→Checkout) verified end-to-end. The MR2-era itemized table below (rows dated 2026-06-05) is PARTIAL; ~70 pages created since 2026-06-23 are catalogued in the expanded "Newer PracticeForceOne Pages" section below.
 
 Date source priority: explicit `Review date`, `Last updated`, or `Date` line from the document, then the latest Git commit date for that file. Untracked files use the current review date.
 
@@ -105,7 +105,7 @@ Date source priority: explicit `Review date`, `Last updated`, or `Date` line fro
 
 ## Newer PracticeForceOne Pages (not yet itemized)
 
-These PracticeForceOne pages were verified present in `ArchitectsCompanion.wiki/` on 2026-06-23 but were created/changed after this index was generated, so they are not in the MR2-era table above. They cover the MR3-MR7 releases and the active agent lanes (DLP, CICD, Dashboard, JAC, runbooks). "Confirmed 2026-06-23" means the file exists as of this truth-pass, not that its body was individually re-reviewed -- open each page for its own status. Active release/backlog = MR7 (see [PracticeForceOneMR7Table](<PracticeForceOneMR7Table.md>)); MR2-MR6 are delivered.
+These PracticeForceOne pages were created/changed after the MR2-era index was generated. Updated 2026-07-24 to add ~70 pages created through MR8/MR9/MR10 + the platform architecture directive. "Confirmed 2026-06-23" or "Confirmed 2026-07-24" means the file exists as of that truth-pass date; open each page for its own internal status. **MR2-MR7 all delivered; MR8/MR9/MR10 are active.**
 
 | Wiki Page | Description | Last Updated |
 | --- | --- | --- |
@@ -119,9 +119,9 @@ These PracticeForceOne pages were verified present in `ArchitectsCompanion.wiki/
 | [PracticeForceOneMR5ScenariosInventory](<PracticeForceOneMR5ScenariosInventory.md>) | MR5 scenarios inventory | Confirmed 2026-06-23 |
 | [PracticeForceOneMR6Table](<PracticeForceOneMR6Table.md>) | MR6 backlog/status table (DELIVERED 2026-06-22) | Confirmed 2026-06-23 |
 | [PracticeForceOneMR6ArchitectureAudit](<PracticeForceOneMR6ArchitectureAudit.md>) | MR6 section-R architecture audit | Confirmed 2026-06-23 |
-| [PracticeForceOneMR7Table](<PracticeForceOneMR7Table.md>) | MR7 ACTIVE backlog / current To-Do | Confirmed 2026-06-23 |
+| [PracticeForceOneMR7Table](<PracticeForceOneMR7Table.md>) | MR7 backlog/status table (DELIVERED 2026-07-07; CI/CD absorbed into MR7 lane) | Confirmed 2026-07-24 |
 | [PracticeForceOneJACTable](<PracticeForceOneJACTable.md>) | AgentJAC lane: JAC write-check + raw-SQL-to-CRUD (JAC9) program | Confirmed 2026-06-23 |
-| [PracticeForceOneCICDMRTable](<PracticeForceOneCICDMRTable.md>) | AgentCICD lane backlog/status table | Confirmed 2026-06-23 |
+| [PracticeForceOneCICDMRTable](<PracticeForceOneCICDMRTable.md>) | AgentCICD lane backlog/status table (RETIRED 2026-07-07; CI/CD now = AgentMR7 lane) | Confirmed 2026-07-24 |
 | [PracticeForceOneDashboardTable](<PracticeForceOneDashboardTable.md>) | Dashboard punch-list / invariant gate status | Confirmed 2026-06-23 |
 | [PracticeForceOneDLP](<PracticeForceOneDLP.md>) | Day-in-the-Life (DLP) journeys overview | Confirmed 2026-06-23 |
 | [PracticeForceOneDLP2Table](<PracticeForceOneDLP2Table.md>) | DLP lane backlog/status table | Confirmed 2026-06-23 |
@@ -137,6 +137,81 @@ These PracticeForceOne pages were verified present in `ArchitectsCompanion.wiki/
 | [PracticeForceOnePriorEHRM](<PracticeForceOnePriorEHRM.md>) | Prior EHR/EHRM context | Confirmed 2026-06-23 |
 | [PracticeForceOneClaudeAnalysis](<PracticeForceOneClaudeAnalysis.md>) | Claude analysis notes | Confirmed 2026-06-23 |
 | [PracticeForceOneGPTAnalysis](<PracticeForceOneGPTAnalysis.md>) | GPT analysis notes | Confirmed 2026-06-23 |
+
+### Pages Added Since 2026-06-23 (MR8/MR9/MR10 + Platform Directive era)
+
+| Wiki Page | Description | Last Updated |
+| --- | --- | --- |
+| [PracticeForceOnePlatformArchitecture](<PracticeForceOnePlatformArchitecture.md>) | **NORTH STAR** — configurable healthcare app platform architecture (FOUNDER DIRECTIVE 2026-07-19); 3 layers: Runtime Engines + Healthcare Domain Services + Definitions; Unified Persistence Contract; read before designing anything | Confirmed 2026-07-24 |
+| [PracticeForceOnePlatformArchitectureGuide](<PracticeForceOnePlatformArchitectureGuide.md>) | Component-by-component platform architecture narrative guide (companion to PlatformArchitecture.md) | Confirmed 2026-07-24 |
+| [PracticeForceOneMR8Table](<PracticeForceOneMR8Table.md>) | MR8 commercial readiness + Platform Security (PHASE-II: Security Engine, RBAC, governance, auditing, package promotion) | Confirmed 2026-07-24 |
+| [PracticeForceOneMR9Table](<PracticeForceOneMR9Table.md>) | MR9 backlog/status table — ECW Portal + FrontOffice parity; joint MR7+MR8 backlog | Confirmed 2026-07-24 |
+| [PracticeForceOneMR9Roadmap](<PracticeForceOneMR9Roadmap.md>) | MR9 roadmap — ECW Portal and Front Office parity depth | Confirmed 2026-07-24 |
+| [PracticeForceOneMR10Table](<PracticeForceOneMR10Table.md>) | MR10 Architecture Upgrade Program table (paper-only pre-August 2026; 10-item architecture review) | Confirmed 2026-07-24 |
+| [PracticeForceOneAugustDemoCertification](<PracticeForceOneAugustDemoCertification.md>) | August 2026 demo path certification and evidence record (Schedule→Check-In→Eligibility→Chart→Encounter→Checkout; CF-14 gate 251/251 GREEN) | Confirmed 2026-07-24 |
+| [PracticeForceOneClinicDayDemoScript](<PracticeForceOneClinicDayDemoScript.md>) | Step-by-step clinic day demo script for the August 2026 demonstration | Confirmed 2026-07-24 |
+| [PracticeForceOneDemoScripts](<PracticeForceOneDemoScripts.md>) | Demo scripts collection for PracticeForceOne workflow demonstrations | Confirmed 2026-07-24 |
+| [PracticeForceOneCFTable](<PracticeForceOneCFTable.md>) | Configurable Forms catalog status table (AgentCF lane; 540+ CF definitions, pfo-cf-v1 contract) | Confirmed 2026-07-24 |
+| [PracticeForceOneCFGovernanceDesign](<PracticeForceOneCFGovernanceDesign.md>) | Configurable Forms governance design — pfo-cf-v1 contract, nav metadata stamp, field type registry | Confirmed 2026-07-24 |
+| [PracticeForceOneCFConversionTable](<PracticeForceOneCFConversionTable.md>) | CF catalog conversion tracking table (ECW→CF parity progress) | Confirmed 2026-07-24 |
+| [PracticeForceOneCFtoECWCrosswalk](<PracticeForceOneCFtoECWCrosswalk.md>) | CF form-to-ECW feature crosswalk | Confirmed 2026-07-24 |
+| [PracticeForceOneAgentCFConversionPattern](<PracticeForceOneAgentCFConversionPattern.md>) | AgentCF lane: ECW-to-CF conversion patterns and zero-deploy PUT batch approach | Confirmed 2026-07-24 |
+| [PracticeForceOneAgentCFDemoScript](<PracticeForceOneAgentCFDemoScript.md>) | AgentCF lane: demo script for CF-based clinical workflows | Confirmed 2026-07-24 |
+| [PracticeForceOneWorkflowEngine](<PracticeForceOneWorkflowEngine.md>) | Workflow engine documentation — generic runtime executing workflow definitions | Confirmed 2026-07-24 |
+| [PracticeForceOneWorkflowEditor](<PracticeForceOneWorkflowEditor.md>) | Workflow editor guide for authoring and editing workflow definitions | Confirmed 2026-07-24 |
+| [PracticeForceOneDashboard](<PracticeForceOneDashboard.md>) | Dashboard feature documentation and widget reference | Confirmed 2026-07-24 |
+| [PracticeForceOneDashboardAssessment](<PracticeForceOneDashboardAssessment.md>) | Dashboard assessment and capability evaluation | Confirmed 2026-07-24 |
+| [PracticeForceOneDashboardOperatorGuide](<PracticeForceOneDashboardOperatorGuide.md>) | Dashboard operator guide for staff — Cockpit C1/C4/D4.1 modules | Confirmed 2026-07-24 |
+| [PracticeForceOneKanbanEditor](<PracticeForceOneKanbanEditor.md>) | Kanban lane editor guide (CF-based definition authoring for Kanban lanes) | Confirmed 2026-07-24 |
+| [PracticeForceOneKanbanJourneyVerification](<PracticeForceOneKanbanJourneyVerification.md>) | Kanban journey verification — evidence that Kanban state machine is correct | Confirmed 2026-07-24 |
+| [PracticeForceOneKanbanLaneReference](<PracticeForceOneKanbanLaneReference.md>) | Kanban lane reference guide — lane names, source records, transitions | Confirmed 2026-07-24 |
+| [PracticeForceOneMenuKey](<PracticeForceOneMenuKey.md>) | Menu/navigation key — dynamic CF-launcher nav metadata, group/icon/perm mapping | Confirmed 2026-07-24 |
+| [PracticeForceOneRBACMatrix](<PracticeForceOneRBACMatrix.md>) | RBAC matrix — role-based access control matrix (LIVE build 1534+, SecurityFilter ON) | Confirmed 2026-07-24 |
+| [PracticeForceOneDeploymentModelDecision](<PracticeForceOneDeploymentModelDecision.md>) | Deployment model decision — dual-lane contract (cloud hermetic lane + founder local lane; item 7 pending) | Confirmed 2026-07-24 |
+| [PracticeForceOneCICDInternals](<PracticeForceOneCICDInternals.md>) | CICD internals — hermetic safe-canary cloud deploy, GCS build counter, deploy lock, dual-lane contract | Confirmed 2026-07-24 |
+| [PracticeForceOnePracticeConfiguration](<PracticeForceOnePracticeConfiguration.md>) | Practice configuration guide — per-practice definition scoping, org-level scope, future per-practice migration | Confirmed 2026-07-24 |
+| [PracticeForceOneFounderActionChecklists](<PracticeForceOneFounderActionChecklists.md>) | Founder action items A1-A7 — unblocking decisions and ⛔founder items | Confirmed 2026-07-24 |
+| [PracticeForceOneFirstCustomerGoLiveChecklist](<PracticeForceOneFirstCustomerGoLiveChecklist.md>) | First customer go-live readiness checklist | Confirmed 2026-07-24 |
+| [PracticeForceOneONCCertificationReadiness](<PracticeForceOneONCCertificationReadiness.md>) | ONC certification readiness assessment | Confirmed 2026-07-24 |
+| [PracticeForceOneProductionConfidenceAttestation](<PracticeForceOneProductionConfidenceAttestation.md>) | Production confidence attestation record | Confirmed 2026-07-24 |
+| [PracticeForceOneProductionRiskRegister](<PracticeForceOneProductionRiskRegister.md>) | Production risk register — active risks, mitigations, owners | Confirmed 2026-07-24 |
+| [PracticeForceOneSupportProceduresKit](<PracticeForceOneSupportProceduresKit.md>) | Support procedures kit — issue triage, escalation, runbooks for staff support | Confirmed 2026-07-24 |
+| [PracticeForceOneValueProposition](<PracticeForceOneValueProposition.md>) | Value proposition document — platform differentiation, workflow control, revenue impact | Confirmed 2026-07-24 |
+| [PracticeForceOneCompetitiveLandscape](<PracticeForceOneCompetitiveLandscape.md>) | Competitive landscape analysis — positioning vs EHR/RCM/clearinghouse/claims platforms | Confirmed 2026-07-24 |
+| [PracticeForceOneRevenueActivationPlan](<PracticeForceOneRevenueActivationPlan.md>) | Revenue activation plan — go-to-market, first customer, pilot conversion | Confirmed 2026-07-24 |
+| [PracticeForceOneVendorActivationPlaybook](<PracticeForceOneVendorActivationPlaybook.md>) | Vendor activation playbook — payer, clearinghouse, EDI partner onboarding | Confirmed 2026-07-24 |
+| [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>) | ECW parity tracking table (AgentECW lane; all ECW parity findings) | Confirmed 2026-07-24 |
+| [PracticeForceOneECWDeepDive](<PracticeForceOneECWDeepDive.md>) | ECW deep dive analysis — feature-by-feature eClinicalWorks comparison | Confirmed 2026-07-24 |
+| [PracticeForceOneECWRollup](<PracticeForceOneECWRollup.md>) | ECW parity rollup summary — aggregate parity status by domain | Confirmed 2026-07-24 |
+| [PracticeForceOneECWMatrixScheduling](<PracticeForceOneECWMatrixScheduling.md>) | ECW parity matrix: Scheduling domain | Confirmed 2026-07-24 |
+| [PracticeForceOneECWMatrixFrontOffice](<PracticeForceOneECWMatrixFrontOffice.md>) | ECW parity matrix: Front Office domain | Confirmed 2026-07-24 |
+| [PracticeForceOneECWMatrixClinical](<PracticeForceOneECWMatrixClinical.md>) | ECW parity matrix: Clinical domain | Confirmed 2026-07-24 |
+| [PracticeForceOneECWMatrixBilling](<PracticeForceOneECWMatrixBilling.md>) | ECW parity matrix: Billing domain | Confirmed 2026-07-24 |
+| [PracticeForceOneECWMatrixAdminSecurity](<PracticeForceOneECWMatrixAdminSecurity.md>) | ECW parity matrix: Admin + Security domain | Confirmed 2026-07-24 |
+| [PracticeForceOneECWMatrixDocumentsLetters](<PracticeForceOneECWMatrixDocumentsLetters.md>) | ECW parity matrix: Documents + Letters domain | Confirmed 2026-07-24 |
+| [PracticeForceOneECWMatrixOperationsOutreach](<PracticeForceOneECWMatrixOperationsOutreach.md>) | ECW parity matrix: Operations + Outreach domain | Confirmed 2026-07-24 |
+| [PracticeForceOneECWMatrixPortalGlobal](<PracticeForceOneECWMatrixPortalGlobal.md>) | ECW parity matrix: Portal + Global domain | Confirmed 2026-07-24 |
+| [PracticeForceOneECWMatrixReferralsOrdersLabs](<PracticeForceOneECWMatrixReferralsOrdersLabs.md>) | ECW parity matrix: Referrals, Orders, Labs domain | Confirmed 2026-07-24 |
+| [PracticeForceOneECWMatrixRx](<PracticeForceOneECWMatrixRx.md>) | ECW parity matrix: Rx (prescriptions) domain | Confirmed 2026-07-24 |
+| [PracticeForceOneCernerTable](<PracticeForceOneCernerTable.md>) | AgentCerner lane: 184 CER-* rows, Cerner feature parity review (COMPLETE 2026-07-08; 1,116 screens reviewed) | Confirmed 2026-07-24 |
+| [PracticeForceOneEpicTable](<PracticeForceOneEpicTable.md>) | AgentEpic lane: 711 Epic screenshots, EPI-* rows, every-field review in progress | Confirmed 2026-07-24 |
+| [PracticeForceOnePFO2Cerner](<PracticeForceOnePFO2Cerner.md>) | PFO to Cerner migration/comparison — positioning vs Cerner Millennium | Confirmed 2026-07-24 |
+| [PracticeForceOneDLPTable](<PracticeForceOneDLPTable.md>) | DLP lane backlog/status table (AgentDLP; ECW-GL global-chrome assignment) | Confirmed 2026-07-24 |
+| [PracticeForceOneDLP5Walkthrough](<PracticeForceOneDLP5Walkthrough.md>) | DLP journey 5 walkthrough | Confirmed 2026-07-24 |
+| [PracticeForceOneDLP6Walkthrough](<PracticeForceOneDLP6Walkthrough.md>) | DLP journey 6 walkthrough | Confirmed 2026-07-24 |
+| [PracticeForceOneDLP7Walkthrough](<PracticeForceOneDLP7Walkthrough.md>) | DLP journey 7 walkthrough | Confirmed 2026-07-24 |
+| [PracticeForceOneDLPCF1](<PracticeForceOneDLPCF1.md>) | DLP CF integration journey 1 | Confirmed 2026-07-24 |
+| [PracticeForceOneDLPCF1DetailedNarrative](<PracticeForceOneDLPCF1DetailedNarrative.md>) | DLP CF journey 1 detailed narrative | Confirmed 2026-07-24 |
+| [PracticeForceOneDLPCF2](<PracticeForceOneDLPCF2.md>) | DLP CF journey 2 | Confirmed 2026-07-24 |
+| [PracticeForceOneDLPCF3](<PracticeForceOneDLPCF3.md>) | DLP CF journey 3 | Confirmed 2026-07-24 |
+| [PracticeForceOneDLPCF11Description](<PracticeForceOneDLPCF11Description.md>) | DLP CF journey 11 description | Confirmed 2026-07-24 |
+| [PracticeForceOneDLPCF11Walkthrough](<PracticeForceOneDLPCF11Walkthrough.md>) | DLP CF journey 11 walkthrough | Confirmed 2026-07-24 |
+| [PracticeForceOneDLPCF12Description](<PracticeForceOneDLPCF12Description.md>) | DLP CF journey 12 description | Confirmed 2026-07-24 |
+| [PracticeForceOneDLPCF12Walkthrough](<PracticeForceOneDLPCF12Walkthrough.md>) | DLP CF journey 12 walkthrough | Confirmed 2026-07-24 |
+| [PracticeForceOneDLPCF13Description](<PracticeForceOneDLPCF13Description.md>) | DLP CF journey 13 description | Confirmed 2026-07-24 |
+| [PracticeForceOneDLPCF13Walkthrough](<PracticeForceOneDLPCF13Walkthrough.md>) | DLP CF journey 13 walkthrough | Confirmed 2026-07-24 |
+| [PracticeForceOneDLPCFLibrary](<PracticeForceOneDLPCFLibrary.md>) | DLP CF library — reusable CF patterns for DLP journeys | Confirmed 2026-07-24 |
+| [PracticeForceOneCRTable](<PracticeForceOneCRTable.md>) | CR lane tracking table | Confirmed 2026-07-24 |
 
 In addition, an in-repo operational runbook library exists under `ArchitectsCompanion.wiki/runbooks/` (RB-1xx data/DB, RB-2xx deploy, RB-3xx infra/DNS/secrets/cost, RB-4xx forensics, RB-5xx UAT/DLP/dashboard/wiki) -- see [runbooks/README](<runbooks/README.md>). These are not itemized individually here.
 
@@ -320,3 +395,13 @@ Reviewed 2026-06-23 as part of a full PracticeForceOne wiki truth-pass. Status: 
 - Classified as a reference doc (a wiki page index/map). Verified against the live `ArchitectsCompanion.wiki/` tree: the itemized PracticeForceOne table was generated in the MR2 era (every row dated 2026-06-05) and is now materially partial -- the entire MR3-MR7 release set plus the active agent-lane pages (DLP, CICD, Dashboard, JAC, Misc tables) and the in-repo runbooks/ library were missing.
 - Corrected drift in place: refreshed the Review date / Last updated to 2026-06-23; added a truth-pass NOTE at the top clarifying that 2026-06-05 row dates reflect index-generation time (not current page state), that MR2-MR6 are delivered (MR6 DELIVERED 2026-06-22) and MR7 is the active backlog, and that "through MR2" wording denotes the generation-time release boundary; re-worded the PracticeForceOne hub row to "active release MR7; MR2-MR6 delivered"; added a new "Newer PracticeForceOne Pages (not yet itemized)" section listing the MR3-MR7 / DLP / CICD / Dashboard / JAC / Misc pages confirmed present today (with proper [Page](<Page.md>) relative links) plus a pointer to the runbooks/ library. Did not fabricate per-page dates -- new rows are marked "Confirmed 2026-06-23" (existence verified, body not individually re-reviewed).
 - Flagged for the founder: this index is an auto-generated artifact whose per-row links use the bare GitHub-wiki form `[Page](Page)` rather than the current convention `[Page](<Page.md>)`, and ~30+ newer pages are only summarized in the new appended section rather than fully itemized. A clean rebuild via runbook RB-507 (wiki-index-rebuild) would regenerate the full table with correct links and live dates; that bulk rewrite was left to the rebuild tool rather than hand-editing ~150 existing rows in this surgical pass.
+
+## Review Epilog — 2026-07-24
+
+Reviewed 2026-07-24 as part of a full PracticeForceOne wiki deep-dive truth-pass. Status: UPDATED.
+
+- Platform status updated: MR2-MR7 all DELIVERED. MR7 closed 2026-07-07 (AgentCICD retired, CI/CD absorbed into AgentMR7 lane). Active lanes: MR8 (platform security + governance, PHASE-II charter), MR9 (ECW Portal + FrontOffice parity), MR10 (Architecture Upgrade Program, paper-only pre-August). Live build: 1943, Gate 251/251 GREEN, CF-14 AUGUST DEMO PATH PASSES.
+- FOUNDER DIRECTIVE 2026-07-19 incorporated: Updated NOTE at top to state that PracticeForceOne is a **configurable healthcare app platform** (not screens/EHR). Platform architecture north star is [PracticeForceOnePlatformArchitecture](<PracticeForceOnePlatformArchitecture.md>).
+- Updated MR7Table row to "DELIVERED 2026-07-07" and CICDMRTable row to "RETIRED 2026-07-07".
+- Added ~70 pages to the "Pages Added Since 2026-06-23" sub-section: all MR8/MR9/MR10 tables, platform architecture docs, CF catalog docs, dashboard/kanban/workflow editor docs, ECW matrix domain docs (10 matrices), Cerner/Epic parity tables, DLP CF journeys (CF1-CF3, CF11-CF13 + walkthroughs), production/compliance docs (RBAC matrix, ONC certification, confidence attestation, risk register), demo/sales docs (August demo certification, clinic day script, value proposition, revenue activation plan, vendor playbook), and infra docs (deployment model decision, CICD internals, support procedures kit).
+- The MR2-era itemized table (150+ rows, all dated 2026-06-05) remains as the historical baseline; individual page body reviews were conducted separately for the 89 non-archived PracticeForceOne*.md files in this same pass.
