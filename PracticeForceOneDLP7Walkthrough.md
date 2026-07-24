@@ -1,5 +1,7 @@
 # PracticeForceOne — DLP7 MR7 + MR8 Verification Walkthrough (Security & Data-Integrity Journey)
 
+**Last reviewed: 2026-07-24**
+
 **What this is.** A complete, teachable, step-by-step walk through **one patient's journey** whose purpose
 is to **prove the system delivers the targeted goals of Major Release 7 (MR7) and Major Release 8 (MR8)**.
 Where DLP4/5/6 are happy-path clinical journeys, DLP7 runs the same revenue-cycle backbone **and asserts,
@@ -596,3 +598,10 @@ in the **Pass/fail** line.
 *Companion: `PracticeForceOneDLP6Walkthrough.md` (prior-auth procedure journey),
 `PracticeForceOneDLP5Walkthrough.md` (AI capabilities), `PracticeForceOneDLPCF13Walkthrough.md` (DLP4 clinical
 base). Daily-operations reference: app repo `jac2024/app/com/claimsprocessing/Workflow.md`.*
+
+## Review Epilog — 2026-07-24
+
+- Last verified 20/20 on build 1681; live build is now **1943** (gate 251/251 GREEN). All 20 security steps and API patterns remain accurate; re-certify on demand via `bin\dlp7-verify.ps1`.
+- Platform framing updated: PracticeForceOne is a **configurable healthcare app platform** (not an EHR) — runtime engines execute definitions.
+- MR status: MR2–MR7 DELIVERED; MR8/MR9/MR10 active. RBAC enforcement is ON in production (build 1534+). MFA (M7-18) is live in enforced-when-enrolled mode for the patient portal.
+- Auth note for programmatic calls: use uat-harness@esarks.com (no MFA) for harness runs; ptm@esarks.com has MFA enrolled.

@@ -85,3 +85,10 @@ Every certification run produces, per step: a screenshot (headless Chrome, per-s
 - **CF1-8 full form:** AgentCF checkout screen (their queue; T23 certifies on arrival).
 - **CF1-2 surface decision:** â›” founder pick of THE Appointment Search workflow (else both stay certified â€” T22).
 - Fixture note: Casey Winters must be created fresh per run (the recurring demo trap: delete/re-create a chart orphans insurance/orders â€” Check-In Reviewed on the NEW packet is the recovery).
+
+## Review Epilog — 2026-07-24
+
+- Last certified 14/15 on build 1715; live build is now **1943** (gate 251/251 GREEN, CF-14 August demo path PASSES).
+- Platform description updated: PracticeForceOne is a **configurable healthcare app platform** — runtime engines execute definitions; CF screens are definition-driven, not custom code.
+- CF1-D1 (EncounterCF row-click after carry-search) and CF1-D3 (portal date-picker autofill) remain OPEN; CF1-F-PAY (checkout copay) was CLOSED on build 1715.
+- Demo path for August 2026: Schedule→Check-In→Eligibility→Chart→Encounter→Checkout verified via DLPCF13 18/18 and CF-14 passing on build 1943.

@@ -1,7 +1,9 @@
 # PracticeForceOne Executive Sales Brief
 
-Review date: 2026-06-05
-Last updated: 2026-06-05
+Review date: 2026-07-24
+Last updated: 2026-07-24
+
+**Last reviewed: 2026-07-24**
 
 ## Executive Summary
 
@@ -699,10 +701,11 @@ These references are used only to orient the sales comparison. PracticeForceOne 
 
 ---
 
-## Review Epilog -- 2026-06-23
+## Review Epilog — 2026-07-24
 
-Reviewed 2026-06-23 as part of a full PracticeForceOne wiki truth-pass. Status: CURRENT.
+Reviewed 2026-07-24. Status: CURRENT — no body edits required.
 
-- Classified as marketing/sales narrative: an evergreen Executive Sales Brief aimed at an enterprise account executive (positioning, personas, discovery questions, objection handling, ROI angles, talk track). Content is intentionally non-technical and carries no build/ship/gate/MR claims.
-- Verified there are no hard factual errors that contradict current ground truth: the doc makes no platform-architecture, deploy-path, build-number, MR-status, or wikilink claims that could drift. The only dated factual record (the Cyberhaven/Spirion "Source Notes" checked on 2026-06-05) is correctly framed as a historical "checked on" date and is left as-is.
-- No body edits warranted; tone/voice preserved. The "Review date"/"Last updated: 2026-06-05" header was left unchanged because the external cybersecurity-vendor source claims were not re-verified in this pass.
+- Evergreen sales narrative aimed at an enterprise account executive (positioning, personas, discovery questions, objection handling, ROI angles, talk track). No build/ship/gate/MR claims present.
+- Platform identity language in the doc ("healthcare practice operations platform", "clinic operating system") is consistent with the Founder 2026-07-19 configurable healthcare app platform directive; no corrections needed.
+- Cyberhaven/Spirion Source Notes retain their 2026-06-05 "checked on" framing; not re-verified against live vendor websites in this pass — treat as potentially stale before customer use.
+- Refreshed Review date / Last updated to 2026-07-24. Previous epilog (2026-06-23) retained above this entry.

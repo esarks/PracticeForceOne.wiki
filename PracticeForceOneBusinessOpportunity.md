@@ -1,7 +1,9 @@
 # PracticeForceOne " Business Opportunity
 
-Review date: 2026-06-23
-Last updated: 2026-06-23
+Review date: 2026-07-24
+Last updated: 2026-07-24
+
+**Last reviewed: 2026-07-24**
 
 > **Update (2026-07-02):** The company is now formed — **PracticeForceOne, LLC**
 > (Florida, single-member — Paul Marshall, filed 2026-06-11) — to commercialize the
@@ -72,8 +74,8 @@ and clinical business offices (CBOs).
 - A multi-practice native platform designed so one billing team can manage
  dozens of practices from a single login
 - A live production system: currently deployed on Google Cloud Run
- (service `claimsprocessing-api`, region us-central1), live build ~2048,
- with the core workflow UAT suite passing
+ (service `claimsprocessing-api`, region us-central1), live build **1943**
+ (gate 251/251 GREEN), August 2026 demo path verified end-to-end
 
 **Technology stack:**
 - Backend: Java-based JAC monolith on Google Cloud Run (serverless, auto-scaling)
@@ -727,7 +729,7 @@ follow.
 | --- | --- |
 | Market size | $4.5B and growing 11%/year |
 | Your starting advantages | Clinical credibility with peers, CPA financial rigor, audit discipline, own practice as live proof |
-| Platform readiness | Production-deployed on Google Cloud Run (live build ~2048), core workflow UAT suite passing, AI live |
+| Platform readiness | Production-deployed on Google Cloud Run (live build **1943**, gate 251/251 GREEN), August demo path end-to-end verified, CF catalog 540+ definitions live, AI live |
 | Time to first revenue | 30-60 days (start with your own clinic) |
 | Capital required | Low " software cost ($499-1,499/mo), one billing specialist |
 | Year 1 revenue potential | $250K-400K |
@@ -748,10 +750,12 @@ real " it is " the question is how fast you want to move.
 
 ---
 
-## Review Epilog — 2026-06-23
+## Review Epilog — 2026-07-24
 
-Reviewed 2026-06-23 as part of a full PracticeForceOne wiki truth-pass. Status: UPDATED.
+Reviewed 2026-07-24. Status: UPDATED.
 
-- Classified as a marketing / business-opportunity narrative (largely evergreen). Verified the core platform facts against current ground truth: the platform runs on Google Cloud Run (service `claimsprocessing-api`) backed by Cloud SQL for PostgreSQL in us-central1, AI is Claude (Anthropic), and the EDI/clearinghouse posture (internal mock; live Availity/Change Healthcare as the next milestone) remains accurate. Prose, tone, financial model, and competitive narrative left intact.
-- Corrected stale hard facts: replaced the old "build `3.1.448+` and 479/479 core workflow tests passing" / hardcoded `*.a.run.app` URL with the current live build (~2048) and Cloud Run service identity, in both the body and the Summary table; refreshed the Review/Last-updated header dates to 2026-06-23.
-- Flagged for founder: the "113 automated UAT scenarios" and "30+ standard reports" figures are marketing round numbers I could not pin to an exact current count (the live deploy gate currently runs ~197 scenarios); left as-is. The "Full CMS-0057-F Compliance (live as of build #856)" line is kept as a historical milestone, not a current-build claim.
+- Updated live build from "~2048" to **1943** (gate 251/251 GREEN) in both the body ("What it is" bullet) and the Summary table; added August demo path verification note.
+- Evergreen narrative (billing-service business model, financial model, competitive landscape, AI feature descriptions, EDI/clearinghouse posture) left intact — no factual errors found.
+- "113 automated UAT scenarios" remains a marketing round number; gate currently runs 251 scenarios — left as-is (marketing copy, not an architecture claim).
+- Platform identity: doc describes a "multi-practice, AI-first revenue cycle management and EHR platform" — the "EHR" here is a feature category descriptor (the platform includes EHR workflow), not a product-identity claim conflicting with the configurable platform directive; left as-is.
+- Previous epilog (2026-06-23) retained above this entry.

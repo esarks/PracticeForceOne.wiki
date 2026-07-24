@@ -1,6 +1,6 @@
 # First Customer Go-Live Checklist — PracticeForceOne
 
-**Date:** 2026-07-06 · **Author:** AgentMR8 · **Premise:** a real practice signs tomorrow — this is everything between the signature and a safe first day of live use. · **Companions:** [Production Risk Register](<PracticeForceOneProductionRiskRegister.md>) · [Vendor Activation Playbook](<PracticeForceOneVendorActivationPlaybook.md>) · [Operations Runbook Review](<PracticeForceOneOperationsRunbookReview.md>)
+**Date:** 2026-07-06 · **Last reviewed: 2026-07-24** · **Author:** AgentMR8 · **Premise:** a real practice signs tomorrow — this is everything between the signature and a safe first day of live use. · **Companions:** [Production Risk Register](<PracticeForceOneProductionRiskRegister.md>) · [Vendor Activation Playbook](<PracticeForceOneVendorActivationPlaybook.md>) · [Operations Runbook Review](<PracticeForceOneOperationsRunbookReview.md>)
 
 Checkboxes are ordered. **Bold** items are hard gates — do not go live past an unchecked one.
 
@@ -12,7 +12,7 @@ Checkboxes are ordered. **Bold** items are hard gates — do not go live past an
 - [ ] **Staging posture off**: `ALLOW_DESTRUCTIVE_STAGING_OPS` removed, `PORTAL_TEST_MODE` removed, `JAC_ENV` flipped (M7-10 Phase 2; coordinate the fleet — staging workflows move to the shadow service) (R2)
 - [ ] **Alerting live**: uptime check on `/api/health` + alert channel to founder phone/email; Cloud SQL availability alert (R3)
 - [ ] SMTP moved off personal Gmail (SendGrid, domain-authenticated) — customer-facing email must not come from a personal account (R7)
-- [ ] Confirm current build green: suite 480/480 + DLP7 20/20 on the serving build (rerun `bin\dlp7-verify.ps1`)
+- [ ] Confirm current build green: gate 251/251 GREEN on the serving build (live: build **1943**); rerun `bin\dlp7-verify.ps1` for DLP journey confirmation
 - [ ] Rollback rehearsal: promote previous revision and back (OPERATIONS.md §2) — 5 minutes, proves the muscle
 
 ## Phase B — Practice provisioning (day 1–2)
@@ -75,3 +75,14 @@ Checkboxes are ordered. **Bold** items are hard gates — do not go live past an
 | 8 | Customer-facing SLA/expectations one-pager | missing (R14) | founder voice — 1 hour |
 
 **Reality check:** none of the missing artifacts is large — the platform's documentation debt is concentrated in *operator-* and *customer-facing* packaging, not substance. Total ~3 focused days, most naturally written while executing Phases A–D for the first time.
+
+---
+
+## Review Epilog — 2026-07-24
+
+Reviewed 2026-07-24. Status: UPDATED.
+
+- Updated Phase A gate-green check: "suite 480/480 + DLP7 20/20" updated to current gate 251/251 GREEN on live build **1943**.
+- Phase A platform-safety items (R1 backups, R3 alerting): as of 2026-07-11, both are DONE (daily backups + restore drill proven RTO ~17 min; uptime + SQL alerts live); Phase A checklist items remain unchecked as a formal go-live gate (requires founder sign-off).
+- Phase B–F checklist, vendor activation sequence, and missing-artifact table remain accurate and current — no other edits required.
+- August 2026 demo path (Schedule→Check-In→Eligibility→Chart→Encounter→Checkout) verified end-to-end; demo data ready (Bay Area Cardiology, Steve Chen, 6 patients) — directly relevant to Phase D staff training and Phase F go-live preparation.

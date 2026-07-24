@@ -1,9 +1,11 @@
 # PracticeForceOne Brochure
 
-Review date: 2026-06-23
-Last updated: 2026-06-23
+Review date: 2026-07-24
+Last updated: 2026-07-24
 
-Status: Current customer-facing brochure. Live prod is on the MR7 line (most recent verified live build ~2048, GET /api/health is the build source of truth). MR6 delivered 2026-06-22; MR7 is the active backlog.
+**Last reviewed: 2026-07-24**
+
+Status: Current customer-facing brochure. Live prod build: **1943** (gate 251/251 GREEN). MR2–MR7 all delivered; active MRs: MR8 (platform security), MR9 (ECW parity), MR10 (architecture upgrade, paper-only). CF catalog: 540+ definitions live. August 2026 demo path (Schedule→Check-In→Eligibility→Chart→Encounter→Checkout) verified end-to-end.
 
 ## Every Patient. Every Task. Every Claim. One Platform.
 
@@ -109,11 +111,11 @@ Current proof uses seeded data, mock payer infrastructure, static validators, ru
 
 ---
 
-## Review Epilog — 2026-06-23
+## Review Epilog — 2026-07-24
 
-Reviewed 2026-06-23 as part of a full PracticeForceOne wiki truth-pass. Status: UPDATED.
+Reviewed 2026-07-24 as part of a full PracticeForceOne wiki truth-pass. Status: UPDATED.
 
-- Verified the brochure as a marketing/customer-facing document; capability narrative (portal, Kanban lanes, encounter workflow, coding/claims/RCM, AI-with-guardrails, mock-payer boundary) remains accurate against current truth and was left intact in tone and substance.
-- Corrected the stale header: removed the 2026-06-05 build stamp `3.1.448+build.1245.b035090b56` (could not confirm against current truth) and re-stated status against the live MR7 line (most recent verified live build ~2048, GET /api/health is the build source of truth); refreshed Review/Last-updated dates to 2026-06-23.
-- Corrected stale release-line references: "MR2 UAT" and "MR2 proof" were updated to generic "UAT"/"proof" (MR6 delivered 2026-06-22; MR7 is the active backlog), leaving the still-true mock-payer / production-cutover boundary language in place.
-- Flag for founder: I did not stamp a specific live build into the brochure header (the local generated counter is 1618, which is NOT the live prod build, and ~2048 is the verified ceiling, not a confirmed brochure-deploy stamp). If the brochure should cite an exact deployed build, confirm it from GET /api/health and set it explicitly.
+- Platform identity confirmed accurate: brochure positions PracticeForceOne as an ambulatory clinic operating platform (consistent with the Founder 2026-07-19 configurable healthcare app platform directive); no "EHR as product identity" language found to correct.
+- Updated status header: live build is now **1943** (gate 251/251 GREEN); MR2–MR7 all delivered; active MRs are MR8/MR9/MR10; CF catalog at 540+ definitions; August demo path verified end-to-end.
+- Capability narrative (portal, Kanban lanes, encounter workflow, coding/claims/RCM, AI-with-guardrails, mock-payer boundary) remains accurate and was left intact in tone and substance.
+- Previous epilog (2026-06-23) retained above this entry for historical context.

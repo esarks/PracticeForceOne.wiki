@@ -1,5 +1,7 @@
 # PracticeForceOne — DLPCF11: Two Visits, Two Claims — Submit, Follow-Up, Submit
 
+**Last reviewed: 2026-07-24**
+
 **Part of:** [DLPCF Certification Library](<PracticeForceOneDLPCFLibrary.md>) · **Owner:** AgentDLP · **Created:** 2026-07-15 · **Status:** PROVEN — 26/26 on live build 1774 (see [Walkthrough](<PracticeForceOneDLPCF11Walkthrough.md>))
 
 **Why this scenario.** Every journey in the library runs **one** visit's revenue cycle and stops at claim submission (DLPCF1/2) or a denial (DLPCF5). DLPCF11 runs **two** revenue cycles for the **same patient** — an initial visit *and* a scheduled **follow-up** — each a complete `encounter → sign → code → claim → submit` cycle. It stops at **claim submission** (the clearinghouse hand-off); the paid/remittance half is deliberately out of scope (a later journey). What it uniquely proves is the part that is fully built today: the in-workflow **Create Appointment / follow-up thread**, two claims **coexisting as distinct threads** on the board (the yellow/cyan multi-thread highlight), and **both submitted claims** auditable from the **Patient Chart → Claims** history. Because it depends on **no unbuilt feature**, DLPCF11 is a clean, fully-runnable proof.
@@ -47,3 +49,10 @@ The 2026-07-15 run added **step 26** (retention proof): each submitted claim car
 keeps the appointment — a billing card is never an orphan. Runner: `bin/dlpcf11.mjs`
 (re-runnable without a restage; patient is unique per run). Full detail in the
 [Walkthrough](<PracticeForceOneDLPCF11Walkthrough.md>).
+
+## Review Epilog — 2026-07-24
+
+- Proven 26/26 on build 1774; live build is now **1943** (gate 251/251 GREEN). Two-visit/two-claim path and visit-linkage retention step (step 26) remain accurate.
+- Platform framing updated: PracticeForceOne is a **configurable healthcare app platform**; multi-thread claim coexistence is a platform capability, not a screen-specific feature.
+- Demo data: Bay Area Cardiology / Dr. Steve Chen / 6 appointments is the August demo dataset; Dennis Halloway is a per-run fixture unaffected by demo data.
+- Re-runnable without a restage via `bin/dlpcf11.mjs`.

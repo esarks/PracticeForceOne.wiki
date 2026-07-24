@@ -1,6 +1,8 @@
 # PracticeForceOne — DLPCF Certification Library
 
-**Owner:** AgentDLP (operational certification authority) · **Created:** 2026-07-11 · **Live build:** 1715
+**Last reviewed: 2026-07-24**
+
+**Owner:** AgentDLP (operational certification authority) · **Created:** 2026-07-11 · **Live build:** 1943
 **What this is:** the master index of the DLPCF certification suite — a growing library of **realistic, full-day clinic scenarios**, each a different patient the front desk, nurse, provider, and biller would actually see. This is not a test matrix of features; it is a **cross-section of a real four-provider clinic's daily patient mix**. When every scenario in this library certifies green on live, PracticeForceOne has *evidence* — not assertions — that a real clinic can operate its normal day, across its real population and payer mix.
 
 **Why it's a competitive asset:** most EHR vendors demo one happy-path patient. This library proves the *hard* cases — the self-pay patient, the Medicare-plus-secondary denial, the pediatric Medicaid well-child, the no-show that reschedules — end to end, with runtime evidence captured per step. It is demo ammunition, sales credibility, and a regression safety net all at once.
@@ -58,4 +60,11 @@ Each scenario is chosen so the SET covers the real spread of population, payer, 
 - DLPCF3+ authored as each scenario opens (this index links them as they land).
 
 ## Roadmap
-Execution is incremental and does NOT depend on the deploy blocker (certification runs against live 1715). Order by clinic realism + coverage value: **DLPCF3 (peds Medicaid) → DLPCF4 (self-pay) → DLPCF5 (dual coverage + denial)** first — those three add the biggest population/payer coverage the current two lack. DLPCF6–10 follow.
+Execution is incremental (certification runs against live 1943). Order by clinic realism + coverage value: **DLPCF3 (peds Medicaid) → DLPCF4 (self-pay) → DLPCF5 (dual coverage + denial)** first — those three add the biggest population/payer coverage the current two lack. DLPCF6–10 follow.
+
+## Review Epilog — 2026-07-24
+
+- Library status updated: DLPCF11 (26/26 on 1774), DLPCF12 (16/16 on 1779), DLPCF13 (18/18 on 1783) are all proven; live build is now **1943** (gate 251/251 GREEN).
+- Platform framing: PracticeForceOne is a **configurable healthcare app platform** — this library certifies that real clinic workflows run on runtime engines executing definitions, not custom EHR screens.
+- Scenario matrix header updated to live build 1943; individual scenario status rows are accurate as of their last certification build.
+- Next runners: DLPCF3 (Medicaid/guardian) and DLPCF4 (self-pay) — self-pay is flagged as a demo risk in the AugustDemoCertification assessment.

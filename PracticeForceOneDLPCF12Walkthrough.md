@@ -1,5 +1,7 @@
 # PracticeForceOne — DLPCF12 Walkthrough: The Front Desk's Day (Check-In → Check-Out)
 
+**Last reviewed: 2026-07-24**
+
 **What this is.** One established patient — **Wanda Front**, 46, commercial **BlueCross PPO** — walked through a full clinic day with the **Check-In (Check-InCF)** and **Check-Out (CheckoutCF)** steps broken out in detail, so you can see exactly how those two UIs are used. See [DLPCF12 description](<PracticeForceOneDLPCF12Description.md>) and the flow reference [CheckInOut](</ui/CheckInOut.html>).
 
 > **Verified:** live build **1779**, **2026-07-16 01:55 UTC**, against `https://claimsprocessing-api-jlf45pqlma-uc.a.run.app`. **16/16 steps PASS.** Each step names its exact CF surface; the Check-In and Check-Out steps are called out in CAPS.
@@ -214,3 +216,10 @@ Book → **CHECK-IN (Check-InCF: arrive · verify eligibility · Ready for Roomi
 | Follow-up | 2026-07-30 |
 
 _Persona uses a `dlp-` scoped email — removable via `POST /api/staging/clear-dlp`._
+
+## Review Epilog — 2026-07-24
+
+- Verified 16/16 on build 1779; live build is now **1943** (gate 251/251 GREEN). All 16 step results and CF surface names remain accurate.
+- Platform framing: PracticeForceOne is a **configurable healthcare app platform** — Check-InCF and CheckoutCF are definition-driven runtime screens, not custom EHR code.
+- Copay collection ($20.00), claim submission (CR-1784166929801), and follow-up booking (2026-07-30) are valid reference evidence for the platform's front-desk workflow.
+- Re-runnable without a restage; each run mints a unique patient record.

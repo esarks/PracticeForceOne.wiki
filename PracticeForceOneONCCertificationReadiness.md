@@ -1,6 +1,6 @@
 # ONC Certification Readiness Assessment — PracticeForceOne (M8-20)
 
-**Date:** 2026-07-06 · **Author:** AgentMR8 · **Status:** readiness assessment + roadmap — **no certification work performed** · **Companions:** [MR8 Production Readiness Report](<PracticeForceOneMR8ProductionReadinessReport.md>) · [Vendor Activation Playbook](<PracticeForceOneVendorActivationPlaybook.md>)
+**Date:** 2026-07-06 · **Last reviewed: 2026-07-24** · **Author:** AgentMR8 · **Status:** readiness assessment + roadmap — **no certification work performed** · **Companions:** [MR8 Production Readiness Report](<PracticeForceOneMR8ProductionReadinessReport.md>) · [Vendor Activation Playbook](<PracticeForceOneVendorActivationPlaybook.md>)
 
 ## 0. The decision this document supports
 
@@ -91,3 +91,14 @@ Assessed against §170.315 (Cures Update). "Satisfied (engineering)" = the capab
 - **Phase 5 — Test & certify:** ATL testing → ACB issuance → CHPL listing → annual RWT reporting begins.
 
 **Bottom line:** we are unusually strong on the security/audit/access criteria (they shipped as MR8 features) and genuinely close on (g)(10) — the criterion buyers actually feel. The expensive gaps (CQM, e-Rx, Direct) are all scope-choice or partner decisions, not architecture problems. Phase 0 + the free Phase 1 baseline can start this month without committing to the full program.
+
+---
+
+## Review Epilog — 2026-07-24
+
+Reviewed 2026-07-24. Status: CURRENT — no body edits required.
+
+- ONC certification status unchanged: readiness assessment only; no certification work performed; this remains correctly deferred (MR10 paper-only phase, no customer-forced CEHRT requirement identified yet).
+- Security/audit/access criteria ("Already satisfied" table): RBAC, MFA, field-level encryption, audit trail, BreakGlass all confirmed live in current build (1943). Criteria inventory remains accurate.
+- (g)(10) FHIR R4 surface confirmed live; SMART on FHIR OAuth2 gap and US Core profile conformance gaps unchanged — Inferno baseline run is the recommended free first step.
+- No new customer signals requiring ONC certification before August demo; founder decision (Phase 0 question #1) remains open.

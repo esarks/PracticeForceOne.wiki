@@ -1,5 +1,7 @@
 # PracticeForceOne Demonstration Scripts (M9-91)
 
+**Last reviewed: 2026-07-24** · **Live build at review:** 1943 (gate 251/251 GREEN)
+
 **Purpose:** rehearsable, zero-improvisation scripts for the August clinic demonstration. Each script defines **Patient · Provider · Insurance · Reason for visit · Expected workflow · Expected system behavior · Expected outputs**. A script is **DONE** when it runs twice consecutively on a freshly seeded practice (CF-65 pack + demo dataset) with zero improvisation. Every rehearsal doubles as an M9-93 polish pass — file friction as you see it. · **Owner:** AgentMR9 (program) · rehearsal drivers: founder + agents · **Parent:** [MR9 table](<PracticeForceOneMR9Table.md>) M9-91.
 
 ## Rehearsal protocol (setup is scripted too — zero improvisation includes the prep)
@@ -216,3 +218,10 @@
 - **#3 Eligibility failure** — inactive coverage caught AT THE DESK (DLP-H02 behavior) → insurance updated → re-verified → visit proceeds. Shows the save.
 - **#4 Insurance change + COB** — established patient with a new secondary; both captured; claim carries COB. Shows billing depth.
 - **#5 Multi-provider clinic day (finale)** — two providers, staggered schedule, the day board running the room; one of each: new patient, follow-up, eligibility save. Shows a CLINIC, not a demo.
+
+## Review Epilog — 2026-07-24
+
+- Live build **1943** (gate 251/251 GREEN). Scripts #1–#6 are the current rehearsal set; human walk of Script #1 remains the M9-91 DONE gate.
+- Demo practice updated to **Bay Area Cardiology**, provider **Dr. Steve Chen**, 6 seeded appointments. Reset: `node bin/demo-setup.mjs`. (Note: Coastal Internal Medicine / Dr. Okafor was the prior pre-walk demo practice; verify the active demo practice with the founder before the live demonstration.)
+- Platform framing: PracticeForceOne is a **configurable healthcare app platform** — every script step runs on runtime-engine-executed definitions, not custom EHR screens.
+- Script #6 (patient portal showcase) is the most recently added script (2026-07-16, builds 1783–1791); portal features PT-1/PT-3/PT-4 are verified live and relevant for the August demonstration.

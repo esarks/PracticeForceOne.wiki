@@ -1,5 +1,7 @@
 # PracticeForceOne — DLPCF11 Walkthrough: Two Visits, Two Claims Submitted
 
+**Last reviewed: 2026-07-24**
+
 **What this is.** A detailed, teachable walk through **two revenue cycles for the same patient** — an initial visit and a scheduled 3-month follow-up — each run end to end from booking to **claim submission**, with both claims landing on the patient's chart. Persona: **Dennis Halloway**, 58, established, commercial **BlueCross PPO**, hypertension. See [DLPCF11 description](<PracticeForceOneDLPCF11Description.md>).
 
 > **Verified:** live build **1774**, **2026-07-15 15:51 UTC**, against `https://claimsprocessing-api-jlf45pqlma-uc.a.run.app`. **26/26 steps PASS.** API round-trip verified; each step names its exact CF surface. Stops at claim submission (payer-payment out of scope by design).
@@ -333,3 +335,10 @@ Register → coverage → Problem/Med list → **Visit 1** (book · check-in · 
 | Claim 2 (Follow-up) | CR-1784130715313 |
 
 _Persona uses a `dlp-` scoped email — removable via `POST /api/staging/clear-dlp`._
+
+## Review Epilog — 2026-07-24
+
+- Verified 26/26 on build 1774; live build is now **1943** (gate 251/251 GREEN). All step-by-step API results and CF surface names remain accurate.
+- Platform framing: PracticeForceOne is a **configurable healthcare app platform** — SchedulingCF, EncounterCF, ClaimCF are definition-driven runtime screens.
+- Both submitted claims (CR-1784130714057, CR-1784130715313) and the visit-linkage retention proof at step 26 are valid reference evidence.
+- Re-runnable without a restage; each run mints a unique patient record.

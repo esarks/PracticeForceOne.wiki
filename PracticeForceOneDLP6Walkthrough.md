@@ -1,5 +1,7 @@
 # PracticeForceOne — DLP6 Full-RCM Day-in-the-Life Walkthrough (Prior Auth + Procedure + eRx)
 
+**Last reviewed: 2026-07-24**
+
 **What this is.** A complete, teachable, step-by-step walk through **one patient's entire journey** through
 PracticeForceOne for an **in-office procedure that requires a prior authorization** — from a deliberately
 **minimal** portal registration, through scheduling, a **detailed check-in** where full coverage is
@@ -496,3 +498,10 @@ after each step.
 `PracticeForceOneDLP5Walkthrough.md` (AI-capabilities journey), `PracticeForceOneDLPCF13Walkthrough.md`
 (DLP4 clinical base). The daily-operations reference lives in the app repo at
 `jac2024/app/com/claimsprocessing/Workflow.md`.*
+
+## Review Epilog — 2026-07-24
+
+- Last verified 19/19 on build 1650; live build is now **1943** (gate 251/251 GREEN). All 19 steps and API patterns remain accurate; re-certify on demand with `journey dlp6`.
+- Platform framing updated: PracticeForceOne is a **configurable healthcare app platform** (not an EHR) — runtime engines execute definitions.
+- MR status: MR2–MR7 DELIVERED; MR8/MR9/MR10 active. Prior auth, procedure coding, and eRx patterns are unchanged.
+- PATIENT-DAY e2e 4/4 PASS confirmed on build 1936+; the August demo path (Schedule→Check-In→Eligibility→Chart→Encounter→Checkout) is verified GREEN.

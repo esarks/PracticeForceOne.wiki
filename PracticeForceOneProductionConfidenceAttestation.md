@@ -1,8 +1,8 @@
 # PracticeForceOne — Production Confidence Attestation (MR8)
 
-**Owner:** AgentMR8 (production readiness — "you own production confidence") · **Purpose:** the demo-phase directive asks every completed item to carry deployment evidence, certification status, and remaining follow-up. This is the standing ledger for the production-readiness lane, **re-verified against LIVE, not self-reported.** Method: each row was checked against live production or the cloud project the day it is stamped — not asserted from notes.
+**Owner:** AgentMR8 (production readiness — "you own production confidence") · **Last reviewed: 2026-07-24** · **Purpose:** the demo-phase directive asks every completed item to carry deployment evidence, certification status, and remaining follow-up. This is the standing ledger for the production-readiness lane, **re-verified against LIVE, not self-reported.** Method: each row was checked against live production or the cloud project the day it is stamped — not asserted from notes.
 
-**Live baseline at last verification:** build **1734**, `/api/health` = healthy, db healthy. **Last full re-verification: 2026-07-12 (17:10Z — every MR8 cargo commit ancestry-verified LIVE on 1734).**
+**Live baseline at last full MR8 verification:** build **1734** (2026-07-12). **Current live build: 1943**, gate 251/251 GREEN. The ledger rows below were verified at 1734; the platform has continued to advance — re-verify any row before citing it to a customer.
 
 ---
 
@@ -38,6 +38,17 @@
 
 ---
 *Re-verify cadence: on every production-readiness change and at least weekly through the demo. Cross-refs: [ProductionRiskRegister](<PracticeForceOneProductionRiskRegister.md>) · [CFGovernanceDesign](<PracticeForceOneCFGovernanceDesign.md>) · [CFArchitectureAssessment](<PracticeForceOneCFArchitectureAssessment.md>) · MasterSchedule tab AgentMR8. Backup/restore runbook: `docs/runbooks/backup-restore.md`.*
+
+---
+
+## Review Epilog — 2026-07-24
+
+Reviewed 2026-07-24. Status: UPDATED.
+
+- Updated baseline note: last full MR8 verification was at build 1734 (2026-07-12); current live build is **1943** (gate 251/251 GREEN). Ledger rows are accurate as of 1734 — re-verify individually before citing.
+- Ledger status as of this review: PR-1 (audit sink), PR-2 (uptime alerting), PR-3 (daily backups), PR-4 (restore drill with measured RTO ~17 min), PR-5 (security guards), X-1 (deploy auth preflight), X-2 (deploy pipeline stability) all confirmed ✅ at 1734; PR-7 (CF governance) ⚙ design complete, implementation post-August; PR-8 (gate relative-date) ✅ behavior-proven on live.
+- August demo five priorities (Final August Sprint section) remain accurate for pre-demo preparation; no changes needed.
+- Honest residuals: PITR still founder-gated; instance-deletion GCS export still open; deploy auth on user creds (preflight mitigated, SA/trigger fix post-demo).
 
 ---
 

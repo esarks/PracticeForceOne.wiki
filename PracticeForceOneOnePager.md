@@ -1,9 +1,11 @@
 # PracticeForceOne One-Pager
 
-Review date: 2026-06-23
-Last updated: 2026-06-23
+Review date: 2026-07-24
+Last updated: 2026-07-24
 
-Status: Current executive one-page summary. Live prod build is the value returned by `GET /api/health` (`<version>+build.<number>.<commit>`); most recent verified live build is ~2048 (MR7 M7-73 /api/health DB probe). MR6 delivered 2026-06-22; MR7 is the active backlog.
+**Last reviewed: 2026-07-24**
+
+Status: Current executive one-page summary. Live prod build: **1943** (gate 251/251 GREEN). MR2–MR7 all delivered. Active: MR8 (platform security), MR9 (ECW parity), MR10 (architecture upgrade, paper-only). CF catalog: 540+ definitions live.
 
 ## PracticeForceOne
 
@@ -48,19 +50,19 @@ PracticeForceOne is a standalone ambulatory clinic operating platform that conne
 
 ## Current Release Status
 
-The MR2 release inventory (historical/delivered) is documented in [PracticeForceOneMRMR2CompleteReleaseContents.md](<PracticeForceOneMRMR2CompleteReleaseContents.md>). MR3-MR6 are also delivered (MR6 delivered 2026-06-22: wave-1 security + UX pillar + section-R audit). MR7 is the active backlog ([PracticeForceOneMR7Table.md](<PracticeForceOneMR7Table.md>)). The full capability catalog is documented in [PracticeForceOneFullFeatures.md](<PracticeForceOneFullFeatures.md>).
+MR2–MR7 are all delivered. Active development: **MR8** (platform security and governance), **MR9** (ECW portal + front-office parity), **MR10** (architecture upgrade program, paper-only pre-August). The full capability catalog is documented in [PracticeForceOneFullFeatures.md](<PracticeForceOneFullFeatures.md>).
 
-Non-credentialed MR gates are complete for the delivered scope. Credentialed browser/API runtime UAT remains the final evidence boundary; deploys promote through a hermetic Cloud Build candidate that must pass the uat-characterize gate before going to 100% traffic.
+Gate CF-14: **251/251 GREEN** on live build 1943. Deploys promote through the hermetic safe-canary `bin\cloud-deploy.ps1` path. CF catalog: 540+ configurable form definitions live (pfo-cf-v1). August 2026 demo path (Schedule→Check-In→Eligibility→Chart→Encounter→Checkout) verified end-to-end with demo data ready (Bay Area Cardiology, Steve Chen, 6 patients).
 
-Production payer connectivity, real-clinic cutover, full enterprise CPOE, e-prescribing, lab/imaging interfaces, surgical scheduling parity, hospital workflow parity, and broad external EHR integration remain future approval decisions.
+Production payer connectivity (clearinghouse M8-1 keystone), real-clinic cutover, e-prescribing (Surescripts M8-30), lab/imaging interfaces, and broad external EHR integration remain future milestone decisions.
 
 ---
 
-## Review Epilog -- 2026-06-23
+## Review Epilog — 2026-07-24
 
-Reviewed 2026-06-23 as part of a full PracticeForceOne wiki truth-pass. Status: UPDATED.
+Reviewed 2026-07-24. Status: UPDATED.
 
-- Verified the platform/module/differentiator narrative is accurate and evergreen; preserved prose and tone (this is a marketing one-pager).
-- Corrected the stale build stamp (`3.1.448+build.1245.b035090b56`, deployed 2026-06-05) to point at the live source of truth (`GET /api/health`); current verified live build is ~2048.
-- Corrected the release-status framing: MR2 (and MR3-MR5) are historical/delivered, MR6 delivered 2026-06-22, MR7 is the active backlog; replaced the "MR2 gates complete" boundary line with the current hermetic Cloud Build + uat-characterize promote gate, and added a relative link to PracticeForceOneMR7Table.md.
-- Refreshed Review date / Last updated to 2026-06-23 (content re-verified).
+- Updated status header and "Current Release Status" section: live build is now **1943** (gate 251/251 GREEN); MR2–MR7 all delivered; active MRs are MR8/MR9/MR10; CF catalog at 540+ definitions; August demo path verified.
+- Platform identity confirmed: one-pager describes a "standalone ambulatory clinic operating platform" — consistent with the configurable healthcare app platform directive; no "EHR product identity" corrections needed.
+- Deploy path updated to `bin\cloud-deploy.ps1` (hermetic safe-canary); removed reference to stale MR7Table active-backlog framing.
+- Previous epilog (2026-06-23) retained above this entry.

@@ -1,5 +1,7 @@
 # PracticeForceOne — DLPCF13: The Comprehensive Clinic Day (full Day-in-the-Life)
 
+**Last reviewed: 2026-07-24**
+
 **Owner:** AgentDLP · **Created:** 2026-07-15 · **Status:** PROVEN — 18/18 on live build 1779 (see [Walkthrough](<PracticeForceOneDLPCF13Walkthrough.md>)) · **Runner:** `bin/dlp-walkthrough.mjs`
 
 **What DLPCF13 is.** The **Comprehensive Day-in-the-Life** (the DLPCW base) — one patient carried through **the entire clinic day, front to back, on the current UI**, from the moment they're registered to the moment their claim is auditable on the chart. Where the DLPCF library zooms into a single surface (DLPCF12 = check-in/check-out in detail), DLPCF13 is the **wide shot**: the whole revenue cycle and clinical spine in one continuous journey, so you can review that a real clinic can run its normal day end to end. It is API-driven against the live system, and every step is verified with runtime evidence and named to the surface a real staffer would use.
@@ -51,3 +53,10 @@ Per step: the live API result (patient/appointment/encounter/charge-review/claim
 | 1779 | 2026-07-15 | **18/18 PASS** | full day clean: continuity carry-forward, eRx→med-list, auto-priced 99214, clean-claim submit (EDI batch), checkout + follow-up, chart audit |
 
 Full step-by-step in the [Walkthrough](<PracticeForceOneDLPCF13Walkthrough.md>).
+
+## Review Epilog — 2026-07-24
+
+- Proven 18/18 on build 1779; walkthrough re-verified on build 1783; live build is now **1943** (gate 251/251 GREEN, CF-14 August demo path PASSES).
+- DLPCF13 is the canonical August demo spine — its 18 steps map directly to the CF-14 gate scenario that must pass on every release.
+- Platform framing: PracticeForceOne is a **configurable healthcare app platform** — this entire journey runs on runtime-engine-executed definitions, not custom EHR screens.
+- Demo data: August 2026 demo uses Bay Area Cardiology / Dr. Steve Chen / 6 appointments; Walter Kensington is a per-run fixture separate from the demo cast.

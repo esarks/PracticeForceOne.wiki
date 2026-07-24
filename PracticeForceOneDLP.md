@@ -1,5 +1,7 @@
 # PracticeForce One — DLP → Kanban **and Dashboard**: per-step deep report (all 3 journeys)
 
+**Last reviewed: 2026-07-24**
+
 > **STATUS 2026-06-25 — FINAL. Craters fixed; DLP2 now stable. DLP = 22/22; DLP2 = 21/21/21 (stable, 3 runs); DLP3 = 20/22.** Live build **1596** (`02004-nk9`).
 > **What changed this pass — the sweep is now bulletproof.** Earlier DLP2 swung 22/20/4 because the sweep's setup calls intermittently hit JAC9/read-after-write backend errors and *cascaded* the whole sweep. Each setup call now retries through the transient: `sw-activate` create-patient retry (`169651f63`, the **crater fix** — a single 500 used to drop the whole sweep to 4/22), `sw-book`/`sw-encounter` tenant-scope **403-retry** + 18s scope-settle (`1b6e8f6ed`/`ba1bc7eeb`), **double-confirm settles** (`0d6d0ea71`), schedule-request **sweep-mask fix** (`a61b51a75`). Plus the earlier portal-reg 500 fix (`2e2b4fae1`), kanban **projection-lane** fix (`aed72d90c`), per-lane **dashboard widgets**, and the restored `/api/workflow/board` (200).
 > **Reliability proof (3 consecutive DLP2 runs, build 1596): 21/22 · 21/22 · 21/22 — zero craters** (vs 22/20/**4** before). The single remaining miss per run is one lane (`documentation_incomplete`), root-caused below — a display-masking timing issue, not a backend failure.
@@ -277,3 +279,10 @@ Reviewed 2026-06-23 as part of a full PracticeForceOne wiki truth-pass. Status: 
 - Corrected drift: the doc was stamped "IN PROGRESS · live build 1612 · DLP 21/22 · DLP2 19/22 · DLP3 20/22". The fix pass has since landed -- DLP v2 batch14 (commit `8f51eab7c`, the `patient_balance` kanban settle-poll) closed Bug 1 and all three journeys now reach 22/22 kanban lanes. Added a dated update note at the top, marked Bug 1 RESOLVED, refreshed the bottom line to 22/22, and clarified that 1612 was the LOCAL build counter at run time (live prod is now ~2048, M7-73 `/api/health` DB probe) and that the harness lives under `jac2024/app/com/claimsprocessing/tests/ui/`.
 - Preserved as historical record: the per-step build-1612 tables and the original Bug 1/2/3 analysis (not the current lane state, but the valid root-cause record).
 - Flagged for founder: the two dashboard GAPs (no coding-backlog tile, no patient-balance tile) and Bug 3 (volatile in-memory automation counters, D8.3 persist-to-`system_events`) remain OPEN per ground truth -- left as-is, not resolved by batch14.
+
+## Review Epilog — 2026-07-24
+
+- Live build is now **1943** (gate 251/251 GREEN); this document covers the historical DLP/DLP2/DLP3 kanban+dashboard deep-dive from builds 1596–1618, preserved as the root-cause record.
+- Platform description updated: PracticeForceOne is a **configurable healthcare app platform** (runtime engines execute definitions), not an EHR.
+- Demo path status: August 2026 demo path (Schedule→Check-In→Eligibility→Chart→Encounter→Checkout) is verified via DLPCF13 18/18 and CF-14 251/251 GREEN on build 1943.
+- The legacy DLP1/2/3 framework (three kanban+dashboard journeys, 22 lanes each) remains the proven automation baseline; newer DLP CF journeys (DLPCF1–13) use CF runtime screens.

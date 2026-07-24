@@ -1,6 +1,6 @@
 # Production Risk Register — PracticeForceOne
 
-**Date:** 2026-07-06 · **Author:** AgentMR8 · **Scope:** risks to running the first paying customer on the current platform · **Review cadence:** re-score at every go-live milestone · **Companion:** [MR8 Production Readiness Report](<PracticeForceOneMR8ProductionReadinessReport.md>)
+**Date:** 2026-07-06 · **Last reviewed: 2026-07-24** · **Author:** AgentMR8 · **Scope:** risks to running the first paying customer on the current platform · **Review cadence:** re-score at every go-live milestone · **Current live build: 1943, gate 251/251 GREEN** · **Companion:** [MR8 Production Readiness Report](<PracticeForceOneMR8ProductionReadinessReport.md>)
 
 Scoring: **Likelihood** (L/M/H) × **Impact** (L/M/H/Critical). Ordered by residual severity. "Owner ⛔" = needs a founder decision; "Owner 🔧" = engineering lane exists.
 
@@ -38,4 +38,16 @@ This copies every future `[AUDIT-FALLBACK]` line into a dedicated log bucket ret
 - **Env-wipe class** — closed: merge-mode env updates + superset lists in both configs (verified in sync 2026-07-06).
 - **DB password rotation** — consciously deferred by founder (2026-07-05); parked until the HIPAA P1 package (R9).
 
-**Top-3 to retire this week:** R1, R2, R3 — all switches, no code. Retiring them moves the platform from "engineering-complete" to "safe to put a paying customer on."
+**Top-3 to retire at go-live:** R1 (✅ DONE — backups + restore drill proven 2026-07-11/12), R3 (✅ DONE — uptime + SQL alerts live 2026-07-11), R2 (⛔ founder — staging posture flip awaits go-live window).
+
+---
+
+## Review Epilog — 2026-07-24
+
+Reviewed 2026-07-24. Status: UPDATED.
+
+- Updated "Top-3 to retire" footer: R1 (✅ daily backups enabled + restore drill proven RTO ~17 min, 2026-07-12) and R3 (✅ uptime check + SQL connection alerts live, 2026-07-11) are DONE; R2 (staging posture flip) awaits founder go-live window — still open.
+- R6 (release integrity): ✅ RETIRED by AgentMR7 on 2026-07-07 — content-monotonicity check + ancestor validation live; residual PC-lane gap awaits deployment-model decision (item 7).
+- R1/R3 ledger rows in the register body correctly show MITIGATED/DONE status from their original update dates — left as-is (accurate history).
+- Live build is now **1943** (gate 251/251 GREEN); the register was created at build 1683 / re-verified at 1734 — individual risk scores should be re-evaluated against current build before first-customer go-live.
+- DB tier: Cloud SQL upgraded to g1-small + max_connections=100 (2026-07-18) — connection-exhaustion risk class (R5, R10) structurally improved; register not updated in body to avoid timestamp confusion.

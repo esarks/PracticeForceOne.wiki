@@ -1,5 +1,7 @@
 ﻿# PracticeForceOne â€” AgentDLP Work Tracker
 
+**Last reviewed: 2026-07-24** · **Live build at review:** 1943 (gate 251/251 GREEN, CF-14 August demo path PASSES)
+
 **Owner:** AgentDLP (DLP1) Â· **Created:** 2026-07-06 Â· **Run from:** `jac2024/app/com/claimsprocessing`
 **Scope (recharted by founder 2026-07-10):** AgentDLP is the **certification authority for PracticeForceOne's operational workflow**. Primary mission: certify that a real four-provider clinic can operate its normal day — the demonstration path IS the product: `Schedule → Appointment Search → Check-In → Eligibility → Patient Chart → Encounter → Checkout`. Operating rules from the charter: walk the path repeatedly exactly as clinic staff would, assume nothing; hesitation/confusion/unnecessary clicks/inconsistent navigation/workflow interruption = DEFECT; every issue becomes an immediate fix, a recommendation, or a founder decision; no perfection-chasing off the demo path; this lane owns CERTIFICATION, not implementation (Checkout/CF screens = AgentCF builds, I certify); shared surfaces (kanban/encounters/scheduling/portal) = re-read HEAD before edit, preserve behavior, verify by execution; SecurityFilter = silent evidence collection only, NO enforcement before the demo; session test: *"did today's work make the August demonstration noticeably better?"* Legacy scope (DLP7 suite, M7-14/15/10) is history or parked below. (Not to be confused with `PracticeForceOneDLP2Table.md` â€” AgentDLP2's separate documents/export lane.)
 
@@ -126,3 +128,10 @@
 - **Gate fixtures:** scenarios self-create fixtures; never depend on staged rows or other scenarios' leftovers. Month-rollover: never hard-code service dates.
 - **DB password rotation:** founder declined 2026-07-05 â€” do not re-raise until the HIPAA P1 window.
 - **Recurring demo trap (learned 07-06 demo night):** the founder deletes/re-creates a patient chart → new patient id → insurance/orders vanish → claim approve 400s on the insurance gate. Fix = **Check-In Reviewed on the NEW packet** (promotes the submitted insurance; the harness can trigger it via `POST review-check-in`, same org).
+
+## Review Epilog — 2026-07-24
+
+- Preamble updated to live build 1943 (gate 251/251 GREEN); individual task rows preserved without modification per review policy.
+- Platform framing: PracticeForceOne is a **configurable healthcare app platform** — AgentDLP's certification mission is proving that runtime engines correctly execute definitions across the full clinic day.
+- DLPCF13 18/18 and CF-14 GREEN on 1943 confirm the August demo path (Schedule→Check-In→Eligibility→Chart→Encounter→Checkout) is currently certified.
+- Legacy DLP1/2/3 framework (22 kanban lanes each) is the proven automation baseline; DLP5/6/7 are the full-journey security/AI/RCM walkthroughs; DLPCF11–13 are the CF-runtime journeys.

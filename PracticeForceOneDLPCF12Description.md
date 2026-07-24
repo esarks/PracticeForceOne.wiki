@@ -1,5 +1,7 @@
 # PracticeForceOne — DLPCF12: The Front Desk's Day (Check-In → Check-Out)
 
+**Last reviewed: 2026-07-24**
+
 **Part of:** [DLPCF Certification Library](<PracticeForceOneDLPCFLibrary.md>) · **Owner:** AgentDLP · **Created:** 2026-07-15 · **Status:** PROVEN — 16/16 on live build 1779 (see [Walkthrough](<PracticeForceOneDLPCF12Walkthrough.md>))
 
 **Why this scenario.** Every other journey treats check-in and check-out as one-line steps on the way to the revenue cycle. DLPCF12 exists to make those two screens **the subject** — a receptionist's-eye walk that breaks out **exactly how Check-InCF and CheckoutCF are used**, front to back, so anyone can see what the front desk does at each end of the visit. It is the companion to the flow reference [CheckInOut.html](</ui/CheckInOut.html>): that doc explains the model; this journey *walks it* on the live system with per-step evidence.
@@ -48,3 +50,10 @@ Per step: the live API result (appointment/encounter/charge-review/claim IDs, st
 | 1779 | 2026-07-15 | **16/16 PASS** | ✅ arrive · eligibility+copay · Ready for Rooming | ✅ Complete Visit · Collect copay ($20) · Submit Claim · Schedule Follow-Up |
 
 Full step-by-step in the [Walkthrough](<PracticeForceOneDLPCF12Walkthrough.md>).
+
+## Review Epilog — 2026-07-24
+
+- Proven 16/16 on build 1779; live build is now **1943** (gate 251/251 GREEN). Check-InCF and CheckoutCF paths remain accurate.
+- Platform framing: PracticeForceOne is a **configurable healthcare app platform** — Check-InCF and CheckoutCF are definition-driven runtime screens.
+- Four CheckoutCF actions (Complete Visit / Collect Payment / Submit Claim / Schedule Follow-Up) are all verified operational and part of the August demo path.
+- Re-runnable without a restage via `bin/dlpcf12.mjs`.

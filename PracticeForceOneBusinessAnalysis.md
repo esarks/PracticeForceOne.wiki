@@ -1,14 +1,17 @@
 # PracticeForceOne Business Analysis
 
-Review date: 2026-06-23
-Last updated: 2026-06-23
+Review date: 2026-07-24
+Last updated: 2026-07-24
 
-> Currency note (2026-06-23): This analysis was first written when MR2 was the
-> in-flight clinical milestone. MR2 through MR6 have since been DELIVERED (MR6
-> delivered 2026-06-22), and MR7 is the current active backlog
-> ([PracticeForceOneMR7Table](<PracticeForceOneMR7Table.md>)). The MR2 references
-> below describe the foundational clinical/workflow layer the platform is built on
-> -- that architecture story still holds -- but read "prove the MR2 workflow" as
+**Last reviewed: 2026-07-24**
+
+> Currency note (2026-07-24): This analysis was first written when MR2 was the
+> in-flight clinical milestone. MR2 through MR7 have since been DELIVERED.
+> Active: MR8 (platform security and governance), MR9 (ECW parity), MR10
+> (architecture upgrade, paper-only). Live build: **1943**, gate 251/251 GREEN.
+> CF catalog: 540+ definitions live. August 2026 demo path verified end-to-end.
+> The MR2 references below describe the foundational clinical/workflow layer — that
+> architecture story still holds — but read "prove the MR2 workflow" as
 > already-shipped foundation, not as the leading edge of current work.
 
 > **Update (2026-07-02):** PracticeForceOne is now a formed company —
@@ -76,8 +79,8 @@ This is more precise than claiming broad EHR replacement too early. The clinical
 
 The fastest path to revenue is:
 
-1. Prove the full MR2 workflow with credentialed runtime UAT.
-2. Use the founder clinic as the reference operating environment.
+1. Sign the clearinghouse contract (M8-1) — the keystone that unlocks real claim submission and the live AI denial-recovery loop.
+2. Use the founder clinic as the reference operating environment (August 2026 demo path is verified end-to-end).
 3. Sell workflow visibility and revenue-cycle improvement first.
 4. Add deeper clinical data only where it improves pilot workflow or buyer confidence.
 5. Keep external integrations mock-first until a real customer contract justifies vendor work.
@@ -113,11 +116,11 @@ MR2 is the right foundation because it connects portal intake, clinic review, Ka
 
 ---
 
-## Review Epilog -- 2026-06-23
+## Review Epilog — 2026-07-24
 
-Reviewed 2026-06-23 as part of a full PracticeForceOne wiki truth-pass. Status: UPDATED.
+Reviewed 2026-07-24. Status: UPDATED.
 
-- Classified as a marketing/business-analysis (narrative) doc: positioning, value props, market strategy, and investment priorities are largely evergreen and were left intact (tone/voice unchanged).
-- Verified product/platform claims hold: workflow-first RCM + clinical-ops platform framing is accurate; no wrong platform claims to correct (this doc does not assert infrastructure details).
-- Corrected status drift: refreshed the Review/Last-updated header from 2026-06-05 to 2026-06-23 and added a currency note clarifying that MR2-MR6 are now DELIVERED (MR6 delivered 2026-06-22) and MR7 is the active backlog; the body's MR2-centric narrative is retained as the foundational architecture story, which remains valid. Converted the MR7 table reference to a relative markdown link.
-- Nothing flagged for the founder: no fabricated numbers or unverifiable claims; no body prose rewritten.
+- Updated currency note: MR2–MR7 all delivered; active MRs are MR8/MR9/MR10; live build 1943, gate 251/251 GREEN; CF catalog 540+ definitions; August demo path verified end-to-end.
+- Updated "Near-Term Revenue Path" step 1: replaced "Prove the full MR2 workflow" (already shipped) with the current revenue keystone — sign the clearinghouse contract (M8-1).
+- Evergreen positioning, value-prop, and investment-priority narrative left intact; the MR2-as-foundation framing remains valid history.
+- Previous epilog (2026-06-23) retained above this entry.

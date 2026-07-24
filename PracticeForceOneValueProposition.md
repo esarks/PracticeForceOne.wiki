@@ -1,5 +1,7 @@
 # PracticeForceOne — Value Proposition
 
+**Last reviewed: 2026-07-24**
+
 > *"We're building a healthcare practice **empire**."* — **Mark**
 >
 > **Angelie and Mark** aren't setting out to run one clinic. They intend to build and operate a *portfolio* of
@@ -102,3 +104,14 @@ An empire built on rented software is a tenant. An empire built on PracticeForce
 *Companion documents: [Platform Architecture](<PracticeForceOnePlatformArchitecture.md>) ·
 [Architecture Guide (component-by-component)](<PracticeForceOnePlatformArchitectureGuide.md>).
 Maintained by AgentPlatform (AgentECW).*
+
+---
+
+## Review Epilog — 2026-07-24
+
+Reviewed 2026-07-24. Status: CURRENT — no body edits required.
+
+- Document already correctly uses "configurable healthcare application platform" language throughout — fully aligned with the Founder 2026-07-19 North Star directive. No EHR-as-product-identity language found.
+- "It already runs" proof statement: Family Practice is live end-to-end on the platform today; live build 1943, gate 251/251 GREEN, CF catalog 540+ definitions, August demo path verified end-to-end (Schedule→Check-In→Eligibility→Chart→Encounter→Checkout).
+- No MR references, build numbers, or deploy-path claims in the body to update; the doc is intentionally evergreen empire-strategy narrative.
+- Added "Last reviewed" timestamp above the first heading.

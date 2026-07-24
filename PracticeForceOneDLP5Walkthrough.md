@@ -1,5 +1,7 @@
 # PracticeForceOne — DLP5 AI-Capabilities Day-in-the-Life Walkthrough (Training Manual)
 
+**Last reviewed: 2026-07-24**
+
 **What this is.** A complete, teachable walk through **one patient's entire journey** through
 PracticeForceOne with **every AI capability turned on and exercised on the actual visit**, followed by a
 **full financial close** (denial → appeal → partial payment → residual write-off → claim closed at $200).
@@ -563,3 +565,10 @@ deploy state.
 `PracticeForceOneDLP6Walkthrough.md` (prior-auth procedure journey), `PracticeForceOneDLPCF13Walkthrough.md`
 (DLP4 clinical base). The daily-operations equivalent lives in the app repo at
 `jac2024/app/com/claimsprocessing/Workflow.md` → "DLP5 End-to-End Step Reference".*
+
+## Review Epilog — 2026-07-24
+
+- Last verified 23/23 on build 1630; live build is now **1943** (gate 251/251 GREEN). The walkthrough steps and API patterns remain accurate; re-certify on demand with `journey dlp5`.
+- Platform framing updated: PracticeForceOne is a **configurable healthcare app platform** executing definitions via runtime engines — not an EHR.
+- MR status: MR2–MR7 DELIVERED; MR8/MR9/MR10 active. The 8 AI guardrails described here are unchanged and continue to operate in mock mode.
+- Demo data note: August 2026 demo uses Bay Area Cardiology / Dr. Steve Chen / 6 appointments; DLP5's Robert Castellano persona is a separate per-run fixture unaffected by demo-day data.

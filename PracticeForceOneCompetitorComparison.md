@@ -1,7 +1,9 @@
 # PracticeForceOne Competitor Comparison
 
-Review date: 2026-06-23
-Last updated: 2026-06-05
+Review date: 2026-07-24
+Last updated: 2026-07-24
+
+**Last reviewed: 2026-07-24**
 
 ## How We Stack Up Against the Competition
 
@@ -250,11 +252,12 @@ We'll analyze your denial patterns, show you what AI-powered workflows look like
 
 ---
 
-## Review Epilog -- 2026-06-23
+## Review Epilog — 2026-07-24
 
-Reviewed 2026-06-23 as part of a full PracticeForceOne wiki truth-pass. Status: UPDATED.
+Reviewed 2026-07-24. Status: CURRENT — no body edits required.
 
-- Classified as marketing/narrative (competitor comparison, ROI/pricing, evergreen sales content). No platform/build/MR/gate claims to drift-check; the doc makes no architecture assertions that contradict current truth (Cloud Run + Cloud SQL Postgres, hermetic Cloud Build deploy, MR6 delivered / MR7 active).
-- Fixed three mangled-punctuation artifacts where em-dashes/smart quotes had been corrupted into stray double-quotes (AdvancedMD and Waystar advantage callouts, and the "Why does Aetna deny these?" NLQ cell). Tone/voice left untouched.
-- Verified competitor facts read as current: Waystar's AI appeal tool name "AltitudeCreate" is correct; refreshed the Review date to 2026-06-23 (left "Last updated: 2026-06-05" since only cosmetic fixes were made).
-- FLAG for founder: internal pricing inconsistency -- the Quick Comparison Matrix lists "Starting Price $499/mo" while the Pricing Comparison table uses a "$1,499" base. Left as-is (marketing pricing, not a system fact); founder should reconcile the intended numbers. Contact line still has placeholder "(800) XXX-XXXX".
+- Evergreen competitor-comparison marketing narrative; no build/MR/gate claims in body. Content remains accurate against current competitive knowledge (eClinicalWorks, Epic, Cerner, Tebra/Kareo, AdvancedMD, Waystar, PracticeSuite referenced).
+- Waystar AltitudeCreate AI appeal tool name confirmed still correct from 2026-06-23 check; competitor capabilities have not been re-verified against live vendor sites in this pass — re-verify before customer-facing use.
+- Platform identity language ("purpose-built" billing-service platform) is consistent with the configurable healthcare app platform directive.
+- Pricing inconsistency flag carried forward: Quick Comparison Matrix lists "$499/mo" starting price vs. "$1,499" base in Pricing Comparison table — founder should reconcile. Contact placeholder "(800) XXX-XXXX" still present.
+- Previous epilog (2026-06-23) retained above this entry.

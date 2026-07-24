@@ -1,7 +1,9 @@
 # PracticeForceOne — Business Plan
 
-_Last rewritten: 2026-07-02 · Owner: Paul Marshall · Entity: PracticeForceOne, LLC (Florida)_
-_Status: pre-revenue, product in active development (staging build ~1619); go-to-market begins with the founder's own practice as Customer #1._
+_Last rewritten: 2026-07-02 · Last reviewed: 2026-07-24 · Owner: Paul Marshall · Entity: PracticeForceOne, LLC (Florida)_
+_Status: pre-revenue, product in active development (live build **1943**, gate 251/251 GREEN); go-to-market begins with the founder's own practice as Customer #1._
+
+**Last reviewed: 2026-07-24**
 
 ---
 
@@ -69,7 +71,7 @@ PracticeForceOne is built on **JAC (Java Architects Companion)**, a code-generat
 - **Delivery** — continuous deployment to Google Cloud Run backed by Cloud SQL (PostgreSQL). Builds are numbered sequentially (currently ~1619) and each carries a provenance stamp (content hash, git commit) surfaced at `/api/health`.
 - **Development model** — a fleet of AI coding agents working in parallel against a shared plan, each owning a lane (architecture, clinical workflow, platform/security, RCM, CI/CD), coordinated through an inter-agent channel and a milestone/table system. This is itself a differentiator: the company dogfoods AI-accelerated engineering.
 - **Quality gates** — a characterization/UAT suite and architectural checks run before deploys; guardrails prevent regressions in data-write honesty and generated-CRUD patterns.
-- **Current state** — the platform runs end-to-end in a **staging environment** with realistic seed data (organizations, practices, providers, patients, insurances, reference code sets). Core workflows exercise the full path from registration to claim. Work in flight includes stabilizing the code generator, provider/clinical CRUD hardening, backup/restore tooling, and RBAC enforcement.
+- **Current state** — the platform runs end-to-end in **production** with realistic demo data (Bay Area Cardiology, Steve Chen, 6 patients). Core workflows exercise the full path from registration to claim; the August 2026 demo path (Schedule→Check-In→Eligibility→Chart→Encounter→Checkout) is verified end-to-end. RBAC is ON (since build 1534). 540+ CF definitions live. Backup/restore operational (daily backups + restore drill proven, RTO ~17 min). Code generator stabilized (JAC13/JAC12 classes resolved).
 
 **What "build" still requires before selling:** production-grade security controls, a real clearinghouse/EDI connection (staging uses mock/transport infrastructure), multi-clinic hardening, and operational runbooks for onboarding a live practice. These are the substance of the runway in §8.
 
@@ -221,10 +223,21 @@ The company is **bootstrapped** today and can reach the first paid pilot on mode
 
 - **Entity:** PracticeForceOne, LLC — Florida, single-member (Paul Marshall), filed 2026-06-11 (Sunbiz).
 - **Domains:** practiceforceone.com (primary), practiceforceone.net (redirect).
-- **Product:** AI-assisted RCM + practice-operations platform on the JAC code-generation stack, deployed on Google Cloud Run + Cloud SQL; staging build ~1619.
+- **Product:** AI-assisted RCM + practice-operations platform on the JAC code-generation stack, deployed on Google Cloud Run + Cloud SQL (PostgreSQL, g1-small); live build **1943** (gate 251/251 GREEN).
 - **First customer:** the founder's own practice (Customer #1). **First market:** Oklahoma, with an external Oklahoma City clinic as an early reference/first-external-client template; payer focus includes Medicare/MA, SoonerCare/SoonerSelect, BCBS of Oklahoma, HealthChoice.
 - **Founder:** practicing clinician with CPA + audit credentials (see [BusinessOpportunity](<PracticeForceOneBusinessOpportunity.md>) and [BusinessCase](<BusinessCase.md>)).
 - **Related business docs** (in the app repo under `jac2024/app/com/claimsprocessing/business/`): `README.md`, `Decisions.md`, `01-LLC-Formation-Sunbiz.md`, `04-Trademark-Plan.md`, `05-Compliance-Calendar.md`, `formation-documents/`.
 - **Discovery reference:** `PracticeForceOneClinicWalkthrough.md` (Oklahoma visit deep-dive).
 
 _This plan is a living document. Update it as the pilot scope firms up, compliance and clearinghouse decisions are made, and the bootstrap-vs-raise decision is taken._
+
+---
+
+## Review Epilog — 2026-07-24
+
+Reviewed 2026-07-24. Status: UPDATED.
+
+- Updated build reference from "staging build ~1619" to live build **1943** (gate 251/251 GREEN); corrected "staging environment" to "production" with verified demo data in place.
+- Current state paragraph updated to reflect: RBAC ON since build 1534; 540+ CF definitions live; August demo path end-to-end verified; backup/restore operational (daily backups, restore drill proven RTO ~17 min); code generator stabilized.
+- Appendix build stamp corrected from "~1619" to live build 1943; Cloud SQL tier updated to g1-small (DB tier bump completed 2026-07-18).
+- Business strategy, go-to-market narrative, financial model, and runway phases left intact — no factual errors found in those sections.

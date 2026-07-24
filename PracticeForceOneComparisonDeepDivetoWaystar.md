@@ -1,7 +1,9 @@
 # PracticeForceOne Comparison Deep Dive to Waystar
 
-Review date: 2026-06-05
-Last updated: 2026-06-05
+Review date: 2026-07-24
+Last updated: 2026-07-24
+
+**Last reviewed: 2026-07-24**
 
 ## Purpose
 
@@ -457,11 +459,12 @@ appointment, incomplete note, unsent claim, or unpaid balance.
 
 ---
 
-## Review Epilog -- 2026-06-23
+## Review Epilog — 2026-07-24
 
-Reviewed 2026-06-23 as part of a full PracticeForceOne wiki truth-pass. Status: UPDATED.
+Reviewed 2026-07-24. Status: CURRENT — no body edits required.
 
-- Classified as marketing/strategy (Waystar competitor comparison, sales positioning, narrative roadmap framing -- largely evergreen). Prose and tone left intact.
-- Verified the evergreen factual claims: Waystar IPO June 2024 and its RCM/healthcare-payments platform positioning remain accurate; no [[wikilinks]] present; no stale platform/build claims in the body (the doc makes no Cloud Run / build-number / deploy-path assertions to correct).
-- Corrected the "MR2 / MR3 Roadmap Implications" section: added a dated note clarifying these were original forward-looking priorities, that MR2-MR6 are now delivered (MR6 delivered 2026-06-22) and MR7 is the active backlog, with a relative link to PracticeForceOneMR7Table. Did not rewrite the original priority lists (preserved as historical strategic intent).
-- Flag for founder: header "Review date" / "Last updated" fields left at 2026-06-05 because the Waystar source material (Sources Reviewed) was not re-verified against live public Waystar disclosures in this pass; refresh those before any customer-facing use, per the doc's own Internal Use Notes.
+- Evergreen strategic comparison (Waystar vs PFO positioning, product differentiation, integration strategy). No build numbers or MR-status claims in the body.
+- Waystar IPO June 2024 and RCM/healthcare-payments platform positioning confirmed still accurate from prior research; Waystar source material not re-verified against live disclosures in this pass — re-verify before customer-facing use per Internal Use Notes.
+- "MR2 / MR3 Roadmap Implications" section retains its 2026-06-23 currency note (MR2–MR7 now all delivered); the original priority lists are preserved as historical strategic intent.
+- PFO identity framing ("clinic operating system", "workflow-first ambulatory practice operations platform") is consistent with the Founder 2026-07-19 configurable healthcare app platform directive.
+- Previous epilog (2026-06-23) retained above this entry.

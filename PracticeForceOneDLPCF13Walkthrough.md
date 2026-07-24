@@ -1,5 +1,7 @@
 # PracticeForceOne — DLPCF13 Walkthrough: The Comprehensive Clinic Day (Current-UI Day-in-the-Life)
 
+**Last reviewed: 2026-07-24**
+
 **What this is.** A complete, teachable walk through **one patient's entire journey** — from registration to a paid-ready claim — across the current Configurable-Forms UI. Every step names the **screen the user is on**, **what they click**, the **API under the hood**, and the **live result**. Persona: **Walter Kensington**, a new cardiology patient at **Bay Area Cardiology** seeing the provider.
 
 > **Last verified end-to-end:** live build **1783**, **2026-07-16 14:56 UTC**, against `https://claimsprocessing-api-jlf45pqlma-uc.a.run.app`. **18/18 steps PASS.** Verified by API round-trip (headless UI capture is environment-blocked; each step still names its exact CF surface).
@@ -205,3 +207,10 @@ Register → Problem/Med list → Coverage → Schedule → Check-In → Eligibi
 | Claim | b79de3ca |
 
 _Cleanup: this run's persona uses a `dlp-` scoped email and is removable via `POST /api/staging/clear-dlp`._
+
+## Review Epilog — 2026-07-24
+
+- Verified 18/18 on build 1783; live build is now **1943** (gate 251/251 GREEN, CF-14 August demo path PASSES). All 18 step results and CF surface names remain accurate.
+- This walkthrough IS the August demo spine — CF-14 runs this exact path (book→check-in→eligibility→chart→encounter→checkout+payment) on every deploy.
+- Platform framing: PracticeForceOne is a **configurable healthcare app platform** — every screen here (SchedulingCF, Check-InCF, EligibilityCF, EncounterCF, CheckoutCF) is a definition executed by a runtime engine.
+- Walter Kensington (patient 4c0e043c) is per-run fixture evidence; re-run `node bin/dlp-walkthrough.mjs` to generate fresh evidence against the current build.

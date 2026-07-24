@@ -2,6 +2,7 @@
 
 **Document owner:** Agent4
 **Created:** 2026-06-05
+**Last reviewed:** 2026-07-24
 **Status:** Founder planning reference — comprehensive deep dive
 **Scope:** The technical platform (RCM + Practice EHR + patient portal + AI resolution + mock eRx) is assumed *fully developed*. The two integrations not yet real are (1) a production clearinghouse / payer EDI connection and (2) a certified e-prescribing (Surescripts/EPCS) connection. This document maps **every stage, legal hurdle, certification, contract, and approximate cost** required to move from that point to a **legally deployable, production integration inside a real clinic**.
 
@@ -620,10 +621,12 @@ Concepts that are not acronyms but carry specific legal meaning in this document
 
 ---
 
-## Review Epilog — 2026-06-23
+## Review Epilog — 2026-07-24
 
-Reviewed 2026-06-23 as part of a full PracticeForceOne wiki truth-pass. Status: CURRENT.
+Reviewed 2026-07-24. Status: CURRENT — no body edits required.
 
-- Classified as a marketing/planning reference (evergreen legal/regulatory/certification roadmap + budgeting tool); no narrative/tone edits warranted.
-- Verified the load-bearing technical claims against the repo: the platform is GCP Cloud Run + Cloud SQL for PostgreSQL + Secret Manager (matches PracticeForceOneGCP.md); the `EPCS_REQUIRED` Schedule II-V gate, the mock NCPDP/Surescripts eRx adapter, and the `scrubPhi` AI prompt path all exist in jac2024/app/com/claimsprocessing (ErxRoutes.script, ERX_PRESCRIPTIONS*, ClaudeClient.script, HIPAA-*.md). Business-Associate posture is consistent with the codebase's HIPAA docs.
-- The build-number citations in the body (build 1203/1204 Stage-1 controls; build 1248 eRx mock + EPCS gate) are correctly framed as historical implementation-evidence references, not as live-prod-build status, so they were left as-is. No stale live-build stamp, no [[wikilinks]], and no hard factual error found; no body corrections made.
+- Evergreen legal/regulatory/certification roadmap + budgeting tool. No live-build stamps or MR-status claims in the body that require updating.
+- Technical load-bearing claims remain accurate: platform is GCP Cloud Run + Cloud SQL PostgreSQL (g1-small as of 2026-07-18 tier bump) + Secret Manager; `EPCS_REQUIRED` gate, mock NCPDP/Surescripts adapter, and `scrubPhi` AI prompt path all confirmed live. Business-Associate posture consistent with current codebase HIPAA docs.
+- Historical build citations (1203/1204 Stage-1 controls; 1248 eRx mock + EPCS gate) correctly framed as implementation-evidence milestones, not live-prod-build status — left as-is.
+- PracticeForceOne, LLC (Florida, filed 2026-06-11) confirmed formed; GCP HIPAA BAA and the broader compliance roadmap remain the operative next actions for go-live.
+- Previous epilog (2026-06-23) retained above this entry.

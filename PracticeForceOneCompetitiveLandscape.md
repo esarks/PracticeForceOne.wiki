@@ -1,8 +1,8 @@
 # Competitive Landscape — PracticeForceOne vs the Ambulatory EHR Field
 
-**Date:** 2026-07-07 · **Author:** AgentMR8 · **Scope:** eClinicalWorks · Athenahealth · AdvancedMD · NextGen · DrChrono — strategic assessment for the first-customer and early-sales phase. · **Companions:** [ECW Deep Dive](<PracticeForceOneECWDeepDive.md>) (feature-level eCW analysis — this page stays strategic) · [PFO vs Cerner](<PracticeForceOnePFO2Cerner.md>) · [MR9 Roadmap](<PracticeForceOneMR9Roadmap.md>)
+**Date:** 2026-07-07 · **Last reviewed: 2026-07-24** · **Author:** AgentMR8 · **Scope:** eClinicalWorks · Athenahealth · AdvancedMD · NextGen · DrChrono — strategic assessment for the first-customer and early-sales phase. · **Companions:** [ECW Deep Dive](<PracticeForceOneECWDeepDive.md>) (feature-level eCW analysis — this page stays strategic) · [PFO vs Cerner](<PracticeForceOnePFO2Cerner.md>) · [MR9 Roadmap](<PracticeForceOneMR9Roadmap.md>)
 
-> **Evidence basis, stated honestly:** every PracticeForceOne claim below is grounded in the verified production inventory (live build 1683, DLP7-certified, suite-green). Competitor characteristics are **market knowledge as of early 2026**, not fresh primary research — pricing and feature details shift; re-verify any claim before putting it in front of a prospect.
+> **Evidence basis, stated honestly:** every PracticeForceOne claim below is grounded in the verified production inventory (original baseline: build 1683 DLP7-certified; **current live build: 1943, gate 251/251 GREEN**). Competitor characteristics are **market knowledge as of early-to-mid 2026**, not fresh primary research — pricing and feature details shift; re-verify any claim before putting it in front of a prospect.
 
 ---
 
@@ -10,10 +10,10 @@
 
 - **RCM automation core:** full claim lifecycle (837P/837I generation, 999/TA1/277 handling, ERA/835 posting, denial workqueues, appeals), scrubbing, secondary billing, A/R follow-up — all suite-verified; transport is the only mock piece (M8-1).
 - **The differentiator:** an **audited AI denial-recovery loop** — denial reasoning, drafted appeals, claim-risk scoring, payer-rule learning, one-tap autopilots behind per-practice flags with a full action ledger. No competitor in this table ships an *auditable, per-practice-gated* denial autopilot as a first-class workflow object.
-- **Workflow surface:** the kanban board (22 lanes, direct actions from cards: schedule, open encounter, send eRx, billing hops), dashboard with drill-through quick views, click-economy design driven by daily founder use.
+- **Workflow surface:** the kanban board (22 lanes, direct actions from cards: schedule, open encounter, send eRx, billing hops), dashboard with drill-through quick views, click-economy design driven by daily founder use. **540+ CF definitions live** (pfo-cf-v1); August 2026 demo path (Schedule→Check-In→Eligibility→Chart→Encounter→Checkout) verified end-to-end.
 - **Clinical basics:** encounters, coding assist, eRx workflow (simulated network), orders incl. imaging, portal + kiosk + iPad wizards, FHIR R4 read surface + `$everything` export, C-CDA import/export.
-- **Security/compliance posture:** RBAC enforced (approved matrix), field-level AES-256-GCM encryption with blind indexes **(100% ciphertext at rest as of 2026-07-07 — zero plaintext legacy rows)**, durable audit trail with integrity hashes, MFA (portal live, staff flag-ready), tenant isolation continuously gate-tested.
-- **Not yet:** ONC certification, Surescripts e-Rx, live lab interfaces, telehealth, native mobile apps, MIPS/quality reporting, HIE connectivity — the honest table-stakes register.
+- **Security/compliance posture:** RBAC enforced since build 1534 (approved matrix), field-level AES-256-GCM encryption with blind indexes (100% ciphertext at rest — zero plaintext legacy rows), durable audit trail with integrity hashes, MFA (portal live, staff flag-ready), tenant isolation continuously gate-tested.
+- **Not yet:** ONC certification, Surescripts e-Rx (M8-30), live lab interfaces, telehealth, native mobile apps, MIPS/quality reporting, HIE connectivity — the honest table-stakes register.
 
 ---
 
@@ -80,3 +80,14 @@ The field's AI energy is concentrated on **ambient scribing** (eCW/Sunoh and eve
 4. **Proof-at-volume (M8-10/M8-11):** one busy multi-provider reference beats any feature.
 5. **Partner decisions:** ambient scribe + telehealth (evaluations already delivered) — sign, don't build.
 6. **Do NOT invest in:** specialty content depth, MIPS tooling, native apps, HIE — deliberate deferrals reaffirmed.
+
+---
+
+## Review Epilog — 2026-07-24
+
+Reviewed 2026-07-24. Status: UPDATED.
+
+- Updated evidence-basis note: live build now **1943** (gate 251/251 GREEN); original 1683 baseline retained for historical context.
+- Updated PFO baseline: added CF catalog (540+ definitions), August 2026 demo path verified end-to-end, RBAC-on-since-build-1534 note, M8-30 e-Rx milestone reference.
+- Competitor strategic assessments (eCW, Athena, AdvancedMD, NextGen, DrChrono) left intact — market knowledge is as of early-to-mid 2026; re-verify before customer-facing use.
+- "Not yet" register and MR9 recommendations unchanged — still accurate for the current phase.

@@ -1,6 +1,6 @@
 # Vendor Activation Playbook — PracticeForceOne
 
-**Date:** 2026-07-06 · **Author:** AgentMR8 · **Premise:** engineering is complete; these are the *activation* plans that start the day each contract is signed. · **Companions:** [MR8 Table](<PracticeForceOneMR8Table.md>) · [Production Risk Register](<PracticeForceOneProductionRiskRegister.md>) (R12/R13 apply to every package)
+**Date:** 2026-07-06 · **Last reviewed: 2026-07-24** · **Author:** AgentMR8 · **Premise:** engineering is complete; these are the *activation* plans that start the day each contract is signed. · **Companions:** [MR8 Table](<PracticeForceOneMR8Table.md>) · [Production Risk Register](<PracticeForceOneProductionRiskRegister.md>) (R12/R13 apply to every package)
 
 **Read this first (founder):** every package below assumes three platform preconditions are already done — they are the same three switches from the readiness report: **backups on (R1), staging posture off (R2), one uptime alert (R3)**. Real payer/payment credentials must never enter a service that still carries destructive staging tools — that was your own Wave-1 rule (M7-10), and it stands.
 
@@ -115,3 +115,14 @@ Not a vendor package, but the reason the three above exist: once M8-1/2/3 stream
 | any | M8-40 Reminders | 1 wk | +1–3 wks (10DLC) | no-show revenue; independent of the rest |
 
 **Total engineering to full activation: ~7–9 weeks. Total calendar: ~10–14 weeks, dominated by enrollments — which is why signing M8-1 is the only thing on today's critical path.**
+
+---
+
+## Review Epilog — 2026-07-24
+
+Reviewed 2026-07-24. Status: CURRENT — no body edits required.
+
+- All per-vendor activation packages (M8-1 through M8-40) remain accurate: engineering seams, credentials patterns, testing plans, rollback paths, and effort estimates unchanged.
+- Platform preconditions (R1 backups, R2 staging posture, R3 alerting): as of 2026-07-11, R1 (daily backups + restore drill) and R3 (uptime + SQL alerts) are DONE; R2 (staging posture flip) awaits founder go-live window.
+- R13 blind-index reader obligation remains an open engineering checklist item for M8-2/M8-3 activation — unchanged from original.
+- Live build is now **1943** (gate 251/251 GREEN); M8-1 clearinghouse contract remains the critical-path keystone.

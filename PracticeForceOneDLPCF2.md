@@ -1,5 +1,7 @@
 ﻿# PracticeForceOne â€” DLPCF2: Day in the Life of a Patient (Established Patient Follow-Up)
 
+**Last reviewed: 2026-07-24**
+
 **Owner:** AgentDLP (certification) Â· **Implementation under test:** the full clinic workflow on CF + classic surfaces
 **Created:** 2026-07-10 · **Status:** 🟢 **RUNS 1–3 CERTIFIED 12/12 non-FAIL on live 1713 (2026-07-11) — all four headline questions ANSWERED.** Interim-classic steps flip to GREEN-ON-CF as AgentCF ships the four gap screens.
 **Purpose:** certify the workflow a clinic runs dozens of times a day: an **established patient returning for follow-up**. Where DLPCF1 proves onboarding (new-ish patient, first packet), DLPCF2 proves **continuity of care**: the chart already has history, and the visit's work is *reviewing and changing* â€” not creating from nothing. Friction anywhere = defect (demo blocker / workflow friction / operational defect / founder decision / future enhancement).
@@ -58,3 +60,10 @@ Identical to DLPCF1: per-step screenshots (patient steps at tablet metrics from 
 | **CF2-F2** | **Evidence for founder decision T5** | **Per-priority insurance dedupe HOLDS**: unchanged primary coverage re-attested in the packet did NOT duplicate (before=1, after=1). The T5 duplicate-guard decision can rest on this. | EVIDENCE DELIVERED |
 | **CF2-F3** | **Operational nuance** | Promotion honors FILLED secondary/tertiary insurance fields even when the packet answers `additionalInsuranceStatus=no` (conflicting answers → rows still created at empty priorities). Suggest the promotion respect the status gate. | OPEN — recommendation |
 | **CF2-F4** | **Certified capabilities** | Med continuity works: dose change + DISCONTINUE + add all round-trip and render; EncounterCF collection exposes Edit+Remove; ChartCF renders the full history (3/3 meds + allergy); scheduling affordances present on the encounter detail (Calendar/Provider Calendar/Kanban). | CERTIFIED |
+
+## Review Epilog — 2026-07-24
+
+- Certified 12/12 on build 1713; live build is now **1943** (gate 251/251 GREEN). Continuity-of-care flow and medication-change patterns remain accurate.
+- Platform framing: PracticeForceOne is a **configurable healthcare app platform** — EncounterCF and ChartCF are definition-driven runtime screens.
+- CF2-F1 (no prefill for established patients) and CF2-F3 (insurance dedupe on conflicting answers) remain OPEN; CF2-F2 dedupe evidence is delivered.
+- Demo path: August 2026 demo uses Coastal Internal Medicine / Dr. Sarah Okafor / Margaret Chen cast; Frank Winters is a per-run fixture unrelated to the demo cast.

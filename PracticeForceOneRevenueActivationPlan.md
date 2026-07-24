@@ -1,6 +1,6 @@
 # Revenue Activation Plan — PracticeForceOne
 
-**Date:** 2026-07-07 · **Author:** AgentMR8 · **Status of the code:** engineering complete & production-verified (live build 1683; field-encryption plaintext debt retired same day) · **Companions:** [Vendor Activation Playbook](<PracticeForceOneVendorActivationPlaybook.md>) (per-integration detail lives there — this plan is the sequenced founder view) · [Production Risk Register](<PracticeForceOneProductionRiskRegister.md>) · [First Customer Go-Live Checklist](<PracticeForceOneFirstCustomerGoLiveChecklist.md>)
+**Date:** 2026-07-07 · **Last reviewed: 2026-07-24** · **Author:** AgentMR8 · **Status of the code:** engineering complete & production-verified (original baseline: build 1683; **current live build: 1943**, gate 251/251 GREEN; field-encryption plaintext debt retired at 1683) · **Companions:** [Vendor Activation Playbook](<PracticeForceOneVendorActivationPlaybook.md>) (per-integration detail lives there — this plan is the sequenced founder view) · [Production Risk Register](<PracticeForceOneProductionRiskRegister.md>) · [First Customer Go-Live Checklist](<PracticeForceOneFirstCustomerGoLiveChecklist.md>)
 
 ---
 
@@ -78,3 +78,14 @@ Sign M8-1 ──► enrollments run (4–10 wks, vendor-side)
 3. **AI flip (hours after ERA):** every real denial gets an AI explanation, drafted appeal, and risk score — audited end-to-end. **This is the demo that closes the next customer, running on real money.**
 4. **Payments + statements:** patient balances become collectable cash with a pay link.
 5. **Reminders:** each prevented no-show is directly recovered revenue; independent of everything above.
+
+---
+
+## Review Epilog — 2026-07-24
+
+Reviewed 2026-07-24. Status: UPDATED.
+
+- Updated header build reference from 1683 to current live build **1943** (gate 251/251 GREEN); original 1683 baseline retained as evidence anchor.
+- Activation sequence and hard-gate descriptions (R13 blind-index reader, R1/R2/R3 platform switches) remain accurate and current; no body edits needed.
+- M8-1 clearinghouse is still the critical-path keystone; sequencing summary unchanged.
+- R1 (backups) status as of 2026-07-11: daily automated backups enabled + restore drill proven (RTO ~17 min); R3 (alerting): uptime + SQL connection alerts live. These were open risks at doc creation; now mitigated (see Production Confidence Attestation).

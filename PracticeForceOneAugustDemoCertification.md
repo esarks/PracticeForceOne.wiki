@@ -1,8 +1,10 @@
 # PracticeForceOne — August Demo Certification Assessment (AgentDLP)
 
+**Last reviewed: 2026-07-24** · **Current live build: 1943** · Gate: **251/251 GREEN** · CF-14 August demo path: **PASSES**
+
 **CORRECTION 2026-07-16:** lab/imaging orders EXIST (OrdersCF /api/diagnostic-orders, gate CF-18) - earlier "absent" was an endpoint-name probing error. Self-pay is the remaining real revenue-cycle gap.
 
-**Certification authority:** AgentDLP · **Live build assessed:** 1783 · **Date:** 2026-07-16 · **Method:** complete-journey runs against the live system (not isolated screens), plus edge probing to break the workflow. This answers the Final-Deliverable questions — it is a **confidence** assessment, not a task list.
+**Certification authority:** AgentDLP · **Live build assessed:** 1783 · **Updated:** 2026-07-24 (build 1943) · **Method:** complete-journey runs against the live system (not isolated screens), plus edge probing to break the workflow. This answers the Final-Deliverable questions — it is a **confidence** assessment, not a task list.
 
 ---
 
@@ -80,3 +82,10 @@ Full ECW parity (global work-queue bar, favorites/pinning, concurrent-edit locki
 ✅ new patient · ✅ established · ✅ Medicare (era-proof) · ✅ commercial · ⬜ **self-pay** · ✅ eRx · ✅ lab order (OrdersCF) · ✅ imaging order (OrdersCF) · ✅ follow-up · ✅ claim submission · ✅ payment posting.
 
 **Bottom line for confidence:** the day-to-day operating spine of a real clinic — schedule, check-in, room, document, prescribe, sign, code, bill, submit, collect, follow-up — is **trustworthy and proven** on the live build. Demo risk is concentrated in **diagnostic ordering** (scope decision), **operational resilience** (DB headroom), and **two visible-but-small friction points** (room persistence, self-pay proof). None of those is in the core proven spine.
+
+## Review Epilog — 2026-07-24
+
+- **Build 1943 / gate 251/251 GREEN / CF-14 August demo path PASSES.** All 7 demo path steps (Schedule→Appointment Search→Check-In→Eligibility→Chart→Encounter→Checkout) are verified GREEN on the current live build.
+- The assessment from build 1783 remains accurate: the spine is proven; residual risks are self-pay (no insured claim path) and DB connection headroom (db-g1-small tier bump DONE as of build ~1791, structurally closing the connection-exhaustion class).
+- PATIENT-DAY e2e 4/4 PASS confirmed on build 1936+; August demo path certified via DLPCF13 18/18 and CF-14.
+- Platform framing: PracticeForceOne is a **configurable healthcare app platform** — this certification proves that runtime engines executing definitions can run a real clinic day without returning to legacy EHR software.

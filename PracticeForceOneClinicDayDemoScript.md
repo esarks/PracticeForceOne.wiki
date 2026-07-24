@@ -1,6 +1,10 @@
 # PracticeForceOne — "A Day at the Clinic" Demonstration Script
 
+**Last reviewed: 2026-07-24**
+
 **Purpose:** demonstrate that a physician and staff can run an entire patient visit on PracticeForceOne — Schedule → Appointment Search → Check-In → Eligibility → Patient Chart → Encounter → Checkout — as one continuous, production-quality workflow. This is the August clinic-meeting demo (distinct from the CF-13 platform demo, which proves the *configurability* underneath).
+
+> **Status as of 2026-07-24:** Live build **1943**, gate 251/251 GREEN, CF-14 August demo path PASSES. Demo practice: Bay Area Cardiology. Provider: Dr. Steve Chen. 6 appointments seeded. Reset: `node bin/demo-setup.mjs`. Auth for programmatic calls: uat-harness@esarks.com (no MFA).
 
 **Audience:** a practicing physician + front-desk/clinical staff seeing the product for the first time. Every step should feel obvious.
 
@@ -73,3 +77,10 @@
 ## Known rough edges (be honest if it comes up)
 - After a restage the demo practice needs its dictionaries re-seeded (schedule/fee-schedule) or screens look empty — that's data, not the software.
 - `source_encounter` on an eRx-promoted med is a scoped follow-up (the order doesn't yet carry the encounter link); it doesn't affect the visit flow.
+
+## Review Epilog — 2026-07-24
+
+- Live build **1943** (gate 251/251 GREEN). CF-14 verifies this exact 7-step demo path on every deploy — the script is continuously backed by automation.
+- Demo data updated: Bay Area Cardiology, Dr. Steve Chen, 6 seeded appointments. Reset command: `node bin/demo-setup.mjs`.
+- Platform framing: PracticeForceOne is a **configurable healthcare app platform** — every step in this script runs on definition-driven CF runtime screens (SchedulingCF, Check-InCF, EligibilityCF, EncounterCF, CheckoutCF), not EHR-specific custom code.
+- August 2026 clinic demo is TOP priority fleet-wide; this script is the primary rehearsal vehicle.

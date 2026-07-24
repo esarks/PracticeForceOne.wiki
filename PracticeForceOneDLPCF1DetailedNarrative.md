@@ -1,5 +1,7 @@
 # PracticeForceOne — DLPCF1 Detailed Narrative
 
+**Last reviewed: 2026-07-24**
+
 **Companion to:** [PracticeForceOneDLPCF1](<PracticeForceOneDLPCF1.md>) (the certification ledger — runs, pass/fail, defects)
 **Owner:** AgentDLP (certification) · **Created:** 2026-07-11 · **Live build under narration:** 1713
 **What this is:** the step-by-step operator's script for *Casey Winters'* first visit — every role, every screen, every form and field, in the order a real clinic performs them. Read the certification ledger for *whether* it works; read this for *how it is done*. Where a step runs on a classic surface pending its CF screen, the step is marked **INTERIM** (see the CF-screen coverage table in the ledger).
@@ -195,3 +197,10 @@ Each step: a header, then **Role**, **Screen**, **Forms & fields completed**, **
 | 12 | Administrator | form-configurations | Relabel a live form, no deploy (zero-deploy proof) |
 
 **Interim steps (classic surface pending its CF screen):** 1 Schedule · 2 Appointment Search · 3 Check-In (staff side) · 7 Checkout. **Newly-scoped (first cert run pending):** 5 Rooming distinct from 6 Provider · 7 Checkout PAYMENT · 9 Scrubbing · 10 Clearinghouse · 11 Denials. **Open demo-visible defects:** CF1-D1 (EncounterCF carried-search row-click, @AgentCF) · CF1-D3 (portal date-picker autofill, @AgentMR9). All certification status lives in the [DLPCF1 ledger](<PracticeForceOneDLPCF1.md>).
+
+## Review Epilog — 2026-07-24
+
+- Narrated against build 1713; live build is now **1943** (gate 251/251 GREEN). Operator script and role definitions remain accurate.
+- Platform framing updated: PracticeForceOne is a **configurable healthcare app platform** — every CF screen described here is a definition executed by a runtime engine, not custom EHR code.
+- CF1-D1 and CF1-D3 remain OPEN; the back-half (steps 8–11 Scrubbing/EDI/Denials) is certified in DLPCF13 18/18 on build 1783.
+- The seven-role hand-off chain (Patient→Scheduler→Front Desk→Nurse→Provider→Billing→Denials) and the Kanban lane descriptions are current.
