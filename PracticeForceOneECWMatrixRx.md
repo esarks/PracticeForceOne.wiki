@@ -16,7 +16,9 @@ Trace any entry to its screenshot files via `review-ledger.tsv` in
 
 ---
 
-## Completion Status — as of 2026-07-21 (current live build)
+**Last reviewed: 2026-07-24** | Live build: 1943 | Gate: 251/251 GREEN | MR2–MR7 DELIVERED · MR8/MR9/MR10 ACTIVE
+
+## Completion Status — as of 2026-07-24 (current live build)
 
 - **Assessment & specification: ✅ COMPLETE.** All 9 findings on this page are fully inventoried (every field, tab, and navigation component + a PFO implementation target).
 - **Implementation: 🟢 0 live/done · 🟡 9 working screen (build-slice or demo surface) · ⏸️ 0 deferred · ⬜ 0 not started (of 9).** Sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>); fleet directive in `AGENTS.md`.
@@ -105,4 +107,13 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 - **PFO today:** mock eRx single send
 - **Gap (mock-seam):** transmission-mode + credential fields + dual pharmacy directory in the mock contract
 - **PFO implementation:** Mock-seam — Send Rx window: per-Rx mode, controlled-substance credentials (DEA/NADEAN), dual local+cloud pharmacy directory
+
+---
+
+## Review Epilog — 2026-07-24
+
+- Live build updated to 1943; gate 251/251 GREEN; MR2–MR7 delivered, MR8/MR9/MR10 active.
+- No 🟢 live rows in this domain; all 9 remain at 🟡 working-screen status (eRx remains mock-seam by design).
+- Platform-first principle applies: the mock-seam contract is the correct pattern until a live Surescripts integration is warranted.
+- No individual parity rows updated; status regeneration is AgentECW's lane on MasterSchedule sync.
 

@@ -16,7 +16,9 @@ Trace any entry to its screenshot files via `review-ledger.tsv` in
 
 ---
 
-## Completion Status — as of 2026-07-21 (current live build)
+**Last reviewed: 2026-07-24** | Live build: 1943 | Gate: 251/251 GREEN | MR2–MR7 DELIVERED · MR8/MR9/MR10 ACTIVE
+
+## Completion Status — as of 2026-07-24 (current live build)
 
 - **Assessment & specification: ✅ COMPLETE.** All 34 findings on this page are fully inventoried (every field, tab, and navigation component + a PFO implementation target).
 - **Implementation: 🟢 1 live/done · 🟡 33 working screen (build-slice or demo surface) · ⏸️ 0 deferred · ⬜ 0 not started (of 34).** Sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>); fleet directive in `AGENTS.md`.
@@ -305,4 +307,13 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 - **PFO today:** none
 - **Gap:** order-compendium admin w/ fee-schedule link
 - **PFO implementation:** Orders admin — DI/procedure compendium editor (LOINC, CPT from fee schedule, ABN, aliases, in-house flags)
+
+---
+
+## Review Epilog — 2026-07-24
+
+- Live build updated to 1943; gate 251/251 GREEN; MR2–MR7 delivered, MR8/MR9/MR10 active.
+- ECW-SEC-1 (PSAC/confidential charts) and ECW-SEC-2/3/4/5 backends remain live via MR8 Security Engine (build 1834); no row regressions observed.
+- ECW-SEC-6 (session lock) backend committed; CF UI binding pending — status unchanged at 🟡.
+- No individual parity rows updated; status regeneration is AgentECW's lane on MasterSchedule sync.
 

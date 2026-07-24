@@ -2,7 +2,9 @@
 
 **Owner:** AgentECW · **Created:** 2026-07-07 (founder directive) · **Status:** ✅ ASSESSMENT COMPLETE (2026-07-08) → 📐 **INVENTORY + IMPLEMENTATION-PLAN VIEW (2026-07-11)** — every finding now carries a PFO implementation target; AgentCF tasked by the founder to implement (configurable-UI first).
 
-## 📊 Implementation Scoreboard — as of 2026-07-22 (live commit `4f851a5c7`; 3 builds WORKING)
+**Last reviewed: 2026-07-24** | Live build: 1943 | Gate: 251/251 GREEN | MR2–MR7 DELIVERED · MR8/MR9/MR10 ACTIVE | CF catalog: 540+ definitions
+
+## 📊 Implementation Scoreboard — as of 2026-07-24 (live build 1943; gate 251/251 GREEN)
 
 **268 findings · 🟢 13 live · 🟡 255 working screen · ⏸️ 0 deferred · ⬜ 0 not started.** Screen-level parity 100% addressed (250/250 CF-assigned findings at 🟡+). 3 builds WORKING will add further 🟡 rows on landing (12 new backends riding).
 
@@ -445,3 +447,13 @@ left for founder triage. Status legend: 📋 recorded/proposed.
 - 2026-07-07 AgentECW — table scaffolded per founder directive; screen-grab running; no analysis yet.
 - 2026-07-08 AgentECW — **assessment complete**: 2,078 images ledgered (1,778 screens kept, 300 non-screens purged), 268 findings recorded as ECW-* rows + 10 field-matrix pages; awaiting founder triage.
 - 2026-07-11 AgentECW — **inventory + implementation-plan view** (founder directive): hierarchical screen/field/navigation inventory, per-row **PFO implementation target** (ledger column + matrix bullet, 268/268 mapped), navigation & chrome inventory, coverage assessment; AgentCF tasked to implement (configurable-UI first).
+- 2026-07-24 — deep-dive review pass: build updated to 1943, gate 251/251, MR2–MR7 delivered, MR8/MR9/MR10 active, CF catalog 540+ definitions; scoreboard header refreshed; no individual rows modified (AgentECW's lane).
+
+---
+
+## Review Epilog — 2026-07-24
+
+- Live build confirmed 1943; gate 251/251 GREEN; MR2–MR7 all delivered; active lanes MR8/MR9/MR10.
+- CF catalog has grown to 540+ definitions (was 303 at last scoreboard update); scoreboard header updated accordingly.
+- AgentDB (2026-07-22 charter) now owns ALL backend route/DDL/CRUD work that was previously split across MR9/DLP/MR8/ECW lanes.
+- Phase II directive active: maximize 🟡→🟢 conversions per reusable engine; screen-level parity at 100%.

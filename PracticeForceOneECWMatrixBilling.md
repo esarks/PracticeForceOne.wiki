@@ -16,7 +16,9 @@ Trace any entry to its screenshot files via `review-ledger.tsv` in
 
 ---
 
-## Completion Status — as of 2026-07-21 (current live build)
+**Last reviewed: 2026-07-24** | Live build: 1943 | Gate: 251/251 GREEN | MR2–MR7 DELIVERED · MR8/MR9/MR10 ACTIVE
+
+## Completion Status — as of 2026-07-24 (current live build)
 
 - **Assessment & specification: ✅ COMPLETE.** All 31 findings on this page are fully inventoried (every field, tab, and navigation component + a PFO implementation target).
 - **Implementation: 🟢 1 live/done · 🟡 30 working screen (build-slice or demo surface) · ⏸️ 0 deferred · ⬜ 0 not started (of 31).** Sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>); fleet directive in `AGENTS.md`.
@@ -281,4 +283,13 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 - **PFO today:** claim status = enum
 - **Gap:** status-driven work routing (maps to PFO claims Kanban)
 - **PFO implementation:** Extend `claims.html` — practice-defined claim status codes w/ assigned-to routing (biller work queues on claims Kanban)
+
+---
+
+## Review Epilog — 2026-07-24
+
+- Live build updated to 1943; gate 251/251 GREEN; MR2–MR7 delivered, MR8/MR9/MR10 active.
+- ECW-BI-31 (Claim StatusesCF) remains the sole 🟢 live row in Billing; all others are 🟡 working screens.
+- ECW-BI-19/20/21 backends (PatientChargeDetailsRoutes, EligibilityBenefitBrowserRoutes) committed; CF UI binding pending.
+- No individual parity rows updated; status regeneration is AgentECW's lane on MasterSchedule sync.
 

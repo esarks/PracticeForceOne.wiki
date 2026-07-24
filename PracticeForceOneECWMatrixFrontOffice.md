@@ -16,7 +16,9 @@ Trace any entry to its screenshot files via `review-ledger.tsv` in
 
 ---
 
-## Completion Status — as of 2026-07-21 (current live build)
+**Last reviewed: 2026-07-24** | Live build: 1943 | Gate: 251/251 GREEN | MR2–MR7 DELIVERED · MR8/MR9/MR10 ACTIVE
+
+## Completion Status — as of 2026-07-24 (current live build)
 
 - **Assessment & specification: ✅ COMPLETE.** All 22 findings on this page are fully inventoried (every field, tab, and navigation component + a PFO implementation target).
 - **Implementation: 🟢 0 live/done · 🟡 22 working screen (build-slice or demo surface) · ⏸️ 0 deferred · ⬜ 0 not started (of 22).** Sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>); fleet directive in `AGENTS.md`.
@@ -209,4 +211,13 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 - **PFO today:** none of this page exists
 - **Gap:** demographics page-2 parity (esp. statement/collections excludes + leave-message consent)
 - **PFO implementation:** Extend `patients.html` — page-2 (Additional Info): leave-message consents, VFC, deceased, billing-behavior flags, SDOH, student info
+
+---
+
+## Review Epilog — 2026-07-24
+
+- Live build updated to 1943; gate 251/251 GREEN; MR2–MR7 delivered, MR8/MR9/MR10 active.
+- AgentMR9 owns FO parity (17 findings LIVE verified through build 1826); ECW-FO-6/10/13/15 backends proven live.
+- ECW-FO-17 (multi-value race/ethnicity/language) and ECW-FO-22 (Additional Information page-2) marked In Progress from build 393a6a806.
+- No individual parity rows updated; status regeneration is AgentECW's lane on MasterSchedule sync.
 

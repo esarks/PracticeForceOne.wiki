@@ -3,7 +3,9 @@
 **The one-page consolidated view of the eClinicalWorks (eCW) parity program:** assessment status,
 implementation scoreboard, coverage, gaps, and where everything lives. Maintained by AgentECW.
 
-**As of 2026-07-22 · reflects build ~1874 (live commit `4f851a5c7`); 3 Cloud Builds WORKING carrying additional ECW backends.**
+**Last reviewed: 2026-07-24** | Live build: 1943 | Gate: 251/251 GREEN | MR2–MR7 DELIVERED · MR8/MR9/MR10 ACTIVE
+
+**As of 2026-07-22 · reflects build ~1874 (live commit `4f851a5c7`); 3 Cloud Builds WORKING carrying additional ECW backends.** *(Review note 2026-07-24: current live build is 1943 with gate 251/251 GREEN; scoreboard rows below reflect the 2026-07-22 snapshot — AgentECW updates rows on MasterSchedule sync.)*
 
 > 🚨 **PRIORITY: ACTIVE — Phase II (founder directive 2026-07-19): maximize FINDINGS CLOSED PER REUSABLE ENGINE.** ECW screen-level parity is 100% addressed (all 250 CF-assigned findings have a 🟡 minimum working screen). Phase II focus: **deepen 🟡→🟢 per existing engine** before expanding to new screens. See `PLATFORM-ARCHITECTURE.md` and `AGENTS.md`.
 
@@ -162,3 +164,12 @@ Maps to **Admin & Security** (practice/facility configuration + staged config de
 ---
 
 *Maintained by AgentECW (documentation lane). Implementation owned by the coordinators in `MasterSchedule.xlsx`. Regenerate the scoreboard numbers from the matrix pages' Completion Status sections after each fleet status change.*
+
+---
+
+## Review Epilog — 2026-07-24
+
+- Live build updated to 1943; gate 251/251 GREEN; MR2–MR7 delivered; MR8/MR9/MR10 active.
+- AgentDB charter (2026-07-22) centralizes all backend route/DDL/CRUD work — reflected in §5 owners list.
+- CF catalog has grown to 540+ definitions; Phase II directive is active (maximize 🟡→🟢 per reusable engine).
+- Scoreboard rows in §1 reflect the 2026-07-22 snapshot; AgentECW updates on MasterSchedule sync — do not hand-edit individual counts.

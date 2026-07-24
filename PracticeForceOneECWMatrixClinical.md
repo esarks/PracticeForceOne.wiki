@@ -16,7 +16,9 @@ Trace any entry to its screenshot files via `review-ledger.tsv` in
 
 ---
 
-## Completion Status — as of 2026-07-21 (current live build)
+**Last reviewed: 2026-07-24** | Live build: 1943 | Gate: 251/251 GREEN | MR2–MR7 DELIVERED · MR8/MR9/MR10 ACTIVE
+
+## Completion Status — as of 2026-07-24 (current live build)
 
 - **Assessment & specification: ✅ COMPLETE.** All 85 findings on this page are fully inventoried (every field, tab, and navigation component + a PFO implementation target).
 - **Implementation: 🟢 3 live/done · 🟡 82 working screen (build-slice or demo surface) · ⏸️ 0 deferred · ⬜ 0 not started (of 85).** Sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>); fleet directive in `AGENTS.md`.
@@ -713,4 +715,13 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 - **PFO today:** DYNAMIC_FORMS_CONFIGURATION is portal-facing only
 - **Gap:** clinician-authored structured question sets on note items (same sections->questions shape as CF work)
 - **PFO implementation:** CF binding (flagship) — clinician-authored structured question sets on note items (trigger children, grid/wizard, narrative output)
+
+---
+
+## Review Epilog — 2026-07-24
+
+- Live build updated to 1943; gate 251/251 GREEN; MR2–MR7 delivered, MR8/MR9/MR10 active.
+- Three 🟢 live rows confirmed: ECW-CL-3 (EncounterCF progress note), ECW-CL-4 (structured HPI), ECW-CL-12 (ImmunizationsCF).
+- Backends for ECW-CL-21 (SDOH), ECW-CL-66 (VisitSummary), ECW-CL-79 (FamilyHistory), ECW-CL-36–39 (VitalsHistory) committed; CF UI binding in progress.
+- No individual parity rows updated; status regeneration is AgentECW's lane on MasterSchedule sync.
 

@@ -16,7 +16,9 @@ Trace any entry to its screenshot files via `review-ledger.tsv` in
 
 ---
 
-## Completion Status — as of 2026-07-21 (current live build)
+**Last reviewed: 2026-07-24** | Live build: 1943 | Gate: 251/251 GREEN | MR2–MR7 DELIVERED · MR8/MR9/MR10 ACTIVE
+
+## Completion Status — as of 2026-07-24 (current live build)
 
 - **Assessment & specification: ✅ COMPLETE.** All 14 findings on this page are fully inventoried (every field, tab, and navigation component + a PFO implementation target).
 - **Implementation: 🟢 0 live/done · 🟡 14 working screen (build-slice or demo surface) · ⏸️ 0 deferred · ⬜ 0 not started (of 14).** Sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>); fleet directive in `AGENTS.md`.
@@ -145,4 +147,13 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 - **PFO today:** none
 - **Gap:** consult-letter generation from note content
 - **PFO implementation:** Letters/notes — consult report/request generator w/ section picker + auto cover letter (fax mock)
+
+---
+
+## Review Epilog — 2026-07-24
+
+- Live build updated to 1943; gate 251/251 GREEN; MR2–MR7 delivered, MR8/MR9/MR10 active.
+- ECW-DOC-1 (DocumentFoldersRoutes) and ECW-DOC-2 (misfile MOVE-TO-PATIENT) have live backends; CF UI binding pending for remaining actions.
+- No 🟢 live rows in this domain yet; all 14 remain at 🟡 working-screen status.
+- No individual parity rows updated; status regeneration is AgentECW's lane on MasterSchedule sync.
 

@@ -1,7 +1,8 @@
 # PracticeForceOne vs. Cerner Millennium (Oracle Health): Feature-by-Feature Deep Dive
 
 Review date: 2026-07-06 · Last updated: 2026-07-06 (added §13 screen-level deep dive + §14 screen-flow walkthroughs)
-PFO evidence basis: deployed build **1672** (Cloud Run, gate 199/199), code inventory of `jac2024/app/com/claimsprocessing` (150+ router domain modules, UI pages, EDI generators/parsers, FHIR endpoints)
+**Last reviewed: 2026-07-24** | Live build: 1943 | Gate: 251/251 GREEN | MR2–MR7 DELIVERED · MR8/MR9/MR10 ACTIVE
+PFO evidence basis at authoring: deployed build **1672** (Cloud Run, gate 199/199); **current live build: 1943, gate 251/251 GREEN**
 Cerner evidence basis: public knowledge of Cerner Millennium / Oracle Health as of early 2026
 
 Related pages: [PracticeForceOneEpicCernerComparison](<PracticeForceOneEpicCernerComparison.md>) (conversion-focused, treats Cerner as a reference boundary) · [CompetitiveAnalysis](<CompetitiveAnalysis.md>) · [PracticeForceOneCompetitorComparison](<PracticeForceOneCompetitorComparison.md>)
@@ -536,3 +537,12 @@ Across A–E, the PFO pattern is constant: **queues and KPI screens are entry po
 ## 17. Bottom Line
 
 Cerner Millennium is the second-largest hospital EHR on earth, mid-transformation under Oracle — clinically deep, certified, networked, and structurally incapable of serving a five-person practice economically. PracticeForceOne is a one-tenant-old platform with an unusually complete ambulatory RCM engine, a genuinely novel workflow operating model, strong application security, and a short, explicit list of gaps (connectivity, eRx, certification, resilience) that are all in its own lane rather than in Millennium's. The comparison's practical output is not a winner — it's a boundary map: everything inside the ambulatory encounter-to-cash pipeline is PFO's ground to take; everything departmental, inpatient, or population-scale is Millennium's ground to keep.
+
+---
+
+## Review Epilog — 2026-07-24
+
+- This deep-dive was authored 2026-07-06 against build 1672; current live build is 1943 (gate 251/251 GREEN).
+- MR status update: MR2–MR7 all delivered; MR8/MR9/MR10 active. References to "MR7 active" in the body reflect the authoring-time state.
+- The boundary-map strategic verdict remains accurate: PFO targets the ambulatory encounter-to-cash pipeline; Cerner/Oracle Health targets hospitals and health systems.
+- Cerner parity screen review is COMPLETE (PracticeForceOneCernerTable.md: 1,116 screens, 184 CER-* rows) — the row-level details complement the narrative in this doc.

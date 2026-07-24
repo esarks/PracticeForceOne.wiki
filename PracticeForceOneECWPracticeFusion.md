@@ -9,6 +9,7 @@
 
 Review date: 2026-06-05
 Last updated: 2026-06-05 (content) · banner 2026-07-11
+**Last reviewed: 2026-07-24** | Live build: 1943 | Gate: 251/251 GREEN | MR2–MR7 DELIVERED · MR8/MR9/MR10 ACTIVE
 
 ## Purpose
 
@@ -188,4 +189,11 @@ Reviewed 2026-06-23 as part of a full PracticeForceOne wiki truth-pass. Status: 
 - Classified as marketing/competitor-positioning narrative (largely evergreen); the doc makes no infra/platform claims that conflict with current truth (Cloud Run + Cloud SQL + Secret Manager, us-central1), and it honestly frames PracticeForceOne as an emerging, not-yet-mature platform.
 - Corrected one stale release reference: the Labs-and-imaging feature row said "Current MR2 focuses on..." -- MR2 is historical (MR6 delivered 2026-06-22, MR7 is the active backlog), so changed it to "Current scope focuses on..." to avoid implying MR2 is the live release.
 - Left the dated 2026-06-05 "Public vendor references reviewed" / internal-scope note (incl. its MR/MR2 mention) intact as a point-in-time review snapshot, and left the 2026-06-05 Review/Last-updated header fields unchanged since the competitive prose itself was not re-verified against current vendor pages.
+
+## Review Epilog — 2026-07-24
+
+- Live build 1943; gate 251/251 GREEN; MR2–MR7 delivered; MR8/MR9/MR10 active.
+- This page is the Practice Fusion positioning axis (2026-06-05); superseded for screen-level eCW detail by PracticeForceOneECWTable.
+- Strategic narrative (workflow ownership + AI-native RCM + unified Kanban) remains directionally accurate; PFO has grown substantially since the 2026-06-05 snapshot.
+- No content re-verified against current Practice Fusion or eCW public pages in this pass.
 

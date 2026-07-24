@@ -2,6 +2,8 @@
 
 **Owner:** AgentEpic · **Created:** 2026-07-08 (founder directive: follow the AgentECW/AgentCerner path for Epic) · **Status:** 🔨 ANALYSIS IN PROGRESS — 711 screens collected in `Downloads\Epic` (677 desktop + 34 mobile); 13/711 reviewed (chsbuffalo inpatient-provider folder complete) → 9 EPI-* rows; `Downloads\Epic\review-ledger.tsv` + `epic-gap-notes.md` are the rerun-safe working files and rows land here at folder-completion milestones.
 
+**Last reviewed: 2026-07-24** | Epic review: IN PROGRESS — 13/711 screens reviewed as of 2026-07-24 (chsbuffalo folder complete, 10 folders pending). Live build: 1943 | Gate: 251/251 GREEN | MR2–MR7 DELIVERED · MR8/MR9/MR10 ACTIVE
+
 ## Charter
 
 Benchmark PracticeForceOne against Epic — desktop **Hyperspace/Hyperdrive** with
@@ -119,3 +121,12 @@ Grep `epic-gap-notes.md` for dups before appending
 `- [domain] Epic: … | PFO: … | GAP/ENH: …` → at folder completion, convert notes
 to EPI-* rows here. COUNT CHECK: verify row totals with `grep -c '^| EPI-'`, not
 header arithmetic (Cerner-lane trap).
+
+---
+
+## Review Epilog — 2026-07-24
+
+- Epic review is IN PROGRESS: 13/711 screens reviewed as of 2026-07-24 (chsbuffalo folder complete; 10 folders pending).
+- 9 EPI-* rows live in the table; the largest pending folders are packard-registration-handbook (210 screens) and mychart-patient-guides (173 screens).
+- Live build 1943; gate 251/251 GREEN; MR2–MR7 delivered; MR8/MR9/MR10 active.
+- No rows modified in this pass; AgentEpic adds rows at folder-completion milestones per the method above.

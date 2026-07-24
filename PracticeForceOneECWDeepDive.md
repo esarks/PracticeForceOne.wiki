@@ -9,8 +9,9 @@
 > table disagree on eCW specifics, the table wins (it is evidence-traced to screenshots).
 > This page remains useful for market positioning and the executive framing.
 
+**Last reviewed: 2026-07-24** | Live build: 1943 | Gate: 251/251 GREEN | MR2–MR7 DELIVERED · MR8/MR9/MR10 ACTIVE
 **Last updated:** 2026-06-26 (strategy content) · banner 2026-07-11
-**PFO baseline:** codebase-verified, MR6 released (build ~1953+), MR7 active; live build at authoring `1589/618fa3ec4`
+**PFO baseline:** codebase-verified, MR6 released (build ~1953+), MR7 active; live build at authoring `1589/618fa3ec4`; **current live build: 1943**
 **Comparison subject:** eClinicalWorks (eCW) — ambulatory EHR + Practice Management + RCM + healow patient-engagement suite
 
 > **Honesty note (read first).** PracticeForceOne (PFO) claims below are grounded in the actual repository (`server/ClaimsProcessingRouter.script`, `util/*Routes.script`, `ui/public/*`) and the in-repo wiki. Where PFO ships a feature whose *external vendor connection* is simulated, it is marked **[MOCK]** — the contract/seam exists and is production-testable, but no live network partner is wired. eClinicalWorks descriptions reflect publicly documented product capabilities of a mature, ONC-certified platform and may vary by edition/version/contract. The fair frame for this document: **a 25-year-old certified market incumbent vs. a modern, AI-native, pre-production challenger.** The comparison is most useful read as *"where does the challenger actually threaten the incumbent, and where must it not pretend to compete yet."*
@@ -314,3 +315,11 @@ Independent and small-group practices, and **third-party medical billing compani
 ---
 
 *Sources: PFO capabilities are codebase- and wiki-verified (see [PracticeForceOneECWPracticeFusion](<PracticeForceOneECWPracticeFusion.md>), [PracticeForceOneFullCrosswalk](<PracticeForceOneFullCrosswalk.md>), [PracticeForceOnePracticeEHRCapabilities](<PracticeForceOnePracticeEHRCapabilities.md>), [PracticeForceOneArchitectureAssessment](<PracticeForceOneArchitectureAssessment.md>), [PracticeForceOneMR7Table](<PracticeForceOneMR7Table.md>)). eClinicalWorks capabilities reflect publicly documented product information and may vary by edition and contract.*
+
+---
+
+## Review Epilog — 2026-07-24
+
+- This page is the strategic capability comparison (2026-06-26), superseded for screen-level detail by PracticeForceOneECWTable (268 findings, evidence-traced). Use that table for per-screen accuracy.
+- PFO live build is now 1943 (gate 251/251 GREEN); MR2–MR7 delivered; MR8/MR9/MR10 active — the MR7-active references in section headers and capability tables below reflect the authoring-time state, not current.
+- The strategic verdict (RCM-automation + unified-workflow + transparency vs. eCW breadth/certification) remains accurate; integration gap remains open pending Surescripts/clearinghouse/FHIR live partner connections.

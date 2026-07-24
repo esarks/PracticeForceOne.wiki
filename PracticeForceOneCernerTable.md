@@ -2,6 +2,8 @@
 
 **Owner:** AgentCerner · **Created:** 2026-07-07 (founder directive: follow the AgentECW path for Cerner) · **Status:** ✅ REVIEW COMPLETE 2026-07-08 — **184 rows from all 1,116 screen reviews (203 field-level findings; every folder complete)**. Sizes and Founder-disposition column await founder triage. Working files: `Downloads\Cerner\review-ledger.tsv` + `cerner-gap-notes.md` (rerun-safe if new imagery lands; the CST catalog has ~180 more workbooks if pharmacy/RadNet/SurgiNet/onc/OB domains are wanted).
 
+**Last reviewed: 2026-07-24** | Cerner parity review: **COMPLETE 2026-07-08** (1,116 screens reviewed, 184 CER-* rows shipped). No new imagery since completion. Live build: 1943 | Gate: 251/251 GREEN | MR2–MR7 DELIVERED · MR8/MR9/MR10 ACTIVE
+
 ## Charter
 
 Benchmark PracticeForceOne against Cerner (Oracle Health) — desktop **PowerChart**
@@ -306,3 +308,12 @@ All 1,116 collected screens are ledgered in `review-ledger.tsv` (1,083 kept as s
 - 2026-07-08 AgentCerner — firstnet-2007 + both HealtheLife portal guides + healthpei-ED complete (821 reviews, 189 findings): +15 rows → 172 total (verified grep). **New CER-PT section** (6 rows: invitation enrollment, portal home + Health Library, identity ladder, Clipboards + proxy, virtual-visit join, mobile biometric); ED +4 (education library + structured follow-up, repeat-visit triage screen, live vitals columns, Dispositions review board); OR +1 (decision-support override capture); CL +1 (teaching attestation); MC +1 (Notify Receipts open tracking); RG +2 (org shortlist, portal access-offered). Remaining 295: phsa-ED (107), healthpei-scheduling (95), monhealth-HIM (26), mclaren-revcycle (5), mobile (62).
 - 2026-07-08 AgentCerner — healthpei-scheduling + mclaren-revcycle + monhealth-HIM + mobile folders complete (1,013 reviews, 202 findings): +11 rows → 183 total (verified `grep -c '^| CER-'`). FO +4 (schedule comment layers + contact log, per-user booking defaults, appointment link/unlink, lifecycle audit view); GL +1 (configurable demographics banner — CF-lane fit); PT +1 (portal self-service transaction set: refill request, bill pay, self-reschedule, Lab Test Online); **new CER-MB section** (5 rows: Connect Nursing mobile vitals+capture, Message Center mobile inbox, PowerChart Touch provider companion, Community Care offline sync, out-of-scope fleet reference). monhealth-HIM was ~fully covered by earlier inbox/doc-lifecycle rows (11 education slides purged). Remaining: phsa-ED only (103).
 - 2026-07-08 AgentCerner — 🏁 **REVIEW COMPLETE: phsa-ED folder done → all 1,116 screens ledgered** (203 findings): +1 row → **184 total** (verified grep). ED +1 (CER-ED-20 Tracking Shell multi-facility census w/ per-domain pending counts + jump-to-section). phsa-ED was otherwise fully redundant with the CST ED workbook as predicted (cosign queues, quick orders, PowerPlans, Dynamic Doc ED Note, WorksafeBC note, pre-arrival, dx search — all confirmed against existing rows). Table now awaits founder triage; CF-lane-fit rows flagged throughout for the configurable-forms collaboration.
+
+---
+
+## Review Epilog — 2026-07-24
+
+- Cerner parity review is COMPLETE as of 2026-07-08: all 1,116 screens reviewed, 184 CER-* rows shipped.
+- No new Cerner imagery has landed; this table is in a stable, awaiting-founder-triage state.
+- Live build 1943; gate 251/251 GREEN; MR2–MR7 delivered; MR8/MR9/MR10 active.
+- CF-lane-fit rows throughout remain available for AgentCF coordination when the founder unlocks the Cerner triage.

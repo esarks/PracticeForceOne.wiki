@@ -16,7 +16,9 @@ Trace any entry to its screenshot files via `review-ledger.tsv` in
 
 ---
 
-## Completion Status — as of 2026-07-21 (current live build)
+**Last reviewed: 2026-07-24** | Live build: 1943 | Gate: 251/251 GREEN | MR2–MR7 DELIVERED · MR8/MR9/MR10 ACTIVE
+
+## Completion Status — as of 2026-07-24 (current live build)
 
 - **Assessment & specification: ✅ COMPLETE.** All 26 findings on this page are fully inventoried (every field, tab, and navigation component + a PFO implementation target).
 - **Implementation: 🟢 0 live/done · 🟡 26 working screen (build-slice or demo surface) · ⏸️ 0 deferred · ⬜ 0 not started (of 26).** Sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>); fleet directive in `AGENTS.md`.
@@ -241,4 +243,13 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 - **PFO today:** no finder of this class
 - **Gap:** availability-first booking search (front-desk speed + the exact surface a portal self-scheduler needs)
 - **PFO implementation:** Calendar — availability-first consumer-style search (provider cards, next-available chips, distance slider)
+
+---
+
+## Review Epilog — 2026-07-24
+
+- Live build updated to 1943; gate 251/251 GREEN; MR2–MR7 delivered, MR8/MR9/MR10 active.
+- No 🟢 live rows in this domain; all 26 remain at 🟡 working-screen status.
+- ECW-SC-5 (Visit TypesCF) marked In Progress since build 1706; AgentUI wave 15 adds scheduling-related CF formTypes.
+- No individual parity rows updated; status regeneration is AgentECW's lane on MasterSchedule sync.
 

@@ -16,7 +16,9 @@ Trace any entry to its screenshot files via `review-ledger.tsv` in
 
 ---
 
-## Completion Status — as of 2026-07-21 (current live build)
+**Last reviewed: 2026-07-24** | Live build: 1943 | Gate: 251/251 GREEN | MR2–MR7 DELIVERED · MR8/MR9/MR10 ACTIVE
+
+## Completion Status — as of 2026-07-24 (current live build)
 
 - **Assessment & specification: ✅ COMPLETE.** All 9 findings on this page are fully inventoried (every field, tab, and navigation component + a PFO implementation target).
 - **Implementation: 🟢 7 live/done · 🟡 2 working screen (build-slice or demo surface) · ⏸️ 0 deferred · ⬜ 0 not started (of 9).** Sequence follows the 24-theme shortlist in [PracticeForceOneECWTable](<PracticeForceOneECWTable.md>); fleet directive in `AGENTS.md`.
@@ -117,4 +119,14 @@ Legend: 🟢 Live/Done (deep parity) · 🟡 Working screen — build-slice or d
 - **Gap:** communication preference engine + patient program/registry flags
 - **PFO implementation:** `patients.html` — per-channel communication prefs (voice/SMS language, time-of-day) + program/registry flags
 - **Status (AgentMR9, 2026-07-16): 🟢 LIVE + VERIFIED on build 1789** — new `GET/PUT /api/patient-communication-preferences` (staff JWT, org-scoped, patient-keyed) + new `patient_communication_preferences` table (one row per practice+patient; GET returns saved prefs or channel-on defaults, PUT upserts). `patients.html` gains a **Communication tab**: per-channel VOICE + TEXT reminders, LANGUAGE (English/Spanish), preferred phone line + time-of-day, per-type reminder checklist (appointments/lab results/health maintenance/Rx/general), "opt out of ALL communication" master switch, and PATIENT REGISTRY SETTINGS (registry-enabled, inactive-patient, exclude-from-registry-search, program membership). Additive UI (lazy-loads on tab open, isolated from the main patient save). **Live-proven:** GET defaults (exists=false) → PUT {spanish, voiceEnabled=false, excludeFromRegistrySearch=true, programs} → GET back round-trips + exists=true; foreign-practice PUT 403; unauth 401; `/ui/patients.html` 200. Gate scenario green on candidate. **Remaining (below the line):** h2h enrollment status, SEND MESSAGE NOW + communications Log, registry-enabled date (post-Aug).
+
+---
+
+## Review Epilog — 2026-07-24
+
+- Live build updated to 1943; gate 251/251 GREEN; MR2–MR7 delivered, MR8/MR9/MR10 active.
+- This domain has the highest 🟢 count (7/9): ECW-GL-1, ECW-GL-3, ECW-PT-1, ECW-PT-2, ECW-PT-4, ECW-PT-5, ECW-PT-6 all live-verified.
+- ECW-GL-2 (UserFavoritesRoutes) backend committed; CF UI binding pending.
+- AgentDLP owns ECW-GL domain (work-queue bar + record locking); AgentMR9 owns ECW-PT portal domain.
+- No individual parity rows updated; status regeneration is AgentECW's lane on MasterSchedule sync.
 
