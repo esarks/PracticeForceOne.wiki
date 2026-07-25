@@ -1,4 +1,4 @@
-# CF Tracking — Field-Level Detail (part 14 of 40)
+# CF Tracking — Field-Level Detail (part 14 of 41)
 
 Companion to [PracticeForceOneCFTracking](PracticeForceOneCFTracking). Domains in this part: **Clinical**, **Admin**.
 
@@ -119,6 +119,27 @@ Screen: 1 page(s) · 4 section(s) · 19 field(s) · UI LIVE · DB BUILT · table
 | Women's Health Annual Exam | Menopause / Hormonal Concerns | `menopauseSymptoms` | Menopause / Hormonal Symptoms | `textarea` |  |  |  |
 | Women's Health Annual Exam | Menopause / Hormonal Concerns | `hrtDiscussed` | HRT / hormonal therapy discussed today | `checkbox` |  |  |  |
 | Women's Health Annual Exam | Menopause / Hormonal Concerns | `hrtPlan` | HRT / Management Plan | `textarea` |  |  |  |
+
+### Workflow Board — `workflow_board_cf`
+
+Screen: 1 page(s) · 2 section(s) · 14 field(s) · UI LIVE · DB BUILT · tables `APPOINTMENTS`, `CHARGE_REVIEW_QUEUE`, `CLAIMS`, `CLINICAL_TASKS`, `DENIALS`, `ENCOUNTERS`, `PORTAL_PATIENT_ESTABLISHMENT_REQUESTS`, `PORTAL_USERS`, `PRACTICES`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Work Item | Work Item | `entityType` | Entity Type | `select` |  |  |  |
+| Work Item | Work Item | `lane` | Lane | `text` |  |  |  |
+| Work Item | Work Item | `subLane` | Sub-Lane | `text` |  |  |  |
+| Work Item | Work Item | `patientName` | Patient | `text` |  |  |  |
+| Work Item | Work Item | `status` | Status | `text` |  |  |  |
+| Work Item | Work Item | `priority` | Priority | `select` |  |  |  |
+| Work Item | Work Item | `reason` | Reason for Lane | `text` |  |  |  |
+| Work Item | References | `claimNumber` | Claim Number | `text` |  |  |  |
+| Work Item | References | `claimId` | Claim ID | `text` |  |  |  |
+| Work Item | References | `balance` | Balance | `number` |  |  |  |
+| Work Item | References | `daysInAr` | Days in A/R | `number` |  |  |  |
+| Work Item | References | `appointmentDate` | Appointment Date | `date` |  |  |  |
+| Work Item | References | `encounterId` | Encounter ID | `text` |  |  |  |
+| Work Item | References | `createdAt` | Created At | `date` |  |  |  |
 
 ## Admin
 
@@ -278,6 +299,12 @@ Screen: 0 page(s) · 0 section(s) · 0 field(s) · UI STUB · DB BUILT · tables
 
 _No fields declared (nav stub)._
 
+### Audit Log — `audit_log_cf`
+
+Screen: 0 page(s) · 0 section(s) · 0 field(s) · UI STUB · DB BUILT
+
+_No fields declared (nav stub)._
+
 ### Audit Log — `audit_cf`
 
 Screen: 1 page(s) · 1 section(s) · 14 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`
@@ -298,12 +325,6 @@ Screen: 1 page(s) · 1 section(s) · 14 field(s) · UI LIVE · DB BUILT · table
 | Audit Entry | Audit Information | `accessedPhi` | PHI Access | `text` |  | accessedPhi |  |
 | Audit Entry | Audit Information | `errorMessage` | Error | `text` |  | errorMessage |  |
 | Audit Entry | Audit Information | `notes` | Notes | `textarea` |  | notes |  |
-
-### Audit Log — `audit_log_cf`
-
-Screen: 0 page(s) · 0 section(s) · 0 field(s) · UI STUB · DB BUILT
-
-_No fields declared (nav stub)._
 
 ### Autopilot Executions — `autopilot_executions_cf`
 
@@ -944,20 +965,3 @@ Screen: 4 page(s) · 4 section(s) · 22 field(s) · UI LIVE · DB BUILT · table
 | Letter Draft → Assign → Finalize (ECW-LT-3) | Letter Workflow (ECW-LT-3) | `auditNote` | Audit / Revision Note | `textarea` |  |  |  |
 | Merge Field Mapping & PDF Forms (ECW-AD-16) | Merge Field Definitions (ECW-AD-16) | `mergeFieldRegistry` | Merge Field Registry | `textarea` |  |  |  |
 | Merge Field Mapping & PDF Forms (ECW-AD-16) | Merge Field Definitions (ECW-AD-16) | `pdfFormMapping` | PDF Form Field Mapping | `textarea` |  |  |  |
-
-### Letter Templates — `letter_templates_cf`
-
-Screen: 1 page(s) · 1 section(s) · 10 field(s) · UI LIVE · DB BUILT · tables `PRACTICES`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Template | Template Information | `templateName` | Name | `text` |  | templateName |  |
-| Template | Template Information | `templateType` | Type | `text` |  | templateType |  |
-| Template | Template Information | `subject` | Subject | `text` |  | subject |  |
-| Template | Template Information | `status` | Status | `text` |  | status |  |
-| Template | Template Information | `isActive` | Active | `text` |  | isActive |  |
-| Template | Template Information | `version` | Version | `text` |  | version |  |
-| Template | Template Information | `mergeFields` | Merge Fields | `text` |  | mergeFields |  |
-| Template | Template Information | `assignedToUserId` | Assigned To | `text` |  | assignedToUserId |  |
-| Template | Template Information | `finalizedAt` | Finalized At | `text` |  | finalizedAt |  |
-| Template | Template Information | `bodyTemplate` | Body | `textarea` |  | bodyTemplate |  |

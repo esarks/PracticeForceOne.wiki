@@ -1,4 +1,4 @@
-# CF Tracking — Field-Level Detail (part 3 of 40)
+# CF Tracking — Field-Level Detail (part 3 of 41)
 
 Companion to [PracticeForceOneCFTracking](PracticeForceOneCFTracking). Domains in this part: **Clinical**.
 
@@ -37,24 +37,6 @@ Screen: 1 page(s) · 4 section(s) · 24 field(s) · UI LIVE · DB BUILT · table
 | Chronic Pain Assessment | Treatment Plan | `currentTreatments` | Current Pain Treatments | `textarea` | Y |  |  |
 | Chronic Pain Assessment | Treatment Plan | `planChanges` | Plan Changes Today | `textarea` | Y |  |  |
 
-### Clinical Notes — `clinical_notes_ext_cf`
-
-Screen: 3 page(s) · 4 section(s) · 11 field(s) · UI LIVE · DB BUILT · tables `PRACTICES`, `PROVIDERS`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Subjective | Chief Complaint & HPI | `chiefComplaint` | Chief complaint | `text` |  |  |  |
-| Subjective | Chief Complaint & HPI | `hpi` | History of present illness (HPI) | `textarea` |  |  |  |
-| Subjective | Chief Complaint & HPI | `reviewOfSystems` | Review of systems (ROS) | `textarea` |  |  |  |
-| Objective / Assessment | Objective | `physicalExam` | Physical examination | `textarea` |  |  |  |
-| Objective / Assessment | Assessment & Plan | `assessment` | Assessment | `textarea` |  |  |  |
-| Objective / Assessment | Assessment & Plan | `plan` | Plan | `textarea` |  |  |  |
-| Objective / Assessment | Assessment & Plan | `followUpInstructions` | Follow-up instructions | `textarea` |  |  |  |
-| Co-Sign & Metadata | Note Metadata | `noteType` | Note type | `select` |  |  |  |
-| Co-Sign & Metadata | Note Metadata | `status` | Status | `text` |  |  |  |
-| Co-Sign & Metadata | Note Metadata | `supervisingProvider` | Supervising provider | `typeahead` |  |  |  |
-| Co-Sign & Metadata | Note Metadata | `cosignedAt` | Co-signed at | `text` |  |  |  |
-
 ### Clinical Notes — `clinical_notes_cf`
 
 Screen: 1 page(s) · 3 section(s) · 16 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS`
@@ -77,6 +59,24 @@ Screen: 1 page(s) · 3 section(s) · 16 field(s) · UI LIVE · DB BUILT · table
 | Clinical Note | Co-Sign Details | `cosign_notes` | Co-Sign Notes | `textarea` |  |  |  |
 | Clinical Note | Co-Sign Details | `rejection_reason` | Rejection Reason | `textarea` |  |  |  |
 | Clinical Note | Co-Sign Details | `finalized_at` | Finalized At | `date` |  |  |  |
+
+### Clinical Notes — `clinical_notes_ext_cf`
+
+Screen: 3 page(s) · 4 section(s) · 11 field(s) · UI LIVE · DB BUILT · tables `PRACTICES`, `PROVIDERS`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Subjective | Chief Complaint & HPI | `chiefComplaint` | Chief complaint | `text` |  |  |  |
+| Subjective | Chief Complaint & HPI | `hpi` | History of present illness (HPI) | `textarea` |  |  |  |
+| Subjective | Chief Complaint & HPI | `reviewOfSystems` | Review of systems (ROS) | `textarea` |  |  |  |
+| Objective / Assessment | Objective | `physicalExam` | Physical examination | `textarea` |  |  |  |
+| Objective / Assessment | Assessment & Plan | `assessment` | Assessment | `textarea` |  |  |  |
+| Objective / Assessment | Assessment & Plan | `plan` | Plan | `textarea` |  |  |  |
+| Objective / Assessment | Assessment & Plan | `followUpInstructions` | Follow-up instructions | `textarea` |  |  |  |
+| Co-Sign & Metadata | Note Metadata | `noteType` | Note type | `select` |  |  |  |
+| Co-Sign & Metadata | Note Metadata | `status` | Status | `text` |  |  |  |
+| Co-Sign & Metadata | Note Metadata | `supervisingProvider` | Supervising provider | `typeahead` |  |  |  |
+| Co-Sign & Metadata | Note Metadata | `cosignedAt` | Co-signed at | `text` |  |  |  |
 
 ### Clinical Tasks — `clinical_tasks_cf`
 

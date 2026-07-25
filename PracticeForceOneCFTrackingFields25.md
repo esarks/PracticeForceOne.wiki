@@ -1,436 +1,493 @@
-# CF Tracking — Field-Level Detail (part 25 of 40)
+# CF Tracking — Field-Level Detail (part 25 of 41)
 
-Companion to [PracticeForceOneCFTracking](PracticeForceOneCFTracking). Domains in this part: **Psychiatry**, **Pulmonology**, **Nephrology**.
+Companion to [PracticeForceOneCFTracking](PracticeForceOneCFTracking). Domains in this part: **Pediatrics**, **Pulmonology**, **Psychiatry**.
 
 Every field of every published CF definition in these domains, exactly as the runtime renders it (read live from `/api/form-configurations`). `bind` is the write target when the definition overrides the field id.
 
-## Psychiatry
+## Pediatrics
 
-### Bipolar Management — `psychiatry_bipolar_cf`
+### Newborn Nursery Assessment — `neonatology_newborn_assessment_cf`
 
-Screen: 1 page(s) · 3 section(s) · 12 field(s) · UI LIVE · DB UNBOUND
+Screen: 1 page(s) · 5 section(s) · 34 field(s) · UI LIVE · DB UNBOUND
 
 | Page | Section | Field id | Label | Type | Req | Bind | Opts |
 |---|---|---|---|---|---|---|---|
-| Bipolar Disorder Management | Current Mood Episode | `current_episode_type` | Current Episode | `select` |  |  |  |
-| Bipolar Disorder Management | Current Mood Episode | `phq9_if_depressed` | PHQ-9 Score (if depressed — note antidepressant risk for switch to mania) | `number` |  |  |  |
-| Bipolar Disorder Management | Current Mood Episode | `young_mania_rating` | Young Mania Rating Scale (YMRS — if manic; 0-60; >20 = moderate) | `number` |  |  |  |
-| Bipolar Disorder Management | Current Mood Episode | `sleep_hours` | Sleep Hours (manic: decreased need without fatigue; depressed: hypersomnia) | `number` |  |  |  |
-| Bipolar Disorder Management | Mood Stabilizer Management | `lithium_level` | Lithium Level (mEq/L — maintenance 0.6-0.8; acute 0.8-1.2; toxicity >1.5) | `number` |  |  |  |
-| Bipolar Disorder Management | Mood Stabilizer Management | `valproate_level` | Valproate Level (mcg/mL — target 50-125) | `number` |  |  |  |
-| Bipolar Disorder Management | Mood Stabilizer Management | `current_regimen` | Current Mood Stabilizer / Antipsychotic Regimen | `textarea` |  |  |  |
-| Bipolar Disorder Management | Mood Stabilizer Management | `metabolic_monitoring` | Metabolic monitoring completed (weight, BMI, fasting glucose, lipids — atypical antipsychotics) | `checkbox` |  |  |  |
-| Bipolar Disorder Management | Mood Stabilizer Management | `lithium_monitoring` | Lithium safety labs ordered (BMP, TFTs, CBC — baseline and periodic) | `checkbox` |  |  |  |
-| Bipolar Disorder Management | Plan | `medication_change` | Medication Adjustments (with rationale) | `textarea` |  |  |  |
-| Bipolar Disorder Management | Plan | `psychotherapy` | Psychotherapy | `select` |  |  |  |
-| Bipolar Disorder Management | Plan | `notes` | Assessment and Plan | `textarea` |  |  |  |
+| Newborn Nursery Assessment | Birth Information | `nb_dob` | Date of Birth | `date` |  |  |  |
+| Newborn Nursery Assessment | Birth Information | `nb_gestational_age` | Gestational Age at Delivery (weeks and days) | `text` |  |  |  |
+| Newborn Nursery Assessment | Birth Information | `nb_birth_weight` | Birth Weight (grams) | `text` |  |  |  |
+| Newborn Nursery Assessment | Birth Information | `nb_birth_length` | Birth Length (cm) | `text` |  |  |  |
+| Newborn Nursery Assessment | Birth Information | `nb_hc` | Head Circumference at Birth (cm) | `text` |  |  |  |
+| Newborn Nursery Assessment | Birth Information | `nb_delivery_type` | Delivery Type | `select` |  |  |  |
+| Newborn Nursery Assessment | Birth Information | `nb_apgar_1min` | APGAR Score at 1 Minute (0-10) | `number` |  |  |  |
+| Newborn Nursery Assessment | Birth Information | `nb_apgar_5min` | APGAR Score at 5 Minutes (0-10) | `number` |  |  |  |
+| Newborn Nursery Assessment | Birth Information | `nb_apgar_10min` | APGAR Score at 10 Minutes (if 5-min below 7) | `text` |  |  |  |
+| Newborn Nursery Assessment | Birth Information | `nb_resuscitation` | Delivery Room Resuscitation | `select` |  |  |  |
+| Newborn Nursery Assessment | Maternal History and Risk Factors | `nb_maternal_gbs` | Maternal GBS Status | `select` |  |  |  |
+| Newborn Nursery Assessment | Maternal History and Risk Factors | `nb_maternal_infections` | Maternal Infections or Exposures | `select` |  |  |  |
+| Newborn Nursery Assessment | Maternal History and Risk Factors | `nb_maternal_meds` | Maternal Medications Affecting Newborn | `select` |  |  |  |
+| Newborn Nursery Assessment | Maternal History and Risk Factors | `nb_maternal_dm` | Maternal Diabetes | `select` |  |  |  |
+| Newborn Nursery Assessment | Newborn Physical Examination | `nb_vitals` | Vital Signs | `select` |  |  |  |
+| Newborn Nursery Assessment | Newborn Physical Examination | `nb_general` | General Appearance | `select` |  |  |  |
+| Newborn Nursery Assessment | Newborn Physical Examination | `nb_heent` | HEENT | `select` |  |  |  |
+| Newborn Nursery Assessment | Newborn Physical Examination | `nb_cardiac` | Cardiovascular | `select` |  |  |  |
+| Newborn Nursery Assessment | Newborn Physical Examination | `nb_abdomen` | Abdomen | `select` |  |  |  |
+| Newborn Nursery Assessment | Newborn Physical Examination | `nb_hips` | Hip Examination (DDH Screen) | `select` |  |  |  |
+| Newborn Nursery Assessment | Newborn Physical Examination | `nb_genitalia` | Genitalia | `select` |  |  |  |
+| Newborn Nursery Assessment | Newborn Physical Examination | `nb_neuro` | Neurological | `select` |  |  |  |
+| Newborn Nursery Assessment | Feeding and Jaundice | `nb_feeding_method` | Feeding Method | `select` |  |  |  |
+| Newborn Nursery Assessment | Feeding and Jaundice | `nb_feeding_assessment` | Feeding Assessment | `select` |  |  |  |
+| Newborn Nursery Assessment | Feeding and Jaundice | `nb_bilirubin` | Total Serum or Transcutaneous Bilirubin (mg/dL) and Age in Hours | `text` |  |  |  |
+| Newborn Nursery Assessment | Feeding and Jaundice | `nb_jaundice_risk` | Jaundice Risk and Management | `select` |  |  |  |
+| Newborn Nursery Assessment | Feeding and Jaundice | `nb_weight_change_pct` | Percent Weight Change from Birth Weight (%) | `text` |  |  |  |
+| Newborn Nursery Assessment | Newborn Screening and Immunizations | `nb_metabolic_screen` | Newborn Metabolic Screen (NBS) | `select` |  |  |  |
+| Newborn Nursery Assessment | Newborn Screening and Immunizations | `nb_hearing_screen` | Newborn Hearing Screen | `select` |  |  |  |
+| Newborn Nursery Assessment | Newborn Screening and Immunizations | `nb_critical_chd_screen` | Critical CHD Pulse Oximetry Screen (at 24h or before discharge) | `select` |  |  |  |
+| Newborn Nursery Assessment | Newborn Screening and Immunizations | `nb_hbv_vaccine` | Hepatitis B Vaccine | `select` |  |  |  |
+| Newborn Nursery Assessment | Newborn Screening and Immunizations | `nb_discharge_plan` | Discharge Readiness | `select` |  |  |  |
+| Newborn Nursery Assessment | Newborn Screening and Immunizations | `nb_followup` | Pediatrician Follow-Up Appointment | `select` |  |  |  |
+| Newborn Nursery Assessment | Newborn Screening and Immunizations | `nb_notes` | Newborn Assessment Notes and Parent Education | `textarea` |  |  |  |
 
-### Borderline PD — `psychiatry_borderline_pd_cf`
+### Otitis Media — `pediatrics_otitis_media_cf`
 
 Screen: 1 page(s) · 1 section(s) · 2 field(s) · UI LIVE · DB UNBOUND
 
 | Page | Section | Field id | Label | Type | Req | Bind | Opts |
 |---|---|---|---|---|---|---|---|
-| Borderline Personality Disorder BPD — Diagnosis, DBT, and Crisis Management | DSM-5 Criteria and Clinical Presentation | `bpd_f1` | BPD Evaluation: EPIDEMIOLOGY (1.6-5.9 pct GENERAL POPULATION; 10 pct OUTPATIENT PSYCHIATRIC; 20 pct INPATIENT PSYCHIATRIC; 75 pct DIAGNOSED FEMALE HISTORICALLY; MORE EQUAL GENDER IN GENERAL POPULATION; ONSET ADOLESCENCE EARLY ADULTHOOD; HIGH COMORBIDITY DEPRESSION PTSD SUBSTANCE USE EATING DISORDERS; ETIOLOGY BIOSOCIAL THEORY (BIOLOGICAL EMOTIONAL SENSITIVITY SLOW RETURN BASELINE; INVALIDATING ENVIRONMENT EMOTIONS DISMISSED MINIMIZED PUNISHED; GENE-ENVIRONMENT INTERACTION; TRAUMA HISTORY COMMON NOT DIAGNOSTIC CRITERION; SEROTONIN DOPAMINE HPA AXIS DYSREGULATION; PREFRONTAL-AMYGDALA CIRCUIT; DSM-5 CRITERIA 5 OF 9 REQUIRED (FRANTIC EFFORTS AVOID ABANDONMENT REAL IMAGINED; UNSTABLE INTENSE INTERPERSONAL RELATIONSHIPS ALTERNATING IDEALIZATION DEVALUATION SPLITTING; IDENTITY DISTURBANCE UNSTABLE SELF-IMAGE SENSE OF SELF; IMPULSIVITY IN AT LEAST 2 SELF-DAMAGING AREAS SPENDING SEXUAL SUBSTANCE RECKLESS DRIVING BINGE EATING; RECURRENT SUICIDAL BEHAVIOR GESTURES THREATS OR SELF-MUTILATING BEHAVIOR; AFFECTIVE INSTABILITY MARKED REACTIVITY OF MOOD HOURS NOT DAYS; CHRONIC FEELINGS OF EMPTINESS; INAPPROPRIATE INTENSE ANGER DIFFICULTY CONTROLLING; TRANSIENT STRESS-RELATED PARANOID IDEATION OR SEVERE DISSOCIATIVE SYMPTOMS; SUICIDE RISK: 60-70 pct ATTEMPT ONCE; 10 pct COMPLETE; HIGHEST PSYCHIATRIC MORTALITY; PARASUICIDE SELF-HARM COMMUNICATION REGULATION) | `text` |  |  |  |
-| Borderline Personality Disorder BPD — Diagnosis, DBT, and Crisis Management | DSM-5 Criteria and Clinical Presentation | `bpd_f2` | DBT Treatment and Pharmacotherapy | `select` |  |  |  |
+| Otitis Media — AOM, OME, and Treatment | Diagnosis and Treatment | `om_f1` | Otitis Media Evaluation: EPIDEMIOLOGY (MOST COMMON REASON ANTIBIOTIC PRESCRIPTION IN CHILDREN; MOST CHILDREN 1+ EPISODE BY AGE 3; SECOND ONLY TO COMMON COLD In Pediatric Office Visits; PEAK AGE 6-18 MONTHS; INCIDENCE DECREASES After Age 6Y; RISK FACTORS: Daycare Attendance; Siblingss; Bottle Feeding Not Breastfed; Pacifier Use After 6M; Tobacco Smoke Exposure; Native American Alaska Native High Risk; Down Syndrome Cleft Palate Higher Risk; BACTERIOLOGY: STREPTOCOCCUS PNEUMONIAE 35 pct Most Common PCV13 Reduces; HAEMOPHILUS INFLUENZAE NON-TYPEABLE NTHi 30 pct; MORAXELLA CATARRHALIS 10-15 pct; VIRAL 25 pct RSV Rhinovirus Influenza; BETA-LACTAMASE PRODUCERS H. influenzae Moraxella; CLASSIFICATION: ACUTE OTITIS MEDIA AOM (ACUTE ONSET Symptoms Under 48H; MIDDLE EAR EFFUSION Tympanic Membrane Bulging Opacified Air-Fluid; SIGNS INFLAMMATION Erythema TM Or Otalgia Distinct; ACUTE CRITERIA ALL THREE: Moderate-Severe Bulging TM Any Age; OR Mild Bulging Plus Under 2Y Plus Bilateral; OPAQUE TM Purulent Otorrhea Not External; OTITIS MEDIA WITH EFFUSION OME GLUE EAR: Middle Ear Fluid WITHOUT Signs Acute Inflammation; Follows AOM Or Independent; Self-Limiting Most; 90 pct Resolve 3 Months; HEARING LOSS Main Concern OME; RECURRENT AOM: 3 Or More Episodes 6 Months Or 4 Or More 12 Months; CHRONIC SUPPURATIVE OTITIS MEDIA CSOM: Perforation Chronic Otorrhea Over 2W; DIAGNOSIS: PNEUMATIC OTOSCOPY GOLD STANDARD Mobility; TYMPANOMETRY Flat Type B Or C Negative Pressure; ACOUSTIC REFLECTOMETRY; TYMPANOCENTESIS Perforation Severe Or Immunocompromised; COMPLICATIONS (RARE): Mastoiditis; Meningitis; Facial Nerve Palsy; Lateral Sinus Thrombosis; Cholesteatoma; Intracranial Abscess; HEARING SCREEN All Established OME Over 3M) | `text` |  |  |  |
+| Otitis Media — AOM, OME, and Treatment | Diagnosis and Treatment | `om_f2` | Antibiotic Treatment, Watch and Wait, and Prevention | `select` |  |  |  |
 
-### Borderline Personality Disorder — `psychiatry_borderline_personality_disorder_cf`
+### Pediatric ADHD — `pediatrics_adhd_cf`
 
-Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
+Screen: 1 page(s) · 4 section(s) · 28 field(s) · UI LIVE · DB UNBOUND
 
 | Page | Section | Field id | Label | Type | Req | Bind | Opts |
 |---|---|---|---|---|---|---|---|
-| BPD — Diagnosis, DBT, Psychotherapy, and Pharmacotherapy | BPD Diagnosis and Risk Assessment | `bpd_f1` | BPD DSM-5: 5 of 9 Criteria, Prevalence 1-6% General Population 20% Inpatients, Biosocial Theory (Biological Sensitivity Plus Invalidating Environment), Suicide Completed 8-10%, Comorbid MDD 70% and PTSD 30-60% and SUD 50% (DSM-5 BPD: >=5 of 9 criteria: 1) ABANDONMENT FEARS; 2) UNSTABLE RELATIONSHIPS splitting; 3) IDENTITY DISTURBANCE; 4) IMPULSIVITY >=2 areas (spending; sex; substances; binge eating; reckless driving); 5) SUICIDAL/NSSI recurrent; 6) AFFECTIVE INSTABILITY hours-days; 7) CHRONIC EMPTINESS; 8) INAPPROPRIATE ANGER; 9) PARANOIA/DISSOCIATION; PREVALENCE: 1-6% general; 20% inpatient psych; female 75% clinical (gender equal community); BIOSOCIAL: biological sensitivity (amygdala hyperreactivity; prefrontal hypoactivity) + INVALIDATING ENVIRONMENT; SUICIDE: 8-10% complete; 30x general population; COMORBIDITIES: MDD 70%; PTSD 30-60%; SUD 50%; eating disorders; DIFFERENTIAL: bipolar II (episode-based not trait); PTSD; ADHD; COURSE: 75% remit by 40s; impulsivity remits fastest; identity/emptiness persist) | `text` |  |  |  |
-| BPD — Diagnosis, DBT, Psychotherapy, and Pharmacotherapy | BPD Diagnosis and Risk Assessment | `bpd_f2` | BPD Risk Management: NSSI Emotion Regulation Function vs. Suicidal Intent Differentiate, Safety Planning TIPP Crisis Skills, Avoid Frequent Brief Hospitalizations (Reinforcing), Higher Admission Threshold Active DBT Patients, Staff Splitting Team Coordination, and Countertransference Supervision | `select` |  |  |  |
-| BPD — Diagnosis, DBT, Psychotherapy, and Pharmacotherapy | BPD Psychotherapy and Pharmacotherapy | `bpd_f3` | DBT Dialectical Behavior Therapy Gold Standard: Four Components Individual Therapy Plus Skills Group Plus Phone Coaching Plus Consultation Team, Four Modules Mindfulness/Distress Tolerance/Emotion Regulation/Interpersonal Effectiveness (DEAR MAN), Reduces Suicidal Acts and Hospitalizations (DBT Linehan 1993: GOLD STANDARD BPD; FOUR COMPONENTS: 1) INDIVIDUAL THERAPY weekly: diary cards; behavioral chain analysis; commitment; 2) SKILLS GROUP 2.5h weekly 24-52 weeks: 4 modules; 3) PHONE COACHING: crisis skills between sessions; 4) CONSULTATION TEAM: peer supervision; prevents burnout; FOUR MODULES: MINDFULNESS: observe; describe; nonjudgmental; one-mindfully; DISTRESS TOLERANCE: TIPP; ACCEPTS; IMPROVE; pros/cons; radical acceptance; EMOTION REGULATION: check the facts; opposite action; PLEASE (physical illness; eating; avoid mood-altering; sleep; exercise); INTERPERSONAL EFFECTIVENESS: DEAR MAN (Describe; Express; Assert; Reinforce; Mindful; Appear confident; Negotiate); GIVE; FAST; EVIDENCE: reduces suicide attempts; NSSI; hospitalizations; length of stay; ADAPTED: DBT-A adolescent; step-down DBT; DBT-PE for PTSD comorbidity; MBT: mentalization; 18 months; attachment-based; TFP twice-weekly; GPM general psychiatric management) | `text` |  |  |  |
-| BPD — Diagnosis, DBT, Psychotherapy, and Pharmacotherapy | BPD Psychotherapy and Pharmacotherapy | `bpd_f4` | BPD Pharmacotherapy (No FDA-Approved Medications): Lamotrigine 100-200 mg/day RCT Evidence Impulsivity and Anger, Valproate 500-1000 mg/day Mood Instability, Quetiapine 25-100 mg QHS Cognitive-Perceptual Symptoms, Aripiprazole 5-15 mg, and Avoid Benzodiazepines (Dependence and Disinhibition) | `select` |  |  |  |
+| Pediatric ADHD Assessment and Management | Diagnosis and Presentation | `adhd_dsm_type` | ADHD DSM-5 Presentation Type | `select` |  |  |  |
+| Pediatric ADHD Assessment and Management | Diagnosis and Presentation | `adhd_age_onset` | Age at Symptom Onset | `text` |  |  |  |
+| Pediatric ADHD Assessment and Management | Diagnosis and Presentation | `adhd_age_diagnosis` | Age at Formal Diagnosis | `text` |  |  |  |
+| Pediatric ADHD Assessment and Management | Diagnosis and Presentation | `adhd_severity` | Severity | `select` |  |  |  |
+| Pediatric ADHD Assessment and Management | Diagnosis and Presentation | `adhd_settings_impaired` | Settings with Impairment | `select` |  |  |  |
+| Pediatric ADHD Assessment and Management | Diagnosis and Presentation | `adhd_psychoeducational_testing` | Psychoeducational / Neuropsychological Testing | `select` |  |  |  |
+| Pediatric ADHD Assessment and Management | Rating Scales and Comorbidities | `adhd_vanderbilt_parent` | Vanderbilt Parent Scale | `select` |  |  |  |
+| Pediatric ADHD Assessment and Management | Rating Scales and Comorbidities | `adhd_vanderbilt_teacher` | Vanderbilt Teacher Scale | `select` |  |  |  |
+| Pediatric ADHD Assessment and Management | Rating Scales and Comorbidities | `adhd_conners_score` | CONNERS Score (if used) | `text` |  |  |  |
+| Pediatric ADHD Assessment and Management | Rating Scales and Comorbidities | `adhd_learning_disability` | Comorbid Learning Disability | `select` |  |  |  |
+| Pediatric ADHD Assessment and Management | Rating Scales and Comorbidities | `adhd_anxiety` | Comorbid Anxiety | `select` |  |  |  |
+| Pediatric ADHD Assessment and Management | Rating Scales and Comorbidities | `adhd_oppositional` | Comorbid ODD / Conduct Disorder | `select` |  |  |  |
+| Pediatric ADHD Assessment and Management | Rating Scales and Comorbidities | `adhd_autism_spectrum` | Comorbid Autism Spectrum Disorder | `select` |  |  |  |
+| Pediatric ADHD Assessment and Management | Rating Scales and Comorbidities | `adhd_sleep_issues` | Sleep Problems | `select` |  |  |  |
+| Pediatric ADHD Assessment and Management | Treatment Plan | `adhd_medication_class` | Medication Class | `select` |  |  |  |
+| Pediatric ADHD Assessment and Management | Treatment Plan | `adhd_current_med` | Current Medication and Dose | `text` |  |  |  |
+| Pediatric ADHD Assessment and Management | Treatment Plan | `adhd_med_formulation` | Formulation | `select` |  |  |  |
+| Pediatric ADHD Assessment and Management | Treatment Plan | `adhd_response` | Medication Response | `select` |  |  |  |
+| Pediatric ADHD Assessment and Management | Treatment Plan | `adhd_side_effects` | Side Effects Reported | `textarea` |  |  |  |
+| Pediatric ADHD Assessment and Management | Treatment Plan | `adhd_appetite_weight` | Appetite/Weight Impact (lbs, trend) | `text` |  |  |  |
+| Pediatric ADHD Assessment and Management | Treatment Plan | `adhd_hr_bp` | Baseline HR and BP on stimulant | `text` |  |  |  |
+| Pediatric ADHD Assessment and Management | Treatment Plan | `adhd_behavioral_therapy` | Behavioral Therapy | `select` |  |  |  |
+| Pediatric ADHD Assessment and Management | School and Functional Outcomes | `adhd_504_iep` | 504 Plan or IEP | `select` |  |  |  |
+| Pediatric ADHD Assessment and Management | School and Functional Outcomes | `adhd_accommodations` | Key Accommodations in Place | `textarea` |  |  |  |
+| Pediatric ADHD Assessment and Management | School and Functional Outcomes | `adhd_grade_performance` | Academic Performance | `select` |  |  |  |
+| Pediatric ADHD Assessment and Management | School and Functional Outcomes | `adhd_functional_impairment` | Key Functional Impairments to Target | `textarea` |  |  |  |
+| Pediatric ADHD Assessment and Management | School and Functional Outcomes | `adhd_followup_interval` | Follow-up Interval | `select` |  |  |  |
+| Pediatric ADHD Assessment and Management | School and Functional Outcomes | `adhd_notes` | Additional Notes | `textarea` |  |  |  |
 
-### Depression (MDD) — `psychiatry_depression_mdd_cf`
+### Pediatric ADHD Eval — `adhd_evaluation_pediatric_cf`
+
+Screen: 1 page(s) · 4 section(s) · 17 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Pediatric ADHD Evaluation (DSM-5) | Presenting Concerns and History | `age_at_eval` | Age at Evaluation (years) | `number` |  |  |  |
+| Pediatric ADHD Evaluation (DSM-5) | Presenting Concerns and History | `referral_source` | Referral Source | `select` |  |  |  |
+| Pediatric ADHD Evaluation (DSM-5) | Presenting Concerns and History | `symptom_onset` | Symptom Onset (DSM-5 requires before age 12) | `select` |  |  |  |
+| Pediatric ADHD Evaluation (DSM-5) | Presenting Concerns and History | `settings` | Settings Where Symptoms Present (home / school / peers) | `textarea` |  |  |  |
+| Pediatric ADHD Evaluation (DSM-5) | Validated Rating Scales | `vanderbilt_parent` | Vanderbilt Parent Rating Scale — ADHD subscale (raw score) | `number` |  |  |  |
+| Pediatric ADHD Evaluation (DSM-5) | Validated Rating Scales | `vanderbilt_teacher` | Vanderbilt Teacher Rating Scale — ADHD subscale (raw score) | `number` |  |  |  |
+| Pediatric ADHD Evaluation (DSM-5) | Validated Rating Scales | `conners_score` | Conners' Rating Scale T-score (≥65 = significant) | `number` |  |  |  |
+| Pediatric ADHD Evaluation (DSM-5) | Validated Rating Scales | `presentation` | ADHD Presentation (DSM-5) | `select` |  |  |  |
+| Pediatric ADHD Evaluation (DSM-5) | Comorbidities and Differential | `anxiety_comorbid` | Anxiety (common comorbidity — treat first if severe) | `checkbox` |  |  |  |
+| Pediatric ADHD Evaluation (DSM-5) | Comorbidities and Differential | `learning_disability` | Learning disability / dyslexia | `checkbox` |  |  |  |
+| Pediatric ADHD Evaluation (DSM-5) | Comorbidities and Differential | `sleep_disorder` | Sleep disorder (poor sleep mimics ADHD) | `checkbox` |  |  |  |
+| Pediatric ADHD Evaluation (DSM-5) | Comorbidities and Differential | `vision_hearing_checked` | Vision and hearing screened / normal | `checkbox` |  |  |  |
+| Pediatric ADHD Evaluation (DSM-5) | Comorbidities and Differential | `lead_thyroid_checked` | Lead level / thyroid function checked (if indicated) | `checkbox` |  |  |  |
+| Pediatric ADHD Evaluation (DSM-5) | Treatment Plan | `behavioral_therapy` | Parent behavior training / behavioral therapy first (preferred for <6 yr) | `checkbox` |  |  |  |
+| Pediatric ADHD Evaluation (DSM-5) | Treatment Plan | `school_accommodations` | 504 / IEP accommodations requested | `checkbox` |  |  |  |
+| Pediatric ADHD Evaluation (DSM-5) | Treatment Plan | `medication` | Medication (if pharmacotherapy chosen) | `select` |  |  |  |
+| Pediatric ADHD Evaluation (DSM-5) | Treatment Plan | `notes` | Assessment and Plan | `textarea` |  |  |  |
+
+### Pediatric Asthma — `pediatric_asthma_cf`
+
+Screen: 1 page(s) · 3 section(s) · 14 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Pediatric Asthma Management Visit | Asthma Control Assessment (GINA / NAEPP) | `acs_score` | Asthma Control Level | `select` |  |  |  |
+| Pediatric Asthma Management Visit | Asthma Control Assessment (GINA / NAEPP) | `saba_uses_week` | SABA Uses per Week (goal ≤2) | `number` |  |  |  |
+| Pediatric Asthma Management Visit | Asthma Control Assessment (GINA / NAEPP) | `nighttime_symptoms` | Nighttime Symptoms per Month (goal 0) | `number` |  |  |  |
+| Pediatric Asthma Management Visit | Asthma Control Assessment (GINA / NAEPP) | `er_hospitalization` | ED visit or hospitalization for asthma in past year | `checkbox` |  |  |  |
+| Pediatric Asthma Management Visit | Asthma Control Assessment (GINA / NAEPP) | `peak_flow_pct` | Peak Flow (% Personal Best — if ≥5 yr) | `number` |  |  |  |
+| Pediatric Asthma Management Visit | Severity Classification (initial visit) / Step-Up | `step` | Current NAEPP Step | `select` |  |  |  |
+| Pediatric Asthma Management Visit | Severity Classification (initial visit) / Step-Up | `ics_inhaler` | Current ICS Inhaler and Dose | `text` |  |  |  |
+| Pediatric Asthma Management Visit | Severity Classification (initial visit) / Step-Up | `laba_add_on` | LABA add-on prescribed (only in combination with ICS — never LABA alone in asthma) | `checkbox` |  |  |  |
+| Pediatric Asthma Management Visit | Severity Classification (initial visit) / Step-Up | `biologic` | Biologic Add-On (if severe uncontrolled, ≥6 yr) | `select` |  |  |  |
+| Pediatric Asthma Management Visit | Asthma Action Plan | `action_plan_updated` | Written asthma action plan updated and given to family + school | `checkbox` |  |  |  |
+| Pediatric Asthma Management Visit | Asthma Action Plan | `inhaler_technique_checked` | Inhaler technique observed and corrected | `checkbox` |  |  |  |
+| Pediatric Asthma Management Visit | Asthma Action Plan | `spacer_used` | Spacer / valved holding chamber used with MDI | `checkbox` |  |  |  |
+| Pediatric Asthma Management Visit | Asthma Action Plan | `trigger_avoidance` | Environmental Trigger Avoidance Plan (smoke, pets, mold, dust mites) | `textarea` |  |  |  |
+| Pediatric Asthma Management Visit | Asthma Action Plan | `notes` | Assessment and Plan | `textarea` |  |  |  |
+
+### Pediatric Asthma — `pediatrics_asthma_cf`
+
+Screen: 1 page(s) · 4 section(s) · 30 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Pediatric Asthma Management | Asthma Classification and Severity | `asthma_severity` | Asthma Severity (initial classification) | `select` |  |  |  |
+| Pediatric Asthma Management | Asthma Classification and Severity | `asthma_control` | Current Asthma Control | `select` |  |  |  |
+| Pediatric Asthma Management | Asthma Classification and Severity | `asthma_act_score` | Childhood Asthma Control Test (C-ACT) Score | `number` |  |  |  |
+| Pediatric Asthma Management | Asthma Classification and Severity | `asthma_gina_step` | Current GINA Treatment Step | `select` |  |  |  |
+| Pediatric Asthma Management | Asthma Classification and Severity | `asthma_age_onset` | Age at Asthma Onset | `text` |  |  |  |
+| Pediatric Asthma Management | Asthma Classification and Severity | `asthma_atopy_present` | Atopic Comorbidities | `select` |  |  |  |
+| Pediatric Asthma Management | Lung Function and Triggers | `asthma_fev1_pct` | FEV1 (% predicted) | `number` |  |  |  |
+| Pediatric Asthma Management | Lung Function and Triggers | `asthma_fev1_fvc` | FEV1/FVC Ratio | `number` |  |  |  |
+| Pediatric Asthma Management | Lung Function and Triggers | `asthma_bronchodilator_response` | Bronchodilator Reversibility | `select` |  |  |  |
+| Pediatric Asthma Management | Lung Function and Triggers | `asthma_peak_flow` | Peak Flow (L/min, % personal best) | `text` |  |  |  |
+| Pediatric Asthma Management | Lung Function and Triggers | `asthma_triggers` | Identified Triggers (allergens, exercise, cold air, smoke, viral) | `textarea` |  |  |  |
+| Pediatric Asthma Management | Lung Function and Triggers | `asthma_exercise_induced` | Exercise-Induced Bronchoconstriction (EIB) | `select` |  |  |  |
+| Pediatric Asthma Management | Lung Function and Triggers | `asthma_allergen_testing` | Allergy Testing (skin prick or RAST) | `select` |  |  |  |
+| Pediatric Asthma Management | Controller and Reliever Medications | `asthma_saba` | Short-Acting Beta Agonist (SABA) | `select` |  |  |  |
+| Pediatric Asthma Management | Controller and Reliever Medications | `asthma_saba_frequency` | SABA Use Frequency | `select` |  |  |  |
+| Pediatric Asthma Management | Controller and Reliever Medications | `asthma_ics` | Inhaled Corticosteroid (ICS) | `select` |  |  |  |
+| Pediatric Asthma Management | Controller and Reliever Medications | `asthma_laba` | Long-Acting Beta Agonist (LABA - over 5 years) | `select` |  |  |  |
+| Pediatric Asthma Management | Controller and Reliever Medications | `asthma_montelukast` | Montelukast (LTRA) | `select` |  |  |  |
+| Pediatric Asthma Management | Controller and Reliever Medications | `asthma_biologic` | Biologic Agent (Step 5) | `select` |  |  |  |
+| Pediatric Asthma Management | Controller and Reliever Medications | `asthma_inhaler_technique` | Inhaler Technique Assessment | `select` |  |  |  |
+| Pediatric Asthma Management | Controller and Reliever Medications | `asthma_spacer_use` | Spacer / Valved Holding Chamber | `select` |  |  |  |
+| Pediatric Asthma Management | Asthma Action Plan and School | `asthma_action_plan_given` | Written Asthma Action Plan | `select` |  |  |  |
+| Pediatric Asthma Management | Asthma Action Plan and School | `asthma_school_plan` | School Asthma Action Plan | `select` |  |  |  |
+| Pediatric Asthma Management | Asthma Action Plan and School | `asthma_ed_visits` | ED Visits for Asthma in Past 12 Months | `number` |  |  |  |
+| Pediatric Asthma Management | Asthma Action Plan and School | `asthma_hospitalizations` | Hospitalizations for Asthma in Past 12 Months | `number` |  |  |  |
+| Pediatric Asthma Management | Asthma Action Plan and School | `asthma_oral_steroid_courses` | Oral Steroid Courses in Past 12 Months | `number` |  |  |  |
+| Pediatric Asthma Management | Asthma Action Plan and School | `asthma_missed_school_days` | School Days Missed Due to Asthma (past year) | `number` |  |  |  |
+| Pediatric Asthma Management | Asthma Action Plan and School | `asthma_step_change` | Treatment Step Change Today | `select` |  |  |  |
+| Pediatric Asthma Management | Asthma Action Plan and School | `asthma_pulm_referral` | Pulmonology / Allergy Referral | `select` |  |  |  |
+| Pediatric Asthma Management | Asthma Action Plan and School | `asthma_notes` | Additional Notes | `textarea` |  |  |  |
+
+### Pediatric Asthma — `pediatrics_acute_asthma_cf`
 
 Screen: 1 page(s) · 1 section(s) · 2 field(s) · UI LIVE · DB UNBOUND
 
 | Page | Section | Field id | Label | Type | Req | Bind | Opts |
 |---|---|---|---|---|---|---|---|
-| Major Depressive Disorder | Diagnosis and Treatment | `mdd_f1` | MDD (DSM-5): 5+ Symptoms 2W Including Depressed Mood OR Anhedonia; Plus Sleep Weight Psychomotor Fatigue Guilt Concentration Suicidal; PHQ-9: 5-9 Mild; 10-14 Moderate; 15-19 Mod-Severe; 20-27 Severe; SCREEN BIPOLAR MDQ; Medical Causes: Hypothyroid Anemia B12; SUICIDE C-SSRS (Ideation Behavior Safety Plan Required); STAR*D First-Line Remission 30-40 pct; Adequate Trial 6-8W | `text` |  |  |  |
-| Major Depressive Disorder | Diagnosis and Treatment | `mdd_f2` | Antidepressants and Augmentation | `select` |  |  |  |
+| Pediatric Acute Asthma — Severity Assessment, Treatment, and Chronic Management | Severity Assessment and Acute Treatment | `pasta_f1` | Pediatric Asthma Evaluation: EPIDEMIOLOGY (6.5 MILLION US CHILDREN WITH ASTHMA; MOST COMMON CHRONIC DISEASE CHILDREN; 1 IN 12 CHILDREN; LEADING CAUSE SCHOOL ABSENTEEISM PEDIATRIC HOSPITALIZATION; DISPARITIES: AFRICAN AMERICAN PUERTO RICAN CHILDREN HIGHEST PREVALENCE MORTALITY; URBAN INDOOR ALLERGENS COCKROACH MOUSE; PATHOPHYSIOLOGY (AIRWAY INFLAMMATION; MUCUS PLUGGING; BRONCHOSPASM; REVERSIBLE AIRFLOW OBSTRUCTION; REMODELING CHRONIC UNTREATED; IgE-MEDIATED ALLERGIC MOST COMMON CHILDREN; TRIGGERS (VIRAL UPPER RESPIRATORY INFECTION MOST COMMON TRIGGER; ALLERGENS DUST MITES PET DANDER COCKROACH MOLD; EXERCISE-INDUCED BRONCHOSPASM; COLD AIR; TOBACCO SMOKE SECONDHAND; INDOOR AIR QUALITY; STRONG ODORS; EMOTIONAL STRESS; ASPIRIN NSAID SENSITIVE OLDER CHILDREN; SEVERITY CLASSIFICATION ACUTE (MILD: TALKING IN SENTENCES PEFR OVER 70 pct; MODERATE: TALKING IN PHRASES PEFR 40-70 pct; SEVERE: TALKING IN WORDS OR LESS PEFR UNDER 40 pct; LIFE-THREATENING: SILENT CHEST CYANOSIS ALTERED MENTAL STATUS; PEDIATRIC RESPIRATORY ASSESSMENT MEASURE PRAM; PULMONARY SCORE; PHYSICAL EXAM (RESPIRATORY RATE TACHYPNEA; ACCESSORY MUSCLES USE RETRACTIONS; NASAL FLARING; AUDIBLE WHEEZE Or SILENT CHEST SEVERE; PEAK EXPIRATORY FLOW RATE PEFR OVER 5 YEARS; SpO2 OXIMETRY) | `text` |  |  |  |
+| Pediatric Acute Asthma — Severity Assessment, Treatment, and Chronic Management | Severity Assessment and Acute Treatment | `pasta_f2` | ED Management and Chronic Stepwise Therapy | `select` |  |  |  |
 
-### Eating Disorder Management — `psychiatry_eating_disorder_cf`
+### Pediatric Asthma Action Plan — `pediatrics_asthma_action_plan_cf`
 
 Screen: 1 page(s) · 3 section(s) · 18 field(s) · UI LIVE · DB UNBOUND
 
 | Page | Section | Field id | Label | Type | Req | Bind | Opts |
 |---|---|---|---|---|---|---|---|
-| Eating Disorder Management | Diagnosis and Current Status | `ed_diagnosis_type` | Primary Eating Disorder Diagnosis (DSM-5) | `select` |  |  |  |
-| Eating Disorder Management | Diagnosis and Current Status | `ed_duration` | Duration of Eating Disorder (months or years) | `text` |  |  |  |
-| Eating Disorder Management | Diagnosis and Current Status | `ed_bmi` | Current BMI (kg/m2) and Weight (lbs/kg) | `text` |  |  |  |
-| Eating Disorder Management | Diagnosis and Current Status | `ed_weight_trend` | Weight Trend (past 4 weeks) | `select` |  |  |  |
-| Eating Disorder Management | Diagnosis and Current Status | `ed_level_of_care` | Current Level of Care | `select` |  |  |  |
-| Eating Disorder Management | Medical Stability Assessment | `ed_hr` | Heart Rate (bpm) — below 50 bpm is hospitalization criterion | `text` |  |  |  |
-| Eating Disorder Management | Medical Stability Assessment | `ed_bp` | Blood Pressure — orthostatic hypotension (drop above 20/10 mmHg on standing) = instability | `text` |  |  |  |
-| Eating Disorder Management | Medical Stability Assessment | `ed_temperature` | Temperature — hypothermia (below 36C) in severe AN due to metabolic rate suppression | `text` |  |  |  |
-| Eating Disorder Management | Medical Stability Assessment | `ed_potassium` | Potassium (mEq/L) — below 3.0 is dangerous; below 2.5 requires inpatient IV repletion; hypokalemia from purging | `text` |  |  |  |
-| Eating Disorder Management | Medical Stability Assessment | `ed_phosphorus` | Phosphorus (mg/dL) — below 2.5 = refeeding syndrome risk; monitor closely in early refeeding | `text` |  |  |  |
-| Eating Disorder Management | Medical Stability Assessment | `ed_ecg` | ECG Results | `select` |  |  |  |
-| Eating Disorder Management | Medical Stability Assessment | `ed_hospitalization_criteria` | Inpatient Medical Hospitalization Indicated? | `select` |  |  |  |
-| Eating Disorder Management | Medical Stability Assessment | `ed_refeeding_risk` | Refeeding Syndrome Risk | `select` |  |  |  |
-| Eating Disorder Management | Treatment Plan | `ed_psychotherapy` | Psychotherapy | `select` |  |  |  |
-| Eating Disorder Management | Treatment Plan | `ed_nutritional_plan` | Nutritional Rehabilitation Status | `select` |  |  |  |
-| Eating Disorder Management | Treatment Plan | `ed_ssri` | Pharmacotherapy | `select` |  |  |  |
-| Eating Disorder Management | Treatment Plan | `ed_purging_frequency` | Self-Reported Binge or Purge Episodes Per Week (if BN or BED) | `text` |  |  |  |
-| Eating Disorder Management | Treatment Plan | `ed_notes` | Eating Disorder Management Notes, Safety Plan, and Treatment Team Coordination | `textarea` |  |  |  |
+| Pediatric Asthma Action Plan and Severity Classification | Asthma Severity and Control | `asthma_age_group` | Age Group | `select` |  |  |  |
+| Pediatric Asthma Action Plan and Severity Classification | Asthma Severity and Control | `asthma_severity` | Asthma Severity Classification (NAEPP / GINA) | `select` |  |  |  |
+| Pediatric Asthma Action Plan and Severity Classification | Asthma Severity and Control | `asthma_control` | Current Asthma Control Status | `select` |  |  |  |
+| Pediatric Asthma Action Plan and Severity Classification | Asthma Severity and Control | `asthma_act_score` | Asthma Control Test (ACT) Score — 25 = fully controlled; below 20 = not well controlled; below 15 = very poor control | `text` |  |  |  |
+| Pediatric Asthma Action Plan and Severity Classification | Asthma Severity and Control | `asthma_er_visits` | ED Visits or Hospitalizations in Past Year (asthma-related) | `number` |  |  |  |
+| Pediatric Asthma Action Plan and Severity Classification | Asthma Severity and Control | `asthma_oral_steroids` | Oral Steroid Courses in Past Year (more than 2 = risk factor for severe exacerbation) | `number` |  |  |  |
+| Pediatric Asthma Action Plan and Severity Classification | Trigger Identification and Control | `asthma_triggers_identified` | Identified Triggers | `select` |  |  |  |
+| Pediatric Asthma Action Plan and Severity Classification | Trigger Identification and Control | `asthma_allergy_testing` | Allergy Testing | `select` |  |  |  |
+| Pediatric Asthma Action Plan and Severity Classification | Trigger Identification and Control | `asthma_environmental_control` | Environmental Control Measures (HEPA filters, allergen covers, no pets in bedroom, smoke-free home, roach control) | `textarea` |  |  |  |
+| Pediatric Asthma Action Plan and Severity Classification | Action Plan and Medications | `asthma_rescue_saba` | Rescue SABA | `select` |  |  |  |
+| Pediatric Asthma Action Plan and Severity Classification | Action Plan and Medications | `asthma_controller_ics` | Controller Inhaled Corticosteroid (ICS) | `select` |  |  |  |
+| Pediatric Asthma Action Plan and Severity Classification | Action Plan and Medications | `asthma_add_on` | Add-On Controller Therapy (Step 3-6) | `select` |  |  |  |
+| Pediatric Asthma Action Plan and Severity Classification | Action Plan and Medications | `asthma_spirometry` | Spirometry Results | `select` |  |  |  |
+| Pediatric Asthma Action Plan and Severity Classification | Action Plan and Medications | `asthma_green_zone` | Green Zone Instructions (doing well — continue controller medications daily; use rescue SABA only as needed) | `textarea` |  |  |  |
+| Pediatric Asthma Action Plan and Severity Classification | Action Plan and Medications | `asthma_yellow_zone` | Yellow Zone Instructions (caution — peak flow 50-79% personal best; start albuterol, continue controller, call doctor if not improving in 24h) | `textarea` |  |  |  |
+| Pediatric Asthma Action Plan and Severity Classification | Action Plan and Medications | `asthma_red_zone` | Red Zone Instructions (emergency — peak flow below 50%, severe difficulty breathing; albuterol NOW, call 911 or go to ED immediately) | `textarea` |  |  |  |
+| Pediatric Asthma Action Plan and Severity Classification | Action Plan and Medications | `asthma_school_plan` | School Asthma Action Plan Provided | `select` |  |  |  |
+| Pediatric Asthma Action Plan and Severity Classification | Action Plan and Medications | `asthma_notes` | Asthma Management Notes | `textarea` |  |  |  |
 
-### Eating Disorders — `psychiatry_eating_disorders_cf`
+### Pediatric Asthma Exacerbation — `pediatrics_asthma_exacerbation_cf`
+
+Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Pediatric Asthma Exacerbation — Severity and ED Treatment | Exacerbation Severity Assessment | `pefr` | PEFR (% predicted; if ≥5 years and cooperative; mild >70%; moderate 40-70%; severe <40%; ≥5 years post-bronchodilator response; use personal best if known; PEFR not required if unable to perform; SpO2 and symptoms guide severity below 5 years) | `number` |  |  |  |
+| Pediatric Asthma Exacerbation — Severity and ED Treatment | Exacerbation Severity Assessment | `severity_class` | NAEPP Severity Classification | `select` |  |  |  |
+| Pediatric Asthma Exacerbation — Severity and ED Treatment | Treatment and Discharge Planning | `discharge_criteria` | Discharge Criteria (PEFR ≥70% predicted post-treatment; SpO2 ≥95% on room air; minimal/no dyspnea or wheezing; tolerating PO; adequate home support; reliable follow-up; prescriptions: albuterol MDI 4-8 puffs Q4-6h x 5 days; oral prednisolone 1-2 mg/kg/day x 5 days (max 40 mg); continue ICS; step-up if frequent exacerbations; written asthma action plan; educate: trigger avoidance, proper inhaler technique, when to return to ED) | `text` |  |  |  |
+| Pediatric Asthma Exacerbation — Severity and ED Treatment | Treatment and Discharge Planning | `controller_stepup` | Controller Therapy Step-Up | `select` |  |  |  |
+
+### Pediatric Behavioral — `pediatric_behavioral_health_cf`
+
+Screen: 1 page(s) · 2 section(s) · 8 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Behavioral Health Screen | Screening Results | `phq_a_score` | PHQ-A Score | `number` |  |  |  |
+| Behavioral Health Screen | Screening Results | `phq_a_interpretation` | PHQ-A Interpretation | `select` |  |  |  |
+| Behavioral Health Screen | Screening Results | `gad7_score` | GAD-7 Score | `number` |  |  |  |
+| Behavioral Health Screen | Screening Results | `gad7_interpretation` | GAD-7 Interpretation | `select` |  |  |  |
+| Behavioral Health Screen | Behavioral Concerns | `safety_screen` | Safety Screen (Suicidality) | `select` |  |  |  |
+| Behavioral Health Screen | Behavioral Concerns | `safety_plan_in_place` | Safety plan in place | `checkbox` |  |  |  |
+| Behavioral Health Screen | Behavioral Concerns | `referral_made` | Mental health referral made | `checkbox` |  |  |  |
+| Behavioral Health Screen | Behavioral Concerns | `plan` | Assessment and Plan | `textarea` |  |  |  |
+
+### Pediatric Constipation — `pediatric_constipation_cf`
+
+Screen: 1 page(s) · 3 section(s) · 9 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Pediatric Constipation Management Visit | Patient & Symptom History | `patientId` | Patient | `typeahead` | Y |  |  |
+| Pediatric Constipation Management Visit | Patient & Symptom History | `visitDate` | Visit Date | `date` | Y |  |  |
+| Pediatric Constipation Management Visit | Patient & Symptom History | `provider` | Pediatrician / Pediatric GI | `typeahead` | Y |  |  |
+| Pediatric Constipation Management Visit | Patient & Symptom History | `childAge` | Age (years) | `number` | Y |  |  |
+| Pediatric Constipation Management Visit | Patient & Symptom History | `romeCriteria` | Rome IV Criteria Fulfilled? | `select` | Y |  |  |
+| Pediatric Constipation Management Visit | Patient & Symptom History | `bsScore` | Stool Consistency (Bristol Stool Scale) | `select` | Y |  |  |
+| Pediatric Constipation Management Visit | Examination & Red Flags | `redFlags` | Red Flag Screening (Organic Cause Exclusion) | `textarea` | Y |  |  |
+| Pediatric Constipation Management Visit | Examination & Red Flags | `labs` | Labs & Imaging (if obtained) | `textarea` |  |  |  |
+| Pediatric Constipation Management Visit | Disimpaction & Maintenance Plan | `plan` | Assessment & Treatment Plan | `textarea` | Y |  |  |
+
+### Pediatric Epilepsy — `pediatrics_epilepsy_cf`
+
+Screen: 1 page(s) · 4 section(s) · 25 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Pediatric Epilepsy Management | Diagnosis and Seizure Classification | `ep_epilepsy_syndrome` | Epilepsy Syndrome | `select` |  |  |  |
+| Pediatric Epilepsy Management | Diagnosis and Seizure Classification | `ep_seizure_types` | Seizure Types Present (list all) | `textarea` |  |  |  |
+| Pediatric Epilepsy Management | Diagnosis and Seizure Classification | `ep_age_onset` | Age at First Seizure | `text` |  |  |  |
+| Pediatric Epilepsy Management | Diagnosis and Seizure Classification | `ep_etiology` | Etiology | `select` |  |  |  |
+| Pediatric Epilepsy Management | Diagnosis and Seizure Classification | `ep_gene_result` | Genetic Panel Result (if done) | `text` |  |  |  |
+| Pediatric Epilepsy Management | Diagnosis and Seizure Classification | `ep_drug_resistant` | Drug-Resistant Epilepsy (failed 2 or more appropriate ASMs) | `select` |  |  |  |
+| Pediatric Epilepsy Management | Diagnostic Workup | `ep_eeg_result` | EEG Result | `select` |  |  |  |
+| Pediatric Epilepsy Management | Diagnostic Workup | `ep_mri_result` | Brain MRI Result | `select` |  |  |  |
+| Pediatric Epilepsy Management | Diagnostic Workup | `ep_metabolic_workup` | Metabolic/Lab Workup Result | `text` |  |  |  |
+| Pediatric Epilepsy Management | Diagnostic Workup | `ep_csf_result` | CSF Analysis Result (if done) | `text` |  |  |  |
+| Pediatric Epilepsy Management | Anti-Seizure Medications (ASM) | `ep_current_asm_1` | ASM #1 (name, dose, frequency) | `text` |  |  |  |
+| Pediatric Epilepsy Management | Anti-Seizure Medications (ASM) | `ep_current_asm_2` | ASM #2 (if on polytherapy) | `text` |  |  |  |
+| Pediatric Epilepsy Management | Anti-Seizure Medications (ASM) | `ep_current_asm_3` | ASM #3 (if on polytherapy) | `text` |  |  |  |
+| Pediatric Epilepsy Management | Anti-Seizure Medications (ASM) | `ep_asm_side_effects` | ASM Side Effects Reported | `textarea` |  |  |  |
+| Pediatric Epilepsy Management | Anti-Seizure Medications (ASM) | `ep_seizure_free_months` | Months Seizure-Free on Current Regimen | `number` |  |  |  |
+| Pediatric Epilepsy Management | Anti-Seizure Medications (ASM) | `ep_last_seizure_date` | Date of Most Recent Seizure | `date` |  |  |  |
+| Pediatric Epilepsy Management | Anti-Seizure Medications (ASM) | `ep_rescue_medication` | Rescue Medication at Home | `select` |  |  |  |
+| Pediatric Epilepsy Management | Anti-Seizure Medications (ASM) | `ep_valproate_monitoring` | Valproate Level / LFT Monitoring | `select` |  |  |  |
+| Pediatric Epilepsy Management | Alternative Therapies and Restrictions | `ep_ketogenic_diet` | Ketogenic Diet | `select` |  |  |  |
+| Pediatric Epilepsy Management | Alternative Therapies and Restrictions | `ep_vns_therapy` | Vagus Nerve Stimulator (VNS) | `select` |  |  |  |
+| Pediatric Epilepsy Management | Alternative Therapies and Restrictions | `ep_surgery_evaluation` | Epilepsy Surgery Evaluation | `select` |  |  |  |
+| Pediatric Epilepsy Management | Alternative Therapies and Restrictions | `ep_sports_restrictions` | Sports and Activity Restrictions | `select` |  |  |  |
+| Pediatric Epilepsy Management | Alternative Therapies and Restrictions | `ep_school_accommodations` | School Seizure Action Plan | `select` |  |  |  |
+| Pediatric Epilepsy Management | Alternative Therapies and Restrictions | `ep_neurology_followup` | Pediatric Neurology Follow-up | `text` |  |  |  |
+| Pediatric Epilepsy Management | Alternative Therapies and Restrictions | `ep_notes` | Additional Notes | `textarea` |  |  |  |
+
+### Pediatric Epilepsy — `pediatrics_seizures_epilepsy_cf`
+
+Screen: 1 page(s) · 1 section(s) · 2 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Pediatric Seizures and Epilepsy — Diagnosis, Syndromes, and Treatment | Seizure Classification and Common Syndromes | `pse_f1` | Pediatric Seizures Evaluation: EPIDEMIOLOGY (1 IN 26 PERSONS LIFETIME EPILEPSY; 150000 NEW CASES US ANNUALLY; HIGHEST INCIDENCE UNDER 2 AND OVER 65; MOST COMMON NEUROLOGICAL DISORDER CHILDREN; ILAE 2017 CLASSIFICATION (FOCAL SEIZURES: UNILATERAL HEMISPHERE ORIGIN; FOCAL AWARE CONSCIOUSNESS PRESERVED; FOCAL IMPAIRED AWARENESS; FOCAL TO BILATERAL TONIC-CLONIC; GENERALIZED SEIZURES: BOTH HEMISPHERES; ABSENCE ATONIC MYOCLONIC TONIC TONIC-CLONIC; UNKNOWN ONSET; PEDIATRIC EPILEPSY SYNDROMES (INFANTILE SPASMS WEST SYNDROME (UNDER 1 YEAR; SALAAM ATTACKS SUDDEN FLEXION EXTENSION; EEG HYPSARRHYTHMIA CHAOTIC HIGH AMPLITUDE; VIGABATRIN ACTH FIRST-LINE; POOR NEURODEVELOPMENTAL PROGNOSIS MANY; DRAVET SYNDROME (SCN1A GENE MUTATION; FEBRILE PROLONGED SEIZURES FIRST YEAR; PROGRESSIVE DRUG-RESISTANT EPILEPSY; VALPROATE CLOBAZAM FENFLURAMINE STIRIPENTOL; AVOID LAMOTRIGINE CARBAMAZEPINE WORSEN; LENNOX-GASTAUT SYNDROME (MULTIPLE SEIZURE TYPES; EEG SLOW SPIKE-WAVE; ATONIC DROPS; SEVERE INTELLECTUAL DISABILITY; VALPROATE CLOBAZAM LAMOTRIGINE FELBAMATE TOPIRAMATE RUFINAMIDE; CHILDHOOD ABSENCE EPILEPSY CAE (4-8 YEARS PEAK; FREQUENT STARE EPISODES 10-30 SEC; EEG 3 Hz SPIKE-WAVE; ETHOSUXIMIDE FIRST-LINE; VALPROATE LAMOTRIGINE; REMISSION 70 pct; JUVENILE MYOCLONIC EPILEPSY JME (ADOLESCENCE ONSET; MORNING MYOCLONIC JERKS TONIC-CLONIC; VALPROATE LEVETIRACETAM LAMOTRIGINE; LIFELONG THERAPY OFTEN; ROLANDIC EPILEPSY BECTS (5-10 YEARS FACIAL TWITCHING SLEEP; EEG CENTROTEMPORAL SPIKES; BENIGN SELF-LIMITING) | `text` |  |  |  |
+| Pediatric Seizures and Epilepsy — Diagnosis, Syndromes, and Treatment | Seizure Classification and Common Syndromes | `pse_f2` | Febrile Seizures, ASMs, and Status Epilepticus | `select` |  |  |  |
+
+### Pediatric Failure to Thrive — `pediatric_failure_to_thrive_cf`
+
+Screen: 1 page(s) · 3 section(s) · 14 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Pediatric Failure to Thrive Evaluation | Patient & Growth Parameters | `patientId` | Patient | `typeahead` | Y |  |  |
+| Pediatric Failure to Thrive Evaluation | Patient & Growth Parameters | `visitDate` | Visit Date | `date` | Y |  |  |
+| Pediatric Failure to Thrive Evaluation | Patient & Growth Parameters | `provider` | Pediatrician / Pediatric Gastroenterologist | `typeahead` | Y |  |  |
+| Pediatric Failure to Thrive Evaluation | Patient & Growth Parameters | `weightKg` | Weight (kg) | `number` | Y |  |  |
+| Pediatric Failure to Thrive Evaluation | Patient & Growth Parameters | `heightCm` | Height / Length (cm) | `number` | Y |  |  |
+| Pediatric Failure to Thrive Evaluation | Patient & Growth Parameters | `headCircCm` | Head Circumference (cm, if < 3 years) | `number` |  |  |  |
+| Pediatric Failure to Thrive Evaluation | Patient & Growth Parameters | `weightPercentile` | Weight-for-Age Percentile (WHO/CDC) | `number` |  |  |  |
+| Pediatric Failure to Thrive Evaluation | Patient & Growth Parameters | `heightPercentile` | Height-for-Age Percentile | `number` |  |  |  |
+| Pediatric Failure to Thrive Evaluation | Patient & Growth Parameters | `weightHeightPercentile` | Weight-for-Length/Height Percentile | `number` |  |  |  |
+| Pediatric Failure to Thrive Evaluation | Patient & Growth Parameters | `fttDefinition` | FTT Definition Met | `select` | Y |  |  |
+| Pediatric Failure to Thrive Evaluation | Etiology Workup | `etiologyCategory` | Suspected FTT Category | `select` | Y |  |  |
+| Pediatric Failure to Thrive Evaluation | Etiology Workup | `dietaryHistory` | Dietary History (24-48h Recall) | `textarea` | Y |  |  |
+| Pediatric Failure to Thrive Evaluation | Etiology Workup | `medicalWorkup` | Medical Workup | `textarea` | Y |  |  |
+| Pediatric Failure to Thrive Evaluation | Management Plan | `plan` | Assessment & Management Plan | `textarea` | Y |  |  |
+
+### Pediatric Growth — `pediatric_growth_cf`
+
+Screen: 1 page(s) · 3 section(s) · 11 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Growth Assessment | Measurements | `weight_kg` | Weight (kg) | `number` |  |  |  |
+| Growth Assessment | Measurements | `height_cm` | Height (cm) | `number` |  |  |  |
+| Growth Assessment | Measurements | `head_circumference` | Head Circumference (cm) | `number` |  |  |  |
+| Growth Assessment | Measurements | `bmi` | BMI | `computed` |  |  |  |
+| Growth Assessment | Percentiles | `weight_percentile` | Weight Percentile | `text` |  |  |  |
+| Growth Assessment | Percentiles | `height_percentile` | Height Percentile | `text` |  |  |  |
+| Growth Assessment | Percentiles | `bmi_percentile` | BMI Percentile | `text` |  |  |  |
+| Growth Assessment | Percentiles | `hc_percentile` | Head Circumference Percentile | `text` |  |  |  |
+| Growth Assessment | Growth Concerns | `growth_velocity` | Growth Velocity | `select` |  |  |  |
+| Growth Assessment | Growth Concerns | `concerns` | Growth concern identified | `checkbox` |  |  |  |
+| Growth Assessment | Growth Concerns | `growth_notes` | Growth Notes | `textarea` |  |  |  |
+
+### Pediatric Nutrition — `pediatric_nutrition_cf`
 
 Screen: 1 page(s) · 2 section(s) · 9 field(s) · UI LIVE · DB UNBOUND
 
 | Page | Section | Field id | Label | Type | Req | Bind | Opts |
 |---|---|---|---|---|---|---|---|
-| Eating Disorders: Diagnostic Assessment and Treatment | Diagnosis and Medical Assessment | `ed_type` | Eating Disorder Diagnosis (DSM-5) | `select` |  |  |  |
-| Eating Disorders: Diagnostic Assessment and Treatment | Diagnosis and Medical Assessment | `ed_medical_complications` | Medical Complications and Hospitalization Criteria | `select` |  |  |  |
-| Eating Disorders: Diagnostic Assessment and Treatment | Diagnosis and Medical Assessment | `ed_comorbidities` | Psychiatric Comorbidities | `select` |  |  |  |
-| Eating Disorders: Diagnostic Assessment and Treatment | Treatment Approach and Medications | `ed_psychotherapy` | Evidence-Based Psychotherapy | `select` |  |  |  |
-| Eating Disorders: Diagnostic Assessment and Treatment | Treatment Approach and Medications | `ed_medication_an` | Pharmacotherapy for AN | `select` |  |  |  |
-| Eating Disorders: Diagnostic Assessment and Treatment | Treatment Approach and Medications | `ed_medication_bn` | Pharmacotherapy for BN and BED | `select` |  |  |  |
-| Eating Disorders: Diagnostic Assessment and Treatment | Treatment Approach and Medications | `ed_refeeding` | Refeeding Syndrome Prevention in AN | `select` |  |  |  |
-| Eating Disorders: Diagnostic Assessment and Treatment | Treatment Approach and Medications | `ed_level_of_care` | Level of Care Determination | `select` |  |  |  |
-| Eating Disorders: Diagnostic Assessment and Treatment | Treatment Approach and Medications | `ed_notes` | Eating Disorder Notes and Psychiatry/MFM/Cardiology/Nutrition/Dietitian Coordination | `textarea` |  |  |  |
+| Nutrition Assessment | Feeding History | `feeding_method` | Primary Feeding Method | `select` |  |  |  |
+| Nutrition Assessment | Feeding History | `feeding_frequency` | Feeding Frequency | `text` |  |  |  |
+| Nutrition Assessment | Feeding History | `appetite` | Appetite | `select` |  |  |  |
+| Nutrition Assessment | Feeding History | `texture_stage` | Food Texture/Stage | `text` |  |  |  |
+| Nutrition Assessment | Dietary Assessment | `variety_adequate` | Adequate dietary variety | `checkbox` |  |  |  |
+| Nutrition Assessment | Dietary Assessment | `iron_sources` | Adequate iron sources | `checkbox` |  |  |  |
+| Nutrition Assessment | Dietary Assessment | `calcium_sources` | Adequate calcium sources | `checkbox` |  |  |  |
+| Nutrition Assessment | Dietary Assessment | `concerns` | Nutritional Concerns | `textarea` |  |  |  |
+| Nutrition Assessment | Dietary Assessment | `recommendations` | Dietary Recommendations | `textarea` |  |  |  |
 
-### Eating Disorders Depth — `psychiatry_eating_disorders_depth_cf`
+### Pediatric Obesity — `pediatric_obesity_cf`
 
-Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| AN, BN, BED, ARFID — Medical Complications, CBT, Medications | Anorexia Nervosa Assessment and Management | `an_overview` | AN DSM-5-TR Criteria, Medical Complications, and Refeeding Syndrome Prevention Protocol (ANOREXIA NERVOSA (AN): DSM-5-TR CRITERIA: 1) RESTRICTION of energy intake; significantly low body weight; 2) INTENSE FEAR of weight gain; 3) DISTURBED BODY IMAGE or denial of severity; RESTRICTING TYPE vs. BINGE-PURGE TYPE; BMI: <17.5 or <5th percentile for age; SEVERITY: MILD BMI >=17; MODERATE 16-16.99; SEVERE 15-15.99; EXTREME <15; MEDICAL COMPLICATIONS: CARDIOVASCULAR: BRADYCARDIA (HR <60); HYPOTENSION (SBP <90); QTc PROLONGATION (electrolyte abnormalities); ARRHYTHMIA; cardiac atrophy; ELECTROLYTES: HYPOKALEMIA (purging); HYPONATREMIA; HYPOGLYCEMIA; HYPOPHOSPHATEMIA (watch on refeeding); HYPOMAGNASEMIA; GASTROINTESTINAL: CONSTIPATION; GASTROPARESIS; SUPERIOR MESENTERIC ARTERY (SMA) SYNDROME; ESOPHAGITIS (purge type); MALLORY-WEISS; ENDOCRINE: AMENORRHEA (functional hypothalamic); hypothyroidism (sick euthyroid); LOW CORTISOL (relative); GROWTH HORMONE RESISTANCE; BONE: OSTEOPENIA/OSTEOPOROSIS; low estrogen + low IGF-1; FRACTURE RISK; HEMATOLOGIC: LEUKOPENIA; ANEMIA; NEUROLOGICAL: CEREBRAL ATROPHY (gray + white matter); PERIPHERAL NEUROPATHY; REFEEDING SYNDROME: MOST SEVERE COMPLICATION during re-nutrition; HYPOPHOSPHATEMIA (shift intracellular); HYPOKALEMIA; HYPOMAGNESEMIA; CARDIAC ARRHYTHMIA; THIAMINE DEFICIENCY; RISK FACTORS: BMI <13; weight loss >1 kg/week; minimal intake >10 days; PREVENTION: START SLOW: 10-20 kcal/kg/day in severe; monitor electrolytes Q6-12h for first week; PHOSPHATE SUPPLEMENTATION: prophylactic if at risk; THIAMINE (B1): 100-300 mg before and with carbohydrate refeeding; NASOGASTRIC FEEDING: if oral intake insufficient; CALORIC TARGETS: increase by 200-300 kcal every 3-5 days; CRITERIA FOR HOSPITALIZATION: HR <50; BP <90/60; QTc >450 ms; failure of outpatient treatment; MORTALITY: HIGHEST PSYCHIATRIC DISORDER MORTALITY (5-10%); suicide + medical complications | `text` |  |  |  |
-| AN, BN, BED, ARFID — Medical Complications, CBT, Medications | Anorexia Nervosa Assessment and Management | `an_treatment` | Family-Based Treatment (FBT/Maudsley), CBT-AN, Olanzapine Evidence, and Weight Restoration Goals | `select` |  |  |  |
-| AN, BN, BED, ARFID — Medical Complications, CBT, Medications | Bulimia Nervosa, BED, and ARFID | `bulimia_overview` | BN DSM-5 Criteria, Medical Complications of Purging, and CBT-BN Protocol Evidence (BULIMIA NERVOSA (BN): DSM-5-TR CRITERIA: 1) RECURRENT BINGE EATING; discrete time period; loss of control; 2) RECURRENT COMPENSATORY BEHAVIOR: self-induced vomiting; laxatives; diuretics; enemas; excessive exercise; fasting; 3) FREQUENCY: average >=1/week for 3 months; 4) SELF-EVALUATION unduly influenced by shape + weight; 5) NOT during anorexia nervosa; SEVERITY: MILD 1-3 episodes/week; MODERATE 4-7; SEVERE 8-13; EXTREME >=14/week; MEDICAL COMPLICATIONS OF PURGING: DENTAL: PERIMYLOLYSIS (acid erosion of enamel; palatal surface); PAROTID ENLARGEMENT (painless sialadenosis); RUSSELL SIGN: callus on dorsum of hand from self-induced vomiting; ESOPHAGEAL: MALLORY-WEISS TEARS; BARRETT ESOPHAGUS (chronic reflux); ELECTROLYTES: HYPOKALEMIA; HYPOCHLOREMIA; METABOLIC ALKALOSIS (vomiting); HYPOKALEMIA + METABOLIC ACIDOSIS (laxative abuse); HYPONATREMIA (large water + laxative use); CONSTIPATION (laxative rebound); PAROTID + SUBMANDIBULAR GLANDS: enlarged; amylase elevated; CARDIAC: arrhythmia from electrolytes; ENDOCRINE: irregular menses; LABORATORY: HYPOKALEMIA; low chloride; bicarbonate elevated (metabolic alkalosis); urinary chloride <15 (salivary loss vs. urinary); TREATMENT: CBT-BN: GOLD STANDARD; 20 sessions; interrupts binge-purge cycle; cognitive restructuring of body image; 50-80% reduction in binge-purge frequency; 20-40% remission; INTERPERSONAL THERAPY (IPT): alternative; delayed response vs. CBT; FLUOXETINE (Prozac): FDA 60 mg/day for BN; ONLY FDA-APPROVED MEDICATION; higher dose than depression; 1/3 achieve remission; COMBINATION CBT + FLUOXETINE: superior to monotherapy; TOPIRAMATE: off-label; reduces bingeing + purging; weight loss; cognitive side effects; BUPROPION: CONTRAINDICATED in BN (lowers seizure threshold + purging) | `text` |  |  |  |
-| AN, BN, BED, ARFID — Medical Complications, CBT, Medications | Bulimia Nervosa, BED, and ARFID | `bed_arfid` | BED Lisdexamfetamine (Vyvanse), Topiramate, CBT-BED, and ARFID DSM-5 Diagnostic Criteria | `select` |  |  |  |
-
-### First Episode Psychosis — `psychiatry_psychosis_first_episode_cf`
-
-Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
+Screen: 1 page(s) · 3 section(s) · 19 field(s) · UI LIVE · DB UNBOUND
 
 | Page | Section | Field id | Label | Type | Req | Bind | Opts |
 |---|---|---|---|---|---|---|---|
-| First Episode Psychosis Assessment | Psychosis Phenomenology | `primary_symptoms` | Primary Psychotic Symptoms | `select` |  |  |  |
-| First Episode Psychosis Assessment | Psychosis Phenomenology | `negative_symptoms` | Negative Symptom Severity | `select` |  |  |  |
-| First Episode Psychosis Assessment | Treatment and Coordinated Specialty Care | `antipsychotic` | Antipsychotic Selection (FEP) | `select` |  |  |  |
-| First Episode Psychosis Assessment | Treatment and Coordinated Specialty Care | `csc_program` | Coordinated Specialty Care (CSC) Program (NAVIGATE/OnTrackNY; team: psychiatrist, therapist, case manager, supported employment/education; individual resiliency training IRT; family education; peer support; goal: recovery and minimal DUP; referral to CSC within 2 weeks of FEP) | `text` |  |  |  |
+| Pediatric Overweight / Obesity Visit (AAP 2023) | Biometrics | `weight_kg` | Weight (kg) | `number` |  |  |  |
+| Pediatric Overweight / Obesity Visit (AAP 2023) | Biometrics | `height_cm` | Height (cm) | `number` |  |  |  |
+| Pediatric Overweight / Obesity Visit (AAP 2023) | Biometrics | `bmi` | BMI (kg/m²) | `number` |  |  |  |
+| Pediatric Overweight / Obesity Visit (AAP 2023) | Biometrics | `bmi_percentile` | BMI Percentile for Age and Sex | `number` |  |  |  |
+| Pediatric Overweight / Obesity Visit (AAP 2023) | Biometrics | `bmi_category` | Weight Category (CDC 2022) | `select` |  |  |  |
+| Pediatric Overweight / Obesity Visit (AAP 2023) | Biometrics | `bp` | BP (compare to age/sex/height percentile chart) | `text` |  |  |  |
+| Pediatric Overweight / Obesity Visit (AAP 2023) | Comorbidity Screening | `fasting_glucose` | Fasting Glucose (mg/dL — prediabetes ≥100) | `number` |  |  |  |
+| Pediatric Overweight / Obesity Visit (AAP 2023) | Comorbidity Screening | `hba1c` | HbA1c (%) | `number` |  |  |  |
+| Pediatric Overweight / Obesity Visit (AAP 2023) | Comorbidity Screening | `ast` | AST (U/L — MASLD screen) | `number` |  |  |  |
+| Pediatric Overweight / Obesity Visit (AAP 2023) | Comorbidity Screening | `alt` | ALT (U/L — MASLD screen; elevated if >1× ULN) | `number` |  |  |  |
+| Pediatric Overweight / Obesity Visit (AAP 2023) | Comorbidity Screening | `lipid_panel` | Fasting lipid panel obtained | `checkbox` |  |  |  |
+| Pediatric Overweight / Obesity Visit (AAP 2023) | Comorbidity Screening | `sleep_apnea_screen` | OSA screening questionnaire (PSQ-SA) / referral to sleep study | `checkbox` |  |  |  |
+| Pediatric Overweight / Obesity Visit (AAP 2023) | Comorbidity Screening | `orthopedic_concerns` | Orthopedic concern (SCFE / Blount disease — check gait) | `checkbox` |  |  |  |
+| Pediatric Overweight / Obesity Visit (AAP 2023) | Treatment Plan (AAP 2023 — Intensive Behavioral Health Treatment first) | `ibh_referral` | Intensive behavioral health treatment program referral (≥26 hrs/year — AAP first-line for all obesity) | `checkbox` |  |  |  |
+| Pediatric Overweight / Obesity Visit (AAP 2023) | Treatment Plan (AAP 2023 — Intensive Behavioral Health Treatment first) | `dietary_counseling` | Dietary Counseling Provided (limit SSBs / fast food, family meals, balanced MyPlate) | `textarea` |  |  |  |
+| Pediatric Overweight / Obesity Visit (AAP 2023) | Treatment Plan (AAP 2023 — Intensive Behavioral Health Treatment first) | `physical_activity` | Physical Activity Goal (60 min/day moderate-vigorous; screen time <2 hr/day) | `textarea` |  |  |  |
+| Pediatric Overweight / Obesity Visit (AAP 2023) | Treatment Plan (AAP 2023 — Intensive Behavioral Health Treatment first) | `medication` | Pharmacotherapy (if ≥12 yr with class 2+ obesity or comorbidities) | `select` |  |  |  |
+| Pediatric Overweight / Obesity Visit (AAP 2023) | Treatment Plan (AAP 2023 — Intensive Behavioral Health Treatment first) | `bariatric_referral` | Bariatric surgery referral (class 3 / severe comorbidities unresponsive to IBH; adolescent-specific program) | `checkbox` |  |  |  |
+| Pediatric Overweight / Obesity Visit (AAP 2023) | Treatment Plan (AAP 2023 — Intensive Behavioral Health Treatment first) | `notes` | Assessment and Plan | `textarea` |  |  |  |
 
-### Gender Dysphoria and Affirming Care — `psychiatry_gender_dysphoria_cf`
-
-Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Gender Dysphoria — Diagnosis, Developmental Considerations, Hormone Therapy, and Surgical Options | Gender Dysphoria Diagnosis and WPATH Standards of Care | `gender_overview` | DSM-5-TR Gender Dysphoria Criteria (Incongruence >=6 Months Plus Distress), WPATH SOC 8 Framework, and Non-Binary/Genderqueer Spectrum Recognition (GENDER DYSPHORIA: DSM-5-TR DEFINITION: MARKED INCONGRUENCE between experienced/expressed gender and assigned gender; DURATION >=6 MONTHS; ASSOCIATED DISTRESS or impaired functioning; CHILDREN CRITERIA (prepubertal; >=6 of 8 features): desire to be other gender; cross-dressing; cross-gender play; gender fantasy; rejection of own-gender toys/activities/peers; dislike of sexual anatomy; desire for primary sex characteristics of other gender; ADULT CRITERIA (>=2 of 6): incongruence between gender identity and primary/secondary sex characteristics; desire to REMOVE primary/secondary sex characteristics; desire for primary/secondary sex characteristics of other gender; desire to be treated as other gender; conviction of having feelings/reactions of other gender; PREVALENCE: ADULTS: 0.6% US adults identify as transgender; 0.1-0.5% diagnoses of gender dysphoria; YOUTH: 1-3% teens identify as trans or non-binary; WPATH STANDARDS OF CARE VERSION 8 (2022): COMPREHENSIVE FRAMEWORK; INFORMED CONSENT MODEL gaining acceptance; MENTAL HEALTH ASSESSMENT: not mandatory gatekeeper; supportive comprehensive care; MULTIDISCIPLINARY TEAM: psychiatry/psychology; endocrinology; surgery; social work; primary care; GENDER IDENTITY SPECTRUM: TRANSGENDER: gender identity differs from sex assigned at birth; NON-BINARY: neither exclusively male nor female; GENDERQUEER; GENDER-FLUID; AGENDER; DEMIGENDER; TERMINOLOGY PREFERENCE: always use patient-preferred pronouns + name (DEAD-NAMING harm); ASSOCIATED CONDITIONS: DEPRESSION (high prevalence; >50%); ANXIETY; AUTISM SPECTRUM DISORDER (higher prevalence of gender nonconformity); SUICIDALITY: higher than general population; VICTIMIZATION and discrimination; SOCIAL TRANSITION: chosen name; pronouns; clothing; bathrooms; independent of medical transition; reduces depression/anxiety in youth; LEGAL: name change; gender marker change on documents; varies by jurisdiction | `text` |  |  |  |
-| Gender Dysphoria — Diagnosis, Developmental Considerations, Hormone Therapy, and Surgical Options | Gender Dysphoria Diagnosis and WPATH Standards of Care | `adolescent_considerations` | Adolescent Gender Care: Tanner Stages, GnRH Analogue Pubertal Suppression Leuprolide/Histrelin, Reversibility, Bone Density, and Mental Health Outcomes Evidence | `select` |  |  |  |
-| Gender Dysphoria — Diagnosis, Developmental Considerations, Hormone Therapy, and Surgical Options | Gender-Affirming Hormone Therapy | `feminizing_hormones` | Feminizing Hormone Therapy: Estradiol Routes (Oral, Transdermal, IM), Anti-Androgen Spironolactone or Bicalutamide, Expected Feminization Timeline, and VTE Risk (Estradiol vs. Ethinyl Estradiol Comparison) (FEMINIZING HORMONE THERAPY (MTF/TRANSFEMININE): GOAL: feminizing effects; suppression of testosterone; ESTRADIOL: ESTRADIOL VALERATE IM: 2-5 mg IM every 1-2 weeks; ESTRADIOL CYPIONATE: 2-5 mg IM every 1-2 weeks; ORAL ESTRADIOL (17-BETA ESTRADIOL): 2-6 mg/day; TRANSDERMAL ESTRADIOL: PATCH 0.05-0.2 mg/day (2x/week); GEL 0.5-1.5 mg/day; lower VTE risk than oral; ESTRADIOL TARGET LEVELS: 100-200 pg/mL (Endocrine Society); sufficient for feminization; MONITORING: estradiol + testosterone every 3 months initially; then Q6-12 months; AVOID ETHINYL ESTRADIOL (combined OCP): HIGH VTE RISK (used historically; no longer recommended); ESTRADIOL vs. ETHINYL ESTRADIOL VTE RISK: estradiol has much lower VTE risk; still elevated vs. cisgender males; ANTI-ANDROGENS (for testosterone suppression): SPIRONOLACTONE: most common US; 100-300 mg/day; POTASSIUM-SPARING; monitor electrolytes; hyperkalemia risk; BICALUTAMIDE: androgen receptor antagonist; 25-100 mg/day; less diuretic effect; CYPROTERONE ACETATE: not available US; meningioma risk; Europe use; GnRH ANALOGUES: most effective at testosterone suppression; expensive; progestin addition controversial; FEMINIZATION TIMELINE: BREAST DEVELOPMENT: starts 3-6 months; max 2-3 years; DECREASED BODY HAIR: 6-12 months (gradual; may need laser); DECREASED LIBIDO: 1-3 months; DECREASED TESTICULAR VOLUME: 3-6 months; REDISTRIBUTION BODY FAT: 3-6 months; DECREASED MUSCLE MASS: 3-6 months; SKIN SOFTENING: 3-6 months; IRREVERSIBLE: breast development; REVERSIBLE: most other changes; BONE LOSS RISK: adequate estrogen prevents bone loss; DXA at baseline; CARDIOVASCULAR: stroke risk monitoring; VTE risk monitoring; MONITORING: LFTs; electrolytes; CBC; lipids; glucose; prolactin; bone density; PROLACTINOMA RISK: rare; high-dose estradiol; monitor prolactin | `text` |  |  |  |
-| Gender Dysphoria — Diagnosis, Developmental Considerations, Hormone Therapy, and Surgical Options | Gender-Affirming Hormone Therapy | `masculinizing_hormones` | Masculinizing Hormone Therapy: Testosterone IM/Transdermal/SC, Polycythemia Monitoring, Vaginal Atrophy Management, Contraception (Testosterone Not Contraceptive), and Chest Reconstruction Surgery | `select` |  |  |  |
-
-### OCD — `psychiatry_ocd_cf`
-
-Screen: 1 page(s) · 3 section(s) · 5 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Obsessive-Compulsive Disorder: Diagnosis, Severity, and Multimodal Management | OCD Diagnosis, Insight Specifiers, Y-BOCS Severity, and Differential | `ocd_class` | OCD DSM-5: Obsessions Time-Consuming Distressing Recognized as Own; Compulsions Repetitive Behaviors Mental Acts Reduce Anxiety; Specifiers: Good-Fair Insight; Poor Insight; Absent Insight Delusional Beliefs; Tic-Related; Y-BOCS-II Severity: 0-7 Subclinical; 8-15 Mild; 16-23 Moderate; 24-31 Severe; 32-40 Extreme; Contamination Symmetry Harm Taboo Thoughts Checking Counting Hoarding OCD Spectrum; PANDAS PANS Pediatric Acute-Onset Neuropsychiatric; Related Disorders: Body Dysmorphic Disorder BDD; Hoarding Disorder; Trichotillomania Hair Pulling; Excoriation Skin Picking; Tourette Tic Disorder | `select` |  |  |  |
-| Obsessive-Compulsive Disorder: Diagnosis, Severity, and Multimodal Management | OCD Diagnosis, Insight Specifiers, Y-BOCS Severity, and Differential | `ocd_severity` | OCD Severity Assessment: Y-BOCS-II Total Score; Obsession Subscale 0-20; Compulsion Subscale 0-20; OCD-DYBOC Dimensional; BABS Insight; CPRS-OC; PHQ-9 Comorbid Depression; GAD-7 Anxiety; Functional Impairment: Work School Social Relationships; Time Per Day Hours Rituals; Avoidance Behaviors; Family Accommodation Scale [FAS] Family Members Enabling Rituals; Global Assessment Functioning [GAF]; Y-BOCS Total Severity Mapping: Mild 8-15 Target ERP Outpatient; Moderate 16-23 ERP+SSRI First-Line; Severe 24-31 ERP Intensive+Medication Optimize; Extreme 32-40 Residential/PHP+Medication Augment+TMS/DBS Consider -- SEVERITY DOCUMENTATION: Y-BOCS-II TOTAL SCORE [0-40]: OBSESSION SUBSCALE [0-20]: TIME SPENT OBSESSIONS [0=NONE; 4=ABOVE 8H/DAY]; OBSESSION INTERFERENCE [0=NONE; 4=INCAPACITATING]; OBSESSION DISTRESS [0=NONE; 4=EXTREME]; RESISTANCE TO OBSESSIONS [0=ALWAYS RESISTS; 4=COMPLETELY YIELDS]; CONTROL OVER OBSESSIONS [0=COMPLETE CONTROL; 4=NO CONTROL]; COMPULSION SUBSCALE [0-20]: TIME SPENT COMPULSIONS; INTERFERENCE; DISTRESS IF COMPULSIONS PREVENTED; RESISTANCE TO COMPULSIONS; CONTROL OVER COMPULSIONS; INSIGHT RATINGS [BABS; BROWN ASSESSMENT BELIEFS SCALE; 0-24; HIGHER=POORER INSIGHT]; FAMILY ACCOMMODATION [FAS; FAMILY ACCOMMODATION SCALE; DOCUMENT FAMILY PARTICIPATION IN RITUALS = WORST PREDICTOR TREATMENT RESPONSE]; COMORBIDITY SCREEN [CRITICAL; 90% HAVE COMORBIDITY]: MAJOR DEPRESSION [50-70%]; ANXIETY DISORDERS [PANIC; GAD; SOCIAL; SPECIFIC PHOBIA]; BODY DYSMORPHIC DISORDER; EATING DISORDERS; TICS/TOURETTE [30%]; ADHD; AUTISM SPECTRUM; PERSONALITY DISORDERS [OBSESSIVE-COMPULSIVE PERSONALITY ≠ OCD]; RISK [DOCUMENT]: SUICIDAL IDEATION [ABOVE 10X RISK; OCD = HIGH RISK; AKATHISIA RISK ON SSRI]; SELF-HARM; FAMILY HISTORY OCD [40-65% HERITABILITY]; TRAUMA HISTORY | `text` |  |  |  |
-| Obsessive-Compulsive Disorder: Diagnosis, Severity, and Multimodal Management | OCD Treatment: ERP Psychotherapy, SSRI Selection, and Augmentation | `ocd_therapy` | OCD First-Line Therapy: Exposure Response Prevention ERP Gold Standard CBT; Therapist-Guided In-Vivo Imaginal Exposures Hierarchy; Response Prevention Resist Compulsion; 16-20 Sessions Weekly Intensive Preferred; ERP Response Rate 60-70%; Inhibitory Learning Model; Virtual Reality Exposures; SPACE Supportive Parenting Pediatric; ACT Acceptance Commitment Therapy OCD; Inference-Based CBT I-CBT; ICBT Internet-Based Self-Guided CBT; Residential PHP Intensive Severe; Online ERP Platforms NOCD OCD Relief; Telehealth ERP; Waitlist Problem: Access ERP | `select` |  |  |  |
-| Obsessive-Compulsive Disorder: Diagnosis, Severity, and Multimodal Management | OCD Treatment: ERP Psychotherapy, SSRI Selection, and Augmentation | `ocd_medications` | OCD SSRI Pharmacotherapy High-Dose: Sertraline 200mg Max Titrate Slowly; Fluoxetine 60-80mg; Fluvoxamine 300mg FDA-Approved Peds; Paroxetine 60mg; Escitalopram 20-40mg Off-Label; Clomipramine TCA 250mg Most Effective SSRI-Refractory SE Anticholinergic Cardiac; Adequate Trial 12-16 Weeks High Dose Before Switch; Augmentation SSRI-Refractory: Risperidone 0.5-2mg Especially Tic-Related; Aripiprazole 10-30mg; Memantine 10-20mg; N-Acetylcysteine NAC Glutamatergic; Lamotrigine; Riluzole Glutamate; Ondansetron; TMS Transcranial Magnetic Stimulation OFC DLPFC FDA 2018 DeepTMS; DBS Deep Brain Stimulation Anterior Limb Internal Capsule Nucleus Accumbens Severe Refractory; Glutamate Hypothesis OCD -- OCD PHARMACOTHERAPY: SSRI FIRST-LINE [HIGH-DOSE REQUIRED; HIGHER DOSES THAN DEPRESSION]: SERTRALINE [ZOLOFT; 200 mg/DAY MAX [DOUBLE DEPRESSION DOSE]; FDA-APPROVED; START 25-50 mg TITRATE]; FLUOXETINE [PROZAC; 60-80 mg/DAY EFFECTIVE DOSE; FDA-APPROVED; START 20 mg]; FLUVOXAMINE [LUVOX; 300 mg/DAY MAX; FDA-APPROVED ADULT+PEDIATRIC ABOVE 8Y; DIVIDED BID; STRONG CYP1A2 INHIBITOR]; PAROXETINE [PAXIL; 60 mg/DAY; DISCONTINUATION SYNDROME SEVERE]; ESCITALOPRAM [LEXAPRO; 20-40 mg/DAY OFF-LABEL; ABOVE 20 mg NOT FDA-APPROVED]; ADEQUATE TRIAL [12-16 WEEKS AT MAXIMUM TOLERATED DOSE BEFORE DECLARING FAILURE; OCD SLOWER RESPONSE THAN DEPRESSION]; CLOMIPRAMINE [ANAFRANIL; TCA; MOST EFFECTIVE SINGLE AGENT; 200-250 mg/DAY; SUPERIOR SSRIS IN META-ANALYSIS; RESERVED SSRI-FAILURES; SE: ANTICHOLINERGIC; QTc PROLONGATION ECG; SEIZURE ABOVE 250 mg; LETHAL OVERDOSE; MONITOR TCA LEVEL]; AUGMENTATION STRATEGIES [PARTIAL SSRI RESPONSE]: RISPERIDONE [0.5-2 mg/DAY; STRONGEST EVIDENCE AUGMENTATION; ESPECIALLY TIC-RELATED OCD; D2 ANTAGONIST; 5HT2A; METABOLIC MONITORING]; ARIPIPRAZOLE [10-30 mg/DAY; PARTIAL D2 AGONIST; LESS METABOLIC; EMERGING EVIDENCE]; MEMANTINE [10-20 mg/DAY; NMDA ANTAGONIST; REDUCES GLUTAMATE; 3 RCTs POSITIVE]; N-ACETYLCYSTEINE [NAC; 1200-3000 mg/DAY; GLUTAMATERGIC MODULATOR; MODEST RCT DATA]; LAMOTRIGINE [100-200 mg; GLUTAMATE STABILIZATION]; RILUZOLE [50-100 mg; AMYOTROPHIC LAT SCLEROSIS DRUG; GLUTAMATE MODULATION; SMALL OCD TRIAL]; ONDANSETRON [0.5-1 mg BID; 5HT3 ANTAGONIST; SMALL TRIALS]; NEUROMODULATION [TREATMENT-REFRACTORY]: TMS [TRANSCRANIAL MAGNETIC STIMULATION; DEEP TMS BRAINSWAY FDA 2018 OCD; ORBITOFRONTAL CORTEX [OFC] TARGET; 29 SESSIONS OVER 6 WEEKS; RESPONSE 38% vs 11% SHAM; NOW ALSO SUPP OFC+PREFRONT]; DBS [DEEP BRAIN STIMULATION; ANTERIOR LIMB INTERNAL CAPSULE [ALIC]; NUCLEUS ACCUMBENS; SUBTHALAMIC NUCLEUS [STN]; SEVERE REFRACTORY [AT LEAST 5 TREATMENT FAILURES]; 40-60% RESPONSE; INVESTIGATIONAL]; GAMMA KNIFE [NON-INVASIVE; ANTERIOR CAPSULOTOMY; VERY REFRACTORY; LAST RESORT]; KETAMINE [IV INFUSION; RAPID ACUTE ANTI-OCD; GLUTAMATE MECHANISM; RESEARCH STAGE] | `text` |  |  |  |
-| Obsessive-Compulsive Disorder: Diagnosis, Severity, and Multimodal Management | OCD Management Notes | `ocd_mgmt_notes` | OCD Management Notes and Psychiatry/Psychology ERP Therapist/Pharmacy/Pediatric Peds PANDAS/Neurology TMS DBS/Primary Care/Social Work/Family Accommodation Reduction/OCD Support Groups IOCDF/Nursing Coordination | `textarea` |  |  |  |
-
-### OCD Management — `psychiatry_ocd_management_cf`
-
-Screen: 1 page(s) · 2 section(s) · 11 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Obsessive-Compulsive Disorder (OCD): Comprehensive Management | OCD Assessment and Symptom Characterization | `ocd_ybocs` | Y-BOCS Score (Yale-Brown Obsessive Compulsive Scale) — 0-40; severity: 0-7 subclinical, 8-15 mild, 16-23 moderate, 24-31 severe, 32-40 extreme; assess obsessions (0-20) and compulsions (0-20) separately; Y-BOCS-II is updated version; response to treatment defined as 35% reduction from baseline | `text` |  |  |  |
-| Obsessive-Compulsive Disorder (OCD): Comprehensive Management | OCD Assessment and Symptom Characterization | `ocd_subtype` | OCD Symptom Dimensions | `select` |  |  |  |
-| Obsessive-Compulsive Disorder (OCD): Comprehensive Management | OCD Assessment and Symptom Characterization | `ocd_functional_impairment` | Functional Impairment | `select` |  |  |  |
-| Obsessive-Compulsive Disorder (OCD): Comprehensive Management | OCD Assessment and Symptom Characterization | `ocd_family_accommodation` | Family Accommodation Assessment | `select` |  |  |  |
-| Obsessive-Compulsive Disorder (OCD): Comprehensive Management | Treatment Planning and Medication | `ocd_erp` | Exposure and Response Prevention (ERP) — GOLD STANDARD | `select` |  |  |  |
-| Obsessive-Compulsive Disorder (OCD): Comprehensive Management | Treatment Planning and Medication | `ocd_ssri` | First-Line SSRI Therapy | `select` |  |  |  |
-| Obsessive-Compulsive Disorder (OCD): Comprehensive Management | Treatment Planning and Medication | `ocd_clomipramine` | Clomipramine (Anafranil) — TCA with Serotonin Reuptake Inhibition | `select` |  |  |  |
-| Obsessive-Compulsive Disorder (OCD): Comprehensive Management | Treatment Planning and Medication | `ocd_augmentation` | Augmentation Strategies (SSRI Partial Response) | `select` |  |  |  |
-| Obsessive-Compulsive Disorder (OCD): Comprehensive Management | Treatment Planning and Medication | `ocd_tms` | TMS (Transcranial Magnetic Stimulation) | `select` |  |  |  |
-| Obsessive-Compulsive Disorder (OCD): Comprehensive Management | Treatment Planning and Medication | `ocd_dbs` | DBS (Deep Brain Stimulation) and Surgical Options | `select` |  |  |  |
-| Obsessive-Compulsive Disorder (OCD): Comprehensive Management | Treatment Planning and Medication | `ocd_notes` | OCD Management Notes and Interdisciplinary Care Plan | `textarea` |  |  |  |
-
-### OCD Treatment — `psychiatry_ocd_treatment_cf`
-
-Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| OCD — ERP, SSRI High-Dose, Clomipramine, Augmentation, DBS | OCD Diagnosis and Severity Assessment | `ocd_dx` | DSM-5 OCD Criteria, Y-BOCS Severity Scale, and Insight Specifiers (OCD DIAGNOSTIC FEATURES: DSM-5: OBSESSIONS: recurrent persistent thoughts/urges/images + anxiety + attempts to suppress/neutralize; COMPULSIONS: repetitive behaviors or mental acts to reduce anxiety; time-consuming (>1h/day) OR significant distress/impairment; NOT due to substances or medical condition; INSIGHT SPECIFIERS: GOOD/FAIR INSIGHT (recognizes OCD beliefs unlikely true); POOR INSIGHT (thinks beliefs probably true); ABSENT INSIGHT/DELUSIONAL BELIEFS (convinced true); RELATED DISORDER SPECIFIER: tic-related; PREVALENCE: 2-3% lifetime; EQUAL male/female; bimodal onset (childhood + early adulthood); CLINICAL DIMENSIONS: CONTAMINATION/CLEANING; SYMMETRY/ORDERING; FORBIDDEN THOUGHTS (aggressive, sexual, religious); HARM obsessions; HOARDING (separate diagnosis in DSM-5); YALE-BROWN OBSESSIVE-COMPULSIVE SCALE (Y-BOCS): GOLD STANDARD severity measure; 10 items (5 obsession + 5 compulsion); each 0-4; total 0-40; CATEGORIES: 0-7 = subclinical; 8-15 = mild; 16-23 = moderate; 24-31 = severe; 32-40 = extreme; 40% REDUCTION in Y-BOCS = treatment response; Y-BOCS-II: updated version; OCD vs. GAD vs. PSYCHOSIS: OCD: ego-dystonic obsessions; recognized as abnormal; compulsions; anxiety; GAD: ego-syntonic worry about real-world events; rumination; PSYCHOSIS: ego-syntonic delusions; no insight; BODY DYSMORPHIC DISORDER (BDD): OC spectrum disorder; preoccupation with perceived bodily defect; TRICHOTILLOMANIA; SKIN PICKING: OC spectrum; TICS: OC spectrum; Tourette comorbidity; HOARDING DISORDER: separate DSM-5 category; egosyntonic; impaired discarding | `text` |  |  |  |
-| OCD — ERP, SSRI High-Dose, Clomipramine, Augmentation, DBS | OCD Diagnosis and Severity Assessment | `ocd_cbt` | ERP Therapy Protocol and IOCDF Resources | `select` |  |  |  |
-| OCD — ERP, SSRI High-Dose, Clomipramine, Augmentation, DBS | OCD Pharmacotherapy | `ocd_meds` | SSRI High-Dose Strategy, Clomipramine, and HIGHER DOSES Required for OCD vs. Depression (OCD PHARMACOTHERAPY: SSRI HIGH-DOSE REQUIRED: OCD typically requires HIGHER DOSES than depression; response delayed (8-12 weeks at adequate dose before switching); FIRST-LINE SSRIs (alphabetical): FLUVOXAMINE: FDA-approved OCD (adult and child >=8); 300 mg/day max; QD or BID; multiple drug interactions (1A2 + 3A4 inhibition); FLUOXETINE: FDA-approved (adult and child >=7); 60-80 mg/day; PAROXETINE: FDA-approved (adults); 40-60 mg/day; avoid in pregnancy; withdrawal syndrome; SERTRALINE: FDA-approved (adult and child >=6); 200-250 mg/day; DOSE ESCALATION: WAIT 8-12 weeks at full dose before declaring failure; SERUM LEVEL: not routinely monitored for SSRIs; CLOMIPRAMINE (ANAFRANIL): TRICYCLIC ANTIDEPRESSANT; POTENT SEROTONIN REUPTAKE INHIBITOR; FDA-approved for OCD (first FDA-approved OCD medication 1990); DOSE: 25-50 mg/day start; titrate to 150-250 mg/day; SUPERIOR to SSRIs IN HEAD-TO-HEAD (modest superiority but TCA side effects); COMBINATION: clomipramine + SSRI (use caution; serotonin syndrome risk; clomipramine levels increased by SSRIs); SIDE EFFECTS: anticholinergic; cardiac (QTc prolongation; ECG monitoring); SEIZURES at high doses; ORTHOSTASIS; SEDATION; CONTRAINDICATION: MAOI; recent MI; ECG MONITORING: before start + at stable dose; CHOOSE: SSRI for most patients (safety + tolerability); CLOMIPRAMINE for SSRI failures or severe refractory; TRIAL DURATION: 12 weeks at adequate dose; 2-3 different SSRIs before clomipramine; INOSITOL: adjunct; limited evidence; GLUTAMATE MODULATORS: riluzole, memantine, N-acetylcysteine: emerging | `text` |  |  |  |
-| OCD — ERP, SSRI High-Dose, Clomipramine, Augmentation, DBS | OCD Pharmacotherapy | `augmentation` | Antipsychotic Augmentation, DBS, and PANDAS-PANS Treatment | `select` |  |  |  |
-
-### Opioid Use Disorder — `psychiatry_oud_cf`
-
-Screen: 1 page(s) · 3 section(s) · 5 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Opioid Use Disorder: DSM-5 Diagnosis, COWS Assessment, and MOUD | OUD Diagnosis: DSM-5 Criteria, COWS, and Risk Assessment | `oud_class` | OUD DSM-5 Criteria: 11 Criteria 2+ = Disorder Mild 2-3 Moderate 4-5 Severe 6+: Opioids Taken Larger Amounts Longer Intended; Persistent Desire or Unsuccessful Efforts to Cut Down; Great Deal of Time Spent Obtaining Using Recovering; Craving Strong Desire; Failure Fulfill Major Role Obligations; Continued Use Despite Social Interpersonal Problems; Important Activities Abandoned; Recurrent Use Physically Hazardous; Continued Use Despite Physical Psychological Problems; Tolerance; Withdrawal; Severity Mild Moderate Severe; COWS Clinical Opiate Withdrawal Scale: 0-4 Not Significant 5-12 Mild 13-24 Moderate 25-36 Moderately Severe Above 36 Severe; COWS Components: Pulse HR; GI Upset; Sweating; Tremor; Restlessness; Yawning; Pupil Size; Anxiety Irritability; Bone Joint Aches; Goosebumps; Runny Nose; AUDIT-C Alcohol; DAST-10 Drug; PHQ-9 Depression Comorbid; HIV Hepatitis C Testing; Urine Drug Screen Baseline; PDMP Check | `select` |  |  |  |
-| Opioid Use Disorder: DSM-5 Diagnosis, COWS Assessment, and MOUD | OUD Diagnosis: DSM-5 Criteria, COWS, and Risk Assessment | `oud_risk` | OUD Overdose Risk and Harm Reduction: Current Drugs Used Route Frequency; Fentanyl Exposure Confirmation Drug Screen; Tolerance Assessment Last Use Amount; Xylazine Wounds Synthetic Adulterant; Naloxone Prescribed Home Intranasal 4mg; Naloxone Administered Count; Prior Overdose History; Housing Stability; Social Support; Co-occurring Mental Health PHQ-9 PTSD; CAGE AUD; Polysubstance Use; Syringe Service Programs SSP; Linkage to Treatment; SBIRT Screening Brief Intervention Referral; Low-Threshold Care; Contingency Management Vouchers; Recovery Capital -- OUD OVERDOSE RISK AND HARM REDUCTION: FENTANYL ERA [MODERN OUD LANDSCAPE]: ILLICIT DRUG SUPPLY 90%+ FENTANYL-CONTAMINATED [HEROIN LARGELY GONE; FENTANYL 100X MORPHINE; CARFENTANIL 10000X]; XYLAZINE [VET SEDATIVE ADULTERANT; NON-OPIOID; NALOXONE DOES NOT REVERSE XYLAZINE SEDATION; GIVES MORE TIME; BUT XYLAZINE WOUNDS CHARACTERISTIC ULCERATIONS ARMS LEGS; RAPIDLY INCREASING 25-75% SAMPLES DEPENDING REGION]; OVERDOSE RISK FACTORS: REDUCED TOLERANCE [POST-INCARCERATION; POST-HOSPITALIZATION; RECENT DETOX WITHOUT MOUD; HIGH MORTALITY RISK FIRST 2 WEEKS POST-RELEASE]; POLYSUBSTANCE [BENZODIAZEPINE + OPIOID = 4X MORTALITY; ALCOHOL; STIMULANTS MASK OPIOID SEDATION]; ALONE USE [HIGHER RISK NO RESCUE]; HIGH-DOSE OPIOID MED [OVER 90 MME/DAY PRESCRIPTION]; HISTORY NONFATAL OVERDOSE [STRONGEST PREDICTOR]; MENTAL HEALTH [SEVERE DEPRESSION; PTSD; PSYCHOSIS]; HOMELESSNESS; NALOXONE DISTRIBUTION [PRESCRIBE ALL PATIENTS OUD AND ALL PATIENTS PRESCRIBED OPIOIDS ABOVE 50 MME]: NARCAN NASAL SPRAY [4 mg INTRANASAL; FDA OTC 2023]; KLOXXADO [8 mg NASAL]; ZIMHI [5 mg IM AUTOINJECTOR]; REZIA [3 mg NASAL; EU]; TRAINING [WITNESS OVERDOSE; CALL 911; RESCUE BREATHS; NALOXONE; RECOVERY POSITION; MULTIPLE DOSES FENTANYL MAY REQUIRE 2-4 DOSES]; HARM REDUCTION SERVICES: SYRINGE SERVICE PROGRAMS [SSP; CLEAN NEEDLES; WOUND CARE; NALOXONE; LINKAGE TO MOUD; NOT INCREASE DRUG USE; REDUCE HIV HCV TRANSMISSION; REDUCE OVERDOSE DEATH]; DRUG CHECKING SERVICES [FENTANYL TEST STRIPS; DRUG CHECKING MACHINES; INFORM USERS OF ADULTERANTS]; SAFE SUPPLY [HYDROMORPHONE PRESCRIBING; EMERGING CANADA BC; NOT FDA APPROVED US]; CONTINGENCY MANAGEMENT [CM; EVIDENCE-BASED; VOUCHERS/PRIZES FOR NEGATIVE UDS; STIMULANT USE DISORDER HIGHLY EFFECTIVE; OUD ADJUNCT]; SBIRT [SCREENING BRIEF INTERVENTION REFERRAL TO TREATMENT; PRIMARY CARE EMERGENCY DEPARTMENT OPPORTUNISTIC]; GOOD SAMARITAN LAWS [LEGAL PROTECTION CALLING 911 OVERDOSE; VARIES STATE; COUNSEL PATIENTS] | `text` |  |  |  |
-| Opioid Use Disorder: DSM-5 Diagnosis, COWS Assessment, and MOUD | MOUD: Buprenorphine, Methadone, and Naltrexone Protocols | `oud_treatment` | MOUD FDA-Approved Medications: Buprenorphine-Naloxone Suboxone 8/2-16/4-24/6mg SL QD; Partial Agonist mu; COWS 8+ Before Induction or Low-Dose Micro-Dosing; X-Waiver Removed DEA 2023 Any DEA Provider; Buprenorphine Sublocade 300mg SQ Monthly Injectable; Brixelle 150mg IMSC; Methadone 40-120mg QD Full Agonist Opioid Treatment Program OTP Only Federally Regulated; Take-Home Doses After Compliance; Methadone QTc Prolongation ECG Baseline; Naltrexone Vivitrol 380mg IM Q4W Complete Opioid Free 7-10 Days Before; Oral Naltrexone 50mg QD; Adherence Issue Oral; Low-Dose Buprenorphine Induction Bernese Method No COWS Required; Clonidine 0.1-0.3mg Q6H Autonomic Withdrawal Bridge; Loperamide GI; NSAIDs Aches; Dicyclomine Cramping; All MOUD Reduce Overdose Mortality 50-70% | `select` |  |  |  |
-| Opioid Use Disorder: DSM-5 Diagnosis, COWS Assessment, and MOUD | MOUD: Buprenorphine, Methadone, and Naltrexone Protocols | `oud_notes_detail` | OUD Management Plan and Notes: DSM-5 Severity Score, COWS at Induction, MOUD Selected and Dose, Induction Method Standard or Micro-Dosing, Naloxone Prescribed, PDMP Checked Date, HIV HCV Status, Urine Drug Screen Results, Co-Occurring Mental Health Treatment, Housing Status, Recovery Support Services, MAT Waiver or OTP Referral, Next Visit Plan, Coordination Notes | `textarea` |  |  |  |
-| Opioid Use Disorder: DSM-5 Diagnosis, COWS Assessment, and MOUD | OUD Management Notes | `oud_mgmt_notes` | OUD Management Notes and Addiction Medicine or Psychiatry/Primary Care MOUD Prescribing/Pharmacy Suboxone Sublocade/Methadone OTP/Counseling Individual Group/Peer Recovery Support Specialist/Social Work Housing Transportation/Infectious Disease HIV HCV/Obstetrics Pregnancy MOUD/Nursing Naloxone Training/Emergency Medicine Overdose Linkage/Case Management/Pain Management Coordination | `textarea` |  |  |  |
-
-### Opioid Use Disorder — `psychiatry_opioid_use_disorder_cf`
+### Pediatric Sepsis — `pediatrics_sepsis_shock_cf`
 
 Screen: 1 page(s) · 1 section(s) · 2 field(s) · UI LIVE · DB UNBOUND
 
 | Page | Section | Field id | Label | Type | Req | Bind | Opts |
 |---|---|---|---|---|---|---|---|
-| Opioid Use Disorder — MOUD and Overdose | Assessment and MOUD Selection | `oud_f1` | OUD Assessment: DSM-5 2+ of 11 Criteria 12 Months; COWS Score Opioid Withdrawal (8+ = Moderate; 13+ = Moderately Severe; Over 24 = Severe; Symptoms 6-12H Short-Acting; 36-48H Long-Acting); PDMP CHECK BEFORE PRESCRIBING; NALOXONE: Prescribe All OUD Patients; Train on Use; Intranasal Narcan 4 mg; Higher Doses for Fentanyl; Multiple Doses May Be Needed; Call 911; OVERDOSE SIGNS: Unresponsive; Slow/No Breathing; Blue Lips; Pinpoint Pupils; Recovery Position if Breathing Returns; STIMULANT + FENTANYL: Fentanyl Test Strips; Harm Reduction Essential | `text` |  |  |  |
-| Opioid Use Disorder — MOUD and Overdose | Assessment and MOUD Selection | `oud_f2` | MOUD Options and Pregnancy | `select` |  |  |  |
+| Pediatric Sepsis and Shock — Recognition, Resuscitation, and Antibiotic Therapy | Definition, Recognition, and Etiology | `psep_f1` | Pediatric Sepsis Evaluation: EPIDEMIOLOGY (75000 PEDIATRIC SEPSIS CASES US ANNUALLY; 7200 DEATHS; INCIDENCE INCREASING; MORTALITY 10-20 pct; NEONATES AND IMMUNOCOMPROMISED HIGHEST RISK; DEFINITIONS PEDIATRIC SEPSIS (SEPSIS: LIFE-THREATENING ORGAN DYSFUNCTION CAUSED BY DYSREGULATED HOST RESPONSE TO INFECTION; PHOENIX SEPSIS CRITERIA NEW 2024; PRIOR SIRS-BASED DEFINITION PEDIATRIC OLDER; SIRS IN CHILDREN (TWO OR MORE: TEMPERATURE OVER 38.5 Or UNDER 36C; HEART RATE ABOVE AGE-APPROPRIATE; RESPIRATORY RATE ABOVE AGE-APPROPRIATE; WBC ABNORMAL FOR AGE; SEPTIC SHOCK: SEPSIS WITH CARDIOVASCULAR DYSFUNCTION REQUIRING FLUID AND VASOPRESSOR; COMMON CAUSES BY AGE (NEONATES UNDER 28 DAYS: GBS B STREPTOCOCCUS; E COLI; LISTERIA; HERPES SIMPLEX; INFANTS 1-3 MONTHS: GBS GRAM NEGATIVES STREP PNEUMONIAE; OLDER INFANTS CHILDREN: STREP PNEUMO MOST COMMON COMMUNITY; N. MENINGITIDIS VACCINE-PREVENTABLE; H. INFLUENZAE B VACCINE-PREVENTABLE; STAPHYLOCOCCUS AUREUS MRSA; GRAM NEGATIVES UTI SOURCE; VIRAL: INFLUENZA RSV ENTEROVIRUS SEVERE YOUNG; IMMUNOCOMPROMISED: GRAM NEGATIVE FUNGAL VIRAL; CLINICAL RECOGNITION (VITAL SIGN ALERTS AGE-APPROPRIATE THRESHOLDS; INFANTS POOR FEEDING HYPOTONIA BULGING FONTANELLE RASH; OLDER CHILDREN FEVER CHILLS ALTERED MENTAL STATUS; PETECHIAE PURPURA MENINGOCOCCEMIA EMERGENCY; CAPILLARY REFILL OVER 2 SECONDS COOL EXTREMITIES; HYPOTENSION LATE SIGN PEDIATRICS; LABS: CBC WITH DIFFERENTIAL; CMP LACTATE; BLOOD CULTURES 2 SETS; URINALYSIS CULTURE LUMBAR PUNCTURE) | `text` |  |  |  |
+| Pediatric Sepsis and Shock — Recognition, Resuscitation, and Antibiotic Therapy | Definition, Recognition, and Etiology | `psep_f2` | Resuscitation, Antibiotics, and Vasopressors | `select` |  |  |  |
 
-### PMDD — `psychiatry_pmdd_cf`
-
-Screen: 1 page(s) · 1 section(s) · 2 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| PMDD and Premenstrual Syndrome | Diagnosis and Treatment | `pmdd_f1` | PMDD Diagnosis: DSM-5 CRITERIA: 5+ Symptoms in Luteal Phase (Last Week Before Menses); Resolve Within Few Days of Onset; Markedly Interfere with Function; CORE SYMPTOMS: Marked Affective Lability; Irritability or Anger; Depressed Mood; Marked Anxiety or Tension; Decreased Interest; Concentration Difficulty; Fatigue; Appetite Change or Food Craving; Sleep Change; Overwhelmed; Physical (Breast Tenderness; Bloating; Joint/Muscle Pain); PROSPECTIVE DAILY RATING: Daily Record Severity of Problems (DRSP) or Penn Daily Symptom Report x2 Cycles to Confirm Luteal Pattern; DIFFERENTIATE: Premenstrual Exacerbation (PME) of Underlying Disorder (MDD; GAD; Bipolar; BPD); PME = Symptoms Continue After Menses; WORKUP: TSH; Pregnancy Test; Hormone Panel Not Diagnostic; Chart Menstrual Cycle; SEVERITY: PMS (Milder; Distress Without Functional Impairment); PMDD (DSM-5; Marked Functional Impairment) | `text` |  |  |  |
-| PMDD and Premenstrual Syndrome | Diagnosis and Treatment | `pmdd_f2` | PMDD Treatment | `select` |  |  |  |
-
-### PTSD — `psychiatry_ptsd_cf`
-
-Screen: 1 page(s) · 2 section(s) · 3 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| PTSD: DSM-5 Diagnosis, Trauma-Focused Psychotherapy, and Pharmacotherapy | PTSD Diagnosis, DSM-5 Criteria, and Symptom Cluster Assessment | `ptsd_class` | DSM-5 Criterion A: Exposure Death Actual Threatened Serious Injury Sexual Violence Direct Witness Indirect Learning Close; B Re-experiencing: Intrusive Memories Nightmares Flashbacks Psychological Reactivity Physiological; C Avoidance: Internal External Cues; D Negative Cognitions Mood: Distorted Blame Shame Guilt Diminished Interest Detachment Constricted Affect; E Arousal: Irritability Aggression Self-Destructive Hypervigilance Exaggerated Startle Sleep; Duration Above 1M; PCL-5 PTSD Checklist Scale 0-80; CAPS-5; Dissociative Subtype Depersonalization Derealization; Complex PTSD ICD-11 | `select` |  |  |  |
-| PTSD: DSM-5 Diagnosis, Trauma-Focused Psychotherapy, and Pharmacotherapy | PTSD Diagnosis, DSM-5 Criteria, and Symptom Cluster Assessment | `ptsd_treatment` | PTSD 1st Line Trauma-Focused Psychotherapy: CPT Cognitive Processing Therapy 12 Session Protocol Resick; PE Prolonged Exposure 8-15 Sessions Imaginal+In-Vivo Foa; EMDR Eye Movement Desensitization Reprocessing 3-Phase Shapiro; TF-CBT Trauma-Focused CBT; Written Exposure Therapy WET 5 Sessions; SSRI: Sertraline Zoloft 50-200mg FDA PTSD; Paroxetine Paxil 20-60mg FDA; SNRI: Venlafaxine Effexor XR 75-225mg Non-FDA Good Evidence; Prazosin Alpha-1 Blocker Nightmares 1-5mg BIS Trial; Mirtazapine; Avoid Benzodiazepines PTSD; MDMA-Assisted Therapy Phase 3 MAPP; Stellate Ganglion Block; Ketamine; TMS Transcranial Magnetic -- PTSD TREATMENT: FIRST-LINE TRAUMA-FOCUSED PSYCHOTHERAPY [SUPERIOR PHARMACOTHERAPY ALONE; RECOMMENDED ALL SEVERITY]: CPT [COGNITIVE PROCESSING THERAPY]: STRUCTURE [12 WEEKLY 60-MINUTE SESSIONS; INDIVIDUAL OR GROUP]; MECHANISM [IDENTIFY MODIFY STUCK POINTS [DISTORTED BELIEFS ABOUT TRAUMA]; COGNITIVE RESTRUCTURING SHEETS; WRITTEN TRAUMA ACCOUNT STANDARD+COGNITIVE ONLY PROTOCOL]; EFFICACY [45-50% RESPONSE RATE; VA/DOD GUIDELINE STRONG RECOMMENDATION; BEST EVIDENCE SEXUAL ASSAULT]; RESICK PROTOCOL [STANDARDIZED MANUAL]; PE [PROLONGED EXPOSURE]: STRUCTURE [8-15 90-MINUTE SESSIONS; INDIVIDUAL]; MECHANISM [IMAGINAL EXPOSURE [RETELLING TRAUMA NARRATIVE REPEATEDLY; PROCESS EMOTIONS]; IN-VIVO EXPOSURE [GRADUAL APPROACH AVOIDED SITUATIONS; HIERARCHY]; PSYCHOEDUCATION; BREATHING RETRAINING]; EFFICACY [STRONG EVIDENCE; FOA PROTOCOL; VA STRONG RECOMMEND; MOST STUDIED WITH CPT]; EMDR [EYE MOVEMENT DESENSITIZATION AND REPROCESSING]: STRUCTURE [6-12 SESSIONS; 8-PHASE PROTOCOL]; MECHANISM [BILATERAL STIMULATION [EYE MOVEMENTS; TAPS; SOUNDS] DURING TRAUMA RECALL; ADAPTIVE INFORMATION PROCESSING THEORY; EQUIVALENT CPT/PE OUTCOMES]; WRITTEN EXPOSURE THERAPY [WET; 5-SESSIONS; BRIEF EFFECTIVE ALTERNATIVE FOR PATIENTS AVOIDING LONGER THERAPY]; PHARMACOTHERAPY [ADJUNCT TO PSYCHOTHERAPY OR WHEN THERAPY UNAVAILABLE/REFUSED]: FDA-APPROVED PTSD: SERTRALINE [ZOLOFT; 50-200 mg QD; FULL TRIAL 6-12 WEEKS; MODERATE EFFECT; COMBINED WITH THERAPY]; PAROXETINE [PAXIL; 20-60 mg QD; FDA; DISCONTINUATION SYNDROME]; OTHER EVIDENCE-BASED: VENLAFAXINE [EFFEXOR XR; SNRI; 75-225 mg QD; NOT FDA APPROVED BUT COMPARABLE EVIDENCE; WELL-TOLERATED]; MIRTAZAPINE [15-45 mg QHS; SLEEP+NIGHTMARES+DEPRESSION; SEDATING]; FLUOXETINE [PROZAC; PTSD EVIDENCE BUT NOT FDA]; PRAZOSIN [MINIPRESS; ALPHA-1 ADRENERGIC BLOCKER; PTSD NIGHTMARES AND SLEEP]: DOSING [START 1 mg QHS; TITRATE 1-5 mg QHS; UP TO 10-15 mg]; RASKIND TRIALS [POSITIVE FOR NIGHTMARES]; BISSERBE TRIAL [NEGATIVE PRIMARY ENDPOINT OS; BUT SUBSET BENEFIT]; STILL GUIDELINE-SUPPORTED FOR NIGHTMARES; AVOID [BENZODIAZEPINES [DIAZEPAM; LORAZEPAM; CLONAZEPAM]: NO PTSD EFFICACY; WORSEN AVOIDANCE; IMPAIR TRAUMA PROCESSING; REBOUND HYPERAROUSAL; DEPENDENCE RISK]; EMERGING: MDMA-ASSISTED PSYCHOTHERAPY [PHASE 3 MAPP TRIALS: MAPS-1 2021 [ORR 67% vs 32% PLACEBO; LOSS PTSD DIAGNOSIS 67% vs 32%]; FDA REJECTED 2024 REQUESTING MORE DATA; RECLASSIFICATION SCHEDULE 1 BARRIER; BREAKTHROUGH THERAPY DESIGNATION]; STELLATE GANGLION BLOCK [CERVICAL SYMPATHETIC CHAIN; CASE SERIES POSITIVE]; KETAMINE IV INFUSION [RAPID ONSET DISSOCIATION-BASED]; TMS [TRANSCRANIAL MAGNETIC STIMULATION; RIGHT DORSOLATERAL PFC; FDA CLEARED OCD BUT PTSD OFF-LABEL]; PROPRANOLOL [BETA-BLOCKER; RECONSOLIDATION PREVENTION THEORY; NOT PROVEN CLINICAL UTILITY; MEMORY RECONSOLIDATION BLOCKER EXPERIMENTAL] | `text` |  |  |  |
-| PTSD: DSM-5 Diagnosis, Trauma-Focused Psychotherapy, and Pharmacotherapy | PTSD Management Notes | `ptsd_mgmt_notes` | PTSD Management Notes and Psychiatry/Psychology Trauma-Specialized/Social Work/Peer Support/Primary Care/VA DoD/Pharmacy/Nursing/Substance Use/Occupational Therapy/Safety Planning Coordination | `textarea` |  |  |  |
-
-### PTSD Management — `psychiatry_ptsd_management_cf`
-
-Screen: 1 page(s) · 3 section(s) · 17 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Post-Traumatic Stress Disorder (PTSD) Management | Trauma History and Diagnosis | `ptsd_trauma_type` | Trauma Type (DSM-5 Criterion A) | `select` |  |  |  |
-| Post-Traumatic Stress Disorder (PTSD) Management | Trauma History and Diagnosis | `ptsd_time_since_trauma` | Approximate Time Since Trauma (months or years) | `text` |  |  |  |
-| Post-Traumatic Stress Disorder (PTSD) Management | Trauma History and Diagnosis | `ptsd_pcl5` | PCL-5 Score (PTSD Checklist for DSM-5, 0-80) — above 31-33 suggests probable PTSD; above 38 highly likely; used to track treatment response | `text` |  |  |  |
-| Post-Traumatic Stress Disorder (PTSD) Management | Trauma History and Diagnosis | `ptsd_dsm5_clusters` | Predominant DSM-5 Symptom Cluster | `select` |  |  |  |
-| Post-Traumatic Stress Disorder (PTSD) Management | Trauma History and Diagnosis | `ptsd_functional_impairment` | Functional Impairment | `select` |  |  |  |
-| Post-Traumatic Stress Disorder (PTSD) Management | Trauma History and Diagnosis | `ptsd_comorbidities` | Comorbid Conditions | `select` |  |  |  |
-| Post-Traumatic Stress Disorder (PTSD) Management | Symptom Assessment | `ptsd_nightmares` | Nightmares and Sleep Disturbance | `select` |  |  |  |
-| Post-Traumatic Stress Disorder (PTSD) Management | Symptom Assessment | `ptsd_flashbacks` | Flashbacks and Re-experiencing | `select` |  |  |  |
-| Post-Traumatic Stress Disorder (PTSD) Management | Symptom Assessment | `ptsd_hypervigilance` | Hypervigilance and Startle | `select` |  |  |  |
-| Post-Traumatic Stress Disorder (PTSD) Management | Symptom Assessment | `ptsd_avoidance_behavior` | Avoidance Behaviors | `select` |  |  |  |
-| Post-Traumatic Stress Disorder (PTSD) Management | Symptom Assessment | `ptsd_suicidality` | Suicidal Ideation (PTSD has 2-3x increased suicide risk) | `select` |  |  |  |
-| Post-Traumatic Stress Disorder (PTSD) Management | Treatment Plan | `ptsd_psychotherapy` | Trauma-Focused Psychotherapy (FIRST-LINE — superior to medication alone) | `select` |  |  |  |
-| Post-Traumatic Stress Disorder (PTSD) Management | Treatment Plan | `ptsd_ssri` | Pharmacotherapy — SSRI/SNRI (FDA-approved) | `select` |  |  |  |
-| Post-Traumatic Stress Disorder (PTSD) Management | Treatment Plan | `ptsd_prazosin` | Prazosin for Nightmares | `select` |  |  |  |
-| Post-Traumatic Stress Disorder (PTSD) Management | Treatment Plan | `ptsd_sleep_aids` | Sleep Interventions | `select` |  |  |  |
-| Post-Traumatic Stress Disorder (PTSD) Management | Treatment Plan | `ptsd_va_referral` | VA / Military Resources (if veteran) | `select` |  |  |  |
-| Post-Traumatic Stress Disorder (PTSD) Management | Treatment Plan | `ptsd_notes` | PTSD Management Notes and Safety Plan | `textarea` |  |  |  |
-
-### PTSD Treatment — `psychiatry_ptsd_treatment_cf`
-
-Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| PTSD — Assessment, Psychotherapy, and Pharmacotherapy | PCL-5 and DSM-5 Criteria | `pcl5_score` | PCL-5 Score (PTSD Checklist for DSM-5; 20 items rated 0-4; total 0-80; cutoff >=33 (VA) or >=38 (general) = probable PTSD; Cluster B (intrusion): re-experiencing, flashbacks, nightmares; Cluster C (avoidance): thoughts, external reminders; Cluster D (negative cognition/mood): dissociation, guilt, anhedonia; Cluster E (hyperarousal): sleep, hypervigilance, startle, aggression, reckless behavior; 2+ B + 1+ C + 2+ D + 2+ E for >=1 month = DSM-5 PTSD) | `number` |  |  |  |
-| PTSD — Assessment, Psychotherapy, and Pharmacotherapy | PCL-5 and DSM-5 Criteria | `trauma_type` | Trauma Category | `select` |  |  |  |
-| PTSD — Assessment, Psychotherapy, and Pharmacotherapy | Evidence-Based Treatment | `first_line_therapy` | First-Line Psychotherapy | `select` |  |  |  |
-| PTSD — Assessment, Psychotherapy, and Pharmacotherapy | Evidence-Based Treatment | `pharmacotherapy` | Pharmacotherapy | `select` |  |  |  |
-
-### Personality Disorders — `psychiatry_personality_disorders_cf`
-
-Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Personality Disorders — BPD, Cluster B/C, DBT, Schema Therapy | Borderline Personality Disorder | `bpd_dx` | BPD DSM-5 Criteria and Neurobiology (BORDERLINE PERSONALITY DISORDER (BPD): DSM-5 CRITERIA (5 of 9): 1) frantic efforts to avoid abandonment; 2) unstable/intense relationships (idealization-devaluation); 3) identity disturbance; 4) impulsivity (2+ areas); 5) suicidal/self-harm behavior; 6) affective instability; 7) chronic emptiness; 8) inappropriate intense anger; 9) transient paranoia/dissociation under stress; EPIDEMIOLOGY: 1-6% general population; 70-75% female (clinical); equal sex prevalence community; NEUROBIOLOGY: AMYGDALA HYPERACTIVITY: emotional hyper-reactivity; PREFRONTAL CORTEX HYPOACTIVITY: poor emotion regulation; REDUCED INSULA: impaired interoception; SEROTONIN DYSREGULATION: impulsive aggression; HYPOTHALAMIC-PITUITARY-AXIS: early trauma; ATTACHMENT THEORY: disorganized attachment; early abuse/neglect (60-70%); GENETIC: heritability 60-70%; polygenic; DIAGNOSIS: CLINICAL INTERVIEW; ZANARINI RATING SCALE (ZAN-BPD); STRUCTURED CLINICAL INTERVIEW (SCID-II); DIFFERENTIAL: bipolar II (persistent mood episodes; not episodic reactivity to abandonment); CPTSD (complex PTSD); ADHD; CLUSTER B OVERLAP: antisocial (callousness); narcissistic (entitlement); histrionic (emotionality) | `text` |  |  |  |
-| Personality Disorders — BPD, Cluster B/C, DBT, Schema Therapy | Borderline Personality Disorder | `dbt` | DBT Evidence Base and Skills Training | `select` |  |  |  |
-| Personality Disorders — BPD, Cluster B/C, DBT, Schema Therapy | Other Personality Disorders and Therapeutic Approaches | `cluster_b` | Cluster A, B, C Personality Disorders Overview (CLUSTER A (ODD): PARANOID PD: pervasive distrust; no psychosis; SCHIZOID PD: social detachment; emotional restriction; ego-syntonic (vs. depression); SCHIZOTYPAL PD: magical thinking; odd perceptions; ideas of reference; 15% develop schizophrenia; LOW-DOSE ANTIPSYCHOTICS: schizotypal; CLUSTER B (DRAMATIC): ANTISOCIAL PD (ASPD): disregard for others; criminal history; callousness; PSYCHOPATHY: Hare PCL-R scale; lack empathy/remorse; predatory; TREATMENT: contingency management; therapeutic community; no medications for ASPD core traits; NARCISSISTIC PD (NPD): grandiosity; lack empathy; entitlement; envy; fragile self-esteem; overt vs. covert (vulnerable) narcissism; NO EVIDENCE-BASED TREATMENTS; HISTRIONIC PD: attention-seeking; emotionality; seductiveness; CLUSTER C (ANXIOUS): AVOIDANT PD: social inhibition; fears rejection/criticism; DISTINGUISH from social anxiety disorder (SAD): avoidant PD = pervasive; SAD = performance-specific; TREATMENT: SSRIs (as in SAD); exposure therapy; DEPENDENT PD: need to be cared for; submissiveness; SEPARATION ANXIETY; OBSESSIVE-COMPULSIVE PD (OCPD): perfectionism; rigidity; orderliness; DISTINGUISH from OCD: OCPD = ego-SYNTONIC (values); OCD = ego-DYSTONIC (unwanted); TREATMENT: psychotherapy; ERP; SSRIs (if comorbid OCD symptoms) | `text` |  |  |  |
-| Personality Disorders — BPD, Cluster B/C, DBT, Schema Therapy | Other Personality Disorders and Therapeutic Approaches | `schema_mbt` | Schema Therapy and Mentalization-Based Treatment | `select` |  |  |  |
-
-### Psych Admission — `psychiatry_inpatient_admission_cf`
-
-Screen: 1 page(s) · 4 section(s) · 26 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Psychiatric Inpatient Admission | Presenting Problem and Safety | `chief_complaint` | Chief Complaint (patient's own words) | `text` |  |  |  |
-| Psychiatric Inpatient Admission | Presenting Problem and Safety | `hpi` | History of Present Illness (precipitants, timeline, symptom trajectory, last episode, recent stressors) | `textarea` |  |  |  |
-| Psychiatric Inpatient Admission | Presenting Problem and Safety | `si_hi` | Suicidal / Homicidal Ideation | `select` |  |  |  |
-| Psychiatric Inpatient Admission | Presenting Problem and Safety | `columbia_scale` | Columbia Suicide Severity Rating Scale (C-SSRS) | `select` |  |  |  |
-| Psychiatric Inpatient Admission | Presenting Problem and Safety | `recent_attempt` | Recent suicide attempt (high weight for recurrence — method, lethality, rescue, intent) | `checkbox` |  |  |  |
-| Psychiatric Inpatient Admission | Psychiatric History | `psychiatric_diagnoses` | Prior Psychiatric Diagnoses | `textarea` |  |  |  |
-| Psychiatric Inpatient Admission | Psychiatric History | `prior_hospitalizations` | Prior Psychiatric Hospitalizations (count) | `number` |  |  |  |
-| Psychiatric Inpatient Admission | Psychiatric History | `prior_attempts` | Prior Suicide Attempts (number, methods, lethality) | `text` |  |  |  |
-| Psychiatric Inpatient Admission | Psychiatric History | `current_meds` | Current Psychiatric Medications (name, dose, adherence) | `textarea` |  |  |  |
-| Psychiatric Inpatient Admission | Psychiatric History | `substance_use` | Substance Use (alcohol, cannabis, stimulants, opioids, sedatives — quantity, frequency) | `textarea` |  |  |  |
-| Psychiatric Inpatient Admission | Mental Status Examination | `appearance` | Appearance (grooming, hygiene, dress, eye contact) | `text` |  |  |  |
-| Psychiatric Inpatient Admission | Mental Status Examination | `behavior` | Behavior / Psychomotor (agitation, retardation, mannerisms) | `text` |  |  |  |
-| Psychiatric Inpatient Admission | Mental Status Examination | `speech` | Speech (rate, rhythm, volume, articulation) | `text` |  |  |  |
-| Psychiatric Inpatient Admission | Mental Status Examination | `mood` | Mood (patient's own words in quotes) | `text` |  |  |  |
-| Psychiatric Inpatient Admission | Mental Status Examination | `affect` | Affect | `select` |  |  |  |
-| Psychiatric Inpatient Admission | Mental Status Examination | `thought_process` | Thought Process | `select` |  |  |  |
-| Psychiatric Inpatient Admission | Mental Status Examination | `thought_content` | Thought Content (delusions, obsessions, phobias, paranoia) | `textarea` |  |  |  |
-| Psychiatric Inpatient Admission | Mental Status Examination | `perceptions` | Perceptions (hallucinations — type: AH / VH / tactile; command?; insight into nature) | `text` |  |  |  |
-| Psychiatric Inpatient Admission | Mental Status Examination | `cognition` | Cognition (orientation, concentration, recent/remote memory, MMSE/MoCA if needed) | `text` |  |  |  |
-| Psychiatric Inpatient Admission | Mental Status Examination | `insight_judgment` | Insight and Judgment | `select` |  |  |  |
-| Psychiatric Inpatient Admission | Treatment Plan | `admission_diagnosis` | Admission Diagnosis (DSM-5 or ICD-10 code) | `text` |  |  |  |
-| Psychiatric Inpatient Admission | Treatment Plan | `level_of_care` | Level of Care | `select` |  |  |  |
-| Psychiatric Inpatient Admission | Treatment Plan | `medications_ordered` | Medications Ordered (including PRN agitation protocol, safety meds) | `textarea` |  |  |  |
-| Psychiatric Inpatient Admission | Treatment Plan | `safety_plan` | Safety plan developed and reviewed with patient (Stanley-Brown model) | `checkbox` |  |  |  |
-| Psychiatric Inpatient Admission | Treatment Plan | `groups_therapy` | Group therapy / milieu programming ordered | `checkbox` |  |  |  |
-| Psychiatric Inpatient Admission | Treatment Plan | `notes` | Assessment and Plan | `textarea` |  |  |  |
-
-### Psych Eval — `psychiatric_evaluation_cf`
-
-Screen: 1 page(s) · 4 section(s) · 23 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Initial Psychiatric Evaluation | Presenting Complaint and History | `chief_complaint` | Chief Complaint | `text` |  |  |  |
-| Initial Psychiatric Evaluation | Presenting Complaint and History | `onset` | Onset of Current Episode | `text` |  |  |  |
-| Initial Psychiatric Evaluation | Presenting Complaint and History | `prior_psychiatric_hx` | Prior Psychiatric History (diagnoses / hospitalizations / treatments) | `textarea` |  |  |  |
-| Initial Psychiatric Evaluation | Presenting Complaint and History | `prior_medications` | Prior Psychotropic Medications and Response | `textarea` |  |  |  |
-| Initial Psychiatric Evaluation | Mental Status Exam (MSE) | `appearance` | Appearance | `select` |  |  |  |
-| Initial Psychiatric Evaluation | Mental Status Exam (MSE) | `behavior` | Behavior / Psychomotor | `select` |  |  |  |
-| Initial Psychiatric Evaluation | Mental Status Exam (MSE) | `speech` | Speech | `select` |  |  |  |
-| Initial Psychiatric Evaluation | Mental Status Exam (MSE) | `mood_reported` | Mood (patient-reported, in quotes) | `text` |  |  |  |
-| Initial Psychiatric Evaluation | Mental Status Exam (MSE) | `affect` | Affect | `select` |  |  |  |
-| Initial Psychiatric Evaluation | Mental Status Exam (MSE) | `thought_process` | Thought Process | `select` |  |  |  |
-| Initial Psychiatric Evaluation | Mental Status Exam (MSE) | `thought_content` | Thought Content | `select` |  |  |  |
-| Initial Psychiatric Evaluation | Mental Status Exam (MSE) | `perceptions` | Perceptions / Hallucinations | `select` |  |  |  |
-| Initial Psychiatric Evaluation | Mental Status Exam (MSE) | `insight` | Insight | `select` |  |  |  |
-| Initial Psychiatric Evaluation | Mental Status Exam (MSE) | `judgment` | Judgment | `select` |  |  |  |
-| Initial Psychiatric Evaluation | Safety Assessment | `si_present` | Suicidal ideation present | `checkbox` |  |  |  |
-| Initial Psychiatric Evaluation | Safety Assessment | `si_details` | SI Details (frequency / plan / means / intent / protective factors) | `textarea` |  |  |  |
-| Initial Psychiatric Evaluation | Safety Assessment | `hi_present` | Homicidal ideation present | `checkbox` |  |  |  |
-| Initial Psychiatric Evaluation | Safety Assessment | `columbia_score` | Columbia Suicide Severity Rating Scale (C-SSRS) Score | `number` |  |  |  |
-| Initial Psychiatric Evaluation | Safety Assessment | `safety_plan_completed` | Safety plan completed and reviewed with patient | `checkbox` |  |  |  |
-| Initial Psychiatric Evaluation | Safety Assessment | `firearms_access` | Firearm access present (lethal means counseling done) | `checkbox` |  |  |  |
-| Initial Psychiatric Evaluation | Diagnosis and Plan | `psychiatric_diagnoses` | DSM-5 Diagnoses | `textarea` |  |  |  |
-| Initial Psychiatric Evaluation | Diagnosis and Plan | `level_of_care` | Level of Care Decision | `select` |  |  |  |
-| Initial Psychiatric Evaluation | Diagnosis and Plan | `treatment_plan` | Treatment Plan (medications / therapy / follow-up) | `textarea` |  |  |  |
-
-### Psych Med Mgmt — `medication_management_psych_cf`
-
-Screen: 1 page(s) · 3 section(s) · 12 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Psychiatric Medication Management Visit | Interval History | `weeks_since_last` | Weeks Since Last Visit | `number` |  |  |  |
-| Psychiatric Medication Management Visit | Interval History | `mood_rating` | Patient Mood Self-Rating (0-10; 10=best) | `number` |  |  |  |
-| Psychiatric Medication Management Visit | Interval History | `sleep_quality` | Sleep Quality | `select` |  |  |  |
-| Psychiatric Medication Management Visit | Interval History | `stressors` | Current Psychosocial Stressors | `textarea` |  |  |  |
-| Psychiatric Medication Management Visit | Treatment Response | `medication_adherence` | Medication Adherence | `select` |  |  |  |
-| Psychiatric Medication Management Visit | Treatment Response | `side_effects` | Side Effects Reported | `textarea` |  |  |  |
-| Psychiatric Medication Management Visit | Treatment Response | `overall_response` | Treatment Response | `select` |  |  |  |
-| Psychiatric Medication Management Visit | Treatment Response | `si_screening` | Suicidal Ideation Screening | `select` |  |  |  |
-| Psychiatric Medication Management Visit | Medication Plan | `medication_changes` | Medication Changes This Visit | `textarea` |  |  |  |
-| Psychiatric Medication Management Visit | Medication Plan | `monitoring_labs` | Monitoring Labs Ordered (lithium levels / metabolic / prolactin) | `text` |  |  |  |
-| Psychiatric Medication Management Visit | Medication Plan | `therapy_participation` | Patient attending psychotherapy (concurrent with medications) | `checkbox` |  |  |  |
-| Psychiatric Medication Management Visit | Medication Plan | `next_appointment_weeks` | Next Appointment In (weeks) | `number` |  |  |  |
-
-### Schizophrenia — `psychiatry_schizophrenia_cf`
-
-Screen: 1 page(s) · 2 section(s) · 3 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Schizophrenia and Psychotic Disorders: Diagnosis, Antipsychotic Selection, and Monitoring | Schizophrenia Diagnosis, Symptom Assessment, and DSM-5 Criteria | `sz_class` | DSM-5 Schizophrenia: 2+ Symptoms 1 Month Active Phase at Least 1 Must Be Delusions Hallucinations Disorganized Speech; Plus Negative Symptoms or Disorganized Behavior; 6+ Months Total; Exclusions: Schizoaffective Mood Substance Medical; PANSS Positive and Negative Syndrome Scale; BPRS; Positive: Hallucinations Auditory 3rd Person Command; Delusions Persecutory Grandiose Reference; Negative: Anhedonia Avolition Alogia Affective Blunting; Cognitive: Working Memory Executive Processing | `select` |  |  |  |
-| Schizophrenia and Psychotic Disorders: Diagnosis, Antipsychotic Selection, and Monitoring | Schizophrenia Diagnosis, Symptom Assessment, and DSM-5 Criteria | `sz_treatment` | Antipsychotics: FGA Haloperidol 5-20mg QD Perphenazine 16-64mg CATIE Non-Inferior SGA Except Olanzapine; SGA: Olanzapine 10-20mg QD Most Effective Weight; Risperidone 4-8mg QD Prolactin EPS; Aripiprazole 10-30mg Partial DA Agonist; Quetiapine 300-800mg Sedation; Clozapine 150-600mg TRS CATIE 2; LAI Paliperidone Palmitate 1-Month 3-Month; Brexpiprazole; Lumateperone; Amisulpride; TD Valbenazine Ingrezza 40-80mg Deutetrabenazine VMAT2; AIMS Monitoring; CYP1A2 Clozapine ANC Weekly 6M -- ANTIPSYCHOTIC THERAPY: MECHANISM [DOPAMINE D2 RECEPTOR ANTAGONISM [FGA + SGA]; SEROTONIN 5-HT2A ANTAGONISM [SGA]; PARTIAL D2 AGONISM [ARIPIPRAZOLE; BREXPIPRAZOLE; CARIPRAZINE]]; FIRST-GENERATION ANTIPSYCHOTICS [FGA; TYPICAL; HIGH D2 AFFINITY]: HALOPERIDOL [HALDOL; 5-20 mg QD PO; 5-10 mg IM ACUTE; HIGH EPS [EXTRAPYRAMIDAL SYMPTOMS]; TARDIVE DYSKINESIA HIGHER RISK; MOST DATA ACUTE; IV CAREFULLY QTC]; PERPHENAZINE [TRILAFON; 16-64 mg QD; MODERATE POTENCY; CATIE NEJM 2005: PERPHENAZINE NON-INFERIOR TO SGAs EXCEPT OLANZAPINE FOR DISCONTINUATION ALL-CAUSE; COST ADVANTAGE]; FLUPHENAZINE [PROLIXIN DECANOATE LAI]; PIMOZIDE [OCD + TOURETTE]; CHLORPROMAZINE [HISTORICAL ORIGINAL]; SECOND-GENERATION ANTIPSYCHOTICS [SGA; ATYPICAL]: OLANZAPINE [ZYPREXA; 10-20 mg QD; MOST EFFECTIVE POSITIVE SYMPTOMS [CATIE]; MOST METABOLIC SIDE EFFECTS [WEIGHT GAIN 5-10 kg; DM; HYPERLIPIDEMIA; METABOLIC SYNDROME; CATIE DISCONTINUED METABOLIC]; PROLACTIN NEUTRAL; SEDATING]; RISPERIDONE [RISPERDAL; 4-8 mg QD; MOST STUDIED; ELEVATED PROLACTIN [AMENORRHEA; GALACTORRHEA; ERECTILE DYSFUNCTION]; EPS AT HIGHER DOSES]; QUETIAPINE [SEROQUEL; 300-800 mg QD; SEDATING [HISTAMINE H1]; NO PROLACTIN ELEVATION; LESS EPS; USED OFF-LABEL INSOMNIA; METABOLIC]; ARIPIPRAZOLE [ABILIFY; 10-30 mg QD; PARTIAL D2 AGONIST [FUNCTIONAL ANTAGONIST HIGH-DA PSYCHOSIS; FUNCTIONAL AGONIST LOW-DA ANHEDONIA]; WEIGHT NEUTRAL; NO PROLACTIN; LESS METABOLIC; AKATHISIA COMMON]; ZIPRASIDONE [GEODON; 40-80 mg BID WITH FOOD; QTC PROLONGATION; LEAST WEIGHT GAIN; IV ACUTE]; LURASIDONE [LATUDA; 40-160 mg QD WITH FOOD; LESS METABOLIC; FDA SCHIZOPHRENIA + BIPOLAR DEPRESSION]; BREXPIPRAZOLE [REXULTI; 2-4 mg QD; PARTIAL AGONIST D2+5HT1A; AUGMENTATION MDD ALSO]; CARIPRAZINE [VRAYLAR; 1.5-6 mg QD; D2/D3 PARTIAL AGONIST; NEGATIVE SYMPTOMS MODEST BENEFIT; LONG-ACTING METABOLITE]; LUMATEPERONE [CAPLYTA; 42 mg QD; 5-HT2A+D1+D2; LESS METABOLIC; ALSO BIPOLAR DEPRESSION]; CLOZAPINE [CLOZARIL; TREATMENT-RESISTANT SCHIZOPHRENIA [TRS]; ONLY EVIDENCE-BASED TRS THERAPY]: DOSE [12.5 mg BID START; TITRATE SLOWLY OVER 4-6 WEEKS; TARGET 150-600 mg/DAY; TROUGH LEVEL 250-350 ng/mL]; ANC MONITORING [REMS; ABSOLUTE NEUTROPHIL COUNT WEEKLY x6 MONTHS THEN Q2W x6 MONTHS THEN QM; AGRANULOCYTOSIS 1-2%]; MYOCARDITIS [FIRST 4-8 WEEKS; TROPONIN CRP MONITORING]; WEIGHT GAIN [MASSIVE; ADD METFORMIN]; SEIZURES [ABOVE 600 mg; EEG]; SEDATION; DROOLING; CONSTIPATION; ILEUS SERIOUS; INDICATIONS [FAILED 2 TRIALS; SUICIDALITY; NEB 2]; LONG-ACTING INJECTABLE [LAI; PREVENT NON-ADHERENCE RELAPSE]: PALIPERIDONE PALMITATE [INVEGA SUSTENNA 1-MONTH; INVEGA TRINZA 3-MONTH; INVEGA HAFYERA 6-MONTH; MOST PRESCRIBED LAI; DELTOID LOADING THEN GLUTEAL]; ARIPIPRAZOLE MONOHYDRATE [ABILIFY MAINTENA QM; ARISTADA 1-6 MONTH]; RISPERIDONE MICROSPHERES [PERSERIS SC QM]; HALOPERIDOL DECANOATE [HALDOL DEC; Q4W IM]; FLUPHENAZINE DECANOATE [Q2W IM]; OLANZAPINE PAMOATE [ZYPREXA RELPREVV; 3H OBSERVATION FOR PDSS POST-INJECTION DELIRIUM]; TARDIVE DYSKINESIA [TD] TREATMENT: AIMS SCORE [ABNORMAL INVOLUNTARY MOVEMENT SCALE; 0-28; MOUTH FACE TONGUE TRUNK LIMBS; MONITOR ALL ANTIPSYCHOTICS EVERY 6-12 MONTHS]: VALBENAZINE [INGREZZA; VMAT2 INHIBITOR; 40-80 mg QD; FDA 2017 TD; SUPERIOR PLACEBO; MOST STUDIED; SOMNOLENCE]; DEUTETRABENAZINE [AUSTEDO; VMAT2; 12-48 mg QD-BID; FDA 2017; QTC; DEPRESSION; SUICIDALITY MONITOR]; TETRABENAZINE [XENAZINE; OLDER; MORE SE]; DISCONTINUE CAUSATIVE AGENT IF POSSIBLE; SWITCH LOWEST RISK AGENT; METABOLIC MONITORING [ALL ANTIPSYCHOTICS; PARTICULARLY OLANZAPINE/CLOZAPINE]: BASELINE [WEIGHT/BMI; BP; FASTING GLUCOSE; HbA1c; FASTING LIPID PANEL; WAIST CIRCUMFERENCE]; MONTH 1 3 [WEIGHT]; MONTH 3 [FASTING GLUCOSE; LIPIDS; BP]; ANNUALLY [ALL ABOVE]; CYP1A2 INTERACTIONS [CLOZAPINE; OLANZAPINE]: SMOKING INDUCES CYP1A2 [REDUCE DRUG LEVELS 30-50%; SMOKING CESSATION MAY CAUSE TOXICITY; MONITOR CLOZAPINE LEVELS POST-QUIT]; FLUVOXAMINE [STRONG CYP1A2 INHIBITOR; INCREASE CLOZAPINE LEVELS 3-10x]; CIPROFLOXACIN; OMEPRAZOLE [INDUCER]; CAFFEINE | `text` |  |  |  |
-| Schizophrenia and Psychotic Disorders: Diagnosis, Antipsychotic Selection, and Monitoring | Schizophrenia Management Notes | `sz_mgmt_notes` | Schizophrenia Management Notes and Psychiatry/Psychology/Social Work/Case Management/Pharmacy/Nursing/Primary Care/Vocational Rehab/Family Support/Community Mental Health Coordination | `textarea` |  |  |  |
-
-### Schizophrenia — `schizophrenia_management_cf`
-
-Screen: 1 page(s) · 3 section(s) · 13 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Schizophrenia / Psychosis Management | Psychotic Disorder Diagnosis | `psychosis_dx` | Diagnosis | `select` |  |  |  |
-| Schizophrenia / Psychosis Management | Psychotic Disorder Diagnosis | `years_since_dx` | Years Since Diagnosis | `number` |  |  |  |
-| Schizophrenia / Psychosis Management | Psychotic Disorder Diagnosis | `panss_positive` | PANSS Positive Subscale (7-49) | `number` |  |  |  |
-| Schizophrenia / Psychosis Management | Psychotic Disorder Diagnosis | `panss_negative` | PANSS Negative Subscale (7-49) | `number` |  |  |  |
-| Schizophrenia / Psychosis Management | Antipsychotic Regimen | `current_ap` | Current Antipsychotic (name + dose) | `text` |  |  |  |
-| Schizophrenia / Psychosis Management | Antipsychotic Regimen | `formulation` | Formulation | `select` |  |  |  |
-| Schizophrenia / Psychosis Management | Antipsychotic Regimen | `clozapine` | On clozapine (requires ANC monitoring via REMS) | `checkbox` |  |  |  |
-| Schizophrenia / Psychosis Management | Antipsychotic Regimen | `anc` | ANC (if on clozapine) | `number` |  |  |  |
-| Schizophrenia / Psychosis Management | Antipsychotic Regimen | `metabolic_monitoring` | Metabolic monitoring labs done this visit (weight/glucose/lipids) | `checkbox` |  |  |  |
-| Schizophrenia / Psychosis Management | Functional Status and Safety | `living_situation` | Living Situation | `select` |  |  |  |
-| Schizophrenia / Psychosis Management | Functional Status and Safety | `case_management` | Case manager assigned | `checkbox` |  |  |  |
-| Schizophrenia / Psychosis Management | Functional Status and Safety | `dangerousness` | Dangerousness Assessment | `select` |  |  |  |
-| Schizophrenia / Psychosis Management | Functional Status and Safety | `notes` | Assessment and Plan | `textarea` |  |  |  |
-
-### Schizophrenia (Clozapine / LAI) — `psychiatry_schizophrenia_clozapine_cf`
-
-Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Schizophrenia — LAI Antipsychotics, Clozapine, TRS, and Monitoring | Treatment-Resistant Schizophrenia and Clozapine | `trs_diagnosis` | Treatment-Resistant Schizophrenia (TRS) Definition (TRS DEFINITION: failure of >=2 antipsychotic trials (different agents) at adequate dose (>=600 mg CPZ equivalents) x 6 weeks with adequate adherence; PREVALENCE: 30% of schizophrenia patients; ULTRA-TREATMENT RESISTANT (UTR): clozapine failure; CLOZAPINE: GOLD STANDARD for TRS; FDA 1989; MECHANISM: unique receptor profile (D4, 5HT2A, alpha1, muscarinic, H1); low D2 affinity paradoxically effective; reduces suicidality; MORTALITY BENEFIT: reduces suicide (InterSePT trial: 76% reduction vs. olanzapine); reduces all-cause mortality; INDICATION: TRS; suicidality in schizophrenia/schizoaffective; CLOZAPINE REMS: mandatory; monitors ANC (absolute neutrophil count); AGRANULOCYTOSIS: 1-2%; can be fatal; occurs usually first 18 weeks; ANC THRESHOLDS: ANC <1500: general population — suspend treatment; MONITORING FREQUENCY: weekly x26 weeks; biweekly x26 weeks; monthly thereafter; DOSE: start 12.5-25 mg QHS; titrate slowly; target 300-900 mg/day; target trough 350-600 ng/mL; METABOLIC EFFECTS: weight gain (most common 2nd-generation); diabetes; hyperlipidemia; SEIZURES: dose-dependent (>600 mg/day higher risk); monitor EEG; add valproate if seizures; MYOCARDITIS: usually first month; troponin + echo at 1 month; fever + tachycardia = suspect) | `text` |  |  |  |
-| Schizophrenia — LAI Antipsychotics, Clozapine, TRS, and Monitoring | Treatment-Resistant Schizophrenia and Clozapine | `clozapine_monitoring` | Clozapine REMS and Side Effect Management | `select` |  |  |  |
-| Schizophrenia — LAI Antipsychotics, Clozapine, TRS, and Monitoring | LAI Antipsychotics and Metabolic Monitoring | `lai` | Long-Acting Injectable Antipsychotics (LAI Antipsychotics: improve adherence; reduce relapse + hospitalization; INDICATION: non-adherence; MULTIPLE PREPARATIONS: FIRST-GENERATION LAI: haloperidol decanoate 50-200 mg IM Q4W; fluphenazine decanoate 12.5-50 mg IM Q2-4W; fluphenazine enanthate; SECOND-GENERATION LAI: risperidone microspheres (Risperdal Consta): 25-50 mg IM Q2W; PALIPERIDONE PALMITATE (Invega Sustenna): 234 mg then 156 mg at 1 week; maintenance 78-234 mg Q4W; INVEGA TRINZA: Q3 months (after 4 monthly doses); ARIPIPRAZOLE MONOHYDRATE (Abilify Maintena): 400 mg IM monthly (or 300 mg); ARIPIPRAZOLE LAUROXIL (Aristada): monthly to Q8W; OLANZAPINE PAMOATE (Zyprexa Relprevv): 300-405 mg Q2-4W; 3-HOUR POST-INJECTION MONITORING (PDSS — post-injection delirium/sedation syndrome: rare but life-threatening; excess olanzapine release; must monitor 3h post-injection in clinic); CARIPRAZINE MONTHLY: in development; LUMATEPERONE (Caplyta): oral only currently; CONVERSION: oral to LAI; typically overlap 4 weeks (first few injections); INJECTION TECHNIQUE: deltoid or gluteal; z-track; needle length appropriate for BMI) | `text` |  |  |  |
-| Schizophrenia — LAI Antipsychotics, Clozapine, TRS, and Monitoring | LAI Antipsychotics and Metabolic Monitoring | `metabolic_monitoring` | Metabolic Monitoring for Antipsychotics | `select` |  |  |  |
-
-### Schizophrenia Management — `psychiatry_schizophrenia_management_cf`
+### Pediatric T1D — `pediatrics_type1_diabetes_cf`
 
 Screen: 1 page(s) · 2 section(s) · 13 field(s) · UI LIVE · DB UNBOUND
 
 | Page | Section | Field id | Label | Type | Req | Bind | Opts |
 |---|---|---|---|---|---|---|---|
-| Schizophrenia and Schizoaffective Disorder Management | Diagnosis and Symptom Assessment | `sz_diagnosis_type` | Primary Diagnosis | `select` |  |  |  |
-| Schizophrenia and Schizoaffective Disorder Management | Diagnosis and Symptom Assessment | `sz_positive_symptoms` | Positive Symptoms Severity | `select` |  |  |  |
-| Schizophrenia and Schizoaffective Disorder Management | Diagnosis and Symptom Assessment | `sz_negative_symptoms` | Negative Symptoms Severity | `select` |  |  |  |
-| Schizophrenia and Schizoaffective Disorder Management | Diagnosis and Symptom Assessment | `sz_cognitive` | Cognitive Symptoms | `select` |  |  |  |
-| Schizophrenia and Schizoaffective Disorder Management | Diagnosis and Symptom Assessment | `sz_suicide_risk` | Suicide Risk (10% lifetime risk in schizophrenia) | `select` |  |  |  |
-| Schizophrenia and Schizoaffective Disorder Management | Diagnosis and Symptom Assessment | `sz_substance_use` | Substance Use (cannabis, stimulants, alcohol) | `select` |  |  |  |
-| Schizophrenia and Schizoaffective Disorder Management | Antipsychotic Management | `sz_antipsychotic` | Current Antipsychotic | `select` |  |  |  |
-| Schizophrenia and Schizoaffective Disorder Management | Antipsychotic Management | `sz_lai_status` | Long-Acting Injectable (LAI) Antipsychotic | `select` |  |  |  |
-| Schizophrenia and Schizoaffective Disorder Management | Antipsychotic Management | `sz_clozapine_labs` | Clozapine Monitoring (if on clozapine) | `select` |  |  |  |
-| Schizophrenia and Schizoaffective Disorder Management | Antipsychotic Management | `sz_aims` | Tardive Dyskinesia Screening (AIMS) | `select` |  |  |  |
-| Schizophrenia and Schizoaffective Disorder Management | Antipsychotic Management | `sz_metabolic_monitoring` | Metabolic Monitoring Protocol | `select` |  |  |  |
-| Schizophrenia and Schizoaffective Disorder Management | Antipsychotic Management | `sz_psychosocial` | Psychosocial Rehabilitation and Support | `select` |  |  |  |
-| Schizophrenia and Schizoaffective Disorder Management | Antipsychotic Management | `sz_notes` | Schizophrenia/Schizoaffective Management Notes and Care Coordination | `textarea` |  |  |  |
+| Pediatric Type 1 Diabetes: Management and Follow-Up | Glycemic Targets and Technology | `p1d_hba1c` | HbA1c (%) — ADA 2024 target below 7.0% for most youth; individualize; below 7.5% for high hypoglycemia unawareness risk; document trend and age-adjusted goals; HbA1c may underestimate average glucose if high TIR (CGM preferred to assess glycemia) | `text` |  |  |  |
+| Pediatric Type 1 Diabetes: Management and Follow-Up | Glycemic Targets and Technology | `p1d_tir` | Time in Range (TIR) % — CGM-based; TIR 70-180 mg/dL target above 70%; Time Below Range (TBR below 70 mg/dL) target below 4%; TBR below 54 mg/dL target below 1%; Time Above Range (TAR above 180) below 25%; TIR above 70% correlates with HbA1c below 7% | `text` |  |  |  |
+| Pediatric Type 1 Diabetes: Management and Follow-Up | Glycemic Targets and Technology | `p1d_cgm` | CGM Device and Status | `select` |  |  |  |
+| Pediatric Type 1 Diabetes: Management and Follow-Up | Glycemic Targets and Technology | `p1d_insulin_delivery` | Insulin Delivery Method | `select` |  |  |  |
+| Pediatric Type 1 Diabetes: Management and Follow-Up | Glycemic Targets and Technology | `p1d_insulin_ratios` | Insulin-to-Carb Ratio (ICR), Correction/Sensitivity Factor, Basal Rates — document current settings and most recent adjustment date; ratio requirements increase during puberty (insulin resistance); dawn phenomenon; exercise effect on insulin needs | `text` |  |  |  |
+| Pediatric Type 1 Diabetes: Management and Follow-Up | Hypoglycemia, DKA, and Complication Screening | `p1d_hypoglycemia` | Hypoglycemia Assessment | `select` |  |  |  |
+| Pediatric Type 1 Diabetes: Management and Follow-Up | Hypoglycemia, DKA, and Complication Screening | `p1d_dka_history` | DKA History and Prevention | `select` |  |  |  |
+| Pediatric Type 1 Diabetes: Management and Follow-Up | Hypoglycemia, DKA, and Complication Screening | `p1d_complication_screen` | Annual Complication Screening (ADA) | `select` |  |  |  |
+| Pediatric Type 1 Diabetes: Management and Follow-Up | Hypoglycemia, DKA, and Complication Screening | `p1d_autoimmune` | Associated Autoimmune Conditions | `select` |  |  |  |
+| Pediatric Type 1 Diabetes: Management and Follow-Up | Hypoglycemia, DKA, and Complication Screening | `p1d_psychosocial` | Psychosocial and School Assessment | `select` |  |  |  |
+| Pediatric Type 1 Diabetes: Management and Follow-Up | Hypoglycemia, DKA, and Complication Screening | `p1d_school_plan` | School Diabetes Management Plan | `select` |  |  |  |
+| Pediatric Type 1 Diabetes: Management and Follow-Up | Hypoglycemia, DKA, and Complication Screening | `p1d_transition` | Transition Planning (Adolescents) | `select` |  |  |  |
+| Pediatric Type 1 Diabetes: Management and Follow-Up | Hypoglycemia, DKA, and Complication Screening | `p1d_notes` | Pediatric T1D Management Notes and Multidisciplinary Team (CDE, Dietitian, Psychologist, School) Coordination | `textarea` |  |  |  |
 
-### Suicide Risk Assessment — `psychiatry_suicide_risk_assessment_cf`
+### Pediatric T1DM — `pediatric_type1_diabetes_cf`
 
-Screen: 1 page(s) · 3 section(s) · 5 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Suicide Risk Assessment and Safety Planning | Suicidal Ideation Assessment (C-SSRS) | `cssrs_ideation` | C-SSRS Ideation Type (highest intensity in past month) | `select` |  |  |  |
-| Suicide Risk Assessment and Safety Planning | Suicidal Ideation Assessment (C-SSRS) | `cssrs_behavior` | C-SSRS Suicidal Behavior (past 3 months) | `select` |  |  |  |
-| Suicide Risk Assessment and Safety Planning | Risk and Protective Factors | `risk_factors` | Risk Factors Present (prior attempt, chronic pain, hopelessness, substance use, social isolation, access to lethal means, recent loss, mental disorder, impulsivity, male sex; document each present factor) | `textarea` |  |  |  |
-| Suicide Risk Assessment and Safety Planning | Risk and Protective Factors | `protective_factors` | Protective Factors (reasons for living, religious beliefs, social support, children in home, fear of death, engaged in treatment, future-oriented; document and reinforce in safety plan) | `textarea` |  |  |  |
-| Suicide Risk Assessment and Safety Planning | Stanley-Brown Safety Planning | `safety_plan` | Safety Plan Elements (6 steps documented and given to patient — 1: warning signs; 2: internal coping strategies; 3: people for distraction; 4: people to ask for help; 5: professionals/agencies to contact (988 Suicide Lifeline); 6: means restriction counseling; lethal means counseling with family/patient — firearm storage, medication lockbox) | `textarea` |  |  |  |
-
-### Treatment-Resistant Depression — `psychiatry_treatment_resistant_depression_cf`
-
-Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
+Screen: 1 page(s) · 3 section(s) · 10 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS`
 
 | Page | Section | Field id | Label | Type | Req | Bind | Opts |
 |---|---|---|---|---|---|---|---|
-| TRD — Augmentation, Esketamine, ECT, TMS, and MAOIs | TRD Definition and Stepwise Algorithm | `trd_definition` | TRD Definition and Sequential Trials (DEFINITION: failure of >=2 adequate antidepressant trials (adequate = >=6 weeks at adequate dose); STAGING SYSTEMS: Thase-Rush (5 stages); Maudsley; STAR-D TRIAL (sequential treatment): 4 levels; Level 1: citalopram (37% remission); Level 2: switch or augment (30.6% remission augment; 26.6% switch); Level 3: lithium augment or TCAs or MAOIs (13.7-16.8% remission); Level 4: tranylcypromine or mirtazapine + venlafaxine (6.9-13% remission); CUMULATIVE: only 67% of patients achieve remission with sequential trials; SWITCH ANTIDEPRESSANT: within class (SSRI to SSRI) vs. between class; AUGMENTATION OPTIONS: LITHIUM (evidence Level A; target serum level 0.6-1.0 mEq/L; renal + thyroid monitoring); ATYPICAL ANTIPSYCHOTICS: quetiapine (50-300 mg QHS; sedating; metabolic effects); aripiprazole (2-15 mg QD; activating; akathisia); brexpiprazole (1-3 mg QD; similar to aripiprazole; FDA approved); olanzapine + fluoxetine (Symbyax); THYROID HORMONE (T3): liothyronine 25-50 mcg QD; BUSPIRONE; MIRTAZAPINE; MODAFINIL (fatigue + cognitive symptoms); STIMULANTS (methylphenidate; off-label) | `text` |  |  |  |
-| TRD — Augmentation, Esketamine, ECT, TMS, and MAOIs | TRD Definition and Stepwise Algorithm | `esketamine` | Esketamine (Spravato) Protocol | `select` |  |  |  |
-| TRD — Augmentation, Esketamine, ECT, TMS, and MAOIs | ECT, TMS, and Last-Resort Options | `ect` | Electroconvulsive Therapy (ECT) Protocol (GOLD STANDARD for: severe TRD; psychotic depression; suicidal crisis; catatonia; pregnant women (limited medication options); elderly (pharmacotherapy intolerance); EFFICACY: 70-80% response rate in MDD + psychotic features; faster than pharmacotherapy; ECT TECHNIQUE: brief-pulse or ultrabrief pulse; unilateral (right-sided: less cognitive impairment) vs. bilateral (more effective in some); ANESTHESIA: short-acting general (methohexital, propofol); succinylcholine for muscle relaxation; SEIZURE THRESHOLD: establish and exceed by 50-150% (bilateral) or 300% (ultrabrief right unilateral); SCHEDULE: 3x/week; typical course 6-12 treatments; SIDE EFFECTS: POST-ICTAL confusion; MEMORY IMPAIRMENT: autobiographical > anterograde; usually resolves weeks to months; retrograde amnesia for recent events; ultrabrief pulse RUL reduces cognitive effects (PRIDE study); MAINTENANCE ECT: monthly post-acute to prevent relapse; CONTRAINDICATIONS: no absolute; relative: increased ICP, recent MI/stroke, pheochromocytoma; MEDICAL CLEARANCE: cardiac clearance; BETA BLOCKERS for HTN response | `text` |  |  |  |
-| TRD — Augmentation, Esketamine, ECT, TMS, and MAOIs | ECT, TMS, and Last-Resort Options | `tms_maoi` | TMS and MAOI Therapy | `select` |  |  |  |
+| Pediatric Type 1 Diabetes Management Visit | Patient & Diagnosis | `patientId` | Patient | `typeahead` | Y |  |  |
+| Pediatric Type 1 Diabetes Management Visit | Patient & Diagnosis | `visitDate` | Visit Date | `date` | Y |  |  |
+| Pediatric Type 1 Diabetes Management Visit | Patient & Diagnosis | `provider` | Pediatric Endocrinologist | `typeahead` | Y |  |  |
+| Pediatric Type 1 Diabetes Management Visit | Patient & Diagnosis | `childAge` | Age (years) | `number` | Y |  |  |
+| Pediatric Type 1 Diabetes Management Visit | Patient & Diagnosis | `diabetesDuration` | Duration of Diabetes Diagnosis | `text` |  |  |  |
+| Pediatric Type 1 Diabetes Management Visit | Patient & Diagnosis | `insulinRegimen` | Insulin Delivery Method | `select` | Y |  |  |
+| Pediatric Type 1 Diabetes Management Visit | Glucose Control Assessment | `cgmData` | CGM Data Review (past 14 days) | `textarea` | Y |  |  |
+| Pediatric Type 1 Diabetes Management Visit | Glucose Control Assessment | `hypoglycemia` | Hypoglycemia Events | `textarea` | Y |  |  |
+| Pediatric Type 1 Diabetes Management Visit | Insulin Adjustment & Complications Screening | `insulinAdjustment` | Insulin Regimen Adjustment | `textarea` | Y |  |  |
+| Pediatric Type 1 Diabetes Management Visit | Insulin Adjustment & Complications Screening | `complications` | Annual Complications Screening | `textarea` | Y |  |  |
 
-### Treatment-Resistant Schizophrenia — `psychiatry_schizophrenia_treatment_resistant_cf`
+### RSV Bronchiolitis — `pediatrics_rsv_bronchiolitis_cf`
 
-Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
+Screen: 1 page(s) · 4 section(s) · 27 field(s) · UI LIVE · DB UNBOUND
 
 | Page | Section | Field id | Label | Type | Req | Bind | Opts |
 |---|---|---|---|---|---|---|---|
-| Treatment-Resistant Schizophrenia — Diagnosis, Clozapine, and LAI | TRS Definition and Clozapine Indications | `trs_f1` | Treatment-Resistant Schizophrenia TRS: Failure of Adequate Trials of 2 or More Antipsychotics (Different Chemical Classes, Adequate Dose, Adequate Duration 6-8 Weeks Each, Documented Adherence); Clozapine ONLY Proven TRS Treatment; 30% of Schizophrenia Patients; PANSS or BPRS Scores Assess Severity; Positive/Negative/Cognitive Symptom Domains (TRS DEFINITION: FAILURE of >=2 antipsychotic trials (different chemical classes; adequate dose; 6-8 weeks each; documented adherence); PREVALENCE: 30% of schizophrenia; ULTRA-RESISTANT: clozapine non-response (20-40% of TRS); POSITIVE SYMPTOMS: hallucinations; delusions; disorganization; NEGATIVE SYMPTOMS: flat affect; alogia; avolition; anhedonia (less responsive to all antipsychotics); COGNITIVE: working memory; processing speed; attention (LAI may help via adherence; no direct cognitive effect); PANSS: positive; negative; general subscales; total score; BPRS; CGI; FUNCTIONAL: GAF; work; housing; ADHERENCE: LAI mandatory before TRS label; METABOLIC BASELINE: weight; BMI; glucose; lipids; QTc (required pre-clozapine); CLOZAPINE INDICATION: TRS; suicidality; violence; TARDIVE DYSKINESIA: switch to quetiapine/clozapine) | `text` |  |  |  |
-| Treatment-Resistant Schizophrenia — Diagnosis, Clozapine, and LAI | TRS Definition and Clozapine Indications | `trs_f2` | Clozapine Initiation: REMS Program ANC Monitoring Weekly x26 Weeks Then Biweekly x26 Weeks Then Monthly; Start 12.5-25 mg QHS Titrate 300-600 mg/day (Target Plasma Level 350-600 ng/mL); Side Effects Agranulocytosis 1% Seizure Dose-Dependent Sialorrhea Orthostasis Metabolic; Maximum 900 mg/day Divided | `select` |  |  |  |
-| Treatment-Resistant Schizophrenia — Diagnosis, Clozapine, and LAI | TRS Augmentation and LAI | `trs_f3` | TRS Clozapine Augmentation Strategies: Add Aripiprazole 5-15 mg for Metabolic Mitigation and Enhanced Dopamine Efficacy, Lamotrigine 50-200 mg/day for Positive Symptoms (Meta-Analysis Evidence), Amisulpride Low Dose for Negative Symptoms, Valproate for Comorbid Aggression or Seizure Prophylaxis Over 600 mg, ECT for Ultra-Resistant Psychosis (TRS AUGMENTATION: ARIPIPRAZOLE AUGMENTATION: most evidence; 5-15 mg added to clozapine; BENEFITS: metabolic (weight; lipids); some evidence positive symptoms; D2 partial agonist reduces clozapine metabolic effects; LAMOTRIGINE: 50-200 mg/day added to clozapine; META-ANALYSIS: significant positive symptom reduction; CAUTION: clozapine inhibits lamotrigine clearance (use lower dose; ~50% usual dose); rash risk; AMISULPRIDE: low dose (50-100 mg) for negative symptoms (D3 blockade); dopaminergic; VALPROATE: comorbid aggression; seizure prophylaxis with clozapine >600 mg; inhibits lamotrigine clearance; TOPIRAMATE: weight management in metabolic syndrome; ECT (ELECTROCONVULSIVE THERAPY): ultra-resistant; clozapine non-responders; 4-8x per week; 12-20 sessions; adjunctive to clozapine; controlled evidence; REPETITIVE TMS (rTMS): negative symptoms; auditory verbal hallucinations; emerging; GLYCINE/D-SERINE: NMDA co-agonists; research; modest) | `text` |  |  |  |
-| Treatment-Resistant Schizophrenia — Diagnosis, Clozapine, and LAI | TRS Augmentation and LAI | `trs_f4` | Schizophrenia LAI Long-Acting Injectables for Adherence: Aripiprazole Monohydrate Abilify Maintena 400 mg Q4W, Aripiprazole Lauroxil Aristada 441-882 mg Q4-8W, Paliperidone Palmitate 1-Month and 3-Month and 6-Month Formulations, Risperidone Consta 25-50 mg Q2W, and Olanzapine Pamoate 210-300 mg Q2W (PDSS Risk) | `select` |  |  |  |
+| RSV and Bronchiolitis Management | Presentation and Severity | `rsv_age_months` | Age (months) | `number` |  |  |  |
+| RSV and Bronchiolitis Management | Presentation and Severity | `rsv_test_result` | RSV Rapid Test Result | `select` |  |  |  |
+| RSV and Bronchiolitis Management | Presentation and Severity | `rsv_other_virus` | Other Viral Pathogen Identified | `select` |  |  |  |
+| RSV and Bronchiolitis Management | Presentation and Severity | `rsv_severity` | Clinical Severity | `select` |  |  |  |
+| RSV and Bronchiolitis Management | Presentation and Severity | `rsv_spo2` | SpO2 on Room Air (%) | `number` |  |  |  |
+| RSV and Bronchiolitis Management | Presentation and Severity | `rsv_rr` | Respiratory Rate (/min) | `number` |  |  |  |
+| RSV and Bronchiolitis Management | Presentation and Severity | `rsv_wob` | Work of Breathing | `select` |  |  |  |
+| RSV and Bronchiolitis Management | Presentation and Severity | `rsv_feeding_status` | Feeding Status | `select` |  |  |  |
+| RSV and Bronchiolitis Management | High-Risk Factors | `rsv_prematurity` | Prematurity History | `select` |  |  |  |
+| RSV and Bronchiolitis Management | High-Risk Factors | `rsv_chd` | Congenital Heart Disease | `select` |  |  |  |
+| RSV and Bronchiolitis Management | High-Risk Factors | `rsv_chronic_lung` | Chronic Lung Disease (BPD) | `select` |  |  |  |
+| RSV and Bronchiolitis Management | High-Risk Factors | `rsv_immunocompromised` | Immunocompromised | `select` |  |  |  |
+| RSV and Bronchiolitis Management | High-Risk Factors | `rsv_down_syndrome` | Down Syndrome | `select` |  |  |  |
+| RSV and Bronchiolitis Management | Supportive Management | `rsv_nasal_suction` | Nasal Suctioning | `select` |  |  |  |
+| RSV and Bronchiolitis Management | Supportive Management | `rsv_oxygen` | Supplemental Oxygen | `select` |  |  |  |
+| RSV and Bronchiolitis Management | Supportive Management | `rsv_hfnc_flow` | HFNC Flow Rate (L/min) | `text` |  |  |  |
+| RSV and Bronchiolitis Management | Supportive Management | `rsv_hydration` | Hydration Route | `select` |  |  |  |
+| RSV and Bronchiolitis Management | Supportive Management | `rsv_albuterol_trial` | Albuterol Trial Response | `select` |  |  |  |
+| RSV and Bronchiolitis Management | Supportive Management | `rsv_hypertonic_saline` | Hypertonic Saline Nebulization | `select` |  |  |  |
+| RSV and Bronchiolitis Management | Supportive Management | `rsv_antibiotics` | Antibiotics | `select` |  |  |  |
+| RSV and Bronchiolitis Management | Prevention and Disposition | `rsv_palivizumab` | Palivizumab Prophylaxis Status | `select` |  |  |  |
+| RSV and Bronchiolitis Management | Prevention and Disposition | `rsv_nirsevimab` | Nirsevimab (Beyfortus) Status | `select` |  |  |  |
+| RSV and Bronchiolitis Management | Prevention and Disposition | `rsv_disposition` | Disposition Decision | `select` |  |  |  |
+| RSV and Bronchiolitis Management | Prevention and Disposition | `rsv_discharge_criteria_met` | Discharge Criteria Met | `select` |  |  |  |
+| RSV and Bronchiolitis Management | Prevention and Disposition | `rsv_return_precautions` | Return Precautions Reviewed | `textarea` |  |  |  |
+| RSV and Bronchiolitis Management | Prevention and Disposition | `rsv_followup` | Follow-up Timeframe | `text` |  |  |  |
+| RSV and Bronchiolitis Management | Prevention and Disposition | `rsv_notes` | Additional Notes | `textarea` |  |  |  |
+
+### Short Stature / Growth — `pediatrics_short_stature_cf`
+
+Screen: 1 page(s) · 3 section(s) · 14 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Short Stature and Growth Failure Evaluation | Growth Measurements and History | `ss_height_percentile` | Current Height (cm), Weight (kg), and Percentiles for Age/Sex (CDC or WHO chart) | `text` |  |  |  |
+| Short Stature and Growth Failure Evaluation | Growth Measurements and History | `ss_height_velocity` | Height Velocity (cm/year) — below 4-5 cm/year pre-pubertal = abnormal; below 2 cm/year = seriously subnormal; minimum 6-month interval for accurate calculation | `text` |  |  |  |
+| Short Stature and Growth Failure Evaluation | Growth Measurements and History | `ss_mid_parental_height` | Mid-Parental Height (MPH) Target — boys: (father + mother + 13) / 2; girls: (father + mother - 13) / 2; short stature if height below MPH minus 2 standard deviations (below MPH -8.5 cm for boys, -9 cm for girls) | `text` |  |  |  |
+| Short Stature and Growth Failure Evaluation | Growth Measurements and History | `ss_bone_age` | Bone Age (left hand and wrist X-ray by Greulich and Pyle atlas) | `select` |  |  |  |
+| Short Stature and Growth Failure Evaluation | Growth Measurements and History | `ss_sga_history` | Birth History (SGA / IUGR) | `select` |  |  |  |
+| Short Stature and Growth Failure Evaluation | Etiology Classification | `ss_etiology_type` | Most Likely Etiology (differential diagnosis) | `select` |  |  |  |
+| Short Stature and Growth Failure Evaluation | Etiology Classification | `ss_labs_initial` | Initial Laboratory Workup | `select` |  |  |  |
+| Short Stature and Growth Failure Evaluation | Etiology Classification | `ss_igf1` | IGF-1 Level (ng/mL) and Age/Sex-Specific Z-score — IGF-1 below -2 SD for age and sex suggests GHD; also low in malnutrition, hypothyroidism, liver disease | `text` |  |  |  |
+| Short Stature and Growth Failure Evaluation | Etiology Classification | `ss_gh_stim` | GH Stimulation Test Results (peak GH ng/mL, agents used) — arginine + GHRH or glucagon + propranolol preferred; requires 2 tests for diagnosis in many guidelines; insulin tolerance test (ITT) gold standard but hypoglycemia risk | `text` |  |  |  |
+| Short Stature and Growth Failure Evaluation | Growth Hormone Therapy and Monitoring | `ss_gh_therapy` | Growth Hormone Therapy Status | `select` |  |  |  |
+| Short Stature and Growth Failure Evaluation | Growth Hormone Therapy and Monitoring | `ss_lonapegsomatropin` | Weekly GH (Lonapegsomatropin / Skytrofa) | `select` |  |  |  |
+| Short Stature and Growth Failure Evaluation | Growth Hormone Therapy and Monitoring | `ss_gh_response` | Response to GH Treatment | `select` |  |  |  |
+| Short Stature and Growth Failure Evaluation | Growth Hormone Therapy and Monitoring | `ss_pediatric_endo_referral` | Pediatric Endocrinology Referral | `select` |  |  |  |
+| Short Stature and Growth Failure Evaluation | Growth Hormone Therapy and Monitoring | `ss_notes` | Growth and Short Stature Management Notes | `textarea` |  |  |  |
+
+### Well Child Visit — `well_child_visit_cf`
+
+Screen: 1 page(s) · 3 section(s) · 10 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Well Child Visit | Developmental Milestones | `gross_motor` | Gross Motor | `select` |  |  |  |
+| Well Child Visit | Developmental Milestones | `fine_motor` | Fine Motor | `select` |  |  |  |
+| Well Child Visit | Developmental Milestones | `language` | Language | `select` |  |  |  |
+| Well Child Visit | Developmental Milestones | `social_emotional` | Social/Emotional | `select` |  |  |  |
+| Well Child Visit | Screenings | `vision_screen` | Vision Screen | `select` |  |  |  |
+| Well Child Visit | Screenings | `hearing_screen` | Hearing Screen | `select` |  |  |  |
+| Well Child Visit | Screenings | `lead_screen` | Lead Screen | `select` |  |  |  |
+| Well Child Visit | Screenings | `autism_screen` | Autism Screen (M-CHAT) | `select` |  |  |  |
+| Well Child Visit | Anticipatory Guidance | `guidance_topics` | Topics Discussed | `select` |  |  |  |
+| Well Child Visit | Anticipatory Guidance | `plan` | Plan and Return Instructions | `textarea` |  |  |  |
 
 ## Pulmonology
 
@@ -760,6 +817,16 @@ Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
 | IPF — Diagnosis, UIP Pattern, Antifibrotics, and Lung Transplant | IPF Treatment | `ipf_f3` | IPF Antifibrotics: Nintedanib 150 mg BID TYROSINE KINASE INHIBITOR (VEGFR/FGFR/PDGFR) INPULSIS FVC Decline Reduced 50% vs. Placebo, and Pirfenidone 2403 mg/day TGF-beta/Anti-fibrotic ASCEND FVC Decline Reduced 50%; Both Approved All Severity IPF; Nintedanib Also PPF and SCLC-ILD; NO Immunosuppression (PANTHER Trial Harm) (ANTIFIBROTICS: NINTEDANIB (Ofev): TKI (VEGFR; FGFR; PDGFR); INPULSIS 1+2: FVC annual decline reduced by ~50 mL vs. placebo; FDA 2014; ALSO: PPF (progressive pulmonary fibrosis) 2020; SSc-ILD 2019; DOSE: 150 mg BID with food; SIDE EFFECTS: DIARRHEA (use loperamide; reduce to 100 mg BID; discontinue if needed); hepatotoxicity (LFT q3 months); SMOKING cessation required (smoking reduces efficacy); PIRFENIDONE (Esbriet): antifibrotic; TGF-beta; ASCEND trial: FVC decline reduced ~50%; FDA 2014; DOSE: 267 mg TID titrate to 801 mg TID (2403 mg/day) over 2 weeks; SIDE EFFECTS: photosensitivity (sunscreen; long sleeves); GI (take with food); rash; AVOID IMMUNOSUPPRESSION: PANTHER trial: prednisone + AZA + NAC HARMFUL (increased mortality; hospitalizations); NAC ALONE: not beneficial; OPIOIDS: palliation for refractory dyspnea; OXYGEN: SaO2 <88% at rest or exercise) | `text` |  |  |  |
 | IPF — Diagnosis, UIP Pattern, Antifibrotics, and Lung Transplant | IPF Treatment | `ipf_f4` | IPF Lung Transplant: Bilateral Preferred, SLPI Score for Priority, Referral Early FVC Under 80% or DLCO Under 40% or Declining, IPF Recurrence in Allograft Rare, Acute Exacerbation IPF 10-15% Annual Risk (Bilateral Infiltrates New on UIP Background, High Mortality 50%) | `select` |  |  |  |
 
+### Lung Cancer Biomarker-Guided — `pulmonology_lung_cancer_staging_cf`
+
+Screen: 1 page(s) · 2 section(s) · 3 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Lung Cancer — Staging, Biomarkers, and Systemic Therapy | Pathology, Staging, and Biomarkers | `histology` | NSCLC Histology and Stage | `select` |  |  |  |
+| Lung Cancer — Staging, Biomarkers, and Systemic Therapy | Pathology, Staging, and Biomarkers | `biomarkers` | Actionable Driver Mutation | `select` |  |  |  |
+| Lung Cancer — Staging, Biomarkers, and Systemic Therapy | Early-Stage Treatment | `early_stage_tx` | Stage I-III Treatment (Stage IA-IB: VATS/robotic lobectomy; SABR for medically inoperable; Stage IIA-IIB: lobectomy + mediastinal lymph node dissection; adjuvant osimertinib (ADAURA) for EGFR+ Stage IB-IIIA; adjuvant pembrolizumab (PEARLS/KEYNOTE-091) for PD-L1 ≥1% Stage IB-IIIA; adjuvant atezolizumab (IMpower010) for PD-L1 ≥1% Stage II-IIIA; Stage IIIA-IIIB: concurrent chemoradiation + durvalumab consolidation (PACIFIC); neoadjuvant nivolumab+chemo for resectable III) | `text` |  |  |  |
+
 ### Massive / Submassive PE (PERT) — `pulmonology_pulmonary_embolism_massive_cf`
 
 Screen: 1 page(s) · 2 section(s) · 3 field(s) · UI LIVE · DB UNBOUND
@@ -906,17 +973,6 @@ Screen: 1 page(s) · 3 section(s) · 5 field(s) · UI LIVE · DB UNBOUND
 | Sarcoidosis: Diagnosis, Organ Involvement Staging, and Immunosuppressive Therapy | Sarcoidosis Treatment: Corticosteroids, Steroid-Sparing Agents, and Refractory Biologics | `sarc_notes_detail` | Sarcoidosis Management Plan and Notes: Stage Chest X-Ray, Organs Involved, Biopsy Site and Result, PFT Baseline and Trend, ACE Level, Calcium and Hypercalciuria, ECG and Holter Result, Cardiac CMR FDG-PET Status, Current Treatment Prednisone Dose Steroid-Sparing, TB Screen Status Before TNF, Ophthalmology Annual Status, ICD Pacemaker Decision, Coordination Notes | `textarea` |  |  |  |
 | Sarcoidosis: Diagnosis, Organ Involvement Staging, and Immunosuppressive Therapy | Sarcoidosis Management Notes | `sarc_mgmt_notes` | Sarcoidosis Management Notes and Pulmonology/Cardiology Cardiac Sarcoid EP/Neurology Neurosarcoid/Ophthalmology Uveitis Annual/Nephrology Hypercalciuria/Hepatology Liver/Dermatology Lupus Pernio/Pharmacy Infliximab TNF MTX/Infectious Disease TB Screen/Nuclear Medicine FDG-PET/Lung Transplant Center Stage IV/Nursing Education/Social Work/Coordination Notes | `textarea` |  |  |  |
 
-### Severe Asthma Biologics — `pulmonology_severe_asthma_biologics_cf`
-
-Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Severe Asthma Biologics — Phenotyping, Agent Selection, and Monitoring | Severe Asthma Phenotyping and Biomarkers | `asthma_f1` | Severe Asthma Phenotyping: Type 2 High (Eosinophilic or Allergic) vs. Type 2 Low (Non-T2); BIOMARKERS: Blood Eosinophils (Eos 150-300+ Target for IL-5 Pathway; 300+ Stronger Response); FeNO Exhaled Nitric Oxide (25+ Type 2 Signal; 50+ Dupilumab or Tezepelumab); Total IgE (30-1500 IU/mL Omalizumab Eligible with Perennial Allergen); Serum Periostin; SEVERE ASTHMA DEFINITION: Step 5-6 High-Dose ICS/LABA Still Uncontrolled or Requires Daily OCS to Maintain Control; WORKUP: Spirometry; Bronchodilator Response; FeNO; CBC with Eos; Total IgE; Allergy Testing (RAST/Skin Prick); Sputum Eos; Assess Comorbidities: GERD; Rhinosinusitis; Obesity; OSA; Vocal Cord Dysfunction; ABPA (IgE >1000; Aspergillus Precipitins) | `text` |  |  |  |
-| Severe Asthma Biologics — Phenotyping, Agent Selection, and Monitoring | Severe Asthma Phenotyping and Biomarkers | `asthma_f2` | Biologic Agent Selection: Omalizumab Anti-IgE (Allergic T2; IgE 30-1500; Weight-Dosed Q2-4W); Mepolizumab Anti-IL5 100 mg SQ Q4W (Eos 150+); Benralizumab Anti-IL5R 30 mg SQ Q4W x3 Then Q8W (Rapid Eos Depletion; Eos 300+); Dupilumab Anti-IL4/13 200-300 mg Q2W (T2 Any; Also Comorbid Atopic Derm/CRS/EoE); Tezepelumab Anti-TSLP 210 mg Q4W (ALL Phenotypes Including Non-T2) | `select` |  |  |  |
-| Severe Asthma Biologics — Phenotyping, Agent Selection, and Monitoring | Biologic Monitoring and Response | `asthma_f3` | Biologic Monitoring: Assess Response at 3-6 Months (Exacerbation Rate; OCS Use; ACT Score; FEV1; FeNO; Blood Eos); Continue If Partial Response; Switch If No Response After 6 Months; OCS Taper Goal (Reduce 25% Q3 Months If Controlled); Side Effects: Omalizumab Anaphylaxis 0.1% (Observe 30 Min); Dupilumab Conjunctivitis/Eosinophilia; Benralizumab Injection Site; All Biologics Generally Safe in Pregnancy; Avoid Live Vaccines Within 3 Months IL-5 Agents | `text` |  |  |  |
-| Severe Asthma Biologics — Phenotyping, Agent Selection, and Monitoring | Biologic Monitoring and Response | `asthma_f4` | Severe Asthma Step 5-6 Non-Biologic: High-Dose ICS (Fluticasone 500 mcg BID or Budesonide 800 mcg BID) Plus LABA (Formoterol/Salmeterol); Add LAMA Tiotropium (GINA Step 5 Add-On); Azithromycin 250 mg 3x/Week (Neutrophilic/Non-Eosinophilic Asthma; Antimicrobial and Anti-Inflammatory); Bronchial Thermoplasty (BT; Radiofrequency Ablation ASM; 3 Procedures; Reduces Exacerbations; FDA Approved; Non-Biologic Option); OCS Burst for Exacerbations; Maintenance OCS Last Resort (Fracture; DM; Adrenal Suppression Risk) | `text` |  |  |  |
-
 ### Severe Asthma Biologics — `pulmonology_asthma_biologics_depth_cf`
 
 Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
@@ -927,6 +983,17 @@ Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
 | Severe Asthma — Phenotyping, Biomarkers, Biologic Selection | Severe Asthma Phenotyping and Biomarkers | `biologic_biomarkers` | Biologic Selection by Phenotype and Comorbidity | `select` |  |  |  |
 | Severe Asthma — Phenotyping, Biomarkers, Biologic Selection | Bronchial Thermoplasty and OCS Minimization | `thermoplasty` | Bronchial Thermoplasty and OCS Steroid Tapering (BRONCHIAL THERMOPLASTY (BT): FDA 2010; PROCEDURE: bronchoscopy-guided radiofrequency ablation; reduces airway smooth muscle mass; 3 sessions (Q3 weeks): RLL, RUL+LUL, LLL; MECHANISM: reduces bronchoconstriction (not treating inflammation); AIM2 trial: BT reduces severe exacerbations 32%; reduces ER visits 84% at 5 years; SELECTION: FEV1 >=60%; on Step 4-5; failure of or ineligibility for biologic; ADVERSE EFFECTS: transient FEV1 decline (4-6 weeks); wheezing + hospitalizations acutely; CONTRAINDICATION: pacemaker; FEV1 <60%; active respiratory infection; OCS (ORAL CORTICOSTEROID) TAPERING: BIOLOGIC INTRODUCTION enables OCS tapering; MENSA/SIRIUS/VENTURE: 50-60% achieve OCS elimination; OCS SIDE EFFECTS MONITORED: adrenal insufficiency (HPA axis suppression); osteoporosis (DEXA scan); HbA1c/glucose; cataracts; blood pressure; growth in children; OCS TAPER STRATEGY: reduce prednisone 1-2.5 mg every 4-8 weeks (after biologic stabilization); CORTISOL STIMULATION TEST: before tapering to <5 mg if prolonged high-dose OCS; SMART THERAPY (Symbicort Maintenance and Reliever Therapy): budesonide/formoterol as both maintenance + rescue; reduces exacerbations + OCS use; GINA 2023: recommended in Step 3-4 before biologic consideration; reduces OCS reliance; STEP 5 ADDITION OPTIONS: tiotropium (SPIRIVA Respimat: 5 mcg QD); low-dose OCS; biologic add-on; AZITHROMYCIN: anti-inflammatory; reduces exacerbations in T2-low/neutrophilic; obesity-asthma; 250-500 mg 3x/week | `text` |  |  |  |
 | Severe Asthma — Phenotyping, Biomarkers, Biologic Selection | Bronchial Thermoplasty and OCS Minimization | `severe_asthma_monitoring` | Severe Asthma Monitoring and Treatment Response Assessment | `select` |  |  |  |
+
+### Severe Asthma Biologics — `pulmonology_severe_asthma_biologics_cf`
+
+Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Severe Asthma Biologics — Phenotyping, Agent Selection, and Monitoring | Severe Asthma Phenotyping and Biomarkers | `asthma_f1` | Severe Asthma Phenotyping: Type 2 High (Eosinophilic or Allergic) vs. Type 2 Low (Non-T2); BIOMARKERS: Blood Eosinophils (Eos 150-300+ Target for IL-5 Pathway; 300+ Stronger Response); FeNO Exhaled Nitric Oxide (25+ Type 2 Signal; 50+ Dupilumab or Tezepelumab); Total IgE (30-1500 IU/mL Omalizumab Eligible with Perennial Allergen); Serum Periostin; SEVERE ASTHMA DEFINITION: Step 5-6 High-Dose ICS/LABA Still Uncontrolled or Requires Daily OCS to Maintain Control; WORKUP: Spirometry; Bronchodilator Response; FeNO; CBC with Eos; Total IgE; Allergy Testing (RAST/Skin Prick); Sputum Eos; Assess Comorbidities: GERD; Rhinosinusitis; Obesity; OSA; Vocal Cord Dysfunction; ABPA (IgE >1000; Aspergillus Precipitins) | `text` |  |  |  |
+| Severe Asthma Biologics — Phenotyping, Agent Selection, and Monitoring | Severe Asthma Phenotyping and Biomarkers | `asthma_f2` | Biologic Agent Selection: Omalizumab Anti-IgE (Allergic T2; IgE 30-1500; Weight-Dosed Q2-4W); Mepolizumab Anti-IL5 100 mg SQ Q4W (Eos 150+); Benralizumab Anti-IL5R 30 mg SQ Q4W x3 Then Q8W (Rapid Eos Depletion; Eos 300+); Dupilumab Anti-IL4/13 200-300 mg Q2W (T2 Any; Also Comorbid Atopic Derm/CRS/EoE); Tezepelumab Anti-TSLP 210 mg Q4W (ALL Phenotypes Including Non-T2) | `select` |  |  |  |
+| Severe Asthma Biologics — Phenotyping, Agent Selection, and Monitoring | Biologic Monitoring and Response | `asthma_f3` | Biologic Monitoring: Assess Response at 3-6 Months (Exacerbation Rate; OCS Use; ACT Score; FEV1; FeNO; Blood Eos); Continue If Partial Response; Switch If No Response After 6 Months; OCS Taper Goal (Reduce 25% Q3 Months If Controlled); Side Effects: Omalizumab Anaphylaxis 0.1% (Observe 30 Min); Dupilumab Conjunctivitis/Eosinophilia; Benralizumab Injection Site; All Biologics Generally Safe in Pregnancy; Avoid Live Vaccines Within 3 Months IL-5 Agents | `text` |  |  |  |
+| Severe Asthma Biologics — Phenotyping, Agent Selection, and Monitoring | Biologic Monitoring and Response | `asthma_f4` | Severe Asthma Step 5-6 Non-Biologic: High-Dose ICS (Fluticasone 500 mcg BID or Budesonide 800 mcg BID) Plus LABA (Formoterol/Salmeterol); Add LAMA Tiotropium (GINA Step 5 Add-On); Azithromycin 250 mg 3x/Week (Neutrophilic/Non-Eosinophilic Asthma; Antimicrobial and Anti-Inflammatory); Bronchial Thermoplasty (BT; Radiofrequency Ablation ASM; 3 Procedures; Reduces Exacerbations; FDA Approved; Non-Biologic Option); OCS Burst for Exacerbations; Maintenance OCS Last Resort (Fracture; DM; Adrenal Suppression Risk) | `text` |  |  |  |
 
 ### Sleep Apnea — `pulmonology_obstructive_sleep_apnea_cf`
 
@@ -987,173 +1054,22 @@ Screen: 1 page(s) · 3 section(s) · 12 field(s) · UI LIVE · DB UNBOUND
 | Sleep Study Results | Treatment Plan | `epworth_score` | Epworth Sleepiness Scale (pre-treatment) | `number` |  |  |  |
 | Sleep Study Results | Treatment Plan | `notes` | Assessment and Plan | `textarea` |  |  |  |
 
-## Nephrology
+## Psychiatry
 
-### ADPKD PKD — `nephrology_adpkd_cf`
-
-Screen: 1 page(s) · 3 section(s) · 5 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Autosomal Dominant Polycystic Kidney Disease: Genetic Diagnosis, TKV Progression, and Tolvaptan Therapy | ADPKD Diagnosis: Genetic Classification, Imaging Criteria, and TKV Mayo Assessment | `adpkd_class` | ADPKD Diagnosis and Genetic Classification: Autosomal Dominant PKD: PKD1 Mutation Chromosome 16 Polycystin-1 78% Mutations; Earlier Onset More Severe ESRD Younger Age; PKD2 Mutation Chromosome 4 Polycystin-2 22%; Later Onset More Indolent; Both Loss of Function Cyst Formation mTOR and cAMP Pathways; Ultrasound Diagnostic Criteria Ravine by Age: Age 15-39 Two Cysts Either Kidney; Age 40-59 Two Cysts Each Kidney Total 4; Age Above 60 Four Cysts Each Kidney Total 8; CT or MRI More Sensitive Smaller Cysts; Negative Ultrasound Not Exclude PKD2 Young; Genetic Testing Molecular: Next-Gen Sequencing PKD1 PKD2 Diagnostic Equivocal; Negative Ultrasound Exclusion Young Age Below 40 Family History; Prenatal Diagnosis; Family History Autosomal Dominant Pattern 50% Risk Offspring; Genetic Counseling Predictive Testing; Total Kidney Volume TKV: MRI Gold Standard Volume Assessment; htTKV Height-Adjusted TKV mL/m; Mayo Classification Risk Stratification: 1A Below 1.5%/year; 1B 1.5-3%; 1C 3-4.5%; 1D 4.5-6%; 1E Above 6%; 1C-1E Rapid Progression Tolvaptan Candidates; Imaging Complications: Cyst Hemorrhage; Cyst Infection; Cyst Rupture; Nephrolithiasis Uric Acid Calcium Oxalate; Intracranial Aneurysm ICA Screening Family History SAH; Mitral Valve Prolapse Cardiac Cysts; Hepatic Cysts 80% Asymptomatic; Diverticulosis; Hernia Abdominal | `select` |  |  |  |
-| Autosomal Dominant Polycystic Kidney Disease: Genetic Diagnosis, TKV Progression, and Tolvaptan Therapy | ADPKD Diagnosis: Genetic Classification, Imaging Criteria, and TKV Mayo Assessment | `adpkd_workup` | ADPKD Workup and Renal Monitoring Protocol | `text` |  |  |  |
-| Autosomal Dominant Polycystic Kidney Disease: Genetic Diagnosis, TKV Progression, and Tolvaptan Therapy | ADPKD Treatment: Tolvaptan, BP Control RAAS, and Kidney Transplant Planning | `adpkd_treatment` | ADPKD Treatment: BP Control: Target 110/75 Young Age Strict BP Control HALT-PKD; ACE Inhibitor or ARB First-Line RAAS Blockade Reduce Proteinuria; Lisinopril 10-40mg or Losartan 100mg; Combination ACEI Plus ARB HALT-PKD Trial Not Superior Single Agent Double Blind; Low Sodium Diet Enhance RAAS Effect; Tolvaptan Jynarque FDA 2018: TEMPO 3:4 Trial TKV Reduction 2.8% vs 5.5%; eGFR Slowing; REPRISE Chronic Disease Trial Slower Decline; Mechanism: V2 Receptor Vasopressin Antagonist; Reduces cAMP; Slows Cyst Growth; FDA Approved: Rapidly Progressive ADPKD Mayo 1C-1E or Equivalent PREDICT; Age 18-55; eGFR Above 25 Before Start; Dose: 45mg AM 15mg PM increase 60mg AM 30mg PM 90mg AM 30mg PM; Aquaretic SE: Polydipsia Polyuria Nocturia 5-6L/day Urine; Water Intake Require 2-3L/day; Hepatotoxicity Risk REMS: Monthly LFT First 18 Months Q3M Thereafter; Discontinue if ALT or AST Above 3x ULN; REMS Certified Prescribers; Contraindications: Liver Disease; Inability to Increase Fluid Intake; Autosomal Recessive ARPKD: PKHD1 PKHD2 Mutations; Fibrocystin; Neonatal Severe Bilateral Cysts Lungs Liver; Liver Fibrosis Congenital; Childhood ESRD; mTOR Inhibitors Sirolimus Everolimus: Not Proven Benefit Humans Despite Animal Models; CRISP Trials; Diet: High Fluid Intake 3L Day; Low Salt; Adequate Caloric; Metformin Emerging AMPK Activation; Bariatric Surgery Weight Loss Renoprotective Obese; Pain Management Chronic Flank Pain; Drain Large Symptomatic Cysts Percutaneous or Laparoscopic | `select` |  |  |  |
-| Autosomal Dominant Polycystic Kidney Disease: Genetic Diagnosis, TKV Progression, and Tolvaptan Therapy | ADPKD Treatment: Tolvaptan, BP Control RAAS, and Kidney Transplant Planning | `adpkd_notes_detail` | ADPKD Management Plan and Notes: Genetic Mutation PKD1 PKD2, eGFR CKD Stage, htTKV Value and Mayo Class, Annual Growth Rate, Tolvaptan Eligibility Criteria, LFT Monitoring Tolvaptan, BP Target and RAAS Agent, Fluid Intake Plan, ICA Screening MRA Result, Hepatic Cyst Status, Nephrolithiasis History, Transplant Referral Timing eGFR, Family Counseling Offspring Risk, Coordination Notes | `textarea` |  |  |  |
-| Autosomal Dominant Polycystic Kidney Disease: Genetic Diagnosis, TKV Progression, and Tolvaptan Therapy | ADPKD Management Notes | `adpkd_mgmt_notes` | ADPKD Management Notes and Nephrology CKD PKD Specialist/Genetics PKD1 PKD2 Family Counseling Donor Testing/Radiology MRI TKV Calculation/Urology Nephrolithiasis Stone Treatment/Hepatology Polycystic Liver PLD/Neurosurgery Intracranial Aneurysm MRA/Cardiology Mitral Valve Prolapse Echo/Pharmacy Tolvaptan REMS LFT Monitoring/Transplant Nephrology Referral Planning/Nutrition Diet Protein Fluid/Coordination Notes | `textarea` |  |  |  |
-
-### AKI Management — `aki_management_cf`
-
-Screen: 1 page(s) · 3 section(s) · 15 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| AKI Assessment | AKI Staging (KDIGO) | `baseline_creatinine` | Baseline Creatinine (mg/dL) | `number` |  |  |  |
-| AKI Assessment | AKI Staging (KDIGO) | `current_creatinine` | Current Creatinine (mg/dL) | `number` |  |  |  |
-| AKI Assessment | AKI Staging (KDIGO) | `urine_output` | Urine Output | `select` |  |  |  |
-| AKI Assessment | AKI Staging (KDIGO) | `aki_stage` | KDIGO Stage | `select` |  |  |  |
-| AKI Assessment | Etiology Assessment | `prerenal` | Prerenal (volume depletion, low perfusion) | `checkbox` |  |  |  |
-| AKI Assessment | Etiology Assessment | `intrinsic_atn` | Intrinsic — ATN (ischemic or nephrotoxic) | `checkbox` |  |  |  |
-| AKI Assessment | Etiology Assessment | `intrinsic_gin` | Intrinsic — GIN/AIN (immune-mediated) | `checkbox` |  |  |  |
-| AKI Assessment | Etiology Assessment | `postrenal` | Postrenal (obstruction) | `checkbox` |  |  |  |
-| AKI Assessment | Etiology Assessment | `nephrotoxin` | Nephrotoxic Exposure (drug/contrast) | `text` |  |  |  |
-| AKI Assessment | Etiology Assessment | `fena` | FENa (%) | `number` |  |  |  |
-| AKI Assessment | Management | `fluids_ordered` | IV fluid resuscitation ordered | `checkbox` |  |  |  |
-| AKI Assessment | Management | `nephrotoxins_held` | Nephrotoxins held | `checkbox` |  |  |  |
-| AKI Assessment | Management | `rrt_indicated` | Renal replacement therapy (RRT) indicated or initiated | `checkbox` |  |  |  |
-| AKI Assessment | Management | `nephrology_consult` | Nephrology consult placed | `checkbox` |  |  |  |
-| AKI Assessment | Management | `notes` | Assessment and Plan | `textarea` |  |  |  |
-
-### AKI Management — `nephrology_aki_management_cf`
-
-Screen: 1 page(s) · 2 section(s) · 3 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| AKI: KDIGO Classification, Etiology Workup, Nephrotoxin Management, and Renal Replacement Therapy | AKI Diagnosis, KDIGO Staging, and Etiology Classification | `aki_class` | KDIGO AKI Definition: Serum Creatinine Above 0.3 mg/dL in 48H or Above 50% in 7 Days or Urine Output Below 0.5mL/kg/H for 6H; Stage 1: Cr 1.5-1.9x Baseline or Above 0.3 Rise or UO Below 0.5 x6H; Stage 2: Cr 2.0-2.9x or UO Below 0.5 x12H; Stage 3: Cr 3x or Above 4.0 or ESRD or UO Below 0.3 x24H or Anuria x12H; FENa Below 1% Prerenal; FEUrea Below 35%; ATN Granular Muddy Brown Casts; Contrast CIN Prevention Hydration NAC Iso-Osmolar | `select` |  |  |  |
-| AKI: KDIGO Classification, Etiology Workup, Nephrotoxin Management, and Renal Replacement Therapy | AKI Diagnosis, KDIGO Staging, and Etiology Classification | `aki_treatment` | AKI Management: Fluids Balanced Crystalloids Lactated Ringers Normal Saline 0.9% Chloride Load Hyperchloremic Metabolic Acidosis Avoid; Vasopressors Norepinephrine MAP Above 65; Nephrotoxins: Hold NSAIDs ACEi ARBs Aminoglycosides; Once-Daily Aminoglycoside Hartford; Vancomycin AUC-Guided Nephrotox Avoidance; Contrast CIN: Hydration 1mL/kg/H Before+After; N-Acetylcysteine Limited Evidence; Iso-Osmolar Contrast Iodixanol; Hemodialysis CRRT Indications AEIOU Acidosis Electrolytes Ingestion Overload Uremia; Hold Metformin -- AKI MANAGEMENT: RESUSCITATION [TARGETED HEMODYNAMIC GOALS]: INTRAVENOUS FLUIDS [PREFER BALANCED CRYSTALLOIDS [LACTATED RINGERS; PLASMALYTE A] OVER 0.9% NORMAL SALINE [HYPERCHLOREMIC METABOLIC ACIDOSIS; WORSE OUTCOMES SMART TRIAL; SALINE-ALT TRIAL]]; FLUID BALANCE [AVOID FLUID OVERLOAD [EDEMA; PULMONARY; INCREASED AKI MORTALITY]; CONSERVATIVE FLUID STRATEGY AFTER RESUSCITATION; DAILY WEIGHTS; STRICT I+O]; MAP TARGET [65 mmHg OR ABOVE; HIGHER [80-85] CHRONIC HYPERTENSION]; VASOPRESSORS [NOREPINEPHRINE FIRST-LINE SEPTIC SHOCK; VASOPRESSIN ADJUNCT]; DIURETICS [FUROSEMIDE: RELIEVE CONGESTION; DOES NOT IMPROVE AKI OUTCOME OR PREVENT AKI [LOOP DIURETIC NOT RENOPROTECTIVE PROVEN]; AVOID OVER-DIURESIS PRE-RENAL COMPONENT]; NEPHROTOXIN AVOIDANCE [HIGHEST IMPACT INTERVENTION]: AMINOGLYCOSIDES [GENTAMICIN; TOBRAMYCIN; AMIKACIN; PROXIMAL TUBULAR ACCUMULATION; ONCE-DAILY DOSING REDUCES NEPHROTOXICITY [PEAK-TROUGH RATIO]; MONITOR LEVELS; AVOID CONCOMITANT VANCOMYCIN; DURATION MINIMIZE]; VANCOMYCIN [AUC-GUIDED NOT TROUGH [ASHP/IDSA 2020]; AVOID PIPERACILLIN-TAZOBACTAM COMBINATION [INCREASED AKI 2-4X vs VANCO ALONE; USE CEFAZOLIN IF MSSA; USE CEFTAROLINE IF MRSA-SENSITIVE ALTERNATIVE]; AUC TARGET 400-600]; NSAIDs [PROSTAGLANDIN INHIBITION; AFFERENT ARTERIOLE CONSTRICTION; ACUTE + CHRONIC NEPHROTOXIC; HOLD IN AKI; AVOID HIGH RISK [HYPOVOLEMIA; CKD; HF; ELDERLY; DIURETICS+ACE]]; ACE INHIBITORS/ARBs [REDUCE GFR BY VASODILATING EFFERENT ARTERIOLE; HOLD IN ACUTE AKI [ESPECIALLY VOLUME DEPLETION]; RESTART WHEN STABLE]; CALCINEURIN INHIBITORS [CYCLOSPORINE; TACROLIMUS; VASOCONSTRICTIVE; MINIMIZE DOSE; TROUGH LEVELS]; CISPLATIN [PROXIMAL TUBULE OXIDATIVE STRESS; HYDRATION 500 mL/H BEFORE+AFTER; AMIFOSTINE; MANNITOL CONTROVERSIAL]; METFORMIN [HOLD AKI [LACTIC ACIDOSIS RISK GFR BELOW 30]; RESUME AFTER RECOVERY]; CONTRAST-INDUCED AKI [CIN; CONTRAST NEPHROPATHY]: RISK FACTORS [CKD; DM; HEART FAILURE; VOLUME DEPLETION; NSAIDS; MULTIPLE CONTRAST WITHIN 48H; INTRAVASCULAR ROUTE]; PREVENTION [ISOTONIC SALINE 1 mL/kg/H 3-12H BEFORE + 6H AFTER; ISO-OSMOLAR CONTRAST [IODIXANOL VISIPAQUE PREFERRED HIGH-RISK]; LOW-OSMOLAR [IOHEXOL; IOPAMIDOL] BETTER THAN HIGH-OSMOLAR]; N-ACETYLCYSTEINE [600 mg BID x2 DAYS; ANTIOXIDANT; BENEFIT UNCERTAIN [NEGATIVE LARGE RCTs; CHEAP LOW RISK]]; SODIUM BICARBONATE [CONTROVERSIAL; NO CLEAR BENEFIT VS SALINE ALONE]; RHABDOMYOLYSIS AKI [MYOGLOBIN TUBULAR TOXICITY]: MASSIVE IV FLUID [GOAL URINE OUTPUT ABOVE 200-300 mL/H]; TARGET URINE CLEAR; ALKALINIZATION [SODIUM BICARB IF URINE PH BELOW 6.5; REDUCE MYOGLOBIN TUBULAR PRECIPITATION; MONITOR CALCIUM]; KAYEXALATE/CALCIUM RESONIUM [HYPERKALEMIA]; MONITOR [CK; ELECTROLYTES; CALCIUM HYPOCALCEMIA EARLY HYPERCALCEMIA LATE]; HEMODIALYSIS/CRRT [EMERGENCY INDICATIONS AEIOU]: A [ACIDOSIS METABOLIC REFRACTORY PH BELOW 7.1]; E [ELECTROLYTES SEVERE HYPERKALEMIA REFRACTORY K ABOVE 6.5]; I [INTOXICATION [DIALYZABLE POISONS: SALICYLATES; METFORMIN; LITHIUM; ISOPROPANOL; METHANOL TOXIC ALCOHOLS]]; O [OVERLOAD FLUID REFRACTORY PULMONARY EDEMA]; U [UREMIA SYMPTOMS [ENCEPHALOPATHY; PERICARDITIS; BLEEDING]]; CRRT [CONTINUOUS RENAL REPLACEMENT THERAPY]: HEMODYNAMICALLY UNSTABLE [SLOWER FLUID REMOVAL; LESS HYPOTENSION]; ICU PREFERENCE; CVVHD/CVVHDF; ANTICOAGULATION [CITRATE PREFERRED LESS BLEEDING; HEPARIN ALTERNATIVE]; IHD [INTERMITTENT HEMODIALYSIS; STABLE PATIENTS; 3-4H SESSIONS; MORE EFFICIENT CLEARANCE] -- AKI-TO-CKD TRANSITION: FOLLOW-UP [NEPHROLOGY REFERRAL 3 MONTHS POST-DISCHARGE; MONITOR CREATININE; GFR TRAJECTORY; PROTEINURIA]; RISK [ABOVE 50% AKI PROGRESS TO CKD; CKD PROGRESS TO ESRD] | `text` |  |  |  |
-| AKI: KDIGO Classification, Etiology Workup, Nephrotoxin Management, and Renal Replacement Therapy | AKI Management Notes | `aki_mgmt_notes` | AKI Management Notes and Nephrology/ICU/Pharmacy Nephrotoxin Review/Nursing/Dialysis/Radiology Contrast/Pharmacy/Social Work Coordination | `textarea` |  |  |  |
-
-### Acute Interstitial Nephritis — `nephrology_acute_interstitial_nephritis_cf`
-
-Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| AIN — Causes, Biopsy, Treatment, and Recovery | AIN Causes and Diagnosis | `ain_f1` | Drug-Induced AIN (PPIs 15-20% Chronic Use Most Common Drug Class, Beta-Lactams, NSAIDs, Fluoroquinolones, Rifampin, Allopurinol, 5-ASA, Checkpoint Inhibitors 2-3%), Classic Triad Fever/Rash/Eosinophilia Only 10-30%, Sterile Pyuria WBC Casts, Eosinophiluria Hansel Stain Low Sensitivity, and Biopsy Gold Standard (AIN CAUSES: DRUGS 70-75%: PPIs (most common class; latency weeks-months; often asymptomatic); BETA-LACTAMS (classic); FLUOROQUINOLONES; SULFONAMIDES/TMP-SMX; NSAIDs (also MCD); RIFAMPIN; ALLOPURINOL; 5-ASA (mesalamine); DIURETICS (thiazides); CHECKPOINT INHIBITORS (PD-1/CTLA-4; 2-3%; granulomatous AIN); INFECTIONS: Hantavirus; EBV; CMV; Leptospira; TB; AUTOIMMUNE: TINU (TIN+uveitis; young women); SLE; Sjogren; IgG4-RKD; SARCOIDOSIS; CLASSIC TRIAD: fever + rash + eosinophilia (only 10-30%); URINALYSIS: sterile pyuria; WBC CASTS; subnephrotic proteinuria; EOSINOPHILURIA (Hansel stain): low sensitivity 30%; not specific; BIOPSY: interstitial edema; lymphocytes + eosinophils; tubulitis; no GN in pure AIN; GRANULOMAS: sarcoid; IgG4; TB; drugs; IgG4-RKD: STORIFORM FIBROSIS; obliterative phlebitis; IgG4+ plasma cells >10/HPF; IgG4:IgG ratio >40%; serum IgG4 >135 mg/dL) | `text` |  |  |  |
-| AIN — Causes, Biopsy, Treatment, and Recovery | AIN Causes and Diagnosis | `ain_f2` | AIN Differential: TINU (Tubulo-Interstitial Nephritis with Uveitis, Young Women, ANA Negative), IgG4-Related Kidney Disease (Bilateral Renal Masses on CT, Storiform Fibrosis), Sarcoidosis Granulomatous AIN, and Checkpoint Inhibitor AIN (Hold ICI, Steroids) | `select` |  |  |  |
-| AIN — Causes, Biopsy, Treatment, and Recovery | AIN Treatment and Recovery | `ain_f3` | AIN Treatment: Remove Offending Drug First, Observe 1-2 Weeks for Spontaneous Recovery, Prednisone 1 mg/kg/day (6-8 Weeks Total) if No Improvement, Early Steroid May Shorten Duration, IgG4-RKD Rituximab Refractory, and PPI Substitution with H2 Blocker (TREATMENT: REMOVE OFFENDING DRUG (most important step); OBSERVE 1-2 WEEKS: creatinine trending down = continue observing (50-70% recover without steroids); STEROIDS if no improvement: PREDNISONE 1 mg/kg/day (max 60-80 mg) x6-8 weeks total; taper after response; EARLIER treatment = better recovery; METHYLPREDNISOLONE IV 500 mg x3 days: severe AKI; DIALYSIS: severe AKI/uremia; bridge to recovery; DRUG SUBSTITUTION: PPIs: H2 blocker or antacid; NSAIDs: acetaminophen; topical NSAID; BETA-LACTAM: change to different antibiotic class; AVOID rechallenging with offending drug (recurrence); IgG4-RKD: PREDNISONE first-line; RITUXIMAB (375 mg/m2 x4 or 1000 mg x2) for relapsing/steroid-dependent; MAINTENANCE low-dose prednisone; TINU: steroids + topical ophthalmic therapy; SARCOID-AIN: prednisone; ICI-AIN: hold ICI; prednisone; MMF if refractory) | `text` |  |  |  |
-| AIN — Causes, Biopsy, Treatment, and Recovery | AIN Treatment and Recovery | `ain_f4` | AIN Prognosis: Favorable if Drug Removed Early and Minimal Fibrosis on Biopsy, AKI Duration Over 3-4 Weeks Before Treatment Predicts Incomplete Recovery, TINU Relapses 40%, IgG4 Relapses 40% (Rituximab), Chronic TIN Risk, and CKD from Incomplete Recovery | `select` |  |  |  |
-
-### Acute Kidney Injury — `nephrology_aki_cf`
-
-Screen: 1 page(s) · 4 section(s) · 24 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Acute Kidney Injury Evaluation | AKI Diagnosis and Staging | `aki_baseline_creatinine` | Baseline Creatinine (mg/dL) | `number` |  |  |  |
-| Acute Kidney Injury Evaluation | AKI Diagnosis and Staging | `aki_peak_creatinine` | Peak Creatinine (mg/dL) | `number` |  |  |  |
-| Acute Kidney Injury Evaluation | AKI Diagnosis and Staging | `aki_kdigo_stage` | KDIGO AKI Stage | `select` |  |  |  |
-| Acute Kidney Injury Evaluation | AKI Diagnosis and Staging | `aki_urine_output` | Urine Output | `select` |  |  |  |
-| Acute Kidney Injury Evaluation | AKI Diagnosis and Staging | `aki_aki_on_ckd` | AKI on CKD | `select` |  |  |  |
-| Acute Kidney Injury Evaluation | Etiology Classification | `aki_category` | Primary Category | `select` |  |  |  |
-| Acute Kidney Injury Evaluation | Etiology Classification | `aki_prerenal_cause` | Pre-renal Cause (if applicable): vomiting, diarrhea, sepsis, heart failure, hepatorenal, NSAID | `text` |  |  |  |
-| Acute Kidney Injury Evaluation | Etiology Classification | `aki_nephrotoxins` | Nephrotoxin Exposure (contrast, aminoglycosides, vancomycin, NSAIDs, ACEi/ARB, cisplatin) | `textarea` |  |  |  |
-| Acute Kidney Injury Evaluation | Etiology Classification | `aki_obstruction_site` | Obstruction Site (post-renal) | `select` |  |  |  |
-| Acute Kidney Injury Evaluation | Diagnostic Workup | `aki_urine_na` | Urine Sodium (mEq/L) | `number` |  |  |  |
-| Acute Kidney Injury Evaluation | Diagnostic Workup | `aki_fena` | FENa (fractional excretion of sodium %) | `number` |  |  |  |
-| Acute Kidney Injury Evaluation | Diagnostic Workup | `aki_fena_interpretation` | FENa Interpretation | `select` |  |  |  |
-| Acute Kidney Injury Evaluation | Diagnostic Workup | `aki_urinalysis` | Urinalysis and Microscopy | `select` |  |  |  |
-| Acute Kidney Injury Evaluation | Diagnostic Workup | `aki_renal_us` | Renal Ultrasound | `select` |  |  |  |
-| Acute Kidney Injury Evaluation | Diagnostic Workup | `aki_serologies` | Serologies (if GN suspected: ANA, ANCA, anti-GBM, complement, anti-dsDNA, cryoglobulins) | `textarea` |  |  |  |
-| Acute Kidney Injury Evaluation | Diagnostic Workup | `aki_renal_biopsy` | Renal Biopsy | `select` |  |  |  |
-| Acute Kidney Injury Evaluation | Management | `aki_fluid_management` | Fluid Management | `select` |  |  |  |
-| Acute Kidney Injury Evaluation | Management | `aki_nephrotoxin_held` | Nephrotoxins Held/Discontinued | `select` |  |  |  |
-| Acute Kidney Injury Evaluation | Management | `aki_medication_adjust` | Medication Dose Adjustments for Reduced eGFR | `textarea` |  |  |  |
-| Acute Kidney Injury Evaluation | Management | `aki_rrt_indication` | Renal Replacement Therapy (RRT) Indication | `select` |  |  |  |
-| Acute Kidney Injury Evaluation | Management | `aki_rrt_modality` | RRT Modality | `select` |  |  |  |
-| Acute Kidney Injury Evaluation | Management | `aki_recovery_trajectory` | Recovery Trajectory | `select` |  |  |  |
-| Acute Kidney Injury Evaluation | Management | `aki_followup_plan` | Follow-Up Plan | `select` |  |  |  |
-| Acute Kidney Injury Evaluation | Management | `aki_notes` | Additional Notes | `textarea` |  |  |  |
-
-### Anemia of CKD (ESA/HIF-PHI) — `nephrology_ckd_anemia_cf`
-
-Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Anemia of CKD — Iron, ESA, and HIF-PHI Protocol | Anemia Assessment and Iron Status | `workup` | Anemia of CKD Workup (KDIGO 2024; diagnosis of exclusion: exclude other causes (B12, folate, iron deficiency, hemolysis, blood loss); CKD anemia: Hgb <13 g/dL (males) or <12 g/dL (females); ETIOLOGY: decreased erythropoietin production (primary) + shortened RBC survival + iron restriction; IRON STUDIES: serum ferritin + TSAT (transferrin saturation); NON-DIALYSIS CKD: ferritin <100 or TSAT <20% = iron deficient; DIALYSIS: ferritin <200 or TSAT <20% = functionally iron deficient; IRON REPLETION PRIORITY: correct iron before ESA initiation; IV IRON IN CKD: ferric carboxymaltose (Injectafer): 750 mg x2 doses 7 days apart (max 1.5 g per course); ferumoxytol (Feraheme): 510 mg x2 doses; sodium ferric gluconate (HD patients); iron sucrose; PIVOTAL TRIAL (2019): proactive high-dose IV iron vs. reactive low-dose: mortality reduction + ESA reduction (dialysis) | `text` |  |  |  |
-| Anemia of CKD — Iron, ESA, and HIF-PHI Protocol | Anemia Assessment and Iron Status | `iron_limits` | IV Iron Upper Limits and Monitoring | `select` |  |  |  |
-| Anemia of CKD — Iron, ESA, and HIF-PHI Protocol | ESA and HIF-PHI Management | `esa_protocol` | ESA Protocol and Targets (ERYTHROPOIESIS-STIMULATING AGENTS (ESA); epoetin alfa (Epogen): SC or IV; 50-100 units/kg 3x/week; darbepoetin alfa (Aranesp): SC or IV; weekly or Q2W; methoxy PEG-epoetin beta (Mircera): Q2W or monthly; TARGET Hgb: 10-11.5 g/dL (KDIGO 2024); Hgb >13 g/dL: AVOID — TREAT/CHOIR/CREATE trials: increased CV events, stroke, thrombosis at higher targets; NO additional benefit >11 g/dL; DOSING ADJUSTMENTS: increase 25% if Hgb <10 after 4 weeks; decrease 25% if Hgb rises >1 g/dL in 2 weeks; HOLD if Hgb >12 and rising; poor ESA response: correct iron, check compliance; hypertension management; evaluate: aluminum toxicity, ACE inhibitor (reduces erythropoietin sensitivity), cancer, hemolysis, B12/folate, hyperparathyroidism; HYPORESPONSIVENESS to ESA: #1 cause = iron deficiency; investigate if ESA dose >300 units/kg/week not achieving target) | `text` |  |  |  |
-| Anemia of CKD — Iron, ESA, and HIF-PHI Protocol | ESA and HIF-PHI Management | `hif_phi` | HIF Prolyl Hydroxylase Inhibitors (HIF-PHI) | `select` |  |  |  |
-
-### CKD — `nephrology_chronic_kidney_disease_cf`
+### ADHD — `psychiatry_adhd_cf`
 
 Screen: 1 page(s) · 1 section(s) · 2 field(s) · UI LIVE · DB UNBOUND
 
 | Page | Section | Field id | Label | Type | Req | Bind | Opts |
 |---|---|---|---|---|---|---|---|
-| Chronic Kidney Disease CKD — Staging, Progression Slowing, and Renal Replacement | CKD Staging, Etiology, and Complications | `ckd_f1` | CKD Evaluation: EPIDEMIOLOGY (37 MILLION ADULTS US WITH CKD 15 pct; 9 pct WORLDWIDE; DIABETES MOST COMMON CAUSE 44 pct; HYPERTENSION 28 pct; GLOMERULONEPHRITIS; POLYCYSTIC KIDNEY DISEASE PKD; LUPUS NEPHRITIS; STAGING KDIGO CRITERIA (G1: GFR OVER 90 WITH KIDNEY DAMAGE; G2: 60-89 WITH DAMAGE; G3A: 45-59; G3B: 30-44; G4: 15-29; G5: UNDER 15 KIDNEY FAILURE; ALBUMINURIA A STAGING: A1 UNDER 30 mg/g NORMAL; A2 30-300 MODERATELY INCREASED; A3 OVER 300 SEVERELY INCREASED; COMBINED GFR-ALBUMINURIA RISK ASSESSMENT; ETIOLOGY WORKUP (URINALYSIS URINE MICROSCOPY; SPOT URINE ACR ALBUMIN CREATININE RATIO; RENAL ULTRASOUND SIZE OBSTRUCTION ECHOGENICITY; SERUM CREATININE CYSTATIN C; CAUSE-SPECIFIC TESTING: FASTING GLUCOSE HbA1c DIABETES; ANCA ANTI-GBM ANA COMPLEMENT GLOMERULONEPHRITIS; SPEP URINE PROTEIN ELECTROPHORESIS MULTIPLE MYELOMA; COMPLICATIONS OF CKD (ANEMIA NORMOCHROMIC NORMOCYTIC DECREASED EPO; MINERAL BONE DISEASE SECONDARY HYPERPARATHYROIDISM PHOSPHATE RETENTION VITAMIN D DEFICIENCY CALCIFICATION; HYPERKALEMIA; METABOLIC ACIDOSIS BICARB; FLUID RETENTION HYPERTENSION; UREMIC SYMPTOMS NAUSEA FATIGUE PRURITUS PERICARDITIS ENCEPHALOPATHY; HYPERLIPIDEMIA; INCREASED CARDIOVASCULAR DISEASE RISK; INFECTION RISK IMMUNOSUPPRESSED) | `text` |  |  |  |
-| Chronic Kidney Disease CKD — Staging, Progression Slowing, and Renal Replacement | CKD Staging, Etiology, and Complications | `ckd_f2` | Progression Slowing and Renal Replacement Planning | `select` |  |  |  |
+| ADHD — Attention Deficit Hyperactivity Disorder | Diagnosis and Pharmacotherapy | `adhd_f1` | ADHD Diagnosis (DSM-5): INATTENTIVE SYMPTOMS 6+ (Under 17; 5+ Adults Over 17): Careless Mistakes; Sustained Attention; Listening; Instructions; Organization; Avoids Mental Effort; Loses Things; Distracted; Forgetful; HYPERACTIVE-IMPULSIVE 6+: Fidgets; Leaves Seat; Runs Climbs Inappropriate; Quiet Play Difficult; On-The-Go; Talks Excessively; Blurts; Awaiting Turn; Interrupts; TYPES: Predominantly Inattentive; Predominantly Hyperactive-Impulsive; Combined (Most Common); CRITERIA: Onset Under 12Y; 2+ Settings; Impairment; Not Better Explained; ADULT ADHD (ASRS Screener; Symptoms Less Hyperactive More Inattentive; Executive Function; Internal Restlessness); DIFFERENTIAL: Sleep Deprivation; Anxiety Disorder (Worry-Driven Distraction); DCD; Learning Disability; Bipolar; Autism; Trauma; ASSESSMENT: CONNERS Rating Scale; BRIEF (Executive Function); WISC (IQ Testing); Teacher + Parent Report; Structured Interview; NEUROPSYCHOLOGICAL TESTING Selected Cases | `text` |  |  |  |
+| ADHD — Attention Deficit Hyperactivity Disorder | Diagnosis and Pharmacotherapy | `adhd_f2` | ADHD Pharmacotherapy | `select` |  |  |  |
 
-### CKD — `nephrology_ckd_cf`
+### ADHD Management — `psychiatry_adhd_management_cf`
 
-Screen: 1 page(s) · 3 section(s) · 5 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Chronic Kidney Disease: KDIGO Staging, Complications Management, and Dialysis Planning | CKD Classification: KDIGO GFR and Albuminuria Staging | `ckd_class` | CKD KDIGO 2024 Classification: GFR Staging G1 Above 90 Kidney Damage; G2 60-89 Mildly Decreased; G3a 45-59 Mild-Moderate; G3b 30-44 Moderate-Severe; G4 15-29 Severely Decreased; G5 Below 15 Kidney Failure ESRD; Albuminuria Staging A1 Below 30 Normal-Mildly Increased; A2 30-300 Moderately Increased; A3 Above 300 Severely Increased; CGA Grid Color-Coded Green G1-2 A1 Low; Yellow G1-2 A2 Moderate; Orange Moderately-High; Red High; Dark Red G4-G5 Any Very High; Definition: Abnormality Kidney Structure Function Above 3 Months; Etiology: DM 40%; HTN 25%; GN 10%; PKD ADPKD Tolvaptan; IgA Nephropathy Sparsentan Atrasentan; FSGS; Lupus Nephritis; Criteria GFR Below 60 Any A Level; Or A2-A3 Any GFR; Confirm 3+ Months; Urinalysis Proteinuria 24H Urine UPCR UACR Hematuria; Renal Ultrasound; GFR CKD-EPI Creatinine Cystatin C Combined | `select` |  |  |  |
-| Chronic Kidney Disease: KDIGO Staging, Complications Management, and Dialysis Planning | CKD Classification: KDIGO GFR and Albuminuria Staging | `ckd_complications` | CKD Complications and Management: Anemia of CKD Target Hgb 10-11.5; IV Iron First Ferinject Monoferric Ferumoxytol; ESA Darbepoetin Epoetin; HIF-PHI Roxadustat Vadadustat Not FDA US Yet; Metabolic Acidosis NaHCO3 Target Above 22 mEq/L Veverimer; CKD-MBD Calcium Phosphate PTH: Phosphate Binders Sevelamer Lanthanum Calcium Acetate; Active Vitamin D Calcitriol Paricalcitol; Calcimimetics Cinacalcet Etelcalcetide IV Dialysis; Hyperkalemia Patiromer Sodium Zirconium; Hypertension Target Below 120/80 CKD Proteinuria; Fluid Volume; Acid-Base; Electrolyte Management; Hyperphosphatemia Diet; Protein Restriction 0.6-0.8g/kg GFR Below 30; Sodium Below 2g; Uric Acid Hyperuricemia Gout Febuxostat; Cardiovascular Risk Dominant Cause Death CKD; Statin Sharpe Major Trial; Aspirin; BP Control -- CKD COMPLICATIONS AND TARGETED MANAGEMENT: ANEMIA [KIDNEY PRODUCES 90% EPO; NORMOCHROMIC NORMOCYTIC; TARGET Hgb 10-11.5 g/dL; TREAT CAUSES FIRST]: IRON DEFICIENCY [FERRITIN BELOW 200 OR TSAT BELOW 20% [CKD NOT ON DIALYSIS]; FERRITIN BELOW 500 OR TSAT BELOW 30% [DIALYSIS]; IV IRON PREFERRED [FERINJECT FCM; MONOFERRIC FERRIC DERISOMALTOSE; FERUMOXYTOL INJECTAFER; ORAL IRON POORLY ABSORBED UREMIA; IRON SUCROSE SODIUM FERRIC GLUCONATE; INTRAVENOUS DIALYSIS UNIT]]; ESA [ERYTHROPOIESIS-STIMULATING AGENTS: DARBEPOETIN ALFA [ARANESP; LONG HALF-LIFE Q2W OR MONTHLY; USUAL DOSE 0.45-0.75 mcg/kg]; EPOETIN ALFA [EPOGEN PROCRIT; 3X/WEEK]; START IF Hgb BELOW 10 AFTER IRON REPLETE; AVOID ABOVE 11.5 Hgb; HIF-PHI [ROXADUSTAT; VADADUSTAT; ORAL; FDA NOT APPROVED US 2024; EU APPROVED; KDIGO 2024 NEUTRAL RECOMMENDATION AWAITING US APPROVAL]]; METABOLIC ACIDOSIS [COMMON GFR BELOW 30; TARGET BICARBONATE ABOVE 22 mEq/L]: SODIUM BICARBONATE [0.5-1 mEq/kg/DAY; ORAL; PROTECTIVE BONE MUSCLE KIDNEY]; VEVERIMER [TIOPRONIN-BASED ACID-BINDING AGENT; PHASE 3 PROMISING; NOT FDA APPROVED]; HYPERKALEMIA [COMMON ACEi ARB + CKD; RISK ABOVE 5.5; FATAL ABOVE 7]: PATIROMER [VELTASSA; 8.4-25 g QD; POLYMER BINDS K IN GI; NON-SYSTEMIC; DELAY 3H OTHER MEDS]; SODIUM ZIRCONIUM CYCLOSILICATE [SZC; LOKELMA; 5-10 g QD; ACTS IN MINUTES; PREFERRED ACUTE; LONGER TERM MAINTENANCE]; DIETARY [AVOID HIGH-POTASSIUM FOODS; TOMATO BANANA ORANGE POTATO]; AVOID ACEi BRIEFLY IF SEVERE; CKD-MBD [CHRONIC KIDNEY DISEASE MINERAL-BONE DISORDER]: PHOSPHATE MANAGEMENT [DIETARY RESTRICTION BELOW 800 mg/DAY; PHOSPHATE BINDERS]: SEVELAMER CARBONATE/HCl [RENVELA RENAGEL; 800-1600 mg TID WITH MEALS; NON-CALCIUM PREFERRED VASCULAR CALCIFICATION]; LANTHANUM CARBONATE [FOSRENOL; CHEW 500-1000 mg TID WITH MEALS; EFFECTIVE]; CALCIUM ACETATE [PHOSLO 667 mg TID; RISK HYPERCALCEMIA]; SUCROFERRIC OXYHYDROXIDE [VELPHORO 500 mg TID; IRON-BASED; LOW PILL BURDEN]; SECONDARY HYPERPARATHYROIDISM [PTH ABOVE 2-9x ULN CKD G3-G5; ELEVATED PHOSPHATE FIBROBLAST GROWTH FACTOR 23 FGF23; PHOSPHATE RESTRICTION + BINDER; VITAMIN D]: ACTIVE VITAMIN D [CALCITRIOL 0.25-0.5 mcg QD; PARICALCITOL; DOXERCALCIFEROL]; CALCIMIMETICS [CINACALCET SENSIPAR 30-180 mg QD; DIALYSIS PATIENTS; LOWERS PTH CALCIUM; GI INTOLERANCE; ETELCALCETIDE IV PARSABIV DIALYSIS ONLY]; BONE DISEASE [RENAL OSTEODYSTROPHY; DEXA; BISPHOSPHONATES CAUTION GFR BELOW 30] | `text` |  |  |  |
-| Chronic Kidney Disease: KDIGO Staging, Complications Management, and Dialysis Planning | CKD Progression Retardation: ACEi/ARB, SGLT2i, Finerenone, and Dialysis Planning | `ckd_treatment` | CKD Progression Prevention: RAAS Inhibition: ACEi ARB First-Line Proteinuria A2-A3 DM or Non-DM; ACEi Plus ARB Dual RAAS NOT Recommended Hyperkalemia AKI; SGLT2 Inhibitors: Dapagliflozin Farxiga 10mg QD DAPA-CKD NEJM 2020 eGFR 25-75 UACR 200-5000 39% RR Reduction; Canagliflozin Invokana CREDENCE DM CKD; Empagliflozin EMPA-KIDNEY eGFR 20-90; SGLT2 Stop Below eGFR 20-25; Finerenone Kerendia Non-Steroidal MRA 10-20mg QD FIDELIO FIGARO DM CKD Reduction ESKD CV Events; GLP-1RA Semaglutide Emerging CKD DM Data; BP Target Below 120 SBP SPRINT-like; Statins All CKD SHARP; Aspirin If CV High Risk; Avoid NSAIDs Aminoglycosides Contrast Nephrotoxins; Vaccination Pneumococcal Hepatitis B Annual Flu; Dialysis Planning eGFR Below 20-25 Nephrology Referral Timely; AV Fistula First Creation 6 Months Before Start; Peritoneal Dialysis PD Option Preferred If Home; Home HD; Transplant Referral eGFR Below 20 Preemptive; Living Donor Preferred | `select` |  |  |  |
-| Chronic Kidney Disease: KDIGO Staging, Complications Management, and Dialysis Planning | CKD Progression Retardation: ACEi/ARB, SGLT2i, Finerenone, and Dialysis Planning | `ckd_notes_detail` | CKD Management Plan and Notes: G and A Category, Etiology, Current Medications ACEi SGLT2i Finerenone, eGFR Trend, UACR Trend, Potassium Bicarbonate Phosphorus PTH Hemoglobin, IV Iron ESA Status, BP and Target, Nephrotoxin Avoidance, Vaccination Status, AV Fistula Creation Date, Transplant Evaluation Status, Dialysis Modality Plan, Next Nephrology Visit, Coordination Notes | `textarea` |  |  |  |
-| Chronic Kidney Disease: KDIGO Staging, Complications Management, and Dialysis Planning | CKD Management Notes | `ckd_mgmt_notes` | CKD Management Notes and Nephrology Specialist/Primary Care CKD Management/Vascular Surgery AV Fistula/Transplant Nephrology/Dialysis Unit HD PD/Pharmacy ACEi SGLT2 Finerenone/Dietitian Renal Nutrition/Social Work Modality Decision/Endocrinology DM/Cardiology CVD Prevention/Interventional Radiology Access/Nursing Patient Education/Coordination Notes | `textarea` |  |  |  |
-
-### CKD / DKD — `nephrology_ckd_dkd_management_cf`
-
-Screen: 1 page(s) · 2 section(s) · 8 field(s) · UI LIVE · DB UNBOUND
+Screen: 1 page(s) · 1 section(s) · 2 field(s) · UI LIVE · DB UNBOUND
 
 | Page | Section | Field id | Label | Type | Req | Bind | Opts |
 |---|---|---|---|---|---|---|---|
-| CKD and Diabetic Kidney Disease: Staging, Nephroprotection, and Novel Agents | CKD Staging, Classification, and Risk Assessment | `ckd_stages` | CKD Staging (KDIGO 2024) and Prognosis | `select` |  |  |  |
-| CKD and Diabetic Kidney Disease: Staging, Nephroprotection, and Novel Agents | CKD Staging, Classification, and Risk Assessment | `dkd_pathophysiology` | Diabetic Kidney Disease Pathophysiology | `select` |  |  |  |
-| CKD and Diabetic Kidney Disease: Staging, Nephroprotection, and Novel Agents | CKD Staging, Classification, and Risk Assessment | `ckd_monitoring` | CKD Monitoring and Supportive Care — eGFR + UACR: Q3-6 months (G3a-G5 or A2-A3); Q6-12 months (G1-G2 + A1); serum electrolytes (K+, bicarb, Ca, Phos) Q3-6 months for G3b-G5; CBC (anemia screen); PTH (G3b or higher; target 2-9x ULN for G5); 25-OH vitamin D; 24h urine for proteinuria confirmation + sodium (dietary sodium compliance); BP targets: below 120/80 systolic in most CKD (SPRINT approach; below 130/80 KDIGO 2021); AIM-HIGH trial; hypertension management critical; dietary sodium restriction (below 2 g/day NaCl equivalent = 2000 mg Na); protein restriction (0.6-0.8 g/kg/day for non-dialysis CKD G4-G5; controversial); low-phosphorus diet; potassium restriction G4-G5; metabolic acidosis (bicarb below 22): sodium bicarb 650-1300 mg TID (BICAR-ICU); slows CKD progression; avoid NSAIDs; contrast nephropathy precautions (eGFR-guided); SGLT2i hold for surgery/prolonged fasting; medication dose adjustments per eGFR; vaccinations: influenza + pneumococcal + hepatitis B (higher dose for CKD; 40 mcg series); access planning: AVF/AVG placement when eGFR below 20-25 (6-12 months lead time); PD catheter; renal transplant listing (eGFR below 20) | `text` |  |  |  |
-| CKD and Diabetic Kidney Disease: Staging, Nephroprotection, and Novel Agents | Nephroprotective Pharmacotherapy: SGLT2i, Finerenone, and RAS Blockade | `ckd_raas` | RAAS Blockade: ACEI/ARB Foundation | `select` |  |  |  |
-| CKD and Diabetic Kidney Disease: Staging, Nephroprotection, and Novel Agents | Nephroprotective Pharmacotherapy: SGLT2i, Finerenone, and RAS Blockade | `ckd_sglt2` | SGLT2 Inhibitors for CKD: DAPA-CKD, CREDENCE, EMPA-KIDNEY | `select` |  |  |  |
-| CKD and Diabetic Kidney Disease: Staging, Nephroprotection, and Novel Agents | Nephroprotective Pharmacotherapy: SGLT2i, Finerenone, and RAS Blockade | `ckd_finerenone` | Finerenone and Non-Steroidal MRA for DKD | `select` |  |  |  |
-| CKD and Diabetic Kidney Disease: Staging, Nephroprotection, and Novel Agents | Nephroprotective Pharmacotherapy: SGLT2i, Finerenone, and RAS Blockade | `ckd_iga` | IgA Nephropathy Novel Therapies — IgA nephropathy (IgAN): most common primary GN worldwide; hematuria + proteinuria; UACR above 500-1000 mg/g: progressive risk; SPARSENTAN (Filspari; dual angiotensin II + endothelin-1 antagonist; FDA 2023 accelerated): PROTECT trial: 49% proteinuria reduction vs irbesartan; FDA 2024 traditional approval; dose 400 mg QD; monitor LFTs (hepatotoxicity); teratogenic; contraindicated in pregnancy (REMS); budesonide (targeted release; Nefecon/Tarpeyo; FDA 2023): localized release in terminal ileum (Peyer patches; IgA1-producing B cells); NEFIGAN trial: 27% reduction UACR vs placebo; oral 16 mg QD x9 months; systemic exposure low; low-dose steroid adverse effects; SGLT2i (dapagliflozin 10 mg QD; DAPA-CKD subgroup; EMPA-KIDNEY): independently nephroprotective in IgAN; KDIGO 2021: SGLT2i for IgAN CKD; maximally tolerated ACEI/ARB for all; immunosuppression (cyclophosphamide, mycophenolate, rituximab): selective high-risk patients; C3 glomerulopathy; membranous nephropathy: rituximab (GEMRITUX, MENTOR); belimumab; avacopan; FSGS: voclosporin; sparsentan | `text` |  |  |  |
-| CKD and Diabetic Kidney Disease: Staging, Nephroprotection, and Novel Agents | Nephroprotective Pharmacotherapy: SGLT2i, Finerenone, and RAS Blockade | `ckd_notes` | CKD/DKD Management Notes and Nephrology/Endocrinology/Cardiology/Dietitian/Transplant Surgery Coordination | `textarea` |  |  |  |
-
-### CKD Complications — `nephrology_ckd_complications_cf`
-
-Screen: 1 page(s) · 6 section(s) · 29 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| CKD Complications and Management | Current CKD Status | `ckdc_ckd_stage` | CKD Stage (KDIGO) | `select` |  |  |  |
-| CKD Complications and Management | Current CKD Status | `ckdc_egfr_current` | Current eGFR (mL/min/1.73m2) | `number` |  |  |  |
-| CKD Complications and Management | Current CKD Status | `ckdc_upcr` | UPCR (g/g) or UACR (mg/g) | `number` |  |  |  |
-| CKD Complications and Management | Current CKD Status | `ckdc_trajectory` | eGFR Trajectory (6-12 month trend) | `select` |  |  |  |
-| CKD Complications and Management | Hyperkalemia Management | `ckdc_potassium` | Serum Potassium (mEq/L) | `number` |  |  |  |
-| CKD Complications and Management | Hyperkalemia Management | `ckdc_hyperkalemia_management` | Hyperkalemia Treatment | `select` |  |  |  |
-| CKD Complications and Management | Hyperkalemia Management | `ckdc_raas_status` | RAS Inhibitor Use (ACEi/ARB/MRA) | `select` |  |  |  |
-| CKD Complications and Management | CKD-Associated Anemia | `ckdc_hemoglobin` | Hemoglobin (g/dL) | `number` |  |  |  |
-| CKD Complications and Management | CKD-Associated Anemia | `ckdc_ferritin` | Ferritin (ng/mL) | `number` |  |  |  |
-| CKD Complications and Management | CKD-Associated Anemia | `ckdc_tsat` | Transferrin Saturation - TSAT (%) | `number` |  |  |  |
-| CKD Complications and Management | CKD-Associated Anemia | `ckdc_iron_status` | Iron Status | `select` |  |  |  |
-| CKD Complications and Management | CKD-Associated Anemia | `ckdc_iron_treatment` | Iron Treatment | `select` |  |  |  |
-| CKD Complications and Management | CKD-Associated Anemia | `ckdc_esa` | Erythropoiesis-Stimulating Agent (ESA) | `select` |  |  |  |
-| CKD Complications and Management | CKD-Associated Anemia | `ckdc_hif_phi` | HIF-PHI (Roxadustat / Daprodustat) | `select` |  |  |  |
-| CKD Complications and Management | CKD-Associated Anemia | `ckdc_hgb_target` | Hemoglobin Target (KDIGO 10-11.5 g/dL) | `select` |  |  |  |
-| CKD Complications and Management | Mineral and Bone Disease (CKD-MBD) | `ckdc_pth` | PTH (pg/mL) | `number` |  |  |  |
-| CKD Complications and Management | Mineral and Bone Disease (CKD-MBD) | `ckdc_phosphate` | Serum Phosphate (mg/dL) | `number` |  |  |  |
-| CKD Complications and Management | Mineral and Bone Disease (CKD-MBD) | `ckdc_calcium` | Corrected Calcium (mg/dL) | `number` |  |  |  |
-| CKD Complications and Management | Mineral and Bone Disease (CKD-MBD) | `ckdc_vit_d_25oh` | 25-OH Vitamin D (ng/mL) | `number` |  |  |  |
-| CKD Complications and Management | Mineral and Bone Disease (CKD-MBD) | `ckdc_phosphate_binder` | Phosphate Binder | `select` |  |  |  |
-| CKD Complications and Management | Mineral and Bone Disease (CKD-MBD) | `ckdc_active_vit_d` | Active Vitamin D Analog | `select` |  |  |  |
-| CKD Complications and Management | Mineral and Bone Disease (CKD-MBD) | `ckdc_calcimimetic` | Calcimimetic (secondary hyperPTH) | `select` |  |  |  |
-| CKD Complications and Management | Metabolic Acidosis | `ckdc_bicarbonate` | Serum Bicarbonate (mEq/L) | `number` |  |  |  |
-| CKD Complications and Management | Metabolic Acidosis | `ckdc_acidosis_treatment` | Metabolic Acidosis Treatment (target bicarb over 22) | `select` |  |  |  |
-| CKD Complications and Management | Dialysis Planning | `ckdc_referral_timing` | Nephrology/Dialysis Referral Timing | `select` |  |  |  |
-| CKD Complications and Management | Dialysis Planning | `ckdc_modality_preference` | Dialysis Modality Discussion | `select` |  |  |  |
-| CKD Complications and Management | Dialysis Planning | `ckdc_access_planning` | Vascular Access Planning (HD) | `select` |  |  |  |
-| CKD Complications and Management | Dialysis Planning | `ckdc_transplant_workup` | Kidney Transplant Evaluation | `select` |  |  |  |
-| CKD Complications and Management | Dialysis Planning | `ckdc_notes` | Additional Notes | `textarea` |  |  |  |
+| ADHD — Diagnosis and Treatment | ADHD Pharmacotherapy | `adhd_f1` | ADHD DSM-5 and Stimulants: 5+ Inattentive or Hyperactive-Impulsive Symptoms; Present Under Age 12; Multiple Settings; Functional Impairment; STIMULANTS FIRST-LINE: Methylphenidate (Ritalin IR 5 mg BID-TID; Concerta ER 18 mg QAM Max 72 mg; Daytrana Patch); Amphetamine (Adderall XR 5-10 mg QAM Max 30-60 mg; Lisdexamfetamine/Vyvanse 20-70 mg QAM; Dextroamphetamine); Titrate Q1-2 Weeks; Long-Acting Preferred; HEIGHT and WEIGHT Q3-6 Months; BP and HR Each Visit; ECG if Family History QTc; Schedule II (Electronic Rx; 30-Day Supply; No Early Refills); BEHAVIOR THERAPY First-Line Under Age 6 (AAP); Classroom Accommodations 504/IEP; CBT Adults | `text` |  |  |  |
+| ADHD — Diagnosis and Treatment | ADHD Pharmacotherapy | `adhd_f2` | Non-Stimulants and Special Populations | `select` |  |  |  |

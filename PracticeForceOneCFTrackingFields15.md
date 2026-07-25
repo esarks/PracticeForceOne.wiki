@@ -1,10 +1,27 @@
-# CF Tracking — Field-Level Detail (part 15 of 40)
+# CF Tracking — Field-Level Detail (part 15 of 41)
 
 Companion to [PracticeForceOneCFTracking](PracticeForceOneCFTracking). Domains in this part: **Admin**.
 
 Every field of every published CF definition in these domains, exactly as the runtime renders it (read live from `/api/form-configurations`). `bind` is the write target when the definition overrides the field id.
 
 ## Admin
+
+### Letter Templates — `letter_templates_cf`
+
+Screen: 1 page(s) · 1 section(s) · 10 field(s) · UI LIVE · DB BUILT · tables `PRACTICES`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Template | Template Information | `templateName` | Name | `text` |  | templateName |  |
+| Template | Template Information | `templateType` | Type | `text` |  | templateType |  |
+| Template | Template Information | `subject` | Subject | `text` |  | subject |  |
+| Template | Template Information | `status` | Status | `text` |  | status |  |
+| Template | Template Information | `isActive` | Active | `text` |  | isActive |  |
+| Template | Template Information | `version` | Version | `text` |  | version |  |
+| Template | Template Information | `mergeFields` | Merge Fields | `text` |  | mergeFields |  |
+| Template | Template Information | `assignedToUserId` | Assigned To | `text` |  | assignedToUserId |  |
+| Template | Template Information | `finalizedAt` | Finalized At | `text` |  | finalizedAt |  |
+| Template | Template Information | `bodyTemplate` | Body | `textarea` |  | bodyTemplate |  |
 
 ### Locations — `locations_cf`
 
@@ -188,6 +205,19 @@ Screen: 1 page(s) · 1 section(s) · 16 field(s) · UI LIVE · DB BUILT · table
 | Organization Profile | Organization Settings (ORGANIZATIONSCrud; ORG_SETTINGS RBAC for writes) | `orgSubscriptionStatus` | Subscription Status (read-only) | `text` |  |  |  |
 | Organization Profile | Organization Settings (ORGANIZATIONSCrud; ORG_SETTINGS RBAC for writes) | `orgIsActive` | Is Active (read-only) | `checkbox` |  |  |  |
 
+### Patient Access Groups — `patient_access_groups_cf`
+
+Screen: 1 page(s) · 1 section(s) · 6 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Access Group | Group Information | `name` | Name | `text` |  | name |  |
+| Access Group | Group Information | `description` | Description | `textarea` |  | description |  |
+| Access Group | Group Information | `restricted` | Restricted | `text` |  | restricted |  |
+| Access Group | Group Information | `memberCount` | Member Count | `text` |  | memberCount |  |
+| Access Group | Group Information | `grantCount` | Grant Count | `text` |  | grantCount |  |
+| Access Group | Group Information | `createdAt` | Created | `text` |  | createdAt |  |
+
 ### Patient Access Groups — `PATIENT_ACCESS_GROUPS`
 
 Screen: 1 page(s) · 1 section(s) · 7 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`
@@ -201,19 +231,6 @@ Screen: 1 page(s) · 1 section(s) · 7 field(s) · UI LIVE · DB BUILT · tables
 | Access Group | Patient Cohort Access Group (Admin Only for Mutations) | `pagIsRestricted` | Restricted (only granted staff may view member charts) | `checkbox` |  |  |  |
 | Access Group | Patient Cohort Access Group (Admin Only for Mutations) | `pagMemberCount` | Member Count (read-only) | `text` |  |  |  |
 | Access Group | Patient Cohort Access Group (Admin Only for Mutations) | `pagGrantCount` | Granted Staff Count (read-only) | `text` |  |  |  |
-
-### Patient Access Groups — `patient_access_groups_cf`
-
-Screen: 1 page(s) · 1 section(s) · 6 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Access Group | Group Information | `name` | Name | `text` |  | name |  |
-| Access Group | Group Information | `description` | Description | `textarea` |  | description |  |
-| Access Group | Group Information | `restricted` | Restricted | `text` |  | restricted |  |
-| Access Group | Group Information | `memberCount` | Member Count | `text` |  | memberCount |  |
-| Access Group | Group Information | `grantCount` | Grant Count | `text` |  | grantCount |  |
-| Access Group | Group Information | `createdAt` | Created | `text` |  | createdAt |  |
 
 ### Patient Complaint — `patient_complaint_cf`
 
@@ -661,6 +678,44 @@ Screen: 0 page(s) · 0 section(s) · 0 field(s) · UI STUB · DB BUILT · tables
 
 _No fields declared (nav stub)._
 
+### Practices — `practices`
+
+Screen: 1 page(s) · 1 section(s) · 7 field(s) · UI LIVE · DB BUILT · tables `PRACTICES`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Practice | Practice Details | `name` | Practice Name | `text` | Y |  |  |
+| Practice | Practice Details | `npi` | NPI | `text` |  |  |  |
+| Practice | Practice Details | `taxId` | Tax ID | `text` |  |  |  |
+| Practice | Practice Details | `phone` | Phone | `text` |  |  |  |
+| Practice | Practice Details | `address` | Address | `textarea` |  |  |  |
+| Practice | Practice Details | `specialty` | Specialty | `text` |  |  |  |
+| Practice | Practice Details | `isActive` | Active | `checkbox` |  |  |  |
+
+### Practices — `practices_cf`
+
+Screen: 1 page(s) · 2 section(s) · 17 field(s) · UI LIVE · DB BUILT · tables `PRACTICES`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Practice | Practice Info | `prcId` | Practice ID | `text` |  |  |  |
+| Practice | Practice Info | `prcName` | Name (required) | `text` | Y |  |  |
+| Practice | Practice Info | `prcDisplayName` | Display Name | `text` |  |  |  |
+| Practice | Practice Info | `prcNpi` | NPI | `text` |  |  |  |
+| Practice | Practice Info | `prcTaxId` | Tax ID | `text` |  |  |  |
+| Practice | Practice Info | `prcSpecialty` | Specialty | `text` |  |  |  |
+| Practice | Practice Info | `prcOnboardingStatus` | Onboarding Status | `text` |  |  |  |
+| Practice | Practice Info | `prcIsActive` | Active | `checkbox` |  |  |  |
+| Practice | Contact | `prcAddress1` | Address 1 | `text` |  |  |  |
+| Practice | Contact | `prcAddress2` | Address 2 | `text` |  |  |  |
+| Practice | Contact | `prcCity` | City | `text` |  |  |  |
+| Practice | Contact | `prcState` | State | `text` |  |  |  |
+| Practice | Contact | `prcZip` | ZIP | `text` |  |  |  |
+| Practice | Contact | `prcPhone` | Phone | `text` |  |  |  |
+| Practice | Contact | `prcFax` | Fax | `text` |  |  |  |
+| Practice | Contact | `prcEmail` | Email | `text` |  |  |  |
+| Practice | Contact | `prcWebsite` | Website | `text` |  |  |  |
+
 ### Practices — `PRACTICES`
 
 Screen: 1 page(s) · 3 section(s) · 21 field(s) · UI LIVE · DB BUILT · tables `PRACTICES`
@@ -688,44 +743,6 @@ Screen: 1 page(s) · 3 section(s) · 21 field(s) · UI LIVE · DB BUILT · table
 | Practice | Billing | `prcClearinghouse` | Clearinghouse | `text` |  |  |  |
 | Practice | Billing | `prcClearinghouseId` | Clearinghouse ID | `text` |  |  |  |
 | Practice | Billing | `prcOnboardingStatus` | Onboarding Status (pending/active/suspended) | `text` |  |  |  |
-
-### Practices — `practices_cf`
-
-Screen: 1 page(s) · 2 section(s) · 17 field(s) · UI LIVE · DB BUILT · tables `PRACTICES`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Practice | Practice Info | `prcId` | Practice ID | `text` |  |  |  |
-| Practice | Practice Info | `prcName` | Name (required) | `text` | Y |  |  |
-| Practice | Practice Info | `prcDisplayName` | Display Name | `text` |  |  |  |
-| Practice | Practice Info | `prcNpi` | NPI | `text` |  |  |  |
-| Practice | Practice Info | `prcTaxId` | Tax ID | `text` |  |  |  |
-| Practice | Practice Info | `prcSpecialty` | Specialty | `text` |  |  |  |
-| Practice | Practice Info | `prcOnboardingStatus` | Onboarding Status | `text` |  |  |  |
-| Practice | Practice Info | `prcIsActive` | Active | `checkbox` |  |  |  |
-| Practice | Contact | `prcAddress1` | Address 1 | `text` |  |  |  |
-| Practice | Contact | `prcAddress2` | Address 2 | `text` |  |  |  |
-| Practice | Contact | `prcCity` | City | `text` |  |  |  |
-| Practice | Contact | `prcState` | State | `text` |  |  |  |
-| Practice | Contact | `prcZip` | ZIP | `text` |  |  |  |
-| Practice | Contact | `prcPhone` | Phone | `text` |  |  |  |
-| Practice | Contact | `prcFax` | Fax | `text` |  |  |  |
-| Practice | Contact | `prcEmail` | Email | `text` |  |  |  |
-| Practice | Contact | `prcWebsite` | Website | `text` |  |  |  |
-
-### Practices — `practices`
-
-Screen: 1 page(s) · 1 section(s) · 7 field(s) · UI LIVE · DB BUILT · tables `PRACTICES`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Practice | Practice Details | `name` | Practice Name | `text` | Y |  |  |
-| Practice | Practice Details | `npi` | NPI | `text` |  |  |  |
-| Practice | Practice Details | `taxId` | Tax ID | `text` |  |  |  |
-| Practice | Practice Details | `phone` | Phone | `text` |  |  |  |
-| Practice | Practice Details | `address` | Address | `textarea` |  |  |  |
-| Practice | Practice Details | `specialty` | Specialty | `text` |  |  |  |
-| Practice | Practice Details | `isActive` | Active | `checkbox` |  |  |  |
 
 ### Provider Billing Overrides — `payer_provider_billing`
 
@@ -841,17 +858,3 @@ Screen: 1 page(s) · 1 section(s) · 6 field(s) · UI LIVE · DB BUILT · tables
 | Provider Team | Team | `memberProviderIds` | Member Providers | `text` |  |  |  |
 | Provider Team | Team | `description` | Description | `textarea` |  |  |  |
 | Provider Team | Team | `isActive` | Active | `checkbox` |  |  |  |
-
-### Providers — `providers_cf`
-
-Screen: 1 page(s) · 1 section(s) · 7 field(s) · UI LIVE · DB BUILT · tables `PRACTICES`, `PROVIDERS`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Provider | Provider | `firstName` | First Name | `text` | Y |  |  |
-| Provider | Provider | `lastName` | Last Name | `text` | Y |  |  |
-| Provider | Provider | `credentials` | Credentials | `text` |  |  |  |
-| Provider | Provider | `specialty` | Specialty | `text` |  |  |  |
-| Provider | Provider | `npi` | NPI | `text` |  |  |  |
-| Provider | Provider | `email` | Email | `email` |  |  |  |
-| Provider | Provider | `phone` | Phone | `tel` |  |  |  |

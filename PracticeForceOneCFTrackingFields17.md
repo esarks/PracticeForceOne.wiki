@@ -1,10 +1,21 @@
-# CF Tracking — Field-Level Detail (part 17 of 40)
+# CF Tracking — Field-Level Detail (part 17 of 41)
 
-Companion to [PracticeForceOneCFTracking](PracticeForceOneCFTracking). Domains in this part: **Cardiology**, **Oncology**.
+Companion to [PracticeForceOneCFTracking](PracticeForceOneCFTracking). Domains in this part: **Cardiology**, **Specialty Boards**.
 
 Every field of every published CF definition in these domains, exactly as the runtime renders it (read live from `/api/form-configurations`). `bind` is the write target when the definition overrides the field id.
 
 ## Cardiology
+
+### Channelopathy ECG — `cardiology_channelopathy_ecg_cf`
+
+Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Channelopathy — Brugada, LQTS, SQTS, CPVT, and WPW | Brugada Syndrome | `brugada_pattern` | Brugada Type 1-3, Sodium Channel Blockers, and ICD vs. Quinidine (BRUGADA SYNDROME: GENETICS: SCN5A mutation (20-30%); voltage-gated sodium channel Nav1.5; loss-of-function; autosomal dominant; PREVALENCE: 1-5/10,000; higher in Asia (Japan, Thailand); MALE PREDOMINANCE (8:1); DIAGNOSIS: TYPE 1 ECG (SPONTANEOUS or DRUG-INDUCED): COVED PATTERN in V1-V2 (+/- V3); ST elevation >=2 mm in descending convex form; T-wave inversion; SINE QUA NON for diagnosis; TYPE 2 (SADDLE-BACK): not diagnostic; may convert to Type 1 with Na channel blocker; TYPE 3: flat; non-specific; DRUG-PROVOCATION TEST: SODIUM CHANNEL BLOCKERS unmask Type 1: AJMALINE 1 mg/kg IV over 10 min (gold standard in Europe); FLECAINIDE 2 mg/kg IV (up to 150 mg); PROCAINAMIDE; INDICATIONS: suspected Brugada + non-diagnostic ECG; positive if Type 1 pattern develops; FALSE POSITIVES: Na channel antagonist drugs; electrolyte abnormalities; RISK STRATIFICATION: HIGHEST RISK: spontaneous Type 1 + prior cardiac arrest or VF/VT; INTERMEDIATE: spontaneous Type 1 + syncope; LOWEST RISK: drug-induced Type 1 only (asymptomatic); RISK SCORES: Shanghai Score >=3.5 + spontaneous Type 1 = Brugada Syndrome; ELECTROPHYSIOLOGY STUDY (EPS): inducible VF predicts events (controversial); TREATMENT: ICD: prior cardiac arrest or VT; QUINIDINE: quinidine sulfate 200-400 mg TID; Ito current inhibition; drug of choice for Brugada with VT storm; reduces ICD shocks; catheter ablation of epicardial RVOT: reduces VF triggers; fever management: aggressive antipyretics; fever uncovers Brugada; GENETIC COUNSELING: first-degree relatives; ECG + drug challenge; SCN5A TESTING; AVOID DRUGS: sodium channel blockers; tricyclics; lithium; cocaine; high-dose alcohol; beta-blockers (may worsen in some) | `text` |  |  |  |
+| Channelopathy — Brugada, LQTS, SQTS, CPVT, and WPW | Brugada Syndrome | `lqts` | LQTS Schwartz Score, Drug-QTc Prolongation, and Beta-Blocker Specifics | `select` |  |  |  |
+| Channelopathy — Brugada, LQTS, SQTS, CPVT, and WPW | CPVT and WPW Pre-excitation | `cpvt` | CPVT Bidirectional VT, Flecainide Protocol, and Ryanodine Receptor Mutation (CATECHOLAMINERGIC POLYMORPHIC VT (CPVT): PATHOPHYSIOLOGY: ABNORMAL CALCIUM HANDLING; RYR2 mutation (ryanodine receptor 2): 60-70%; autosomal dominant; spontaneous Ca2+ leak from sarcoplasmic reticulum during adrenergic stimulation; CASQ2 mutation: calsequestrin 2; recessive; CALM1/2/3: calmodulin; DIAGNOSTIC HALLMARK: BIDIRECTIONAL VENTRICULAR TACHYCARDIA (alternating QRS axis beat-to-beat; 180-degree rotation); TRIGGERED BY CATECHOLAMINES (exercise or IV isoproterenol); PRESENTATION: SYNCOPE during exercise or strong emotion; typically young (mean onset 7-9 years); NO structural heart disease; NORMAL RESTING ECG (unlike Brugada); EXERCISE STRESS TEST: progressive ventricular ectopy with exertion; COUPLED VENTRICULAR BEATS → BIGEMINY → BIDIRECTIONAL VT → POLYMORPHIC VT → VF; EXERCISE THRESHOLD: heart rate-dependent; EPINEPHRINE INFUSION TEST: if exercise not possible; FAMILY HISTORY: sudden death in young relatives; TREATMENT: BETA-BLOCKERS: NADOLOL preferred (non-selective; longer-acting); dose up to 1.5-2 mg/kg/day; reduce all exercise-triggered events; NOT SUFFICIENT ALONE in high-risk; FLECAINIDE: CLASS IC; adds to beta-blocker; SIGNIFICANTLY REDUCES VT burden; EXERCISE STRESS TEST to verify response; dose 2-4 mg/kg/day (children); 100-300 mg/day (adults); COMBINED NADOLOL + FLECAINIDE: first-line for high-risk CPVT; LEFT CARDIAC SYMPATHETIC DENERVATION (LCSD): bilateral stellate ganglionectomy; reduces catecholamine release; reduces VT burden when medications insufficient; ICD: prior cardiac arrest; symptomatic despite maximum therapy; AVOID: emotional triggers; competitive sports; epinephrine; stimulant medications; decongestants | `text` |  |  |  |
+| Channelopathy — Brugada, LQTS, SQTS, CPVT, and WPW | CPVT and WPW Pre-excitation | `wpw` | WPW Delta Wave, Accessory Pathway, Catheter Ablation, and AF Risk | `select` |  |  |  |
 
 ### Chest Pain Evaluation — `outpatient_chest_pain_cf`
 
@@ -152,6 +163,17 @@ Screen: 1 page(s) · 3 section(s) · 16 field(s) · UI LIVE · DB UNBOUND
 | Heart Failure Clinic | GDMT Review | `icd_crt` | ICD/CRT in place or planned | `checkbox` |  |  |  |
 | Heart Failure Clinic | GDMT Review | `plan` | Plan and Medication Changes | `textarea` |  |  |  |
 
+### HFpEF — `cardiology_heart_failure_preserved_ef_cf`
+
+Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| HFpEF — Classification, Evidence-Based Therapy, and Monitoring | HFpEF Diagnosis and Classification | `hfpef_f1` | HFpEF Definition: LVEF 50%+ Plus Signs/Symptoms HF Plus Diastolic Dysfunction or Elevated BNP; H2FPEF Score (Heavy BMI>30; Hypertensive 2+; Atrial fibrillation; Pulmonary HTN PASP>35; Elderly>60; Filling Pressure E/e>9) Discriminates from Non-Cardiac Dyspnea; Phenotypes: Obese-HFpEF; HTN-HFpEF; HFpEF-AF; CKD-HFpEF; HFpEF-Amyloid (Cardiac Amyloidosis Red Flags: Carpal Tunnel; Spinal Stenosis; Low QRS Voltage; Sparkling Myocardium; Check TTR Gene + 99mTc-PYP Scan; Tafamidis if TTR-CA) | `text` |  |  |  |
+| HFpEF — Classification, Evidence-Based Therapy, and Monitoring | HFpEF Diagnosis and Classification | `hfpef_f2` | HF Classification: HFrEF LVEF Under 40% (ACEi/ARBi/ARNI/BB/MRA/SGLT2i ALL Class I); HFmrEF LVEF 40-49% (Mildly Reduced; SGLT2i and MRA Evidence Emerging; Treat Like HFrEF if Borderline); HFpEF LVEF 50%+ (Only SGLT2i Class I 2022); Universal Diuretics for Congestion; ECHO Key Parameters: E/e Ratio; Lateral e Prime; LAVI; TR Velocity; LV Wall Thickness; LA Size | `text` |  |  |  |
+| HFpEF — Classification, Evidence-Based Therapy, and Monitoring | HFpEF Therapy and Monitoring | `hfpef_f3` | SGLT2 Inhibitors HFpEF Class I 2022: Empagliflozin 10 mg Daily EMPEROR-Preserved (38% CV Death/HHF Reduction); Dapagliflozin 10 mg Daily DELIVER (18% CV Death/Worsening HF Reduction); Both Regardless of Diabetes Status; Benefit Consistent in LVEF 50-60% and Over 60%; Initiate if eGFR Above 20-25; Monitor BP and Creatinine | `select` |  |  |  |
+| HFpEF — Classification, Evidence-Based Therapy, and Monitoring | HFpEF Therapy and Monitoring | `hfpef_f4` | HFpEF Management: Diuretics Furosemide/Torsemide for Congestion Volume Status; BP Control Target Under 130/80 (Cornerstone); AF Rate Control; Weight Reduction Obese Phenotype (Exercise Training Class I; Cardiac Rehab); Sleep Apnea Screening CPAP; CKD Management Cardiorenal Syndrome; Avoid NSAIDs; Ivabradine if HR Elevated; Spironolactone 25-50 mg Reasonable (IIb) Symptomatic Despite Diuretics; Monitoring BNP/NT-proBNP; Renal Function Q3-6 Months | `text` |  |  |  |
+
 ### HFpEF — `cardiology_hfpef_management_cf`
 
 Screen: 1 page(s) · 2 section(s) · 3 field(s) · UI LIVE · DB UNBOUND
@@ -173,17 +195,6 @@ Screen: 1 page(s) · 3 section(s) · 5 field(s) · UI LIVE · DB UNBOUND
 | HFpEF: Diagnosis, Phenotyping, SGLT2i DELIVER, MRA TOPCAT, Sacubitril-Valsartan PARAGON, Congestion Management | HFpEF Treatment: SGLT2i DELIVER, MRA TOPCAT, ARNi PARAGON, Phenotype-Directed, and Volume Management | `hfpef_treatment` | HFpEF Treatment Evidence-Based: SGLT2 Inhibitors Class 2a ACC/AHA: Dapagliflozin 10mg DELIVER Trial HFpEF HFmrEF: Reduced CV Death or Worsening HF 18% Relative; Empagliflozin 10mg EMPEROR-Preserved: CV Death or HF Hospitalization 21%; Both FDA Approved HFpEF; Cardiorenal Protection; Also Diabetes CKD Benefit; MRA Mineralocorticoid Receptor Antagonist: Spironolactone 25-50mg TOPCAT Trial Borderline Positive Regional Heterogeneity; Americas Benefit Subgroup; Eplerenone Similar; Class 2b; Serum Potassium Monitor; eGFR Above 30; ARNi Sacubitril-Valsartan LCZ696 Entresto: PARAGON-HF Borderline P Value 0.059; LVEF 45-57% Subgroup Possible Benefit; Women More Benefit; Primary Endpoint Missed; Class 2b or Lower; ACE ARB For Comorbidities HTN DM; Not Proven HFpEF Specific; Rate Control AF Beta-Blocker Digoxin Avoid Beta-Blocker If Pure HFpEF No CAD No AFib; Diuretic Decongestion: Loop Furosemide Torsemide Torasemide; Weight Daily Monitoring; Aldactone Add If Resistant; Volume Homeostasis Target Euvolemia; Intravenous Diuresis Hospital; Phenotype-Specific: Obese HFpEF: GLP-1 Semaglutide STEP-HFpEF Trial NEJM 2023; 2.4mg SC Weekly; 13.3% Weight Loss vs 2.6%; 6MWT Plus 20M; KCCQ Plus 7.8 Points; AF HFpEF: Rate Control NYHA Benefit; Rhythm Control Possibly Better; Amyloidosis ATTR Tafamidis Vyndaqel Vyndamax 61-80mg Daily; Diflunisal; Acoramidis CHAMP-HF; Hereditary ATTR Patisiran Vutrisiran siRNA; IRON Deficiency: Ferric Carboxymaltose FAIR-HFpEF IRONMAN; IV Iron If Ferritin Below 100 or TSAT Below 20%; CardioMEMS PA Hemodynamic Monitor FDA PA Pressure Guided Diuresis CHAMPION | `select` |  |  |  |
 | HFpEF: Diagnosis, Phenotyping, SGLT2i DELIVER, MRA TOPCAT, Sacubitril-Valsartan PARAGON, Congestion Management | HFpEF Treatment: SGLT2i DELIVER, MRA TOPCAT, ARNi PARAGON, Phenotype-Directed, and Volume Management | `hfpef_notes_detail` | HFpEF Management Plan and Notes: LVEF Percent, H2FPEF Score, BNP NT-proBNP Level, NYHA Class, 6MWT Distance, Phenotype Obese AF Amyloid HTN, Dapagliflozin Empagliflozin Plan, Spironolactone Eplerenone, Sacubitril-Valsartan PARAGON, Loop Diuretic Dose and Target, GLP-1 Semaglutide Plan, Tafamidis ATTR, IV Iron, CardioMEMS Candidacy, Daily Weight Protocol, Coordination Notes | `textarea` |  |  |  |
 | HFpEF: Diagnosis, Phenotyping, SGLT2i DELIVER, MRA TOPCAT, Sacubitril-Valsartan PARAGON, Congestion Management | HFpEF Management Notes | `hfpef_mgmt_notes` | HFpEF Management Notes and Cardiology Heart Failure Specialist/Echocardiography Lab Diastology Protocol/Cardiac MRI Amyloid Sarcoid HCM Infiltrative/Sleep Medicine OSA CPAP/Endocrinology Diabetes GLP-1/Obesity Medicine Bariatric Weight Management/Nephrology CKD Cardiorenal/Pulmonology PH Group 2 3/Electrophysiology AF Ablation/Cardiac Rehabilitation/Pharmacy SGLT2i Drug Interactions/Nutrition Sodium Fluid Restriction/Coordination Notes | `textarea` |  |  |  |
-
-### HFpEF — `cardiology_heart_failure_preserved_ef_cf`
-
-Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| HFpEF — Classification, Evidence-Based Therapy, and Monitoring | HFpEF Diagnosis and Classification | `hfpef_f1` | HFpEF Definition: LVEF 50%+ Plus Signs/Symptoms HF Plus Diastolic Dysfunction or Elevated BNP; H2FPEF Score (Heavy BMI>30; Hypertensive 2+; Atrial fibrillation; Pulmonary HTN PASP>35; Elderly>60; Filling Pressure E/e>9) Discriminates from Non-Cardiac Dyspnea; Phenotypes: Obese-HFpEF; HTN-HFpEF; HFpEF-AF; CKD-HFpEF; HFpEF-Amyloid (Cardiac Amyloidosis Red Flags: Carpal Tunnel; Spinal Stenosis; Low QRS Voltage; Sparkling Myocardium; Check TTR Gene + 99mTc-PYP Scan; Tafamidis if TTR-CA) | `text` |  |  |  |
-| HFpEF — Classification, Evidence-Based Therapy, and Monitoring | HFpEF Diagnosis and Classification | `hfpef_f2` | HF Classification: HFrEF LVEF Under 40% (ACEi/ARBi/ARNI/BB/MRA/SGLT2i ALL Class I); HFmrEF LVEF 40-49% (Mildly Reduced; SGLT2i and MRA Evidence Emerging; Treat Like HFrEF if Borderline); HFpEF LVEF 50%+ (Only SGLT2i Class I 2022); Universal Diuretics for Congestion; ECHO Key Parameters: E/e Ratio; Lateral e Prime; LAVI; TR Velocity; LV Wall Thickness; LA Size | `text` |  |  |  |
-| HFpEF — Classification, Evidence-Based Therapy, and Monitoring | HFpEF Therapy and Monitoring | `hfpef_f3` | SGLT2 Inhibitors HFpEF Class I 2022: Empagliflozin 10 mg Daily EMPEROR-Preserved (38% CV Death/HHF Reduction); Dapagliflozin 10 mg Daily DELIVER (18% CV Death/Worsening HF Reduction); Both Regardless of Diabetes Status; Benefit Consistent in LVEF 50-60% and Over 60%; Initiate if eGFR Above 20-25; Monitor BP and Creatinine | `select` |  |  |  |
-| HFpEF — Classification, Evidence-Based Therapy, and Monitoring | HFpEF Therapy and Monitoring | `hfpef_f4` | HFpEF Management: Diuretics Furosemide/Torsemide for Congestion Volume Status; BP Control Target Under 130/80 (Cornerstone); AF Rate Control; Weight Reduction Obese Phenotype (Exercise Training Class I; Cardiac Rehab); Sleep Apnea Screening CPAP; CKD Management Cardiorenal Syndrome; Avoid NSAIDs; Ivabradine if HR Elevated; Spironolactone 25-50 mg Reasonable (IIb) Symptomatic Despite Diuretics; Monitoring BNP/NT-proBNP; Renal Function Q3-6 Months | `text` |  |  |  |
 
 ### HFpEF (Advanced) — `cardiology_hfpef_depth_cf`
 
@@ -207,15 +218,6 @@ Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
 | HFpEF — Diagnosis, Phenotyping, and Guideline Therapy | SGLT2 Inhibitors and Emerging Therapies | `sglt2_hfpef` | SGLT2 Inhibitors for HFpEF (EMPEROR-Preserved (empagliflozin): 21% reduction HHF + CV death; statistically significant; DELIVER (dapagliflozin): 18% reduction; both trials: consistent across EF range from 41-65%+; HFpEF benefit driven by HHF reduction; CV death reduction marginal; FDA approved empagliflozin + dapagliflozin for HFpEF; dosing: empagliflozin 10 mg QD; dapagliflozin 10 mg QD; start at eGFR >=20; monitor: eGFR (transient 2-3 ml/min/1.73m2 decline), DKA (rare in T2DM; rare in non-diabetics — euglycemic DKA), urogenital infections, volume depletion; STOP before major surgery + prolonged fasting; ADA 2024: SGLT2i for CKD/HF independent of A1c) | `text` |  |  |  |
 | HFpEF — Diagnosis, Phenotyping, and Guideline Therapy | SGLT2 Inhibitors and Emerging Therapies | `diuretics` | Diuretics and Congestion Management in HFpEF | `select` |  |  |  |
 
-### HFrEF — `cardiology_heart_failure_hfref_cf`
-
-Screen: 1 page(s) · 1 section(s) · 2 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Heart Failure with Reduced Ejection Fraction | Diagnosis and GDMT | `hf_f1` | HFrEF Diagnosis: DEFINITION: LVEF Under 40 pct; SYMPTOMS: Dyspnea Orthopnea PND Edema Fatigue; SIGNS: S3 Gallop; Crackles; JVD; Pitting Edema; Hepatojugular Reflux; BIOMARKERS: BNP Over 100 pg/mL or NTproBNP Over 300 (Diagnosis); BNP Over 35 NTproBNP Over 125 Screening Outpatient; ECHO: LVEF; Wall Motion; Valve Disease; LV Dimensions; Diastology; ETIOLOGY: ISCHEMIC (Most Common; Post-MI Scar; CAD Eval); NON-ISCHEMIC DILATED: Viral Myocarditis; Alcohol; Peripartum; Familial LMNA TTN; Doxorubicin; Tachycardia-Mediated; Sarcoidosis; HEMOCHROMATOSIS; AMYLOID (AL vs ATTR; Technetium Pyrophosphate Scan; Tafamidis); WORKUP: Echo (Baseline All); Coronary Imaging (Cath or CCTA); Cardiac MRI LGE; CBC BMP Mg; TFTs; HIV; Iron Studies; CLASSIFICATION NYHA I-IV; INTERMACS 1-7 (Advanced HF) | `text` |  |  |  |
-| Heart Failure with Reduced Ejection Fraction | Diagnosis and GDMT | `hf_f2` | GDMT and Device Therapy | `select` |  |  |  |
-
 ### HFrEF — `cardiology_hfref_management_cf`
 
 Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
@@ -226,6 +228,15 @@ Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
 | HFrEF: Guideline-Directed Medical Therapy, Device Therapy, and Advanced Heart Failure | HFrEF Diagnosis, Classification, and Biomarkers | `hfref_gdmt` | HFrEF GDMT Four Pillars: ACEi/ARB/ARNI PARADIGM-HF, Beta-Blocker MERIT-HF Carvedilol, MRA RALES/EMPHASIS, SGLT2i DAPA-HF/EMPEROR-Reduced; Titrate to Target Doses; Ivabradine SHIFT; Hydralazine/Nitrates A-HeFT -- HFrEF GDMT [GUIDELINE-DIRECTED MEDICAL THERAPY; ACC/AHA 2022 CLASS I]: FOUR PILLARS [ALL REDUCE MORTALITY; TITRATE TO TARGET DOSES]: PILLAR 1 - ACEi/ARB/ARNI: ACEi [ENALAPRIL; SOLVD NEJM 1991: ENALAPRIL vs PLACEBO IN HFrEF: OS REDUCTION 16%; CAPTOPRIL; LISINOPRIL; START LOW; TITRATE; HYPERKALEMIA; DRY COUGH; SCR RISE BELOW 30% ACCEPTABLE; AVOID IN PREGNANCY; BILATERAL RAS]; ARB [LOSARTAN; VALSARTAN; IF ACEi INTOLERANT [COUGH; ANGIOEDEMA]; CHARM-ALTERNATIVE NEJM 2003: CANDESARTAN IMPROVED OUTCOMES]; SACUBITRIL/VALSARTAN [ARNI; ENTRESTO; PARADIGM-HF NEJM 2014: ARNI vs ENALAPRIL: CV DEATH/HF HOSPITALIZATION 21.8% vs 26.5%; HR 0.80; MORTALITY 17.0% vs 19.8%; SUPERIOR TO ACEi; FIRST-LINE PREFERRED]; MUST WASHOUT ACEi 36H BEFORE STARTING ARNI [ANGIOEDEMA RISK]; TARGET DOSE 97/103 mg BID; START 24/26 mg BID; PILLAR 2 - BETA-BLOCKERS [EVIDENCE-BASED ONLY; CARVEDILOL; METOPROLOL SUCCINATE; BISOPROLOL]: CARVEDILOL [ALPHA-1 + BETA; COPERNICUS NEJM 2001: SEVERE HF; MORTALITY REDUCTION 35%]; METOPROLOL SUCCINATE [MERIT-HF NEJM 1999: ALL-CAUSE MORTALITY 34% REDUCTION; TARGET 200 mg QD]; BISOPROLOL [CIBIS-II; 34% MORTALITY REDUCTION]; START LOW; TITRATE SLOWLY; CAUTION IN ACUTE DECOMPENSATION [INITIATE WHEN EUVOLEMIC]; PILLAR 3 - MINERALOCORTICOID RECEPTOR ANTAGONISTS [MRA]: SPIRONOLACTONE [RALES TRIAL NEJM 1999: SPIRONOLACTONE 25 mg vs PLACEBO IN NYHA III-IV: MORTALITY 30% REDUCTION; GYNECOMASTIA [20%]; HYPERKALEMIA [MONITOR K+; CrCl ABOVE 30; K+ BELOW 5]; EPLERENONE [SELECTIVE; LESS GYNECOMASTIA; EMPHASIS-HF NEJM 2011: EPLERENONE IN NYHA II: CV DEATH/HF HOSPITALIZATION 37% REDUCTION; FDA NYHA II-IV LVEF BELOW 35%]; TARGET K+ BELOW 5 + eGFR ABOVE 30 BEFORE STARTING]; PILLAR 4 - SGLT2 INHIBITORS [NEWEST PILLAR]: DAPAGLIFLOZIN [FARXIGA; DAPA-HF NEJM 2019: DAPA vs PLACEBO IN HFrEF WITH OR WITHOUT DM: CV DEATH/HF WORSENING 16.3% vs 21.2%; HR 0.74; FIRST SGLT2i TO SHOW HF BENEFIT IN NON-DIABETIC HFrEF; DOSE 10 mg QD]; EMPAGLIFLOZIN [JARDIANCE; EMPEROR-REDUCED NEJM 2020: SIMILAR BENEFIT; HF HOSPITALIZATION PRIMARY; ALSO HFpEF EVIDENCE IN EMPEROR-PRESERVED]; MECHANISM [OSMOTIC DIURESIS; NATRIURESIS; CARDIOPROTECTIVE DIRECT EFFECTS; REDUCE PRELOAD + AFTERLOAD; ANTI-FIBROTIC; ANTI-INFLAMMATORY]; STARTING CRITERIA [eGFR ABOVE 20; HOLD IF SURGERY; DKA RISK RARE NON-DIABETIC]; IVABRADINE [CORLANOR; FUNNY CHANNEL If INHIBITOR; REDUCES HR IN SINUS RHYTHM; SHIFT TRIAL LANCET 2010: HR ABOVE 70 IN SINUS ON MAX BB: HF HOSPITALIZATION 26% REDUCTION; NO MORTALITY BENEFIT; FDA 2015; DOSE 5-7.5 mg BID; CONTRAINDICATED IN AFIB]; HYDRALAZINE + ISOSORBIDE DINITRATE [H/I; A-HeFT NEJM 2004: BLACK PATIENTS [SELF-IDENTIFIED]: H/I vs PLACEBO: MORTALITY 43% REDUCTION; BENEFICIAL IN BLACK PATIENTS [NITRIC OXIDE METABOLISM GENETICS]; SUPPLEMENT OR REPLACE ACEi IF INTOLERANT; DOSE: HYDRALAZINE 37.5 mg + ISOSORBIDE 20 mg TID [BIDIL]] | `text` |  |  |  |
 | HFrEF: Guideline-Directed Medical Therapy, Device Therapy, and Advanced Heart Failure | Device Therapy, Decompensation Management, and Advanced HF | `hfref_device` | ICD MADIT-2 LVEF Below 30/35 Non-Ischemic 9 Months; CRT MIRACLE COMPANION QRS Above 150 LBBB; LVAD HeartMate3 MOMENTUM3; OHT Listing UNOS Status 1-7; Loop Diuretics Furosemide, Congestion Management | `select` |  |  |  |
 | HFrEF: Guideline-Directed Medical Therapy, Device Therapy, and Advanced Heart Failure | Device Therapy, Decompensation Management, and Advanced HF | `hfref_notes` | HFrEF Management Notes and Cardiology/HF Specialist/Cardiac Surgery/EP/Pharmacy/Nutrition/Physical Therapy/Palliative Care/Social Work/Transplant Coordination | `textarea` |  |  |  |
+
+### HFrEF — `cardiology_heart_failure_hfref_cf`
+
+Screen: 1 page(s) · 1 section(s) · 2 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Heart Failure with Reduced Ejection Fraction | Diagnosis and GDMT | `hf_f1` | HFrEF Diagnosis: DEFINITION: LVEF Under 40 pct; SYMPTOMS: Dyspnea Orthopnea PND Edema Fatigue; SIGNS: S3 Gallop; Crackles; JVD; Pitting Edema; Hepatojugular Reflux; BIOMARKERS: BNP Over 100 pg/mL or NTproBNP Over 300 (Diagnosis); BNP Over 35 NTproBNP Over 125 Screening Outpatient; ECHO: LVEF; Wall Motion; Valve Disease; LV Dimensions; Diastology; ETIOLOGY: ISCHEMIC (Most Common; Post-MI Scar; CAD Eval); NON-ISCHEMIC DILATED: Viral Myocarditis; Alcohol; Peripartum; Familial LMNA TTN; Doxorubicin; Tachycardia-Mediated; Sarcoidosis; HEMOCHROMATOSIS; AMYLOID (AL vs ATTR; Technetium Pyrophosphate Scan; Tafamidis); WORKUP: Echo (Baseline All); Coronary Imaging (Cath or CCTA); Cardiac MRI LGE; CBC BMP Mg; TFTs; HIV; Iron Studies; CLASSIFICATION NYHA I-IV; INTERMACS 1-7 (Advanced HF) | `text` |  |  |  |
+| Heart Failure with Reduced Ejection Fraction | Diagnosis and GDMT | `hf_f2` | GDMT and Device Therapy | `select` |  |  |  |
 
 ### HFrEF GDMT — `cardiology_hfref_gdmt_cf`
 
@@ -745,586 +756,719 @@ Screen: 1 page(s) · 3 section(s) · 5 field(s) · UI LIVE · DB UNBOUND
 | Ventricular Arrhythmias: ICD Indications, VT Management, and Antiarrhythmic Therapy | VT Management: Antiarrhythmic Therapy, VT Ablation, and VT Storm | `va_notes_detail` | Ventricular Arrhythmia Management Plan and Notes: VT Morphology Monomorphic Polymorphic, EF and Structural Heart Disease, ICD Implanted Device Type Date, Prior VT Episodes and ICD Therapies, Current Antiarrhythmic Agent, QTc on Therapy, Ablation Status, VT Storm History, Drug Interactions Beta-Blocker AAD, Genetic Testing Channelopathy Result, Family Screening, Coordination Notes | `textarea` |  |  |  |
 | Ventricular Arrhythmias: ICD Indications, VT Management, and Antiarrhythmic Therapy | Ventricular Arrhythmia Management Notes | `va_mgmt_notes` | Ventricular Arrhythmia Management Notes and Electrophysiology EP Lab/Device Clinic ICD Interrogation/Cardiac Surgery CRT-D Upgrade/Pharmacy AAD QTc Monitoring Drug Interaction/Genetics Channelopathy Cascade/Cardiac Imaging MRI Sarcoid ARVC/ICU VT Storm/Cardiac Rehabilitation/Nursing ICD Education Shock Plan/Social Work/Coordination Notes | `textarea` |  |  |  |
 
-## Oncology
+## Specialty Boards
 
-### AML Management — `oncology_aml_management_cf`
+### Admin Board — `admin_board_cf`
 
-Screen: 1 page(s) · 2 section(s) · 5 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| AML: Molecular Classification, Risk Stratification, and Treatment Landscape | AML Diagnosis, WHO/ELN Classification, and Molecular Profiling | `aml_class` | WHO 2022 AML Classification, ELN 2022 Risk Groups, and Required Molecular Panel | `select` |  |  |  |
-| AML: Molecular Classification, Risk Stratification, and Treatment Landscape | AML Diagnosis, WHO/ELN Classification, and Molecular Profiling | `aml_apl` | APL Emergency Management: ATRA, ATO, DIC, and Differentiation Syndrome — ACUTE PROMYELOCYTIC LEUKEMIA (APL; PML-RARA; t(15;17); MEDICAL EMERGENCY): DIFFERENTIATION SYNDROME (DS; formerly retinoic acid syndrome): LIFE-THREATENING; occurs with ATRA + ATO during differentiation of APL blasts: SYMPTOMS: respiratory distress; fever; weight gain; peripheral edema; pulmonary infiltrates; renal failure; hypotension; pericardial effusion; MANAGEMENT: HIGH-DOSE DEXAMETHASONE 10 mg IV Q12h AT FIRST SIGN OF DS (do not wait for full syndrome); HOLD ATRA/ATO if severe (reintroduce when resolved); DIC MANAGEMENT (present in most APL at diagnosis): cryoprecipitate (maintain fibrinogen above 150 mg/dL); platelet transfusion (maintain PLT above 30-50k; especially during high bleeding risk); FFP (maintain PT/PTT near normal); ANTI-ATRA + ATO TREATMENT: LOW-INTERMEDIATE RISK (WBC below 10k): ATRA 45 mg/m2/day PO divided twice daily + ARSENIC TRIOXIDE (ATO) 0.15 mg/kg IV daily (APL0406 trial; Iland et al; NEJM 2013; CHEMOTHERAPY-FREE regimen for low-intermediate risk APL: 2-year EFS 97% vs 86% ATRA + anthracycline; FDA 2000 ATO relapsed/refractory; FDA extension 2018 newly diagnosed); HIGH-RISK APL (WBC above 10k): ATRA + ATO + ANTHRACYCLINE (idarubicin or cytarabine-containing; GEMTUZUMAB ozogamicin added in some protocols; Lo-Coco NEJM 2013 confirmed ATRA+ATO for low-intermediate; high-risk patients need anthracycline addition in most guidelines); CONSOLIDATION: ATRA + ATO x4 cycles (28-day cycles); MAINTENANCE: controversial (some protocols omit if PCR-negative after consolidation); PCR MONITORING: PML-RARA by RT-PCR Q3 months during consolidation + maintenance + 2 years after; MOLECULAR REMISSION = undetectable PML-RARA; RELAPSE: ATO alone (60-70% CR2); arsenic-ATRA combination; HSCT (allo or auto in CR2 based on PCR status); gemtuzumab (MYLOTARG); QTc monitoring (ATRA + ATO both prolong QTc; baseline ECG; electrolyte correction; Mg; K; hold if QTc above 500 ms; ophthalmology follow-up for ATRA pseudotumor cerebri); APL COAGULOPATHY (ALWAYS treat emergently; do not delay ATRA for lab confirmation): initiate ATRA immediately at APL diagnosis by morphology PENDING cytogenetics/FISH | `text` |  |  |  |
-| AML: Molecular Classification, Risk Stratification, and Treatment Landscape | AML Treatment: Intensive Induction, Targeted Therapy, and Transplant | `aml_induction` | Intensive Induction 7+3, CPX-351, Midostaurin RATIFY, Gilteritinib, Venetoclax VIALE-A | `select` |  |  |  |
-| AML: Molecular Classification, Risk Stratification, and Treatment Landscape | AML Treatment: Intensive Induction, Targeted Therapy, and Transplant | `aml_mrd` | AML MRD Monitoring, Relapse Management, and Supportive Care — MRD IN AML (MEASURABLE RESIDUAL DISEASE; formerly minimal residual disease): NPM1 MRD BY RT-PCR (most validated; threshold: NPM1 transcript above 200 copies/100,000 ABL copies in peripheral blood after 2 cycles = HIGH RELAPSE RISK; 4-log reduction = favorable; preferred PERIPHERAL BLOOD for NPM1 PCR after cycle 2); FLT3-ITD MRD (digital PCR; monitor; utility less clear than NPM1; AR ratio; persistence = adverse); FLOW CYTOMETRY MRD (DfN [difference from normal] approach; LAIP; sensitivity 0.01-0.1%; limited comparability between labs; ELN MRD recommendation 10-4 threshold); NGS MRD (sensitivity 10-5 or better; limited panel; variants of uncertain significance; DTA mutations excluded); MRD-GUIDED DECISIONS: MRD+ after consolidation in NPM1-mutated AML = proceed to allo-HCT (NCRI AML17 data); MRD- in favorable risk = consider 3-4 cycles HiDAC without HCT (excellent outcomes); CBF-AML: KIT-mutated or MRD+ = allo-HCT; MRD- = 4 cycles HiDAC (5-year OS above 60%); RELAPSED/REFRACTORY AML: FLAGS-M (fludarabine + cytarabine + G-CSF + idarubicin + midostaurin/quizartinib for FLT3+ relapse); CLAG-M (cladribine + cytarabine + G-CSF + mitoxantrone); LoDAC+venetoclax; azacitidine+venetoclax; targeted: FLT3-mutated = gilteritinib; IDH1/2-mutated = ivosidenib/enasidenib; TP53-mutated = APR-246 (eprenetapopt; p53 reactivation; phase 3 ongoing); TAGRAXOFUSP (SL-401; anti-CD123 DT fusion; BPDCN); MENIN INHIBITORS (revumenib; FDA 2024 R/R KMT2A-rearranged AML or NUP98 fusion; BMT BMT 2024 data: AUGMENT-101 trial CR 23%; GENESIS trial ziftomenib; menin-MLL inhibitor; KMT2A-r and NPM1-mutated AML with HOXA/B driven transcription): REVUMENIB (Revuforj; first-in-class; FDA 2024): 163 mg twice daily; differentiation syndrome; QTc; SUPPORTIVE: neutropenic fever management (empiric piperacillin-tazobactam or cefepime; ESCALATE to carbapenem/vancomycin/micafungin if persistent; G-CSF not routine during induction); transfusion thresholds (RBC HgB above 7-8; PLT above 10k [20k if fever]; bleeding risk PLT above 50k); tumor lysis prophylaxis (allopurinol; rasburicase high-risk); PROPHYLAXIS: fluconazole (or posaconazole if high-risk neutropenia above 7 days; NCCN preferred antifungal); acyclovir (HSV); PNEUMOCYSTIS (TMP-SMX after reconstitution post-HCT); G-CSF (GENERALLY NOT recommended during AML induction [may stimulate leukemia]; SAFE in older adults post-induction; ASCO guideline) | `text` |  |  |  |
-| AML: Molecular Classification, Risk Stratification, and Treatment Landscape | AML Treatment: Intensive Induction, Targeted Therapy, and Transplant | `aml_notes` | AML Management Notes and Hematology-Oncology/BMT/Pathology/Molecular Lab/Cytogenetics/Clinical Trial/Pharmacist/Transfusion Medicine Coordination | `textarea` |  |  |  |
-
-### Acute Leukemia — `oncology_acute_leukemia_cf`
-
-Screen: 1 page(s) · 1 section(s) · 2 field(s) · UI LIVE · DB UNBOUND
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
 
 | Page | Section | Field id | Label | Type | Req | Bind | Opts |
 |---|---|---|---|---|---|---|---|
-| Acute Leukemia — AML and ALL | Diagnosis and Treatment | `al_f1` | Acute Leukemia Diagnosis: AML: Blasts Over 20 pct BM or PB; Fatigue; Bleeding; Infections; AML with t(8;21) t(15;17) inv(16) = Favorable; Intermediate; ELN High-Risk Del 17p Complex -7 -5; MOLECULAR: FLT3-ITD or TKD (30 pct; Midostaurin or Quizartinib); IDH1 (10 pct; Enasidenib; Ivosidenib); IDH2 (10 pct; Olutasidenib); NPM1 (25 pct; Favorable if no FLT3); TP53 (Very Poor; Decitabine); APL (PML-RARA t(15;17); Differentiation Syndrome AML-M3; DIC Coagulopathy Emergency; ATRA + Arsenic Trioxide); ALL: TdT+ CD10+ CD19+ (B-Cell 85 pct); T-ALL; BCR-ABL Ph+ ALL (25 pct Adults; TKI Add; Dasatinib or Ponatinib); Blasts in BM Over 20 pct; Spleen Nodes LDH; WORKUP: BM Bx With Flow; Cytogenetics; FISH; NGS Molecular; LP CSF All ALL | `text` |  |  |  |
-| Acute Leukemia — AML and ALL | Diagnosis and Treatment | `al_f2` | AML and ALL Treatment | `select` |  |  |  |
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
 
-### Adrenocortical Carcinoma — `oncology_adrenocortical_carcinoma_cf`
+### Allergy and Immunology Board — `allergy_and_immunology_board_cf`
 
-Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| ACC — Diagnosis, Weiss Criteria, ENSAT Staging, Mitotane, EDP-M, and Adjuvant Therapy | ACC Diagnosis, Weiss Criteria, and Functional Workup | `acc_overview` | ACC Epidemiology, Weiss Histologic Criteria for Malignancy (>=3 of 9), Functional Workup (Cortisol/DHEA-S/Testosterone/Aldosterone), and Imaging Characteristics (ADRENOCORTICAL CARCINOMA (ACC): RARE TUMOR: 0.5-2 cases/million/year; BIMODAL AGE: children <5 years + adults 40-60 years; FEMALE PREDOMINANCE (adults); SPORADIC (80%) vs. HEREDITARY (20%): LI-FRAUMENI SYNDROME (TP53 germline; most common hereditary); BECKWITH-WIEDEMANN (IGF2 overexpression); MEN-1 (MENIN); CARNEY COMPLEX; PRESENTATION: INCIDENTALOMA (30-40%): found on imaging for other reasons; FUNCTIONAL TUMOR (60%): hormone excess; MASS EFFECT: abdominal pain; early satiety; HORMONE EXCESS PRESENTATIONS: HYPERCORTISOLISM (Cushing syndrome; most common): moon facies; central obesity; striae; myopathy; osteoporosis; diabetes; HYPERANDROGENISM: VIRILIZATION (females): hirsutism; acne; clitoromegaly; menstrual irregularity; rapid virilization suggests ACC (more gradual in PCOD); FEMINIZATION (males): gynecomastia; impotence; testicular atrophy (rare; ESTROGEN-secreting); HYPERALDOSTERONISM: hypertension; hypokalemia (ALDO-secreting); MIXED (common in ACC): multiple hormone excess simultaneously; PRECLINICAL HYPERCORTISOLISM: autonomous cortisol secretion without Cushing features; BIOCHEMICAL EVALUATION (ALL ADRENAL MASSES): CORTISOL AUTONOMY: OVERNIGHT DST (1 mg dexamethasone); post-DST cortisol >=1.8 mcg/dL = autonomous; >=5.0 = likely Cushing; ANDROGENS: DHEA-S (elevated in ACC); TESTOSTERONE (females); ANDROSTENEDIONE; 17-HYDROXYPROGESTERONE; ALDOSTERONISM: ALDOSTERONE/RENIN RATIO if hypertension or hypokalemia; ESTROGEN (if feminizing in males); IMAGING: CT ADRENAL PROTOCOL: UNENHANCED HU: <10 HU = lipid-rich adenoma (benign); >10 HU suspicious; CONTRAST WASHOUT: >60% absolute; >40% relative = adenoma; ACC: LARGE (most >4 cm; many >6 cm; heterogeneous with necrosis/hemorrhage); IRREGULAR; INVASION; CALCIFICATION; PET/CT: staging; WEISS CRITERIA (HISTOLOGIC): MALIGNANCY: >=3 OF 9 CRITERIA: 1) HIGH NUCLEAR GRADE (Fuhrman 3-4); 2) MITOTIC RATE >5 per 50 HPF; 3) ATYPICAL MITOSES; 4) CLEAR CELLS <25% of tumor; 5) DIFFUSE ARCHITECTURE (>33% of tumor); 6) MICROSCOPIC NECROSIS; 7) VENOUS INVASION; 8) SINUSOIDAL INVASION; 9) CAPSULAR INVASION; KI-67 PROLIFERATION INDEX: important prognostic marker; HIGH Ki-67 (>10-20%) = poor prognosis | `text` |  |  |  |
-| ACC — Diagnosis, Weiss Criteria, ENSAT Staging, Mitotane, EDP-M, and Adjuvant Therapy | ACC Diagnosis, Weiss Criteria, and Functional Workup | `acc_staging` | ENSAT Staging (Stage I-IV), Resectability Assessment, and Surgical R0 Resection as the Only Curative Intent | `select` |  |  |  |
-| ACC — Diagnosis, Weiss Criteria, ENSAT Staging, Mitotane, EDP-M, and Adjuvant Therapy | ACC Systemic Therapy: Mitotane and Chemotherapy | `mitotane_overview` | Mitotane (Lysodren): Mechanism (Adrenolytic, Steroidogenesis Inhibition), Therapeutic Drug Monitoring (14-20 mg/L Serum Target), Steroid Replacement Requirements, and Side Effect Profile (MITOTANE (LYSODREN; o,p-DDD): FDA 1970 for ADRENOCORTICAL CARCINOMA (only FDA-approved agent); MECHANISM: ADRENOLYTIC: directly toxic to adrenocortical cells; STEROIDOGENESIS INHIBITION: blocks 11-beta-hydroxylase; 18-hydroxylase; cholesterol side-chain cleavage; CAUSES ADRENAL INSUFFICIENCY (universal); DRUG CHARACTERISTICS: LIPOPHILIC (accumulates in fat tissue); LONG HALF-LIFE (18-159 days); SLOW ACCUMULATION TO THERAPEUTIC LEVEL; THERAPEUTIC DRUG MONITORING: TARGET SERUM LEVEL: 14-20 mg/L; BELOW 14: subtherapeutic; ABOVE 20: neurotoxic; MONITORING Q1-3 MONTHS; DOSE: START: 1-2 g/day; TITRATE to 3-6 g/day (2-3 g TID); MAXIMUM: up to 12-16 g/day; FOOD: take with fatty food (improves absorption); STEROID REPLACEMENT: MANDATORY (ALL patients on mitotane get AI); HYDROCORTISONE: 20-30 mg/day (higher doses needed due to mitotane increasing cortisol clearance); FLUDROCORTISONE if mineralocorticoid deficiency; STRESS DOSING: teach patient; SIDE EFFECTS: NEUROLOGICAL (dose-limiting): ATAXIA; CONFUSION; LETHARGY; VISUAL DISTURBANCES; COGNITIVE IMPAIRMENT; related to plasma level; GASTROINTESTINAL: NAUSEA; VOMITING; ANOREXIA; HEPATOTOXICITY (LFT monitoring); HYPOCHOLESTEROLEMIA; LIVER: ELEVATED LFTs (common; monitor); ENDOCRINE: GYNECOMASTIA; hypothyroidism; TESTOSTERONE REDUCTION; DRUG INTERACTIONS: CYP3A4 INDUCER (reduces levels of warfarin; opioids; many other drugs); WARFARIN: titrate carefully; INR fluctuates; CONTRACEPTION: teratogenic; women of childbearing age need reliable contraception; MONITORING: LFTs; CBC; lipids; TFTs; adrenal function; ADJUVANT MITOTANE: ADIUVO TRIAL (LANCET 2023): 91 patients R0/R1 low-risk ACC; mitotane vs. active surveillance; NO IMPROVEMENT in recurrence-free survival; DOES NOT SUPPORT ROUTINE ADJUVANT MITOTANE IN LOW-RISK R0-RESECTED ACC; HIGH-RISK FEATURES (Ki-67 >10%; R1 resection): benefit unclear; individualize; CONSENSUS: high-risk ACC consider adjuvant mitotane; low-risk observe | `text` |  |  |  |
-| ACC — Diagnosis, Weiss Criteria, ENSAT Staging, Mitotane, EDP-M, and Adjuvant Therapy | ACC Systemic Therapy: Mitotane and Chemotherapy | `edpm_chemotherapy` | EDP-M (Etoposide-Doxorubicin-Cisplatin + Mitotane): FIRM-ACT RCT vs. Streptozocin-Mitotane, Second-Line Gemcitabine-Capecitabine or Clinical Trials, and Emerging Immunotherapy Data | `select` |  |  |  |
-
-### Advanced Bladder Cancer — `oncology_bladder_cancer_advanced_cf`
-
-Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
 
 | Page | Section | Field id | Label | Type | Req | Bind | Opts |
 |---|---|---|---|---|---|---|---|
-| Bladder Cancer — MIBC, NMIBC-BCG, Erdafitinib, EV+Pembro | Non-Muscle Invasive Bladder Cancer | `nmibc_tx` | TURBT, BCG Protocol, and NMIBC Risk Stratification (NON-MUSCLE INVASIVE BLADDER CANCER (NMIBC): TURBT (TRANSURETHRAL RESECTION OF BLADDER TUMOR): diagnostic + therapeutic; COMPLETE RESECTION goal; RE-RESECTION: repeat TURBT 4-6 weeks for T1, high-grade, or incomplete initial resection (stage up-staging in 25-40%); AUA/SUO RISK STRATIFICATION: LOW RISK: LG (low grade) Ta single; <3 cm; no CIS; INTERMEDIATE: multiple or recurrent LG Ta; large LG Ta; or low-grade T1; HIGH RISK: high-grade Ta or T1; CIS (carcinoma in situ); BCG THERAPY: INDICATION: intermediate + high risk NMIBC; INDUCTION: BCG weekly x6 instillations (intravesical via catheter); MAINTENANCE: BCG 3-weekly instillations at 3, 6, 12, 18, 24, 30, 36 months (SWOG protocol); 3-YEAR MAINTENANCE SUPERIOR to induction alone; BCG MECHANISM: immune-mediated tumor killing; TH1 cytokine response; BCG FAILURE DEFINITIONS: BCG-REFRACTORY: persistent HG disease at 6 months; BCG-RESISTANT: recurrence after achieving CR but still HG; BCG-RELAPSING: recurrence after being disease-free >12 months; BCG-INTOLERANT: side effects prevent adequate therapy; BCG SIDE EFFECTS: dysuria, frequency, hematuria; SYSTEMIC BCG INFECTION (BCGosis): rare; fever >38.5C >48h = BCGosis; treat: INH + rifampicin; ISONIAZID prophylaxis for BCG cystitis: optional; PEMBROLIZUMAB (KEYNOTE-057): FDA 2020 for BCG-unresponsive CIS + HG T1; ORR 41%; CR rate 19% at 12 months; dose 200 mg Q3W; NADOFARAGENE FIRADENOVEC (Adstiladrin): FDA 2022; gene therapy; adenoviral vector delivering IFN-alpha2b; intravesical; BCG-unresponsive; CR rate 24% at 3 months | `text` |  |  |  |
-| Bladder Cancer — MIBC, NMIBC-BCG, Erdafitinib, EV+Pembro | Non-Muscle Invasive Bladder Cancer | `cystectomy` | Radical Cystectomy and Neoadjuvant Chemotherapy | `select` |  |  |  |
-| Bladder Cancer — MIBC, NMIBC-BCG, Erdafitinib, EV+Pembro | Metastatic Bladder Cancer Treatment | `metastatic_tx` | Gemcitabine-Cisplatin, JAVELIN, and Avelumab Maintenance (METASTATIC UROTHELIAL CARCINOMA (mUC): FIRST-LINE CISPLATIN-ELIGIBLE: GEMCITABINE + CISPLATIN (GC): standard; 4-6 cycles; DDMVAC: alternative; PEMBROLIZUMAB + ENFORTUMAB VEDOTIN (EV-PEMBRO): FDA 2023 (1st line mUC); JAVELIN BLADDER 100: avelumab (anti-PD-L1) maintenance after 1st-line platinum + complete/stable response: PFS + OS benefit; AVELUMAB MAINTENANCE STANDARD: 800 mg Q2W until progression; all patients with response/SD after platinum; FIRST-LINE CISPLATIN-INELIGIBLE: PEMBROLIZUMAB: FDA 2017 for PD-L1 CPS >=10; ATEZOLIZUMAB: PD-L1 IC2/3; carboplatin-ineligible; SECOND-LINE AFTER PLATINUM: ENFORTUMAB VEDOTIN (EV, Padcev): FDA 2019; ADC (Nectin-4 target; MMAE payload); EV-301 trial: EV vs. chemo: OS 12.9 vs. 9.0 months; ERDAFITINIB (Balversa): FDA 2019 for FGFR2/3 alteration; oral pan-FGFR inhibitor; FGFR3 mutation or gene fusion; THOR trial: erdafitinib vs. pembrolizumab in FGFR-altered post-platinum: survival advantage erdafitinib; DOSE: 8 mg QD; dose escalate to 9 mg if tolerated; SIDE EFFECTS: hyperphosphatemia; central serous retinopathy; ocular monitoring; stomatitis; FGFR TESTING: FOUNDATION ONE; NGS; circulating tumor DNA; SACITUZUMAB GOVITECAN (Trodelvy): anti-Trop-2 ADC; TROPHY trial; 2nd line post-platinum + anti-PD-1; PEMBROLIZUMAB SINGLE AGENT: 2nd line post-platinum (FDA 2016; KEYNOTE-045: 10.3 vs. 7.4 month OS vs. chemo) | `text` |  |  |  |
-| Bladder Cancer — MIBC, NMIBC-BCG, Erdafitinib, EV+Pembro | Metastatic Bladder Cancer Treatment | `ev_pembro` | Enfortumab Vedotin Plus Pembrolizumab in First-Line mUC | `select` |  |  |  |
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
 
-### Advanced Endometrial Cancer — `oncology_endometrial_cancer_advanced_cf`
+### Behavioral Health Board — `behavioral_health_board_cf`
 
-Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Endometrial Cancer — FIGO 2023, MMR/MSI, Pembro, Dostarlimab, Lenvatinib | Endometrial Cancer Staging and Molecular Classification | `ec_staging` | FIGO 2023 Staging, TCGA Molecular Subtypes, and Surgical Approach (ENDOMETRIAL CANCER EPIDEMIOLOGY: most common gynecologic cancer in US; 66,200 new cases 2023; RISK FACTORS: obesity (most common; estrogen excess); nulliparity; late menopause; tamoxifen use; Lynch syndrome (MSH2, MLH1, MSH6, PMS2); FIGO 2023 STAGING (updated from FIGO 2009): Stage I: confined to uterus; IA1: no/superficial (<50%) invasion, LVSI-negative; IA2: no/superficial invasion, LVSI-positive; IA3: POLE ultra-mutated regardless of invasion; IB: deep myometrial invasion (>=50%), LVSI-negative; IC: cervical stroma invasion; Stage II: IIA: cervical gland invasion; IIB: cervical stroma; IIC: LVSI-positive (not elsewhere classified); Stage III: regional spread; IIIA: serosa or adnexa; IIIB: vagina/parametria; IIIC: pelvic (IIIC1) or para-aortic (IIIC2) lymph nodes; Stage IVA: bladder/bowel; IVB: distant mets; TCGA MOLECULAR SUBTYPES: POLE ULTRAMUTATED: POLE exonuclease domain mutation; hypermutated; excellent prognosis; may avoid adjuvant therapy; MICROSATELLITE INSTABILITY-HIGH (MSI-H): Lynch syndrome or sporadic (MLH1 hypermethylation); immunotherapy responsive; COPY NUMBER LOW (CN-Low)/NSMP: no specific mutation; intermediate prognosis; hormone receptor positive; CN-HIGH/TP53 mutated: serous-like; poor prognosis; chemotherapy + adjuvant radiation; SURGICAL STAGING: TOTAL HYSTERECTOMY + BILATERAL SALPINGO-OOPHORECTOMY (TH-BSO) + SENTINEL LYMPH NODE (SLN) MAPPING; SLN ALGORITHM: ICG injection; bilateral mapping success 80-90%; omit full dissection if bilateral mapping; LYMPHEDEMA reduction; LOW-RISK: TH-BSO alone; no lymph node dissection; HIGH-RISK: full lymph node dissection OR SLN mapping | `text` |  |  |  |
-| Endometrial Cancer — FIGO 2023, MMR/MSI, Pembro, Dostarlimab, Lenvatinib | Endometrial Cancer Staging and Molecular Classification | `mmr_testing` | MMR/MSI Testing, Lynch Syndrome, and Adjuvant Treatment | `select` |  |  |  |
-| Endometrial Cancer — FIGO 2023, MMR/MSI, Pembro, Dostarlimab, Lenvatinib | Advanced and Recurrent Endometrial Cancer Systemic Therapy | `keynote158` | KEYNOTE-158 Pembrolizumab, RUBY Dostarlimab, and Lenvatinib Combinations (ADVANCED/RECURRENT ENDOMETRIAL CANCER SYSTEMIC THERAPY: FIRST-LINE ADVANCED (Stage IIIC-IVB or recurrent): CARBOPLATIN + PACLITAXEL + PEMBROLIZUMAB (KEYNOTE-868/NRG-GY018): PMMR (proficient MMR): 6.6 month PFS improvement with pembrolizumab addition; DMMR (deficient MMR): dramatic PFS benefit; FDA 2023 for carcinoma (DMMR + PMMR); CARBOPLATIN + PACLITAXEL + DOSTARLIMAB (RUBY trial; GSK; dostarlimab = anti-PD-1): DMMR: HR 0.28 for PFS; PMMR: marginal benefit; FDA 2023 for DMMR endometrial carcinoma (1st line); MAINTENANCE DOSTARLIMAB for 3 years after chemo; SECOND-LINE THERAPY: PEMBROLIZUMAB (KEYNOTE-158): MSI-H/MMR-deficient: ORR 46%; FDA 2017 for MSI-H/dMMR solid tumors (tissue-agnostic); FDA 2017 for endometrial cancer specifically; LENVATINIB + PEMBROLIZUMAB (KEYNOTE-775/Study 309): NON-MSI-H (PMMR) post-platinum: ORR 38% vs. 18% chemo; PFS 6.6 vs. 3.8 months; OS 17.4 vs. 12.0 months; FDA 2021; DOSE: lenvatinib 20 mg QD + pembrolizumab 200 mg Q3W; LENVATINIB SIDE EFFECTS: hypertension (BP monitoring); hand-foot skin reaction; mucositis; hypothyroidism; FOLFOX: NOT standard (colorectal regimen); HORMONE THERAPY (low-grade, ER/PR+): PROGESTINS: medroxyprogesterone acetate (MPA) 400-600 mg QD OR megesterol acetate; ORR 25%; LETROZOLE: aromatase inhibitor; TAMOXIFEN: sequential or alternating with progestins; PALBOCICLIB + LETROZOLE: ENGOT-EN3-PALEO trial: no PFS benefit; CDK4/6 inhibitor not standard; DOSTARLIMAB SINGLE AGENT: DMMR recurrent: ORR 45%; FDA 2021; 3 mg/kg Q3W x 4 then 500 mg Q6W | `text` |  |  |  |
-| Endometrial Cancer — FIGO 2023, MMR/MSI, Pembro, Dostarlimab, Lenvatinib | Advanced and Recurrent Endometrial Cancer Systemic Therapy | `biomarkers_ec` | HER2 Testing, NTRK Fusion, and Targeted Therapy in Serous Endometrial | `select` |  |  |  |
-
-### Advanced Prostate Cancer — `oncology_prostate_cancer_advanced_cf`
-
-Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
 
 | Page | Section | Field id | Label | Type | Req | Bind | Opts |
 |---|---|---|---|---|---|---|---|
-| Metastatic Prostate Cancer — CRPC, Novel Hormonal, PSMA Theranostics | Staging and Biomarkers for Advanced Prostate Cancer | `staging_markers` | CRPC Definition, PSMA-PET, and Biomarker Testing (CASTRATION-RESISTANT PROSTATE CANCER (CRPC): PSA progression or radiographic progression despite castrate testosterone (<50 ng/dL); BIOCHEMICAL: PSA rise x3 (Q1-week intervals) + castrate testosterone; DEFINITIONS: NMCRPC: non-metastatic CRPC (rising PSA, no mets); mCRPC: metastatic CRPC; BIOMARKER TESTING (ALL mCRPC): GERMLINE TESTING: BRCA1/2, ATM, CDK12, CHEK2, PALB2, MLH1, MSH2, MSH6, PMS2; SOMATIC TUMOR TESTING: tissue or ctDNA; BRCA2 (~12%): olaparib/rucaparib FDA approved; BRCA1 + ATM; MSI-H/dMMR (<5%): pembrolizumab; CDK12: biallelic = high AR driver; PSMA EXPRESSION: PSMA-PET (68Ga-PSMA-11 or 18F-DCFPyL): superior to CT + bone scan for restaging; detect oligometastases; PSMA staging: PSMA-PET positive = PSMA targeted therapy eligible (high expression); PRIMARY STAGING: use PSMA-PET for high-risk localized (replace CT + bone scan in multiple guidelines); PSA KINETICS: PSADT (PSA doubling time): <10 months = high risk NMCRPC (enzalutamide/apalutamide/darolutamide); CIRCULATING TUMOR CELLS (CTCs): prognostic; AR splice variant (AR-V7): predict resistance to AR-signaling inhibitors; ctDNA: comprehensive genomic profiling | `text` |  |  |  |
-| Metastatic Prostate Cancer — CRPC, Novel Hormonal, PSMA Theranostics | Staging and Biomarkers for Advanced Prostate Cancer | `hormonal` | Novel Hormonal Agents — Enzalutamide, Apalutamide, Darolutamide | `select` |  |  |  |
-| Metastatic Prostate Cancer — CRPC, Novel Hormonal, PSMA Theranostics | PARP Inhibitors and PSMA Theranostics | `parp` | BRCA-Targeted PARP Inhibitors in Prostate Cancer (HOMOLOGOUS RECOMBINATION REPAIR (HRR) GENES in prostate cancer: BRCA2: 12% mCRPC; most impactful; BRCA1: 1%; ATM: 5%; CDK12: 6% (biallelic; limited PARP response; immunotherapy may be better); PALB2, CHEK2: rare; OLAPARIB (Lynparza): PARP1/2 inhibitor; PROfound trial: mCRPC post-abiraterone/enzalutamide; BRCA1/2: rPFS 7.4 vs. 3.5 months; OS benefit; FDA approved for HRR-positive mCRPC; DOSE: 300 mg BID; SIDE EFFECTS: anemia, nausea, fatigue; MDS/AML risk (cumulative); RUCAPARIB (Rubraca): TRITON2 trial; approved for BRCA-mutant mCRPC; TALAZOPARIB (Talzenna): TALAPRO-2 trial; abiraterone + talazoparib (first-line mCRPC with HRR deficiency): superior PFS; NIRAPARIB (Zejula): BRCA-enriched; carboplatin + niraparib combination; COMBINATION WITH NHA: abiraterone + olaparib (PROpel trial): all-comers HRR-unselected + BRCA-selected; enzalutamide + talazoparib (TALAPRO-2); niraparib + abiraterone (MAGNITUDE trial); SEQUENCING: PARP inhibitor after progression on NHA; OR combination upfront in BRCA+ patients; PLATINUM SENSITIVITY: BRCA+ prostate cancer sensitive to carboplatin (30% ORR); CDK12-biallelic: immunotherapy (checkpoint) — high tumor mutational burden-like?; GERMLINE COUNSELING: BRCA2 = HEREDITARY BREAST OVARIAN CANCER SYNDROME; family implications; genetic counseling referral | `text` |  |  |  |
-| Metastatic Prostate Cancer — CRPC, Novel Hormonal, PSMA Theranostics | PARP Inhibitors and PSMA Theranostics | `psma_therapy` | 177Lu-PSMA-617 Radioligand Therapy | `select` |  |  |  |
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
 
-### Bladder Cancer — `oncology_bladder_cancer_cf`
+### Billing Board — `billing_board_cf`
 
-Screen: 1 page(s) · 3 section(s) · 5 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Bladder Cancer: NMIBC BCG Therapy, MIBC Perioperative Chemo, and Metastatic Systemic Therapy | Bladder Cancer Staging, Pathology, and Initial Risk Assessment | `bladder_class` | Bladder Cancer Classification and Staging: Histology: Urothelial Transitional Cell Carcinoma TCC 90%; Squamous Cell SCC; Adenocarcinoma; Small Cell; Sarcomatoid; CIS Carcinoma In Situ; Non-Muscle Invasive NMIBC: Ta Papillary Non-Invasive; T1 Lamina Propria Invasion; CIS Flat High Grade; TURBT Transurethral Resection Required All; Risk Stratification: Low Risk Ta Low-Grade Single Less Than 3cm No CIS; Intermediate Risk: Multiple or Recurrent Ta LG; High Risk: T1 HG or CIS or Both T1 HG and CIS; Muscle-Invasive MIBC T2-T4: T2 Muscularis Propria; T3 Perivesical Fat T3a Microscopic T3b Macroscopic; T4 Adjacent Organs T4a Prostate Vagina Uterus T4b Pelvic Wall Abdominal; Staging Workup: CT Chest Abdomen Pelvis with Contrast; Bone Scan if Bone Pain Elevated ALP; MRI Pelvis if CT Equivocal; PET CT Emerging Selected; Molecular: FGFR3 Mutation Testing mBCa Erdafitinib; NECTIN4 Enfortumab Vedotin; PDL1 Testing CPS PD-L1 Some Regimens; HER2 Emerging; ERCC2 Cisplatin Sensitivity; COSMIC Trial TROP2; Upper Tract Urothelial UTUC Ureteroscopy Renal Pelvis; Lynch Syndrome Screening High Grade UTUC; MIBC TURBT Staging Upstage Clinical vs Pathologic; Cystectomy Specimen Best | `select` |  |  |  |
-| Bladder Cancer: NMIBC BCG Therapy, MIBC Perioperative Chemo, and Metastatic Systemic Therapy | Bladder Cancer Staging, Pathology, and Initial Risk Assessment | `bladder_workup` | Bladder Cancer Workup and Treatment Eligibility Criteria | `text` |  |  |  |
-| Bladder Cancer: NMIBC BCG Therapy, MIBC Perioperative Chemo, and Metastatic Systemic Therapy | Bladder Cancer Treatment: NMIBC BCG, MIBC Perioperative Chemo, and mBCa Systemic Therapy | `bladder_treatment` | Bladder Cancer Treatment: NMIBC: Intravesical BCG Bacillus Calmette-Guerin Standard High-Risk NMIBC CIS; BCG Induction 6 Weekly Plus Maintenance 3-Weekly x3 Every 6 Months x3 Years; BCG Shortage Alternatives Gemcitabine Intravesical or Docetaxel Combos; High Risk Very High-Risk TURBT Inadequate BCG Failure: Radical Cystectomy RC; BCG-Unresponsive: Pembrolizumab Keytruda FDA 2020 CIS Alone No Response BCG; Nadofaragene Firadenovec Adstiladrin FDA 2022 BCG-Unresponsive CIS; Nogapendekin Alfa N-803 IL-15 Superagonist FDA 2024 BCG; Gemcitabine Plus Docetaxel Intravesical Bladder Instillation Refractory; MIBC Non-Metastatic Resectable: Neoadjuvant Platinum-Based Cisplatin Combination: DDMVAC Dose-Dense MVAC Most Effective ADBC ABC Trial; GC Gemcitabine Cisplatin Comparable Efficacy Better Tolerated; 4 Cycles Before Cystectomy Survival Benefit; GFR Below 60 Alternative Carboplatin; Radical Cystectomy with Pelvic Lymphadenectomy; Orthotopic Neobladder vs Ileal Conduit; Trimodality Therapy TURBT Plus Concurrent Radiation Plus Cisplatin Radiotherapy; Adjuvant Nivolumab CheckMate 274: pT3/pT4 or N+ OR Cisplatin-Ineligible After Cystectomy; 1 Year Nivolumab; DFS Benefit PD-L1 High; Pembrolizumab Adjuvant Emerging AMBASSADOR EV-302; mBCa Metastatic: First-Line: EV+Pembrolizumab Enfortumab Vedotin Plus Pembrolizumab EV-302 JAVELIN Bladder 100 Superseded; OS Benefit All Comers Regardless PD-L1; Median OS 31.5 vs 16.1 Months HR 0.47; Second-Line: Erdafitinib FGFR3/2 Mutation THOR Trial PFS Benefit; Enfortumab Vedotin EV-301; Pembrolizumab KEYNOTE-045; Sacituzumab Govitecan TROP2 | `select` |  |  |  |
-| Bladder Cancer: NMIBC BCG Therapy, MIBC Perioperative Chemo, and Metastatic Systemic Therapy | Bladder Cancer Treatment: NMIBC BCG, MIBC Perioperative Chemo, and mBCa Systemic Therapy | `bladder_notes_detail` | Bladder Cancer Plan and Notes: Stage NMIBC MIBC Metastatic, Histology Grade, TURBT Status Completeness, BCG Course and Response, BCG-Unresponsive Status, Cisplatin Eligibility GFR PS, Neoadjuvant Regimen DDMVAC or GC, Cystectomy Date and Type, Trimodality Candidacy, EV Plus Pembrolizumab Plan, FGFR3 Mutation Status, PD-L1 CPS Score, Adjuvant Nivolumab, Coordination Notes | `textarea` |  |  |  |
-| Bladder Cancer: NMIBC BCG Therapy, MIBC Perioperative Chemo, and Metastatic Systemic Therapy | Bladder Cancer Management Notes | `bladder_mgmt_notes` | Bladder Cancer Management Notes and Urology Oncology Cystectomy BCG/Medical Oncology Systemic Therapy/Radiation Oncology Trimodality/Pathology Molecular Testing FGFR3/Pharmacy Enfortumab Vedotin EV-302 Neuropathy Hyperglycemia/Audiology Cisplatin Eligibility/Nephrology GFR Cisplatin/Ostomy Nursing/Social Work/Genetics Lynch Syndrome Upper Tract/Coordination Notes | `textarea` |  |  |  |
-
-### Bladder Cancer — `oncology_bladder_cancer_urothelial_cf`
-
-Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
 
 | Page | Section | Field id | Label | Type | Req | Bind | Opts |
 |---|---|---|---|---|---|---|---|
-| Bladder Cancer: NMIBC, MIBC, and Metastatic Urothelial Carcinoma Management | Non-Muscle-Invasive Bladder Cancer (NMIBC) and BCG Therapy | `bc_nmibc_dx` | NMIBC Ta/T1/CIS: TURBT, BCG Induction 6-Week Then Maintenance; BCG-Unresponsive Pembrolizumab KEYNOTE-676, Nadofaragene, Nogapendekin Alfa; High-Risk NMIBC Cystectomy | `select` |  |  |  |
-| Bladder Cancer: NMIBC, MIBC, and Metastatic Urothelial Carcinoma Management | Non-Muscle-Invasive Bladder Cancer (NMIBC) and BCG Therapy | `bc_mibc` | MIBC T2-T4: Neoadjuvant Cisplatin-Based Chemotherapy MVAC or GC Then Radical Cystectomy; Perioperative Nivolumab CheckMate 274; Trimodality Bladder Preservation; Staging Biomarkers -- MUSCLE-INVASIVE BLADDER CANCER [MIBC; T2 = SUPERFICIAL MUSCLE; T3 = DEEP MUSCLE; T3B = PERIVESICAL; T4 = ADJACENT ORGANS]: STANDARD TREATMENT [CISPLATIN-ELIGIBLE PATIENTS]: NEOADJUVANT CISPLATIN-BASED CHEMOTHERAPY [NAC BEFORE SURGERY; LEVEL 1A EVIDENCE; 5-10% OS BENEFIT; PATHOLOGIC DOWNSTAGING TO pT0 BEST PROGNOSIS]: DOSE-DENSE MVAC [ddMVAC; METHOTREXATE + VINBLASTINE + DOXORUBICIN + CISPLATIN; Q2W WITH G-CSF; SUPERIOR RESPONSE vs STANDARD MVAC; 4 CYCLES; PHASE 2 DATA; HIGH ORR]; GEMCITABINE + CISPLATIN [GC; GEM 1000 mg/m2 DAYS 1+8 + CISPLATIN 70 mg/m2 DAY 1 Q3W x4; EQUIVALENT OS TO STANDARD MVAC [MOORE JNCI 2012]; BETTER TOLERATED; PREFERRED IN MANY CENTERS]; PERIOPERATIVE NIVOLUMAB [CHECKMATE 274 NEJM 2021: ADJUVANT NIVOLUMAB 240 mg Q2W x1 YEAR vs PLACEBO POST-RADICAL CYSTECTOMY [CISPLATIN-ELIGIBLE + INELIGIBLE]: DFS 20.8 vs 10.9 MONTHS; HR 0.70; PD-L1 HIGH [ABOVE 1%]: DFS NOT REACHED vs 10.0 MONTHS; FDA 2021 ADJUVANT BLADDER]; ENFORTUMAB VEDOTIN + PEMBROLIZUMAB [EV-302/KEYNOTE-A39: PERIOPERATIVE NEOADJUVANT USE UNDER INVESTIGATION; FIRST-LINE METASTATIC USE FDA APPROVED 2024]; RADICAL CYSTECTOMY [GOLD STANDARD MIBC]: MALE [CYSTOPROSTATECTOMY + URETHRAL RESECTION + PELVIC LYMPH NODE DISSECTION]; FEMALE [ANTERIOR EXENTERATION: BLADDER + UTERUS + OVARIES + ANTERIOR VAGINAL WALL + PELVIC LYMPH NODES]; URINARY DIVERSION [ILEAL CONDUIT [MOST COMMON; STOMA]; ORTHOTOPIC NEOBLADDER [ILEAL RESERVOIR; CONNECT TO URETHRA; INCONTINENCE RISK; BETTER BODY IMAGE; CONTRAINDICATED: URETHRAL MARGIN POSITIVE; FEMALE URETHRA INVOLVEMENT]; CONTINENT CUTANEOUS DIVERSION [INDIANA POUCH]]; TRIMODALITY THERAPY [TMT; BLADDER PRESERVATION ALTERNATIVE TO CYSTECTOMY]: MAXIMAL TURBT + CONCURRENT CHEMORADIATION [CISPLATIN OR 5-FU/MITOMYCIN + RT 64-66 Gy]; SALVAGE CYSTECTOMY IF INCOMPLETE RESPONSE; SELECTED PATIENTS [SOLITARY TUMOR; COMPLETE TURBT POSSIBLE; NO HYDRONEPHROSIS; GOOD BLADDER FUNCTION]; OUTCOMES EQUIVALENT TO CYSTECTOMY IN HIGHLY SELECTED [RTOG 0233; BC2001]; CISPLATIN-INELIGIBLE CRITERIA [GFR BELOW 60; GRADE 2 HEARING LOSS; GRADE 2 PERIPHERAL NEUROPATHY; ECOG PS ABOVE 2; CARDIAC EF BELOW 50]: PEMBROLIZUMAB + ENFORTUMAB VEDOTIN EV-302 [PREFERRED]; OR CYSTECTOMY WITHOUT NEOADJUVANT [LESS PREFERRED]; PREDICTIVE BIOMARKERS [MIBC]: FGFR3 MUTATIONS [ERDAFITINIB RESPONSE]; DDR GENES [ERCC2; RB1; ATM; BRCA MUTATION STATUS; HIGHER pCR WITH NAC]; PD-L1 [CHECKPOINT INHIBITOR RESPONSE]; TUMOR MUTATIONAL BURDEN [TMB]; CISH/IHC HER2 [TRASTUZUMAB DERUXTECAN INVESTIGATION] | `text` |  |  |  |
-| Bladder Cancer: NMIBC, MIBC, and Metastatic Urothelial Carcinoma Management | Metastatic/Advanced Urothelial Carcinoma: First-Line and Subsequent Therapies | `bc_met_tx` | Metastatic First-Line: EV-302 Enfortumab+Pembrolizumab FDA 2024 ORR 68%; Cisplatin-Eligible GC or ddMVAC; Avelumab Maintenance JAVELIN-100; Second-Line Erdafitinib FGFR3, Sacituzumab Govitecan | `select` |  |  |  |
-| Bladder Cancer: NMIBC, MIBC, and Metastatic Urothelial Carcinoma Management | Metastatic/Advanced Urothelial Carcinoma: First-Line and Subsequent Therapies | `bc_notes` | Bladder Cancer Notes and Urology/Oncology/Radiation Oncology/Radiology/Pathology/Nephrology/Pharmacy/Ostomy Nurse Coordination | `textarea` |  |  |  |
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
 
-### Breast Cancer — `breast_cancer_management_cf`
+### Cardiology Board — `cardiology_board_cf`
 
-Screen: 1 page(s) · 2 section(s) · 12 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Breast Cancer Visit | Staging and Receptor Status | `stage` | Stage | `select` |  |  |  |
-| Breast Cancer Visit | Staging and Receptor Status | `er_status` | ER Status | `select` |  |  |  |
-| Breast Cancer Visit | Staging and Receptor Status | `pr_status` | PR Status | `select` |  |  |  |
-| Breast Cancer Visit | Staging and Receptor Status | `her2_status` | HER2 Status | `select` |  |  |  |
-| Breast Cancer Visit | Staging and Receptor Status | `ki67` | Ki-67 (%) | `number` |  |  |  |
-| Breast Cancer Visit | Staging and Receptor Status | `grade` | Histologic Grade | `select` |  |  |  |
-| Breast Cancer Visit | Treatment Plan | `surgery` | Surgery (if done/planned) | `select` |  |  |  |
-| Breast Cancer Visit | Treatment Plan | `radiation` | Radiation therapy planned or completed | `checkbox` |  |  |  |
-| Breast Cancer Visit | Treatment Plan | `chemotherapy_regimen` | Chemotherapy | `select` |  |  |  |
-| Breast Cancer Visit | Treatment Plan | `endocrine_therapy` | Endocrine Therapy (ER+) | `select` |  |  |  |
-| Breast Cancer Visit | Treatment Plan | `her2_targeted` | HER2-Directed Therapy | `select` |  |  |  |
-| Breast Cancer Visit | Treatment Plan | `notes` | Assessment and Plan | `textarea` |  |  |  |
-
-### Breast Cancer — `oncology_breast_cancer_cf`
-
-Screen: 1 page(s) · 3 section(s) · 17 field(s) · UI LIVE · DB UNBOUND
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
 
 | Page | Section | Field id | Label | Type | Req | Bind | Opts |
 |---|---|---|---|---|---|---|---|
-| Breast Cancer Management | Tumor Profile and Staging | `bc_staging` | Clinical/Pathologic Stage (AJCC 8th) | `select` |  |  |  |
-| Breast Cancer Management | Tumor Profile and Staging | `bc_er_status` | Estrogen Receptor (ER) Status | `select` |  |  |  |
-| Breast Cancer Management | Tumor Profile and Staging | `bc_pr_status` | Progesterone Receptor (PR) Status | `select` |  |  |  |
-| Breast Cancer Management | Tumor Profile and Staging | `bc_her2_status` | HER2 Status | `select` |  |  |  |
-| Breast Cancer Management | Tumor Profile and Staging | `bc_subtype` | Molecular Subtype | `select` |  |  |  |
-| Breast Cancer Management | Tumor Profile and Staging | `bc_brca_status` | BRCA1/2 Status | `select` |  |  |  |
-| Breast Cancer Management | Tumor Profile and Staging | `bc_oncotype_recurrence` | Oncotype DX Recurrence Score (RS 0-100, early ER+ HER2-) | `text` |  |  |  |
-| Breast Cancer Management | Tumor Profile and Staging | `bc_ki67` | Ki67 Proliferation Index (%) | `text` |  |  |  |
-| Breast Cancer Management | Local Therapy | `bc_surgery` | Surgical Treatment | `select` |  |  |  |
-| Breast Cancer Management | Local Therapy | `bc_margins` | Surgical Margins | `select` |  |  |  |
-| Breast Cancer Management | Local Therapy | `bc_radiation` | Radiation Therapy | `select` |  |  |  |
-| Breast Cancer Management | Systemic Therapy | `bc_chemo_regimen` | Chemotherapy Regimen | `select` |  |  |  |
-| Breast Cancer Management | Systemic Therapy | `bc_her2_targeted` | HER2-Targeted Therapy | `select` |  |  |  |
-| Breast Cancer Management | Systemic Therapy | `bc_endocrine` | Endocrine Therapy (ER positive) | `select` |  |  |  |
-| Breast Cancer Management | Systemic Therapy | `bc_cdk46` | CDK4/6 Inhibitor (HR+ HER2- metastatic or high-risk adjuvant) | `select` |  |  |  |
-| Breast Cancer Management | Systemic Therapy | `bc_bone_modifier` | Bone-Modifying Agent | `select` |  |  |  |
-| Breast Cancer Management | Systemic Therapy | `bc_notes` | Additional Notes | `textarea` |  |  |  |
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
 
-### Breast Cancer — `oncology_breast_cancer_hr_tnbc_cf`
+### Care Coordination Board — `care_coordination_board_cf`
 
-Screen: 1 page(s) · 2 section(s) · 5 field(s) · UI LIVE · DB UNBOUND
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
 
 | Page | Section | Field id | Label | Type | Req | Bind | Opts |
 |---|---|---|---|---|---|---|---|
-| Breast Cancer HR+/HER2- and TNBC: Staging, Receptor Testing, Systemic Therapy, and Biomarker-Driven Selection | Breast Cancer Staging, Receptor Testing, and Genomic Profiling | `bc_receptor` | ER/PR/HER2 IHC FISH, OncotypeDX RS Recurrence Score TAILORx RS 11-25 No Chemo, Ki67 Grade, BRCA1/2 Germline, PIK3CA ESR1 ctDNA | `select` |  |  |  |
-| Breast Cancer HR+/HER2- and TNBC: Staging, Receptor Testing, Systemic Therapy, and Biomarker-Driven Selection | Breast Cancer Staging, Receptor Testing, and Genomic Profiling | `bc_staging` | AJCC 8th TNM Staging, Sentinel Node Biopsy, Neoadjuvant Chemo, Pathologic Complete Response pCR Prediction -- STAGING + SURGICAL PLANNING: AJCC 8TH EDITION STAGING [2018]: T [TUMOR]: T1 [BELOW 2 cm; T1mi MICROINVASION below 0.1 cm; T1a 0.1-0.5 cm; T1b 0.5-1 cm; T1c 1-2 cm]; T2 [2-5 cm]; T3 [ABOVE 5 cm]; T4 [CHEST WALL/SKIN INVOLVEMENT; T4d = INFLAMMATORY BREAST CANCER [IBC: PEAU D ORANGE; ERYTHEMA; RAPID ONSET; DERMAL LYMPHATIC INVASION]]; N [NODE]: N0 [NO LN]; N1 [1-3 AXILLARY LN]; N2 [4-9 AXILLARY LN]; N3 [ABOVE 10 AXILLARY; OR INTERNAL MAMMARY ± AXILLARY; OR INFRACLAVICULAR/SUPRACLAVICULAR]; M [METASTASIS]: M0 [NO DISTANT]; M1 [DISTANT METASTASIS]; STAGE GROUPS: STAGE I [T1 N0; EARLY; EXCELLENT PROGNOSIS]; STAGE II [T1N1; T2N0; T2N1; T3N0]; STAGE III [T3N1-2; T4 any N; any T N3]; STAGE IV [M1; METASTATIC]; PROGNOSTIC STAGE [AJCC 8TH: INCORPORATES BIOLOGIC FACTORS: ER; PR; HER2; GRADE + TNM; ANATOMIC STAGING CAN BE REVISED TO BETTER/WORSE PROGNOSTIC GROUP BY BIOLOGY]; SURGICAL OPTIONS: BREAST CONSERVING SURGERY [BCS; LUMPECTOMY; WIDE LOCAL EXCISION; PLUS RADIATION = EQUIVALENT SURVIVAL TO MASTECTOMY [MILAN TRIAL; NSABP B-06]; CONTRAINDICATIONS: MULTICENTRIC; PRIOR RADIATION; DIFFUSE MICROCALCIFICATIONS; LARGE TUMOR/BREAST RATIO; INABILITY to RADIATE]; MASTECTOMY [SIMPLE; MODIFIED RADICAL; NIPPLE-SPARING; SKIN-SPARING; RECONSTRUCTION OPTIONS]; AXILLARY STAGING: SENTINEL LYMPH NODE BIOPSY [SLNB; ACOSOG Z0011: CLINICALLY NODE-NEGATIVE + BCS + SLN 1-2 POSITIVE + WHOLE BREAST RADIATION: OMIT AXILLARY DISSECTION; EQUIVALENT SURVIVAL; CHANGED PRACTICE]; AXILLARY LYMPH NODE DISSECTION [ALND; RESERVED FOR: 3+ POSITIVE SLNS or SLN+ + MASTECTOMY; NODE-POSITIVE pre-treatment + NACT + residual disease]; NEOADJUVANT CHEMOTHERAPY [NACT; INDICATION: STAGE III [DOWNSTAGE TO OPERABLE]; HER2+ [NEOSPHERE; KRISTINE; ACHIEVE pCR IN 50-60% HER2+]; TNBC [HIGH RATE pCR 40-60%]; PREFERRED PATHOLOGIC COMPLETE RESPONSE [pCR; ypT0 ypN0; NO RESIDUAL INVASIVE DISEASE IN BREAST + NODES; SURROGATE for survival in HER2+ and TNBC; NOT VALIDATED AS SURROGATE IN HR+]; CREATE-X NEJM 2017: RESIDUAL HER2-NEGATIVE AFTER NACT: CAPECITABINE x8 CYCLES: DFS 74.1% vs 67.6% at 5 years; IMPROVED OS; FDA NOT APPROVED BUT WIDELY USED; KATHERINE TRIAL NEJM 2019: RESIDUAL HER2+ AFTER NACT: T-DM1 vs TRASTUZUMAB: iDFS 88.3% vs 77%; FDA 2019 T-DM1 ADJUVANT HER2+; MONARCHE: ABEMACICLIB + ENDOCRINE ADJUVANT IN HR+/HER2- HIGH-RISK [4+ NODES; or 1-3 NODES + GRADE 3 or TUMOR ABOVE 5 cm]; iDFS 90.3% vs 83.6% at 4 years; FDA 2021 [ONLY CDK4/6 WITH ADJUVANT APPROVAL for breast cancer] | `text` |  |  |  |
-| Breast Cancer HR+/HER2- and TNBC: Staging, Receptor Testing, Systemic Therapy, and Biomarker-Driven Selection | HR+ Metastatic: CDK4/6, Endocrine Sequencing, TNBC, and BRCA-Directed Therapy | `bc_cdk46` | CDK4/6i First-Line: Palbociclib PALOMA-2 AI, Ribociclib MONALEESA-2/3/7, Abemaciclib MONARCH-3 QTc Diarrhea, Elacestrant EMERALD Second-Line ESR1 | `select` |  |  |  |
-| Breast Cancer HR+/HER2- and TNBC: Staging, Receptor Testing, Systemic Therapy, and Biomarker-Driven Selection | HR+ Metastatic: CDK4/6, Endocrine Sequencing, TNBC, and BRCA-Directed Therapy | `bc_tnbc` | TNBC: Pembrolizumab KEYNOTE-522 Neoadjuvant, Sacituzumab ASCENT TROP2 ADC, Olaparib OlympiA BRCA Adjuvant, T-DXd HER2-Low -- TRIPLE NEGATIVE BREAST CANCER (TNBC; ER-/PR-/HER2-; 15% OF ALL BREAST CANCER; HIGHEST RECURRENCE RISK; YOUNG; AFRICAN-AMERICAN; BRCA-ASSOCIATED): NEOADJUVANT + ADJUVANT TNBC: PEMBROLIZUMAB + CHEMOTHERAPY [KEYNOTE-522 NEJM 2022: pembrolizumab + carboplatin/paclitaxel neoadjuvant then pembrolizumab ADJUVANT x9 CYCLES + AC or EC in Stage II-III TNBC: pCR RATE 64.8% vs 51.2% [SIGNIFICANT]; EVENT-FREE SURVIVAL 84.5% vs 76.8% at 36 months; FDA 2021 STAGE II-III TNBC NEOADJUVANT + ADJUVANT CONTINUATION; PDL1 NOT REQUIRED FOR EFFICACY in KEYNOTE-522 (DIFFERENT FROM METASTATIC); CHEMOTHERAPY BACKBONE: CARBOPLATIN/PACLITAXEL x4 CYCLES then ANTHRACYCLINE [DOXORUBICIN/CYCLOPHOSPHAMIDE AC; or EPIRUBICIN/CYCLOPHOSPHAMIDE EC] x4 CYCLES]; CAPECITABINE [CREATE-X: RESIDUAL TNBC AFTER NACT: CAPECITABINE 8 CYCLES ADJUVANT; WIDELY USED OFF-LABEL IN US]; OLAPARIB ADJUVANT [OlympiA NEJM 2021: olaparib 300 mg BID x1 year ADJUVANT in GERMLINE BRCA1/2-MUTATED HER2-NEGATIVE HIGH-RISK [residual after NACT OR 4+ positive nodes or T2+ T3/T4 N0 TNBC]; iDFS BENEFIT 85.9% vs 77.1% at 3 years; OS BENEFIT AT 4 YEARS 87.5% vs 83.2%; FDA 2022 GERMLINE BRCA1/2-MUTATED HER2-NEGATIVE EARLY BREAST CANCER HIGH RISK]; METASTATIC TNBC: PEMBROLIZUMAB FIRST-LINE [KEYNOTE-355: pembro + chemo [nab-paclitaxel or paclitaxel or gemcitabine/carboplatin] in metastatic TNBC PDL1 CPS ABOVE 10: PFS 9.7 vs 5.6 months; OS 23.0 vs 16.1 months; FDA 2021 PDL1-POSITIVE CPS ABOVE 10 METASTATIC TNBC FIRST-LINE; ATEZOLIZUMAB + NAB-PACLITAXEL IMpassion130 [FDA WITHDRAWN; SUPERIOR TRIAL NEGATIVE]]; SACITUZUMAB GOVITECAN [Trodelvy; ANTI-TROP2 ADC + SN-38 [ACTIVE METABOLITE IRINOTECAN]; ASCENT TRIAL NEJM 2021: sacituzumab vs TPC in heavily pretreated TNBC: PFS 5.6 vs 1.7 months; OS 12.1 vs 6.7 months; FDA 2021 RELAPSED/REFRACTORY TNBC ABOVE 2 PRIOR CHEMO; SIDE EFFECTS: DIARRHEA [EARLY: within 24h; loperamide; LATE: above 24h; hydration; if grade 3 dose reduce; UGT1A1*28 [Gilbert] POLYMORPHISM [reduced SN-38 metabolism; higher toxicity; test UGT1A1 before start; reduce dose 1 level if *28/*28]; NEUTROPENIA [G-CSF prophylaxis cycle 1; PEGFILGRASTIM day 2]; ALOPECIA; NAUSEA]; ALSO APPROVED HR+ HER2- POST-CDK4/6 AND ENDOCRINE [TROPiCS-02]; OLAPARIB METASTATIC [OlympiAD NEJM 2017: olaparib vs TPC in gBRCA1/2-MUTATED HER2-NEGATIVE metastatic: PFS 7.0 vs 4.2 months; FDA 2018 gBRCA1/2-MUTATED HER2-NEGATIVE METASTATIC]; TALAZOPARIB METASTATIC [EMBRACA NEJM 2018: vs TPC gBRCA1/2: PFS 8.6 vs 5.6 months]; PLATINUM CHEMOTHERAPY IN TNBC [CARBOPLATIN SENSITIVITY IN BRCA1/2; TNT TRIAL: carboplatin vs docetaxel in TNBC: equivalent overall; BRCA1/2 SUBSET: carboplatin SUPERIOR; COMBO WITH PACLITAXEL]; T-DM1 [ADJUVANT HER2+/RESIDUAL after NACT; KATHERINE]; T-DXd [TRASTUZUMAB DERUXTECAN; HER2-LOW [1+ IHC OR 2+/ISH-]; DESTINY-Breast04 NEJM 2022: T-DXd vs TPC in HER2-LOW HR+ or TNBC: PFS 9.9 vs 5.1 months HR+; TNBC HER2-LOW SUBGROUP: PFS 6.9 vs 4.2; OS IMPROVEMENT; FDA 2022 HER2-LOW BREAST CANCER; SIDE EFFECTS: INTERSTITIAL LUNG DISEASE/PNEUMONITIS [2-5% GRADE 3-4; FATAL CASES REPORTED; DOSE REDUCE/DISCONTINUE FOR ANY ILD; SYMPTOM VIGILANCE]; NAUSEA; CYTOPENIAS] | `text` |  |  |  |
-| Breast Cancer HR+/HER2- and TNBC: Staging, Receptor Testing, Systemic Therapy, and Biomarker-Driven Selection | HR+ Metastatic: CDK4/6, Endocrine Sequencing, TNBC, and BRCA-Directed Therapy | `bc_notes` | Breast Cancer Management Notes and Medical Oncology/Surgery/Radiation/Plastic Surgery/Genetics/Pathology/Nuclear Medicine/Pharmacy/Social Work/Palliative Care Coordination | `textarea` |  |  |  |
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
 
-### Breast Cancer Survivorship — `breast_cancer_followup_cf`
+### Clinical Board — `clinical_board_cf`
 
-Screen: 1 page(s) · 3 section(s) · 12 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Breast Cancer Survivorship Follow-up | Patient & Disease Summary | `patientId` | Patient | `typeahead` | Y |  |  |
-| Breast Cancer Survivorship Follow-up | Patient & Disease Summary | `visitDate` | Visit Date | `date` | Y |  |  |
-| Breast Cancer Survivorship Follow-up | Patient & Disease Summary | `provider` | Oncologist / Provider | `typeahead` | Y |  |  |
-| Breast Cancer Survivorship Follow-up | Patient & Disease Summary | `diagnosisDate` | Original Diagnosis Date | `date` |  |  |  |
-| Breast Cancer Survivorship Follow-up | Patient & Disease Summary | `cancerStage` | Stage at Diagnosis | `select` | Y |  |  |
-| Breast Cancer Survivorship Follow-up | Patient & Disease Summary | `receptorStatus` | Receptor Status | `select` | Y |  |  |
-| Breast Cancer Survivorship Follow-up | Patient & Disease Summary | `treatmentHistory` | Treatment Completed | `text` |  |  |  |
-| Breast Cancer Survivorship Follow-up | Surveillance & Late Effects | `recurrenceSymptoms` | Signs / Symptoms of Recurrence | `select` | Y |  |  |
-| Breast Cancer Survivorship Follow-up | Surveillance & Late Effects | `mammogramStatus` | Breast Imaging Status | `textarea` | Y |  |  |
-| Breast Cancer Survivorship Follow-up | Surveillance & Late Effects | `lateEffects` | Treatment Late Effects / Toxicities | `textarea` | Y |  |  |
-| Breast Cancer Survivorship Follow-up | Survivorship Plan | `geneticTesting` | Genetic Testing Status | `textarea` | Y |  |  |
-| Breast Cancer Survivorship Follow-up | Survivorship Plan | `plan` | Assessment & Plan | `textarea` | Y |  |  |
-
-### Breast Cancer Survivorship — `oncology_breast_cancer_survivorship_cf`
-
-Screen: 1 page(s) · 3 section(s) · 14 field(s) · UI LIVE · DB UNBOUND
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
 
 | Page | Section | Field id | Label | Type | Req | Bind | Opts |
 |---|---|---|---|---|---|---|---|
-| Breast Cancer Survivorship | Cancer History and Treatment Summary | `bcs_stage` | Stage at Diagnosis (AJCC 8th edition) | `select` |  |  |  |
-| Breast Cancer Survivorship | Cancer History and Treatment Summary | `bcs_receptor_status` | Receptor Status | `select` |  |  |  |
-| Breast Cancer Survivorship | Cancer History and Treatment Summary | `bcs_surgery_type` | Surgery Performed | `select` |  |  |  |
-| Breast Cancer Survivorship | Cancer History and Treatment Summary | `bcs_treatment_completed` | Date of Primary Treatment Completion (or last infusion/radiation) | `date` |  |  |  |
-| Breast Cancer Survivorship | Endocrine Therapy (HR+ Disease) | `bcs_endocrine_agent` | Current Endocrine Therapy | `select` |  |  |  |
-| Breast Cancer Survivorship | Endocrine Therapy (HR+ Disease) | `bcs_ovarian_suppression` | Ovarian Suppression (premenopausal, high-risk) | `select` |  |  |  |
-| Breast Cancer Survivorship | Endocrine Therapy (HR+ Disease) | `bcs_endocrine_adherence` | Endocrine Therapy Adherence | `select` |  |  |  |
-| Breast Cancer Survivorship | Endocrine Therapy (HR+ Disease) | `bcs_cdk46` | CDK4/6 Inhibitor (abemaciclib — high-risk HR+ early stage) | `select` |  |  |  |
-| Breast Cancer Survivorship | Surveillance and Survivorship Care | `bcs_mammography` | Surveillance Mammography | `select` |  |  |  |
-| Breast Cancer Survivorship | Surveillance and Survivorship Care | `bcs_lymphedema` | Lymphedema Assessment | `select` |  |  |  |
-| Breast Cancer Survivorship | Surveillance and Survivorship Care | `bcs_bone_health` | Bone Health (AI-induced bone loss) | `select` |  |  |  |
-| Breast Cancer Survivorship | Surveillance and Survivorship Care | `bcs_fertility_counseling` | Fertility and Premature Menopause | `select` |  |  |  |
-| Breast Cancer Survivorship | Surveillance and Survivorship Care | `bcs_genetic_testing` | Genetic Testing (BRCA1/2, germline panel) | `select` |  |  |  |
-| Breast Cancer Survivorship | Surveillance and Survivorship Care | `bcs_notes` | Survivorship Notes and Late Effect Management | `textarea` |  |  |  |
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
 
-### Breast Cancer Systemic — `oncology_breast_cancer_systemic_cf`
+### Clinical Genetics Board — `clinical_genetics_board_cf`
 
-Screen: 1 page(s) · 2 section(s) · 5 field(s) · UI LIVE · DB UNBOUND
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
 
 | Page | Section | Field id | Label | Type | Req | Bind | Opts |
 |---|---|---|---|---|---|---|---|
-| Breast Cancer: HER2+, HR+/HER2-, TNBC Systemic Therapy and Biomarker-Driven Therapy | HER2+ Breast Cancer: Trastuzumab, Pertuzumab, T-DM1, T-DXd | `her2_early` | HER2+ Early Breast Cancer: Neoadjuvant, T-DM1, and Adjuvant Pertuzumab | `select` |  |  |  |
-| Breast Cancer: HER2+, HR+/HER2-, TNBC Systemic Therapy and Biomarker-Driven Therapy | HER2+ Breast Cancer: Trastuzumab, Pertuzumab, T-DM1, T-DXd | `her2_metastatic` | HER2+ Metastatic Breast Cancer: T-DXd DESTINY-Breast03/04 and Tucatinib HER2CLIMB — FIRST-LINE METASTATIC HER2+: PERTUZUMAB + TRASTUZUMAB + TAXANE (docetaxel or paclitaxel): CLEOPATRA trial (NEJM 2012; de Novo metastatic: perjeta-herceptin-taxane): OS 56.5 vs 40.8 months (pertuzumab vs placebo arm); FDA 2012; SECOND-LINE METASTATIC HER2+: T-DXd (TRASTUZUMAB DERUXTECAN; Enhertu; HER2-directed ADC with deruxtecan topoisomerase I inhibitor payload): DESTINY-Breast03 trial (NEJM 2022): T-DXd vs T-DM1: PFS 28.8 vs 6.8 months (HR 0.33; median PFS near 2 years: unprecedented); OS benefit; FDA 2022 second-line HER2+ mBC; DOSE: 5.4 mg/kg IV Q3W; TOXICITY: ILD/PNEUMONITIS (most serious; 12-14%; grade 3+ 3%; monitor chest CT; any grade: hold or permanently discontinue; symptomatic: corticosteroids; grading-based management: grade 2 = hold + start corticosteroids; grade 3+ = permanently discontinue); neutropenia (febrile; G-CSF); nausea (prophylaxis recommended); alopecia; T-DM1 (Kadcyla; prior standard 2nd-line; now 3rd-line after T-DXd): 3.6 mg/kg Q3W; EMILIA trial; TUCATINIB (TUKYSA; HER2-specific TKI): HER2CLIMB trial (NEJM 2020): tucatinib + trastuzumab + capecitabine vs trastuzumab + capecitabine: PFS 7.8 vs 5.6 months; CNS RR 47% (brain mets included in trial: unique); FDA 2020 for previously treated HER2+ mBC; 300 mg twice daily; hepatotoxicity (ALT/AST monitoring; hold for grade 3+ elevation); diarrhea; LAPATINIB (Tykerb; dual EGFR/HER2 TKI): EGF100151 (NEJM 2006: lapatinib + capecitabine vs capecitabine alone: PFS 6.2 vs 4.3 months); generally replaced by tucatinib; TRASTUZUMAB + CAPECITABINE or TRASTUZUMAB + VINORELBINE: later-line options; NERATINIB: extensively pretreated; combined with capecitabine; CNS activity; margetuximab (Margenza; Fc-engineered anti-HER2; FDA 2021 3+ lines); PYROTINIB (China; phase III data); HER2+ EARLY STAGE TREATMENT APPROACH: ALL early-stage HER2+ (T1b+ or node positive): dual HER2 blockade neoadjuvant; T-DM1 if residual disease; trastuzumab + pertuzumab completion if pCR; neratinib extended adjuvant for HR+ HER2+ | `text` |  |  |  |
-| Breast Cancer: HER2+, HR+/HER2-, TNBC Systemic Therapy and Biomarker-Driven Therapy | HR+ HER2- and Triple-Negative Breast Cancer Systemic Therapy | `hr_positive` | HR+ HER2- Early and Metastatic: CDK4/6 Inhibitors, Endocrine Therapy, and BRCA | `select` |  |  |  |
-| Breast Cancer: HER2+, HR+/HER2-, TNBC Systemic Therapy and Biomarker-Driven Therapy | HR+ HER2- and Triple-Negative Breast Cancer Systemic Therapy | `tnbc_tx` | Triple-Negative Breast Cancer: Pembrolizumab KEYNOTE-522, Sacituzumab, Olaparib — TRIPLE-NEGATIVE BREAST CANCER (TNBC; ER-/PR-/HER2-; 15-20% of all BC): more common in young; African American women; BRCA1 germline; poor prognosis; limited targeted options historically; EARLY STAGE TNBC: NEOADJUVANT: KEYNOTE-522 (Schmid NEJM 2020): pembrolizumab + chemotherapy (carboplatin + paclitaxel x4 cycles then AC or EC x4 cycles) vs chemotherapy alone for early TNBC: pCR 64.8% vs 51.2% (HR 0.63; p below 0.001); EFS benefit; FDA 2021 neoadjuvant + 9 cycles adjuvant (continue pembro if pCR; add capecitabine if residual disease); PEMBROLIZUMAB ADJUVANT (KEYNOTE-522): continue pembrolizumab to 9 cycles total; 3-year EFS benefit maintained; CAPECITABINE (CREATE-X trial: JNCI 2017: capecitabine x6-8 cycles adjuvant for residual disease TNBC post-neoadjuvant: 5-year DFS 74.1% vs 67.6%; FDA 2023 for residual disease after neoadjuvant + pembro); OLAPARIB (OlympiA; BRCA1/2 gBRCA high-risk; TNBC + other subtypes: 4-year iDFS 82.7% vs 75.4%; FDA 2022); METASTATIC TNBC: PEMBROLIZUMAB + CHEMOTHERAPY (KEYNOTE-355; Cortes NEJM 2022): pembro + nab-paclitaxel or gemcitabine/carboplatin in PD-L1 CPS (combined positive score) above 10: PFS 9.7 vs 5.6 months; OS 23.0 vs 16.1 months; FDA 2021; CPS TESTING required (22C3 assay; CPS = HER2-stained tumor + immune cells / total tumor cells x 100; CPS above 10 for pembro benefit; CPS vs TPS distinction in TNBC); SACITUZUMAB GOVITECAN (Trodelvy; Trop-2-directed ADC with SN-38; ASCENT trial NEJM 2021): sacituzumab vs chemotherapy in metastatic TNBC 2+ prior lines: PFS 5.6 vs 1.7 months; OS 12.1 vs 6.7 months; FDA 2021; DOSE: 10 mg/kg IV days 1+8 Q3W; TOXICITY: neutropenia (G-CSF prophylaxis; dose delays; dose reductions); diarrhea (UGT1A1*28 homozygous: Gilbert syndrome allele: reduced SN-38 metabolism: increased toxicity; UGT1A1 genotyping optional); nausea; alopecia; OLAPARIB (OlympiAD; Robson NEJM 2017): olaparib vs chemotherapy in gBRCA 1/2 mBC (prior platinums allowed): PFS 7.0 vs 4.2 months; HR+ HER2- + TNBC; FDA 2018; TALAZOPARIB (Talzenna; more potent PARP trapment): EMBRACA trial (FDA 2018 gBRCA mBC); ATEZOLIZUMAB + nab-paclitaxel (IMpassion130 FDA 2019 PD-L1 positive TNBC; WITHDRAWN 2021 after IMpassion131 negative for nab-taxane + confirmatory failure); PEMBROLIZUMAB CONTINUES as IO for PD-L1 CPS above 10; CAPIVASERTIB + FULVESTRANT (CAPItello-291: AKT inhibitor; not TNBC but HR+ AKT/PIK3CA/PTEN-altered); ELACESTRANT (HR+ ER+); SACITUZUMAB GOVITECAN in HR+ (TROPCS2 trial: TROPiCS-02 NEJM 2023: sacituzumab vs chemotherapy in HR+ HER2- 2-4 prior lines: OS 14.4 vs 11.2 months; FDA 2023 HR+ HER2-) | `text` |  |  |  |
-| Breast Cancer: HER2+, HR+/HER2-, TNBC Systemic Therapy and Biomarker-Driven Therapy | HR+ HER2- and Triple-Negative Breast Cancer Systemic Therapy | `breast_notes` | Breast Cancer Management Notes and Medical Oncology/Surgical Oncology/Radiation Oncology/Genetics/Palliative Care/Fertility Preservation/Imaging Coordination | `textarea` |  |  |  |
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
 
-### CLL — `oncology_cll_cf`
+### Clinical Nutrition Board — `clinical_nutrition_board_cf`
 
-Screen: 1 page(s) · 1 section(s) · 2 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| CLL — Chronic Lymphocytic Leukemia | Staging and Treatment | `cll_f1` | CLL Diagnosis: PERIPHERAL BLOOD: Monoclonal B Lymphocytes Over 5000/uL; CD5+ CD19+ CD23+ CD20 Dim; SMALL LYMPHOCYTIC LYMPHOMA SLL = Nodal Predominant Under 5000 PB; RAI STAGING: 0 Lymphocytosis Only; I + Nodes; II + Spleen-Liver; III + Anemia; IV + Thrombocytopenia; BINET: A Under 3 Nodal Areas; B 3+ Areas; C Anemia or Thrombocytopenia; FISH CYTOGENETICS: 13q Del (55%; Best Prognosis; Indolent); Trisomy 12 (25%; Intermediate); 11q Del (ATM; 18%; Intermediate-Unfavorable); 17p Del (TP53; 7%; Worst; BTK Required); IGHV MUTATION STATUS: Mutated (Better Prognosis; Memory B-Cell Origin); Unmutated (Worse; ZAP-70+ CD38+); RICHTER TRANSFORMATION (2-10%; DLBCL or Hodgkin; PET CT Biopsy Hot Spot; Poor Prognosis) | `text` |  |  |  |
-| CLL — Chronic Lymphocytic Leukemia | Staging and Treatment | `cll_f2` | CLL Treatment Indications and Regimens | `select` |  |  |  |
-
-### CRC Screening — `oncology_colorectal_cancer_screening_cf`
-
-Screen: 1 page(s) · 1 section(s) · 2 field(s) · UI LIVE · DB UNBOUND
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
 
 | Page | Section | Field id | Label | Type | Req | Bind | Opts |
 |---|---|---|---|---|---|---|---|
-| Colorectal Cancer Screening | Screening and Surveillance | `crc_f1` | CRC Screening (ACS/USPSTF): AVERAGE RISK: Start Age 45 (ACS); Age 45-49 Conditional on Individual Decision; End Age 75 (Risk-Benefit); COLONOSCOPY: Every 10 Years (Gold Standard; Therapeutic; Polypectomy); FIT (Fecal Immunochemical Test): Annual (High Sensitivity; No Prep; ACS Preferred Non-Invasive); STOOL DNA Cologuard: Every 1-3 Years (FIT + DNA Markers; Higher Sensitivity CRC; Lower Specificity = More False Positive; Reimbursed 3Y); FLEXIBLE SIGMOIDOSCOPY: Every 5 Years + Annual FIT; CT COLONOGRAPHY (Virtual Colonoscopy): Every 5 Years; Capsule Colonoscopy Every 5 Years; HIGH RISK START EARLIER: Family Hx CRC or Advanced Adenoma Under 60 = Start 10Y Before Youngest Relative or Age 40; IBD Start 8Y After Diagnosis | `text` |  |  |  |
-| Colorectal Cancer Screening | Screening and Surveillance | `crc_f2` | Hereditary CRC and Surveillance | `select` |  |  |  |
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
 
-### CRC Survivorship — `colorectal_cancer_followup_cf`
+### Colorectal Surgery Board — `colorectal_surgery_board_cf`
 
-Screen: 1 page(s) · 3 section(s) · 12 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Colorectal Cancer Survivorship | Patient & Disease | `patientId` | Patient | `typeahead` | Y |  |  |
-| Colorectal Cancer Survivorship | Patient & Disease | `visitDate` | Visit Date | `date` | Y |  |  |
-| Colorectal Cancer Survivorship | Patient & Disease | `provider` | Oncologist / Provider | `typeahead` | Y |  |  |
-| Colorectal Cancer Survivorship | Patient & Disease | `diagnosisDate` | Original Diagnosis Date | `date` |  |  |  |
-| Colorectal Cancer Survivorship | Patient & Disease | `crcLocation` | Tumor Location | `select` | Y |  |  |
-| Colorectal Cancer Survivorship | Patient & Disease | `stage` | Stage at Diagnosis | `select` | Y |  |  |
-| Colorectal Cancer Survivorship | Patient & Disease | `mmrStatus` | MMR / MSI Status | `select` | Y |  |  |
-| Colorectal Cancer Survivorship | Surveillance Results | `cea` | CEA (ng/mL) | `number` |  |  |  |
-| Colorectal Cancer Survivorship | Surveillance Results | `ceaTrend` | CEA Trend & CT Status | `textarea` | Y |  |  |
-| Colorectal Cancer Survivorship | Surveillance Results | `geneticStatus` | Genetic / Hereditary Status | `textarea` | Y |  |  |
-| Colorectal Cancer Survivorship | Assessment & Plan | `lateEffects` | Late Effects of Treatment | `textarea` | Y |  |  |
-| Colorectal Cancer Survivorship | Assessment & Plan | `plan` | Assessment & Plan | `textarea` | Y |  |  |
-
-### CRC Treatment — `oncology_colorectal_cancer_treatment_cf`
-
-Screen: 1 page(s) · 1 section(s) · 2 field(s) · UI LIVE · DB UNBOUND
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
 
 | Page | Section | Field id | Label | Type | Req | Bind | Opts |
 |---|---|---|---|---|---|---|---|
-| Colorectal Cancer — Staging and Systemic Therapy | Molecular Testing and Regimen Selection | `crc_f1` | CRC Treatment Staging: WORKUP: CT CAP; MRI Liver (Metastases); MRI Pelvis Rectal (T and N Staging; Mesorectal Fascia; CRM); PET Selective; CEA Baseline Surveillance; MOLECULAR TESTING REQUIRED ALL METASTATIC: KRAS Exon 2 3 4 NRAS (RAS MUTATION = NO ANTI-EGFR; Negative Predictive Only; EGFR Antibodies Only RAS Wild-Type); BRAF V600E (MSS 10 pct; Poor Prognosis; Encorafenib + Binimetinib + Cetuximab 3rd-Line BEACON); MMR/MSI TESTING ALL CRC UPFRONT (Universal Lynch Screen; dMMR/MSI-H = Pembrolizumab 1st-Line Metastatic KN-177; Durvalumab; LOCALIZED Stage II Recurrence Risk; CONSIDER MSI-H Stage II NO Adj Chemo 5FU Based Less Benefit Possibly Detrimental); HER2 (Amplification 3-5 pct; Trastuzumab + Lapatinib/Pertuzumab 3rd-Line MSS HER2+); STAGE I: Surgery Only T1-T2 N0 (Colectomy Segmental; Transanal Resection T1 Low-Risk; Close Margin Observation vs Re-Excise); STAGE II: Surgery; Adjuvant Chemo High-Risk (T4; Perforated; Less Than 12 Nodes; LVI PNI; High-Grade; Close Margins); CAPE or FOLFOX 6M if High-Risk pMMR; STAGE III: Surgery + FOLFOX x 12 Cycles 6M (MOSAIC; OS Benefit; CAPOX 8 Cycles Equivalent NI IDEA; N1 = CAPOX 3M Noninferior); RECTAL: Low Rectal T3+ or N+ = Neoadjuvant CRT or Short-Course RT + TNT Then Surgery + Adj Chemo | `text` |  |  |  |
-| Colorectal Cancer — Staging and Systemic Therapy | Molecular Testing and Regimen Selection | `crc_f2` | Metastatic CRC Regimens and Targeted Therapy | `select` |  |  |  |
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
 
-### Cervical Cancer — `oncology_cervical_cancer_cf`
+### Critical Care Board — `critical_care_board_cf`
 
-Screen: 1 page(s) · 3 section(s) · 5 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Cervical Cancer: FIGO 2018 Staging, HPV Pathogenesis, Concurrent Chemoradiation, and Pembrolizumab Immunotherapy | Cervical Cancer Diagnosis: FIGO 2018 Staging, Histology, HPV Genotype, and PD-L1 CPS Assessment | `cx_class` | Cervical Cancer Classification: Histology: Squamous Cell Carcinoma 70%; Adenocarcinoma 25%; Adenosquamous; Neuroendocrine Small Cell Rare Aggressive; Clear Cell; Minimal Deviation; FIGO 2018 Staging: I Limited to Cervix; IA Microscopic: IA1 Invasion Below 3mm; IA2 Invasion 3-5mm; IB Clinically Visible or Greater 5mm: IB1 Below 2cm; IB2 2-4cm; IB3 At or Above 4cm; II Extension Beyond Cervix: IIA No Parametrial Invasion; IIA1 Below 4cm; IIA2 At or Above 4cm; IIB Parametrial Invasion; III Lower Third Vagina Pelvic Wall Hydronephrosis Pelvic Nodes: IIIA Lower Third Vagina; IIIB Pelvic Wall or Hydronephrosis; IIIC Pelvic or Para-Aortic Nodes: IIIC1 Pelvic; IIIC2 Para-Aortic; IV Beyond True Pelvis: IVA Bladder Rectum; IVB Distant Metastasis; HPV: HPV 16 High Risk Most Cervical Squamous; HPV 18 Most Adenocarcinoma; p16INK4a Surrogate HPV Infection Diffuse Staining Significant; HPV Vaccine Gardasil 9 Prevention 9 Types; Molecular: PD-L1 CPS Score KEYNOTE-826 All-Comers; CPS Above 1 Most Benefit Pembrolizumab; BRCA1 BRCA2 Germline Testing; MSI-H dMMR Testing; TMB; Tisotumab Vedotin ADC INNOVATE HER2; Surgical Staging FIGO 2018 Allows Imaging Nodal Assessment; MRI Staging; PET-CT Nodes | `select` |  |  |  |
-| Cervical Cancer: FIGO 2018 Staging, HPV Pathogenesis, Concurrent Chemoradiation, and Pembrolizumab Immunotherapy | Cervical Cancer Diagnosis: FIGO 2018 Staging, Histology, HPV Genotype, and PD-L1 CPS Assessment | `cx_workup` | Cervical Cancer Workup and Multidisciplinary Team Assessment | `text` |  |  |  |
-| Cervical Cancer: FIGO 2018 Staging, HPV Pathogenesis, Concurrent Chemoradiation, and Pembrolizumab Immunotherapy | Cervical Cancer Treatment: Surgery, Chemoradiation, Brachytherapy, Bevacizumab, Pembrolizumab | `cx_treatment` | Cervical Cancer Treatment: Stage IA1 Low-Risk: LEEP Cone Extrafascial Hysterectomy Fertility Sparing Cone; Stage IA2: Modified Radical Hysterectomy or Radical Trachelectomy Fertility Sparing; Pelvic Sentinel or Full Node Dissection; Stage IB1-IIA1: Radical Hysterectomy Type III Piver Querleu-Morrow C1; Pelvic Lymph Node Dissection; OR Concurrent Chemoradiation Equivalent; Adjuvant Radiation If High-Risk Features: Positive Margins; Node Positive; Parametrial Involvement; Peters Criteria Sedlis Criteria; Stage IB2-IVA Definitive Chemoradiation: External Beam Radiation Therapy EBRT 45-50.4 Gy Pelvis IMRT Technique; Para-Aortic Extended Field If Node Positive; Concurrent Cisplatin 40mg/m2 Weekly Radiosensitizer; Then Brachytherapy Tandem Ring or Ovoid Intracavitary 28-35 Gy EQD2; High Dose Rate HDR Brachytherapy; Total EQD2 Above 85 Gy HR-CTV Target Volume; MRI-Guided Brachytherapy IGBT EMBRACE Protocol; Stage IVB Metastatic and Recurrent: Pembrolizumab 200mg Q3W Plus Chemotherapy Paclitaxel 175mg/m2 Cisplatin 50 or Carboplatin AUC5 Plus or Minus Bevacizumab KEYNOTE-826: CPS 1 or More 12M PFS 10.4 vs 8.2M; OS 24.4 vs 16.5M; Bevacizumab 15mg/kg Q3W; GOG240: Added to Paclitaxel-Cisplatin OS 17 vs 13.3M; SE Fistula; Nivolumab CheckMate 358 MSI; Tisotumab Vedotin Tivdak ADC Tissue Factor Second-Line INNOVATE; Sacituzumab Govitecan TROP-2 Third-Line Emerging; Cemiplimab CALLA; Atezolizumab BEATcc Trial; Pelvic Exenteration Selected Recurrent Central Pelvic Disease No Nodes | `select` |  |  |  |
-| Cervical Cancer: FIGO 2018 Staging, HPV Pathogenesis, Concurrent Chemoradiation, and Pembrolizumab Immunotherapy | Cervical Cancer Treatment: Surgery, Chemoradiation, Brachytherapy, Bevacizumab, Pembrolizumab | `cx_notes_detail` | Cervical Cancer Management Plan and Notes: Stage FIGO 2018, HPV Genotype p16, Histology Squamous Adenocarcinoma, PD-L1 CPS Score, MSI Status, Fertility Status and Sparing Options, Surgery vs Chemoradiation Decision, Radical Hysterectomy Type, Chemoradiation Plan EBRT Cisplatin Brachytherapy, Bevacizumab GOG240 Plan, Pembrolizumab KEYNOTE-826 Plan, Tisotumab Vedotin Second-Line, Coordination Notes | `textarea` |  |  |  |
-| Cervical Cancer: FIGO 2018 Staging, HPV Pathogenesis, Concurrent Chemoradiation, and Pembrolizumab Immunotherapy | Cervical Cancer Management Notes | `cx_mgmt_notes` | Cervical Cancer Management Notes and Gynecologic Oncology Surgery Radical Hysterectomy/Radiation Oncology EBRT Brachytherapy IGBT/Medical Oncology Pembrolizumab Bevacizumab/Pathology Histology HPV p16 PD-L1/Fertility Preservation Reproductive Endocrinology/Palliative Care Symptom Management/Physical Therapy Pelvic Floor Post-Surgical/Psychology Sexual Function Adjustment/Social Work/Nutrition/Coordination Notes | `textarea` |  |  |  |
-
-### Cervical Cancer — `oncology_cervical_cancer_screening_cf`
-
-Screen: 1 page(s) · 1 section(s) · 2 field(s) · UI LIVE · DB UNBOUND
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
 
 | Page | Section | Field id | Label | Type | Req | Bind | Opts |
 |---|---|---|---|---|---|---|---|
-| Cervical Cancer Screening and Treatment | Screening and Management | `cerv_f1` | Cervical Cancer Screening (ACS 2020): START AGE 25 (Primary HPV Testing Preferred); Age 21-24: Pap Only Q3Y; Age 25-65: Primary HPV Q5Y (Preferred) or Cotesting Pap+HPV Q5Y or Pap Alone Q3Y; STOP 65+ Prior Adequate Screening; TOTAL HYSTERECTOMY No Routine Screening; HPV POSITIVE RESULTS: HPV 16/18 = Direct Colposcopy; HPV 31/33/45/52/58 = Co-test; HPV Other = 1Y Repeat; ASC-US: Reflex HPV; LSIL Under 25: Routine Screening; HSIL: Colposcopy; HPV VACCINE: Gardasil-9 9-Valent Ages 9-26 (Recommended 11-12); Through Age 45 Shared Decision; 2-Dose Under 15; 3-Dose 15 and Over; Prevents 90% Cervical Cancers | `text` |  |  |  |
-| Cervical Cancer Screening and Treatment | Screening and Management | `cerv_f2` | CIN Management and Treatment | `select` |  |  |  |
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
 
-### Cervical Cancer (Advanced) — `oncology_cervical_cancer_depth_cf`
+### Dermatology Board — `dermatology_board_cf`
 
-Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Cervical Cancer — FIGO Staging, ChemoRT, Pembrolizumab, Bevacizumab | FIGO Staging and Initial Treatment | `figo` | FIGO 2018 Staging and Treatment by Stage (FIGO 2018 CERVICAL CANCER STAGING: STAGE I: confined to cervix; IA1: stromal invasion <3 mm; IA2: 3-5 mm; IB1: >=5 mm AND <2 cm; IB2: >=2 cm AND <4 cm; IB3: >=4 cm; STAGE II: beyond cervix; IIA: upper 2/3 vagina; IIA1: <4 cm; IIA2: >=4 cm; IIB: parametrial involvement; STAGE III: lower 1/3 vagina, pelvic wall, hydronephrosis, or LYMPH NODE METS (NEW 2018); IIIC1: pelvic LN mets; IIIC2: para-aortic LN mets; STAGE IV: bladder/rectum (IVA) or distant (IVB); STAGING WORKUP: MRI PELVIS: tumor size, parametrial invasion, LN; PET-CT: LN assessment + distant mets; STANDARD OF CARE: IA1 NO LVSI: cone biopsy (fertility-sparing) or LEEP; simple hysterectomy; IA1 WITH LVSI: radical hysterectomy type B + PLND; IA2: radical hysterectomy type C1 + PLND; TRACHELECTOMY (radical): fertility-preserving for IB1 <2 cm; IB1-IB2 (LOW RISK): radical hysterectomy type C2 + bilateral PLND; ADJUVANT ChemoRT: Peters criteria: positive nodes, positive margins, or parametrial involvement; SEDLIS criteria (2 of 3: LVSI + deep stromal invasion + large tumor): pelvic RT; IB3/IIA2 and above: CONCURRENT CHEMORADIATION (platinum-based) as primary treatment; NOT surgery first; RADIATION: EBRT + INTRACAVITARY BRACHYTHERAPY (ICB); total dose 80-85 Gy (EQD2) to high-risk CTV; CISPLATIN 40 mg/m2 WEEKLY during EBRT (6 weeks); ADJUVANT CISPLATIN: after RT; BRACHYTHERAPY: essential for cure; without ICB outcomes significantly worse | `text` |  |  |  |
-| Cervical Cancer — FIGO Staging, ChemoRT, Pembrolizumab, Bevacizumab | FIGO Staging and Initial Treatment | `advanced_cx` | Recurrent/Metastatic Cervical Cancer Treatment | `select` |  |  |  |
-| Cervical Cancer — FIGO Staging, ChemoRT, Pembrolizumab, Bevacizumab | HPV Vaccination and Screening | `hpv_vax` | HPV Vaccination Schedule and Cervical Cancer Screening (HPV VACCINATION: GARDASIL-9 (9-valent): HPV 6, 11, 16, 18, 31, 33, 45, 52, 58; ROUTINE IMMUNIZATION: age 11-12 (start at 9); 2-DOSE SCHEDULE: ages 9-14: 0 and 6-12 months; 3-DOSE SCHEDULE: ages 15-26 OR immunocompromised: 0, 1-2, 6 months; CATCH-UP: through age 26 (no previous or incomplete); SHARED DECISION-MAKING: ages 27-45 (limited benefit; likely prior exposure; assess risk); MALES: recommended ages 11-12 through 26; FDA through age 45; IMMUNOCOMPROMISED (HIV, transplant): 3-dose schedule; PREGNANCY: defer vaccination until after delivery; CERVICAL CANCER SCREENING (USPSTF 2018): AGE <21: no screening; AGE 21-29: PAP SMEAR ALONE Q3 years; AGE 30-65: co-test (PAP + HPV) Q5 years OR PAP alone Q3 years OR PRIMARY HPV Q5 years; AGE >65: STOP if adequate prior negative screening (3 negative cytology or 2 negative co-tests in last 10 years); CO-TEST RESULT MANAGEMENT: HPV negative + PAP negative: routine Q5 years; HPV positive + PAP negative: HPV16/18 genotype (colposcopy) vs. other hrHPV (repeat co-test 1 year); PAP abnormal: follow ASCCP guidelines; ASCCP 2019 RISK-BASED MANAGEMENT: immediate colposcopy, 1-year surveillance, 3-year surveillance; based on current result + history; ASC-US + HPV negative: routine screening; ASC-US + HPV positive or LSIL: colposcopy; HSIL: colposcopy; AGUS: colposcopy + endocervical sampling; COLPOSCOPY: acetowhite epithelium; vascular patterns; biopsy; LEEP/CKC: for CIN2/3 confirmed biopsy; THERMAL ABLATION: CIN1-2, adequate colposcopy, no glandular lesion | `text` |  |  |  |
-| Cervical Cancer — FIGO Staging, ChemoRT, Pembrolizumab, Bevacizumab | HPV Vaccination and Screening | `leep_follow` | LEEP Post-Procedure Management and Special Populations | `select` |  |  |  |
-
-### Chemo Treatment Visit — `oncology_chemo_cf`
-
-Screen: 1 page(s) · 3 section(s) · 12 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS`
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
 
 | Page | Section | Field id | Label | Type | Req | Bind | Opts |
 |---|---|---|---|---|---|---|---|
-| Chemotherapy Treatment Visit | Patient & Regimen | `patientId` | Patient | `typeahead` | Y |  |  |
-| Chemotherapy Treatment Visit | Patient & Regimen | `visitDate` | Treatment Date | `date` | Y |  |  |
-| Chemotherapy Treatment Visit | Patient & Regimen | `provider` | Oncologist | `typeahead` | Y |  |  |
-| Chemotherapy Treatment Visit | Patient & Regimen | `cancerDx` | Cancer Diagnosis | `text` | Y |  |  |
-| Chemotherapy Treatment Visit | Patient & Regimen | `regimen` | Chemotherapy Regimen | `text` | Y |  |  |
-| Chemotherapy Treatment Visit | Patient & Regimen | `cycleDay` | Cycle / Day | `text` | Y |  |  |
-| Chemotherapy Treatment Visit | Pre-Treatment Assessment & Toxicity | `ps` | Performance Status (ECOG) | `select` | Y |  |  |
-| Chemotherapy Treatment Visit | Pre-Treatment Assessment & Toxicity | `toxicities` | Toxicities Since Last Visit (CTCAE) | `textarea` | Y |  |  |
-| Chemotherapy Treatment Visit | Pre-Treatment Assessment & Toxicity | `labReview` | Lab / Imaging Review | `textarea` | Y |  |  |
-| Chemotherapy Treatment Visit | Treatment Plan & Orders | `treatmentDecision` | Treatment Decision | `select` | Y |  |  |
-| Chemotherapy Treatment Visit | Treatment Plan & Orders | `orders` | Treatment Orders / Pre-meds | `textarea` | Y |  |  |
-| Chemotherapy Treatment Visit | Treatment Plan & Orders | `nextVisit` | Next Treatment / Follow-up Date | `date` |  |  |  |
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
 
-### Cholangiocarcinoma — `oncology_cholangiocarcinoma_cf`
+### Documents Board — `documents_board_cf`
 
-Screen: 1 page(s) · 1 section(s) · 2 field(s) · UI LIVE · DB UNBOUND
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
 
 | Page | Section | Field id | Label | Type | Req | Bind | Opts |
 |---|---|---|---|---|---|---|---|
-| Cholangiocarcinoma and Biliary Tract Cancer | Diagnosis, Staging, and Treatment | `cca_f1` | Cholangiocarcinoma (CCA) Evaluation: CLASSIFICATION: INTRAHEPATIC (iCCA; Within Liver Parenchyma; Largest Subtype Growing; Hepatic Mass; CA 19-9 CEA AFP Low Spec; MRI MRCP); PERIHILAR KLATSKIN TUMOR (70 pct All CCA; Confluence Hepatic Ducts; BISMUTH-CORLETTE Classification I-IV; Biliary Obstruction; Jaundice; Pruritus); DISTAL EXTRAHEPATIC (Ampulla; Common Bile Duct; Jaundice Often Earlier; Better Prognosis); GALLBLADDER CANCER (Usually Incidental Post-Cholecystectomy; Often Advanced At Diagnosis; Aggressive); RISK FACTORS: PRIMARY SCLEROSING CHOLANGITIS PSC (5-10 Lifetime Risk; Annual MRI MRCP Surveillance; CA 19-9 Double); Hepatolithiasis; Choledochal Cyst; Clonorchis Sinensis (Southeast Asia; Liver Fluke); Chronic HBV HCV (iCCA); Cirrhosis; Obesity DM; DIAGNOSIS: MRI With Contrast + MRCP (Best Biliary Anatomy and Vascular); CT CAP; PET Selective (Peritoneal Mets); ERCP (Brush Cytology; Stent Relief; Sensitivity 30-40 pct Cytology; FISH Fluorescence In Situ Hybridization Better 50-60 pct; IDUS Intraductal US); EUS (Distal Extrahepatic; FNA Tissue; Porta Hepatis Nodes); TUMOR MARKERS: CA 19-9 (Elevated 80 pct CCA; Lewis Antigen Negative False Negative 5-10 pct; Cholangitis Raises Falsely; Combined CEA Better Spec); IHC BIOMARKERS: IDH1 15-20 pct iCCA; FGFR2 Fusions 10-15 pct iCCA (Most Common Targetable; FISH or NGS); KRAS; BRAF; HER2; MMR/MSI; TMB; NTRK; ALK | `text` |  |  |  |
-| Cholangiocarcinoma and Biliary Tract Cancer | Diagnosis, Staging, and Treatment | `cca_f2` | Surgical Resection and Systemic Therapy | `select` |  |  |  |
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
 
-### Colorectal Cancer — `colorectal_cancer_management_cf`
+### ENT Board — `ent_board_cf`
 
-Screen: 1 page(s) · 2 section(s) · 9 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Colorectal Cancer Visit | Staging and Molecular | `location` | Primary Location | `select` |  |  |  |
-| Colorectal Cancer Visit | Staging and Molecular | `stage` | AJCC Stage | `select` |  |  |  |
-| Colorectal Cancer Visit | Staging and Molecular | `kras_nras` | RAS Status (KRAS/NRAS) | `select` |  |  |  |
-| Colorectal Cancer Visit | Staging and Molecular | `braf_v600e` | BRAF V600E | `select` |  |  |  |
-| Colorectal Cancer Visit | Staging and Molecular | `msi_status` | MSI/MMR Status | `select` |  |  |  |
-| Colorectal Cancer Visit | Staging and Molecular | `cea` | CEA (ng/mL) | `number` |  |  |  |
-| Colorectal Cancer Visit | Treatment | `regimen` | Current Regimen | `select` |  |  |  |
-| Colorectal Cancer Visit | Treatment | `cycle` | Cycle Number | `number` |  |  |  |
-| Colorectal Cancer Visit | Treatment | `notes` | Assessment and Plan | `textarea` |  |  |  |
-
-### Colorectal Cancer — `oncology_colorectal_cancer_cf`
-
-Screen: 1 page(s) · 3 section(s) · 5 field(s) · UI LIVE · DB UNBOUND
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
 
 | Page | Section | Field id | Label | Type | Req | Bind | Opts |
 |---|---|---|---|---|---|---|---|
-| Colorectal Cancer: Biomarker Testing KRAS NRAS BRAF MSI-H, Adjuvant, and Metastatic Chemotherapy-Biologic Therapy | CRC Diagnosis: Staging, Molecular Biomarkers, and Lynch Syndrome Evaluation | `crc_class` | Colorectal Cancer Classification and Staging: Location: Right Colon Cecum Ascending Transverse; Left Colon Descending Sigmoid; Rectum Within 12cm Dentate Line; Staging AJCC 8th Edition: T1 Submucosa; T2 Muscularis; T3 Pericolic; T4a Peritoneum; T4b Adjacent Organs; N0 No Nodes; N1 1-3 Nodes; N2 4 or More Nodes; M1a Single Organ; M1b Multiple Organs; M1c Peritoneum; Stage I T1-2 N0; II T3-4 N0; III Any T N1-2; IV Distant; Molecular Biomarkers All Metastatic CRC: KRAS Exon 2-4 NRAS Exon 2-4 RAS Wild-Type Required Anti-EGFR Cetuximab Panitumumab; RAS Mutant Cannot Use Anti-EGFR; BRAF V600E Mutation 10% CRC; Markers Worse Prognosis; BEACON Encorafenib Plus Cetuximab; MSI-H dMMR High Microsatellite Instability: Pembrolizumab First-Line; 5% Metastatic CRC; Lynch Syndrome 3% of All CRC MLH1 MSH2 MSH6 PMS2; HER2 Amplification 3-5% CRC; Trastuzumab Pertuzumab MOUNTAINEER; PIK3CA Mutation; NTRK Fusion Rare Larotrectinib; TMB High Pembrolizumab; Consensus Molecular Subtypes CMS 1-4; Right Colon BRAF MSI-H More Common; Left RAS KRAS More Common; Peritoneal Staging M1c Worse; Liver Metastasis Most Common; Resectability Assessment; Tumor Sidedness Left Colon Better Anti-EGFR; Right Colon Worse Anti-EGFR Even RAS WT; Adjuvant Stage III: FOLFOX XELOX 6 Months; Stage II High-Risk: T4 Perforated Obstruction Poor Differentiation Fewer 12 Nodes pT3 MMR Proficient; MSI-H Stage II No Benefit Adjuvant Fluoropyrimidine | `select` |  |  |  |
-| Colorectal Cancer: Biomarker Testing KRAS NRAS BRAF MSI-H, Adjuvant, and Metastatic Chemotherapy-Biologic Therapy | CRC Diagnosis: Staging, Molecular Biomarkers, and Lynch Syndrome Evaluation | `crc_workup` | CRC Staging Workup and Multidisciplinary Team Assessment | `text` |  |  |  |
-| Colorectal Cancer: Biomarker Testing KRAS NRAS BRAF MSI-H, Adjuvant, and Metastatic Chemotherapy-Biologic Therapy | CRC Treatment: Adjuvant FOLFOX, Metastatic Bevacizumab EGFR, BRAF BEACON, and MSI-H Pembrolizumab | `crc_treatment` | CRC Treatment: Curative Resection and Adjuvant: Resect Primary Tumor; Adjuvant Stage III All and High-Risk Stage II: FOLFOX Oxaliplatin 85mg/m2 Plus Leucovorin Plus 5-FU Q2W x12 Cycles 6 Months; XELOX Capecitabine Plus Oxaliplatin Q3W 8 Cycles; MOSAIC Trial; 3 vs 6 Months IDEA Collaboration; T4 or N2 Consider 6 Months; Rectal Cancer Neoadjuvant: Chemoradiation 25 Gy x5 Short Course TNT Total Neoadjuvant RAPIDO or Long Course 50Gy Concurrent Cape; Then Surgery TME Total Mesorectal Excision; PROSPECT Trial T2-T3 Low Risk FOLFOX Alone No Radiation; FOLFOX Then CRT High Risk; Proctectomy TME; Watch and Wait Selective Complete Clinical Response; Metastatic CRC First-Line: RAS WT Left Colon: FOLFOX or FOLFIRI Plus Cetuximab 400mg/m2 Load 250mg/m2 Weekly or Panitumumab 6mg/kg Q2W; CRYSTAL PRIME FIRE-3 PEAK; OS Benefit Anti-EGFR Left Colon RAS WT; RAS Mutant or Right Colon: FOLFOX or FOLFIRI Plus Bevacizumab 5mg/kg Q2W; IFL NO18147; FOLFOX or FOLFIRI Equivalent Backbone; MSI-H dMMR: Pembrolizumab 200mg Q3W KEYNOTE-177; Superior FOLFOX4 Bevacizumab PFS 16.5 vs 8.2M; Second-Line Choice After Anti-VEGF: FOLFIRI After FOLFOX or Vice Versa; Add Ramucirumab VEGFR2 Cetuximab RAS-WT if Not Given; BRAF V600E Second-Line: Encorafenib 300mg QD Plus Cetuximab BEACON Trial; OS 9.0 vs 5.4M vs 5.3M; Plus Binimetinib Triple No Added Benefit; Second-Line Options: Irinotecan; Lonsurf Trifluridine Tipiracil; Regorafenib Stivarga 160mg QD x21D Q28; Fruquintinib Fruzaqla VEGF-R1/2/3 Q4W; HER2 Amplified RAS-WT: Trastuzumab Plus Pertuzumab MOUNTAINEER; ADC T-DXd Emerging Data HER2+; KRAS G12C: Sotorasib Adagrasib Emerging Data | `select` |  |  |  |
-| Colorectal Cancer: Biomarker Testing KRAS NRAS BRAF MSI-H, Adjuvant, and Metastatic Chemotherapy-Biologic Therapy | CRC Treatment: Adjuvant FOLFOX, Metastatic Bevacizumab EGFR, BRAF BEACON, and MSI-H Pembrolizumab | `crc_notes_detail` | CRC Management Plan and Notes: Stage TNM, Location Right Left Rectum, RAS KRAS NRAS Status WT or Mutant, BRAF V600E Status, MSI-H dMMR Status, HER2 NTRK Status, Lynch Syndrome Testing, Adjuvant FOLFOX XELOX Cycles, Rectal Neoadjuvant Status TNT CRT, Metastatic Regimen and Line, Cetuximab vs Bevacizumab Choice, BEACON Encorafenib Plan, Pembrolizumab MSI-H, Hepatic Resection Assessment, Coordination Notes | `textarea` |  |  |  |
-| Colorectal Cancer: Biomarker Testing KRAS NRAS BRAF MSI-H, Adjuvant, and Metastatic Chemotherapy-Biologic Therapy | CRC Management Notes | `crc_mgmt_notes` | CRC Management Notes and Colorectal Surgery Resection HIPEC CRS/Medical Oncology Systemic/Radiation Oncology Rectal TNT/Hepatobiliary Surgery Liver Resection/Pathology Molecular KRAS NRAS BRAF MSI/Genetics Lynch Syndrome Germline/Interventional Radiology Y90 SIRT RFA/Gastroenterology Surveillance Colonoscopy/Pharmacy Cetuximab Bevacizumab Encorafenib/Nutrition Prehabilitation/Palliative Care/Coordination Notes | `textarea` |  |  |  |
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
 
-### Colorectal Cancer Survivorship — `oncology_colorectal_cancer_survivorship_cf`
+### Emergency Medicine Board — `emergency_medicine_board_cf`
 
-Screen: 1 page(s) · 3 section(s) · 13 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Colorectal Cancer (CRC) Survivorship | Cancer History and Molecular Profile | `crc_stage` | Stage at Diagnosis (AJCC 8th) | `select` |  |  |  |
-| Colorectal Cancer (CRC) Survivorship | Cancer History and Molecular Profile | `crc_molecular` | Molecular Profile (Tumor Biomarkers) | `select` |  |  |  |
-| Colorectal Cancer (CRC) Survivorship | Cancer History and Molecular Profile | `crc_primary_surgery` | Primary Surgical Procedure | `select` |  |  |  |
-| Colorectal Cancer (CRC) Survivorship | Cancer History and Molecular Profile | `crc_adjuvant_chemo` | Adjuvant Chemotherapy Received | `select` |  |  |  |
-| Colorectal Cancer (CRC) Survivorship | CRC Surveillance Schedule | `crc_cea` | CEA (Carcinoembryonic Antigen, ng/mL) and Date — every 3-6 months for 5 years post-resection; baseline CEA pre-operatively; rising CEA triggers imaging; not useful if pre-operative CEA never elevated | `text` |  |  |  |
-| Colorectal Cancer (CRC) Survivorship | CRC Surveillance Schedule | `crc_colonoscopy` | Colonoscopy Surveillance | `select` |  |  |  |
-| Colorectal Cancer (CRC) Survivorship | CRC Surveillance Schedule | `crc_ct_scan` | CT Chest/Abdomen/Pelvis Surveillance | `select` |  |  |  |
-| Colorectal Cancer (CRC) Survivorship | CRC Surveillance Schedule | `crc_lynch_screening` | Lynch Syndrome Evaluation | `select` |  |  |  |
-| Colorectal Cancer (CRC) Survivorship | Long-Term and Late Effects Management | `crc_neuropathy` | Oxaliplatin-Induced Peripheral Neuropathy | `select` |  |  |  |
-| Colorectal Cancer (CRC) Survivorship | Long-Term and Late Effects Management | `crc_lars` | Low Anterior Resection Syndrome (LARS) — after LAR | `select` |  |  |  |
-| Colorectal Cancer (CRC) Survivorship | Long-Term and Late Effects Management | `crc_stoma_care` | Ostomy Management (if permanent colostomy) | `select` |  |  |  |
-| Colorectal Cancer (CRC) Survivorship | Long-Term and Late Effects Management | `crc_psychosocial` | Psychosocial and Survivorship Needs | `select` |  |  |  |
-| Colorectal Cancer (CRC) Survivorship | Long-Term and Late Effects Management | `crc_notes` | CRC Survivorship Notes and Oncology Coordination | `textarea` |  |  |  |
-
-### Endometrial Cancer — `oncology_endometrial_cancer_cf`
-
-Screen: 1 page(s) · 3 section(s) · 5 field(s) · UI LIVE · DB UNBOUND
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
 
 | Page | Section | Field id | Label | Type | Req | Bind | Opts |
 |---|---|---|---|---|---|---|---|
-| Endometrial Cancer: FIGO Staging, Molecular Classification, and Systemic Therapy | Endometrial Cancer Diagnosis: FIGO 2023 Staging and TCGA Molecular Classification | `ec_class` | Endometrial Cancer FIGO 2023 Staging: IA Without Myometrial Invasion or Below 50% Low Grade; IAi Without Invasion; IAii Below 50% Grade 1 2 Endometrioid No LVSI; IAiii Non-Aggressive Without Myometrial Invasion; IB Above 50% Myometrial; IC Serous Clear Cell or Undifferentiated Any Invasion or POLE; IIA Extension Stroma Cervix Without Parametrial; IIB Stroma Cervix Extension Plus LVSI or High Grade; IIC Parametrial Adnexal Extension; IIIA Uterine Serosa Adnexa; IIIB Vaginal Parametrial; IIIC1 Pelvic Nodes; IIIC2 Para-Aortic Nodes; IVA Bladder Bowel Mucosa; IVB Distant Peritoneal; TCGA 2013 Molecular Classification: POLE Ultramutated EDM1 Like Best Prognosis; MSI-H MMRd Hypermutated Intermediate-Good Lynch Associated; CN-Low MSS Low Copy Number Good; CN-High SCNA Like Worst HER2 Amplified; MMR Testing All Endometrial Cancer IHC MLH1 MSH2 MSH6 PMS2 or PCR Microsatellite; MLH1 Methylation Promoter Somatic; Lynch Syndrome 5% All EC Below 50 Younger; POLE Mutation Proofreading Exonuclease Domain; ProMisE NSMP TCGA Practical | `select` |  |  |  |
-| Endometrial Cancer: FIGO Staging, Molecular Classification, and Systemic Therapy | Endometrial Cancer Diagnosis: FIGO 2023 Staging and TCGA Molecular Classification | `ec_features` | Endometrial Cancer Surgical Management and Adjuvant Therapy: Standard Hysterectomy BSO PLND: Minimally Invasive Laparoscopic Robotic LAP2 Trial Superior Open; Stage IA G1-G2 Endometrioid Observation Low Risk; Vaginal Brachytherapy Stage I-II Lymphovascular Space Invasion LVSI; External Beam Radiation Therapy EBRT Stage III; Chemotherapy Carboplatin AUC5 + Paclitaxel 175mg Q3W x6; GOG-258 CCRT vs CT Stage III-IVA; GOG-249 Carboplatin-Paclitaxel vs Pelvic RT Stage I-II High-Risk VBT+CT Superior; Sentinel Lymph Node SLNB Indocyanine Green ICG; Lymph Node Assessment Required Staging; Fertility-Sparing: Progestin Therapy Medroxyprogesterone Levonorgestrel IUD Grade 1 Endometrioid Stage IA; Regular Surveillance D+C; After Childbearing Hysterectomy; Recurrence: Vaginal Recurrence Radiation Curative Potential; Distant Recurrence Systemic Therapy; Hormonal ER PR Positive Letrozole Megestrol; HER2 Amplified Serous Trastuzumab Pertuzumab -- SURGICAL MANAGEMENT AND ADJUVANT: MINIMALLY INVASIVE SURGERY [STANDARD CARE; LAPAROSCOPIC ROBOTIC; LAP2 TRIAL GOG 2009: LAP-ASSISTED vs LAPAROTOMY; EQUIVALENT RECURRENCE OUTCOMES; SHORTER HOSPITALIZATION LESS COMPLICATIONS; PREFERRED]: PROCEDURE [TOTAL HYSTERECTOMY BSO; BILATERAL PELVIC PARA-AORTIC LYMPHADENECTOMY; OMENTUM SURVEY STAGE II+]; SENTINEL LYMPH NODE [ICG CERVICAL INJECTION; NEAR-INFRARED IMAGING; REPLACES FULL LYMPHADENECTOMY STAGE I; SENSITIVITY 97% BILATERAL]; PERITONEAL CYTOLOGY [DOCUMENT; FIGO 2023 NO LONGER UPSTAGES]; ADJUVANT THERAPY SELECTION [RISK STRATIFICATION]: LOW RISK [STAGE IAi-IAii GRADE 1-2; OBSERVATION OR VBT]; INTERMEDIATE RISK [IB GRADE 1-2; VBT OR OBSERVATION]; HIGH-INTERMEDIATE [IB GRADE 3 OR LVSI OR STAGE IIA; VBT PREFERRED; CONSIDERATION EBRT]; HIGH RISK [STAGE III; STAGE I-II AGGRESSIVE HISTOLOGY; CHEMORADIATION OR CARBOPLATIN-PACLITAXEL]; CHEMOTHERAPY [CARBOPLATIN AUC5-6 + PACLITAXEL 175 mg/m2 IV Q3W x6; MOST EFFECTIVE REGIMEN EC; GOG-122 SUPERIOR WHOLE ABDOMINOPELVIC RT STAGE III-IVA]; RADIATION [VAGINAL BRACHYTHERAPY VBT: REDUCES LOCAL VAGINAL RECURRENCE; LESS BOWEL TOXICITY THAN EBRT; PORTEC-1 PORTEC-2; EXTERNAL BEAM RT EBRT PELVIC 45 Gy]; GOG-258 [STAGE III-IVA: CONCURRENT CISPLATIN CHEMORADIATION vs CARBOPLATIN-PACLITAXEL; NO DIFFERENCE RECURRENCE-FREE SURVIVAL; CT PREFERRED LESS TOXICITY]; FERTILITY PRESERVATION [GRADE 1 ENDOMETRIOID STAGE IA; PROGESTIN THERAPY: MEDROXYPROGESTERONE 250 mg/DAY; LEVONORGESTREL IUD; SERIAL BIOPSY Q3-6M; RESPONSE RATE 70-80%; COMPLETE RESPONSE; RECURRENCE 30-50%; HYSTERECTOMY AFTER CHILDBEARING; REFER REPRODUCTIVE ENDOCRINOLOGY] | `text` |  |  |  |
-| Endometrial Cancer: FIGO Staging, Molecular Classification, and Systemic Therapy | Endometrial Cancer Systemic Therapy: Immunotherapy by MMR Status and HER2 | `ec_treatment` | Endometrial Cancer Advanced Systemic Therapy: First-Line Metastatic or Recurrent: ALL Regardless MMR: Carboplatin-Paclitaxel Backbone; Add Pembrolizumab if any MMRd or PD-L1+ NRG GY018 Trial; Dostarlimab+Carboplatin-Paclitaxel RUBY Trial All-Comers PFS Benefit MMRd Subgroup Dramatic OS HR 0.28; MMRd MSI-H: Pembrolizumab Monotherapy GARNET Trial 43% ORR; Dostarlimab Jemperli; Second Line+ MMRd: Pembrolizumab Maintenance after Platinum; MMSs Proficient: Lenvatinib 20mg QD+Pembrolizumab 200mg Q3W Study 309 NEJM 2019 21% ORR MMSs; Combination Superior Chemotherapy 2nd Line All-Comers; Serous HER2+ Trastuzumab+Carboplatin-Paclitaxel MMR Agnostic ENGOT-EN6 HR 0.58 FDA 2023 Ado-trastuzumab; Dostarlimab MMRd OFS Open Extension; Hormonal Low Grade ER+ PR+: Letrozole; Megestrol; Medroxyprogesterone; Tamoxifen; Low-Grade Carcinoid Slow-Paced Hormonal First; Everolimus Temsirolimus mTOR PTEN Pathway | `select` |  |  |  |
-| Endometrial Cancer: FIGO Staging, Molecular Classification, and Systemic Therapy | Endometrial Cancer Systemic Therapy: Immunotherapy by MMR Status and HER2 | `ec_notes_detail` | Endometrial Cancer Management Plan and Notes: FIGO 2023 Stage, Histology and Grade, TCGA Molecular Subtype POLE MMRd CN-Low CN-High, MMR IHC Result MLH1 Methylation, HER2 Status Serous, Surgical Procedure MIS vs Open, Adjuvant Therapy VBT EBRT Chemotherapy, First-Line Regimen Immunotherapy Added, Pembrolizumab or Dostarlimab Cycle, Hormone Receptor Status Letrozole Plan, Coordination Notes | `textarea` |  |  |  |
-| Endometrial Cancer: FIGO Staging, Molecular Classification, and Systemic Therapy | Endometrial Cancer Management Notes | `ec_mgmt_notes` | Endometrial Cancer Management Notes and Gynecologic Oncology/Radiation Oncology EBRT VBT/Medical Oncology Pembrolizumab/Pharmacy Lenvatinib Dostarlimab/Pathology Molecular Testing/Radiology CT PET/Genetic Counseling Lynch MMR/Reproductive Endocrinology Fertility Sparing/Nursing Education/Social Work/Palliative Care/Coordination Notes | `textarea` |  |  |  |
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
 
-### Esophageal Cancer — `oncology_esophageal_cancer_cf`
+### Endocrinology Board — `endocrinology_board_cf`
 
-Screen: 1 page(s) · 1 section(s) · 2 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Esophageal Cancer — Histology, Staging, and Multimodal Treatment | Epidemiology, Histology, and Staging | `esc_f1` | Esophageal Cancer Evaluation: EPIDEMIOLOGY (21560 NEW CASES US 2023; ADENOCARCINOMA PREDOMINANT US EUROPE; SQUAMOUS CELL CARCINOMA PREDOMINANT GLOBALLY ASIA AFRICA; RISK FACTORS SQUAMOUS (SMOKING ALCOHOL MAIN COMBINED EFFECT; ACHALASIA; CAUSTIC INGESTION; PLUMMER-VINSON PATTERSON-KELLY; HOT BEVERAGE MATE; POOR SOCIOECONOMIC NUTRITIONAL STATUS; RISK FACTORS ADENOCARCINOMA (BARRETT ESOPHAGUS MOST IMPORTANT PRECURSOR; GERD CHRONIC HEARTBURN 2-3x RISK; OBESITY STRONGEST MODIFIABLE; SMOKING CONTRIBUTES; HIATAL HERNIA; WHITE MALE PREDOMINANCE; BARRETT ESOPHAGUS (COLUMNAR METAPLASIA DISTAL ESOPHAGUS; INTESTINAL TYPE GOBLET CELLS; SURVEILLANCE ENDOSCOPY EGD; LOW GRADE DYSPLASIA LGDYS 4YEARLY; HIGH GRADE DYSPLASIA HGDYS TREATMENT EMR ABLATION; ABLATION RADIOFREQUENCY CRYOTHERAPY; STAGING WORKUP (EGD BIOPSY HISTOLOGIC CONFIRMATION; EUS DEPTH INVASION T-STAGING PERILESIONAL NODES; CT CHEST ABDOMEN PELVIS; PET CT DETECT OCCULT DISTANT DISEASE; DIAGNOSTIC LAPAROSCOPY GEJ PERITONEAL STAGING; BRONCHOSCOPY MIDESOPHAGEAL TRACHEAL INVASION; TNM STAGING AJCC (T1 MUCOSA Or SUBMUCOSA; T2 MUSCULARIS PROPRIA; T3 ADVENTITIA; T4a RESECTABLE PLEURA PERICARDIUM; T4b UNRESECTABLE AORTA TRACHEA; N0-3; M0 OR M1) | `text` |  |  |  |
-| Esophageal Cancer — Histology, Staging, and Multimodal Treatment | Epidemiology, Histology, and Staging | `esc_f2` | Surgery, Chemoradiation, and Systemic Therapy | `select` |  |  |  |
-
-### Gastric Cancer — `oncology_gastric_cancer_cf`
-
-Screen: 1 page(s) · 3 section(s) · 5 field(s) · UI LIVE · DB UNBOUND
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
 
 | Page | Section | Field id | Label | Type | Req | Bind | Opts |
 |---|---|---|---|---|---|---|---|
-| Gastric Cancer: Staging, HER2 and PD-L1 Biomarkers, Perioperative FLOT, and Metastatic Immunotherapy | Gastric Cancer Diagnosis: Lauren Classification, TNM Staging, and Molecular Biomarkers | `gastric_class` | Gastric Cancer Classification and Histology: Lauren Classification: Intestinal Type: Gland-Forming; Associated H Pylori Atrophic Gastritis; More Common Male Older; Better Prognosis; Distal Gastric; Epidemically Decreasing; Diffuse Type: Signet Ring Cells; No Gland Formation; Young Female; Infiltrative; Worse Prognosis; Associated CDH1 Mutation Hereditary; GEJ EGJ Esophagogastric Junction: Type I Distal Esophagus; Type II True Cardia; Type III Proximal Gastric; Staging TNM 8th Edition AJCC: T1a Lamina Propria; T1b Submucosa; T2 Muscularis Propria; T3 Subserosa; T4a Serosa; T4b Adjacent Organs; N1 1-2 Nodes; N2 3-6; N3a 7-15; N3b Above 15; M1 Distant; Molecular Biomarkers: HER2 IHC FISH All GC/GEJ 15-20% Overexpression; ToGA Trial Trastuzumab Plus Cisplatin Capecitabine; FISH IHC 3+ Treat; IHC 2+ FISH Confirm; PD-L1 CPS Combined Positive Score All GC Pembrolizumab Nivolumab; CPS Above 5 Pembrolizumab; CPS Equals 0 or Above 1 Nivolumab CheckMate-649; MSI-H dMMR Testing All GC Pembrolizumab TMB High; FGFR2b Overexpression Bemarituzumab FIGHT Trial; CLDN18.2 Claudin18.2 Zolbetuximab All CPS 0; VEGFR2 Ramucirumab; NTRKFusion Larotrectinib; H Pylori Testing Eradication; EBV-Positive Subset Excellent Immunotherapy Response; Hereditary CDH1 Germline Prophylactic Total Gastrectomy Diffuse Families; Lynch MMR Germline | `select` |  |  |  |
-| Gastric Cancer: Staging, HER2 and PD-L1 Biomarkers, Perioperative FLOT, and Metastatic Immunotherapy | Gastric Cancer Diagnosis: Lauren Classification, TNM Staging, and Molecular Biomarkers | `gastric_workup` | Gastric Cancer Staging and Pre-Treatment Assessment | `text` |  |  |  |
-| Gastric Cancer: Staging, HER2 and PD-L1 Biomarkers, Perioperative FLOT, and Metastatic Immunotherapy | Gastric Cancer Treatment: Curative FLOT, Adjuvant, and Metastatic HER2/Nivolumab/Pembrolizumab | `gastric_treatment` | Gastric Cancer Treatment: Resectable Curative Intent: FLOT Perioperative: Docetaxel 50mg/m2 Oxaliplatin 85mg/m2 Leucovorin 200mg/m2 5-FU 2600mg/m2 Infusion Q2W; 4 Cycles Before Surgery 4 After; FLOT4 AIO Trial: Superior ECF ECX European Standard; pCR 16%; 5Y OS 45%; Now Standard Resectable Gastric GEJ; D2 Gastrectomy 15+ Nodes; Total Gastrectomy Proximal; Subtotal Distal; Adjuvant Capecitabine Plus Oxaliplatin XELOX or SOX CLASSIC FLOT4; Adjuvant Nivolumab CheckMate-577 Post-Resection EGJ After Neoadjuvant CRT HER2-Negative; 1 Year Nivolumab; DFS Benefit; Unresectable Locally Advanced or Metastatic: First-Line HER2 Positive: Trastuzumab 8mg/kg Load Then 6mg/kg Plus Cisplatin Capecitabine or FOLFOX; ToGA Trial OS 13.8 vs 11.1 Months; HER2 Amplified IHC3+ or IHC2+FISH+; Add Pembrolizumab If CPS Above 1; KEYNOTE-811 HER2+ CPS 1+ Triple; First-Line HER2 Negative: Nivolumab 360mg Plus FOLFOX or Capecitabine Oxaliplatin Q3W; CheckMate-649 All CPS; OS 13.8 vs 11.6 HRp 0.79; CPS Above 5 Better; Standard All GC FOLFOX Platinum Eligible; Pembrolizumab Plus Chemo: KEYNOTE-590 GEJ CPS Above 10; KEYNOTE-859 CPS 1+; Capecitabine Oxaliplatin Plus Pembro; CLDN18.2 High: Zolbetuximab 800mg/m2 Q3W Plus CAPOX SPOTLIGHT GLOW; Longer OS CAPOX; FGFR2b High: Bemarituzumab Emerging; Second-Line: Ramucirumab VEGFR2 8mg/kg IV Q2W REGARD; Ramucirumab Plus Paclitaxel RAINBOW OS Benefit; Trifluridine Tipiracil Lonsurf; Pembrolizumab MSI-H; Irinotecan; Third-Line Trastuzumab Deruxtecan T-DXd IHC1+ or 2+ DESTINY-Gastric02 ORR 41% | `select` |  |  |  |
-| Gastric Cancer: Staging, HER2 and PD-L1 Biomarkers, Perioperative FLOT, and Metastatic Immunotherapy | Gastric Cancer Treatment: Curative FLOT, Adjuvant, and Metastatic HER2/Nivolumab/Pembrolizumab | `gastric_notes_detail` | Gastric Cancer Management Plan and Notes: Histology Lauren Type, Location Gastric GEJ Siewert Type, Stage TNM, HER2 IHC FISH Status, PD-L1 CPS Score, MSI-H dMMR Status, CLDN18.2 Testing, H Pylori Status, Perioperative FLOT Cycles Completed, Surgery Type D2 Nodes Retrieved, Adjuvant Nivolumab Plan, First-Line Regimen HER2 Status Driven, Ramucirumab Second-Line, T-DXd Third-Line HER2, Coordination Notes | `textarea` |  |  |  |
-| Gastric Cancer: Staging, HER2 and PD-L1 Biomarkers, Perioperative FLOT, and Metastatic Immunotherapy | Gastric Cancer Management Notes | `gastric_mgmt_notes` | Gastric Cancer Management Notes and GI Oncology Surgery D2 Gastrectomy/Medical Oncology FLOT Perioperative Systemic/Gastroenterology Endoscopy EUS Staging/Radiation Oncology Adjuvant EGJ/Pathology HER2 MSI Molecular/Pharmacy Trastuzumab Nivolumab Pembrolizumab/Nutrition Dietitian PEG/Speech Pathology Swallowing/Genetics CDH1 Lynch Surveillance/Palliative Care Symptom Management/Coordination Notes | `textarea` |  |  |  |
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
 
-### Gastric/GEJ Cancer — `oncology_gastric_gej_adenocarcinoma_cf`
+### Family Medicine Board — `family_medicine_board_cf`
 
-Screen: 1 page(s) · 2 section(s) · 3 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Gastric/GEJ Adenocarcinoma: Staging, Molecular Profiling, Perioperative Therapy, and Advanced Disease | Gastric Cancer Diagnosis, Staging, and Molecular Profiling | `gc_class` | AJCC 8th Staging T1-4 N0-3 M0-1; HER2 IHC 3+ or 2+/FISH+ (22% gastric); MSI-H/dMMR (10-20%); EBV+ (8%); PD-L1 CPS; Siewert Classification GEJ I-III; Lauren Diffuse vs Intestinal Histology; FLOT vs ECF Perioperative | `select` |  |  |  |
-| Gastric/GEJ Adenocarcinoma: Staging, Molecular Profiling, Perioperative Therapy, and Advanced Disease | Gastric Cancer Diagnosis, Staging, and Molecular Profiling | `gc_treatment` | Perioperative: FLOT4 (Docetaxel+Oxaliplatin+LV+5-FU) pCR 16% vs ECF; CROSS Chemoradiation Carboplatin/Paclitaxel + RT 41.4Gy Resectable Esophageal/GEJ; D2 Gastrectomy; First-Line: CheckMate-649 Nivolumab+FOLFOX; KEYNOTE-811 Pembrolizumab+Trastuzumab -- RESECTABLE GASTRIC/GEJ ADENOCARCINOMA: PERIOPERATIVE CHEMOTHERAPY (WESTERN STANDARD): FLOT4 REGIMEN [FLOT4-AIO TRIAL NEJM 2019; GERMANY]: FLOT [DOCETAXEL 50 mg/m2 D1 + OXALIPLATIN 85 mg/m2 D1 + LEUCOVORIN 200 mg/m2 D1 + 5-FU 2600 mg/m2 24H D1; Q2W x4 CYCLES PRE + 4 POST SURGERY]; vs ECF [EPIRUBICIN + CISPLATIN + 5-FU; MAGIC/FLOT3 REGIMEN]; FLOT SUPERIOR: MEDIAN OS 50 vs 35 MONTHS; HR 0.77; pCR 16% vs 6%; CURRENT PERIOPERATIVE STANDARD IN RESECTABLE GASTRIC/GEJ EUROPE/US; CROSS REGIMEN [CHELLENGER; CHEMORADIATION FOR ESOPHAGEAL/GEJ]: CARBOPLATIN AUC2 + PACLITAXEL 50 mg/m2 WEEKLY x5 + RT 41.4 Gy [23 FRACTIONS]; CROSS TRIAL NEJM 2012 [RESECTABLE ESOPHAGEAL [75% ADC; 24% SCC] + GEJ SIEWERT I/II]: CHEMORADIATION + SURGERY vs SURGERY ALONE: R0 RESECTION 92% vs 69%; MEDIAN OS 49 vs 24 MONTHS [ADC]; pCR 29% ADC; 49% SCC; STANDARD NEOADJUVANT FOR ESOPHAGEAL + SIEWERT I/II; SURGERY [D2 GASTRECTOMY STANDARD IN ASIA; DEBATED MORBIDITY EUROPE; D2 SUPERIOR LONG-TERM D15 TRIAL; EXTENDED LN DISSECTION WITHOUT SPLENOPANCREATIC RESECTION]; NIVOLUMAB ADJUVANT [CHECKMATE-577: ADJUVANT NIVOLUMAB POST-CHEMORADIATION + SURGERY IN RESIDUAL DISEASE [ypT1-4N0-3]: DFS 22.4 vs 11.0 MONTHS; HR 0.69; FDA 2021]; ADVANCED/METASTATIC GASTRIC/GEJ: FIRST-LINE HER2-NEGATIVE: CHECKMATE-649 [NIVOLUMAB + FOLFOX vs FOLFOX ALONE]: PD-L1 CPS ABOVE 5: OS 14.4 vs 11.1 MONTHS; HR 0.71 [N=1581]; CPS ABOVE 1: OS 13.8 vs 11.6M; ALL COMERS: OS 13.1 vs 11.1M; FDA 2021 NIVOLUMAB GASTRIC [CPS ABOVE 5]; KEYNOTE-590 [PEMBROLIZUMAB + CHEMOTHERAPY FOR ESOPHAGEAL/GEJ]: SQUAMOUS CELL CARCINOMA: OS 12.6 vs 9.8M; ADC CPS ABOVE 10: OS 13.5 vs 9.4M; FDA 2021 ESOPHAGEAL; FIRST-LINE HER2-POSITIVE: TOGA TRIAL NEJM 2010 [TRASTUZUMAB + CHEMOTHERAPY [CISCHEM] vs CHEMO: OS 13.8 vs 11.1M; FIRST TARGETED GASTRIC THERAPY]; KEYNOTE-811 [PEMBROLIZUMAB + TRASTUZUMAB + CHEMOTHERAPY vs TRASTUZUMAB + CHEMO IN HER2+; GC + GEJ]: ORR 74% vs 52%; PFS + OS IMPROVEMENT; FDA 2021 HER2+ FIRST-LINE; ANTI-HER2 SECOND-LINE: TRASTUZUMAB DERUXTECAN [DS-8201; T-DXd; ENHERTU; HER2 ADC]: DESTINY-GASTRIC01 NEJM 2021 [T-DXd vs CHEMOTHERAPY IN HER2+ POST-TRASTUZUMAB; ASIAN POPULATION]: ORR 51% vs 14%; OS 12.5 vs 8.4M; FDA 2021; DESTINY-GASTRIC02 [WESTERN]: ORR 38%; SECOND-LINE HER2-NEGATIVE: RAMUCIRUMAB [ANTI-VEGFR2; REGARD TRIAL NEJM 2014: OS 5.2 vs 3.8M; MONOTHERAPY]; RAMUCIRUMAB + PACLITAXEL [RAINBOW TRIAL LANCET ONCOLOGY 2014: OS 9.6 vs 7.4M; PREFERRED SECOND-LINE]; IRINOTECAN; DOCETAXEL | `text` |  |  |  |
-| Gastric/GEJ Adenocarcinoma: Staging, Molecular Profiling, Perioperative Therapy, and Advanced Disease | Gastric/GEJ Cancer Notes | `gc_mgmt_notes` | Gastric/GEJ Cancer Management Notes and Oncology/Surgery/Radiation Oncology/Gastroenterology/Pathology/Pharmacy/Nutrition/Palliative Care Coordination | `textarea` |  |  |  |
-
-### HCC — `oncology_hcc_cf`
-
-Screen: 1 page(s) · 2 section(s) · 3 field(s) · UI LIVE · DB UNBOUND
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
 
 | Page | Section | Field id | Label | Type | Req | Bind | Opts |
 |---|---|---|---|---|---|---|---|
-| Hepatocellular Carcinoma: Staging, Locoregional Therapy, and Systemic Treatment | HCC Diagnosis, BCLC Staging, LI-RADS, and Surveillance | `hcc_class` | HCC Surveillance: Cirrhosis Any + Chronic HBV High-Risk: US Liver Q6M + AFP; LI-RADS 1-5: LR-5 Above 10mm Arterial Enhancement Washout Capsule Diagnostic; LR-5: No Biopsy Needed; BCLC: 0 Very Early Single Below 2cm; A Early 1-3 Single Below 5cm or 3 Below 3cm PST0 CP-A; B Intermediate TACE; C Advanced Portal HCC PVTT IO Systemic; D Terminal PS Above 2 CP-C; Child-Pugh; MELD AFP; Milan Criteria Single Below 5cm 3 Below 3cm | `select` |  |  |  |
-| Hepatocellular Carcinoma: Staging, Locoregional Therapy, and Systemic Treatment | HCC Diagnosis, BCLC Staging, LI-RADS, and Surveillance | `hcc_treatment` | HCC Treatment: BCLC 0-A: Resection Single Good Function; RFA Radiofrequency Ablation Below 3cm; MWA Microwave; Transplant Milan; BCLC B: TACE Chemoembolization DEB TACE Doxorubicin; TARE Y90 Radioembolization Microspheres; BCLC C Systemic 1st Line: Atezolizumab+Bevacizumab IMbrave150 OS 19.2 vs 13.4M; Tremelimumab+Durvalumab HIMALAYA; 2nd Line: Sorafenib SHARP Lenvatinib REFLECT; Cabozantinib CELESTIAL; Regorafenib RESORCE; Ramucirumab AFP Above 400 -- HCC CURATIVE TREATMENT: SURGICAL RESECTION [BCLC STAGE 0-A; EARLY HCC; SINGLE NODULE; ADEQUATE REMNANT LIVER VOLUME; PORTAL HYPERTENSION ASSESSMENT; ALBUMIN-BILIRUBIN [ALBI] GRADE; CHILD-PUGH A IDEAL; 5-YEAR SURVIVAL 50-70%]; LIVER TRANSPLANTATION [BEST ONCOLOGIC OPTION WITHIN MILAN; CURE BOTH HCC+CIRRHOSIS; CADAVERIC+LIVING DONOR; MELD EXCEPTION POINTS; BRIDGE THERAPY [TACE OR ABLATION] WHILE WAITING; DOWNSTAGING TO MILAN ELIGIBILITY]; ABLATION [BCLC 0-A; NOT RESECTION CANDIDATES; OR COMORBID]: RADIOFREQUENCY ABLATION [RFA; ABOVE 90% LOCAL TUMOR CONTROL BELOW 3 cm; HEAT; PROBE; US OR CT GUIDED]; MICROWAVE ABLATION [MWA; FASTER; LARGER ABLATION ZONE; NEAR VESSELS]; CRYOABLATION [FREEZE; LESS PAIN]; PERCUTANEOUS ETHANOL INJECTION [PEI; HISTORICAL]; LOCOREGIONAL THERAPIES [BCLC B INTERMEDIATE MULTIFOCAL]: TACE [TRANS-ARTERIAL CHEMOEMBOLIZATION; STANDARD TACE [GEL FOAM + CISPLATIN/DOXORUBICIN + LIPIODOL]; DEB-TACE [DRUG-ELUTING BEADS; REDUCE SYSTEMIC TOXICITY]; OVERALL SURVIVAL IMPROVEMENT BCLC B; PATIENT SELECTION CRITICAL]; TARE [TRANS-ARTERIAL RADIOEMBOLIZATION; Y90 YTTRIUM-90 MICROSPHERES; SIRTEX THERASPHERE; SELECTIVE INTERNAL RADIATION; LESS POSTEMBOLIZATION SYNDROME; EFFECTIVE PVTT CONTRAINDICATED TACE; LEGACY PHASE III Y90 AWAITING]; SBRT [STEREOTACTIC BODY RADIOTHERAPY; BRIDGE TO TRANSPLANT; PVTT]; SYSTEMIC THERAPY [BCLC C; ADVANCED; FIRST-LINE]: ATEZOLIZUMAB+BEVACIZUMAB [TECENTRIQ+AVASTIN; IMbrave150 NEJM 2020: OS 19.2 vs 13.4M vs SORAFENIB [HR 0.66; 34% REDUCTION DEATH]; PFS 6.8 vs 4.3M; FDA 2020; PREFERRED FIRST-LINE IF ADEQUATE LIVER FUNCTION CP-A/EARLY B; SCREEN HBV/HCV; AVOID ESOPHAGEAL VARICES WITHOUT PROPHYLAXIS; ANTI-VEGF BLEEDING RISK]; TREMELIMUMAB+DURVALUMAB [IMJUDO+IMFINZI; HIMALAYA NEJM 2022: STRIDE REGIMEN [SINGLE DOSE TREME 300 mg + DURVALUMAB 1500 mg Q4W; OS 16.4 vs 13.8M SORAFENIB [HR 0.78]; FDA 2022; CTLA-4+PD-L1 COMBINATION]; LENVATINIB+PEMBROLIZUMAB [LEAP-002; SUPERIOR BUT NOT STATISTICALLY OS; FURTHER DEVELOPMENT]; SECOND-LINE SYSTEMIC: SORAFENIB [NEXAVAR; FIRST SYSTEMIC THERAPY; SHARP NEJM 2008: OS 10.7 vs 7.9M PLACEBO; 400 mg BID; NOW 2ND LINE OR SORAFENIB NAIVE; DIARRHEA; HFS HAND-FOOT SYNDROME; HYPERTENSION]; LENVATINIB [LENVIMA; REFLECT LANCET 2018: NON-INFERIOR SORAFENIB OS; PFS SUPERIOR; 8-12 mg QD; HFS FATIGUE; HYPERTENSION; THYROID]; CABOZANTINIB [CABOMETYX; CELESTIAL: OS 10.2 vs 8.0M PLACEBO POST-SORAFENIB; FDA 2019]; REGORAFENIB [STIVARGA; RESORCE: OS 10.6 vs 7.8M PLACEBO; ONLY IN SORAFENIB TOLERATORS; 160 mg QD 3W ON/1W OFF; HFS FATIGUE]; RAMUCIRUMAB [CYRAMZA; REACH-2: OS BENEFIT ONLY IN AFP ABOVE 400; 8 mg/kg IV Q2W]; NIVOLUMAB [MONO POST-SORAFENIB; CHECKMATE 040; ACCELERATED APPROVAL; WITHDRAWN CHECKMATE 459 NEGATIVE]; PEMBROLIZUMAB [KEYNOTE-240 OS IMPROVEMENT NOT STAT SIG; FDA ACCELERATED]; BEST SUPPORTIVE CARE [BCLC D; TERMINAL; CP-C; PST ABOVE 2; POOR PROGNOSIS BELOW 4 MONTHS; PALLIATIVE GOALS] | `text` |  |  |  |
-| Hepatocellular Carcinoma: Staging, Locoregional Therapy, and Systemic Treatment | HCC Management Notes | `hcc_mgmt_notes` | HCC Management Notes and Medical Oncology/Hepatology/Transplant/Interventional Radiology/Radiation Oncology/Surgical Oncology/Pathology/Pharmacy/Nursing/Palliative Coordination | `textarea` |  |  |  |
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
 
-### HCC Management — `oncology_hcc_management_cf`
+### Front Office Board — `front_office_board_cf`
 
-Screen: 1 page(s) · 2 section(s) · 5 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Hepatocellular Carcinoma: Surveillance, Diagnosis, Staging, and Treatment | HCC Surveillance, BCLC Staging, and Diagnostic Criteria | `hcc_surveillance` | HCC Surveillance: US + AFP Every 6 Months, LI-RADS, BCLC 0/A/B/C/D | `select` |  |  |  |
-| Hepatocellular Carcinoma: Surveillance, Diagnosis, Staging, and Treatment | HCC Surveillance, BCLC Staging, and Diagnostic Criteria | `hcc_ablation` | Curative Treatment: Resection, Liver Transplantation Milan Criteria, and Ablation — SURGICAL RESECTION (BCLC 0-A; CURATIVE; PREFERRED for early HCC with adequate liver function): ADEQUATE LIVER FUNCTION (Child-Pugh A; FLR [future liver remnant] above 20-40%; assess with volumetry; ICGR15 [indocyanine green retention rate 15 minutes]; LiMAX test); PORTAL HYPERTENSION (relative contraindication: HVPG above 10 mmHg; platelet below 100k; splenomegaly; varices; associated with poor outcomes; assess: liver stiffness; upper GI endoscopy); MARGINS (wide resection if possible; anatomic segmentectomy; LR resection equally curative if adequate margin); LIVER TRANSPLANTATION (LT; CURATIVE; REMOVES TUMOR + UNDERLYING CIRRHOSIS; Milan criteria for STANDARD listing): MILAN CRITERIA: 1 nodule below 5 cm OR up to 3 nodules each below 3 cm; NO MACROVASCULAR INVASION; NO EHS; 5-year OS above 70% WITHIN Milan; UCSF CRITERIA (EXPANDED; 1 nodule below 6.5 cm OR up to 3 nodules all below 4.5 cm + sum diameter below 8 cm; 5-year OS 75%); DOWNSTAGING TO MILAN: systemic or locoregional therapy to reduce tumor burden to within Milan criteria; maintained 3-6 months confirming stability; LT acceptable; NET ALLOCATION SCORE (NAS; US): AUTOMATIC MELD EXCEPTION POINTS for HCC within Milan criteria; 28-day delay before exception points; staged progression; BRIDGE THERAPY (TO PREVENT DROPOUT ON WAITLIST: TACE; TARE; RFA; SBRT; systemic; goal: maintain within Milan while awaiting donor; prevent waitlist dropout above 10% threshold); RADIOFREQUENCY ABLATION (RFA; percutaneous; heat; 3-5 cm zone coagulation; IMAGE-GUIDED [US; CT; MRI]; local recurrence below 5 cm nodule: 15-20% at 5 years; single-needle or multi-needle; adequate margin [5 mm tumor-free margin]; contraindications: near portal vein [heat sink]; near biliary tree; coagulopathy; risk: tumor seeding [uncommon with coaxial technique]); MICROWAVE ABLATION (MWA; larger ablation zone; faster; less heat sink effect vs RFA; REPLACING RFA at many centers; 2-6 cm effective; single session larger volumes; preferred near vessels; pacemaker [no electrical current vs RF]); ETHANOL INJECTION (PEI; old technique; largely replaced by RFA; still used for small lesions near biliary tree or vessels); STEREOTACTIC BODY RADIOTHERAPY (SBRT; locoregional; EXTERNAL BEAM; 3-5 fractions 40-60 Gy; excellent local control; used when RFA technically not feasible [location; size]; bridge to LT; CLEAN [SBRT] vs TACE debate]; emerging for HCC with PVT); IRREVERSIBLE ELECTROPORATION (IRE; NanoKnife; non-thermal; for tumors near bile duct or blood vessels; limited data; specialized) | `text` |  |  |  |
-| Hepatocellular Carcinoma: Surveillance, Diagnosis, Staging, and Treatment | HCC Locoregional Therapy and Systemic Therapy by Line | `hcc_loco` | TACE PRECISION Trial, TARE Y-90 SARAH/SIRveNIB/EPOCH, and BCLC B Locoregional | `select` |  |  |  |
-| Hepatocellular Carcinoma: Surveillance, Diagnosis, Staging, and Treatment | HCC Locoregional Therapy and Systemic Therapy by Line | `hcc_systemic_tx` | Advanced HCC Systemic Therapy: IMbrave150, HIMALAYA, Second Line, and Sorafenib Historical -- ADVANCED HCC SYSTEMIC THERAPY (BCLC C; MACROVASCULAR INVASION or EHS; OR TACE-REFRACTORY BCLC B): FIRST-LINE (PREFERRED): ATEZOLIZUMAB + BEVACIZUMAB (atezo/bev; anti-PDL1 + anti-VEGF; IMbrave150 NEJM 2020: atezo + bev vs sorafenib in BCLC C or TACE-refractory HCC [Child-Pugh A; ECOG 0-1; no varices or treated varices; anticoagulation NOT for PVT in this trial]: OS 19.2 vs 13.4 months; HR 0.66; PFS 6.8 vs 4.3 months; ORR 27.3% vs 11.9%; FDA 2020 first-line advanced HCC): PRE-SCREENING REQUIRED: EGD WITHIN 6 MONTHS (rule out high-risk varices; EVL banding if needed before starting bev; bevacizumab variceal bleeding risk); NO BEVACIZUMAB if active bleeding; recent hemoptysis; uncontrolled HTN; THROMBOEMBOLISM; SECOND PREFERRED FIRST-LINE: TREMELIMUMAB + DURVALUMAB (STRIDE regimen: tremelimumab [anti-CTLA4] single priming dose 300 mg IV + durvalumab [anti-PDL1] 1500 mg Q4W; HIMALAYA TRIAL JCO 2022: STRIDE vs sorafenib vs durvalumab alone: STRIDE OS 16.4 vs 13.8 months sorafenib; HR 0.78; p=0.0035; FDA 2022 first-line advanced HCC; SINGLE DOSE TREMELIMUMAB avoids cumulative CTLA4 toxicity): ADVANTAGES vs atezo/bev: NO BEVACIZUMAB (safer in variceal bleeding; portal vein thrombosis; no EGD required; thrombosis risk); PREFERENCE: atezo/bev if varices controlled + no bevacizumab contraindications; STRIDE if bevacizumab contraindicated; HISTORICAL FIRST-LINE: SORAFENIB (Nexavar; multi-kinase inhibitor; VEGFR/PDGFR/RAF; FDA 2007 first-line HCC; SHARP trial NEJM 2008: sorafenib vs placebo: OS 10.7 vs 7.9 months; first systemic therapy proven benefit HCC; standard 2007-2020; 400 mg PO twice daily; AEs: hand-foot skin reaction [HFSR; grade 3 in 8%; dose reduction]; diarrhea; HTN; fatigue; QTc; thyroid; DRUG INTERACTIONS CYP3A4/2C9); LENVATINIB (Lenvima; VEGFR1-3; FGFR1-4; PDGFR-alpha; KIT; RET; FDA 2018 first-line; REFLECT trial NEJM 2018: lenvatinib non-inferior to sorafenib [OS 13.6 vs 12.3 months]; better ORR [24.1% vs 9.2%]; better PFS [7.4 vs 3.7 months]; once daily 8-12 mg PO; dose based on weight; PREFERRED by some over sorafenib; AEs: HTN [53%; common]; proteinuria; fatigue; diarrhea; HFSR less than sorafenib; QALY benefit; SECOND-LINE AFTER ANTI-VEGF: RAMUCIRUMAB (anti-VEGFR2; REACH-2: AFP above 400 ng/mL; 8 mg/kg IV Q2W vs placebo: OS 8.5 vs 7.3 months; ONLY second-line agent proven in AFP-HIGH subgroup; FDA 2019 AFP above 400); CABOZANTINIB (CELESTIAL NEJM 2018: OS 10.2 vs 8.0 months; VEGFR; MET; AXL; FDA 2019 2L HCC; AEs: HFSR; HTN; diarrhea; GI perforation); REGORAFENIB (RESORCE NEJM 2017: prior sorafenib progression; OS 10.6 vs 7.8 months; FDA 2017 2L HCC; sequence sorafenib THEN regorafenib [similar mechanism]); NIVOLUMAB (SECOND LINE; CheckMate-040: FDA 2017 accelerated approval; CheckMate-9DW: nivo + ipi vs sorafenib or lenvatinib FIRST LINE: OS 23.1 vs 16.0 months; HR 0.79; FDA 2024 first line nivo + ipilimumab); PEMBROLIZUMAB (KEYNOTE-240: 2L post-sorafenib; OS benefit 13.9 vs 10.6 months in analysis; FDA 2018 accelerated approval; KEYNOTE-224; confirmatory trial; 2L post-sorafenib or post-1L ICI); ANTI-GPC3 (glypican-3; HCC-targeted; T-cell redirecting bispecifics + CAR-T research); biomarkers: GPC3 expression; WNT/beta-catenin mutation (predicts ICI resistance; APC/CTNNB1-mutated HCC less responsive to ICI); AFP; DCP; TMB generally low in HCC | `text` |  |  |  |
-| Hepatocellular Carcinoma: Surveillance, Diagnosis, Staging, and Treatment | HCC Locoregional Therapy and Systemic Therapy by Line | `hcc_notes` | HCC Management Notes and Oncology/Hepatology/Interventional Radiology/Transplant/Radiation Oncology/Pathology/Palliative Care/Liver Transplant Coordinator | `textarea` |  |  |  |
-
-### HER2+ Breast Cancer — `oncology_breast_her2_cf`
-
-Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
 
 | Page | Section | Field id | Label | Type | Req | Bind | Opts |
 |---|---|---|---|---|---|---|---|
-| HER2-Positive Breast Cancer — HER2 Testing and Treatment | HER2 Testing and Classification | `her2_testing` | HER2 Testing Algorithm (IHC first: IHC 0 (no staining), 1+ (faint incomplete), 2+ (moderate incomplete or complete), 3+ (strong complete >=10% cells = HER2+); IHC 2+ = FISH reflex; FISH: HER2/CEP17 ratio >=2 + HER2 signals >=4 = HER2+; ASCO/CAP 2018 guidelines (updated 2023); HER2-ultralow (IHC 0 with faint/incomplete staining in <10% of cells): emerging category — DESTINY-Breast06 2024: T-DXd benefit in HER2-ultralow; HER2-low (IHC 1+ or IHC 2+/FISH-): significant proportion of HER2- breast cancer; T-DXd FDA approved for HER2-low unresectable/metastatic BC (DESTINY-Breast04 2022)) | `text` |  |  |  |
-| HER2-Positive Breast Cancer — HER2 Testing and Treatment | HER2 Testing and Classification | `her2_classification` | HER2 Classification and Treatment Implication | `select` |  |  |  |
-| HER2-Positive Breast Cancer — HER2 Testing and Treatment | Metastatic HER2+ Treatment Sequencing | `met_her2_sequence` | Metastatic HER2+ Sequencing (1st line: pertuzumab + trastuzumab + taxane (CLEOPEATH — CLEOPATRA: PFS 18.7 vs. 12.4 months; OS improved 57.1 vs. 40.8 months); 2nd line: T-DXd (trastuzumab deruxtecan, Enhertu; DESTINY-Breast03: PFS 28.8 vs. 6.8 months vs. T-DM1); 3rd line and beyond: tucatinib + trastuzumab + capecitabine (HER2CLIMB: 54% reduction in PD/death; CNS penetration); lapatinib + capecitabine; neratinib + capecitabine; margetuximab + chemotherapy; T-DM1: still active line of therapy; T-DXd dose: 5.4 mg/kg IV Q3W; major toxicity: ILD/pneumonitis (10% any grade; 1% grade 5); cytopenias; nausea) | `text` |  |  |  |
-| HER2-Positive Breast Cancer — HER2 Testing and Treatment | Metastatic HER2+ Treatment Sequencing | `cns_metastasis` | CNS Metastasis in HER2+ | `select` |  |  |  |
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
 
-### Head & Neck Cancer — `oncology_head_neck_cf`
+### Gastroenterology Board — `gastroenterology_board_cf`
 
-Screen: 1 page(s) · 1 section(s) · 2 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Head and Neck Cancer — Multidisciplinary Planning | Site, Histology and Staging | `primary_site` | Primary Site | `select` |  |  |  |
-| Head and Neck Cancer — Multidisciplinary Planning | Site, Histology and Staging | `treatment_intent` | Treatment Intent and Modality | `select` |  |  |  |
-
-### Head Neck Cancer — `oncology_head_neck_survivorship_cf`
-
-Screen: 1 page(s) · 2 section(s) · 11 field(s) · UI LIVE · DB UNBOUND
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
 
 | Page | Section | Field id | Label | Type | Req | Bind | Opts |
 |---|---|---|---|---|---|---|---|
-| Head and Neck Cancer Survivorship and Follow-Up | Cancer History and Treatment Summary | `hnc_site` | Primary Tumor Site | `select` |  |  |  |
-| Head and Neck Cancer Survivorship and Follow-Up | Cancer History and Treatment Summary | `hnc_treatment` | Treatment Modalities Received | `select` |  |  |  |
-| Head and Neck Cancer Survivorship and Follow-Up | Cancer History and Treatment Summary | `hnc_staging` | Stage at Diagnosis (8th edition: separate HPV-oropharynx staging), pathologic staging, margins, PNI, LVSI, extranodal extension (ENE) status — ENE is key high-risk feature requiring adjuvant chemoradiation (RTOG 9501) | `text` |  |  |  |
-| Head and Neck Cancer Survivorship and Follow-Up | Surveillance and Late Effects Management | `hnc_recurrence_surveillance` | Recurrence Surveillance Schedule | `select` |  |  |  |
-| Head and Neck Cancer Survivorship and Follow-Up | Surveillance and Late Effects Management | `hnc_xerostomia` | Xerostomia and Salivary Gland Damage | `select` |  |  |  |
-| Head and Neck Cancer Survivorship and Follow-Up | Surveillance and Late Effects Management | `hnc_dysphagia` | Dysphagia and Swallowing Rehabilitation | `select` |  |  |  |
-| Head and Neck Cancer Survivorship and Follow-Up | Surveillance and Late Effects Management | `hnc_trismus` | Trismus Management | `select` |  |  |  |
-| Head and Neck Cancer Survivorship and Follow-Up | Surveillance and Late Effects Management | `hnc_hypothyroid` | Post-Radiation Hypothyroidism | `select` |  |  |  |
-| Head and Neck Cancer Survivorship and Follow-Up | Surveillance and Late Effects Management | `hnc_ototoxicity` | Hearing Loss and Ototoxicity (Cisplatin) | `select` |  |  |  |
-| Head and Neck Cancer Survivorship and Follow-Up | Surveillance and Late Effects Management | `hnc_dental` | Dental Surveillance | `select` |  |  |  |
-| Head and Neck Cancer Survivorship and Follow-Up | Surveillance and Late Effects Management | `hnc_notes` | Head and Neck Cancer Survivorship Notes and Multidisciplinary Team Coordination | `textarea` |  |  |  |
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
 
-### Head Neck Cancer — `oncology_hnscc_cf`
+### Geriatrics Board — `geriatrics_board_cf`
 
-Screen: 1 page(s) · 3 section(s) · 5 field(s) · UI LIVE · DB UNBOUND
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
 
 | Page | Section | Field id | Label | Type | Req | Bind | Opts |
 |---|---|---|---|---|---|---|---|
-| Head and Neck Squamous Cell Carcinoma: HPV Status, Staging, and Systemic Therapy | HNSCC Diagnosis: HPV Status, AJCC Staging, and Site-Specific Features | `hnscc_class` | HNSCC Diagnosis and Staging: Primary Site: Oral Cavity Lip Floor Mouth Tongue Buccal Alveolus Hard Palate; Oropharynx Tonsil Base Tongue Soft Palate Posterior Pharyngeal Wall; Larynx Supraglottic Glottic Subglottic; Hypopharynx Pyriform Sinus; Nasopharynx NPC; Salivary Gland; Sinonasal; HPV Status p16 IHC Surrogate: HPV-Positive Oropharynx Better Prognosis AJCC 8th Separate Staging TSIT; HPV-Negative All Sites Worse Prognosis; EBV NPC; AJCC 8th Staging: HPV-Positive Oropharynx T1-T2 N0-N1 M0 Stage I; N2 Stage II; N3 or T4 Stage III; M1 Stage IV; Other HNSCC T1-T2 N0 Stage I-II; T3 N0 or T1-3 N1 Stage III; T4 or N2-3 Stage IVA-B; M1 Stage IVC; Risk Factors: HPV16 Oropharynx; Tobacco Alcohol Synergistic All Sites; Betel Nut Oral Cavity South Asia; EBV NPC; Squamous Histology 90%+; Evaluation: CT Neck Chest with Contrast; MRI Head Neck Soft Tissue Detail; PET-CT Staging Disease Extent; Endoscopy Panendoscopy; Biopsy; p16 IHC; EBV PCR NPC; Alcohol and Tobacco Cessation; Dental Evaluation Before Radiation; Speech Swallow Baseline | `select` |  |  |  |
-| Head and Neck Squamous Cell Carcinoma: HPV Status, Staging, and Systemic Therapy | HNSCC Diagnosis: HPV Status, AJCC Staging, and Site-Specific Features | `hnscc_local` | HNSCC Locoregional Treatment | `text` |  |  |  |
-| Head and Neck Squamous Cell Carcinoma: HPV Status, Staging, and Systemic Therapy | HNSCC Systemic Therapy: Metastatic and Recurrent Disease Immunotherapy | `hnscc_treatment` | HNSCC Recurrent Metastatic Systemic Therapy: First-Line: PD-L1 CPS Score Required: Pembrolizumab Monotherapy CPS Above 1 PFS Non-Inferior KEYNOTE-048; Pembrolizumab+Chemotherapy KEYNOTE-048 All-Comers; Pembrolizumab+Platinum+5-FU CPS Above 20 Superior OS HR 0.60; Cetuximab+Platinum+5-FU Extreme Regimen Second Alternative; Pembrolizumab Replaced Cetuximab Standard 2019; Second-Line: Nivolumab CheckMate 141 OS HR 0.70 ORR 13% vs 6%; Pembrolizumab KEYNOTE-012 ORR 18% HPV-Positive Better; Immunotherapy Monotherapy Second-Line Standard; Docetaxel Paclitaxel Monotherapy Alternative Refractory; Biomarkers: PD-L1 CPS Combined Positive Score Predictive; HPV Status Prognostic Not Yet Predictive Immunotherapy; TMB Emerging; HER2 Rare; FGFR1 Rare; EGFR Universally Overexpressed Not Predictive; Targeted: Afatinib ERBB Family Quinazolinamine; Larotrectinib NTRK Rare Fusion; Pembrolizumab Axitinib NasTa Emerging; Induction Chemotherapy TPF Docetaxel Cisplatin 5-FU TAX 323 324 Before CRT Selected Bulky N3 Unresectable HPV-Negative Aggressive; Concurrent Cetuximab Paclitaxel Investigational | `select` |  |  |  |
-| Head and Neck Squamous Cell Carcinoma: HPV Status, Staging, and Systemic Therapy | HNSCC Systemic Therapy: Metastatic and Recurrent Disease Immunotherapy | `hnscc_notes_detail` | HNSCC Management Plan and Notes: Primary Site and Subsite, HPV p16 Status, AJCC 8th Stage Clinical and Pathological, Performance Status, Dental Clearance Status, Locoregional Treatment Plan CRT Surgery, Definitive vs Adjuvant, Cisplatin Eligibility Renal Hearing, CPS Score PD-L1, First-Line Systemic Plan Pembrolizumab, CheckMate 141 Nivolumab, Coordination Notes | `textarea` |  |  |  |
-| Head and Neck Squamous Cell Carcinoma: HPV Status, Staging, and Systemic Therapy | HNSCC Management Notes | `hnscc_mgmt_notes` | HNSCC Management Notes and Head and Neck Surgery ENT/Radiation Oncology IMRT CRT/Medical Oncology Pembrolizumab Cisplatin/Speech Pathology Swallowing Baseline Post-Treatment/Nutrition Dietitian PEG Tube/Dental Oncology Pre-RT/Audiology Cisplatin Ototoxicity/Psychiatry Depression/Tobacco Cessation/Palliative Care/Nursing Education/Social Work/Coordination Notes | `textarea` |  |  |  |
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
 
-### Head and Neck Cancer — `oncology_head_neck_cancer_cf`
+### Gynecologic Oncology Board — `gynecologic_oncology_board_cf`
 
-Screen: 1 page(s) · 3 section(s) · 5 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Head and Neck Squamous Cell Carcinoma: Staging, HPV Status, and Multimodality Treatment | HNSCC Staging, HPV Status, and Site-Specific Classification | `hn_class` | HNSCC Site Classification: Oral Cavity Lip Floor of Mouth Tongue Gingiva Buccal Hard Palate; Oropharynx Tonsil Base of Tongue Soft Palate HPV; Hypopharynx Pyriform Sinus Postcricoid; Larynx Supraglottic Glottic Subglottic Voice Preservation; Nasopharynx EBV-Associated; Salivary Gland Parotid Submandibular Sublingual; Sinonasal; AJCC 8th Edition Staging; Oropharynx p16 Positive Separate Staging T1-4 N0-3 M0-1; HPV-Positive Oropharyngeal Stage I-III Better Prognosis; HPV-Negative Traditional Staging; Tobacco Alcohol Synergistic; p16 IHC Surrogate HPV; Confirmatory ISH; EBV EBER; Workup: PET-CT Staging Above Stage II; Direct Laryngoscopy; FNA Neck Node; Sentinel Node Oral Cavity; MRI Bone Perineural Invasion; Dentistry Before RT | `select` |  |  |  |
-| Head and Neck Squamous Cell Carcinoma: Staging, HPV Status, and Multimodality Treatment | HNSCC Staging, HPV Status, and Site-Specific Classification | `hn_prognosis` | HNSCC Prognosis and Risk Factors: HPV-Positive Oropharyngeal 5Y Survival Stage I 95% Stage II 85% Stage III 70%; HPV-Negative Traditional 5Y 40-60%; Oral Cavity Resectable 5Y 50-70%; Larynx Glottic Early Stage 5Y 90%; Hypopharynx 5Y 30%; Nasopharynx Chemotherapy RT 5Y 75-80%; Prognostic Factors: Smoking Heavy Smoker Worse HPV+ Outcome; EGFR Expression; PD-L1 CPS Pembrolizumab; p53 TP53 Mutation Tobacco; Perineural Invasion; Bone Invasion; Close Margins; ENE Extranodal Extension Worse; Tobacco Cessation Critical; HPV Vaccination Prevention; Alcohol Cessation; Second Primary Cancers Field Cancerization -- PROGNOSIS AND SURVEILLANCE: HPV-POSITIVE OROPHARYNGEAL HNSCC [OPC]: DRAMATICALLY BETTER PROGNOSIS COMPARED HPV-NEGATIVE SAME STAGE; 5-YEAR SURVIVAL: STAGE I 95%; STAGE II 85%; STAGE III 70%; CHEMO INTENSIFICATION DE-ESCALATION TRIALS [AVOID TOXICITY; MAINTAIN EFFICACY]: ECOG 3311 [TRANSORAL SURGERY + RISK-ADAPTED RT]; ROQUETTE [DOSE DE-ESCALATION 54 Gy]; QUARTERBACK [56 Gy CRT]; E1308 [INDUCTION THEN LOWER-DOSE RT 54 vs 70 Gy]; AVOID OVER-TREATING HPV+ YOUNG PATIENTS; HPV-NEGATIVE HNSCC [TOBACCO-ALCOHOL]: STAGE I-II 5Y 60-80%; STAGE III-IV 5Y 40-60%; RECURRENT/METASTATIC 1Y 35%; SITE-SPECIFIC: GLOTTIC LARYNX EARLY [T1N0]: 90% 5Y; T3 LARYNX 50-60%; ORAL TONGUE T1 90%; FLOOR MOUTH 70%; NASOPHARYNX CRT 5Y 75-85%; POOR PROGNOSIS FEATURES: EXTRANODAL EXTENSION [ENE; N3; WORST NODAL FACTOR]; BONE/PERINEURAL INVASION; P53 MUTATION; CLOSE/POSITIVE MARGINS; HEAVY TOBACCO USE EVEN HPV+; SECOND PRIMARY CANCERS [FIELD CANCERIZATION]: HEAD NECK 2%/YEAR; LUNG; ESOPHAGUS; SURVEILLANCE: EVERY 1-3M YEAR 1; EVERY 2-4M YEAR 2; EVERY 4-6M YEAR 3-5; ANNUAL AFTER 5Y; PET-CT 12W POST-TREATMENT; THYROID FUNCTION POST-RT; CAROTID ULTRASOUND; HEARING; SWALLOWING; DENTAL | `text` |  |  |  |
-| Head and Neck Squamous Cell Carcinoma: Staging, HPV Status, and Multimodality Treatment | HNSCC Treatment: Surgery, Chemoradiation, and Systemic Therapy | `hn_treatment` | Locoregional HNSCC Treatment: Early Stage Surgery Preferred Oral Cavity Larynx; Radiation Single Modality T1-2 N0 Larynx Glottic; Definitive Chemoradiation Standard Stage III-IVA: Cisplatin 100mg/m2 Q3W x3 or 40mg/m2 QW with 70Gy; Cetuximab Erbitux BONNER Study Larynx Preservation Cisplatin Ineligible; TORS Transoral Robotic Surgery HPV+ OPC; Selective Neck Dissection Level II-IV; IMRT Intensity-Modulated RT Mucositis Salivary Gland Sparing; Induction TPF Docetaxel Cisplatin 5-FU TAX 323 TAX 324 Larynx Preservation; Adjuvant RT: Close Margins ENE; Cisplatin PORT RTOG 9501; Metastatic or Recurrent R/M: Pembrolizumab KEYNOTE-048 PD-L1 CPS 20+ 1L; Cetuximab+5-FU+Platinum EXTREME; TPExtreme Taxane Replace; Nivolumab CheckMate 141 2L Platinum-Refractory; Afatinib LUX-Head; Lenvatinib Pembrolizumab; Zanidatamab | `select` |  |  |  |
-| Head and Neck Squamous Cell Carcinoma: Staging, HPV Status, and Multimodality Treatment | HNSCC Treatment: Surgery, Chemoradiation, and Systemic Therapy | `hn_notes_detail` | HNSCC Management Plan and Notes: HPV Status, Site and Subsite, Stage AJCC 8th, Dental Clearance, Nutritional Status PEG Tube, Cisplatin Eligibility Creatinine Hearing, Treatment Intent Curative Palliative, RT Dose Plan, Systemic Therapy Cycle, PD-L1 CPS Score, Response Assessment PET-CT 12W, Swallowing Assessment, Tracheostomy, Tobacco Cessation, Coordination Notes | `textarea` |  |  |  |
-| Head and Neck Squamous Cell Carcinoma: Staging, HPV Status, and Multimodality Treatment | Head and Neck Cancer Management Notes | `hn_mgmt_notes` | Head and Neck Cancer Management Notes and Oncology/Radiation Oncology/ENT Head Neck Surgery/Oral Maxillofacial/Reconstructive Surgery Flap/Pathology HPV/Radiology PET-CT/Speech Therapy Swallowing/Dentistry Pre-RT/Dietitian PEG/Pain Palliative/Pharmacy Immunotherapy/Nursing/Social Work Tobacco Cessation Coordination | `textarea` |  |  |  |
-
-### Hepatocellular Carcinoma — `oncology_hepatocellular_carcinoma_cf`
-
-Screen: 1 page(s) · 1 section(s) · 2 field(s) · UI LIVE · DB UNBOUND
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
 
 | Page | Section | Field id | Label | Type | Req | Bind | Opts |
 |---|---|---|---|---|---|---|---|
-| Hepatocellular Carcinoma HCC — BCLC Staging and Locoregional Systemic Therapy | Epidemiology, Risk Factors, Surveillance, and Staging | `hcc_f1` | HCC Evaluation: EPIDEMIOLOGY (41210 NEW CASES US 2023; SIXTH MOST COMMON CANCER GLOBALLY; MOST COMMON PRIMARY LIVER MALIGNANCY; MALE PREDOMINANCE 3:1; RISING INCIDENCE NASH RELATED; RISK FACTORS (CIRRHOSIS MOST IMPORTANT ANY ETIOLOGY; HEPATITIS B HBV HIGHEST GLOBAL RISK EVEN WITHOUT CIRRHOSIS; HEPATITIS C HCV POST-CIRRHOTIC; NASH NAFLD INCREASING CAUSE US; ALCOHOL CIRRHOSIS; HEMOCHROMATOSIS; ALPHA-1 ANTITRYPSIN DEFICIENCY; AFLATOXIN B1 DEVELOPING NATIONS; HEPATIC ADENOMA RARE; SURVEILLANCE (LIVER ULTRASOUND EVERY 6 MONTHS ALL CIRRHOSIS; ADD AFP IF FEASIBLE; HIGH-RISK HBV WITHOUT CIRRHOSIS ALSO SURVEILLANCE; DIAGNOSIS (LI-RADS CRITERIA CT OR MRI LIVER PROTOCOL; LR-5 ARTERIAL HYPERENHANCEMENT PLUS WASHOUT Plus CAPSULE; BIOPSY NOT REQUIRED LR-5 DIAGNOSTIC; BIOPSY ATYPICAL LESIONS; AFP ALPHA-FETOPROTEIN USEFUL MONITORING NOT DIAGNOSTIC ALONE; AFP OVER 400 DIAGNOSTIC WITH IMAGING; BCLC BARCELONA CLINIC LIVER CANCER STAGING (BCLC 0 VERY EARLY: SINGLE UNDER 2 CM PS 0 CHILD-PUGH A; BCLC A EARLY: SINGLE Or UP TO 3 UNDER 3 CM PS 0 CHILD-PUGH A-B; BCLC B INTERMEDIATE: MULTINODULAR NO VASCULAR INVASION PS 0 CHILD-PUGH A-B; BCLC C ADVANCED: VASCULAR INVASION Or EXTRAHEPATIC SPREAD PS 1-2; BCLC D END-STAGE: CHILD-PUGH C Or PS 3-4; LIVER FUNCTION CRITICAL TREATMENT SELECTION (CHILD-PUGH A-B ELIGIBLE ACTIVE TREATMENT; MELD SCORE TRANSPLANT PRIORITIZATION) | `text` |  |  |  |
-| Hepatocellular Carcinoma HCC — BCLC Staging and Locoregional Systemic Therapy | Epidemiology, Risk Factors, Surveillance, and Staging | `hcc_f2` | Locoregional and Systemic Treatment | `select` |  |  |  |
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
 
-### Hodgkin Lymphoma — `oncology_lymphoma_hodgkin_cf`
+### Gynecology Board — `gynecology_board_cf`
 
-Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Hodgkin Lymphoma — PET Staging, ABVD/BV-AVD, Relapse, Late Effects | Staging and Risk Stratification | `staging_hl` | Hodgkin Lymphoma Staging and Risk (ANN ARBOR STAGING: Stage I: single lymph node region; Stage II: 2+ regions same side diaphragm; Stage III: both sides of diaphragm; Stage IV: extranodal involvement (liver, bone marrow); MODIFIERS: A = no symptoms; B = B symptoms (fever >38, night sweats, weight loss >10% in 6 months); E = contiguous extranodal site; BULKY DISEASE: mediastinal mass >=1/3 chest diameter; nodal mass >=10 cm; FAVORABLE vs. UNFAVORABLE EARLY-STAGE (GHSG German Hodgkin Study Group): FAVORABLE (Stage I-II): no risk factors (B symptoms, >3 nodal sites, large mediastinum, elevated ESR); UNFAVORABLE EARLY-STAGE: any risk factor; ADVANCED STAGE (III-IV): IPS (International Prognostic Score 0-7): albumin <4, Hgb <10.5, male, stage IV, age >=45, WBC >=15,000, lymphocyte count <600 or <8% of WBC; IPS >=4: poorer prognosis; PET STAGING (FDG-PET/CT): Lugano classification (Deauville 1-5 scoring); INTERIM PET after 2 cycles: PET-adapted therapy decision; Deauville 1-3 = negative; 4-5 = positive (residual disease; escalate) | `text` |  |  |  |
-| Hodgkin Lymphoma — PET Staging, ABVD/BV-AVD, Relapse, Late Effects | Staging and Risk Stratification | `first_line` | First-Line Chemotherapy Regimens | `select` |  |  |  |
-| Hodgkin Lymphoma — PET Staging, ABVD/BV-AVD, Relapse, Late Effects | Relapse Treatment and Late Effects | `relapse_tx` | Relapsed/Refractory Hodgkin Lymphoma (SALVAGE CHEMOTHERAPY + ASCT: gold standard for relapsed cHL; SALVAGE REGIMENS: GDP (gemcitabine + dexamethasone + cisplatin); ICE (ifosfamide + carboplatin + etoposide); DHAP; IGEV; achieve CR or PR then ASCT; PET-negative before ASCT: best predictor of ASCT success; BRENTUXIMAB VEDOTIN (BV) POST-ASCT: AETHERA trial: BV Q3W x16 cycles post-ASCT consolidation; reduced relapse 43%; approved for post-ASCT consolidation in high-risk patients (refractory primary, relapse <12 months, extranodal disease); CHECKPOINT INHIBITORS: PD-L1 overexpressed in cHL (9p24.1 amplification; EBV+); PEMBROLIZUMAB (Keynote-204): superior to BV as third-line; ORR 65-70%; CR 25%; NIVOLUMAB (CheckMate 205): similar ORR 65-70%; approved for relapsed cHL after 3 lines; PEMBROLIZUMAB FIRST RELAPSE: KEYNOTE-086: pembrolizumab effective post-ASCT relapse; PEMBROLIZUMAB + SALVAGE: combinations being studied; ALLOGENEIC SCT: for multiple relapses post-ASCT; GVHD is therapeutic (graft-vs-Hodgkin effect) | `text` |  |  |  |
-| Hodgkin Lymphoma — PET Staging, ABVD/BV-AVD, Relapse, Late Effects | Relapse Treatment and Late Effects | `late_effects` | Long-Term Surveillance and Late Effects | `select` |  |  |  |
-
-### Immunotherapy Toxicity (irAE) — `oncology_immunotherapy_toxicity_cf`
-
-Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
 
 | Page | Section | Field id | Label | Type | Req | Bind | Opts |
 |---|---|---|---|---|---|---|---|
-| ICI Toxicity — irAE Classification, Management, and Rechallenge | irAE Classification and General Principles | `ctcae_grading` | CTCAE Grading and General Management (CTCAE v5 grading: Grade 1: asymptomatic/mild; Grade 2: moderate, limiting instrumental ADL; Grade 3: severe, limiting self-care ADL, hospitalization indicated; Grade 4: life-threatening; Grade 5: death; General management: GRADE 1 — continue ICI + symptomatic Rx; GRADE 2 — hold ICI, oral prednisone 0.5-1 mg/kg/day, restart when <G1; GRADE 3 — hold ICI, IV methylprednisolone 1-2 mg/kg/day (IV preferred for severe); add infliximab 5 mg/kg IV if no improvement 48-72h (EXCEPT hepatitis — adds hepatotoxicity); GRADE 4 — PERMANENTLY DISCONTINUE ICI; IV methylprednisolone; ICU admission; multidisciplinary input; organ-specific consultation) | `text` |  |  |  |
-| ICI Toxicity — irAE Classification, Management, and Rechallenge | irAE Classification and General Principles | `irae_kinetics` | irAE Kinetics and Common Presentations | `select` |  |  |  |
-| ICI Toxicity — irAE Classification, Management, and Rechallenge | Organ-Specific irAE Protocols | `colitis` | ICI-Associated Colitis (GRADE 2: hold ICI; prednisone 1 mg/kg/day; taper over 4-6 weeks; if no improvement 3-5 days: add infliximab 5 mg/kg IV (anti-TNF); vedolizumab (anti-integrin, gut-selective) for infliximab-refractory colitis; GRADE 3-4: IV methylprednisolone 1-2 mg/kg; infliximab for non-response; colonoscopy for grade 3+ (ulcerative colitis-like pattern); avoid mesalamine (no role); stool studies to exclude infectious colitis (C. diff, CMV, bacterial); CMV colitis: ganciclovir; GI consultation; GI irAE with CTLA-4 > PD-1; combination ipilimumab + nivolumab: highest risk 15-20%) | `text` |  |  |  |
-| ICI Toxicity — irAE Classification, Management, and Rechallenge | Organ-Specific irAE Protocols | `pneumonitis` | ICI-Associated Pneumonitis | `select` |  |  |  |
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
 
-### Lung Cancer — `lung_cancer_management_cf`
+### Hematology Board — `hematology_board_cf`
 
-Screen: 1 page(s) · 3 section(s) · 12 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Lung Cancer Visit | Diagnosis and Staging | `histology` | Histology | `select` |  |  |  |
-| Lung Cancer Visit | Diagnosis and Staging | `stage` | Stage | `select` |  |  |  |
-| Lung Cancer Visit | Diagnosis and Staging | `ps_ecog` | ECOG Performance Status | `select` |  |  |  |
-| Lung Cancer Visit | Molecular Profile | `egfr` | EGFR Mutation | `select` |  |  |  |
-| Lung Cancer Visit | Molecular Profile | `alk` | ALK Fusion | `select` |  |  |  |
-| Lung Cancer Visit | Molecular Profile | `ros1` | ROS1 Fusion | `select` |  |  |  |
-| Lung Cancer Visit | Molecular Profile | `pdl1_tps` | PD-L1 TPS (%) | `number` |  |  |  |
-| Lung Cancer Visit | Molecular Profile | `kras_g12c` | KRAS G12C | `select` |  |  |  |
-| Lung Cancer Visit | Molecular Profile | `tmb` | TMB (mut/Mb) | `number` |  |  |  |
-| Lung Cancer Visit | Current Treatment | `regimen` | Treatment | `select` |  |  |  |
-| Lung Cancer Visit | Current Treatment | `cycle` | Cycle/Fraction Number | `number` |  |  |  |
-| Lung Cancer Visit | Current Treatment | `notes` | Assessment and Plan | `textarea` |  |  |  |
-
-### Lung Cancer — `oncology_lung_cancer_cf`
-
-Screen: 1 page(s) · 3 section(s) · 20 field(s) · UI LIVE · DB UNBOUND
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
 
 | Page | Section | Field id | Label | Type | Req | Bind | Opts |
 |---|---|---|---|---|---|---|---|
-| Lung Cancer Management | Histology, Staging, and Molecular | `lc_histology` | Histology | `select` |  |  |  |
-| Lung Cancer Management | Histology, Staging, and Molecular | `lc_staging` | Stage (AJCC 9th/IASLC) | `select` |  |  |  |
-| Lung Cancer Management | Histology, Staging, and Molecular | `lc_egfr` | EGFR Mutation Status | `select` |  |  |  |
-| Lung Cancer Management | Histology, Staging, and Molecular | `lc_alk` | ALK Rearrangement | `select` |  |  |  |
-| Lung Cancer Management | Histology, Staging, and Molecular | `lc_ros1` | ROS1 Rearrangement | `select` |  |  |  |
-| Lung Cancer Management | Histology, Staging, and Molecular | `lc_kras` | KRAS Mutation | `select` |  |  |  |
-| Lung Cancer Management | Histology, Staging, and Molecular | `lc_braf` | BRAF V600E (NSCLC) | `select` |  |  |  |
-| Lung Cancer Management | Histology, Staging, and Molecular | `lc_met` | MET Exon 14 Skipping | `select` |  |  |  |
-| Lung Cancer Management | Histology, Staging, and Molecular | `lc_ret` | RET Fusion | `select` |  |  |  |
-| Lung Cancer Management | Histology, Staging, and Molecular | `lc_ntrk` | NTRK Fusion | `select` |  |  |  |
-| Lung Cancer Management | Histology, Staging, and Molecular | `lc_pdl1` | PD-L1 TPS (Tumor Proportion Score) | `select` |  |  |  |
-| Lung Cancer Management | Local/Regional Therapy | `lc_surgery` | Surgical Resection | `select` |  |  |  |
-| Lung Cancer Management | Local/Regional Therapy | `lc_radiation` | Radiation Therapy | `select` |  |  |  |
-| Lung Cancer Management | Local/Regional Therapy | `lc_durvalumab` | Durvalumab Consolidation (PACIFIC - stage III CRT) | `select` |  |  |  |
-| Lung Cancer Management | Systemic Therapy | `lc_targeted` | Targeted Therapy | `select` |  |  |  |
-| Lung Cancer Management | Systemic Therapy | `lc_immunotherapy` | Immunotherapy | `select` |  |  |  |
-| Lung Cancer Management | Systemic Therapy | `lc_chemo_sclc` | SCLC Chemotherapy | `select` |  |  |  |
-| Lung Cancer Management | Systemic Therapy | `lc_adjuvant` | Adjuvant Therapy (resected NSCLC) | `select` |  |  |  |
-| Lung Cancer Management | Systemic Therapy | `lc_pci` | Prophylactic Cranial Irradiation (SCLC) | `select` |  |  |  |
-| Lung Cancer Management | Systemic Therapy | `lc_notes` | Additional Notes | `textarea` |  |  |  |
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
 
-### Lung Cancer NSCLC — `oncology_lung_cancer_nsclc_cf`
+### Hematology/Oncology Board — `hematology_oncology_board_cf`
 
-Screen: 1 page(s) · 1 section(s) · 2 field(s) · UI LIVE · DB UNBOUND
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
 
 | Page | Section | Field id | Label | Type | Req | Bind | Opts |
 |---|---|---|---|---|---|---|---|
-| Non-Small Cell Lung Cancer NSCLC — Molecular Testing and Targeted Therapy | Histology, Molecular Testing, and Staging | `nsclc_f1` | NSCLC Evaluation: EPIDEMIOLOGY (235000 NEW CASES US 2023; LEADING CANCER DEATH BOTH SEXES; NSCLC 85 pct OF ALL LUNG CANCER; SMOKING CAUSE 85 pct LUNG CANCER; RADON SECOND LEADING ENVIRONMENTAL CAUSE; ASBESTOS ARSENIC CHROMIUM; NEVER-SMOKER LUNG CANCER INCREASING ESPECIALLY ADENOCARCINOMA EGFR MUTATIONS; HISTOLOGICAL SUBTYPES NSCLC (ADENOCARCINOMA MOST COMMON 40 pct: PERIPHERAL OFTEN; LEPIDIC ACINAR PAPILLARY MICROPAPILLARY SOLID; EGFR ALK ROS1 KRAS MET Mutations More Common; SQUAMOUS CELL CARCINOMA 30 pct: CENTRAL HILAR; CAVITATING; SMOKING STRONGLY ASSOCIATED; SQUAMOUS MARKERS P40 P63 CK5/6; LARGE CELL CARCINOMA 10-15 pct; OTHER: ADENOSQUAMOUS; SARCOMATOID; MOLECULAR BIOMARKER TESTING MANDATORY ALL ADVANCED NSCLC (EGFR EXON 19 DEL AND L858R MOST COMMON 10-15 pct US 40-50 pct ASIAN NEVER SMOKERS; OSIMERTINIB THIRD GENERATION TKI PREFERRED; EGFR EXON 20 INSERTION AMIVANTAMAB MOBOCERTINIB; ALK FUSION EML4-ALK 3-7 pct: ALECTINIB BRIGATINIB LORLATINIB; ROS1 FUSION 1-2 pct CRIZOTINIB ENTRECTINIB; BRAF V600E 2 pct DABRAFENIB TRAMETINIB; NTRK FUSION LAROTRECTINIB ENTRECTINIB; RET FUSION 1-2 pct SELPERCATINIB PRALSETINIB; KRAS G12C 13 pct SOTORASIB ADAGRASIB; MET EXON 14 SKIP 3 pct CAPMATINIB TEPOTINIB; PD-L1 EXPRESSION PEMBROLIZUMAB IMMUNO; STK11 KEAP1 CO-MUTATIONS PREDICT IMMUNOTHERAPY RESISTANCE; TMB TUMOR MUTATIONAL BURDEN; STAGING TNM AJCC 9TH EDITION: STAGE I-IV SURGICAL MEDICAL MANAGEMENT DECISIONS; PET CT BRAIN MRI STANDARD STAGING) | `text` |  |  |  |
-| Non-Small Cell Lung Cancer NSCLC — Molecular Testing and Targeted Therapy | Histology, Molecular Testing, and Staging | `nsclc_f2` | Targeted Therapy and Immunotherapy | `select` |  |  |  |
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
 
-### Lymphoma — `oncology_lymphoma_cf`
+### Hepatology Board — `hepatology_board_cf`
 
-Screen: 1 page(s) · 1 section(s) · 2 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Lymphoma — Hodgkin and Non-Hodgkin | Staging and Therapy | `lymph_f1` | Lymphoma Classification: HODGKIN (10%): Reed-Sternberg Cells CD15+ CD30+; Bimodal Age 20s and 60s; EBV Association; SUBTYPES: Nodular Sclerosis (70%); Mixed Cellularity; Lymphocyte-Rich; Lymphocyte-Depleted; NLPHL (CD20+ Popcorn Cells); NON-HODGKIN (90%): B-CELL (85%): DLBCL 30% (Aggressive; GCB vs ABC Subtype by COO; c-MYC BCL2 Double-Hit = High Grade); FOLLICULAR 20% (Indolent; Grade 1-2; Bcl-2 t(14;18); Rarely Cured; Watch-Wait Low Burden); MANTLE CELL (Cyclin D1 t(11;14); Blastoid Aggressive); BURKITT (c-MYC t(8;14); HIV; EBV; Highly Aggressive; RCHOP Not Enough); T-CELL (15%): PTCL; ALCL ALK+ (Younger Better Prognosis; Brentuximab CD30); Angioimmunoblastic; ANN ARBOR: I Single Region; II Same Side Diaphragm; III Both Sides; IV Extranodal; PET CT RESPONSE: DEAUVILLE 1-5 (4-5 = Positive) | `text` |  |  |  |
-| Lymphoma — Hodgkin and Non-Hodgkin | Staging and Therapy | `lymph_f2` | Treatment by Lymphoma Subtype | `select` |  |  |  |
-
-### Melanoma — `oncology_melanoma_cf`
-
-Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
 
 | Page | Section | Field id | Label | Type | Req | Bind | Opts |
 |---|---|---|---|---|---|---|---|
-| Melanoma: Staging, Molecular Profiling, Targeted Therapy, and Immunotherapy | Melanoma Staging, Molecular Profiling, and Special Subtypes | `mel_class` | AJCC 8th: Primary T1-4 (a/b) Thickness Ulceration; N: In-Transit Satellite Microsatellite Nodal; M1a-1d LDH; BRAF V600E 50% Cutaneous; NRAS; NF1; GNAQ/GNA11 Uveal; KIT Acral; c-KIT Imatinib; PD-L1; Tumor Mutational Burden; Acral Lentiginous; Desmoplastic | `select` |  |  |  |
-| Melanoma: Staging, Molecular Profiling, Targeted Therapy, and Immunotherapy | Melanoma Staging, Molecular Profiling, and Special Subtypes | `mel_adjuvant` | Adjuvant Melanoma Stage III: Pembrolizumab KEYNOTE-054 64% DMFS; Nivolumab CheckMate 238; Dabrafenib+Trametinib COMBI-AD BRAF+ 58% vs 39% RFS; After Complete Resection 1 Year; Stage IIB-IIC Pembrolizumab KEYNOTE-716 -- ADJUVANT THERAPY RESECTED MELANOMA: STAGE IIB/IIC [HIGH-RISK STAGE II; T3b-T4b; NO NODES]: KEYNOTE-716 NEJM 2022: PEMBROLIZUMAB x1 YEAR VS PLACEBO: DMFS 88.1% vs 82.2% AT 2Y; FDA 2021; APPROACH [PEMBROLIZUMAB 200 mg Q3W x1 YEAR; CONFIRM TUMOR SEQUENCING; DISCUSS IRAE RISK]; STAGE III [RESECTED; ANY SUBSTAGE EXCEPT STAGE IIIA LOW RISK]: PEMBROLIZUMAB [KEYTRUDA; KEYNOTE-054 NEJM 2018: PEM 200 mg Q3W x1 YEAR vs PLACEBO: DMFS 75.4% vs 61.4% AT 42 MONTHS; RFS IMPROVED; FDA 2019; ALSO IV IMMUNOTHERAPY NAIVE]; NIVOLUMAB [OPDIVO; CHECKMATE 238 NEJM 2017: NIVO 3 mg/kg Q2W vs IPILIMUMAB 10 mg/kg Q12W: RFS 70.5% vs 60.8% AT 4Y; LESS GRADE 3-4 TOXICITY; FDA 2017]; BRAF+ ADJUVANT [DABRAFENIB+TRAMETINIB [TAFINLAR+MEKINIST; COMBI-AD LANCET 2017+LONG-TERM: BRAF V600E/K STAGE III; RFS 58% vs 39% DOUBLET vs PLACEBO AT 5Y; OS 65% vs 54%; FDA 2018; CHOICE BETWEEN BRAF TARGETED vs IO ADJUVANT]; PREFER IO IF LIKELY BETTER CHOICE [NRAS; BRAF AFTER IO FAILURE]; PREFER BRAF DOUBLET IF RAPID RISK REDUCTION NEEDED OR IO CONTRAINDICATED]; DURATION [ALL ADJUVANT: 1 YEAR; MONITOR EVERY 3 MONTHS; IMAGING EVERY 6 MONTHS] | `text` |  |  |  |
-| Melanoma: Staging, Molecular Profiling, Targeted Therapy, and Immunotherapy | Advanced/Metastatic Melanoma: Targeted Therapy and Immunotherapy | `mel_drugs` | First-Line Unresectable: Pembrolizumab KEYNOTE-006 33.7% 5yr OS vs Ipilimumab; Nivo+Ipi CheckMate 067 52% 10yr OS; Relatlimab+Nivo RELATIVITY-047 NEJM 2022 10.1m PFS vs 4.6m; BRAF+ Encorafenib+Binimetinib COLUMBUS PFS 14.9m; Dabrafenib+Trametinib COMBI-d/v; Vemurafenib+Cobimetinib | `select` |  |  |  |
-| Melanoma: Staging, Molecular Profiling, Targeted Therapy, and Immunotherapy | Advanced/Metastatic Melanoma: Targeted Therapy and Immunotherapy | `mel_notes` | Melanoma Management Notes and Oncology/Dermatology/Radiation/Surgery/Ophthalmology Uveal/Neurosurgery CNS/Pharmacy/Nursing Coordination | `textarea` |  |  |  |
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
+
+### Hospital Medicine Board — `hospital_medicine_board_cf`
+
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
+
+### Infectious Disease Board — `infectious_disease_board_cf`
+
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
+
+### Internal Medicine Board — `internal_medicine_board_cf`
+
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
+
+### Interventional Cardiology Board — `interventional_cardiology_board_cf`
+
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
+
+### Interventional Radiology Board — `interventional_radiology_board_cf`
+
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
+
+### Maternal-Fetal Medicine Board — `maternal_fetal_medicine_board_cf`
+
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
+
+### Medical Genetics Board — `medical_genetics_board_cf`
+
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
+
+### Medical Oncology Board — `medical_oncology_board_cf`
+
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
+
+### Neonatology Board — `neonatology_board_cf`
+
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
+
+### Nephrology Board — `nephrology_board_cf`
+
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
+
+### Neurology Board — `neurology_board_cf`
+
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
+
+### OB/GYN Board — `ob_gyn_board_cf`
+
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
+
+### Obstetrics Board — `obstetrics_board_cf`
+
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
+
+### Occupational Medicine Board — `occupational_medicine_board_cf`
+
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
+
+### Oncology Board — `oncology_board_cf`
+
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
+
+### Operations Board — `operations_board_cf`
+
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
+
+### Ophthalmology Board — `ophthalmology_board_cf`
+
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
+
+### Orthopedic Surgery Board — `orthopedic_surgery_board_cf`
+
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
+
+### Orthopedics Board — `orthopedics_board_cf`
+
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
+
+### Pain Management Board — `pain_management_board_cf`
+
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
+
+### Pain Medicine Board — `pain_medicine_board_cf`
+
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
+
+### Palliative Care Board — `palliative_care_board_cf`
+
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
+
+### Pediatric Board — `pediatric_board_cf`
+
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
+
+### Pediatric Subspecialties Board — `pediatric_subspecialties_board_cf`
+
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
+
+### Pediatrics Board — `pediatrics_board_cf`
+
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
+
+### Plastic Surgery Board — `plastic_surgery_board_cf`
+
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
+
+### Preventive Board — `preventive_board_cf`
+
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
+
+### Preventive Medicine Board — `preventive_medicine_board_cf`
+
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
+
+### Primary Care Board — `primary_care_board_cf`
+
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
+
+### Psychiatry Board — `psychiatry_board_cf`
+
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
+
+### Pulmonology Board — `pulmonology_board_cf`
+
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
+
+### Quality Board — `quality_board_cf`
+
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
+
+### RCM Board — `rcm_board_cf`
+
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
+
+### Radiation Oncology Board — `radiation_oncology_board_cf`
+
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
+
+### Radiology Board — `radiology_board_cf`
+
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
+
+### Reference Board — `reference_board_cf`
+
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
+
+### Reproductive Medicine Board — `reproductive_medicine_board_cf`
+
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
+
+### Rheumatology Board — `rheumatology_board_cf`
+
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
+
+### Scheduling Board — `scheduling_board_cf`
+
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
+
+### Sleep Medicine Board — `sleep_medicine_board_cf`
+
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |

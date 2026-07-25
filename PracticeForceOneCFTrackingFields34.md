@@ -1,940 +1,976 @@
-# CF Tracking — Field-Level Detail (part 34 of 40)
+# CF Tracking — Field-Level Detail (part 34 of 41)
 
-Companion to [PracticeForceOneCFTracking](PracticeForceOneCFTracking). Domains in this part: **Urgent Care**, **ENT**, **Obstetrics**, **Operations**, **Pediatric Subspecialties**, **Plastic Surgery**, **Preventive Medicine**, **Women's Health**.
+Companion to [PracticeForceOneCFTracking](PracticeForceOneCFTracking). Domains in this part: **Care Coordination**, **Reproductive Medicine**, **Sleep Medicine**, **Colorectal Surgery**, **Gynecology**, **Occupational Medicine**, **Orthopedic Surgery**, **Urgent Care**.
 
 Every field of every published CF definition in these domains, exactly as the runtime renders it (read live from `/api/form-configurations`). `bind` is the write target when the definition overrides the field id.
 
-## Urgent Care
+## Care Coordination
 
-### Skin Infection / I&D — `urgent_care_skin_infection_cf`
+### Skilled Nursing Home Visit — `home_health_skilled_nursing_cf`
 
-Screen: 1 page(s) · 4 section(s) · 21 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Skin Infection and Abscess Management | Infection Type and Classification | `ssti_type` | Infection Type | `select` |  |  |  |
-| Skin Infection and Abscess Management | Infection Type and Classification | `ssti_location` | Location of Infection | `text` |  |  |  |
-| Skin Infection and Abscess Management | Infection Type and Classification | `ssti_size_cm` | Size of Abscess or Erythema (cm x cm) | `text` |  |  |  |
-| Skin Infection and Abscess Management | Infection Type and Classification | `ssti_fluctuance` | Fluctuance Present | `select` |  |  |  |
-| Skin Infection and Abscess Management | Infection Type and Classification | `ssti_lymphangitis` | Lymphangitic Streaking | `select` |  |  |  |
-| Skin Infection and Abscess Management | Infection Type and Classification | `ssti_severity` | Severity Classification | `select` |  |  |  |
-| Skin Infection and Abscess Management | Infection Type and Classification | `ssti_immunocompromised` | Immunocompromised Status | `select` |  |  |  |
-| Skin Infection and Abscess Management | Incision and Drainage Procedure | `ssti_id_performed` | I&D Performed | `select` |  |  |  |
-| Skin Infection and Abscess Management | Incision and Drainage Procedure | `ssti_anesthesia` | Anesthesia for I&D | `select` |  |  |  |
-| Skin Infection and Abscess Management | Incision and Drainage Procedure | `ssti_drainage_volume` | Drainage Character | `select` |  |  |  |
-| Skin Infection and Abscess Management | Incision and Drainage Procedure | `ssti_culture_sent` | Wound Culture Sent | `select` |  |  |  |
-| Skin Infection and Abscess Management | Incision and Drainage Procedure | `ssti_packing` | Wound Packing | `select` |  |  |  |
-| Skin Infection and Abscess Management | Incision and Drainage Procedure | `ssti_packing_removal` | Packing Removal | `select` |  |  |  |
-| Skin Infection and Abscess Management | Antibiotic Selection | `ssti_antibiotic` | Antibiotic Prescribed | `select` |  |  |  |
-| Skin Infection and Abscess Management | Antibiotic Selection | `ssti_mrsa_risk` | MRSA Risk Assessment | `select` |  |  |  |
-| Skin Infection and Abscess Management | Disposition and Follow-Up | `ssti_disposition` | Disposition | `select` |  |  |  |
-| Skin Infection and Abscess Management | Disposition and Follow-Up | `ssti_necrotizing_screen` | Necrotizing Fasciitis Screening | `select` |  |  |  |
-| Skin Infection and Abscess Management | Disposition and Follow-Up | `ssti_wound_care` | Wound Care Instructions | `select` |  |  |  |
-| Skin Infection and Abscess Management | Disposition and Follow-Up | `ssti_follow_up_plan` | Follow-Up Plan | `select` |  |  |  |
-| Skin Infection and Abscess Management | Disposition and Follow-Up | `ssti_return_precautions` | Return Precautions (rapid spread, fever, red streaking, numbness, extreme pain, worsening) | `textarea` |  |  |  |
-| Skin Infection and Abscess Management | Disposition and Follow-Up | `ssti_notes` | Clinical Notes | `textarea` |  |  |  |
-
-### URI Antibiotic Decision — `urgent_care_upper_respiratory_cf`
-
-Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
+Screen: 1 page(s) · 4 section(s) · 25 field(s) · UI LIVE · DB UNBOUND
 
 | Page | Section | Field id | Label | Type | Req | Bind | Opts |
 |---|---|---|---|---|---|---|---|
-| Upper Respiratory Infections — Antibiotic Decision Framework | Pharyngitis — Centor/McIsaac and RADT | `centor_score` | McIsaac Score (1 pt each: tonsillar exudate, tender anterior cervical LAD, fever >38C, absent cough; -1 pt if age >=45; total -1 to 4; 0-1: no test or antibiotic; 2-3: RADT (rapid antigen detection test); 4+: empiric antibiotics; negative RADT in adults: no further testing; negative RADT in children: throat culture (higher sensitivity); treatment if GAS positive: amoxicillin 500 mg BID x 10 days or penicillin V 500 mg BID x 10 days; PCN allergy: azithromycin 5-day Z-pack or cephalexin 500 mg BID x 10 days) | `number` |  |  |  |
-| Upper Respiratory Infections — Antibiotic Decision Framework | Pharyngitis — Centor/McIsaac and RADT | `sinusitis_criteria` | Acute Bacterial Sinusitis Criteria (IDSA 2012: viral URI + any of: (1) onset with severe symptoms (fever >=39C + purulent nasal discharge/facial pain) x >=3-4 days; or (2) worsening symptoms after initial improvement (double sickening); or (3) persistent symptoms >=10 days without improvement; most URI NOT bacterial — viral etiology 98-99% first 7-10 days; first-line: amoxicillin-clavulanate 875/125 mg BID x 5-7 days; beta-lactam allergy: doxycycline 100 mg BID x 5-7 days or levofloxacin 500 mg QD x 5 days; no imaging required for uncomplicated; CHILLS adjunct: CT for complications (orbital, intracranial)) | `text` |  |  |  |
-| Upper Respiratory Infections — Antibiotic Decision Framework | Acute Otitis Media and Otitis Externa | `aom_criteria` | AOM Antibiotic Decision (AAP 2013) | `select` |  |  |  |
-| Upper Respiratory Infections — Antibiotic Decision Framework | Acute Otitis Media and Otitis Externa | `otitis_externa` | Otitis Externa (swimmer ear; bacteria: Pseudomonas, Staphylococcus aureus; ear pain with tragus manipulation + erythema, edema, exudate in canal; no systemic antibiotics; topical ciprofloxacin-hydrocortisone drops 4 drops BID x 7 days; alternative: ofloxacin; keep ear dry; ear wick if canal edematous; necrotizing (malignant) OE: DM/immunocompromised; Pseudomonas extending to bone; CT skull base; IV antipseudomonal; ENT; 6-8 weeks IV antibiotics) | `text` |  |  |  |
+| Home Health Skilled Nursing Visit | Visit Information | `hh_visit_number` | Visit Number in Current Episode | `number` |  |  |  |
+| Home Health Skilled Nursing Visit | Visit Information | `hh_visit_type` | Primary Skilled Service This Visit | `select` |  |  |  |
+| Home Health Skilled Nursing Visit | Visit Information | `hh_diagnosis` | Primary Diagnosis Driving Home Health | `text` |  |  |  |
+| Home Health Skilled Nursing Visit | Visit Information | `hh_homebound_status` | Homebound Status Confirmed | `select` |  |  |  |
+| Home Health Skilled Nursing Visit | Visit Information | `hh_physician` | Certifying Physician | `text` |  |  |  |
+| Home Health Skilled Nursing Visit | Vital Signs and Functional Assessment | `hh_bp` | Blood Pressure (mmHg) | `text` |  |  |  |
+| Home Health Skilled Nursing Visit | Vital Signs and Functional Assessment | `hh_hr` | Heart Rate (bpm) | `text` |  |  |  |
+| Home Health Skilled Nursing Visit | Vital Signs and Functional Assessment | `hh_temp` | Temperature | `text` |  |  |  |
+| Home Health Skilled Nursing Visit | Vital Signs and Functional Assessment | `hh_o2sat` | O2 Saturation (%) | `text` |  |  |  |
+| Home Health Skilled Nursing Visit | Vital Signs and Functional Assessment | `hh_weight` | Weight (lbs / kg) | `text` |  |  |  |
+| Home Health Skilled Nursing Visit | Vital Signs and Functional Assessment | `hh_pain_scale` | Pain Level (0-10) | `select` |  |  |  |
+| Home Health Skilled Nursing Visit | Vital Signs and Functional Assessment | `hh_functional_status` | Functional Status Compared to Last Visit | `select` |  |  |  |
+| Home Health Skilled Nursing Visit | Vital Signs and Functional Assessment | `hh_fall_risk` | Fall Risk Assessment | `select` |  |  |  |
+| Home Health Skilled Nursing Visit | Skilled Services Performed | `hh_wound_description` | Wound Assessment (size, stage, wound bed, exudate, periwound, odor) | `textarea` |  |  |  |
+| Home Health Skilled Nursing Visit | Skilled Services Performed | `hh_wound_dressing` | Wound Dressing Applied | `select` |  |  |  |
+| Home Health Skilled Nursing Visit | Skilled Services Performed | `hh_iv_therapy` | IV Therapy This Visit | `select` |  |  |  |
+| Home Health Skilled Nursing Visit | Skilled Services Performed | `hh_education` | Patient and Caregiver Education | `select` |  |  |  |
+| Home Health Skilled Nursing Visit | Skilled Services Performed | `hh_services_notes` | Skilled Service Notes (procedures, patient response, education outcomes) | `textarea` |  |  |  |
+| Home Health Skilled Nursing Visit | Care Goals and Discharge Planning | `hh_episode_goals` | Episode Goals (specific, measurable outcomes for this episode of care) | `textarea` |  |  |  |
+| Home Health Skilled Nursing Visit | Care Goals and Discharge Planning | `hh_goal_progress` | Progress Toward Episode Goals | `select` |  |  |  |
+| Home Health Skilled Nursing Visit | Care Goals and Discharge Planning | `hh_discharge_criteria` | Discharge Criteria (what does the patient need to achieve to be discharged?) | `textarea` |  |  |  |
+| Home Health Skilled Nursing Visit | Care Goals and Discharge Planning | `hh_estimated_discharge` | Estimated Discharge Timeline | `select` |  |  |  |
+| Home Health Skilled Nursing Visit | Care Goals and Discharge Planning | `hh_md_notification` | Physician Notification Required | `select` |  |  |  |
+| Home Health Skilled Nursing Visit | Care Goals and Discharge Planning | `hh_next_visit` | Next Scheduled Visit Date and Service | `text` |  |  |  |
+| Home Health Skilled Nursing Visit | Care Goals and Discharge Planning | `hh_notes` | Visit Summary and Care Coordinator Notes | `textarea` |  |  |  |
 
-### Urgent Care Visit — `urgent_care_visit_cf`
+### Social Work — `social_work_assessment_cf`
 
-Screen: 1 page(s) · 3 section(s) · 16 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Urgent Care Visit | Chief Complaint and Triage | `chief_complaint` | Chief Complaint | `text` |  |  |  |
-| Urgent Care Visit | Chief Complaint and Triage | `duration` | Symptom Duration | `text` |  |  |  |
-| Urgent Care Visit | Chief Complaint and Triage | `triage_level` | ESI Triage Level | `select` |  |  |  |
-| Urgent Care Visit | Chief Complaint and Triage | `onset` | Onset | `select` |  |  |  |
-| Urgent Care Visit | Vital Signs | `temp` | Temperature (°F) | `number` |  |  |  |
-| Urgent Care Visit | Vital Signs | `hr` | Heart Rate | `number` |  |  |  |
-| Urgent Care Visit | Vital Signs | `rr` | Respiratory Rate | `number` |  |  |  |
-| Urgent Care Visit | Vital Signs | `sbp` | SBP (mmHg) | `number` |  |  |  |
-| Urgent Care Visit | Vital Signs | `dbp` | DBP (mmHg) | `number` |  |  |  |
-| Urgent Care Visit | Vital Signs | `spo2` | SpO2 (%) | `number` |  |  |  |
-| Urgent Care Visit | Vital Signs | `pain_score` | Pain Score (0-10) | `number` |  |  |  |
-| Urgent Care Visit | Assessment and Plan | `working_diagnosis` | Working Diagnosis | `text` |  |  |  |
-| Urgent Care Visit | Assessment and Plan | `treatment_given` | Treatment Administered in Office | `textarea` |  |  |  |
-| Urgent Care Visit | Assessment and Plan | `disposition` | Disposition | `select` |  |  |  |
-| Urgent Care Visit | Assessment and Plan | `return_precautions` | Return Precautions Given | `textarea` |  |  |  |
-| Urgent Care Visit | Assessment and Plan | `prescriptions` | Prescriptions Written | `textarea` |  |  |  |
-
-## ENT
-
-### Audiology — `audiology_evaluation_cf`
-
-Screen: 1 page(s) · 3 section(s) · 14 field(s) · UI LIVE · DB UNBOUND
+Screen: 1 page(s) · 2 section(s) · 13 field(s) · UI LIVE · DB UNBOUND
 
 | Page | Section | Field id | Label | Type | Req | Bind | Opts |
 |---|---|---|---|---|---|---|---|
-| Audiology Evaluation | Pure Tone Audiometry | `pta_right` | PTA Right (dB HL) | `number` |  |  |  |
-| Audiology Evaluation | Pure Tone Audiometry | `pta_left` | PTA Left (dB HL) | `number` |  |  |  |
-| Audiology Evaluation | Pure Tone Audiometry | `srt_right` | SRT Right (dB HL) | `number` |  |  |  |
-| Audiology Evaluation | Pure Tone Audiometry | `srt_left` | SRT Left (dB HL) | `number` |  |  |  |
-| Audiology Evaluation | Pure Tone Audiometry | `wrs_right` | Word Recognition Score Right (%) | `number` |  |  |  |
-| Audiology Evaluation | Pure Tone Audiometry | `wrs_left` | Word Recognition Score Left (%) | `number` |  |  |  |
-| Audiology Evaluation | Hearing Loss Classification | `type_right` | Type Right | `select` |  |  |  |
-| Audiology Evaluation | Hearing Loss Classification | `type_left` | Type Left | `select` |  |  |  |
-| Audiology Evaluation | Hearing Loss Classification | `degree_right` | Degree Right | `select` |  |  |  |
-| Audiology Evaluation | Hearing Loss Classification | `degree_left` | Degree Left | `select` |  |  |  |
-| Audiology Evaluation | Recommendations | `hearing_aid_recommended` | Hearing aid(s) recommended | `checkbox` |  |  |  |
-| Audiology Evaluation | Recommendations | `hearing_aid_ear` | Hearing Aid Ear | `select` |  |  |  |
-| Audiology Evaluation | Recommendations | `medical_referral` | ENT/medical referral indicated | `checkbox` |  |  |  |
-| Audiology Evaluation | Recommendations | `notes` | Assessment and Recommendations | `textarea` |  |  |  |
-
-### Chronic Sinusitis — `ent_chronic_sinusitis_cf`
-
-Screen: 1 page(s) · 5 section(s) · 23 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Chronic Rhinosinusitis Assessment | CRS Classification | `crs_type` | CRS Phenotype | `select` |  |  |  |
-| Chronic Rhinosinusitis Assessment | CRS Classification | `crs_duration` | Duration and Course | `select` |  |  |  |
-| Chronic Rhinosinusitis Assessment | CRS Classification | `crs_cardina_symptoms` | Cardinal Symptoms (2 required for diagnosis) | `select` |  |  |  |
-| Chronic Rhinosinusitis Assessment | CRS Classification | `crs_vas_score` | Total Symptom VAS Score (0-10, over 5 = moderate-severe) | `number` |  |  |  |
-| Chronic Rhinosinusitis Assessment | CRS Classification | `crs_comorbidities` | Comorbidities (asthma, allergic rhinitis, GERD, immunodeficiency, cystic fibrosis, ciliary dyskinesia) | `textarea` |  |  |  |
-| Chronic Rhinosinusitis Assessment | Diagnostic Evaluation | `crs_endoscopy` | Nasal Endoscopy Findings | `select` |  |  |  |
-| Chronic Rhinosinusitis Assessment | Diagnostic Evaluation | `crs_ct_staging` | CT Sinuses (Lund-Mackay Staging) | `select` |  |  |  |
-| Chronic Rhinosinusitis Assessment | Diagnostic Evaluation | `crs_eosinophil_count` | Blood Eosinophil Count (cells/uL) | `text` |  |  |  |
-| Chronic Rhinosinusitis Assessment | Diagnostic Evaluation | `crs_ige_total` | Total IgE (IU/mL) | `text` |  |  |  |
-| Chronic Rhinosinusitis Assessment | Diagnostic Evaluation | `crs_culture` | Sinus Culture Results (if obtained via endoscopy) | `textarea` |  |  |  |
-| Chronic Rhinosinusitis Assessment | Diagnostic Evaluation | `crs_allergy_testing` | Allergy Testing | `select` |  |  |  |
-| Chronic Rhinosinusitis Assessment | Medical Management | `crs_intranasal_steroid` | Intranasal Corticosteroid | `select` |  |  |  |
-| Chronic Rhinosinusitis Assessment | Medical Management | `crs_saline_irrigation` | Saline Nasal Irrigation | `select` |  |  |  |
-| Chronic Rhinosinusitis Assessment | Medical Management | `crs_oral_steroid` | Oral Corticosteroids | `select` |  |  |  |
-| Chronic Rhinosinusitis Assessment | Medical Management | `crs_antibiotics` | Antibiotics | `select` |  |  |  |
-| Chronic Rhinosinusitis Assessment | Medical Management | `crs_antifungal` | Antifungal (allergic fungal sinusitis) | `select` |  |  |  |
-| Chronic Rhinosinusitis Assessment | Biologic Therapy (Severe CRSwNP) | `crs_biologic_eligibility` | Biologic Eligibility (inadequate response to INS + surgery) | `select` |  |  |  |
-| Chronic Rhinosinusitis Assessment | Biologic Therapy (Severe CRSwNP) | `crs_biologic_agent` | Biologic Agent | `select` |  |  |  |
-| Chronic Rhinosinusitis Assessment | Biologic Therapy (Severe CRSwNP) | `crs_biologic_response` | Biologic Response at 16 Weeks | `select` |  |  |  |
-| Chronic Rhinosinusitis Assessment | Surgical Management | `crs_fess` | Functional Endoscopic Sinus Surgery (FESS) | `select` |  |  |  |
-| Chronic Rhinosinusitis Assessment | Surgical Management | `crs_fess_extent` | FESS Extent | `select` |  |  |  |
-| Chronic Rhinosinusitis Assessment | Surgical Management | `crs_steroid_eluting` | Steroid-Eluting Implant | `select` |  |  |  |
-| Chronic Rhinosinusitis Assessment | Surgical Management | `crs_notes` | Additional Notes | `textarea` |  |  |  |
-
-### Cochlear Implant — `ent_cochlear_implant_cf`
-
-Screen: 1 page(s) · 3 section(s) · 6 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Cochlear Implant Candidacy Assessment | Audiologic Candidacy Criteria | `adult_candidacy` | Adult Candidacy Criteria (FDA/Medicare) | `select` |  |  |  |
-| Cochlear Implant Candidacy Assessment | Audiologic Candidacy Criteria | `pediatric_age` | Pediatric CI Candidacy (if applicable) | `select` |  |  |  |
-| Cochlear Implant Candidacy Assessment | Pre-implant Workup | `imaging` | Pre-implant Imaging | `select` |  |  |  |
-| Cochlear Implant Candidacy Assessment | Pre-implant Workup | `etiology` | Hearing Loss Etiology (genetic: GJB2/connexin-26 most common in congenital — excellent CI outcomes; CHARGE syndrome; Usher syndrome (vision impaired); DFNB1 panel; acquired: meningitis (ossification risk), ototoxicity (cisplatin, aminoglycosides), Ménière, otosclerosis (modified electrode); sudden SNHL workup; document duration and progression) | `text` |  |  |  |
-| Cochlear Implant Candidacy Assessment | Device and Surgical Approach | `device` | Cochlear Implant Device System | `select` |  |  |  |
-| Cochlear Implant Candidacy Assessment | Device and Surgical Approach | `surgical_approach` | Surgical Approach (mastoidectomy + posterior tympanotomy standard; round window approach preferred (atraumatic); cochleostomy when RW not accessible; general anesthesia; intraoperative NRT (neural response telemetry) to confirm electrode placement; perioperative steroids for hearing preservation; 2-4 weeks to activation) | `text` |  |  |  |
-
-### Hearing Loss — `ent_hearing_loss_cf`
-
-Screen: 1 page(s) · 4 section(s) · 20 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Hearing Loss Evaluation | Classification and Onset | `hl_type` | Hearing Loss Type | `select` |  |  |  |
-| Hearing Loss Evaluation | Classification and Onset | `hl_laterality` | Laterality | `select` |  |  |  |
-| Hearing Loss Evaluation | Classification and Onset | `hl_onset` | Onset Pattern | `select` |  |  |  |
-| Hearing Loss Evaluation | Classification and Onset | `hl_severity` | Severity by PTA (Better Ear) | `select` |  |  |  |
-| Hearing Loss Evaluation | Classification and Onset | `hl_pta` | PTA (Pure Tone Average 0.5-2-4 kHz) in dB HL | `text` |  |  |  |
-| Hearing Loss Evaluation | Etiology | `hl_etiology_select` | Suspected or Confirmed Etiology | `select` |  |  |  |
-| Hearing Loss Evaluation | Etiology | `hl_tinnitus` | Associated Tinnitus | `select` |  |  |  |
-| Hearing Loss Evaluation | Etiology | `hl_vertigo` | Associated Vertigo | `select` |  |  |  |
-| Hearing Loss Evaluation | Audiologic Workup | `hl_audiogram_done` | Formal Audiogram | `select` |  |  |  |
-| Hearing Loss Evaluation | Audiologic Workup | `hl_tympanometry` | Tympanometry Result | `select` |  |  |  |
-| Hearing Loss Evaluation | Audiologic Workup | `hl_abr` | Auditory Brainstem Response (ABR) | `select` |  |  |  |
-| Hearing Loss Evaluation | Audiologic Workup | `hl_mri_iac` | MRI Internal Auditory Canals | `select` |  |  |  |
-| Hearing Loss Evaluation | Treatment | `hl_hearing_aid` | Hearing Aid | `select` |  |  |  |
-| Hearing Loss Evaluation | Treatment | `hl_baha` | Bone-Anchored Hearing Aid (BAHA) | `select` |  |  |  |
-| Hearing Loss Evaluation | Treatment | `hl_cochlear_implant` | Cochlear Implant | `select` |  |  |  |
-| Hearing Loss Evaluation | Treatment | `hl_ssnhl_steroids` | SSNHL Oral Steroids (sudden SNHL within 72 hours) | `select` |  |  |  |
-| Hearing Loss Evaluation | Treatment | `hl_aied_treatment` | AIED Treatment | `select` |  |  |  |
-| Hearing Loss Evaluation | Treatment | `hl_cerumen_removal` | Cerumen Impaction Management | `select` |  |  |  |
-| Hearing Loss Evaluation | Treatment | `hl_noise_protection` | Noise Protection Counseled | `select` |  |  |  |
-| Hearing Loss Evaluation | Treatment | `hl_notes` | Additional Notes | `textarea` |  |  |  |
-
-### Vertigo / Vestibular — `ent_vestibular_cf`
-
-Screen: 1 page(s) · 3 section(s) · 16 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Vestibular / Vertigo Assessment | Presentation | `vv_symptom_type` | Predominant Symptom | `select` |  |  |  |
-| Vestibular / Vertigo Assessment | Presentation | `vv_duration` | Episode Duration | `select` |  |  |  |
-| Vestibular / Vertigo Assessment | Presentation | `vv_triggers` | Triggers (head position change, rising, Valsalva, visual motion, stress) | `textarea` |  |  |  |
-| Vestibular / Vertigo Assessment | Presentation | `vv_associated` | Associated Symptoms (nausea/vomiting, tinnitus, hearing loss, ear fullness, headache, diplopia, dysarthria, ataxia) | `textarea` |  |  |  |
-| Vestibular / Vertigo Assessment | Presentation | `vv_nihss_flag` | Red Flags for Central Cause (immediate MRI/stroke workup) | `select` |  |  |  |
-| Vestibular / Vertigo Assessment | Diagnosis | `vv_diagnosis_select` | Working Diagnosis | `select` |  |  |  |
-| Vestibular / Vertigo Assessment | Diagnosis | `vv_dix_hallpike` | Dix-Hallpike Test | `select` |  |  |  |
-| Vestibular / Vertigo Assessment | Diagnosis | `vv_hit` | Head Impulse Test (HIT) | `select` |  |  |  |
-| Vestibular / Vertigo Assessment | Treatment | `vv_epley` | Epley Canalith Repositioning (BPPV) | `select` |  |  |  |
-| Vestibular / Vertigo Assessment | Treatment | `vv_vestibular_rehab` | Vestibular Rehabilitation Therapy (VRT) | `select` |  |  |  |
-| Vestibular / Vertigo Assessment | Treatment | `vv_meniere_diet` | Meniere Disease - Low-Sodium Diet | `select` |  |  |  |
-| Vestibular / Vertigo Assessment | Treatment | `vv_intratympanic_gent` | Intratympanic Gentamicin (Meniere - ablative) | `select` |  |  |  |
-| Vestibular / Vertigo Assessment | Treatment | `vv_intratympanic_steroid` | Intratympanic Steroid (Meniere - preserving) | `select` |  |  |  |
-| Vestibular / Vertigo Assessment | Treatment | `vv_vng` | Videonystagmography (VNG) / Caloric Testing | `select` |  |  |  |
-| Vestibular / Vertigo Assessment | Treatment | `vv_antiemetic` | Acute Symptom Management | `select` |  |  |  |
-| Vestibular / Vertigo Assessment | Treatment | `vv_notes` | Additional Notes | `textarea` |  |  |  |
-
-### Vertigo/Vestibular — `vertigo_vestibular_cf`
-
-Screen: 1 page(s) · 3 section(s) · 14 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Vertigo and Vestibular Evaluation | Symptom Profile | `vertigo_type` | Dizziness Character | `select` |  |  |  |
-| Vertigo and Vestibular Evaluation | Symptom Profile | `onset` | Onset | `select` |  |  |  |
-| Vertigo and Vestibular Evaluation | Symptom Profile | `associated_hearing_loss` | Associated hearing loss | `checkbox` |  |  |  |
-| Vertigo and Vestibular Evaluation | Symptom Profile | `associated_tinnitus` | Associated tinnitus | `checkbox` |  |  |  |
-| Vertigo and Vestibular Evaluation | Symptom Profile | `associated_aural_fullness` | Aural fullness | `checkbox` |  |  |  |
-| Vertigo and Vestibular Evaluation | Symptom Profile | `prior_episodes` | Prior similar episodes | `checkbox` |  |  |  |
-| Vertigo and Vestibular Evaluation | Physical Exam Findings | `dix_hallpike` | Dix-Hallpike Test | `select` |  |  |  |
-| Vertigo and Vestibular Evaluation | Physical Exam Findings | `head_impulse` | Head Impulse Test | `select` |  |  |  |
-| Vertigo and Vestibular Evaluation | Physical Exam Findings | `nystagmus` | Nystagmus Description | `text` |  |  |  |
-| Vertigo and Vestibular Evaluation | Physical Exam Findings | `romberg` | Romberg Test | `select` |  |  |  |
-| Vertigo and Vestibular Evaluation | Diagnosis and Plan | `diagnosis` | Working Diagnosis | `select` |  |  |  |
-| Vertigo and Vestibular Evaluation | Diagnosis and Plan | `epley_performed` | Epley/canalith repositioning performed (BPPV) | `checkbox` |  |  |  |
-| Vertigo and Vestibular Evaluation | Diagnosis and Plan | `vrt_recommended` | Vestibular rehabilitation therapy recommended | `checkbox` |  |  |  |
-| Vertigo and Vestibular Evaluation | Diagnosis and Plan | `notes` | Assessment and Plan | `textarea` |  |  |  |
-
-### Voice Disorders and Laryngology — `ent_laryngology_voice_cf`
-
-Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Voice Disorders — VFP, Spasmodic Dysphonia, Nodules, Polyps, LPR | Voice Anatomy and Diagnostic Evaluation | `voice_dx` | Stroboscopy, Voice Handicap Index, CAPE-V, and Acoustic Analysis (VOICE DISORDER EVALUATION: HISTORY: ONSET (sudden vs. gradual); QUALITY (hoarse; breathy; strained; diplophonia); DURATION; TRIGGERS; ASSOCIATED SYMPTOMS (dysphagia; odynophagia; globus; otalgia; stridor); OCCUPATION (teacher; singer; public speaker); EXPOSURES (tobacco; LPR; chemicals); PRIOR SURGERY (thyroid; cardiac; thoracic; cervical spine); INTUBATION HISTORY; VOICE HANDICAP INDEX (VHI-10): 10-item questionnaire; functional; emotional; physical subscales; 0-40 score; >11 significant handicap; CAPE-V (Consensus Auditory-Perceptual Evaluation of Voice): GRADE; ROUGHNESS; BREATHINESS; STRAIN; PITCH; LOUDNESS; 100 mm VAS scale; ACOUSTIC ANALYSIS: JITTER (pitch perturbation); SHIMMER (amplitude perturbation); HNR (harmonics-to-noise ratio); cepstral peak prominence (CPP); AERODYNAMIC TESTING: MAXIMUM PHONATION TIME (MPT) <10 sec in women or <11 sec in men = pathological; SUBGLOTTIC PRESSURE; AIR FLOW; GLOTTAL EFFICIENCY; LARYNGOSCOPY: FLEXIBLE LARYNGOSCOPY (NASOPHARYNGOLARYNGOSCOPY): transnasal; office procedure; visualization of all laryngeal structures; RIGID LARYNGOSCOPY (90 degree or 70 degree telescope): magnified view; difficult for dynamic assessment; VIDEOSTROBOSCOPY: KEY DIAGNOSTIC TOOL; strobe light at near-vocal-fold vibration rate; visualizes MUCOSAL WAVE; VIBRATORY CLOSURE; GLOTTAL CLOSURE PATTERN; PHASE SYMMETRY; PHASE CLOSURE; LARYNGEAL HIGH-SPEED VIDEOGRAPHY (HSV): actual vibration cycles; research; NARROW BAND IMAGING (NBI): enhanced vascular contrast; lesion margins; malignancy detection; ELECTROMYOGRAPHY (LEMG): laryngeal EMG; needle electrodes in thyroarytenoid + cricothyroid muscles; PROGNOSIS for VFP recovery; identifies neuropathic vs. cricoarytenoid fixation; VOICE THERAPY REFERRAL: speech-language pathologist (SLP); voice therapy FIRST for most non-surgical conditions; 4-8 weeks minimum | `text` |  |  |  |
-| Voice Disorders — VFP, Spasmodic Dysphonia, Nodules, Polyps, LPR | Voice Anatomy and Diagnostic Evaluation | `common_lesions` | Vocal Fold Nodules vs. Polyps vs. Cysts — Differential and Management | `select` |  |  |  |
-| Voice Disorders — VFP, Spasmodic Dysphonia, Nodules, Polyps, LPR | Vocal Fold Paralysis and Spasmodic Dysphonia | `vfp_overview` | Unilateral vs. Bilateral VFP, Etiology by Location, Injection Augmentation, and Thyroplasty (VOCAL FOLD PARALYSIS (VFP): UNILATERAL VFP (UVFP): BREATHY; WEAK voice; ASPIRATION risk; COMPLETE or PARTIAL; ETIOLOGY: LEFT RECURRENT LARYNGEAL NERVE (RLN): longer course under aortic arch; more common; CAUSES: THYROID SURGERY (most common iatrogenic); MALIGNANCY (lung; thyroid; esophageal; mediastinal); CARDIAC SURGERY (CABG with left internal mammary); AORTIC ANEURYSM; NECK SURGERY; IDIOPATHIC (viral neuropathy); RIGHT RLN: intrathoracic mass; thyroid; aortic; SUPERIOR LARYNGEAL NERVE (SLN): external branch; cricothyroid muscle; higher pitch impairment; WORKUP: CT SCAN neck to skull base to chest (all RLN course); MRI brain + skull base if central cause suspected; THYROID ULTRASOUND; LARYNGEAL EMG (LEMG): distinguishes neuropraxia (good prognosis) from axonotmesis/neurotmesis (poor prognosis); GLOTTAL GAP assessment; SWALLOWING EVALUATION (MBSS or FEES) if aspiration suspected; NATURAL HISTORY: 33% spontaneous recovery; wait 6-12 months if etiology known; TREATMENT UVFP: TEMPORARY: VOCAL FOLD INJECTION AUGMENTATION: HYALURONIC ACID; GELFOAM; RADIESSE; office or operating room; in-office awake; medialization brings paralyzed fold to midline; IMPROVES glottic closure; temporary 3-6 months (allows monitoring for recovery); PERMANENT: MEDIALIZATION THYROPLASTY (TYPE I THYROPLASTY): SILASTIC IMPLANT or Gore-Tex through thyroid cartilage window; awake procedure with voice assessment; ARYTENOID ADDUCTION: suture to adduct arytenoid; combined with thyroplasty for large posterior glottic gap; REINNERVATION: ansa cervicalis-RLN anastomosis; prevents atrophy; BILATERAL VFP: BIPHASIC STRIDOR; AIRWAY COMPROMISE; TRACHEOTOMY (immediate if severe); CORDOTOMY (lateralization of one vocal fold); ARYTENOIDECTOMY; POSTERIOR GLOTTOPLASTY; LASER TRANSVERSE CORDOTOMY; tradeoff: voice quality vs. airway | `text` |  |  |  |
-| Voice Disorders — VFP, Spasmodic Dysphonia, Nodules, Polyps, LPR | Vocal Fold Paralysis and Spasmodic Dysphonia | `spasmodic` | Adductor vs. Abductor Spasmodic Dysphonia, Botulinum Toxin Type A Injection, and Essential Tremor Distinction | `select` |  |  |  |
-
-## Obstetrics
-
-### Gestational Diabetes — `obstetrics_gestational_diabetes_cf`
-
-Screen: 1 page(s) · 2 section(s) · 9 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Gestational Diabetes: Screening, Diagnosis, and Management | Screening, Diagnosis, and Risk Assessment | `gdm_screening_method` | GDM Screening Approach | `select` |  |  |  |
-| Gestational Diabetes: Screening, Diagnosis, and Management | Screening, Diagnosis, and Risk Assessment | `gdm_risk_factors` | GDM Risk Factors and Overt DM Distinction | `select` |  |  |  |
-| Gestational Diabetes: Screening, Diagnosis, and Management | Screening, Diagnosis, and Risk Assessment | `gdm_monitoring` | Blood Glucose Monitoring Targets (ACOG) — fasting: below 95 mg/dL (ADA below 95; some centers below 90); 1-hour postprandial: below 140 mg/dL; 2-hour postprandial: below 120 mg/dL; insulin initiation threshold: fasting above 95 after 1-2 weeks dietary trial; 1h PP above 140 despite diet; home glucose meter (finger-stick 4x/day: fasting + after each meal); CGM in pregnancy: CONCEPTT trial (type 1 DM): improved outcomes; ADA 2024: CGM may be considered in GDM; HbA1c not routinely monitored in GDM (reflects prior 3 months; less useful in rapidly changing pregnancy state); ketone monitoring: not routine in GDM unless very low carbohydrate diet | `text` |  |  |  |
-| Gestational Diabetes: Screening, Diagnosis, and Management | Dietary, Medical, and Obstetric Management | `gdm_diet` | Medical Nutrition Therapy (MNT) | `select` |  |  |  |
-| Gestational Diabetes: Screening, Diagnosis, and Management | Dietary, Medical, and Obstetric Management | `gdm_insulin` | Insulin Therapy in GDM | `select` |  |  |  |
-| Gestational Diabetes: Screening, Diagnosis, and Management | Dietary, Medical, and Obstetric Management | `gdm_oral` | Oral Agents: Metformin and Glyburide | `select` |  |  |  |
-| Gestational Diabetes: Screening, Diagnosis, and Management | Dietary, Medical, and Obstetric Management | `gdm_obstetric` | Obstetric Monitoring and Delivery Planning | `select` |  |  |  |
-| Gestational Diabetes: Screening, Diagnosis, and Management | Dietary, Medical, and Obstetric Management | `gdm_complications` | Neonatal Complications Monitoring — neonatal hypoglycemia (below 47 mg/dL in first 24h): check glucose at 1h and Q3-6h x24h; early feeding; if below 25 mg/dL or symptomatic: IV dextrose; macrosomia: above 4000 g; associated with operative delivery + shoulder dystocia; PIVOTAL: polyhydramnios (AFI above 25 or DVP above 8 cm); respiratory distress syndrome; hyperbilirubinemia (jaundice); polycythemia; hypomagnesemia; hypocalcemia (tetany); long-term: offspring of GDM mothers: 2x risk of metabolic syndrome; higher obesity and T2DM risk in childhood/adulthood; epigenetic programming; breastfeeding reduces offspring T2DM risk; maternal: GDM recurrence in 30-70%; preeclampsia risk; 50% T2DM within 10 years (more rapid if BMI obese at delivery) | `text` |  |  |  |
-| Gestational Diabetes: Screening, Diagnosis, and Management | Dietary, Medical, and Obstetric Management | `gdm_notes` | GDM Management Notes and MFM/Endocrinology/Dietitian/Neonatology/PCP Coordination | `textarea` |  |  |  |
-
-### Gestational Diabetes — `obstetrics_gdm_management_cf`
-
-Screen: 1 page(s) · 2 section(s) · 10 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Gestational Diabetes Mellitus (GDM): Diagnosis and Management | Diagnosis and Risk Assessment | `gdm_screening` | Screening and Diagnostic Approach | `select` |  |  |  |
-| Gestational Diabetes Mellitus (GDM): Diagnosis and Management | Diagnosis and Risk Assessment | `gdm_risk_factors` | GDM Risk Factors Present | `select` |  |  |  |
-| Gestational Diabetes Mellitus (GDM): Diagnosis and Management | Diagnosis and Risk Assessment | `gdm_hba1c_diagnosis` | HbA1c at diagnosis (if checked) — HbA1c above 6.5% at any visit = pregestational T2DM (not GDM); HbA1c 5.7-6.4% = pregestational prediabetes; confirms diagnosis vs GDM (first identified in pregnancy) | `text` |  |  |  |
-| Gestational Diabetes Mellitus (GDM): Diagnosis and Management | Medical Nutrition Therapy and Glucose Management | `gdm_glycemic_targets` | Glycemic Targets in GDM | `select` |  |  |  |
-| Gestational Diabetes Mellitus (GDM): Diagnosis and Management | Medical Nutrition Therapy and Glucose Management | `gdm_mnt` | Medical Nutrition Therapy (MNT) — First-Line | `select` |  |  |  |
-| Gestational Diabetes Mellitus (GDM): Diagnosis and Management | Medical Nutrition Therapy and Glucose Management | `gdm_medication` | Pharmacotherapy (when MNT fails to achieve targets) | `select` |  |  |  |
-| Gestational Diabetes Mellitus (GDM): Diagnosis and Management | Medical Nutrition Therapy and Glucose Management | `gdm_obstetric_monitoring` | Obstetric Monitoring in GDM | `select` |  |  |  |
-| Gestational Diabetes Mellitus (GDM): Diagnosis and Management | Medical Nutrition Therapy and Glucose Management | `gdm_labor` | Intrapartum Glucose Management | `select` |  |  |  |
-| Gestational Diabetes Mellitus (GDM): Diagnosis and Management | Medical Nutrition Therapy and Glucose Management | `gdm_postpartum` | Postpartum Follow-Up and T2DM Prevention | `select` |  |  |  |
-| Gestational Diabetes Mellitus (GDM): Diagnosis and Management | Medical Nutrition Therapy and Glucose Management | `gdm_notes` | GDM Management Notes and MFM/Endocrinology Coordination | `textarea` |  |  |  |
-
-### High-Risk Pregnancy — `obstetrics_high_risk_pregnancy_cf`
-
-Screen: 1 page(s) · 3 section(s) · 15 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| High-Risk Pregnancy (Maternal-Fetal Medicine) | Pregnancy Overview and Risk Factors | `hrob_gestational_age` | Gestational Age (weeks + days) and EDD by LMP / Ultrasound | `text` |  |  |  |
-| High-Risk Pregnancy (Maternal-Fetal Medicine) | Pregnancy Overview and Risk Factors | `hrob_gravida_para` | Gravida / Para / TPAL (Term/Preterm/Abortus/Living) | `text` |  |  |  |
-| High-Risk Pregnancy (Maternal-Fetal Medicine) | Pregnancy Overview and Risk Factors | `hrob_primary_risk_factor` | Primary High-Risk Indication | `select` |  |  |  |
-| High-Risk Pregnancy (Maternal-Fetal Medicine) | Pregnancy Overview and Risk Factors | `hrob_mfm_referral` | MFM (Maternal-Fetal Medicine) Co-Management | `select` |  |  |  |
-| High-Risk Pregnancy (Maternal-Fetal Medicine) | Fetal Surveillance and Monitoring | `hrob_last_us` | Date of Last Growth Ultrasound | `date` |  |  |  |
-| High-Risk Pregnancy (Maternal-Fetal Medicine) | Fetal Surveillance and Monitoring | `hrob_efw` | EFW (Estimated Fetal Weight, grams and percentile) — below 10th percentile = FGR; above 90th percentile = macrosomia | `text` |  |  |  |
-| High-Risk Pregnancy (Maternal-Fetal Medicine) | Fetal Surveillance and Monitoring | `hrob_afv` | Amniotic Fluid Volume | `select` |  |  |  |
-| High-Risk Pregnancy (Maternal-Fetal Medicine) | Fetal Surveillance and Monitoring | `hrob_doppler` | Umbilical Artery Doppler (for FGR surveillance) | `select` |  |  |  |
-| High-Risk Pregnancy (Maternal-Fetal Medicine) | Fetal Surveillance and Monitoring | `hrob_nst` | Most Recent NST Result | `select` |  |  |  |
-| High-Risk Pregnancy (Maternal-Fetal Medicine) | Fetal Surveillance and Monitoring | `hrob_cervical_length` | Cervical Length (mm) by Transvaginal US — below 25 mm at 16-24 weeks warrants intervention; below 10 mm = very high preterm birth risk | `text` |  |  |  |
-| High-Risk Pregnancy (Maternal-Fetal Medicine) | Preeclampsia and GDM Management | `hrob_bp_trend` | Blood Pressure Status | `select` |  |  |  |
-| High-Risk Pregnancy (Maternal-Fetal Medicine) | Preeclampsia and GDM Management | `hrob_gdm_control` | GDM Glycemic Control | `select` |  |  |  |
-| High-Risk Pregnancy (Maternal-Fetal Medicine) | Preeclampsia and GDM Management | `hrob_antenatal_steroids` | Antenatal Corticosteroid Administration | `select` |  |  |  |
-| High-Risk Pregnancy (Maternal-Fetal Medicine) | Preeclampsia and GDM Management | `hrob_delivery_plan` | Delivery Planning | `select` |  |  |  |
-| High-Risk Pregnancy (Maternal-Fetal Medicine) | Preeclampsia and GDM Management | `hrob_notes` | High-Risk Obstetrics Notes and Interdisciplinary Care Plan | `textarea` |  |  |  |
-
-### Preeclampsia — `obstetrics_preeclampsia_cf`
-
-Screen: 1 page(s) · 2 section(s) · 9 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Preeclampsia and Hypertensive Disorders of Pregnancy: Management | Classification and Diagnosis | `htn_type` | Hypertensive Disorder Classification (ACOG 2020) | `select` |  |  |  |
-| Preeclampsia and Hypertensive Disorders of Pregnancy: Management | Classification and Diagnosis | `htn_chronic` | Chronic Hypertension Status | `select` |  |  |  |
-| Preeclampsia and Hypertensive Disorders of Pregnancy: Management | Classification and Diagnosis | `htn_labs` | Laboratory Assessment — CBC with differential; AST, ALT, LDH; creatinine, BUN; uric acid; PT/INR, fibrinogen (if DIC concern); spot urine protein/creatinine ratio; 24-hour urine protein if time permits; peripheral blood smear (schistocytes for microangiopathy/HELLP); fetal: NST or BPP, Doppler umbilical artery if FGR; serum sFlt-1/PlGF ratio (above 85 European diagnostic aid; elevated weeks before clinical diagnosis; low PlGF below 100 pg/mL: high sensitivity for preeclampsia 4 weeks out; FDA cleared as rule-out test in USA 2023) | `text` |  |  |  |
-| Preeclampsia and Hypertensive Disorders of Pregnancy: Management | Acute and Ongoing Management | `htn_acute_treatment` | Acute Severe Hypertension Treatment (SBP ≥160 or DBP ≥110) | `select` |  |  |  |
-| Preeclampsia and Hypertensive Disorders of Pregnancy: Management | Acute and Ongoing Management | `htn_magnesium` | Magnesium Sulfate Seizure Prophylaxis | `select` |  |  |  |
-| Preeclampsia and Hypertensive Disorders of Pregnancy: Management | Acute and Ongoing Management | `htn_delivery` | Delivery Timing and Mode | `select` |  |  |  |
-| Preeclampsia and Hypertensive Disorders of Pregnancy: Management | Acute and Ongoing Management | `htn_prevention` | Prevention (Next Pregnancy) | `select` |  |  |  |
-| Preeclampsia and Hypertensive Disorders of Pregnancy: Management | Acute and Ongoing Management | `htn_postpartum` | Postpartum Management and Cardiovascular Risk | `select` |  |  |  |
-| Preeclampsia and Hypertensive Disorders of Pregnancy: Management | Acute and Ongoing Management | `htn_notes` | Preeclampsia Management Notes and MFM/OB/Anesthesia/Cardiology Coordination | `textarea` |  |  |  |
-
-### Prenatal Visit — `obstetrics_prenatal_visit_cf`
-
-Screen: 1 page(s) · 3 section(s) · 23 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Routine Prenatal Visit | Visit Information | `prenatal_edd` | Estimated Due Date (EDD) | `date` |  |  |  |
-| Routine Prenatal Visit | Visit Information | `prenatal_ga` | Gestational Age at This Visit (weeks + days) | `text` |  |  |  |
-| Routine Prenatal Visit | Visit Information | `prenatal_gravida_para` | Gravida / Para (G_P_) | `text` |  |  |  |
-| Routine Prenatal Visit | Visit Information | `prenatal_visit_trimester` | Trimester | `select` |  |  |  |
-| Routine Prenatal Visit | Visit Information | `prenatal_conception` | Conception Method | `select` |  |  |  |
-| Routine Prenatal Visit | Visit Information | `prenatal_high_risk` | High-Risk Status | `select` |  |  |  |
-| Routine Prenatal Visit | Vital Signs and Physical Exam | `prenatal_weight` | Weight (lbs) | `text` |  |  |  |
-| Routine Prenatal Visit | Vital Signs and Physical Exam | `prenatal_weight_gain_total` | Total Weight Gain This Pregnancy (lbs) | `text` |  |  |  |
-| Routine Prenatal Visit | Vital Signs and Physical Exam | `prenatal_bp` | Blood Pressure (mmHg) | `text` |  |  |  |
-| Routine Prenatal Visit | Vital Signs and Physical Exam | `prenatal_bp_category` | Blood Pressure Assessment | `select` |  |  |  |
-| Routine Prenatal Visit | Vital Signs and Physical Exam | `prenatal_fundal_height` | Fundal Height (cm) — expected to equal gestational age in cm after 20 weeks | `text` |  |  |  |
-| Routine Prenatal Visit | Vital Signs and Physical Exam | `prenatal_fht` | Fetal Heart Tones (bpm) — Doppler | `text` |  |  |  |
-| Routine Prenatal Visit | Vital Signs and Physical Exam | `prenatal_fetal_presentation` | Fetal Presentation (third trimester) | `select` |  |  |  |
-| Routine Prenatal Visit | Vital Signs and Physical Exam | `prenatal_edema` | Edema Assessment | `select` |  |  |  |
-| Routine Prenatal Visit | Fetal Wellbeing and Trimester-Specific Concerns | `prenatal_fetal_movement` | Fetal Movement (after 24 weeks) | `select` |  |  |  |
-| Routine Prenatal Visit | Fetal Wellbeing and Trimester-Specific Concerns | `prenatal_nausea_vomiting` | Nausea and Vomiting | `select` |  |  |  |
-| Routine Prenatal Visit | Fetal Wellbeing and Trimester-Specific Concerns | `prenatal_sti_screen` | STI and Infection Screening (per trimester) | `select` |  |  |  |
-| Routine Prenatal Visit | Fetal Wellbeing and Trimester-Specific Concerns | `prenatal_labs_reviewed` | Labs Reviewed This Visit | `select` |  |  |  |
-| Routine Prenatal Visit | Fetal Wellbeing and Trimester-Specific Concerns | `prenatal_ultrasound` | Ultrasound This Visit | `select` |  |  |  |
-| Routine Prenatal Visit | Fetal Wellbeing and Trimester-Specific Concerns | `prenatal_patient_concerns` | Patient Concerns and Questions | `textarea` |  |  |  |
-| Routine Prenatal Visit | Fetal Wellbeing and Trimester-Specific Concerns | `prenatal_counseling` | Anticipatory Guidance Provided | `select` |  |  |  |
-| Routine Prenatal Visit | Fetal Wellbeing and Trimester-Specific Concerns | `prenatal_next_visit` | Next Prenatal Visit Date | `date` |  |  |  |
-| Routine Prenatal Visit | Fetal Wellbeing and Trimester-Specific Concerns | `prenatal_notes` | Prenatal Visit Notes | `textarea` |  |  |  |
-
-### Preterm Birth Prevention — `obstetrics_preterm_birth_cf`
-
-Screen: 1 page(s) · 2 section(s) · 9 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Preterm Birth Prevention and Acute Management | Risk Assessment and Prevention | `ptb_risk` | Preterm Birth Risk Factors | `select` |  |  |  |
-| Preterm Birth Prevention and Acute Management | Risk Assessment and Prevention | `ptb_progesterone` | Progesterone Supplementation | `select` |  |  |  |
-| Preterm Birth Prevention and Acute Management | Risk Assessment and Prevention | `ptb_cerclage` | Cervical Cerclage Indications | `select` |  |  |  |
-| Preterm Birth Prevention and Acute Management | Acute Preterm Labor and PPROM Management | `ptb_diagnosis` | Diagnosis of Preterm Labor and PPROM | `select` |  |  |  |
-| Preterm Birth Prevention and Acute Management | Acute Preterm Labor and PPROM Management | `ptb_steroids` | Antenatal Corticosteroids (ACS) | `select` |  |  |  |
-| Preterm Birth Prevention and Acute Management | Acute Preterm Labor and PPROM Management | `ptb_tocolysis` | Tocolysis for Preterm Labor | `select` |  |  |  |
-| Preterm Birth Prevention and Acute Management | Acute Preterm Labor and PPROM Management | `ptb_magnesium` | Magnesium Sulfate for Neuroprotection | `select` |  |  |  |
-| Preterm Birth Prevention and Acute Management | Acute Preterm Labor and PPROM Management | `ptb_delivery_planning` | Delivery Timing by Gestational Age | `select` |  |  |  |
-| Preterm Birth Prevention and Acute Management | Acute Preterm Labor and PPROM Management | `ptb_notes` | Preterm Birth Management Notes and MFM/Neonatology/OB/Pediatrics Coordination | `textarea` |  |  |  |
-
-### Preterm Labor — `obstetrics_preterm_labor_pprom_cf`
-
-Screen: 1 page(s) · 1 section(s) · 2 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Preterm Labor and PPROM — Tocolysis, Corticosteroids, and Prevention | Preterm Labor PPROM Risk Factors and Diagnosis | `ptl_f1` | Preterm Labor Evaluation: DEFINITION (REGULAR UTERINE CONTRACTIONS WITH CERVICAL CHANGE BEFORE 37 WEEKS; PRETERM BIRTH PTB: DELIVERY BEFORE 37 WEEKS; EPIDEMIOLOGY (10 pct US BIRTHS; LEADING CAUSE NEONATAL MORBIDITY MORTALITY; RISK FACTORS (PRIOR PRETERM BIRTH STRONGEST PREDICTOR; SHORT CERVICAL LENGTH UNDER 25 mm SECOND TRIMESTER; MULTIPLE GESTATIONS; UTERINE ANOMALIES FIBROIDS; INCOMPETENT CERVIX CERVICAL INSUFFICIENCY; INFECTIONS: BACTERIAL VAGINOSIS TRICHOMONAS UTI; PREECLAMPSIA PLACENTAL ABRUPTION; SMOKING COCAINE; LOW BMI; AFRICAN AMERICAN RACE; STRESS; ASSISTED REPRODUCTION; CERVICAL SURGERY CONE BIOPSY LEEP; PPROM PRETERM PREMATURE RUPTURE MEMBRANES (BEFORE LABOR; BEFORE 37 WEEKS; DIAGNOSIS: AMNIOTIC FLUID POOLING; FERNING; NITRAZINE BLUE; AMNIOCHECK AMNIOSURE RAPID TESTS; DIAGNOSIS PRETERM LABOR (REGULAR CONTRACTIONS: OVER 4 PER HOUR; CERVICAL CHANGE: DILATION EFFACEMENT; FETAL FIBRONECTIN FFN: HIGH NEGATIVE PREDICTIVE VALUE 99 pct; POSITIVE LESS HELPFUL; CERVICAL LENGTH ULTRASOUND: UNDER 20 mm HIGH RISK; 20-30 mm INTERMEDIATE; AVOID EXCESSIVE EVALUATION OVERDIAGNOSIS; INFECTION (GROUP B STREPTOCOCCUS GBS: 10-30 pct COLONIZED; PROPHYLAXIS REDUCES NEONATAL SEPSIS; CULTURE 35-37 WEEKS; INTRAPARTUM PENICILLIN G PREFERRED; AMPICILLIN ALTERNATIVE; CEPHALOSPORINS ALLERGY; VANCOMYCIN SEVERE ALLERGY; CHORIOAMNIONITIS INFECTION RISK PPROM) | `text` |  |  |  |
-| Preterm Labor and PPROM — Tocolysis, Corticosteroids, and Prevention | Preterm Labor PPROM Risk Factors and Diagnosis | `ptl_f2` | Corticosteroids Tocolysis Magnesium and Prevention | `select` |  |  |  |
-
-## Operations
-
-### Interpreter Services — `interpreter_services_cf`
-
-Screen: 1 page(s) · 1 section(s) · 11 field(s) · UI LIVE · DB BUILT
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Interpreter Request | Language & Type | `languageName` | Language | `text` | Y |  |  |
-| Interpreter Request | Language & Type | `languageCode` | Language Code | `text` | Y |  |  |
-| Interpreter Request | Language & Type | `interpreterType` | Interpreter Type | `select` |  |  |  |
-| Interpreter Request | Language & Type | `serviceType` | Service Type | `text` |  |  |  |
-| Interpreter Request | Language & Type | `urgency` | Urgency | `select` |  |  |  |
-| Interpreter Request | Language & Type | `appointmentDatetime` | Appointment Date/Time | `datetime-local` |  |  |  |
-| Interpreter Request | Language & Type | `estimatedDuration` | Est. Duration (min) | `number` |  |  |  |
-| Interpreter Request | Language & Type | `adaCompliant` | ADA Compliant | `select` |  |  |  |
-| Interpreter Request | Language & Type | `titleViDocumented` | Title VI Documented | `select` |  |  |  |
-| Interpreter Request | Language & Type | `status` | Status | `text` |  | status |  |
-| Interpreter Request | Language & Type | `requestNumber` | Request # | `text` |  | requestNumber |  |
-
-### Notifications — `notifications_center_cf`
-
-Screen: 0 page(s) · 0 section(s) · 0 field(s) · UI STUB · DB BUILT · tables `NOTIFICATION_DELIVERIES`, `USERS`
-
-_No fields declared (nav stub)._
-
-### Operations Reports — `ops_reports_cf`
-
-Screen: 2 page(s) · 2 section(s) · 12 field(s) · UI LIVE · DB BUILT · tables `APPOINTMENTS`, `PRACTICES`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| PM Task Status | Task Run | `jobName` | Job Name | `text` | Y | jobName |  |
-| PM Task Status | Task Run | `jobType` | Job Type | `text` |  | jobType |  |
-| PM Task Status | Task Run | `status` | Status | `select` |  | status |  |
-| PM Task Status | Task Run | `triggeredBy` | Triggered By | `text` |  | triggeredBy |  |
-| PM Task Status | Task Run | `notes` | Notes | `textarea` |  | notes |  |
-| PM Task Status | Task Run | `errorMessage` | Error Message | `textarea` |  | errorMessage |  |
-| Provider Productivity | Productivity Report | `providerId` | Provider | `text` |  | providerId |  |
-| Provider Productivity | Productivity Report | `apptBooked` | Booked | `number` |  | apptBooked |  |
-| Provider Productivity | Productivity Report | `apptSeen` | Seen | `number` |  | apptSeen |  |
-| Provider Productivity | Productivity Report | `apptCancelled` | Cancelled | `number` |  | apptCancelled |  |
-| Provider Productivity | Productivity Report | `noShow` | No-Show | `number` |  | noShow |  |
-| Provider Productivity | Productivity Report | `uniquePatients` | Unique Patients | `number` |  | uniquePatients |  |
-
-### PM Task Status — `PM_TASK_STATUS`
-
-Screen: 1 page(s) · 1 section(s) · 12 field(s) · UI LIVE · DB BUILT · tables `APPOINTMENTS`, `PRACTICES`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Task Run | Run Log | `pmtsId` | Run ID | `text` |  |  |  |
-| Task Run | Run Log | `pmtsPracticeId` | Practice ID | `text` |  |  |  |
-| Task Run | Run Log | `pmtsJobName` | Job Name (required) | `text` | Y |  |  |
-| Task Run | Run Log | `pmtsJobType` | Job Type (custom) | `text` |  |  |  |
-| Task Run | Run Log | `pmtsStatus` | Status (completed/failed/running) | `text` |  |  |  |
-| Task Run | Run Log | `pmtsStartedAt` | Started At | `text` |  |  |  |
-| Task Run | Run Log | `pmtsEndedAt` | Ended At | `text` |  |  |  |
-| Task Run | Run Log | `pmtsDurationMs` | Duration (ms) | `text` |  |  |  |
-| Task Run | Run Log | `pmtsRecordCount` | Record Count | `text` |  |  |  |
-| Task Run | Run Log | `pmtsNotes` | Notes | `text` |  |  |  |
-| Task Run | Run Log | `pmtsErrorMessage` | Error Message | `text` |  |  |  |
-| Task Run | Run Log | `pmtsTriggeredBy` | Triggered By (scheduler) | `text` |  |  |  |
-
-### Patient Messages — `messaging_cf`
-
-Screen: 3 page(s) · 5 section(s) · 22 field(s) · UI LIVE · DB BUILT · tables `PATIENTS`, `PORTAL_PATIENT_RELATIONSHIPS`, `PORTAL_SESSIONS`, `PORTAL_USERS`, `PRACTICES`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Message | Message | `patientName` | Patient | `text` |  |  |  |
-| Message | Message | `direction` | Direction | `select` |  |  |  |
-| Message | Message | `subject` | Subject | `text` | Y |  |  |
-| Message | Message | `status` | Status | `select` |  |  |  |
-| Message | Message Body | `body` | Message | `textarea` | Y |  |  |
-| Message | Staff Reply | `replyBody` | Reply | `textarea` |  |  |  |
-| Phone Message Work Queue (ECW-OPS-5) | Phone Message (ECW-OPS-5) | `callerName` | Caller Name | `text` |  |  |  |
-| Phone Message Work Queue (ECW-OPS-5) | Phone Message (ECW-OPS-5) | `callerPhone` | Callback Number | `tel` |  |  |  |
-| Phone Message Work Queue (ECW-OPS-5) | Phone Message (ECW-OPS-5) | `callDateTime` | Call Date/Time | `text` |  |  |  |
-| Phone Message Work Queue (ECW-OPS-5) | Phone Message (ECW-OPS-5) | `callerRelationship` | Caller Relationship | `select` |  |  |  |
-| Phone Message Work Queue (ECW-OPS-5) | Phone Message (ECW-OPS-5) | `urgency` | Urgency | `select` |  |  |  |
-| Phone Message Work Queue (ECW-OPS-5) | Phone Message (ECW-OPS-5) | `assignedTo` | Assigned To | `text` |  |  |  |
-| Phone Message Work Queue (ECW-OPS-5) | Phone Message (ECW-OPS-5) | `messageText` | Message | `textarea` |  |  |  |
-| Phone Message Work Queue (ECW-OPS-5) | Phone Message (ECW-OPS-5) | `actionTaken` | Action Taken | `textarea` |  |  |  |
-| Phone Encounter Documentation (ECW-OPS-6) | Phone Encounter Record (ECW-OPS-6) | `encounterType` | Encounter Type | `select` |  |  |  |
-| Phone Encounter Documentation (ECW-OPS-6) | Phone Encounter Record (ECW-OPS-6) | `chiefComplaint` | Chief Complaint / Reason | `text` |  |  |  |
-| Phone Encounter Documentation (ECW-OPS-6) | Phone Encounter Record (ECW-OPS-6) | `encounterNote` | Encounter Documentation | `textarea` |  |  |  |
-| Phone Encounter Documentation (ECW-OPS-6) | Phone Encounter Record (ECW-OPS-6) | `assignedProvider` | Assigned Provider | `text` |  |  |  |
-| Phone Encounter Documentation (ECW-OPS-6) | Phone Encounter Record (ECW-OPS-6) | `refillAuthorized` | Refill Authorized | `checkbox` |  |  |  |
-| Phone Encounter Documentation (ECW-OPS-6) | Phone Encounter Record (ECW-OPS-6) | `refillMedication` | Refill Medication | `text` |  |  |  |
-| Phone Encounter Documentation (ECW-OPS-6) | Phone Encounter Record (ECW-OPS-6) | `followUpRequired` | Follow-Up Appointment Required | `checkbox` |  |  |  |
-| Phone Encounter Documentation (ECW-OPS-6) | Phone Encounter Record (ECW-OPS-6) | `billable` | Billable (G2012 / 99441-99443) | `checkbox` |  |  |  |
-
-### Phone Messages — `phone_message_work_queue_cf`
-
-Screen: 1 page(s) · 1 section(s) · 7 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Phone Message | Message Details | `patientName` | Patient | `text` |  |  |  |
-| Phone Message | Message Details | `severity` | Urgency | `select` |  |  |  |
-| Phone Message | Message Details | `status` | Status | `select` |  |  |  |
-| Phone Message | Message Details | `assignedTo` | Assigned To | `text` |  |  |  |
-| Phone Message | Message Details | `dueDate` | Due | `date` |  |  |  |
-| Phone Message | Message Details | `notes` | Message / Notes | `textarea` |  |  |  |
-| Phone Message | Message Details | `completedAt` | Completed At | `text` |  |  |  |
-
-### Telephone Encounters — `telephone_encounter_cf`
-
-Screen: 1 page(s) · 2 section(s) · 12 field(s) · UI LIVE · DB BUILT
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Call Details | Caller Information | `callerName` | Caller Name | `text` | Y |  |  |
-| Call Details | Caller Information | `callerPhone` | Caller Phone | `tel` |  |  |  |
-| Call Details | Caller Information | `callDateTime` | Date & Time | `text` |  |  |  |
-| Call Details | Caller Information | `encounterType` | Call Type | `select` |  |  |  |
-| Call Details | Caller Information | `subject` | Subject | `text` | Y |  |  |
-| Call Details | Caller Information | `message` | Message | `textarea` |  |  |  |
-| Call Details | Disposition | `priority` | Priority | `select` |  |  |  |
-| Call Details | Disposition | `status` | Status | `select` |  |  |  |
-| Call Details | Disposition | `disposition` | Disposition | `text` |  |  |  |
-| Call Details | Disposition | `callDurationMins` | Duration (min) | `number` |  |  |  |
-| Call Details | Disposition | `callbackRequested` | Callback Requested | `checkbox` |  |  |  |
-| Call Details | Disposition | `notes` | Notes | `textarea` |  |  |  |
-
-## Pediatric Subspecialties
-
-### Neonatology — `neonatology_cf`
-
-Screen: 1 page(s) · 4 section(s) · 15 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Neonatology / NICU Assessment | Infant Details | `gestational_age_at_birth` | Gestational Age at Birth (weeks) | `number` |  |  |  |
-| Neonatology / NICU Assessment | Infant Details | `corrected_age_weeks` | Corrected Gestational Age Now (weeks) | `number` |  |  |  |
-| Neonatology / NICU Assessment | Infant Details | `birth_weight_grams` | Birth Weight (grams) | `number` |  |  |  |
-| Neonatology / NICU Assessment | Infant Details | `current_weight_grams` | Current Weight (grams) | `number` |  |  |  |
-| Neonatology / NICU Assessment | Infant Details | `day_of_life` | Day of Life | `number` |  |  |  |
-| Neonatology / NICU Assessment | Infant Details | `admission_reason` | Admission Reason | `select` |  |  |  |
-| Neonatology / NICU Assessment | Respiratory Status | `respiratory_support` | Current Respiratory Support | `select` |  |  |  |
-| Neonatology / NICU Assessment | Respiratory Status | `fio2_pct` | FiO2 (%) | `number` |  |  |  |
-| Neonatology / NICU Assessment | Respiratory Status | `surfactant_given` | Surfactant administered | `checkbox` |  |  |  |
-| Neonatology / NICU Assessment | Feeding and Nutrition | `feeding_type` | Feeding Type | `select` |  |  |  |
-| Neonatology / NICU Assessment | Feeding and Nutrition | `feeding_route` | Feeding Route | `select` |  |  |  |
-| Neonatology / NICU Assessment | Feeding and Nutrition | `weight_gain_adequate` | Weight gain adequate (≥15 g/kg/day preterm) | `checkbox` |  |  |  |
-| Neonatology / NICU Assessment | Plan and Discharge Goals | `discharge_criteria_met` | Discharge criteria met (temp/weight/oral feeds/apnea-free) | `checkbox` |  |  |  |
-| Neonatology / NICU Assessment | Plan and Discharge Goals | `discharge_target_date` | Estimated Discharge Target Date | `date` |  |  |  |
-| Neonatology / NICU Assessment | Plan and Discharge Goals | `notes` | Assessment and Plan | `textarea` |  |  |  |
-
-### Ped Neurology — `pediatric_neurology_cf`
-
-Screen: 1 page(s) · 3 section(s) · 12 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Pediatric Neurology Evaluation | Referral Reason | `age_years` | Age (years) | `number` |  |  |  |
-| Pediatric Neurology Evaluation | Referral Reason | `chief_complaint` | Chief Complaint | `select` |  |  |  |
-| Pediatric Neurology Evaluation | Developmental Milestones | `gross_motor` | Gross Motor | `select` |  |  |  |
-| Pediatric Neurology Evaluation | Developmental Milestones | `fine_motor` | Fine Motor | `select` |  |  |  |
-| Pediatric Neurology Evaluation | Developmental Milestones | `language` | Language / Communication | `select` |  |  |  |
-| Pediatric Neurology Evaluation | Developmental Milestones | `social_adaptive` | Social / Adaptive | `select` |  |  |  |
-| Pediatric Neurology Evaluation | Developmental Milestones | `eeg_done` | EEG obtained | `checkbox` |  |  |  |
-| Pediatric Neurology Evaluation | Developmental Milestones | `mri_brain` | Brain MRI obtained | `checkbox` |  |  |  |
-| Pediatric Neurology Evaluation | Plan | `early_intervention` | Early Intervention / school services referral (EI under 3, CPSE/CSE 3+) | `checkbox` |  |  |  |
-| Pediatric Neurology Evaluation | Plan | `neuropsych_testing` | Neuropsychological testing ordered | `checkbox` |  |  |  |
-| Pediatric Neurology Evaluation | Plan | `aed_started` | AED initiated (for epilepsy) | `checkbox` |  |  |  |
-| Pediatric Neurology Evaluation | Plan | `notes` | Assessment and Plan | `textarea` |  |  |  |
-
-### Ped Oncology — `pediatric_oncology_cf`
-
-Screen: 1 page(s) · 3 section(s) · 11 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Pediatric Oncology Visit | Cancer Diagnosis | `cancer_type` | Cancer Type | `select` |  |  |  |
-| Pediatric Oncology Visit | Cancer Diagnosis | `diagnosis_date` | Date of Diagnosis | `date` |  |  |  |
-| Pediatric Oncology Visit | Cancer Diagnosis | `risk_stratification` | Risk Stratification | `select` |  |  |  |
-| Pediatric Oncology Visit | Cancer Diagnosis | `protocol` | Treatment Protocol / COG Study # | `text` |  |  |  |
-| Pediatric Oncology Visit | Treatment Status | `treatment_phase` | Treatment Phase | `select` |  |  |  |
-| Pediatric Oncology Visit | Treatment Status | `anc` | ANC (cells/μL) | `number` |  |  |  |
-| Pediatric Oncology Visit | Treatment Status | `plt` | Platelets (K/μL) | `number` |  |  |  |
-| Pediatric Oncology Visit | Treatment Status | `fever_present` | Fever / febrile neutropenia (ANC <500) | `checkbox` |  |  |  |
-| Pediatric Oncology Visit | Plan | `hospital_admission` | Hospital admission indicated (febrile neutropenia / toxicity) | `checkbox` |  |  |  |
-| Pediatric Oncology Visit | Plan | `next_chemo_date` | Next Scheduled Chemotherapy Date | `date` |  |  |  |
-| Pediatric Oncology Visit | Plan | `notes` | Assessment and Plan | `textarea` |  |  |  |
-
-### Pediatric Cardiology — `pediatric_cardiology_cf`
-
-Screen: 1 page(s) · 2 section(s) · 3 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Pediatric Cardiology — Congenital Heart Disease and Arrhythmia | Congenital Heart Disease | `chd_type` | CHD Type | `select` |  |  |  |
-| Pediatric Cardiology — Congenital Heart Disease and Arrhythmia | Congenital Heart Disease | `oxygen_saturation` | Baseline Oxygen Saturation (%) | `number` |  |  |  |
-| Pediatric Cardiology — Congenital Heart Disease and Arrhythmia | Arrhythmia | `arrhythmia_type` | Arrhythmia Type | `select` |  |  |  |
-
-### Pediatric Endocrinology — `pediatric_endocrinology_cf`
-
-Screen: 1 page(s) · 3 section(s) · 7 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Pediatric Endocrinology — Growth, Puberty, and Diabetes | Growth Assessment | `height_sds` | Height SDS (standard deviations from mean; <-2 SDS = short stature; mid-parental height target ± 2 SDS) | `number` |  |  |  |
-| Pediatric Endocrinology — Growth, Puberty, and Diabetes | Growth Assessment | `growth_cause` | Growth Disorder Etiology | `select` |  |  |  |
-| Pediatric Endocrinology — Growth, Puberty, and Diabetes | Puberty Assessment | `pubertal_stage` | Tanner Stage | `select` |  |  |  |
-| Pediatric Endocrinology — Growth, Puberty, and Diabetes | Puberty Assessment | `puberty_concern` | Puberty Concern | `select` |  |  |  |
-| Pediatric Endocrinology — Growth, Puberty, and Diabetes | Type 1 Diabetes Management | `a1c` | HbA1c (%) | `number` |  |  |  |
-| Pediatric Endocrinology — Growth, Puberty, and Diabetes | Type 1 Diabetes Management | `insulin_regimen` | Insulin Regimen | `select` |  |  |  |
-| Pediatric Endocrinology — Growth, Puberty, and Diabetes | Type 1 Diabetes Management | `cgm` | CGM Use | `select` |  |  |  |
-
-### Pediatric Epilepsy — `pediatric_neurology_seizure_cf`
-
-Screen: 1 page(s) · 2 section(s) · 5 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Pediatric Epilepsy Assessment | Seizure Classification (ILAE 2017) | `onset` | Seizure Onset Type | `select` |  |  |  |
-| Pediatric Epilepsy Assessment | Seizure Classification (ILAE 2017) | `epilepsy_syndrome` | Epilepsy Syndrome (if identified — CSWS, LKS, Lennox-Gastaut, BECTS/SELECTS, JMEI, childhood absence; specific EEG signatures and age of onset) | `text` |  |  |  |
-| Pediatric Epilepsy Assessment | Antiseizure Medication (ASM) | `current_asm` | Current ASM(s) (drug, dose, mg/kg/day, frequency, level if applicable, side effects — levetiracetam behavioral, valproate hepatotoxicity/weight gain, lamotrigine rash) | `text` |  |  |  |
-| Pediatric Epilepsy Assessment | Antiseizure Medication (ASM) | `rescue_therapy` | Seizure Rescue Protocol (diazepam rectal 0.2-0.5 mg/kg; midazolam intranasal 0.2 mg/kg; diazepam nasal spray Diastat; lorazepam buccal — for seizures >5 min at home; school action plan on file) | `text` |  |  |  |
-| Pediatric Epilepsy Assessment | Antiseizure Medication (ASM) | `refractory_options` | Refractory Epilepsy Options (if ≥2 adequate ASMs failed) | `select` |  |  |  |
-
-### Pediatric GI — `pediatric_gastroenterology_cf`
-
-Screen: 1 page(s) · 2 section(s) · 3 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Pediatric Gastroenterology Assessment | Diagnosis | `gi_dx` | Gastrointestinal Diagnosis | `select` |  |  |  |
-| Pediatric Gastroenterology Assessment | Nutritional Status | `growth_percentile` | Weight/Height Percentile (WHO growth chart; Crohn disease growth failure in 15-40%; catch-up growth goal after therapy; pubertal delay assessment) | `text` |  |  |  |
-| Pediatric Gastroenterology Assessment | Nutritional Status | `nutritional_support` | Nutritional Support | `select` |  |  |  |
-
-## Plastic Surgery
-
-### Acute Burn Assessment — `burn_acute_assessment_cf`
-
-Screen: 1 page(s) · 3 section(s) · 9 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Acute Burn Assessment | Burn Characteristics | `mechanism` | Burn Mechanism | `select` |  |  |  |
-| Acute Burn Assessment | Burn Characteristics | `tbsa_estimate` | TBSA % Burned (Rule of Nines or Lund-Browder chart for children) | `number` |  |  |  |
-| Acute Burn Assessment | Burn Characteristics | `burn_depth` | Predominant Burn Depth | `select` |  |  |  |
-| Acute Burn Assessment | Resuscitation (if TBSA >20%) | `parkland_formula` | Parkland Formula: 4 mL x kg x %TBSA = total in 24h (first half in 8h from injury time; second half over next 16h — use LR) | `text` |  |  |  |
-| Acute Burn Assessment | Resuscitation (if TBSA >20%) | `urine_output_target` | Urine Output Target: 0.5-1.0 mL/kg/hr adults; 1 mL/kg/hr children; adjust fluid rate accordingly | `text` |  |  |  |
-| Acute Burn Assessment | Resuscitation (if TBSA >20%) | `inhalation_injury` | Inhalation injury suspected (singed nares/eyebrows, hoarseness, carbonaceous sputum, facial burns, enclosed space fire) — early intubation before edema | `checkbox` |  |  |  |
-| Acute Burn Assessment | Wound Plan | `early_excision` | Early tangential excision and grafting planned (within 48-72h for deep partial/full-thickness: reduces infection, LOS, mortality) | `checkbox` |  |  |  |
-| Acute Burn Assessment | Wound Plan | `dressing` | Initial Dressing | `select` |  |  |  |
-| Acute Burn Assessment | Wound Plan | `tetanus` | Tetanus status updated (Td booster if >5 years; TIG if unknown / unimmunized) | `checkbox` |  |  |  |
-
-### Breast Reconstruction — `plastic_breast_reconstruction_cf`
-
-Screen: 1 page(s) · 2 section(s) · 5 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Breast Reconstruction Consultation | Oncologic Context | `mastectomy_type` | Mastectomy Type | `select` |  |  |  |
-| Breast Reconstruction Consultation | Oncologic Context | `radiation_planned` | Postmastectomy Radiation (PMRT) Status | `select` |  |  |  |
-| Breast Reconstruction Consultation | Reconstruction Options Discussion | `timing` | Reconstruction Timing | `select` |  |  |  |
-| Breast Reconstruction Consultation | Reconstruction Options Discussion | `reconstruction_type` | Reconstruction Type | `select` |  |  |  |
-| Breast Reconstruction Consultation | Reconstruction Options Discussion | `patient_concerns` | Patient Priorities and Concerns (symmetry, nipple reconstruction, contralateral balancing, trade-offs discussed — BRCA status, bilateral considerations) | `textarea` |  |  |  |
-
-### Breast Reconstruction — `plastic_surgery_breast_reconstruction_cf`
-
-Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Breast Reconstruction — Implant and Autologous Flap Planning | Reconstruction Timing and Approach | `timing` | Reconstruction Timing | `select` |  |  |  |
-| Breast Reconstruction — Implant and Autologous Flap Planning | Reconstruction Timing and Approach | `approach` | Reconstruction Approach | `select` |  |  |  |
-| Breast Reconstruction — Implant and Autologous Flap Planning | Nipple-Areola Complex | `nac_plan` | NAC Reconstruction Plan | `select` |  |  |  |
-| Breast Reconstruction — Implant and Autologous Flap Planning | Nipple-Areola Complex | `complications` | Complication Risk Assessment (radiation history (most important risk factor); smoking (mandatory cessation 4+ weeks preop — fold necrosis risk); BMI >35; diabetes; prior chest surgery; bilateral vs. unilateral; infection: 1-3%; implant loss: 1-10%; seroma; capsular contracture Baker III-IV: 15-40% in radiated; discuss at consent) | `textarea` |  |  |  |
-
-### Flap Reconstruction — `plastic_reconstruction_flap_cf`
+| Social Work Assessment | Social Determinants of Health (SDOH) | `housing_stable` | Housing | `select` |  |  |  |
+| Social Work Assessment | Social Determinants of Health (SDOH) | `food_security` | Food Security | `select` |  |  |  |
+| Social Work Assessment | Social Determinants of Health (SDOH) | `transportation` | Transportation | `select` |  |  |  |
+| Social Work Assessment | Social Determinants of Health (SDOH) | `financial_strain` | Financial Strain | `select` |  |  |  |
+| Social Work Assessment | Social Determinants of Health (SDOH) | `insurance_coverage` | Insurance / Coverage | `select` |  |  |  |
+| Social Work Assessment | Social Determinants of Health (SDOH) | `social_support` | Social Support | `select` |  |  |  |
+| Social Work Assessment | Social Determinants of Health (SDOH) | `domestic_violence` | Domestic violence / IPV concern identified | `checkbox` |  |  |  |
+| Social Work Assessment | Social Determinants of Health (SDOH) | `substance_use_concern` | Substance use concern identified | `checkbox` |  |  |  |
+| Social Work Assessment | Social Determinants of Health (SDOH) | `mental_health_concern` | Mental health concern identified | `checkbox` |  |  |  |
+| Social Work Assessment | Interventions and Referrals | `referrals_made` | Referrals Made (community resources, programs) | `textarea` |  |  |  |
+| Social Work Assessment | Interventions and Referrals | `patient_assistance` | Prescription Assistance Program enrollment initiated | `checkbox` |  |  |  |
+| Social Work Assessment | Interventions and Referrals | `discharge_planning` | Discharge planning initiated | `checkbox` |  |  |  |
+| Social Work Assessment | Interventions and Referrals | `follow_up_plan` | Follow-up Plan | `textarea` |  |  |  |
+
+## Reproductive Medicine
+
+### Contraception Counseling — `contraception_counseling_cf`
 
 Screen: 1 page(s) · 3 section(s) · 10 field(s) · UI LIVE · DB UNBOUND
 
 | Page | Section | Field id | Label | Type | Req | Bind | Opts |
 |---|---|---|---|---|---|---|---|
-| Reconstructive Flap Planning | Defect Assessment | `defect_location` | Defect Location (anatomic region — head/neck, breast, trunk, extremity, foot/ankle) | `text` |  |  |  |
-| Reconstructive Flap Planning | Defect Assessment | `defect_size` | Defect Dimensions (length x width x depth in cm) | `text` |  |  |  |
-| Reconstructive Flap Planning | Defect Assessment | `defect_etiology` | Defect Etiology | `select` |  |  |  |
-| Reconstructive Flap Planning | Defect Assessment | `exposed_structures` | Exposed Structures (bone, tendon, hardware, vessels, viscera — direct determinant of reconstruction tier) | `textarea` |  |  |  |
-| Reconstructive Flap Planning | Reconstructive Ladder Decision | `reconstruction_tier` | Reconstructive Option Selected | `select` |  |  |  |
-| Reconstructive Flap Planning | Reconstructive Ladder Decision | `flap_type` | Specific Flap Name and Perforator Vessel (e.g., DIEP — deep inferior epigastric perforator; ALT — anterolateral thigh; fibular free flap) | `text` |  |  |  |
-| Reconstructive Flap Planning | Reconstructive Ladder Decision | `recipient_vessels` | Recipient Vessels for Microsurgical Anastomosis (if free flap — preoperative vascular mapping with CTA) | `text` |  |  |  |
-| Reconstructive Flap Planning | Post-Op Flap Monitoring Protocol | `monitoring_frequency` | Flap Check Frequency | `select` |  |  |  |
-| Reconstructive Flap Planning | Post-Op Flap Monitoring Protocol | `monitoring_parameters` | Flap Monitoring Parameters (color, temperature, turgor, capillary refill, Doppler signal, implantable probe if used) | `textarea` |  |  |  |
-| Reconstructive Flap Planning | Post-Op Flap Monitoring Protocol | `dvt_prophylaxis` | DVT prophylaxis protocol (sequential compression devices; anticoagulation per attending preference; early ambulation) | `checkbox` |  |  |  |
+| Contraception Counseling | Reproductive Goals | `future_pregnancy_desired` | Future Pregnancy Desired | `select` |  |  |  |
+| Contraception Counseling | Reproductive Goals | `last_pregnancy_date` | Date of Last Pregnancy / Delivery (if applicable) | `date` |  |  |  |
+| Contraception Counseling | Method Counseling | `contraindications` | Contraindications to Estrogen (migraines with aura, VTE, smoking ≥35 yr, uncontrolled HTN, cardiovascular disease) | `textarea` |  |  |  |
+| Contraception Counseling | Method Counseling | `method_selected` | Contraceptive Method Selected | `select` |  |  |  |
+| Contraception Counseling | Method Counseling | `side_effects_counseled` | Side effects, risks, and expected changes counseled | `checkbox` |  |  |  |
+| Contraception Counseling | Method Counseling | `emergency_contraception` | Emergency contraception counseled (Plan B / Ella / copper IUD) | `checkbox` |  |  |  |
+| Contraception Counseling | Initiation Plan | `start_date` | Planned Start Date | `date` |  |  |  |
+| Contraception Counseling | Initiation Plan | `quick_start` | Quick start initiated (same day — if pregnancy reasonably excluded) | `checkbox` |  |  |  |
+| Contraception Counseling | Initiation Plan | `followup` | Follow-Up Plan (IUD check string 4-6 wks / BP check with estrogen) | `text` |  |  |  |
+| Contraception Counseling | Initiation Plan | `notes` | Plan Notes | `textarea` |  |  |  |
 
-### Hand Surgery Eval — `plastic_hand_surgery_cf`
+### Endometriosis — `endometriosis_management_cf`
 
-Screen: 1 page(s) · 3 section(s) · 9 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Hand Surgery Evaluation | Injury / Pathology | `hand_condition` | Primary Condition | `select` |  |  |  |
-| Hand Surgery Evaluation | Injury / Pathology | `dominant_hand` | Hand Dominance and Injured Side | `select` |  |  |  |
-| Hand Surgery Evaluation | Neurologic Function | `two_point_discrimination` | Two-Point Discrimination (normal <6 mm; >15 mm = poor sensation; test each digit independently) | `text` |  |  |  |
-| Hand Surgery Evaluation | Neurologic Function | `median_nerve` | Median nerve function intact (thumb opposition; index/long finger DIP flexion — FDP; thenar motor) | `checkbox` |  |  |  |
-| Hand Surgery Evaluation | Neurologic Function | `ulnar_nerve` | Ulnar nerve function intact (ring/small finger intrinsics; Froment sign negative; ring/small DIP flexion) | `checkbox` |  |  |  |
-| Hand Surgery Evaluation | Neurologic Function | `radial_nerve` | Radial nerve function intact (wrist extension; finger MP extension — EPL, EDC) | `checkbox` |  |  |  |
-| Hand Surgery Evaluation | Management Plan | `operative_plan` | Operative Plan (if indicated — tendon repair, ORIF, nerve repair, replantation, fasciectomy) | `textarea` |  |  |  |
-| Hand Surgery Evaluation | Management Plan | `therapy_referral` | Hand therapy referral (certified hand therapist — CHT; splinting, edema control, ROM, strengthening, desensitization) | `checkbox` |  |  |  |
-| Hand Surgery Evaluation | Management Plan | `return_to_work` | Estimated Return to Work / Activity Timeline (light duty vs. full duty; significant functional impact on livelihood) | `text` |  |  |  |
-
-### Plastic Surgery — `plastic_surgery_consult_cf`
-
-Screen: 1 page(s) · 3 section(s) · 9 field(s) · UI LIVE · DB UNBOUND
+Screen: 1 page(s) · 3 section(s) · 10 field(s) · UI LIVE · DB UNBOUND
 
 | Page | Section | Field id | Label | Type | Req | Bind | Opts |
 |---|---|---|---|---|---|---|---|
-| Plastic Surgery Consultation | Reason for Consultation | `consult_type` | Consult Category | `select` |  |  |  |
-| Plastic Surgery Consultation | Reason for Consultation | `referring_dx` | Referring Diagnosis / Indication | `text` |  |  |  |
-| Plastic Surgery Consultation | Exam Findings | `defect_size_cm` | Defect / Lesion Size (cm) | `text` |  |  |  |
-| Plastic Surgery Consultation | Exam Findings | `defect_location` | Anatomic Location | `text` |  |  |  |
-| Plastic Surgery Consultation | Exam Findings | `tissue_quality` | Local Tissue Quality | `select` |  |  |  |
-| Plastic Surgery Consultation | Exam Findings | `prior_surgery_at_site` | Prior surgery or radiation at site | `checkbox` |  |  |  |
-| Plastic Surgery Consultation | Surgical Plan | `planned_procedure` | Planned Procedure | `text` |  |  |  |
-| Plastic Surgery Consultation | Surgical Plan | `reconstruction_technique` | Reconstruction Technique (if applicable) | `select` |  |  |  |
-| Plastic Surgery Consultation | Surgical Plan | `notes` | Assessment and Plan | `textarea` |  |  |  |
+| Endometriosis Management Visit | Disease Assessment | `staging_known` | ASRM/rASRM Stage (if surgically confirmed) | `select` |  |  |  |
+| Endometriosis Management Visit | Disease Assessment | `endometrioma_size` | Endometrioma Diameter (cm — ultrasound; ≥4cm consider surgery) | `number` |  |  |  |
+| Endometriosis Management Visit | Disease Assessment | `ca125` | CA-125 (U/mL — elevated in deep infiltrating, not diagnostic alone) | `number` |  |  |  |
+| Endometriosis Management Visit | Symptom Burden | `dysmenorrhea` | Dysmenorrhea (0-10) | `number` |  |  |  |
+| Endometriosis Management Visit | Symptom Burden | `dyspareunia` | Dyspareunia / deep pelvic pain (0-10) | `number` |  |  |  |
+| Endometriosis Management Visit | Symptom Burden | `chronic_pelvic_pain` | Chronic pelvic pain — non-menstrual (0-10) | `number` |  |  |  |
+| Endometriosis Management Visit | Symptom Burden | `infertility` | Infertility (primary/secondary — priority goal) | `checkbox` |  |  |  |
+| Endometriosis Management Visit | Management | `hormonal_suppression` | Hormonal Suppression (first-line for pain) | `select` |  |  |  |
+| Endometriosis Management Visit | Management | `surgical_referral` | Surgical referral (laparoscopy — excision preferred over ablation; endometrioma drainage + cystectomy) | `checkbox` |  |  |  |
+| Endometriosis Management Visit | Management | `notes` | Assessment and Plan | `textarea` |  |  |  |
 
-### Skin Cancer Recon — `plastic_skin_cancer_reconstruction_cf`
+### Fibroids Mgmt — `fibroids_management_cf`
 
-Screen: 1 page(s) · 2 section(s) · 7 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Skin Cancer Reconstruction (Post-Mohs / Excision) | Lesion Details | `cancer_type` | Cancer Type | `select` |  |  |  |
-| Skin Cancer Reconstruction (Post-Mohs / Excision) | Lesion Details | `location` | Defect Location (nose, ear, lip, eyelid, scalp, forehead, cheek — critical cosmetic subunit) | `text` |  |  |  |
-| Skin Cancer Reconstruction (Post-Mohs / Excision) | Lesion Details | `defect_size_recon` | Post-Excision Defect Size (cm x cm) | `text` |  |  |  |
-| Skin Cancer Reconstruction (Post-Mohs / Excision) | Lesion Details | `mohs_layers` | Mohs Layers Required (if Mohs) — more layers = larger defect | `number` |  |  |  |
-| Skin Cancer Reconstruction (Post-Mohs / Excision) | Reconstruction Plan | `closure_type` | Reconstruction Approach | `select` |  |  |  |
-| Skin Cancer Reconstruction (Post-Mohs / Excision) | Reconstruction Plan | `cosmetic_subunit_principle` | Aesthetic subunit principle applied (replace entire cosmetic subunit if >50% involved — better camouflage) | `checkbox` |  |  |  |
-| Skin Cancer Reconstruction (Post-Mohs / Excision) | Reconstruction Plan | `follow_up_timeline` | Suture Removal / Follow-Up Timeline (face: 5-7 days; scalp/trunk: 10-14 days; post-op scar management) | `text` |  |  |  |
-
-## Preventive Medicine
-
-### Adolescent Health — `preventive_adolescent_cf`
-
-Screen: 1 page(s) · 4 section(s) · 27 field(s) · UI LIVE · DB UNBOUND
+Screen: 1 page(s) · 3 section(s) · 13 field(s) · UI LIVE · DB UNBOUND
 
 | Page | Section | Field id | Label | Type | Req | Bind | Opts |
 |---|---|---|---|---|---|---|---|
-| Adolescent Preventive Care Visit | Growth and Vital Signs | `adol_age` | Age (years) | `number` |  |  |  |
-| Adolescent Preventive Care Visit | Growth and Vital Signs | `adol_height_cm` | Height (cm) | `number` |  |  |  |
-| Adolescent Preventive Care Visit | Growth and Vital Signs | `adol_weight_kg` | Weight (kg) | `number` |  |  |  |
-| Adolescent Preventive Care Visit | Growth and Vital Signs | `adol_bmi_percentile` | BMI Percentile (for age and sex) | `number` |  |  |  |
-| Adolescent Preventive Care Visit | Growth and Vital Signs | `adol_bmi_category` | BMI Category | `select` |  |  |  |
-| Adolescent Preventive Care Visit | Growth and Vital Signs | `adol_bp` | Blood Pressure (mmHg) - hypertension over 130/80 age 13+ | `text` |  |  |  |
-| Adolescent Preventive Care Visit | Growth and Vital Signs | `adol_tanner_stage` | Tanner Stage (Pubertal Development) | `select` |  |  |  |
-| Adolescent Preventive Care Visit | Behavioral Health Screening | `adol_crafft_score` | CRAFFT Substance Use Score (age 12-21, pathologic 2 or above) | `number` |  |  |  |
-| Adolescent Preventive Care Visit | Behavioral Health Screening | `adol_crafft_result` | CRAFFT Interpretation | `select` |  |  |  |
-| Adolescent Preventive Care Visit | Behavioral Health Screening | `adol_phq_a` | PHQ-A / PHQ-9 Depression Screen (USPSTF 12+) | `select` |  |  |  |
-| Adolescent Preventive Care Visit | Behavioral Health Screening | `adol_suicide_screen` | Suicide/Self-Harm Screening (ASQ or PHQ-9 Q9) | `select` |  |  |  |
-| Adolescent Preventive Care Visit | Behavioral Health Screening | `adol_gad7` | Anxiety Screening (GAD-7) | `select` |  |  |  |
-| Adolescent Preventive Care Visit | Behavioral Health Screening | `adol_screen_time` | Screen Time (hours per day) | `select` |  |  |  |
-| Adolescent Preventive Care Visit | Behavioral Health Screening | `adol_sexual_health` | Sexual Health (HEEADSSS) | `select` |  |  |  |
-| Adolescent Preventive Care Visit | Behavioral Health Screening | `adol_lgbtq` | LGBTQ+ Identity and Support | `select` |  |  |  |
-| Adolescent Preventive Care Visit | Musculoskeletal and Sports | `adol_scoliosis` | Scoliosis Screen (Adams forward bend test) | `select` |  |  |  |
-| Adolescent Preventive Care Visit | Musculoskeletal and Sports | `adol_sports_physical` | Pre-Participation Physical Evaluation (PPE) | `select` |  |  |  |
-| Adolescent Preventive Care Visit | Musculoskeletal and Sports | `adol_cardiac_screening` | Cardiac Screening (PPE - sudden cardiac death) | `select` |  |  |  |
-| Adolescent Preventive Care Visit | Immunizations and Screenings | `adol_hpv` | HPV Vaccine (ACIP: start at age 11-12, series through 26) | `select` |  |  |  |
-| Adolescent Preventive Care Visit | Immunizations and Screenings | `adol_meningococcal` | Meningococcal Vaccine (MenACWY at 11, booster at 16) | `select` |  |  |  |
-| Adolescent Preventive Care Visit | Immunizations and Screenings | `adol_tdap` | Tdap (single dose at 11-12 if not given) | `select` |  |  |  |
-| Adolescent Preventive Care Visit | Immunizations and Screenings | `adol_flu_annual` | Annual Influenza Vaccine | `select` |  |  |  |
-| Adolescent Preventive Care Visit | Immunizations and Screenings | `adol_vision_screen` | Vision Screening | `select` |  |  |  |
-| Adolescent Preventive Care Visit | Immunizations and Screenings | `adol_hearing` | Hearing Screen | `select` |  |  |  |
-| Adolescent Preventive Care Visit | Immunizations and Screenings | `adol_anemia_screen` | Anemia Screening (adolescent females) | `select` |  |  |  |
-| Adolescent Preventive Care Visit | Immunizations and Screenings | `adol_heeadsss` | HEEADSSS Documentation (Home, Education, Eating, Activities, Drugs, Sex, Safety, Suicide) | `textarea` |  |  |  |
-| Adolescent Preventive Care Visit | Immunizations and Screenings | `adol_notes` | Additional Notes and Anticipatory Guidance | `textarea` |  |  |  |
+| Uterine Fibroids (Leiomyomata) Management | Fibroid Characteristics | `uterine_size` | Uterine Size (weeks / cm on ultrasound) | `text` |  |  |  |
+| Uterine Fibroids (Leiomyomata) Management | Fibroid Characteristics | `largest_fibroid` | Largest Fibroid Diameter (cm) | `number` |  |  |  |
+| Uterine Fibroids (Leiomyomata) Management | Fibroid Characteristics | `fibroid_count` | Number of Fibroids (visible on US) | `number` |  |  |  |
+| Uterine Fibroids (Leiomyomata) Management | Fibroid Characteristics | `figo_type` | FIGO Classification (dominant fibroid) | `select` |  |  |  |
+| Uterine Fibroids (Leiomyomata) Management | Fibroid Characteristics | `cavity_distortion` | Uterine cavity distortion on SHG / hysterosonogram | `checkbox` |  |  |  |
+| Uterine Fibroids (Leiomyomata) Management | Symptoms | `heavy_bleeding` | Heavy menstrual bleeding (AUB-L — quantify: PBAC score or flooding) | `checkbox` |  |  |  |
+| Uterine Fibroids (Leiomyomata) Management | Symptoms | `pelvic_pressure` | Bulk symptoms (pelvic pressure / urinary frequency / constipation) | `checkbox` |  |  |  |
+| Uterine Fibroids (Leiomyomata) Management | Symptoms | `dysmenorrhea` | Dysmenorrhea | `checkbox` |  |  |  |
+| Uterine Fibroids (Leiomyomata) Management | Symptoms | `anemia` | Iron deficiency anemia (check CBC + ferritin) | `checkbox` |  |  |  |
+| Uterine Fibroids (Leiomyomata) Management | Symptoms | `infertility` | Infertility / subfertility (submucosal fibroids reduce implantation) | `checkbox` |  |  |  |
+| Uterine Fibroids (Leiomyomata) Management | Management | `medical_therapy` | Medical Therapy | `select` |  |  |  |
+| Uterine Fibroids (Leiomyomata) Management | Management | `procedure` | Procedure / Surgery (if elected) | `select` |  |  |  |
+| Uterine Fibroids (Leiomyomata) Management | Management | `notes` | Assessment and Plan | `textarea` |  |  |  |
 
-### Adult Preventive Care — `preventive_care_adult_cf`
+### IVF Cycle Monitoring — `ivf_cycle_cf`
 
-Screen: 1 page(s) · 4 section(s) · 18 field(s) · UI LIVE · DB UNBOUND
+Screen: 1 page(s) · 3 section(s) · 16 field(s) · UI LIVE · DB UNBOUND
 
 | Page | Section | Field id | Label | Type | Req | Bind | Opts |
 |---|---|---|---|---|---|---|---|
-| Adult Preventive Care Visit | Cancer Screening (USPSTF) | `mammogram` | Mammography (women 40–74) | `select` |  |  |  |
-| Adult Preventive Care Visit | Cancer Screening (USPSTF) | `pap_hpv` | Cervical cancer screening (Pap/HPV co-test) | `select` |  |  |  |
-| Adult Preventive Care Visit | Cancer Screening (USPSTF) | `colorectal_screening` | Colorectal Cancer Screening (45–75) | `select` |  |  |  |
-| Adult Preventive Care Visit | Cancer Screening (USPSTF) | `lung_ldct` | Lung Cancer Screening (LDCT, 50–80, ≥20 pack-years) | `select` |  |  |  |
-| Adult Preventive Care Visit | Cancer Screening (USPSTF) | `aaa_screen` | AAA Ultrasound (one-time, men 65–75 ever-smokers) | `select` |  |  |  |
-| Adult Preventive Care Visit | Cancer Screening (USPSTF) | `prostate_discussion` | PSA screening shared decision-making done (men 50–69) | `checkbox` |  |  |  |
-| Adult Preventive Care Visit | Cardiometabolic Screening | `bp_screen` | Blood Pressure Measured | `select` |  |  |  |
-| Adult Preventive Care Visit | Cardiometabolic Screening | `lipid_screen` | Lipid Panel (fasting) | `select` |  |  |  |
-| Adult Preventive Care Visit | Cardiometabolic Screening | `diabetes_screen` | Diabetes Screening (BMI ≥25 / age 35–70) | `select` |  |  |  |
-| Adult Preventive Care Visit | Immunizations | `flu_vaccine` | Influenza Vaccine (annual) | `select` |  |  |  |
-| Adult Preventive Care Visit | Immunizations | `covid_vaccine` | COVID-19 Vaccine (annual updated) | `select` |  |  |  |
-| Adult Preventive Care Visit | Immunizations | `tdap_td` | Tdap / Td Booster (every 10 years) | `select` |  |  |  |
-| Adult Preventive Care Visit | Immunizations | `shingrix` | Shingrix (Shingles, age ≥50) | `select` |  |  |  |
-| Adult Preventive Care Visit | Immunizations | `pneumococcal` | Pneumococcal (PCV15/20, age ≥65) | `select` |  |  |  |
-| Adult Preventive Care Visit | Behavioral Counseling | `tobacco_screen` | Tobacco / Nicotine Status | `select` |  |  |  |
-| Adult Preventive Care Visit | Behavioral Counseling | `alcohol_audit_c` | AUDIT-C Score | `number` |  |  |  |
-| Adult Preventive Care Visit | Behavioral Counseling | `depression_phq2` | PHQ-2 Score | `number` |  |  |  |
-| Adult Preventive Care Visit | Behavioral Counseling | `notes` | Assessment and Plan | `textarea` |  |  |  |
+| IVF Cycle Monitoring Visit | Cycle Information | `cycle_day` | Cycle Day | `number` |  |  |  |
+| IVF Cycle Monitoring Visit | Cycle Information | `stimulation_day` | Stimulation Day | `number` |  |  |  |
+| IVF Cycle Monitoring Visit | Cycle Information | `protocol` | Ovarian Stimulation Protocol | `select` |  |  |  |
+| IVF Cycle Monitoring Visit | Cycle Information | `gonadotropin_dose` | Current Gonadotropin Dose (FSH/hMG units/day) | `text` |  |  |  |
+| IVF Cycle Monitoring Visit | Monitoring Results | `estradiol` | Estradiol E2 (pg/mL) | `number` |  |  |  |
+| IVF Cycle Monitoring Visit | Monitoring Results | `lh` | LH (mIU/mL) | `number` |  |  |  |
+| IVF Cycle Monitoring Visit | Monitoring Results | `progesterone` | Progesterone (ng/mL — premature rise if >1.5 pre-trigger) | `number` |  |  |  |
+| IVF Cycle Monitoring Visit | Monitoring Results | `lead_follicle_size` | Lead Follicle Diameter (mm) | `number` |  |  |  |
+| IVF Cycle Monitoring Visit | Monitoring Results | `follicles_right` | Right Ovary Follicles ≥14mm (count, sizes) | `text` |  |  |  |
+| IVF Cycle Monitoring Visit | Monitoring Results | `follicles_left` | Left Ovary Follicles ≥14mm (count, sizes) | `text` |  |  |  |
+| IVF Cycle Monitoring Visit | Monitoring Results | `total_follicles_14` | Total Follicles ≥14mm | `number` |  |  |  |
+| IVF Cycle Monitoring Visit | Monitoring Results | `endometrial_thickness` | Endometrial Thickness (mm — target ≥7-8mm trilaminar) | `number` |  |  |  |
+| IVF Cycle Monitoring Visit | Plan | `dose_adjustment` | Gonadotropin Dose Adjustment | `text` |  |  |  |
+| IVF Cycle Monitoring Visit | Plan | `antagonist_started` | GnRH antagonist added (if protocol requires — LH <1-2, lead follicle ≥14mm) | `checkbox` |  |  |  |
+| IVF Cycle Monitoring Visit | Plan | `trigger_plan` | Trigger Shot Plan | `select` |  |  |  |
+| IVF Cycle Monitoring Visit | Plan | `next_appointment` | Next Monitoring Appointment | `text` |  |  |  |
 
-### Geriatric Assessment — `preventive_geriatric_cf`
+### IVF Fertility — `reproductive_ivf_cf`
 
-Screen: 1 page(s) · 6 section(s) · 30 field(s) · UI LIVE · DB UNBOUND
+Screen: 1 page(s) · 4 section(s) · 31 field(s) · UI LIVE · DB UNBOUND
 
 | Page | Section | Field id | Label | Type | Req | Bind | Opts |
 |---|---|---|---|---|---|---|---|
-| Comprehensive Geriatric Assessment | Patient Overview | `ger_age` | Age (years) | `number` |  |  |  |
-| Comprehensive Geriatric Assessment | Patient Overview | `ger_living_situation` | Living Situation | `select` |  |  |  |
-| Comprehensive Geriatric Assessment | Patient Overview | `ger_caregiver` | Primary Caregiver Name and Relationship | `text` |  |  |  |
-| Comprehensive Geriatric Assessment | Patient Overview | `ger_advance_directive` | Advance Directive / Healthcare Proxy | `select` |  |  |  |
-| Comprehensive Geriatric Assessment | Patient Overview | `ger_polst` | POLST / MOLST on File | `select` |  |  |  |
-| Comprehensive Geriatric Assessment | Frailty and Physical Function | `ger_frailty_phenotype` | Fried Frailty Phenotype (5 criteria) | `select` |  |  |  |
-| Comprehensive Geriatric Assessment | Frailty and Physical Function | `ger_gait_speed` | Gait Speed (m/s) - slow under 0.8 m/s (4m walk test) | `number` |  |  |  |
-| Comprehensive Geriatric Assessment | Frailty and Physical Function | `ger_tug_test` | Timed Up and Go (TUG) - seconds (fall risk over 12s) | `number` |  |  |  |
-| Comprehensive Geriatric Assessment | Frailty and Physical Function | `ger_grip_strength` | Grip Strength (kg) - weak under 27 (M) or under 16 (F) | `number` |  |  |  |
-| Comprehensive Geriatric Assessment | Frailty and Physical Function | `ger_chair_stands` | 5x Chair Stand Test (seconds) - over 12s = low strength | `number` |  |  |  |
-| Comprehensive Geriatric Assessment | Frailty and Physical Function | `ger_weight_loss` | Unintentional Weight Loss | `select` |  |  |  |
-| Comprehensive Geriatric Assessment | Cognition and Mental Health | `ger_moca_score` | MoCA Score (out of 30, impairment under 26) | `number` |  |  |  |
-| Comprehensive Geriatric Assessment | Cognition and Mental Health | `ger_mmse_score` | MMSE Score (out of 30, impairment under 24) | `number` |  |  |  |
-| Comprehensive Geriatric Assessment | Cognition and Mental Health | `ger_cognitive_concern` | Cognitive Concern Level | `select` |  |  |  |
-| Comprehensive Geriatric Assessment | Cognition and Mental Health | `ger_gds_score` | GDS-15 Depression Score (depressed 5+/15, or GDS-30) | `number` |  |  |  |
-| Comprehensive Geriatric Assessment | Cognition and Mental Health | `ger_depression_status` | Depression Status | `select` |  |  |  |
-| Comprehensive Geriatric Assessment | Cognition and Mental Health | `ger_delirium_history` | Delirium History | `select` |  |  |  |
-| Comprehensive Geriatric Assessment | Functional Status | `ger_adl_status` | ADL Status (Bathing, Dressing, Toileting, Transferring, Continence, Feeding) | `select` |  |  |  |
-| Comprehensive Geriatric Assessment | Functional Status | `ger_iadl_status` | IADL Status (Meals, Housework, Laundry, Shopping, Finance, Phone, Medications, Transportation) | `select` |  |  |  |
-| Comprehensive Geriatric Assessment | Functional Status | `ger_driving` | Driving | `select` |  |  |  |
-| Comprehensive Geriatric Assessment | Fall Risk and Prevention | `ger_fall_history` | Fall History (past 12 months) | `select` |  |  |  |
-| Comprehensive Geriatric Assessment | Fall Risk and Prevention | `ger_fall_risk_factors` | Fall Risk Factors (polypharmacy, psychotropics, orthostasis, vision, footwear, home hazards) | `textarea` |  |  |  |
-| Comprehensive Geriatric Assessment | Fall Risk and Prevention | `ger_fall_interventions` | Fall Prevention Interventions | `select` |  |  |  |
-| Comprehensive Geriatric Assessment | Fall Risk and Prevention | `ger_orthostatic_bp` | Orthostatic Hypotension (drop over 20 systolic / 10 diastolic) | `select` |  |  |  |
-| Comprehensive Geriatric Assessment | Polypharmacy and Medication Review | `ger_medication_count` | Total Number of Medications | `number` |  |  |  |
-| Comprehensive Geriatric Assessment | Polypharmacy and Medication Review | `ger_beers_criteria` | Beers Criteria Review (AGS - medications to avoid in older adults) | `select` |  |  |  |
-| Comprehensive Geriatric Assessment | Polypharmacy and Medication Review | `ger_stopp_start` | STOPP/START Criteria Review | `select` |  |  |  |
-| Comprehensive Geriatric Assessment | Polypharmacy and Medication Review | `ger_deprescribing` | Medications Deprescribed or Simplified This Visit | `textarea` |  |  |  |
-| Comprehensive Geriatric Assessment | Polypharmacy and Medication Review | `ger_social_support` | Social Support and Resource Needs (meals on wheels, transportation, respite, financial) | `textarea` |  |  |  |
-| Comprehensive Geriatric Assessment | Polypharmacy and Medication Review | `ger_notes` | Additional Notes | `textarea` |  |  |  |
+| IVF and Assisted Reproductive Technology | Infertility Diagnosis | `ivf_duration_trying` | Duration Trying to Conceive (months) | `text` |  |  |  |
+| IVF and Assisted Reproductive Technology | Infertility Diagnosis | `ivf_primary_cause` | Primary Infertility Cause | `select` |  |  |  |
+| IVF and Assisted Reproductive Technology | Infertility Diagnosis | `ivf_prior_pregnancies` | Gravida / Para (prior pregnancies/births) | `text` |  |  |  |
+| IVF and Assisted Reproductive Technology | Infertility Diagnosis | `ivf_prior_art` | Prior ART Cycles | `select` |  |  |  |
+| IVF and Assisted Reproductive Technology | Infertility Diagnosis | `ivf_male_semen` | Semen Analysis Result | `select` |  |  |  |
+| IVF and Assisted Reproductive Technology | Ovarian Reserve Testing | `ivf_amh` | AMH (ng/mL) | `number` |  |  |  |
+| IVF and Assisted Reproductive Technology | Ovarian Reserve Testing | `ivf_amh_interpretation` | AMH Interpretation | `select` |  |  |  |
+| IVF and Assisted Reproductive Technology | Ovarian Reserve Testing | `ivf_fsh_day3` | Day 3 FSH (mIU/mL) | `number` |  |  |  |
+| IVF and Assisted Reproductive Technology | Ovarian Reserve Testing | `ivf_afc` | Antral Follicle Count (AFC) Total | `number` |  |  |  |
+| IVF and Assisted Reproductive Technology | Ovarian Reserve Testing | `ivf_e2_day3` | Day 3 Estradiol E2 (pg/mL) | `number` |  |  |  |
+| IVF and Assisted Reproductive Technology | Ovarian Reserve Testing | `ivf_poseidon_group` | POSEIDON Classification (poor response) | `select` |  |  |  |
+| IVF and Assisted Reproductive Technology | Stimulation Protocol and Monitoring | `ivf_protocol` | Ovarian Stimulation Protocol | `select` |  |  |  |
+| IVF and Assisted Reproductive Technology | Stimulation Protocol and Monitoring | `ivf_gonadotropin` | Gonadotropin Protocol (type and dose) | `text` |  |  |  |
+| IVF and Assisted Reproductive Technology | Stimulation Protocol and Monitoring | `ivf_stimulation_days` | Days of Stimulation | `number` |  |  |  |
+| IVF and Assisted Reproductive Technology | Stimulation Protocol and Monitoring | `ivf_peak_e2` | Peak Estradiol on Trigger Day (pg/mL) | `number` |  |  |  |
+| IVF and Assisted Reproductive Technology | Stimulation Protocol and Monitoring | `ivf_follicles_on_trigger` | Number of Follicles over 14mm on Trigger Day | `number` |  |  |  |
+| IVF and Assisted Reproductive Technology | Stimulation Protocol and Monitoring | `ivf_trigger` | Trigger Agent | `select` |  |  |  |
+| IVF and Assisted Reproductive Technology | Stimulation Protocol and Monitoring | `ivf_ohss_risk` | OHSS Risk | `select` |  |  |  |
+| IVF and Assisted Reproductive Technology | Egg Retrieval and Embryo Transfer | `ivf_oocytes_retrieved` | Oocytes Retrieved | `number` |  |  |  |
+| IVF and Assisted Reproductive Technology | Egg Retrieval and Embryo Transfer | `ivf_mii_oocytes` | Mature (MII) Oocytes | `number` |  |  |  |
+| IVF and Assisted Reproductive Technology | Egg Retrieval and Embryo Transfer | `ivf_fertilization_method` | Fertilization Method | `select` |  |  |  |
+| IVF and Assisted Reproductive Technology | Egg Retrieval and Embryo Transfer | `ivf_fertilized` | Fertilized (2PN) | `number` |  |  |  |
+| IVF and Assisted Reproductive Technology | Egg Retrieval and Embryo Transfer | `ivf_blastocysts` | Blastocysts (Day 5/6) | `number` |  |  |  |
+| IVF and Assisted Reproductive Technology | Egg Retrieval and Embryo Transfer | `ivf_embryos_biopsied` | Embryos Biopsied for PGT-A | `number` |  |  |  |
+| IVF and Assisted Reproductive Technology | Egg Retrieval and Embryo Transfer | `ivf_euploid_embryos` | Euploid Embryos (PGT-A normal) | `number` |  |  |  |
+| IVF and Assisted Reproductive Technology | Egg Retrieval and Embryo Transfer | `ivf_pgt_a` | PGT-A Testing | `select` |  |  |  |
+| IVF and Assisted Reproductive Technology | Egg Retrieval and Embryo Transfer | `ivf_transfer_type` | Embryo Transfer Type | `select` |  |  |  |
+| IVF and Assisted Reproductive Technology | Egg Retrieval and Embryo Transfer | `ivf_embryos_transferred` | Number of Embryos Transferred | `number` |  |  |  |
+| IVF and Assisted Reproductive Technology | Egg Retrieval and Embryo Transfer | `ivf_beta_hcg_date` | Beta hCG Test Date (9-11 days post transfer) | `date` |  |  |  |
+| IVF and Assisted Reproductive Technology | Egg Retrieval and Embryo Transfer | `ivf_outcome` | Cycle Outcome | `select` |  |  |  |
+| IVF and Assisted Reproductive Technology | Egg Retrieval and Embryo Transfer | `ivf_notes` | Additional Notes | `textarea` |  |  |  |
 
-### Medical Nutrition Therapy — `nutrition_mnt_consultation_cf`
+### Male Infertility — `reproductive_male_infertility_cf`
 
-Screen: 1 page(s) · 4 section(s) · 24 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Medical Nutrition Therapy (MNT) Consultation | Referral and Diagnosis | `mnt_referral_dx` | Primary Diagnosis Requiring MNT | `select` |  |  |  |
-| Medical Nutrition Therapy (MNT) Consultation | Referral and Diagnosis | `mnt_visit_type` | Visit Type | `select` |  |  |  |
-| Medical Nutrition Therapy (MNT) Consultation | Referral and Diagnosis | `mnt_height` | Height | `text` |  |  |  |
-| Medical Nutrition Therapy (MNT) Consultation | Referral and Diagnosis | `mnt_weight` | Weight | `text` |  |  |  |
-| Medical Nutrition Therapy (MNT) Consultation | Referral and Diagnosis | `mnt_bmi` | BMI | `text` |  |  |  |
-| Medical Nutrition Therapy (MNT) Consultation | Referral and Diagnosis | `mnt_weight_change` | Weight Change Since Last Visit | `select` |  |  |  |
-| Medical Nutrition Therapy (MNT) Consultation | Dietary Assessment | `mnt_typical_meals` | 24-Hour Dietary Recall or Typical Daily Intake (breakfast, lunch, dinner, snacks) | `textarea` |  |  |  |
-| Medical Nutrition Therapy (MNT) Consultation | Dietary Assessment | `mnt_calories_est` | Estimated Daily Caloric Intake | `select` |  |  |  |
-| Medical Nutrition Therapy (MNT) Consultation | Dietary Assessment | `mnt_carb_intake` | Carbohydrate Intake Pattern | `select` |  |  |  |
-| Medical Nutrition Therapy (MNT) Consultation | Dietary Assessment | `mnt_protein_intake` | Protein Intake Assessment | `select` |  |  |  |
-| Medical Nutrition Therapy (MNT) Consultation | Dietary Assessment | `mnt_dietary_pattern` | Predominant Dietary Pattern | `select` |  |  |  |
-| Medical Nutrition Therapy (MNT) Consultation | Dietary Assessment | `mnt_meal_timing` | Meal Timing and Frequency | `select` |  |  |  |
-| Medical Nutrition Therapy (MNT) Consultation | Dietary Assessment | `mnt_fluid_intake` | Fluid Intake | `select` |  |  |  |
-| Medical Nutrition Therapy (MNT) Consultation | Disease-Specific Nutrition Guidance | `mnt_diabetes_carb_counting` | Diabetes: Carbohydrate Counting Skill Level | `select` |  |  |  |
-| Medical Nutrition Therapy (MNT) Consultation | Disease-Specific Nutrition Guidance | `mnt_renal_restrictions` | CKD Dietary Restrictions | `select` |  |  |  |
-| Medical Nutrition Therapy (MNT) Consultation | Disease-Specific Nutrition Guidance | `mnt_cardiac_fat` | Cardiac: Dietary Fat Quality | `select` |  |  |  |
-| Medical Nutrition Therapy (MNT) Consultation | Disease-Specific Nutrition Guidance | `mnt_sodium_intake` | Sodium Intake Assessment | `select` |  |  |  |
-| Medical Nutrition Therapy (MNT) Consultation | Disease-Specific Nutrition Guidance | `mnt_weight_goal` | Weight Management Goal | `select` |  |  |  |
-| Medical Nutrition Therapy (MNT) Consultation | Barriers and Nutrition Care Plan | `mnt_barriers` | Primary Barrier to Dietary Adherence | `select` |  |  |  |
-| Medical Nutrition Therapy (MNT) Consultation | Barriers and Nutrition Care Plan | `mnt_goal_1` | SMART Goal 1 (Specific, Measurable, Achievable, Relevant, Time-bound) | `text` |  |  |  |
-| Medical Nutrition Therapy (MNT) Consultation | Barriers and Nutrition Care Plan | `mnt_goal_2` | SMART Goal 2 | `text` |  |  |  |
-| Medical Nutrition Therapy (MNT) Consultation | Barriers and Nutrition Care Plan | `mnt_meal_plan` | Meal Plan or Tools Provided | `select` |  |  |  |
-| Medical Nutrition Therapy (MNT) Consultation | Barriers and Nutrition Care Plan | `mnt_followup_interval` | Follow-Up Interval | `select` |  |  |  |
-| Medical Nutrition Therapy (MNT) Consultation | Barriers and Nutrition Care Plan | `mnt_notes` | MNT Dietitian Notes and Recommendations | `textarea` |  |  |  |
-
-### Pre-Travel Consultation — `travel_medicine_pretravel_cf`
-
-Screen: 1 page(s) · 4 section(s) · 26 field(s) · UI LIVE · DB UNBOUND
+Screen: 1 page(s) · 4 section(s) · 29 field(s) · UI LIVE · DB UNBOUND
 
 | Page | Section | Field id | Label | Type | Req | Bind | Opts |
 |---|---|---|---|---|---|---|---|
-| Pre-Travel Health Consultation | Travel Itinerary and Traveler Profile | `travel_destination` | Destination Countries / Regions | `text` |  |  |  |
-| Pre-Travel Health Consultation | Travel Itinerary and Traveler Profile | `travel_departure_date` | Departure Date | `date` |  |  |  |
-| Pre-Travel Health Consultation | Travel Itinerary and Traveler Profile | `travel_duration_days` | Duration (days) | `number` |  |  |  |
-| Pre-Travel Health Consultation | Travel Itinerary and Traveler Profile | `travel_purpose` | Purpose of Travel | `select` |  |  |  |
-| Pre-Travel Health Consultation | Travel Itinerary and Traveler Profile | `travel_accommodation` | Accommodation Type | `select` |  |  |  |
-| Pre-Travel Health Consultation | Travel Itinerary and Traveler Profile | `travel_weeks_before` | Time Before Departure | `select` |  |  |  |
-| Pre-Travel Health Consultation | Destination-Specific Risk Assessment | `travel_malaria_risk` | Malaria Risk at Destination | `select` |  |  |  |
-| Pre-Travel Health Consultation | Destination-Specific Risk Assessment | `travel_yellow_fever_risk` | Yellow Fever Risk / Entry Requirement | `select` |  |  |  |
-| Pre-Travel Health Consultation | Destination-Specific Risk Assessment | `travel_typhoid_risk` | Typhoid Risk | `select` |  |  |  |
-| Pre-Travel Health Consultation | Destination-Specific Risk Assessment | `travel_hepatitis_a` | Hepatitis A Risk | `select` |  |  |  |
-| Pre-Travel Health Consultation | Destination-Specific Risk Assessment | `travel_altitude` | High Altitude Destination | `select` |  |  |  |
-| Pre-Travel Health Consultation | Vaccines Administered or Recommended | `travel_routine_vaccines` | Routine Vaccine Status Updated | `select` |  |  |  |
-| Pre-Travel Health Consultation | Vaccines Administered or Recommended | `travel_hepatitis_a_vaccine` | Hepatitis A Vaccine | `select` |  |  |  |
-| Pre-Travel Health Consultation | Vaccines Administered or Recommended | `travel_hepatitis_b_vaccine` | Hepatitis B Vaccine | `select` |  |  |  |
-| Pre-Travel Health Consultation | Vaccines Administered or Recommended | `travel_typhoid_vaccine` | Typhoid Vaccine | `select` |  |  |  |
-| Pre-Travel Health Consultation | Vaccines Administered or Recommended | `travel_yellow_fever_vaccine` | Yellow Fever Vaccine | `select` |  |  |  |
-| Pre-Travel Health Consultation | Vaccines Administered or Recommended | `travel_meningococcal` | Meningococcal Vaccine | `select` |  |  |  |
-| Pre-Travel Health Consultation | Vaccines Administered or Recommended | `travel_japanese_encephalitis` | Japanese Encephalitis Vaccine | `select` |  |  |  |
-| Pre-Travel Health Consultation | Vaccines Administered or Recommended | `travel_rabies_vaccine` | Rabies Pre-Exposure Prophylaxis | `select` |  |  |  |
-| Pre-Travel Health Consultation | Malaria Prophylaxis and Traveler Safety | `travel_malaria_prophylaxis` | Malaria Chemoprophylaxis | `select` |  |  |  |
-| Pre-Travel Health Consultation | Malaria Prophylaxis and Traveler Safety | `travel_diarrhea_prevention` | Traveler Diarrhea Prevention and Treatment | `select` |  |  |  |
-| Pre-Travel Health Consultation | Malaria Prophylaxis and Traveler Safety | `travel_altitude_rx` | Altitude Sickness Prevention | `select` |  |  |  |
-| Pre-Travel Health Consultation | Malaria Prophylaxis and Traveler Safety | `travel_mosquito_protection` | Vector Protection Counseling | `select` |  |  |  |
-| Pre-Travel Health Consultation | Malaria Prophylaxis and Traveler Safety | `travel_safety_counseling` | Travel Safety Counseling | `select` |  |  |  |
-| Pre-Travel Health Consultation | Malaria Prophylaxis and Traveler Safety | `travel_medical_kit` | Travel Medical Kit | `select` |  |  |  |
-| Pre-Travel Health Consultation | Malaria Prophylaxis and Traveler Safety | `travel_notes` | Travel Medicine Notes and Country-Specific Advisories | `textarea` |  |  |  |
+| Male Infertility Evaluation | Semen Analysis | `mi_sa_date` | Semen Analysis Date | `date` |  |  |  |
+| Male Infertility Evaluation | Semen Analysis | `mi_abstinence_days` | Abstinence Days (2-7 optimal) | `number` |  |  |  |
+| Male Infertility Evaluation | Semen Analysis | `mi_volume_ml` | Semen Volume (mL) | `number` |  |  |  |
+| Male Infertility Evaluation | Semen Analysis | `mi_concentration` | Sperm Concentration (million/mL) | `number` |  |  |  |
+| Male Infertility Evaluation | Semen Analysis | `mi_total_motile` | Total Motile Sperm Count (million) | `number` |  |  |  |
+| Male Infertility Evaluation | Semen Analysis | `mi_motility_pr` | Progressive Motility (%) | `number` |  |  |  |
+| Male Infertility Evaluation | Semen Analysis | `mi_motility_total` | Total Motility (%) | `number` |  |  |  |
+| Male Infertility Evaluation | Semen Analysis | `mi_morphology` | Normal Morphology - Kruger Strict (%) | `number` |  |  |  |
+| Male Infertility Evaluation | Semen Analysis | `mi_who_classification` | WHO 2021 Classification | `select` |  |  |  |
+| Male Infertility Evaluation | Semen Analysis | `mi_repeat_sa` | Repeat Semen Analysis (abnormal repeat in 4-6 weeks) | `select` |  |  |  |
+| Male Infertility Evaluation | Hormonal Evaluation | `mi_fsh` | FSH (mIU/mL) | `number` |  |  |  |
+| Male Infertility Evaluation | Hormonal Evaluation | `mi_lh` | LH (mIU/mL) | `number` |  |  |  |
+| Male Infertility Evaluation | Hormonal Evaluation | `mi_testosterone_total` | Total Testosterone (ng/dL) | `number` |  |  |  |
+| Male Infertility Evaluation | Hormonal Evaluation | `mi_testosterone_free` | Free Testosterone (pg/mL) | `number` |  |  |  |
+| Male Infertility Evaluation | Hormonal Evaluation | `mi_estradiol` | Estradiol E2 (pg/mL) | `number` |  |  |  |
+| Male Infertility Evaluation | Hormonal Evaluation | `mi_prolactin` | Prolactin (ng/mL) | `number` |  |  |  |
+| Male Infertility Evaluation | Hormonal Evaluation | `mi_hormonal_pattern` | Hormonal Pattern | `select` |  |  |  |
+| Male Infertility Evaluation | Etiology | `mi_varicocele` | Varicocele | `select` |  |  |  |
+| Male Infertility Evaluation | Etiology | `mi_obstruction` | Obstructive Azoospermia | `select` |  |  |  |
+| Male Infertility Evaluation | Etiology | `mi_genetic_testing` | Genetic Testing | `select` |  |  |  |
+| Male Infertility Evaluation | Etiology | `mi_cftr_testing` | CFTR Mutation (CBAVD) | `select` |  |  |  |
+| Male Infertility Evaluation | Etiology | `mi_prior_history` | Relevant History (cryptorchidism, mumps orchitis, chemotherapy, radiation) | `textarea` |  |  |  |
+| Male Infertility Evaluation | Treatment Plan | `mi_surgical_treatment` | Surgical Intervention | `select` |  |  |  |
+| Male Infertility Evaluation | Treatment Plan | `mi_sperm_retrieval_result` | Sperm Retrieval Result | `select` |  |  |  |
+| Male Infertility Evaluation | Treatment Plan | `mi_medical_treatment` | Medical Treatment | `select` |  |  |  |
+| Male Infertility Evaluation | Treatment Plan | `mi_art_recommendation` | ART Recommendation | `select` |  |  |  |
+| Male Infertility Evaluation | Treatment Plan | `mi_lifestyle` | Lifestyle Counseling (heat avoidance, smoking, anabolic steroids, BMI) | `textarea` |  |  |  |
+| Male Infertility Evaluation | Treatment Plan | `mi_urology_referral` | Reproductive Urology Referral | `select` |  |  |  |
+| Male Infertility Evaluation | Treatment Plan | `mi_notes` | Additional Notes | `textarea` |  |  |  |
 
-### Prediabetes Prevention — `preventive_prediabetes_metabolic_cf`
+### Male Infertility Evaluation — `male_infertility_evaluation_cf`
 
-Screen: 1 page(s) · 4 section(s) · 27 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Prediabetes and Metabolic Syndrome Prevention Visit | Diagnosis and Classification | `pre_a1c` | Most Recent A1C (%) | `text` |  |  |  |
-| Prediabetes and Metabolic Syndrome Prevention Visit | Diagnosis and Classification | `pre_fasting_glucose` | Most Recent Fasting Glucose (mg/dL) | `text` |  |  |  |
-| Prediabetes and Metabolic Syndrome Prevention Visit | Diagnosis and Classification | `pre_ogtt` | 2-Hour OGTT Result (mg/dL, if performed) | `text` |  |  |  |
-| Prediabetes and Metabolic Syndrome Prevention Visit | Diagnosis and Classification | `pre_classification` | Glucose Status Classification | `select` |  |  |  |
-| Prediabetes and Metabolic Syndrome Prevention Visit | Diagnosis and Classification | `pre_risk_score` | ADA Diabetes Risk Score | `select` |  |  |  |
-| Prediabetes and Metabolic Syndrome Prevention Visit | Metabolic Syndrome Criteria (ATP-III) | `pre_waist` | Waist Circumference (inches) | `text` |  |  |  |
-| Prediabetes and Metabolic Syndrome Prevention Visit | Metabolic Syndrome Criteria (ATP-III) | `pre_waist_criterion` | Waist Circumference Criterion Met | `select` |  |  |  |
-| Prediabetes and Metabolic Syndrome Prevention Visit | Metabolic Syndrome Criteria (ATP-III) | `pre_triglycerides` | Fasting Triglycerides (mg/dL) | `text` |  |  |  |
-| Prediabetes and Metabolic Syndrome Prevention Visit | Metabolic Syndrome Criteria (ATP-III) | `pre_tg_criterion` | Triglyceride Criterion Met | `select` |  |  |  |
-| Prediabetes and Metabolic Syndrome Prevention Visit | Metabolic Syndrome Criteria (ATP-III) | `pre_hdl` | HDL Cholesterol (mg/dL) | `text` |  |  |  |
-| Prediabetes and Metabolic Syndrome Prevention Visit | Metabolic Syndrome Criteria (ATP-III) | `pre_hdl_criterion` | HDL Criterion Met | `select` |  |  |  |
-| Prediabetes and Metabolic Syndrome Prevention Visit | Metabolic Syndrome Criteria (ATP-III) | `pre_bp_criterion` | Blood Pressure Criterion Met | `select` |  |  |  |
-| Prediabetes and Metabolic Syndrome Prevention Visit | Metabolic Syndrome Criteria (ATP-III) | `pre_glucose_criterion` | Fasting Glucose Criterion Met | `select` |  |  |  |
-| Prediabetes and Metabolic Syndrome Prevention Visit | Metabolic Syndrome Criteria (ATP-III) | `pre_metabolic_criteria_count` | Total Metabolic Syndrome Criteria Met (0-5; diagnosis requires 3 or more) | `number` |  |  |  |
-| Prediabetes and Metabolic Syndrome Prevention Visit | Lifestyle Assessment | `pre_bmi` | BMI | `text` |  |  |  |
-| Prediabetes and Metabolic Syndrome Prevention Visit | Lifestyle Assessment | `pre_weight_change` | Weight Trend | `select` |  |  |  |
-| Prediabetes and Metabolic Syndrome Prevention Visit | Lifestyle Assessment | `pre_physical_activity` | Physical Activity Level | `select` |  |  |  |
-| Prediabetes and Metabolic Syndrome Prevention Visit | Lifestyle Assessment | `pre_diet_quality` | Diet Quality | `select` |  |  |  |
-| Prediabetes and Metabolic Syndrome Prevention Visit | Lifestyle Assessment | `pre_sleep` | Sleep Quality and Duration | `select` |  |  |  |
-| Prediabetes and Metabolic Syndrome Prevention Visit | Lifestyle Assessment | `pre_stress` | Psychosocial Stress Level | `select` |  |  |  |
-| Prediabetes and Metabolic Syndrome Prevention Visit | Prevention Intervention and Goals | `pre_dpp_referral` | Diabetes Prevention Program (DPP) Referral | `select` |  |  |  |
-| Prediabetes and Metabolic Syndrome Prevention Visit | Prevention Intervention and Goals | `pre_weight_goal` | Weight Loss Goal | `select` |  |  |  |
-| Prediabetes and Metabolic Syndrome Prevention Visit | Prevention Intervention and Goals | `pre_metformin` | Metformin Discussion | `select` |  |  |  |
-| Prediabetes and Metabolic Syndrome Prevention Visit | Prevention Intervention and Goals | `pre_a1c_goal` | A1C Goal | `select` |  |  |  |
-| Prediabetes and Metabolic Syndrome Prevention Visit | Prevention Intervention and Goals | `pre_monitoring_plan` | Monitoring Plan | `select` |  |  |  |
-| Prediabetes and Metabolic Syndrome Prevention Visit | Prevention Intervention and Goals | `pre_followup` | Follow-Up Interval | `select` |  |  |  |
-| Prediabetes and Metabolic Syndrome Prevention Visit | Prevention Intervention and Goals | `pre_notes` | Clinical Notes and Patient Education Summary | `textarea` |  |  |  |
-
-### Travel Medicine — `travel_medicine_cf`
-
-Screen: 1 page(s) · 3 section(s) · 17 field(s) · UI LIVE · DB UNBOUND
+Screen: 1 page(s) · 2 section(s) · 5 field(s) · UI LIVE · DB UNBOUND
 
 | Page | Section | Field id | Label | Type | Req | Bind | Opts |
 |---|---|---|---|---|---|---|---|
-| Travel Medicine Pre-Trip Consultation | Trip Details | `destination_country` | Destination Country / Region | `text` |  |  |  |
-| Travel Medicine Pre-Trip Consultation | Trip Details | `departure_date` | Departure Date | `date` |  |  |  |
-| Travel Medicine Pre-Trip Consultation | Trip Details | `return_date` | Return Date | `date` |  |  |  |
-| Travel Medicine Pre-Trip Consultation | Trip Details | `trip_purpose` | Trip Purpose | `select` |  |  |  |
-| Travel Medicine Pre-Trip Consultation | Trip Details | `accommodation` | Accommodation Standard | `select` |  |  |  |
-| Travel Medicine Pre-Trip Consultation | Trip Details | `high_altitude` | Travel above 2500m altitude | `checkbox` |  |  |  |
-| Travel Medicine Pre-Trip Consultation | Trip Details | `freshwater_exposure` | Freshwater exposure expected (schistosomiasis risk) | `checkbox` |  |  |  |
-| Travel Medicine Pre-Trip Consultation | Travel Vaccinations | `hepatitis_a` | Hepatitis A | `select` |  |  |  |
-| Travel Medicine Pre-Trip Consultation | Travel Vaccinations | `typhoid` | Typhoid | `select` |  |  |  |
-| Travel Medicine Pre-Trip Consultation | Travel Vaccinations | `yellow_fever` | Yellow Fever | `select` |  |  |  |
-| Travel Medicine Pre-Trip Consultation | Travel Vaccinations | `meningococcal_travel` | Meningococcal (Hajj / Sub-Saharan Africa / Meningitis Belt) | `select` |  |  |  |
-| Travel Medicine Pre-Trip Consultation | Travel Vaccinations | `rabies_preexposure` | Rabies Pre-Exposure Prophylaxis (wildlife exposure risk) | `select` |  |  |  |
-| Travel Medicine Pre-Trip Consultation | Travel Vaccinations | `japanese_encephalitis` | Japanese Encephalitis (rural Asia) | `select` |  |  |  |
-| Travel Medicine Pre-Trip Consultation | Prophylactic Medications | `malaria_prophylaxis` | Malaria Chemoprophylaxis | `select` |  |  |  |
-| Travel Medicine Pre-Trip Consultation | Prophylactic Medications | `altitude_sickness` | Acetazolamide prescribed for altitude sickness prevention | `checkbox` |  |  |  |
-| Travel Medicine Pre-Trip Consultation | Prophylactic Medications | `travelers_diarrhea` | Traveler's Diarrhea (standby treatment) | `select` |  |  |  |
-| Travel Medicine Pre-Trip Consultation | Prophylactic Medications | `notes` | Assessment, Counseling and Plan | `textarea` |  |  |  |
+| Male Infertility — Semen Analysis and Evaluation | Semen Analysis (WHO 2021 Reference Values) | `concentration` | Sperm Concentration (million/mL; WHO 5th centile: ≥16 M/mL; oligozoospermia <16 M/mL; severe oligozoospermia <5 M/mL; cryptozoospermia <1 M/mL; azoospermia = 0; atleast 2 specimens 2-3 months apart for diagnosis) | `number` |  |  |  |
+| Male Infertility — Semen Analysis and Evaluation | Semen Analysis (WHO 2021 Reference Values) | `motility` | Total Motility (%; WHO 5th centile: ≥42% total motile; ≥30% progressive motility; asthenozoospermia <42%; multiple defects common (OAT = oligoasthenoteratozoospermia)) | `number` |  |  |  |
+| Male Infertility — Semen Analysis and Evaluation | Diagnostic Workup | `hormones` | Hormonal Assessment (FSH: elevated = primary testicular failure (Sertoli cell only, Klinefelter); low/normal FSH + oligospermia = hypogonadotropic; LH; total testosterone (AM fasting); prolactin (if low T + low LH); estradiol; TSH; inhibin B marker of spermatogenesis; karyotype if azoospermia or severe oligospermia; Y-chromosome microdeletion (AZFa/b/c) for non-obstructive azoospermia; CFTR mutation for obstructive azoospermia/CBAVD) | `text` |  |  |  |
+| Male Infertility — Semen Analysis and Evaluation | Diagnostic Workup | `azoospermia_type` | Azoospermia Classification | `select` |  |  |  |
+| Male Infertility — Semen Analysis and Evaluation | Diagnostic Workup | `varicocele` | Varicocele Assessment | `select` |  |  |  |
 
-## Women's Health
-
-### Gyn Oncology — `gynecologic_oncology_cf`
-
-Screen: 1 page(s) · 2 section(s) · 8 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Gynecologic Oncology | Diagnosis and Staging | `gyn_cancer_type` | Cancer Type | `select` |  |  |  |
-| Gynecologic Oncology | Diagnosis and Staging | `figo_stage` | FIGO Stage | `select` |  |  |  |
-| Gynecologic Oncology | Diagnosis and Staging | `histology` | Histology / Grade | `text` |  |  |  |
-| Gynecologic Oncology | Diagnosis and Staging | `molecular_markers` | Molecular Markers (BRCA/MMR/MSI/HER2, if tested) | `textarea` |  |  |  |
-| Gynecologic Oncology | Treatment | `primary_treatment` | Primary Treatment | `select` |  |  |  |
-| Gynecologic Oncology | Treatment | `ca125` | CA-125 (if ovarian) | `number` |  |  |  |
-| Gynecologic Oncology | Treatment | `surveillance_visit` | Surveillance visit (treatment complete) | `checkbox` |  |  |  |
-| Gynecologic Oncology | Treatment | `notes` | Assessment and Plan | `textarea` |  |  |  |
-
-### MFM Consult — `maternal_fetal_medicine_cf`
+### Recurrent Preg Loss — `recurrent_pregnancy_loss_cf`
 
 Screen: 1 page(s) · 3 section(s) · 14 field(s) · UI LIVE · DB UNBOUND
 
 | Page | Section | Field id | Label | Type | Req | Bind | Opts |
 |---|---|---|---|---|---|---|---|
-| Maternal-Fetal Medicine Consultation | Referral Reason | `gestational_age_weeks` | Gestational Age (weeks) | `number` |  |  |  |
-| Maternal-Fetal Medicine Consultation | Referral Reason | `referral_reason` | Primary Referral Reason | `select` |  |  |  |
-| Maternal-Fetal Medicine Consultation | Referral Reason | `gravida` | Gravida | `number` |  |  |  |
-| Maternal-Fetal Medicine Consultation | Referral Reason | `para` | Para (P-T-P-A-L) | `text` |  |  |  |
-| Maternal-Fetal Medicine Consultation | Assessment | `cervical_length_mm` | Cervical Length by TV-US (mm) | `number` |  |  |  |
-| Maternal-Fetal Medicine Consultation | Assessment | `fetal_weight_estimate` | Estimated Fetal Weight (grams) | `number` |  |  |  |
-| Maternal-Fetal Medicine Consultation | Assessment | `fetal_weight_percentile` | EFW Percentile | `number` |  |  |  |
-| Maternal-Fetal Medicine Consultation | Assessment | `placental_location` | Placental Location | `select` |  |  |  |
-| Maternal-Fetal Medicine Consultation | Assessment | `biophysical_profile` | Biophysical Profile Score (0-10) | `number` |  |  |  |
-| Maternal-Fetal Medicine Consultation | Plan | `corticosteroids` | Antenatal corticosteroids ordered (24-34 weeks, preterm risk) | `checkbox` |  |  |  |
-| Maternal-Fetal Medicine Consultation | Plan | `progesterone` | Progesterone supplementation (17-OHPC or vaginal) | `checkbox` |  |  |  |
-| Maternal-Fetal Medicine Consultation | Plan | `cerclage` | Cervical cerclage placed / planned | `checkbox` |  |  |  |
-| Maternal-Fetal Medicine Consultation | Plan | `delivery_planning` | Delivery Planning and Timing | `textarea` |  |  |  |
-| Maternal-Fetal Medicine Consultation | Plan | `notes` | Assessment and Plan | `textarea` |  |  |  |
+| Recurrent Pregnancy Loss Evaluation | Loss History | `prior_losses` | Total Pregnancy Losses | `number` |  |  |  |
+| Recurrent Pregnancy Loss Evaluation | Loss History | `consecutive_losses` | Consecutive Losses (RPL defined as ≥2 clinical pregnancy losses) | `number` |  |  |  |
+| Recurrent Pregnancy Loss Evaluation | Loss History | `gestational_ages` | Gestational Ages at Time of Loss (weeks) | `textarea` |  |  |  |
+| Recurrent Pregnancy Loss Evaluation | Loss History | `karyotype_losses` | Pregnancy products sent for karyotype / chromosomal microarray | `checkbox` |  |  |  |
+| Recurrent Pregnancy Loss Evaluation | Loss History | `most_common_finding` | Chromosomal Result (if available) | `select` |  |  |  |
+| Recurrent Pregnancy Loss Evaluation | RPL Workup (ASRM Evidence-Based) | `antiphospholipid` | Antiphospholipid syndrome workup ordered (ACA, B2GP1, lupus anticoagulant × 2 tests 12 wks apart — strongest treatable cause) | `checkbox` |  |  |  |
+| Recurrent Pregnancy Loss Evaluation | RPL Workup (ASRM Evidence-Based) | `karyotype_parents` | Parental karyotype (5% balanced translocation in RPL couples) | `checkbox` |  |  |  |
+| Recurrent Pregnancy Loss Evaluation | RPL Workup (ASRM Evidence-Based) | `uterine_anatomy` | Uterine Anatomy Evaluation | `select` |  |  |  |
+| Recurrent Pregnancy Loss Evaluation | RPL Workup (ASRM Evidence-Based) | `tsh` | TSH (mIU/L — treat if >2.5 in RPL, even subclinical hypothyroid) | `number` |  |  |  |
+| Recurrent Pregnancy Loss Evaluation | RPL Workup (ASRM Evidence-Based) | `thrombophilia` | Hereditary thrombophilia panel (Factor V Leiden, prothrombin G20210A — controversial in RPL) | `checkbox` |  |  |  |
+| Recurrent Pregnancy Loss Evaluation | Management | `aspirin_heparin` | Low-dose aspirin + LMWH (if APS confirmed — reduces miscarriage rate from 90% → 25%) | `checkbox` |  |  |  |
+| Recurrent Pregnancy Loss Evaluation | Management | `progesterone` | Progesterone supplementation (empiric — PRISM trial supports vaginal progesterone for subchorionic bleeding/threatened AB) | `checkbox` |  |  |  |
+| Recurrent Pregnancy Loss Evaluation | Management | `ivf_pgt_a` | IVF with PGT-A discussed (for recurrent aneuploid losses or advanced maternal age) | `checkbox` |  |  |  |
+| Recurrent Pregnancy Loss Evaluation | Management | `notes` | Assessment and Plan | `textarea` |  |  |  |
+
+### Recurrent Preg Loss — `reproductive_recurrent_pregnancy_loss_cf`
+
+Screen: 1 page(s) · 3 section(s) · 20 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Recurrent Pregnancy Loss Evaluation | Loss History | `rpl_number_losses` | Number of Pregnancy Losses (consecutive) | `number` |  |  |  |
+| Recurrent Pregnancy Loss Evaluation | Loss History | `rpl_loss_timing` | Typical Loss Timing | `select` |  |  |  |
+| Recurrent Pregnancy Loss Evaluation | Loss History | `rpl_prior_live_births` | Prior Live Births | `number` |  |  |  |
+| Recurrent Pregnancy Loss Evaluation | Loss History | `rpl_products_of_conception_karyotype` | POC Karyotype (if performed) | `select` |  |  |  |
+| Recurrent Pregnancy Loss Evaluation | Loss History | `rpl_most_recent_loss_date` | Most Recent Loss Date | `date` |  |  |  |
+| Recurrent Pregnancy Loss Evaluation | Diagnostic Workup | `rpl_aps_testing` | Antiphospholipid Syndrome (APS) Testing | `select` |  |  |  |
+| Recurrent Pregnancy Loss Evaluation | Diagnostic Workup | `rpl_aps_antibodies` | APS Antibody Titers (lupus AC, aCL IgG/IgM, anti-b2GPI) | `textarea` |  |  |  |
+| Recurrent Pregnancy Loss Evaluation | Diagnostic Workup | `rpl_parental_karyotype` | Parental Karyotype | `select` |  |  |  |
+| Recurrent Pregnancy Loss Evaluation | Diagnostic Workup | `rpl_uterine_anatomy` | Uterine Anatomy Assessment | `select` |  |  |  |
+| Recurrent Pregnancy Loss Evaluation | Diagnostic Workup | `rpl_imaging_method` | Uterine Imaging Method | `select` |  |  |  |
+| Recurrent Pregnancy Loss Evaluation | Diagnostic Workup | `rpl_thyroid` | Thyroid Screen | `select` |  |  |  |
+| Recurrent Pregnancy Loss Evaluation | Diagnostic Workup | `rpl_thrombophilia` | Inherited Thrombophilia Testing | `select` |  |  |  |
+| Recurrent Pregnancy Loss Evaluation | Diagnostic Workup | `rpl_unexplained` | Cause Identified | `select` |  |  |  |
+| Recurrent Pregnancy Loss Evaluation | Treatment and Next Pregnancy Plan | `rpl_aps_treatment` | APS Treatment (if confirmed) | `select` |  |  |  |
+| Recurrent Pregnancy Loss Evaluation | Treatment and Next Pregnancy Plan | `rpl_progesterone` | Progesterone Supplementation | `select` |  |  |  |
+| Recurrent Pregnancy Loss Evaluation | Treatment and Next Pregnancy Plan | `rpl_levothyroxine` | Levothyroxine (TSH target under 2.5) | `select` |  |  |  |
+| Recurrent Pregnancy Loss Evaluation | Treatment and Next Pregnancy Plan | `rpl_pgt_a` | PGT-A for Next IVF Cycle | `select` |  |  |  |
+| Recurrent Pregnancy Loss Evaluation | Treatment and Next Pregnancy Plan | `rpl_counseling` | Counseling and Support | `select` |  |  |  |
+| Recurrent Pregnancy Loss Evaluation | Treatment and Next Pregnancy Plan | `rpl_prognosis` | Prognosis Discussion (live birth rate 60-80% with unexplained RPL) | `textarea` |  |  |  |
+| Recurrent Pregnancy Loss Evaluation | Treatment and Next Pregnancy Plan | `rpl_notes` | Additional Notes | `textarea` |  |  |  |
+
+## Sleep Medicine
+
+### CPAP Follow-Up — `cpap_followup_cf`
+
+Screen: 1 page(s) · 3 section(s) · 14 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| PAP Therapy Follow-Up | PAP Compliance (from Device Download) | `avg_hours_night` | Average Hours/Night (30-day) | `number` |  |  |  |
+| PAP Therapy Follow-Up | PAP Compliance (from Device Download) | `pct_nights_4hr` | Nights Used ≥4 hrs (%) | `number` |  |  |  |
+| PAP Therapy Follow-Up | PAP Compliance (from Device Download) | `residual_ahi` | Residual AHI (events/hr) | `number` |  |  |  |
+| PAP Therapy Follow-Up | PAP Compliance (from Device Download) | `pressure_setting` | CPAP Pressure or APAP Range (cmH2O) | `text` |  |  |  |
+| PAP Therapy Follow-Up | PAP Compliance (from Device Download) | `leak_90pct` | 90th Percentile Leak Rate (L/min) | `number` |  |  |  |
+| PAP Therapy Follow-Up | Symptom Review | `ess_score` | Epworth Sleepiness Scale (0-24) | `number` |  |  |  |
+| PAP Therapy Follow-Up | Symptom Review | `snoring_resolved` | Snoring resolved on PAP | `checkbox` |  |  |  |
+| PAP Therapy Follow-Up | Symptom Review | `witnessed_apneas_resolved` | Witnessed apneas resolved on PAP | `checkbox` |  |  |  |
+| PAP Therapy Follow-Up | Symptom Review | `side_effects` | Side Effects / Issues | `textarea` |  |  |  |
+| PAP Therapy Follow-Up | Plan | `compliance_adequate` | Compliance adequate (CMS: >4hrs ≥70% of nights in 30-day window) | `checkbox` |  |  |  |
+| PAP Therapy Follow-Up | Plan | `mask_change` | Mask change ordered | `checkbox` |  |  |  |
+| PAP Therapy Follow-Up | Plan | `pressure_adjustment` | Pressure Adjustment (if any) | `text` |  |  |  |
+| PAP Therapy Follow-Up | Plan | `retitration_ordered` | Retitration study ordered | `checkbox` |  |  |  |
+| PAP Therapy Follow-Up | Plan | `notes` | Assessment and Plan | `textarea` |  |  |  |
+
+### Insomnia — `sleep_medicine_insomnia_cf`
+
+Screen: 1 page(s) · 1 section(s) · 2 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Insomnia Disorder — CBT-I, Pharmacotherapy, and Comorbidity Management | Insomnia Classification, Epidemiology, and Assessment | `insomnia_f1` | Insomnia Evaluation: DEFINITION (DIFFICULTY INITIATING Or MAINTAINING SLEEP Or EARLY MORNING AWAKENING; DESPITE ADEQUATE OPPORTUNITY; DAYTIME FUNCTIONAL IMPAIRMENT; EPIDEMIOLOGY (10-15 pct POPULATION CHRONIC INSOMNIA; 20-30 pct TRANSIENT; WOMEN MORE PREVALENT 1.5X; OLDER ADULTS; COMORBID CONDITIONS; CLASSIFICATION (ACUTE SHORT TERM UNDER 3 MONTHS; CHRONIC: OVER 3 MONTHS 3 NIGHTS WEEKLY Or MORE; DSMS-5: DISORDER IF MEETS FREQUENCY DURATION CRITERIA; SUBTYPES (SLEEP ONSET INSOMNIA: DIFFICULTY FALLING ASLEEP; SLEEP MAINTENANCE: WAKING MIDDLE NIGHT RETURNING SLEEP; EARLY MORNING AWAKENING DEPRESSION ASSOCIATED; MIXED; ETIOLOGY 3P MODEL (PREDISPOSING: GENETIC ANXIETY HYPERAROUSAL; PRECIPITATING: STRESS TRAUMA ILLNESS MEDICATIONS; PERPETUATING: CONDITIONED AROUSAL MALADAPTIVE BEHAVIORS; COMORBID CONDITIONS (DEPRESSION ANXIETY BIDIRECTIONAL; PAIN SYNDROMES; RESTLESS LEGS SYNDROME; MEDICAL: HEART FAILURE COPD GERD MENOPAUSE; MEDICATIONS: STEROIDS BETA BLOCKERS STIMULANTS ALCOHOL; SUBSTANCE USE; ASSESSMENT (SLEEP DIARY 1-2 WEEKS: BEDTIME WAKE TIME TST; SLEEP QUALITY; DAYTIME FUNCTIONING; PITTSBURGH SLEEP QUALITY INDEX PSQI: 0-21; OVER 5 POOR; INSOMNIA SEVERITY INDEX ISI: 0-28; OVER 14 MODERATE; EPWORTH SLEEPINESS SCALE: IF EXCESSIVE DAYTIME SLEEPINESS CONSIDER OSA; POLYSOMNOGRAPHY NOT ROUTINE: WHEN OSA OR PARASOMNIAS SUSPECTED; ACTIGRAPHY: OBJECTIVE SLEEP-WAKE PATTERNS OVER WEEKS) | `text` |  |  |  |
+| Insomnia Disorder — CBT-I, Pharmacotherapy, and Comorbidity Management | Insomnia Classification, Epidemiology, and Assessment | `insomnia_f2` | CBT-I Treatment and Pharmacological Options | `select` |  |  |  |
+
+### Insomnia Assessment — `insomnia_assessment_cf`
+
+Screen: 1 page(s) · 3 section(s) · 11 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Insomnia Assessment | Insomnia Characteristics | `isi_score` | Insomnia Severity Index (ISI, 0-28) | `number` |  |  |  |
+| Insomnia Assessment | Insomnia Characteristics | `insomnia_type` | Insomnia Type | `select` |  |  |  |
+| Insomnia Assessment | Insomnia Characteristics | `duration` | Duration | `select` |  |  |  |
+| Insomnia Assessment | Insomnia Characteristics | `avg_sleep_time` | Average Time in Bed / Sleep Time (hours) | `text` |  |  |  |
+| Insomnia Assessment | Insomnia Characteristics | `comorbid_depression` | Comorbid depression (PHQ-9 elevated) | `checkbox` |  |  |  |
+| Insomnia Assessment | Insomnia Characteristics | `comorbid_anxiety` | Comorbid anxiety (GAD-7 elevated) | `checkbox` |  |  |  |
+| Insomnia Assessment | CBT-I Plan | `cbt_i_components` | CBT-I Components Prescribed (sleep restriction, stimulus control, sleep hygiene, cognitive restructuring, relaxation) | `textarea` |  |  |  |
+| Insomnia Assessment | CBT-I Plan | `sleep_diary_ordered` | Sleep diary provided | `checkbox` |  |  |  |
+| Insomnia Assessment | CBT-I Plan | `referral_psychologist` | Referral to CBT-I psychologist | `checkbox` |  |  |  |
+| Insomnia Assessment | Pharmacotherapy (if CBT-I inadequate) | `sleep_med` | Sleep Aid Prescribed | `select` |  |  |  |
+| Insomnia Assessment | Pharmacotherapy (if CBT-I inadequate) | `notes` | Assessment and Plan | `textarea` |  |  |  |
+
+### Narcolepsy — `sleep_medicine_narcolepsy_cf`
+
+Screen: 1 page(s) · 3 section(s) · 21 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Narcolepsy and Hypersomnia Evaluation | Symptoms and Presentation | `narc_age_onset` | Age of Symptom Onset (bimodal peaks: 15-25 and 35-45) | `number` |  |  |  |
+| Narcolepsy and Hypersomnia Evaluation | Symptoms and Presentation | `narc_ess_score` | Epworth Sleepiness Scale (ESS) Score (typically 15-24 in narcolepsy) | `number` |  |  |  |
+| Narcolepsy and Hypersomnia Evaluation | Symptoms and Presentation | `narc_cataplexy` | Cataplexy (sudden loss of muscle tone with emotion) | `select` |  |  |  |
+| Narcolepsy and Hypersomnia Evaluation | Symptoms and Presentation | `narc_cataplexy_triggers` | Cataplexy Triggers (laughter most common, surprise, excitement, anger) | `textarea` |  |  |  |
+| Narcolepsy and Hypersomnia Evaluation | Symptoms and Presentation | `narc_sleep_paralysis` | Sleep Paralysis | `select` |  |  |  |
+| Narcolepsy and Hypersomnia Evaluation | Symptoms and Presentation | `narc_hypnagogic_hallucinations` | Hypnagogic/Hypnopompic Hallucinations | `select` |  |  |  |
+| Narcolepsy and Hypersomnia Evaluation | Symptoms and Presentation | `narc_disrupted_nocturnal` | Disrupted Nocturnal Sleep | `select` |  |  |  |
+| Narcolepsy and Hypersomnia Evaluation | Symptoms and Presentation | `narc_automatic_behavior` | Automatic Behavior (microsleeps) | `select` |  |  |  |
+| Narcolepsy and Hypersomnia Evaluation | Diagnostic Testing | `narc_psg_mslt_date` | PSG/MSLT Date | `date` |  |  |  |
+| Narcolepsy and Hypersomnia Evaluation | Diagnostic Testing | `narc_psg_findings` | Nocturnal PSG Findings (night before MSLT) | `select` |  |  |  |
+| Narcolepsy and Hypersomnia Evaluation | Diagnostic Testing | `narc_mslt_sol` | MSLT Mean Sleep Onset Latency (min) - narcolepsy under 8 min | `number` |  |  |  |
+| Narcolepsy and Hypersomnia Evaluation | Diagnostic Testing | `narc_soremps` | Number of SOREMPs on MSLT (narcolepsy requires 2 or more) | `number` |  |  |  |
+| Narcolepsy and Hypersomnia Evaluation | Diagnostic Testing | `narc_csf_hypocretin` | CSF Hypocretin-1 (Orexin) Level | `select` |  |  |  |
+| Narcolepsy and Hypersomnia Evaluation | Diagnostic Testing | `narc_diagnosis` | Diagnosis | `select` |  |  |  |
+| Narcolepsy and Hypersomnia Evaluation | Treatment | `narc_wake_promoting` | Wake-Promoting Agent (EDS) | `select` |  |  |  |
+| Narcolepsy and Hypersomnia Evaluation | Treatment | `narc_sodium_oxybate` | Sodium Oxybate (GHB - Xyrem) for Cataplexy and EDS | `select` |  |  |  |
+| Narcolepsy and Hypersomnia Evaluation | Treatment | `narc_cataplexy_agent` | Cataplexy Agent (if not on oxybate) | `select` |  |  |  |
+| Narcolepsy and Hypersomnia Evaluation | Treatment | `narc_naps` | Scheduled Naps | `select` |  |  |  |
+| Narcolepsy and Hypersomnia Evaluation | Treatment | `narc_driving_safety` | Driving Safety Counseling | `select` |  |  |  |
+| Narcolepsy and Hypersomnia Evaluation | Treatment | `narc_schedule` | DEA Schedule Documentation | `select` |  |  |  |
+| Narcolepsy and Hypersomnia Evaluation | Treatment | `narc_notes` | Additional Notes | `textarea` |  |  |  |
+
+### Narcolepsy / Hypersomnia — `sleep_medicine_hypersomnia_cf`
+
+Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Central Hypersomnias — Narcolepsy, MSLT, and Idiopathic Hypersomnia | Narcolepsy Classification and Diagnosis | `narcolepsy_dx` | Narcolepsy Type 1 vs. Type 2 Criteria (NARCOLEPSY TYPE 1 (NT1) — HYPOCRETIN DEFICIENCY: ICSD-3 criteria: excessive daytime sleepiness >=3 months PLUS: CSF hypocretin-1 <=110 pg/mL (or <1/3 of normal mean) OR cataplexy + MSLT criteria; PATHOPHYSIOLOGY: selective loss of hypocretin-producing neurons (lateral hypothalamus); autoimmune destruction (HLA DQB1*06:02 — >95% of NT1); CATAPLEXY: sudden bilateral loss of muscle tone triggered by emotion (laughter, surprise, anger); consciousness preserved; MSLT CRITERIA for NT1 (without CSF hypocretin): mean sleep latency <=8 min + >=2 SOREMPs (sleep-onset REM periods); NARCOLEPSY TYPE 2 (NT2): EDS + MSLT criteria (<=8 min latency + >=2 SOREMPs); NO cataplexy; CSF hypocretin normal (>110 pg/mL or cannot be tested); HLA less commonly DQB1*06:02; MSLT PROTOCOL: 4-5 naps at 2-hour intervals (0800, 1000, 1200, 1400, 1600); preceded by overnight PSG (rule out: OSA, PLMD, insufficient sleep); MEDICATION WASHOUT: 2 weeks from most medications (REM-suppressing, sedating, stimulating); SOREMP: REM sleep occurring within 15 minutes of sleep onset; OVERNIGHT PSG SOREMP: one PSG-SOREMP = one MSLT-SOREMP for NT1 calculation | `text` |  |  |  |
+| Central Hypersomnias — Narcolepsy, MSLT, and Idiopathic Hypersomnia | Narcolepsy Classification and Diagnosis | `treatment` | Narcolepsy Treatment Algorithm | `select` |  |  |  |
+| Central Hypersomnias — Narcolepsy, MSLT, and Idiopathic Hypersomnia | Idiopathic Hypersomnia Treatment | `ih_dx` | Idiopathic Hypersomnia Diagnosis and Prevalence (IDIOPATHIC HYPERSOMNIA (IH): ICSD-3: EDS + long sleep time (>11h/24h) or short sleep time with unrefreshing naps; no cataplexy; MSLT: mean latency <=8 min + <2 SOREMPs (to distinguish from NT2); OR MSL >8 min with long sleep time document; PATHOPHYSIOLOGY: unknown; possible GABA-A receptor potentiation (small bioactive peptide in CSF); sleep inertia prominent (extreme difficulty awakening); SLEEP DRUNKENNESS: very severe morning confusion + automatic behavior; distinguishes IH from narcolepsy; ACTIGRAPHY + SLEEP DIARY: confirms long total sleep time before MSLT; DIAGNOSIS OF EXCLUSION: rule out sleep disorders (OSA, PLMD, circadian disorders), medications (sedating), psychiatric disorders (depression), thyroid, chronic fatigue; PREVALENCE: 0.5-1% (rarer than narcolepsy); HLA associations different from NT1; BIOMARKER SEARCH: CSF GABA-A potentiating peptide (research setting; not clinically available); CLINICAL FEATURES: long naps unrefreshing (unlike narcolepsy where brief naps refreshing); continuous sleepiness (not nap-wake cycling); foggy cognition; significant disability; quality of life severely impaired) | `text` |  |  |  |
+| Central Hypersomnias — Narcolepsy, MSLT, and Idiopathic Hypersomnia | Idiopathic Hypersomnia Treatment | `ih_treatment` | IH Treatment — Clarithromycin and Flumazenil | `select` |  |  |  |
+
+### Narcolepsy Eval — `narcolepsy_evaluation_cf`
+
+Screen: 1 page(s) · 3 section(s) · 15 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Narcolepsy / Hypersomnia Evaluation | Clinical Features | `ess_score` | Epworth Sleepiness Scale (ESS, 0-24; >10 = EDS) | `number` |  |  |  |
+| Narcolepsy / Hypersomnia Evaluation | Clinical Features | `cataplexy` | Cataplexy present (muscle weakness triggered by emotion) | `checkbox` |  |  |  |
+| Narcolepsy / Hypersomnia Evaluation | Clinical Features | `sleep_paralysis` | Sleep paralysis episodes | `checkbox` |  |  |  |
+| Narcolepsy / Hypersomnia Evaluation | Clinical Features | `hypnagogic_hallucinations` | Hypnagogic / hypnopompic hallucinations | `checkbox` |  |  |  |
+| Narcolepsy / Hypersomnia Evaluation | Clinical Features | `fragmented_nocturnal` | Fragmented nocturnal sleep | `checkbox` |  |  |  |
+| Narcolepsy / Hypersomnia Evaluation | Clinical Features | `automatic_behaviors` | Automatic behaviors (carries out tasks without memory) | `checkbox` |  |  |  |
+| Narcolepsy / Hypersomnia Evaluation | Diagnostic Testing (MSLT) | `prior_psg_date` | Prior Night PSG Date | `date` |  |  |  |
+| Narcolepsy / Hypersomnia Evaluation | Diagnostic Testing (MSLT) | `mslt_mean_sleep_latency` | MSLT Mean Sleep Latency (min — ≤8 min = EDS) | `number` |  |  |  |
+| Narcolepsy / Hypersomnia Evaluation | Diagnostic Testing (MSLT) | `soremp_count` | SOREMPs on MSLT (≥2 + PSG SOREMP = criteria met) | `number` |  |  |  |
+| Narcolepsy / Hypersomnia Evaluation | Diagnostic Testing (MSLT) | `psg_soremp` | PSG SOREMP <15 min (counts as 1 SOREMP for criteria) | `checkbox` |  |  |  |
+| Narcolepsy / Hypersomnia Evaluation | Diagnostic Testing (MSLT) | `hypocretin` | CSF Hypocretin-1 Level (pg/mL — ≤110 = NT1) | `number` |  |  |  |
+| Narcolepsy / Hypersomnia Evaluation | Diagnosis and Treatment | `narcolepsy_type` | Diagnosis | `select` |  |  |  |
+| Narcolepsy / Hypersomnia Evaluation | Diagnosis and Treatment | `wake_promoting` | Wake-Promoting Agent | `select` |  |  |  |
+| Narcolepsy / Hypersomnia Evaluation | Diagnosis and Treatment | `sodium_oxybate` | Sodium oxybate / low-sodium oxybate (Xyrem/Lumryz) prescribed for cataplexy | `checkbox` |  |  |  |
+| Narcolepsy / Hypersomnia Evaluation | Diagnosis and Treatment | `notes` | Assessment and Plan | `textarea` |  |  |  |
+
+### RLS / PLMD — `rls_plmd_evaluation_cf`
+
+Screen: 1 page(s) · 3 section(s) · 13 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| RLS / PLMD Evaluation | IRLSSG Diagnostic Criteria for RLS | `urge_to_move` | 1. Urge to move legs, usually accompanied by unpleasant sensations | `checkbox` |  |  |  |
+| RLS / PLMD Evaluation | IRLSSG Diagnostic Criteria for RLS | `worse_rest` | 2. Symptoms worsen during inactivity / rest | `checkbox` |  |  |  |
+| RLS / PLMD Evaluation | IRLSSG Diagnostic Criteria for RLS | `relieved_movement` | 3. Partially/totally relieved by movement | `checkbox` |  |  |  |
+| RLS / PLMD Evaluation | IRLSSG Diagnostic Criteria for RLS | `worse_evening` | 4. Symptoms exclusively or predominantly in evening / night | `checkbox` |  |  |  |
+| RLS / PLMD Evaluation | IRLSSG Diagnostic Criteria for RLS | `irls_score` | IRLS Rating Scale (0-40) | `number` |  |  |  |
+| RLS / PLMD Evaluation | PLMD (from Sleep Study) | `plmi` | PLM Index (PLMI, events/hr) | `number` |  |  |  |
+| RLS / PLMD Evaluation | PLMD (from Sleep Study) | `plmai` | PLM-Arousal Index (PLMAI) | `number` |  |  |  |
+| RLS / PLMD Evaluation | PLMD (from Sleep Study) | `plmd_diagnosis` | PLMD diagnosed (PLMI ≥15 adults / ≥5 children + insomnia/EDS + not RLS) | `checkbox` |  |  |  |
+| RLS / PLMD Evaluation | Workup and Treatment | `ferritin` | Serum Ferritin (ng/mL — target >75 for RLS) | `number` |  |  |  |
+| RLS / PLMD Evaluation | Workup and Treatment | `iron_supplementation` | Iron supplementation recommended (ferritin <75) | `checkbox` |  |  |  |
+| RLS / PLMD Evaluation | Workup and Treatment | `rls_tx` | RLS Pharmacotherapy | `select` |  |  |  |
+| RLS / PLMD Evaluation | Workup and Treatment | `augmentation_noted` | Dopamine agonist augmentation noted (symptoms spreading / earlier onset) | `checkbox` |  |  |  |
+| RLS / PLMD Evaluation | Workup and Treatment | `notes` | Assessment and Plan | `textarea` |  |  |  |
+
+### Sleep Apnea OSA — `sleep_medicine_osa_cf`
+
+Screen: 1 page(s) · 3 section(s) · 25 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Obstructive Sleep Apnea Evaluation | Symptoms and Screening | `osa_epworth_score` | Epworth Sleepiness Scale (ESS) Score (0-24, pathologic over 10) | `number` |  |  |  |
+| Obstructive Sleep Apnea Evaluation | Symptoms and Screening | `osa_stop_bang` | STOP-BANG Score | `select` |  |  |  |
+| Obstructive Sleep Apnea Evaluation | Symptoms and Screening | `osa_snoring` | Snoring | `select` |  |  |  |
+| Obstructive Sleep Apnea Evaluation | Symptoms and Screening | `osa_witnessed_apneas` | Witnessed Apneas | `select` |  |  |  |
+| Obstructive Sleep Apnea Evaluation | Symptoms and Screening | `osa_nocturia` | Nocturia (OSA-associated) | `select` |  |  |  |
+| Obstructive Sleep Apnea Evaluation | Symptoms and Screening | `osa_morning_headaches` | Morning Headaches | `select` |  |  |  |
+| Obstructive Sleep Apnea Evaluation | Symptoms and Screening | `osa_risk_factors` | Risk Factors (BMI, neck circumference over 40 cm, retrognathia, nasal obstruction, hypothyroid, acromegaly) | `textarea` |  |  |  |
+| Obstructive Sleep Apnea Evaluation | Sleep Testing | `osa_test_type` | Sleep Study Type | `select` |  |  |  |
+| Obstructive Sleep Apnea Evaluation | Sleep Testing | `osa_test_date` | Sleep Study Date | `date` |  |  |  |
+| Obstructive Sleep Apnea Evaluation | Sleep Testing | `osa_ahi` | AHI (Apnea-Hypopnea Index - events/hour) | `number` |  |  |  |
+| Obstructive Sleep Apnea Evaluation | Sleep Testing | `osa_ahi_severity` | AHI Severity Classification | `select` |  |  |  |
+| Obstructive Sleep Apnea Evaluation | Sleep Testing | `osa_nadir_spo2` | Nadir SpO2 (%) | `number` |  |  |  |
+| Obstructive Sleep Apnea Evaluation | Sleep Testing | `osa_time_under_90` | Time SpO2 under 90% (% of total sleep) | `number` |  |  |  |
+| Obstructive Sleep Apnea Evaluation | Sleep Testing | `osa_ahi_supine` | Supine AHI (positional component) | `number` |  |  |  |
+| Obstructive Sleep Apnea Evaluation | Sleep Testing | `osa_ahi_nonsupine` | Non-Supine AHI | `number` |  |  |  |
+| Obstructive Sleep Apnea Evaluation | Sleep Testing | `osa_plm_index` | PLM Index (if assessed) | `number` |  |  |  |
+| Obstructive Sleep Apnea Evaluation | Treatment | `osa_primary_treatment` | Primary Treatment | `select` |  |  |  |
+| Obstructive Sleep Apnea Evaluation | Treatment | `osa_cpap_pressure` | CPAP/APAP Pressure Setting (cmH2O) | `number` |  |  |  |
+| Obstructive Sleep Apnea Evaluation | Treatment | `osa_cpap_compliance` | CPAP Compliance (CMS: over 4h for 70% of nights in 30 days) | `select` |  |  |  |
+| Obstructive Sleep Apnea Evaluation | Treatment | `osa_cpap_ahi_on_therapy` | Residual AHI on CPAP (should be under 5) | `number` |  |  |  |
+| Obstructive Sleep Apnea Evaluation | Treatment | `osa_cpap_mask_type` | Mask Interface | `select` |  |  |  |
+| Obstructive Sleep Apnea Evaluation | Treatment | `osa_weight_management` | Weight Management | `select` |  |  |  |
+| Obstructive Sleep Apnea Evaluation | Treatment | `osa_treatment_response` | Symptom Response to Treatment | `select` |  |  |  |
+| Obstructive Sleep Apnea Evaluation | Treatment | `osa_comorbid_management` | Comorbid Management (hypertension, AFib, metabolic syndrome, depression - improved with CPAP) | `textarea` |  |  |  |
+| Obstructive Sleep Apnea Evaluation | Treatment | `osa_notes` | Additional Notes | `textarea` |  |  |  |
+
+### Sleep Study Interp — `sleep_study_interpretation_cf`
+
+Screen: 1 page(s) · 3 section(s) · 20 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Polysomnography Interpretation | Sleep Architecture | `total_sleep_time` | Total Sleep Time (TST, min) | `number` |  |  |  |
+| Polysomnography Interpretation | Sleep Architecture | `sleep_efficiency` | Sleep Efficiency (%) | `number` |  |  |  |
+| Polysomnography Interpretation | Sleep Architecture | `sleep_onset_latency` | Sleep Onset Latency (min) | `number` |  |  |  |
+| Polysomnography Interpretation | Sleep Architecture | `rem_latency` | REM Latency (min) | `number` |  |  |  |
+| Polysomnography Interpretation | Sleep Architecture | `n1_pct` | N1 % (Light Sleep) | `number` |  |  |  |
+| Polysomnography Interpretation | Sleep Architecture | `n2_pct` | N2 % (Core Sleep) | `number` |  |  |  |
+| Polysomnography Interpretation | Sleep Architecture | `n3_pct` | N3 % (Slow-Wave/Deep) | `number` |  |  |  |
+| Polysomnography Interpretation | Sleep Architecture | `rem_pct` | REM % | `number` |  |  |  |
+| Polysomnography Interpretation | Respiratory Events | `ahi_total` | Total AHI (events/hr) | `number` |  |  |  |
+| Polysomnography Interpretation | Respiratory Events | `ahi_supine` | AHI Supine (events/hr) | `number` |  |  |  |
+| Polysomnography Interpretation | Respiratory Events | `ahi_nonsupine` | AHI Non-supine (events/hr) | `number` |  |  |  |
+| Polysomnography Interpretation | Respiratory Events | `ahi_rem` | AHI REM (events/hr) | `number` |  |  |  |
+| Polysomnography Interpretation | Respiratory Events | `obstructive_events` | Obstructive Apneas | `number` |  |  |  |
+| Polysomnography Interpretation | Respiratory Events | `central_events` | Central Apneas | `number` |  |  |  |
+| Polysomnography Interpretation | Respiratory Events | `hypopneas` | Hypopneas | `number` |  |  |  |
+| Polysomnography Interpretation | Respiratory Events | `nadir_o2` | Nadir SpO2 (%) | `number` |  |  |  |
+| Polysomnography Interpretation | Respiratory Events | `time_below_90` | Time SpO2 <90% (min) | `number` |  |  |  |
+| Polysomnography Interpretation | Diagnosis and Severity | `osa_severity` | OSA Severity (AHI-based) | `select` |  |  |  |
+| Polysomnography Interpretation | Diagnosis and Severity | `additional_findings` | Additional Findings (PLMS, parasomnia, UARS) | `textarea` |  |  |  |
+| Polysomnography Interpretation | Diagnosis and Severity | `treatment_recommendation` | Recommended Treatment | `select` |  |  |  |
+
+## Colorectal Surgery
+
+### Anorectal Conditions — `colorectal_anorectal_cf`
+
+Screen: 1 page(s) · 3 section(s) · 6 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Anorectal Conditions Evaluation and Treatment | Primary Anorectal Diagnosis | `diagnosis` | Anorectal Condition | `select` |  |  |  |
+| Anorectal Conditions Evaluation and Treatment | Anorectal Examination | `digital_rectal` | Digital Rectal Exam (sphincter tone, lesion, palpable mass, blood on glove, prostate in males) | `text` |  |  |  |
+| Anorectal Conditions Evaluation and Treatment | Anorectal Examination | `anoscopy` | Anoscopy / Proctoscopy Findings (hemorrhoid location and grade, fissure visualization, polyp at anorectal junction) | `text` |  |  |  |
+| Anorectal Conditions Evaluation and Treatment | Anorectal Examination | `wexner_score` | Wexner Fecal Incontinence Score (0-20; 0 = perfect continence; 20 = complete incontinence) | `number` |  |  |  |
+| Anorectal Conditions Evaluation and Treatment | Treatment Plan | `initial_treatment` | Conservative / Office Treatment (dietary fiber, sitz baths, topical medications, rubber band ligation, injection sclerotherapy) | `textarea` |  |  |  |
+| Anorectal Conditions Evaluation and Treatment | Treatment Plan | `surgical_plan` | Surgical Plan (procedure, approach, anesthesia type, post-op plan, expected recovery — bowel regimen, wound care, pain management) | `text` |  |  |  |
+
+### Colon Cancer (ERAS / MSI Testing) — `surgery_colorectal_colon_cancer_cf`
+
+Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Colon Cancer — Staging, Adjuvant Chemo, MSI, and ERAS | Staging and Molecular Testing | `ajcc_colon` | AJCC 8th Colon Cancer Staging (Stage I: T1-2 N0 M0; Stage II: T3-4 N0 M0 (A=T3, B=T4a, C=T4b); Stage III: any T N1-2 M0; Stage IV: any M1; N1a: 1 LN; N1b: 2-3 LN; N2a: 4-6 LN; N2b: >=7 LN; preoperative workup: CT chest/abdomen/pelvis (staging + extent); CEA baseline (prognosis + follow-up); colonoscopy synchronous lesions; LAPAROSCOPIC preferred when possible (equivalent oncologic outcomes; COST/CLASSIC trials; faster recovery); MSI/MMR testing: universal tumor testing for ALL stage II-IV colon cancer; KRAS/NRAS (exons 2-4): for metastatic CRC (anti-EGFR therapy decision); BRAF V600E: prognostic + therapeutic; HER2 amplification: emerging target; RAS wild-type + BRAF V600E: different prognosis (worst) — BRAF-MEK combo (BEACON-CRC) | `text` |  |  |  |
+| Colon Cancer — Staging, Adjuvant Chemo, MSI, and ERAS | Staging and Molecular Testing | `msi_testing` | MSI/MMR Testing and Treatment Implications | `select` |  |  |  |
+| Colon Cancer — Staging, Adjuvant Chemo, MSI, and ERAS | ERAS Protocol and Adjuvant Chemotherapy | `eras_protocol` | ERAS (Enhanced Recovery After Surgery) Protocol (ERAS Society 2023 for colorectal surgery; PREOPERATIVE: carbohydrate loading 400 mL clear carbs 2-3h before surgery; preoperative oral antibiotics + mechanical bowel prep for elective colon (Nyehus/PREVENT trial); avoid prolonged fasting; no sedative premedication; prehabilitation for deconditioned patients; INTRAOPERATIVE: epidural or TAP block; minimize opioids (opioid-sparing: ketorolac, acetaminophen, dexamethasone); laparoscopic/robotic preferred; goal-directed fluid therapy (GDFT — stroke volume optimization); normal temperature; avoid bowel prep for right hemicolectomy (COREAN/COLONPREV); POSTOPERATIVE: multimodal analgesia (no IV opioids if possible); early oral feeding POD0-1; early ambulation; VTE prophylaxis (SQ heparin or LMWH + compression stockings); early catheter removal POD1; no routine NG tube; oral laxatives) | `text` |  |  |  |
+| Colon Cancer — Staging, Adjuvant Chemo, MSI, and ERAS | ERAS Protocol and Adjuvant Chemotherapy | `adjuvant_chemo` | Adjuvant Chemotherapy Indications | `select` |  |  |  |
+
+### Colorectal Pre-Op — `colorectal_surgery_preop_cf`
+
+Screen: 1 page(s) · 3 section(s) · 6 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Colorectal Surgery Pre-Operative Evaluation | Surgical Indication | `indication` | Primary Indication | `select` |  |  |  |
+| Colorectal Surgery Pre-Operative Evaluation | Surgical Indication | `staging` | CRC Staging (TNM 8th edition; T1-4, N0-2, M0-1; MRI rectum for T3-4 or N1-2; CT C/A/P for systemic staging) | `text` |  |  |  |
+| Colorectal Surgery Pre-Operative Evaluation | Bowel Preparation and ERAS | `bowel_prep` | Bowel Preparation Protocol | `select` |  |  |  |
+| Colorectal Surgery Pre-Operative Evaluation | Bowel Preparation and ERAS | `eras_elements` | ERAS Protocol Elements (preoperative: carbohydrate loading 2h before; intraoperative: TAP block, minimize fluids, normothermia; postoperative: early ambulation, early oral feeds, VTE prophylaxis, limit opioids) | `textarea` |  |  |  |
+| Colorectal Surgery Pre-Operative Evaluation | Stoma Counseling (If Applicable) | `stoma_planned` | Stoma Type and Timing | `select` |  |  |  |
+| Colorectal Surgery Pre-Operative Evaluation | Stoma Counseling (If Applicable) | `stoma_education` | WOC nurse (wound-ostomy-continence) consultation completed; stoma site marked preoperatively; appliance selection education | `checkbox` |  |  |  |
+
+### Hernia Evaluation — `general_surgery_hernia_cf`
+
+Screen: 1 page(s) · 2 section(s) · 5 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Hernia Evaluation and Repair Consultation | Hernia Classification | `type` | Hernia Type | `select` |  |  |  |
+| Hernia Evaluation and Repair Consultation | Hernia Classification | `reducible` | Reducibility | `select` |  |  |  |
+| Hernia Evaluation and Repair Consultation | Repair Strategy | `approach` | Surgical Approach | `select` |  |  |  |
+| Hernia Evaluation and Repair Consultation | Repair Strategy | `mesh_type` | Mesh Type (synthetic polypropylene vs. biologic; lightweight vs. heavyweight; positioning — onlay, inlay, sublay/retromuscular, IPOM) | `text` |  |  |  |
+| Hernia Evaluation and Repair Consultation | Repair Strategy | `recurrence_risk` | Recurrence Risk Factors Addressed (obesity, smoking cessation, constipation avoidance, occupational restrictions, wound healing optimization) | `text` |  |  |  |
+
+### IBD Management — `colorectal_ibd_followup_cf`
+
+Screen: 1 page(s) · 3 section(s) · 7 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Inflammatory Bowel Disease Management | Disease Activity | `ibd_type` | IBD Type | `select` |  |  |  |
+| Inflammatory Bowel Disease Management | Disease Activity | `uc_score` | UC Activity (Mayo Score or Simple Clinical Colitis Activity Index) | `select` |  |  |  |
+| Inflammatory Bowel Disease Management | Disease Activity | `cdai` | CDAI (Crohn Disease Activity Index; remission <150; mild 150-220; moderate 220-450; severe >450) | `number` |  |  |  |
+| Inflammatory Bowel Disease Management | Biologic and Advanced Therapy | `current_therapy` | Current IBD Therapy | `select` |  |  |  |
+| Inflammatory Bowel Disease Management | Biologic and Advanced Therapy | `drug_levels` | Biologic Drug Levels and Antibodies (trough: infliximab >3-7 ug/mL; adalimumab >7.5 ug/mL; ADA antibodies if subtherapeutic) | `text` |  |  |  |
+| Inflammatory Bowel Disease Management | Complications and Monitoring | `extraintestinal` | Extraintestinal Manifestations (joints: sacroiliitis/peripheral arthritis; skin: pyoderma gangrenosum/EN; eyes: episcleritis/uveitis; PSC; anemia; VTE risk — IBD is prothrombotic) | `textarea` |  |  |  |
+| Inflammatory Bowel Disease Management | Complications and Monitoring | `colonoscopy_surveillance` | Dysplasia surveillance colonoscopy on schedule (UC/Crohn colitis >8-10 years duration: colonoscopy every 1-3 years; annual if high-risk — PSC, extensive colitis, prior dysplasia) | `checkbox` |  |  |  |
+
+### Lynch Syndrome / Polyposis Surveillance — `colorectal_surgery_lynch_syndrome_cf`
+
+Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Lynch Syndrome and Polyposis — Genetics, Surveillance, and Surgery | Lynch Syndrome Diagnosis and Surveillance | `lynch_dx` | Lynch Syndrome Diagnosis (Amsterdam II criteria: 3+ relatives CRC/Lynch cancers in 2+ generations, 1 first-degree relative, >=1 before age 50, FAP excluded; Bethesda guidelines trigger IHC/MSI testing; universal tumor screening (UTS): IHC for MMR proteins (MLH1/MSH2/MSH6/PMS2) on ALL CRC specimens regardless of age (ACS 2022, ASCO); MSI-H (high microsatellite instability) triggers germline testing; BRAF V600E mutation + MLH1 loss = sporadic methylation (not Lynch — no germline testing needed); Lynch genes: MLH1 (CRC risk 52-82%), MSH2, MSH6, PMS2; MSH2 mutations: extracolonic cancers; EPCAM deletion (upstream MSH2)) | `text` |  |  |  |
+| Lynch Syndrome and Polyposis — Genetics, Surveillance, and Surgery | Lynch Syndrome Diagnosis and Surveillance | `lynch_surveillance` | Lynch Syndrome Cancer Surveillance | `select` |  |  |  |
+| Lynch Syndrome and Polyposis — Genetics, Surveillance, and Surgery | FAP and MUTYH-Associated Polyposis | `fap` | Familial Adenomatous Polyposis (FAP) (APC gene; >100 adenomatous polyps; 100% CRC risk by age 40 without surgery; attenuated FAP (AFAP): 10-99 polyps, later onset; Gardner syndrome: FAP + extracolonic (desmoid, osteomas, dental); Turcot: FAP + brain tumors; surveillance: sigmoidoscopy/colonoscopy starting age 10-12 for FAP; duodenoscopy (Spigelman staging I-IV) for duodenal polyps (lifetime risk 4-10% duodenal cancer); prophylactic colectomy: typically age 15-25 or when polyps too numerous to control; procedure: IPAA (ileal pouch-anal anastomosis) — preferred; IRA if rectal sparing; sulindac + celecoxib: reduce polyp burden but not CRC prevention; desmoid: sulindac + tamoxifen; imatinib for progressing desmoids) | `text` |  |  |  |
+| Lynch Syndrome and Polyposis — Genetics, Surveillance, and Surgery | FAP and MUTYH-Associated Polyposis | `mutyh` | MUTYH-Associated Polyposis (MAP) | `select` |  |  |  |
+
+### Ostomy Management — `colorectal_ostomy_management_cf`
+
+Screen: 1 page(s) · 3 section(s) · 7 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Ostomy Assessment and Management | Stoma Assessment | `ostomy_type` | Ostomy Type | `select` |  |  |  |
+| Ostomy Assessment and Management | Stoma Assessment | `stoma_appearance` | Stoma Appearance | `select` |  |  |  |
+| Ostomy Assessment and Management | Stoma Assessment | `peristomal_skin` | Peristomal Skin Condition | `select` |  |  |  |
+| Ostomy Assessment and Management | Ostomy Output | `daily_output` | Daily Output (mL; ileostomy normal: 500-1200 mL; high output >1500 mL = risk of dehydration) | `number` |  |  |  |
+| Ostomy Assessment and Management | Ostomy Output | `high_output_management` | High Ostomy Output Management (loperamide 2-4 mg before meals, psyllium, oral rehydration solution, restrict hypotonic fluids; consider octreotide or codeine if refractory) | `textarea` |  |  |  |
+| Ostomy Assessment and Management | Patient Education | `appliance_change` | Appliance change technique demonstrated (1-piece vs. 2-piece; empty bag when 1/3-1/2 full; change every 3-7 days or as needed) | `checkbox` |  |  |  |
+| Ostomy Assessment and Management | Patient Education | `diet_counseling` | Dietary Counseling (avoid blockage foods: nuts, corn, popcorn, raw celery for first 6-8 weeks; gas-reducing foods; adequate hydration 2-3 L/day) | `textarea` |  |  |  |
+
+### Rectal Cancer Surgery — `colorectal_surgery_rectal_cancer_cf`
+
+Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Rectal Cancer — Neoadjuvant and Surgical Planning | Staging and MRI Assessment | `tumor_characteristics` | MRI Tumor Characteristics | `select` |  |  |  |
+| Rectal Cancer — Neoadjuvant and Surgical Planning | Staging and MRI Assessment | `msimmc` | MMR/MSI Status | `select` |  |  |  |
+| Rectal Cancer — Neoadjuvant and Surgical Planning | Surgical Approach | `procedure` | Planned Surgical Procedure | `select` |  |  |  |
+| Rectal Cancer — Neoadjuvant and Surgical Planning | Surgical Approach | `robotic_laparoscopic` | Minimally Invasive Approach (Robotic TME superior pelvic visualization; narrowing pelvis ergonomics; ROLARR trial: conversion rate lower robotic vs. laparoscopic; reduced blood loss; comparable oncologic outcomes; structured robotic TME training required; cost consideration; open TME for emergent or unresectable) | `text` |  |  |  |
+
+## Gynecology
+
+### Chronic Pelvic Pain — `gynecology_chronic_pelvic_pain_cf`
+
+Screen: 1 page(s) · 1 section(s) · 2 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Chronic Pelvic Pain and Endometriosis — Diagnosis, Medical and Surgical Management | Chronic Pelvic Pain Differential Diagnosis and Evaluation | `cpp_f1` | Chronic Pelvic Pain Evaluation: DEFINITION (PELVIC PAIN LASTING OVER 6 MONTHS; BELOW UMBILICUS; NOT EXCLUSIVELY RELATED TO MENSTRUATION INTERCOURSE BOWEL; ASSOCIATED FUNCTIONAL IMPAIRMENT; EPIDEMIOLOGY (15-20 pct REPRODUCTIVE AGE WOMEN; MAJOR CAUSE DISABILITY; UNDERDIAGNOSED UNDER-TREATED; DIFFERENTIAL DIAGNOSIS (GYNECOLOGIC: ENDOMETRIOSIS MOST COMMON; ADENOMYOSIS; OVARIAN CYSTS; FIBROIDS LEIOMYOMA; PELVIC INFLAMMATORY DISEASE; PELVIC VENOUS CONGESTION; REMNANT OVARY SYNDROME; NON-GYNECOLOGIC: IRRITABLE BOWEL SYNDROME IBS 50 pct OVERLAP; INTERSTITIAL CYSTITIS PAINFUL BLADDER SYNDROME IC PBS; MUSCULOSKELETAL: PELVIC FLOOR DYSFUNCTION MYOFASCIAL; NEUROLOGIC: PUDENDAL NEURALGIA; ILIOINGUINAL ILIOHYPOGASTRIC NERVE; PSYCHOLOGICAL: DEPRESSION ANXIETY SOMATIC SYMPTOMS; TRAUMA HISTORY ABUSE; ENDOMETRIOSIS (MOST COMMON CAUSE CHRONIC PELVIC PAIN; 10 pct REPRODUCTIVE AGE WOMEN; ENDOMETRIAL GLANDS STROMA OUTSIDE UTERUS; PERITONEUM OVARIES OVARIAN ENDOMETRIOMA CHOCOLATE CYSTS; DEEP INFILTRATING ENDOMETRIOSIS DIE BLADDER BOWEL URETERS; STAGING I-IV REVISED ASRM NOT CORRELATE PAIN; SYMPTOMS: DYSMENORRHEA DYSPAREUNIA DYSCHEZIA; INFERTILITY ASSOCIATED; DIAGNOSIS CLINICAL OFTEN; LAPAROSCOPY GOLD STANDARD; CA-125 ELEVATED SOME NOT DIAGNOSTIC; ULTRASOUND ENDOMETRIOMAS; MRI DEEP INFILTRATING; ADENOMYOSIS (ENDOMETRIAL GLANDS UTERINE MYOMETRIUM; HEAVY PAINFUL PERIODS; ENLARGED GLOBULAR UTERUS; MRI SENSITIVE DIAGNOSIS; HYSTERECTOMY DEFINITIVE; MEDICAL HORMONAL TEMPORIZE) | `text` |  |  |  |
+| Chronic Pelvic Pain and Endometriosis — Diagnosis, Medical and Surgical Management | Chronic Pelvic Pain Differential Diagnosis and Evaluation | `cpp_f2` | Medical and Surgical Treatment of Endometriosis | `select` |  |  |  |
+
+### Endometriosis (Medical Mgmt) — `gynecology_endometriosis_medical_cf`
+
+Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Endometriosis — Staging, Medical Treatment, and Fertility | ASRM Staging and Diagnosis | `asrm_staging` | ASRM Staging and Diagnosis | `select` |  |  |  |
+| Endometriosis — Staging, Medical Treatment, and Fertility | ASRM Staging and Diagnosis | `symptom_assessment` | Symptom Assessment (3 D symptoms: Dysmenorrhea + Dyspareunia + Dyschezia; CPP (chronic pelvic pain); infertility; pain scoring: NRS 0-10; menstrual calendar; impact on QOL (EHP-30 questionnaire); symptom duration (average 7-10 years to diagnosis); DIFFERENTIAL: adenomyosis (US: globular uterus, junctional zone >12 mm), interstitial cystitis, IBS, pelvic inflammatory disease, myofascial pain; COMORBID: IBS-endometriosis overlap 30%; chronic fatigue; anxiety/depression; central sensitization component) | `text` |  |  |  |
+| Endometriosis — Staging, Medical Treatment, and Fertility | Medical Management and Fertility | `medical_mgmt` | Medical Management Ladder (ESHRE 2022/ACOG 2022; STEP 1: NSAIDs + hormonal contraceptives (combined OCP or progestin-only); combined OCP: continuous (skip periods) reduces dysmenorrhea; STEP 2: progestins (norethindrone acetate 5-15 mg QD; medroxyprogesterone acetate 10-30 mg QD; etonogestrel implant; LNG-IUS — Mirena; desogestrel-only pill; bone density concern with long-term); STEP 3: GnRH AGONIST (leuprolide 3.75 mg monthly or 11.25 mg Q3M; nafarelin nasal; goserelin implant; MEDICAL MENOPAUSE: hot flushes, bone loss — add-back therapy essential: norethindrone 5 mg QD or E2 + progestin; LIMIT without add-back: 6 months; with add-back: up to 2 years; STEP 4: GnRH ANTAGONIST (elagolix (Orilissa): 150 mg QD or 200 mg BID; oral; dose-dependent bone density loss; LINZAGOLIX + RELUGOLIX in development; dienogest 2 mg QD: progestin; preferred in Europe; bone-sparing vs. GnRH agonist) | `text` |  |  |  |
+| Endometriosis — Staging, Medical Treatment, and Fertility | Medical Management and Fertility | `fertility` | Fertility and Surgical Decision | `select` |  |  |  |
+
+### Endometriosis Surgical/Medical — `gynecology_endometriosis_surgical_cf`
+
+Screen: 1 page(s) · 3 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Endometriosis — Surgical Staging and Medical Suppression | ASRM Staging and Phenotype | `asrm_stage` | ASRM Stage (Revised Classification) | `select` |  |  |  |
+| Endometriosis — Surgical Staging and Medical Suppression | ASRM Staging and Phenotype | `symptoms` | Symptom Profile (dysmenorrhea: NRS/VAS; dyspareunia: deep vs. superficial; dyschezia (painful defecation); dysuria; pelvic pain cyclic vs. acyclic; infertility; fatigue; bowel symptoms (constipation/diarrhea); BIS (Biberoglu and Behrman Index); EHP-30 quality of life; "symptom island" mapping; pain diary) | `text` |  |  |  |
+| Endometriosis — Surgical Staging and Medical Suppression | Medical Suppression | `hormonal_therapy` | Hormonal Suppression Agent | `select` |  |  |  |
+| Endometriosis — Surgical Staging and Medical Suppression | Surgical Planning | `surgical_intent` | Surgical Goal | `select` |  |  |  |
+
+### Infertility — `gynecology_infertility_evaluation_cf`
+
+Screen: 1 page(s) · 1 section(s) · 2 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Infertility Evaluation | Workup and Treatment | `inf_f1` | Infertility: No Conception After 12 Months Regular Unprotected Intercourse; EVALUATE AT 6 MONTHS: Over 35; Known Uterine/Tubal/Ovarian Disease; Known MFI; FEMALE WORKUP: Day 3 FSH and E2 (Ovarian Reserve; FSH Over 10 Diminished); AMH (Diminished Under 1.0 ng/mL); Antral Follicle Count US; Progesterone Day 21 (Confirms Ovulation); HSG (Tubal Patency; Uterine Anatomy); Pelvic US; MALE WORKUP: Semen Analysis First Step (Volume; Count; Motility; Morphology Kruger; Azoospermia = Refer Urology); CAUSES: Ovulatory 25%; Tubal/Peritoneal 25%; MFI 20%; Unexplained 25%; Uterine 5% | `text` |  |  |  |
+| Infertility Evaluation | Workup and Treatment | `inf_f2` | ART and Ovulation Induction | `select` |  |  |  |
+
+### Menopause — `gynecology_menopause_hormone_therapy_cf`
+
+Screen: 1 page(s) · 1 section(s) · 2 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Menopause and Perimenopause — Hormone Therapy, Vasomotor Symptoms, and Long-Term Health | Menopause Definition, Symptoms, and Diagnosis | `meno_f1` | Menopause Evaluation: DEFINITION (CESSATION MENSES 12 CONSECUTIVE MONTHS; AVERAGE AGE 51 US 49-52 RANGE; PERIMENOPAUSE: 4-8 YEARS PRIOR MENOPAUSE; VARIABLE CYCLES; PREMATURE MENOPAUSE UNDER 40: PRIMARY OVARIAN INSUFFICIENCY; SURGICAL MENOPAUSE: BILATERAL OOPHORECTOMY ANY AGE; SYMPTOMS (VASOMOTOR: HOT FLUSHES NIGHT SWEATS; MOST COMMON 75-80 pct; DURATION 7-10 YEARS MEDIAN LONGER SOME; SEVERE IN 25 pct; GENITOURINARY SYNDROME GSM: VULVAR VAGINAL DRYNESS ATROPHY; DYSPAREUNIA PAIN; URINARY URGENCY FREQUENCY; PREVIOUSLY CALLED ATROPHIC VAGINITIS; SLEEP DISTURBANCE; MOOD IRRITABILITY DEPRESSION; COGNITIVE COMPLAINTS BRAIN FOG; SEXUAL DYSFUNCTION; MUSCULOSKELETAL JOINT PAIN STIFFNESS; ASSESSMENT (FSH LH ELEVATED POST-MENOPAUSAL OVER 40 IU/L; ESTRADIOL LOW; DRAW DAY 3 CYCLE PERIMENOPAUSE; AMH ANTI-MULLERIAN: NOT ROUTINE MENOPAUSE DIAGNOSIS; MRS MENOPAUSE RATING SCALE; MENOPAUSE-SPECIFIC QUALITY OF LIFE QUESTIONNAIRE; GREEN CLIMACTERIC SCALE; LONG-TERM HEALTH RISKS (CARDIOVASCULAR DISEASE: ACCELERATES POST-MENOPAUSE; ESTROGEN PROTECTIVE PRE-MENOPAUSE; OSTEOPOROSIS: RAPID BONE LOSS FIRST 5 YEARS; GENITOURINARY ATROPHY PROGRESSIVE; SEXUAL FUNCTION DECLINE; COGNITIVE RISK DEMENTIA MODEST ELEVATION POST-MENOPAUSE; TYPE 2 DIABETES INSULIN RESISTANCE; WEIGHT GAIN VISCERAL ADIPOSITY) | `text` |  |  |  |
+| Menopause and Perimenopause — Hormone Therapy, Vasomotor Symptoms, and Long-Term Health | Menopause Definition, Symptoms, and Diagnosis | `meno_f2` | Hormone Therapy and Non-Hormonal Treatments | `select` |  |  |  |
+
+### Menopause and HRT — `gynecology_menopause_hrt_cf`
+
+Screen: 1 page(s) · 1 section(s) · 2 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Menopause | Menopause and Hormone Therapy | `meno_f1` | Menopause: No Menses 12M; FSH Over 40 + E2 Under 30; PERIMENOPAUSE: Irregular Cycles; SYMPTOMS: Hot Flashes; Night Sweats; GSM Vaginal Dryness Dyspareunia; Sleep; Mood; BONE LOSS: 2%/Year; Estrogen Protective; TIMING HYPOTHESIS: Cardioprotective Under 60 or Within 10Y Menopause; After 10Y Higher CV Risk; CONTRAINDICATIONS: Breast Cancer; CAD; Stroke; DVT/PE; Unexplained Vaginal Bleeding; Liver Disease; POI Under 40: HRT Until Average Menopause Age 51 | `text` |  |  |  |
+| Menopause | Menopause and Hormone Therapy | `meno_f2` | HRT and Non-Hormonal Options | `select` |  |  |  |
+
+### PCOS — `gynecology_pcos_cf`
+
+Screen: 1 page(s) · 1 section(s) · 2 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Polycystic Ovary Syndrome PCOS — Rotterdam Criteria, Metabolic Management, and Fertility | PCOS Diagnostic Criteria, Phenotypes, and Pathophysiology | `pcos_f1` | PCOS Evaluation: EPIDEMIOLOGY (5-20 pct REPRODUCTIVE AGE WOMEN; MOST COMMON ENDOCRINE DISORDER WOMEN; MAJOR CAUSE ANOVULATORY INFERTILITY; DIAGNOSTIC ROTTERDAM CRITERIA 2003 (2 OF 3: OLIGO-ANOVULATION IRREGULAR PERIODS; CLINICAL Or BIOCHEMICAL HYPERANDROGENISM; POLYCYSTIC MORPHOLOGY PCOS ULTRASOUND; EXCLUDE SECONDARY CAUSES: THYROID CUSHING CAH 21-HYDROXYLASE; PHENOTYPES (PHENOTYPE A: ALL 3 FEATURES CLASSIC; PHENOTYPE B: HYPERANDROGENISM ANOVULATION NO PCO; PHENOTYPE C: HYPERANDROGENISM PLUS PCO NO ANOVULATION; PHENOTYPE D: ANOVULATION PLUS PCO NO HYPERANDROGENISM MILD; PHENOTYPE A B WORST METABOLIC; PATHOPHYSIOLOGY (INSULIN RESISTANCE 70-80 pct PCOS; COMPENSATORY HYPERINSULINEMIA; INSULIN STIMULATES OVARIAN ANDROGEN; AUGMENTS LH STIMULATION THECA CELLS; REDUCED SHBG LIVER INCREASES FREE ANDROGEN; HYPOTHALAMIC: INCREASED LH PULSE; HIGH LH:FSH RATIO; RELATIVE FSH DEFICIENCY; FOLLICULAR ARREST MATURATION FAILURE; CLINICAL FEATURES (MENSTRUAL IRREGULARITY: OLIGOMENORRHEA AMENORRHEA; HYPERANDROGENISM: HIRSUTISM ACNE ALOPECIA; FERTILITY CHALLENGES; METABOLIC: OVERWEIGHT OBESITY 50-80 pct; INSULIN RESISTANCE; GLUCOSE INTOLERANCE DIABETES 30 pct; CARDIOVASCULAR RISK; POLYCYSTIC OVARIES ULTRASOUND: OVER 20 FOLLICLES 2-9mm; Or OVARIAN VOLUME OVER 10 mL; ANTI-MULLERIAN HORMONE AMH: ELEVATED MARKER ANTRAL FOLLICLE COUNT) | `text` |  |  |  |
+| Polycystic Ovary Syndrome PCOS — Rotterdam Criteria, Metabolic Management, and Fertility | PCOS Diagnostic Criteria, Phenotypes, and Pathophysiology | `pcos_f2` | Metabolic Management Androgen and Fertility Treatment | `select` |  |  |  |
+
+### Uterine Fibroids — `gynecology_uterine_fibroids_cf`
+
+Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Uterine Fibroids — Assessment and Management | Symptom Assessment and Classification | `symptom_burden` | Primary Symptom | `select` |  |  |  |
+| Uterine Fibroids — Assessment and Management | Symptom Assessment and Classification | `fibroid_size` | Fibroid Characteristics (document: number, location, size in cm, FIGO classification for submucosal; dominant fibroid vs. multiple; uterine size (cm or weeks equivalent); relationship to endometrial cavity and serosa; vascularity on US or MRI; signal characteristics on T2: low-signal hypercellular vs. heterogeneous with degeneration; degeneration types: hyaline (most common), cystic, myxoid, red (carneous — painful, pregnancy), calcified) | `text` |  |  |  |
+| Uterine Fibroids — Assessment and Management | Medical and Procedural Treatment | `medical` | Medical Treatment | `select` |  |  |  |
+| Uterine Fibroids — Assessment and Management | Medical and Procedural Treatment | `procedural` | Procedural and Surgical Options | `select` |  |  |  |
+
+## Occupational Medicine
+
+### DOT Physical — `dot_physical_cf`
+
+Screen: 1 page(s) · 4 section(s) · 18 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| DOT Commercial Driver Physical Examination (49 CFR Part 391.41) | Vitals | `bp` | Blood Pressure (mmHg) | `text` |  |  |  |
+| DOT Commercial Driver Physical Examination (49 CFR Part 391.41) | Vitals | `pulse` | Pulse (bpm) | `number` |  |  |  |
+| DOT Commercial Driver Physical Examination (49 CFR Part 391.41) | Vitals | `weight_lbs` | Weight (lbs) | `number` |  |  |  |
+| DOT Commercial Driver Physical Examination (49 CFR Part 391.41) | Vitals | `height_in` | Height (inches) | `number` |  |  |  |
+| DOT Commercial Driver Physical Examination (49 CFR Part 391.41) | Vision and Hearing | `vision_right_corrected` | Vision OD (corrected) | `text` |  |  |  |
+| DOT Commercial Driver Physical Examination (49 CFR Part 391.41) | Vision and Hearing | `vision_left_corrected` | Vision OS (corrected) | `text` |  |  |  |
+| DOT Commercial Driver Physical Examination (49 CFR Part 391.41) | Vision and Hearing | `vision_binocular` | Vision OU (binocular — must be ≥20/40 corrected) | `text` |  |  |  |
+| DOT Commercial Driver Physical Examination (49 CFR Part 391.41) | Vision and Hearing | `vision_meets_standard` | Vision meets DOT standard (≥20/40 in each eye corrected) | `checkbox` |  |  |  |
+| DOT Commercial Driver Physical Examination (49 CFR Part 391.41) | Vision and Hearing | `hearing_whisper_right` | Hearing — forced whisper distance OD (must be ≥5 ft) | `text` |  |  |  |
+| DOT Commercial Driver Physical Examination (49 CFR Part 391.41) | Vision and Hearing | `hearing_whisper_left` | Hearing — forced whisper distance OS | `text` |  |  |  |
+| DOT Commercial Driver Physical Examination (49 CFR Part 391.41) | Vision and Hearing | `hearing_meets_standard` | Hearing meets DOT standard (≥5 ft forced whisper or audiometry pass) | `checkbox` |  |  |  |
+| DOT Commercial Driver Physical Examination (49 CFR Part 391.41) | Regulatory Review (49 CFR 391.41) | `cardiovascular` | Cardiovascular (no current cardiac conditions precluding safe driving) | `select` |  |  |  |
+| DOT Commercial Driver Physical Examination (49 CFR Part 391.41) | Regulatory Review (49 CFR 391.41) | `bp_category` | BP Certification Category | `select` |  |  |  |
+| DOT Commercial Driver Physical Examination (49 CFR Part 391.41) | Regulatory Review (49 CFR 391.41) | `diabetes_insulin` | Insulin-treated ITDM — under FMCSA diabetes exemption program | `checkbox` |  |  |  |
+| DOT Commercial Driver Physical Examination (49 CFR Part 391.41) | Regulatory Review (49 CFR 391.41) | `seizure_epilepsy` | Seizure / Epilepsy | `select` |  |  |  |
+| DOT Commercial Driver Physical Examination (49 CFR Part 391.41) | Regulatory Review (49 CFR 391.41) | `obstructive_sleep_apnea` | Sleep Apnea (if known) | `select` |  |  |  |
+| DOT Commercial Driver Physical Examination (49 CFR Part 391.41) | Medical Certificate | `certification_decision` | Certification Decision | `select` |  |  |  |
+| DOT Commercial Driver Physical Examination (49 CFR Part 391.41) | Medical Certificate | `notes` | Examiner Notes / Conditions / Waivers | `textarea` |  |  |  |
+
+### DOT Physical Examination — `occ_health_dot_physical_cf`
+
+Screen: 1 page(s) · 4 section(s) · 23 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| DOT Physical Examination (FMCSA CMV Driver Medical Evaluation) | Driver and Examination Information | `dot_cdl_class` | CDL Class | `select` |  |  |  |
+| DOT Physical Examination (FMCSA CMV Driver Medical Evaluation) | Driver and Examination Information | `dot_exam_type` | Examination Type | `select` |  |  |  |
+| DOT Physical Examination (FMCSA CMV Driver Medical Evaluation) | Driver and Examination Information | `dot_medications` | Current Medications (list all — critical for DOT qualification: opioids, seizure meds, insulin, psychiatric meds) | `textarea` |  |  |  |
+| DOT Physical Examination (FMCSA CMV Driver Medical Evaluation) | Driver and Examination Information | `dot_conditions` | Driver-Reported Disqualifying Condition History | `select` |  |  |  |
+| DOT Physical Examination (FMCSA CMV Driver Medical Evaluation) | Vital Signs and Vision Testing | `dot_bp_sitting` | Blood Pressure (seated, mmHg) | `text` |  |  |  |
+| DOT Physical Examination (FMCSA CMV Driver Medical Evaluation) | Vital Signs and Vision Testing | `dot_bp_category` | BP DOT Category and Action | `select` |  |  |  |
+| DOT Physical Examination (FMCSA CMV Driver Medical Evaluation) | Vital Signs and Vision Testing | `dot_hr` | Heart Rate (bpm) | `text` |  |  |  |
+| DOT Physical Examination (FMCSA CMV Driver Medical Evaluation) | Vital Signs and Vision Testing | `dot_weight` | Weight (lbs) | `text` |  |  |  |
+| DOT Physical Examination (FMCSA CMV Driver Medical Evaluation) | Vital Signs and Vision Testing | `dot_bmi` | BMI | `text` |  |  |  |
+| DOT Physical Examination (FMCSA CMV Driver Medical Evaluation) | Vital Signs and Vision Testing | `dot_vision_distant` | Distant Visual Acuity (both eyes, with correction if worn) | `select` |  |  |  |
+| DOT Physical Examination (FMCSA CMV Driver Medical Evaluation) | Vital Signs and Vision Testing | `dot_vision_field` | Field of Vision | `select` |  |  |  |
+| DOT Physical Examination (FMCSA CMV Driver Medical Evaluation) | Vital Signs and Vision Testing | `dot_color_vision` | Color Vision (traffic signal recognition) | `select` |  |  |  |
+| DOT Physical Examination (FMCSA CMV Driver Medical Evaluation) | Vital Signs and Vision Testing | `dot_hearing` | Hearing Standard | `select` |  |  |  |
+| DOT Physical Examination (FMCSA CMV Driver Medical Evaluation) | Systems Examination | `dot_cardiac_exam` | Cardiovascular Examination | `select` |  |  |  |
+| DOT Physical Examination (FMCSA CMV Driver Medical Evaluation) | Systems Examination | `dot_pulmonary_exam` | Pulmonary Examination | `select` |  |  |  |
+| DOT Physical Examination (FMCSA CMV Driver Medical Evaluation) | Systems Examination | `dot_neuro_exam` | Neurological Examination | `select` |  |  |  |
+| DOT Physical Examination (FMCSA CMV Driver Medical Evaluation) | Systems Examination | `dot_musculoskeletal` | Musculoskeletal / Ability to Control Vehicle | `select` |  |  |  |
+| DOT Physical Examination (FMCSA CMV Driver Medical Evaluation) | Systems Examination | `dot_diabetes_detail` | Diabetes Status (Insulin-Using Drivers) | `select` |  |  |  |
+| DOT Physical Examination (FMCSA CMV Driver Medical Evaluation) | Systems Examination | `dot_medications_disqualifying` | Potentially Disqualifying Medications | `select` |  |  |  |
+| DOT Physical Examination (FMCSA CMV Driver Medical Evaluation) | Medical Examiner Decision | `dot_qualification` | Medical Qualification Decision | `select` |  |  |  |
+| DOT Physical Examination (FMCSA CMV Driver Medical Evaluation) | Medical Examiner Decision | `dot_conditions_monitored` | Conditions Monitored and Requirements for Future Certification (if not full 2-year cert) | `textarea` |  |  |  |
+| DOT Physical Examination (FMCSA CMV Driver Medical Evaluation) | Medical Examiner Decision | `dot_restrictions` | Restrictions on Medical Certificate (e.g., must wear corrective lenses, must use hearing aid, SPE required) | `textarea` |  |  |  |
+| DOT Physical Examination (FMCSA CMV Driver Medical Evaluation) | Medical Examiner Decision | `dot_notes` | Medical Examiner Notes and Rationale | `textarea` |  |  |  |
+
+### Fitness for Duty — `fitness_for_duty_cf`
+
+Screen: 1 page(s) · 3 section(s) · 8 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Fitness for Duty Evaluation | Evaluation Context | `referral_reason` | Reason for FFD Evaluation | `select` |  |  |  |
+| Fitness for Duty Evaluation | Evaluation Context | `job_physical_demands` | Job Physical Demand Level (US DOL) | `select` |  |  |  |
+| Fitness for Duty Evaluation | Medical Assessment | `functional_limitations` | Functional Limitations Identified | `textarea` |  |  |  |
+| Fitness for Duty Evaluation | Medical Assessment | `safety_concerns` | Safety Concerns (if any) | `textarea` |  |  |  |
+| Fitness for Duty Evaluation | Medical Assessment | `prognosis` | Prognosis for Return | `select` |  |  |  |
+| Fitness for Duty Evaluation | Certification | `restrictions` | Restrictions / Accommodations Required | `textarea` |  |  |  |
+| Fitness for Duty Evaluation | Certification | `recheck_date` | Follow-Up / Recheck Date (if applicable) | `date` |  |  |  |
+| Fitness for Duty Evaluation | Certification | `notes` | Clinical Notes / Summary | `textarea` |  |  |  |
+
+### Occupational Spirometry — `spirometry_occupational_cf`
+
+Screen: 1 page(s) · 3 section(s) · 13 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Occupational Spirometry | Occupational Exposure | `industry` | Industry / Job Title | `text` |  |  |  |
+| Occupational Spirometry | Occupational Exposure | `exposure_type` | Primary Pulmonary Hazard Exposure | `select` |  |  |  |
+| Occupational Spirometry | Occupational Exposure | `years_exposed` | Years of Exposure | `number` |  |  |  |
+| Occupational Spirometry | Occupational Exposure | `ppe_used` | Respiratory PPE used (N95 / half-face / PAPR) | `checkbox` |  |  |  |
+| Occupational Spirometry | Spirometry Results | `fvc` | FVC (L) | `number` |  |  |  |
+| Occupational Spirometry | Spirometry Results | `fvc_pct_pred` | FVC % Predicted | `number` |  |  |  |
+| Occupational Spirometry | Spirometry Results | `fev1` | FEV1 (L) | `number` |  |  |  |
+| Occupational Spirometry | Spirometry Results | `fev1_pct_pred` | FEV1 % Predicted | `number` |  |  |  |
+| Occupational Spirometry | Spirometry Results | `fev1_fvc` | FEV1/FVC Ratio | `number` |  |  |  |
+| Occupational Spirometry | Spirometry Results | `pattern` | Spirometry Pattern | `select` |  |  |  |
+| Occupational Spirometry | Interpretation and Fitness Determination | `meets_osha_medical_removal` | OSHA Medical Removal Criteria (if applicable) | `select` |  |  |  |
+| Occupational Spirometry | Interpretation and Fitness Determination | `trend_change` | Significant longitudinal decline noted (>15% decrease from baseline) | `checkbox` |  |  |  |
+| Occupational Spirometry | Interpretation and Fitness Determination | `notes` | Physician Interpretation / Recommendations | `textarea` |  |  |  |
+
+### Work Injury Eval — `work_injury_evaluation_cf`
+
+Screen: 1 page(s) · 4 section(s) · 13 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Work-Related Injury / Illness Evaluation | Injury / Exposure Details | `date_of_injury` | Date of Injury / Exposure | `date` |  |  |  |
+| Work-Related Injury / Illness Evaluation | Injury / Exposure Details | `employer` | Employer Name | `text` |  |  |  |
+| Work-Related Injury / Illness Evaluation | Injury / Exposure Details | `job_title` | Job Title / Department | `text` |  |  |  |
+| Work-Related Injury / Illness Evaluation | Injury / Exposure Details | `mechanism` | Mechanism / Nature of Injury | `select` |  |  |  |
+| Work-Related Injury / Illness Evaluation | Injury / Exposure Details | `body_part` | Body Part(s) Affected | `text` |  |  |  |
+| Work-Related Injury / Illness Evaluation | Work Status and Restrictions | `work_status` | Work Status | `select` |  |  |  |
+| Work-Related Injury / Illness Evaluation | Work Status and Restrictions | `restrictions` | Work Restrictions (lifting limit lbs, no overhead, etc.) | `textarea` |  |  |  |
+| Work-Related Injury / Illness Evaluation | Work Status and Restrictions | `return_to_work_date` | Anticipated Return to Full Duty | `date` |  |  |  |
+| Work-Related Injury / Illness Evaluation | Workers' Compensation | `wc_claim_opened` | Workers' compensation claim opened | `checkbox` |  |  |  |
+| Work-Related Injury / Illness Evaluation | Workers' Compensation | `claim_number` | Claim Number (if known) | `text` |  |  |  |
+| Work-Related Injury / Illness Evaluation | Workers' Compensation | `authorized_treatment` | Treatment authorized by insurer | `checkbox` |  |  |  |
+| Work-Related Injury / Illness Evaluation | Workers' Compensation | `mme_disability` | Maximum Medical Improvement (MMI) Status | `select` |  |  |  |
+| Work-Related Injury / Illness Evaluation | Plan | `treatment_plan` | Treatment Plan / Referrals | `textarea` |  |  |  |
+
+### Work Injury Evaluation — `occupational_medicine_work_injury_cf`
+
+Screen: 1 page(s) · 3 section(s) · 22 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Occupational Medicine — Work Injury Evaluation | Injury Information | `wi_visit_type` | Visit Type | `select` |  |  |  |
+| Occupational Medicine — Work Injury Evaluation | Injury Information | `wi_date_of_injury` | Date of Injury (or Date of Occupational Illness Onset) | `date` |  |  |  |
+| Occupational Medicine — Work Injury Evaluation | Injury Information | `wi_employer` | Employer Name | `text` |  |  |  |
+| Occupational Medicine — Work Injury Evaluation | Injury Information | `wi_job_title` | Job Title and Physical Demands of Position | `text` |  |  |  |
+| Occupational Medicine — Work Injury Evaluation | Injury Information | `wi_mechanism` | Mechanism of Injury | `select` |  |  |  |
+| Occupational Medicine — Work Injury Evaluation | Injury Information | `wi_body_part` | Primary Body Part Injured | `select` |  |  |  |
+| Occupational Medicine — Work Injury Evaluation | Injury Information | `wi_diagnosis` | Diagnosis (ICD-10 code and description) | `text` |  |  |  |
+| Occupational Medicine — Work Injury Evaluation | Injury Information | `wi_causal_relationship` | Causal Relationship to Work (medicolegal) | `select` |  |  |  |
+| Occupational Medicine — Work Injury Evaluation | Clinical Findings and Functional Status | `wi_pain_score` | Pain Score (NRS 0-10) — current and with activity | `text` |  |  |  |
+| Occupational Medicine — Work Injury Evaluation | Clinical Findings and Functional Status | `wi_rom` | Range of Motion Findings (degrees, comparison to contralateral side) | `text` |  |  |  |
+| Occupational Medicine — Work Injury Evaluation | Clinical Findings and Functional Status | `wi_strength` | Strength Testing | `select` |  |  |  |
+| Occupational Medicine — Work Injury Evaluation | Clinical Findings and Functional Status | `wi_neurological` | Neurological Findings | `select` |  |  |  |
+| Occupational Medicine — Work Injury Evaluation | Clinical Findings and Functional Status | `wi_imaging` | Imaging Obtained | `select` |  |  |  |
+| Occupational Medicine — Work Injury Evaluation | Work Status and MMI Assessment | `wi_mmi_status` | Maximum Medical Improvement (MMI) Status | `select` |  |  |  |
+| Occupational Medicine — Work Injury Evaluation | Work Status and MMI Assessment | `wi_work_status` | Current Work Status | `select` |  |  |  |
+| Occupational Medicine — Work Injury Evaluation | Work Status and MMI Assessment | `wi_work_restrictions` | Specific Work Restrictions (e.g., no lifting above 10 lbs, no repetitive gripping, sit/stand at will, no climbing ladders, maximum hours per day) | `textarea` |  |  |  |
+| Occupational Medicine — Work Injury Evaluation | Work Status and MMI Assessment | `wi_fce` | Functional Capacity Evaluation (FCE) | `select` |  |  |  |
+| Occupational Medicine — Work Injury Evaluation | Work Status and MMI Assessment | `wi_impairment_rating` | Permanent Partial Disability (PPD) Impairment Rating | `select` |  |  |  |
+| Occupational Medicine — Work Injury Evaluation | Work Status and MMI Assessment | `wi_impairment_percent` | Whole Person Impairment (WPI) Percentage (if at MMI) | `text` |  |  |  |
+| Occupational Medicine — Work Injury Evaluation | Work Status and MMI Assessment | `wi_treatment_plan` | Current Treatment Plan (PT, medications, injections, surgical consultation, pain management) | `textarea` |  |  |  |
+| Occupational Medicine — Work Injury Evaluation | Work Status and MMI Assessment | `wi_osha_recordable` | OSHA Recordability | `select` |  |  |  |
+| Occupational Medicine — Work Injury Evaluation | Work Status and MMI Assessment | `wi_notes` | Work Injury Evaluation Notes and Next Steps | `textarea` |  |  |  |
+
+### Work-Related Injury (Occ Med) — `occupational_medicine_work_related_injury_cf`
+
+Screen: 1 page(s) · 2 section(s) · 3 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Work-Related Injury — OSHA, Functional Status, and RTW | OSHA Recordability and WC Documentation | `osha_recordable` | OSHA Recordability Criteria | `select` |  |  |  |
+| Work-Related Injury — OSHA, Functional Status, and RTW | OSHA Recordability and WC Documentation | `causal_relationship` | Causal Relationship Documentation (work-relatedness: contributed more than minimally; AOE (arising out of employment) + COE (course of employment); acute traumatic: mechanism of injury clearly work-related; cumulative trauma: repetitive motion, ergonomic exposure — timeline, job analysis; aggravation vs. exacerbation: permanent aggravation (wage loss may be compensable) vs. temporary flare; pre-existing condition: apportionment in many states; diagnostic causation opinion: use more-probable-than-not standard (>50%); independent medical examination (IME): neutral evaluation; apportionment of pre-existing vs. work contribution) | `text` |  |  |  |
+| Work-Related Injury — OSHA, Functional Status, and RTW | Functional Capacity and Return to Work | `work_status` | Work Status and Restrictions | `select` |  |  |  |
+
+### Workplace Injury / WC — `occupational_medicine_workplace_injury_cf`
+
+Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Workplace Injury — Workers Compensation Evaluation and Return-to-Work | Injury Assessment | `injury_mechanism` | Injury Mechanism | `select` |  |  |  |
+| Workplace Injury — Workers Compensation Evaluation and Return-to-Work | Injury Assessment | `apportionment` | Apportionment and Causation (work-related causation analysis: more likely than not >50% causation; apportionment between work injury and pre-existing condition (degenerative joint disease); IME (independent medical exam) if disputed; AMA Guides 6th Edition impairment rating; whole person impairment (WPI) %; MMI (maximum medical improvement) date; permanent restrictions vs. temporary; state-specific WC regulations) | `text` |  |  |  |
+| Workplace Injury — Workers Compensation Evaluation and Return-to-Work | Return-to-Work Planning | `rtw_status` | Current Work Status | `select` |  |  |  |
+| Workplace Injury — Workers Compensation Evaluation and Return-to-Work | Return-to-Work Planning | `fcl` | Functional Capacity Evaluation (FCE — comprehensive functional testing; Isernhagen Work Systems or Ergoscience; floor-to-waist lift, carry, push/pull, sit/stand tolerance; validity criteria (Waddell non-organic signs, Wadell 5: superficial tenderness, inappropriate weakness, simulated rotation/compression, distraction test, regional disturbances); lifting capacity; positional tolerances; used for RTW restrictions and impairment rating) | `text` |  |  |  |
+
+## Orthopedic Surgery
+
+### Fracture Management — `ortho_fracture_management_cf`
+
+Screen: 1 page(s) · 3 section(s) · 11 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Fracture Evaluation and Management | Fracture Classification | `fracture_location` | Fracture Location (bone and specific site) | `text` |  |  |  |
+| Fracture Evaluation and Management | Fracture Classification | `fracture_pattern` | Fracture Pattern | `select` |  |  |  |
+| Fracture Evaluation and Management | Fracture Classification | `displacement` | Displacement | `select` |  |  |  |
+| Fracture Evaluation and Management | Fracture Classification | `open_closed` | Open vs Closed | `select` |  |  |  |
+| Fracture Evaluation and Management | Fracture Classification | `neurovascular_status` | Neurovascular Status (distal pulses, sensation, capillary refill, motor function — document BEFORE and AFTER manipulation) | `text` |  |  |  |
+| Fracture Evaluation and Management | Imaging | `xray_views` | X-ray Views Obtained (minimum 2 orthogonal views; include joint above and below) | `text` |  |  |  |
+| Fracture Evaluation and Management | Imaging | `ct_indicated` | CT scan indicated (intra-articular extension, comminution, pre-surgical planning, occult fracture) | `checkbox` |  |  |  |
+| Fracture Evaluation and Management | Imaging | `compartment_concern` | Compartment syndrome concern (increasing pain, pain with passive stretch, tense compartment — measure pressures if >30 mmHg or delta P <30: emergent fasciotomy) | `checkbox` |  |  |  |
+| Fracture Evaluation and Management | Treatment Plan | `management` | Primary Treatment | `select` |  |  |  |
+| Fracture Evaluation and Management | Treatment Plan | `weight_bearing` | Weight-Bearing Status | `select` |  |  |  |
+| Fracture Evaluation and Management | Treatment Plan | `follow_up` | Follow-Up (1-2 weeks for XR check; 6 weeks for callus; 3 months for union) | `text` |  |  |  |
+
+### Knee Evaluation — `ortho_knee_evaluation_cf`
+
+Screen: 1 page(s) · 3 section(s) · 13 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Knee Evaluation | History | `mechanism` | Injury Mechanism | `select` |  |  |  |
+| Knee Evaluation | History | `pop_heard` | Pop heard at time of injury (ACL — 60-70% have pop; effusion within 24h) | `checkbox` |  |  |  |
+| Knee Evaluation | History | `effusion` | Acute joint effusion / hemarthrosis (ACL tear / fracture / peripheral meniscus tear — red blood vessels) | `checkbox` |  |  |  |
+| Knee Evaluation | History | `mechanical_symptoms` | Mechanical symptoms (locking — displaced bucket-handle meniscus; catching; giving-way — ACL or patellar instability) | `checkbox` |  |  |  |
+| Knee Evaluation | Physical Examination | `lachman` | Lachman Test (ACL) | `select` |  |  |  |
+| Knee Evaluation | Physical Examination | `anterior_drawer` | Anterior drawer positive (ACL — less sensitive than Lachman) | `checkbox` |  |  |  |
+| Knee Evaluation | Physical Examination | `mcmurray` | McMurray Test (Meniscus) | `select` |  |  |  |
+| Knee Evaluation | Physical Examination | `joint_line_tenderness` | Joint Line Tenderness (medial / lateral / patella — document specific site) | `text` |  |  |  |
+| Knee Evaluation | Physical Examination | `valgus_varus` | Valgus / Varus Stress Test (MCL / LCL — grade I-III; full extension and 30° flexion) | `text` |  |  |  |
+| Knee Evaluation | MRI and Treatment | `mri_acl` | ACL on MRI | `select` |  |  |  |
+| Knee Evaluation | MRI and Treatment | `meniscus_finding` | Meniscus on MRI | `select` |  |  |  |
+| Knee Evaluation | MRI and Treatment | `acl_treatment` | ACL Treatment | `select` |  |  |  |
+| Knee Evaluation | MRI and Treatment | `meniscus_treatment` | Meniscus Treatment | `select` |  |  |  |
+
+### Rotator Cuff (Surgical vs. Conservative) — `orthopedic_shoulder_rotator_cuff_cf`
+
+Screen: 1 page(s) · 2 section(s) · 3 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Rotator Cuff — Classification, Treatment, and Reverse TSA | Tear Classification and Imaging | `tear_grade` | Rotator Cuff Tear Classification | `select` |  |  |  |
+| Rotator Cuff — Classification, Treatment, and Reverse TSA | Tear Classification and Imaging | `conservative` | Conservative Treatment Protocol (PT: 8-12 weeks; scapular stabilization (lower trap, serratus); posterior capsule stretch (sleeper stretch); periscapular strengthening; avoid overhead loading; NSAIDs 2-4 weeks; subacromial corticosteroid injection (triamcinolone 40 mg + bupivacaine): provide 6-8 weeks pain relief; maximum 3 injections per year; PRP (platelet-rich plasma): growing evidence for partial tears (Rha 2013 RCT); platelet-rich plasma injection under US guidance; physical therapy for massive tears: deltoid-biased program when repair not possible; acromion decompression (bursectomy alone): no benefit for RCT primary repair outcomes) | `text` |  |  |  |
+| Rotator Cuff — Classification, Treatment, and Reverse TSA | Surgical Repair and Reverse TSA | `surgical_repair` | Surgical Repair Options | `select` |  |  |  |
+
+### Shoulder Eval — `ortho_shoulder_evaluation_cf`
+
+Screen: 1 page(s) · 3 section(s) · 13 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Shoulder Evaluation | Complaint and Mechanism | `onset` | Onset | `select` |  |  |  |
+| Shoulder Evaluation | Complaint and Mechanism | `primary_complaint` | Primary Complaint | `select` |  |  |  |
+| Shoulder Evaluation | Complaint and Mechanism | `sport_occupation` | Sport / Occupation (overhead athlete, manual labor, computer work) | `text` |  |  |  |
+| Shoulder Evaluation | Physical Examination | `rom` | Range of Motion (forward flexion, abduction, ER at side and 90°, IR behind back) | `text` |  |  |  |
+| Shoulder Evaluation | Physical Examination | `neer_sign` | Neer sign positive (impingement — pain with passive FF past 90°) | `checkbox` |  |  |  |
+| Shoulder Evaluation | Physical Examination | `hawkins_kennedy` | Hawkins-Kennedy positive (impingement — IR at 90° abduction) | `checkbox` |  |  |  |
+| Shoulder Evaluation | Physical Examination | `empty_can` | Empty can / Jobe test positive (supraspinatus weakness) | `checkbox` |  |  |  |
+| Shoulder Evaluation | Physical Examination | `er_weakness` | External rotation weakness (infraspinatus — ER lag sign; posterior cuff tear) | `checkbox` |  |  |  |
+| Shoulder Evaluation | Physical Examination | `apprehension` | Apprehension test positive (anterior instability — posteriorly-directed force with ER at 90°) | `checkbox` |  |  |  |
+| Shoulder Evaluation | Physical Examination | `sulcus_sign` | Sulcus sign (inferior translation >2 cm — inferior laxity / MDI) | `checkbox` |  |  |  |
+| Shoulder Evaluation | Imaging and Treatment | `mri_findings` | MRI Findings (tear size mm, retraction grade, atrophy — Goutallier, tendinosis, labral tear — Bankart) | `textarea` |  |  |  |
+| Shoulder Evaluation | Imaging and Treatment | `treatment` | Treatment Plan | `select` |  |  |  |
+| Shoulder Evaluation | Imaging and Treatment | `cortisone_injection` | Subacromial corticosteroid injection (impingement — short-term relief; max 3/year; avoid if repair planned) | `checkbox` |  |  |  |
+
+### Spine Evaluation — `ortho_spine_evaluation_cf`
+
+Screen: 1 page(s) · 3 section(s) · 12 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Spine Evaluation | Presenting Complaint | `region` | Spinal Region | `select` |  |  |  |
+| Spine Evaluation | Presenting Complaint | `primary_symptom` | Primary Symptom | `select` |  |  |  |
+| Spine Evaluation | Presenting Complaint | `dermatomal_level` | Dermatomal / Myotomal Level (L4=medial leg, L5=dorsal foot, S1=lateral foot; C6=thumb, C7=middle finger) | `text` |  |  |  |
+| Spine Evaluation | Presenting Complaint | `red_flags` | Red Flags (cauda equina: bladder/bowel incontinence, saddle anesthesia — URGENT; cancer, fever, night sweats, unexplained weight loss; trauma) | `textarea` |  |  |  |
+| Spine Evaluation | Neurological Examination | `straight_leg_raise` | Straight Leg Raise (SLR) | `select` |  |  |  |
+| Spine Evaluation | Neurological Examination | `motor` | Motor Strength (0-5 — hip flexion L2-3, knee ext L4, ankle dorsiflexion L4-5, great toe ext L5, plantarflexion S1) | `text` |  |  |  |
+| Spine Evaluation | Neurological Examination | `reflexes` | Deep Tendon Reflexes (knee jerk L4; ankle jerk S1; Babinski — sign of myelopathy) | `text` |  |  |  |
+| Spine Evaluation | Neurological Examination | `sensation` | Sensory Examination (dermatomal distribution) | `text` |  |  |  |
+| Spine Evaluation | Imaging and Treatment | `mri_findings` | MRI Findings (disc herniation level, foraminal vs central, cord signal change, stenosis grade) | `textarea` |  |  |  |
+| Spine Evaluation | Imaging and Treatment | `conservative` | Conservative Treatment (physical therapy, NSAIDs, epidural steroid injection, activity modification — 6-12 weeks trial) | `textarea` |  |  |  |
+| Spine Evaluation | Imaging and Treatment | `surgical_indication` | Surgical Indication | `select` |  |  |  |
+| Spine Evaluation | Imaging and Treatment | `procedure_planned` | Procedure Planned | `select` |  |  |  |
+
+### THA Approach and Complications — `orthopedic_surgery_hip_replacement_cf`
+
+Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Total Hip Arthroplasty — Approach and Complication Prevention | Indication and Approach Selection | `hip_indication` | Indication for THA | `select` |  |  |  |
+| Total Hip Arthroplasty — Approach and Complication Prevention | Indication and Approach Selection | `approach` | Surgical Approach | `select` |  |  |  |
+| Total Hip Arthroplasty — Approach and Complication Prevention | VTE Prophylaxis and Dislocation Prevention | `vte_prophylaxis` | VTE Prophylaxis Protocol | `select` |  |  |  |
+| Total Hip Arthroplasty — Approach and Complication Prevention | VTE Prophylaxis and Dislocation Prevention | `dislocation_prevention` | Dislocation Prevention (posterior approach precautions: avoid hip flexion >90 degrees, internal rotation, adduction across midline; activity restrictions 6 weeks; high-offset or large femoral head (36 mm or 40 mm) reduces dislocation; dual-mobility cup for high-risk (prior THA, abductor deficiency, neurological disorders, obese, flexion contracture); surgical: capsular repair; acetabular component orientation: anteversion 15-20 degrees, inclination 40-45 degrees) | `text` |  |  |  |
+
+### TJA Pre-Op Eval — `ortho_total_joint_preop_cf`
+
+Screen: 1 page(s) · 4 section(s) · 16 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Total Joint Arthroplasty Pre-Op | Surgical Indication | `joint` | Joint | `select` |  |  |  |
+| Total Joint Arthroplasty Pre-Op | Surgical Indication | `diagnosis` | Primary Diagnosis | `select` |  |  |  |
+| Total Joint Arthroplasty Pre-Op | Surgical Indication | `kellgren_lawrence` | Radiographic Grade (Kellgren-Lawrence) | `select` |  |  |  |
+| Total Joint Arthroplasty Pre-Op | Surgical Indication | `conservative_failed` | Conservative Treatment Failed (PT, weight loss, NSAIDs, corticosteroid injections, viscosupplementation) | `textarea` |  |  |  |
+| Total Joint Arthroplasty Pre-Op | Functional Status | `koos_womac` | KOOS / WOMAC / Harris Hip Score (baseline PRO — document for outcomes tracking) | `text` |  |  |  |
+| Total Joint Arthroplasty Pre-Op | Functional Status | `walking_distance` | Walking Distance | `select` |  |  |  |
+| Total Joint Arthroplasty Pre-Op | Functional Status | `stair_climbing` | Stair climbing limited by pain | `checkbox` |  |  |  |
+| Total Joint Arthroplasty Pre-Op | Functional Status | `night_pain` | Night pain / rest pain (advanced disease) | `checkbox` |  |  |  |
+| Total Joint Arthroplasty Pre-Op | Peri-Operative Risk Assessment | `bmi` | BMI (kg/m2 — most centers require <40-45 for elective TJA; higher VTE/SSI/loosening risk) | `number` |  |  |  |
+| Total Joint Arthroplasty Pre-Op | Peri-Operative Risk Assessment | `hba1c` | HbA1c (% — surgery typically deferred if >8%; <7.5% preferred; wound healing) | `number` |  |  |  |
+| Total Joint Arthroplasty Pre-Op | Peri-Operative Risk Assessment | `albumin` | Albumin (g/dL — <3.5 malnutrition; increased periprosthetic infection risk) | `number` |  |  |  |
+| Total Joint Arthroplasty Pre-Op | Peri-Operative Risk Assessment | `anticoagulation_plan` | Anticoagulation Plan (warfarin bridge; DOAC hold; VTE prophylaxis post-op: LMWH/aspirin per AAHKS) | `textarea` |  |  |  |
+| Total Joint Arthroplasty Pre-Op | Peri-Operative Risk Assessment | `preop_optimization` | Pre-Op Optimization Required (weight loss, HbA1c control, smoking cessation, dental clearance, iron deficiency) | `textarea` |  |  |  |
+| Total Joint Arthroplasty Pre-Op | Implant and Anesthesia Plan | `anesthesia_type` | Planned Anesthesia | `select` |  |  |  |
+| Total Joint Arthroplasty Pre-Op | Implant and Anesthesia Plan | `multimodal_pain` | Multimodal pain protocol (pre-op: celecoxib + gabapentin; intra-op: liposomal bupivacaine LIA; post-op: scheduled acetaminophen + NSAIDs; minimize opioids) | `checkbox` |  |  |  |
+| Total Joint Arthroplasty Pre-Op | Implant and Anesthesia Plan | `blood_management` | Blood management: TXA (tranexamic acid) — IV or topical; IRON deficiency corrected pre-op; cell saver per surgeon protocol | `checkbox` |  |  |  |
+
+### TKA Perioperative — `orthopedic_surgery_knee_replacement_cf`
+
+Screen: 1 page(s) · 3 section(s) · 5 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Total Knee Arthroplasty — Perioperative Protocol | Indication and Patient Optimization | `koos` | KOOS/WOMAC Score (Knee Injury and Osteoarthritis Outcome Score; 5 subscales: pain, symptoms, ADL, sport/recreation, QoL; KOOS-12 abbreviated; WOMAC: pain, stiffness, function; document pre-operative baseline for PROMs; minimum clinically important difference (MCID) 8-10 points; benchmark at 6 weeks, 3 months, 12 months) | `text` |  |  |  |
+| Total Knee Arthroplasty — Perioperative Protocol | Indication and Patient Optimization | `optimization` | Pre-surgical Optimization Status | `select` |  |  |  |
+| Total Knee Arthroplasty — Perioperative Protocol | Implant and Surgical Approach | `implant_type` | Implant Constraint Level | `select` |  |  |  |
+| Total Knee Arthroplasty — Perioperative Protocol | Implant and Surgical Approach | `approach` | Surgical Approach | `select` |  |  |  |
+| Total Knee Arthroplasty — Perioperative Protocol | ERAS Protocol | `eras_elements` | ERAS Elements (multimodal analgesia: regional (adductor canal block + IPACK block for posterior pain) + NSAID (ketorolac 30 mg IV) + acetaminophen + gabapentin; avoid opioids as first-line; tranexamic acid (TXA): IV 1g + topical 1.5g reduces transfusion to <1%; early ambulation: day of surgery or POD1; physical therapy starts same-day; ice and elevation; CPM (continuous passive motion) not routinely recommended (no benefit RCT); discharge day 1-2 with home PT; knee flex goal 90° by 2 weeks) | `textarea` |  |  |  |
+
+## Urgent Care
+
+### Abdominal Pain — `urgent_care_abdominal_pain_cf`
+
+Screen: 1 page(s) · 5 section(s) · 27 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Abdominal Pain Evaluation | Pain Characterization | `abd_onset` | Onset | `select` |  |  |  |
+| Abdominal Pain Evaluation | Pain Characterization | `abd_duration` | Duration of Current Episode | `text` |  |  |  |
+| Abdominal Pain Evaluation | Pain Characterization | `abd_location` | Pain Location | `select` |  |  |  |
+| Abdominal Pain Evaluation | Pain Characterization | `abd_quality` | Pain Quality | `select` |  |  |  |
+| Abdominal Pain Evaluation | Pain Characterization | `abd_severity` | Pain Severity (0-10) | `select` |  |  |  |
+| Abdominal Pain Evaluation | Pain Characterization | `abd_radiation` | Radiation Pattern | `select` |  |  |  |
+| Abdominal Pain Evaluation | Pain Characterization | `abd_associated` | Associated Symptoms | `select` |  |  |  |
+| Abdominal Pain Evaluation | Vital Signs and Physical Exam | `abd_temp` | Temperature (degrees F) | `text` |  |  |  |
+| Abdominal Pain Evaluation | Vital Signs and Physical Exam | `abd_hr` | Heart Rate (bpm) | `text` |  |  |  |
+| Abdominal Pain Evaluation | Vital Signs and Physical Exam | `abd_bp` | Blood Pressure (mmHg) | `text` |  |  |  |
+| Abdominal Pain Evaluation | Vital Signs and Physical Exam | `abd_appearance` | General Appearance | `select` |  |  |  |
+| Abdominal Pain Evaluation | Vital Signs and Physical Exam | `abd_tenderness` | Abdominal Tenderness | `select` |  |  |  |
+| Abdominal Pain Evaluation | Vital Signs and Physical Exam | `abd_peritoneal` | Peritoneal Signs | `select` |  |  |  |
+| Abdominal Pain Evaluation | Vital Signs and Physical Exam | `abd_bowel_sounds` | Bowel Sounds | `select` |  |  |  |
+| Abdominal Pain Evaluation | Vital Signs and Physical Exam | `abd_murphy_sign` | Murphy Sign (RUQ) | `select` |  |  |  |
+| Abdominal Pain Evaluation | Vital Signs and Physical Exam | `abd_psoas_obturator` | Psoas and Obturator Signs | `select` |  |  |  |
+| Abdominal Pain Evaluation | Red Flags and Risk Stratification | `abd_red_flags_check` | Surgical or Vascular Red Flags | `select` |  |  |  |
+| Abdominal Pain Evaluation | Red Flags and Risk Stratification | `abd_ectopic_screen` | Pregnancy Test (females of reproductive age) | `select` |  |  |  |
+| Abdominal Pain Evaluation | Diagnostic Workup | `abd_labs_ordered` | Labs Ordered | `select` |  |  |  |
+| Abdominal Pain Evaluation | Diagnostic Workup | `abd_imaging_ordered` | Imaging Ordered | `select` |  |  |  |
+| Abdominal Pain Evaluation | Diagnostic Workup | `abd_working_diagnosis` | Working Diagnosis / Differential | `text` |  |  |  |
+| Abdominal Pain Evaluation | Treatment and Disposition | `abd_antiemetic` | Antiemetic Given | `select` |  |  |  |
+| Abdominal Pain Evaluation | Treatment and Disposition | `abd_analgesia` | Analgesia Given | `select` |  |  |  |
+| Abdominal Pain Evaluation | Treatment and Disposition | `abd_disposition` | Disposition | `select` |  |  |  |
+| Abdominal Pain Evaluation | Treatment and Disposition | `abd_discharge_instructions` | Discharge Instructions | `select` |  |  |  |
+| Abdominal Pain Evaluation | Treatment and Disposition | `abd_return_precautions` | Return Precautions (worsening pain, vomiting blood, black stool, fever above 101.5F, inability to keep fluids down) | `textarea` |  |  |  |
+| Abdominal Pain Evaluation | Treatment and Disposition | `abd_notes` | Clinical Notes | `textarea` |  |  |  |

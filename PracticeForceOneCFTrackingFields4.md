@@ -1,4 +1,4 @@
-# CF Tracking — Field-Level Detail (part 4 of 40)
+# CF Tracking — Field-Level Detail (part 4 of 41)
 
 Companion to [PracticeForceOneCFTracking](PracticeForceOneCFTracking). Domains in this part: **Clinical**.
 
@@ -167,6 +167,12 @@ Screen: 1 page(s) · 1 section(s) · 6 field(s) · UI LIVE · DB BUILT · tables
 | Encounter Cohort Results | Cohort (read-only; FO-15) | `ecPatientId` | Patient ID | `text` |  |  |  |
 | Encounter Cohort Results | Cohort (read-only; FO-15) | `ecPatientCount` | Unique Patient Count (aggregate) | `text` |  |  |  |
 
+### Encounters — `encounters_register_cf`
+
+Screen: 0 page(s) · 0 section(s) · 0 field(s) · UI STUB · DB BUILT · tables `APPOINTMENTS`, `AUDIT_LOG`, `CHARGE_REVIEW_QUEUE`, `ENCOUNTERS`, `ENCOUNTER_DIAGNOSES`, `ENCOUNTER_NOTES`, `ENCOUNTER_NOTE_AMENDMENTS`, `ENCOUNTER_NOTE_VERSIONS`, `ENCOUNTER_VITALS`
+
+_No fields declared (nav stub)._
+
 ### Encounters — `ENCOUNTERS`
 
 Screen: 1 page(s) · 1 section(s) · 9 field(s) · UI LIVE · DB BUILT · tables `APPOINTMENTS`, `AUDIT_LOG`, `CHARGE_REVIEW_QUEUE`, `ENCOUNTERS`, `ENCOUNTER_DIAGNOSES`, `ENCOUNTER_NOTES`, `ENCOUNTER_NOTE_AMENDMENTS`, `ENCOUNTER_NOTE_VERSIONS`, `ENCOUNTER_VITALS`
@@ -182,12 +188,6 @@ Screen: 1 page(s) · 1 section(s) · 9 field(s) · UI LIVE · DB BUILT · tables
 | Encounter | Encounter | `encDateOfService` | Date of Service (YYYY-MM-DD) | `text` |  |  |  |
 | Encounter | Encounter | `encChiefComplaint` | Chief Complaint | `textarea` |  |  |  |
 | Encounter | Encounter | `encVisitType` | Visit Type | `text` |  |  |  |
-
-### Encounters — `encounters_register_cf`
-
-Screen: 0 page(s) · 0 section(s) · 0 field(s) · UI STUB · DB BUILT · tables `APPOINTMENTS`, `AUDIT_LOG`, `CHARGE_REVIEW_QUEUE`, `ENCOUNTERS`, `ENCOUNTER_DIAGNOSES`, `ENCOUNTER_NOTES`, `ENCOUNTER_NOTE_AMENDMENTS`, `ENCOUNTER_NOTE_VERSIONS`, `ENCOUNTER_VITALS`
-
-_No fields declared (nav stub)._
 
 ### Endocrinology — `endocrinology_cf`
 

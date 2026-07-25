@@ -29,27 +29,199 @@ A CF form is only "built" when **three** surfaces exist. This page reports each 
 
 | Metric | Count |
 |---|---|
-| **Published CF forms (live, active, nav-visible)** | **1984** |
-| Total fields across all definitions | 23,342 |
-| UI surface ✅ LIVE | 1969 |
+| **Published CF forms (live, active, nav-visible)** | **2062** |
+| Total fields across all definitions | 23,622 |
+| UI surface ✅ LIVE | 2047 |
 | UI surface ⚠️ STUB (no fields yet) | 15 |
-| DB surface ✅ BUILT | 657 |
-| DB surface 🟡 PARTIAL | 44 |
+| DB surface ✅ BUILT | 732 |
+| DB surface 🟡 PARTIAL | 47 |
 | DB surface ❌ MISSING | 19 |
 | DB surface ⬜ UNBOUND (no binding declared) | 1264 |
-| Definitions with a seed file in git | 183 |
-| Definitions existing ONLY in the database (not in source control) | 1801 |
+| Definitions with a seed file in git | 182 |
+| Definitions existing ONLY in the database (not in source control) | 1880 |
 | Rows that are legacy conversions 🔁 | 36 |
-| Distinct endpoints referenced by definitions | 628 |
-| …of those, genuinely broken (no backend / missing sub-route) | 61 |
-| Distinct DB tables reached | 72 |
-| Nav domains | 189 |
+| Distinct endpoints referenced by definitions | 631 |
+| …of those, genuinely broken (no backend / missing sub-route) | 70 |
+| Distinct DB tables reached | 73 |
+| Nav domains | 162 |
 
 ### The three findings that matter
 
 1. **1264 forms are UNBOUND** — they render a full field set but declare no endpoint, so nothing a user types can be saved. This is the single largest gap and it is **AgentDB's queue**; the field lists in the companion pages are the write contract to build against.
-2. **1801 of 1984 definitions exist only in the database.** They are live but not in source control, so they cannot be code-reviewed, diffed, or restored after a bad restage. Fix = export each live config to `ui/public/form-configs/` (AgentCF).
-3. **61 endpoints a definition binds to are genuinely broken** (no backend, or the module exists but that action is unimplemented). Listed in full below, with the 90 probe artifacts excluded.
+2. **1880 of 2062 definitions exist only in the database.** They are live but not in source control, so they cannot be code-reviewed, diffed, or restored after a bad restage. Fix = export each live config to `ui/public/form-configs/` (AgentCF).
+3. **70 endpoints a definition binds to are genuinely broken** (no backend, or the module exists but that action is unimplemented). Listed in full below, with the 90 probe artifacts excluded.
+
+> **Measured vs estimated.** Everything above this line is measured from the live system. The two
+> sections that follow contain the only estimates on this page, and each names its basis.
+
+## Effort sizing — what "100% coverage" actually costs
+
+### The count race is nearly won, and it is the cheapest axis
+
+**The UI surface is already 99.8% built** — 1721 of 1724 clinical surfaces render today, with only 3 stub(s) left. That is not a backlog that was worked down; it is a property of the architecture. `cf-runtime.js` renders **any** definition, so a new clinical screen costs a JSON definition and **zero UI code**. Building a screen and building a form are the same act.
+
+Coverage is therefore not "how many screens can we build" but "how deep is each specialty". Today: **151 clinical specialties**, median **4** forms each, 60 specialties with 2 or fewer, 14 with 25 or more.
+
+| Depth target per specialty | Specialties below target | New definitions to reach 100% |
+|---|---|---|
+| 10 forms | 117 | **780** |
+| 15 forms | 125 | **1389** |
+| 20 forms | 134 | **2045** |
+
+A working ambulatory specialty needs roughly: intake/history, visit note, follow-up note, 3–8 condition-specific management notes, 3–6 assessment instruments, 1–3 procedure notes, consent, and orders/results review — i.e. **10–20**. That is the basis for the table; it is a clinical-content judgement, not a measurement.
+
+### Measured authoring throughput (one agent)
+
+From this repo's own git history of CF definition additions:
+
+| Mode | Observed rate | Evidence |
+|---|---|---|
+| Generated batches | **10.9 definitions/hour** | 2026-07-24: 128 definitions over an 11.8 h span |
+| Mixed authoring | 2.6–6.0 /hour | 2026-07-15, 07-18, 07-25 sessions |
+| Careful hand-authoring | 0.3–0.5 /hour | 2026-07-11/12 (deep, reviewed forms) |
+
+At a sustained **4–9 definitions/hour** for one agent running continuously (generated batches with verification and publish, which is how the last wave actually ran):
+
+| Depth target | New definitions | One agent 24/7 @9/h | @4/h |
+|---|---|---|---|
+| 10/specialty | 780 | **3.6 days** | 8.1 days |
+| 15/specialty | 1389 | **6.4 days** | 14.5 days |
+| 20/specialty | 2045 | **9.5 days** | 21.3 days |
+
+**So the UI answer is days-to-weeks, not months** — 1–3 weeks of one agent for full clinical depth. That is precisely why it is the wrong thing to optimise.
+
+### Where the real cost is
+
+| Axis | Remaining | Cost driver | Order of magnitude |
+|---|---|---|---|
+| **UI surface** | 1389 defs to depth-15 | JSON authoring; runtime renders it free | **1–3 weeks**, one agent |
+| **DB binding** | 1250 unbound clinical surfaces | route + entity + CRUD per *domain*, not per form | **2–4 months** (see below) |
+| **Coded data** | 23,622 fields, **0 coded** | concept dictionary + terminology binding + clinician review | **4–8 months**, needs clinicians |
+
+The binding number is the one that looks impossible and is not. 1250 unbound forms do **not** need 1,249 tables. Most clinical notes and assessments can share **one generic response store** behind the Unified Persistence Contract (`form_responses(patient_id, encounter_id, form_type, definition_version, payload, coded_values)`), with a first-class table only where a domain needs query, reporting, or registry submission. That is roughly **40–60 domain entities plus one generic store**, not 1,249 — the difference between a quarter and a decade. **This is the single most important architectural decision left in the CF program**, and it belongs to AgentDB with the platform steward.
+
+## Backend persistence metric
+
+**The single number that matters most on this page.** A surface "persists" when its definition binds to an endpoint that resolves — i.e. a clinician pressing Save writes a row. A surface that renders but does not persist is a demo, not a product.
+
+| Scope | Surfaces | Persist | Persistence rate |
+|---|---|---|---|
+| **Clinical documentation** | 1724 | 469 | **27.2%** |
+| Whole catalog | 2062 | 779 | 37.8% |
+| Non-clinical (admin/billing/ops) | 338 | 310 | 91.7% |
+
+**1250 clinical surfaces (73%) declare no binding at all.** They render a complete, clinically credible field set and cannot save a keystroke. Every hour spent adding definitions without binding widens this gap.
+
+### Persistence by specialty — AgentDB work queue
+
+Ordered by how many unbound surfaces each specialty carries. `Fields` is the total field count at risk: that is the size of the write contract the backend must accept.
+
+| Specialty | Surfaces | Persist | Unbound | % persisting | Fields unbound | Board |
+|---|---|---|---|---|---|---|
+| Cardiology | 94 | 4 | **90** | 4% | 529 | `cardiology_board_cf` |
+| Oncology | 74 | 4 | **70** | 5% | 364 | `oncology_board_cf` |
+| Gastroenterology | 75 | 6 | **69** | 8% | 477 | `gastroenterology_board_cf` |
+| Neurology | 69 | 8 | **61** | 12% | 352 | `neurology_board_cf` |
+| Endocrinology | 62 | 6 | **56** | 10% | 344 | `endocrinology_board_cf` |
+| Infectious Disease | 56 | 1 | **55** | 2% | 362 | `infectious_disease_board_cf` |
+| Hematology | 55 | 4 | **51** | 7% | 336 | `hematology_board_cf` |
+| Pediatrics | 50 | 4 | **46** | 8% | 518 | `pediatrics_board_cf` |
+| Rheumatology | 51 | 6 | **45** | 12% | 268 | `rheumatology_board_cf` |
+| Psychiatry | 41 | 0 | **41** | 0% | 313 | `psychiatry_board_cf` |
+| Pulmonology | 42 | 3 | **39** | 7% | 234 | `pulmonology_board_cf` |
+| Nephrology | 37 | 1 | **36** | 3% | 259 | `nephrology_board_cf` |
+| Dermatology | 34 | 7 | **27** | 21% | 154 | `dermatology_board_cf` |
+| Allergy and Immunology | 23 | 1 | **22** | 4% | 233 | `allergy_and_immunology_board_cf` |
+| Geriatrics | 21 | 1 | **20** | 5% | 190 | `geriatrics_board_cf` |
+| Sports Medicine | 19 | 0 | **19** | 0% | 248 | `sports_medicine_board_cf` |
+| Urology | 23 | 5 | **18** | 22% | 171 | `urology_board_cf` |
+| Critical Care | 16 | 0 | **16** | 0% | 128 | `critical_care_board_cf` |
+| Emergency Medicine | 16 | 0 | **16** | 0% | 106 | `emergency_medicine_board_cf` |
+| Internal Medicine | 16 | 0 | **16** | 0% | 88 | `internal_medicine_board_cf` |
+| Hospital Medicine | 15 | 0 | **15** | 0% | 113 | `hospital_medicine_board_cf` |
+| Ophthalmology | 15 | 2 | **13** | 13% | 103 | `ophthalmology_board_cf` |
+| Neonatology | 14 | 1 | **13** | 7% | 117 | `neonatology_board_cf` |
+| Hepatology | 13 | 0 | **13** | 0% | 81 | `hepatology_board_cf` |
+| Palliative Care | 13 | 0 | **13** | 0% | 141 | `palliative_care_board_cf` |
+| Primary Care | 13 | 0 | **13** | 0% | 260 | `primary_care_board_cf` |
+| Behavioral Health | 16 | 5 | **11** | 31% | 136 | `behavioral_health_board_cf` |
+| Hematology/Oncology | 12 | 1 | **11** | 8% | 48 | `hematology_oncology_board_cf` |
+| Orthopedics | 11 | 1 | **10** | 9% | 91 | `orthopedics_board_cf` |
+| Transplant Medicine | 10 | 0 | **10** | 0% | 130 | `transplant_medicine_board_cf` |
+| Vascular Surgery | 10 | 0 | **10** | 0% | 53 | `vascular_surgery_board_cf` |
+| Reproductive Medicine | 9 | 0 | **9** | 0% | 148 | `reproductive_medicine_board_cf` |
+| Sleep Medicine | 9 | 0 | **9** | 0% | 125 | `sleep_medicine_board_cf` |
+| Care Coordination | 9 | 1 | **8** | 11% | 113 | `care_coordination_board_cf` |
+| Colorectal Surgery | 8 | 0 | **8** | 0% | 43 | `colorectal_surgery_board_cf` |
+| Gynecology | 8 | 0 | **8** | 0% | 22 | `gynecology_board_cf` |
+| Occupational Medicine | 8 | 0 | **8** | 0% | 104 | `occupational_medicine_board_cf` |
+| Orthopedic Surgery | 8 | 0 | **8** | 0% | 77 | `orthopedic_surgery_board_cf` |
+| Urgent Care | 8 | 0 | **8** | 0% | 162 | `urgent_care_board_cf` |
+| ENT | 7 | 0 | **7** | 0% | 97 | `ent_board_cf` |
+| Obstetrics | 7 | 0 | **7** | 0% | 77 | `obstetrics_board_cf` |
+| Pediatric Subspecialties | 7 | 0 | **7** | 0% | 56 | `pediatric_subspecialties_board_cf` |
+| Plastic Surgery | 7 | 0 | **7** | 0% | 53 | `plastic_surgery_board_cf` |
+| Preventive Medicine | 7 | 0 | **7** | 0% | 169 | `preventive_medicine_board_cf` |
+| Urology Oncology | 7 | 0 | **7** | 0% | 19 | `urology_oncology_board_cf` |
+| Women's Health | 7 | 1 | **6** | 14% | 71 | `women_s_health_board_cf` |
+| Clinical Nutrition | 6 | 0 | **6** | 0% | 80 | `clinical_nutrition_board_cf` |
+| Family Medicine | 6 | 0 | **6** | 0% | 27 | `family_medicine_board_cf` |
+| Gynecologic Oncology | 6 | 0 | **6** | 0% | 27 | `gynecologic_oncology_board_cf` |
+| Interventional Cardiology | 6 | 0 | **6** | 0% | 43 | `interventional_cardiology_board_cf` |
+| Maternal-Fetal Medicine | 6 | 0 | **6** | 0% | 57 | `maternal_fetal_medicine_board_cf` |
+| Pain Management | 6 | 0 | **6** | 0% | 83 | `pain_management_board_cf` |
+| Pain Medicine | 6 | 0 | **6** | 0% | 57 | `pain_medicine_board_cf` |
+| Radiation Oncology | 6 | 0 | **6** | 0% | 39 | `radiation_oncology_board_cf` |
+| Thoracic Surgery | 6 | 0 | **6** | 0% | 34 | `thoracic_surgery_board_cf` |
+| Toxicology | 6 | 0 | **6** | 0% | 47 | `toxicology_board_cf` |
+| Clinical Genetics | 5 | 0 | **5** | 0% | 23 | `clinical_genetics_board_cf` |
+| Interventional Radiology | 5 | 0 | **5** | 0% | 67 | `interventional_radiology_board_cf` |
+| Medical Genetics | 5 | 0 | **5** | 0% | 52 | `medical_genetics_board_cf` |
+| Medical Oncology | 5 | 0 | **5** | 0% | 26 | `medical_oncology_board_cf` |
+
+_(top 60 of 151 clinical specialties, by unbound count)_
+
+### What persistence costs
+
+Per **domain entity** (not per form): a JAC-generated table + CRUD, a route module, tenant scoping, and the write-reply check the honesty rule requires — call it 4–8 hours each with tests. Binding an already authored definition to an existing endpoint is minutes and scriptable.
+
+| Approach | Units of work | Estimate | Verdict |
+|---|---|---|---|
+| One table per form | 1250 | years | never do this |
+| **Generic response store + first-class tables where a domain needs query/reporting** | ~40–60 entities + 1 store | **2–4 months** | recommended |
+| Generic store only | 1 | ~2 weeks | fastest, but nothing is reportable or registry-ready |
+
+The middle row is the recommendation. It also directly enables the community-data work below: a generic store with a `coded_values` column is where terminology-bound answers land.
+
+## What must be explicitly done to make this valuable community data
+
+The forms are currently a **UI achievement, not a data asset.** Pooling clinical data across practices requires the same question to mean the same thing everywhere, and today it does not. Measured baseline:
+
+| Property | Today | Why it blocks pooling |
+|---|---|---|
+| Coded fields | **0 of 23,622 (0.00%)** | no LOINC/SNOMED/RxNorm binding, so an answer is a string in a box, not an observation |
+| Distinct field ids | **17,219** for 23,622 instances | reuse ratio 1.37 — nearly every form invented its own names |
+| Single-use field ids | **15,072 (88%)** | the same concept (e.g. LVEF) has a different id in every form that asks it |
+| Choice fields | 6,854 select + 2,516 checkbox | ad-hoc option lists, no bound value sets — answers are not comparable |
+| Numeric fields | 3,185 | no UCUM units or ranges, so mg/dL vs mmol/L cannot be reconciled |
+| Duplicate forms | 200 clusters / 269 redundant | six Epilepsy forms = six incompatible schemas for one concept |
+
+### The explicit work, in dependency order
+
+1. **Deduplicate the corpus first.** 269 redundant forms must collapse to one per concept. Pooling from six Epilepsy schemas produces six incompatible columns, not six times the data. Prerequisite to everything below.
+2. **Build a canonical concept dictionary.** Collapse 17,219 field ids to the few thousand real clinical concepts behind them. One id per concept, reused across every form that asks it. This is the highest-leverage item on the page.
+3. **Add terminology binding to the contract.** The runtime has **no** `code`/`codeSystem`/`valueSet` attribute on a field today (only three coded field *types* exist and zero fields use them). Definitions must be able to say: this field is LOINC 8867-4, this answer set is SNOMED, this drug is RxNorm, this diagnosis is ICD-10-CM, this procedure is CPT. Runtime change — deploy-gated.
+4. **Bind value sets to every choice field** so "moderate" means the same coded concept in every form.
+5. **Attach UCUM units and valid ranges** to numeric fields; store normalized values alongside raw entry.
+6. **Stamp provenance on every response**: definition version, practice, capture timestamp, author role. Without it a pooled dataset cannot be re-analysed when a form changes underneath it.
+7. **Export as FHIR** — `Questionnaire` + `QuestionnaireResponse`, and `Observation` for coded values, with bulk NDJSON export. This is what makes the corpus portable to a registry or research partner.
+8. **Consent, de-identification and governance**: per-practice opt-in, HIPAA Safe Harbor or Expert Determination de-identification, data-use agreements, and an IRB pathway before any research use. Non-negotiable and not an engineering afterthought.
+9. **Data-quality gates**: completeness on required fields, range checks, and duplicate-response suppression — measured per practice, or the pool silently fills with junk.
+10. **Longitudinal linkage**: stable patient identity across encounters and practices, so a cohort is people over time rather than disconnected form submissions.
+
+**The honest summary:** steps 1–2 are ours to do now and are mostly mechanical. Step 3 is a small runtime change with a large payoff. Steps 4–5 are the long grind and need clinical review — an agent can propose bindings for 17,219 ids, but a clinician must sign off before the data is trustworthy. Steps 8–10 are governance and must start early, because retrofitting consent onto collected data is not possible.
+
+> A caution the data supports: the 200 duplicate clusters and the keyword-stuffed form names were both produced by fast unreviewed generation. Throughput of 10 definitions/hour is real, but volume without review is what created the cleanup now in front of us. Depth targets should be met with review, not raced.
 
 ### How to reproduce every number here
 
@@ -61,7 +233,7 @@ curl "$BASE/api/form-configurations?formType=X" # one definition, with its full 
 
 ## Field-level detail
 
-23,342 fields across 1984 forms does not render as one page, so field detail is split by domain into these companion pages (same data, same measurement pass):
+23,622 fields across 2062 forms does not render as one page, so field detail is split by domain into these companion pages (same data, same measurement pass):
 
 | Part | Domains | Fields |
 |---|---|---|
@@ -78,33 +250,34 @@ curl "$BASE/api/form-configurations?formType=X" # one definition, with its full 
 | [PracticeForceOneCFTrackingFields11](PracticeForceOneCFTrackingFields11) | Clinical | 595 |
 | [PracticeForceOneCFTrackingFields12](PracticeForceOneCFTrackingFields12) | Clinical | 594 |
 | [PracticeForceOneCFTrackingFields13](PracticeForceOneCFTrackingFields13) | Clinical | 585 |
-| [PracticeForceOneCFTrackingFields14](PracticeForceOneCFTrackingFields14) | Clinical, Admin | 592 |
-| [PracticeForceOneCFTrackingFields15](PracticeForceOneCFTrackingFields15) | Admin | 592 |
-| [PracticeForceOneCFTrackingFields16](PracticeForceOneCFTrackingFields16) | Admin, Cardiology | 590 |
-| [PracticeForceOneCFTrackingFields17](PracticeForceOneCFTrackingFields17) | Cardiology, Oncology | 600 |
-| [PracticeForceOneCFTrackingFields18](PracticeForceOneCFTrackingFields18) | Oncology, Gastroenterology | 597 |
-| [PracticeForceOneCFTrackingFields19](PracticeForceOneCFTrackingFields19) | Gastroenterology, Neurology, Billing | 589 |
-| [PracticeForceOneCFTrackingFields20](PracticeForceOneCFTrackingFields20) | Billing | 593 |
-| [PracticeForceOneCFTrackingFields21](PracticeForceOneCFTrackingFields21) | Billing, Endocrinology | 595 |
-| [PracticeForceOneCFTrackingFields22](PracticeForceOneCFTrackingFields22) | Endocrinology, Infectious Disease, Hematology | 592 |
-| [PracticeForceOneCFTrackingFields23](PracticeForceOneCFTrackingFields23) | Hematology, Rheumatology, Pediatrics | 599 |
-| [PracticeForceOneCFTrackingFields24](PracticeForceOneCFTrackingFields24) | Pediatrics, Psychiatry | 590 |
-| [PracticeForceOneCFTrackingFields25](PracticeForceOneCFTrackingFields25) | Psychiatry, Pulmonology, Nephrology | 588 |
-| [PracticeForceOneCFTrackingFields26](PracticeForceOneCFTrackingFields26) | Nephrology, RCM, Dermatology | 600 |
-| [PracticeForceOneCFTrackingFields27](PracticeForceOneCFTrackingFields27) | Dermatology, Geriatrics, Urology, Specialty | 591 |
-| [PracticeForceOneCFTrackingFields28](PracticeForceOneCFTrackingFields28) | Specialty, Sports Medicine, Reference | 577 |
-| [PracticeForceOneCFTrackingFields29](PracticeForceOneCFTrackingFields29) | Behavioral Health, Critical Care, Emergency Medicine, Internal Medicine, Front Office | 584 |
-| [PracticeForceOneCFTrackingFields30](PracticeForceOneCFTrackingFields30) | Front Office, Hospital Medicine, Ophthalmology, Hepatology, Neonatology | 599 |
-| [PracticeForceOneCFTrackingFields31](PracticeForceOneCFTrackingFields31) | Neonatology, Palliative Care, Primary Care, Scheduling | 592 |
-| [PracticeForceOneCFTrackingFields32](PracticeForceOneCFTrackingFields32) | Scheduling, Orthopedics, Transplant Medicine, Vascular Surgery, Care Coordination, Reproductive Medicine | 593 |
-| [PracticeForceOneCFTrackingFields33](PracticeForceOneCFTrackingFields33) | Sleep Medicine, Allergy and Immunology, Colorectal Surgery, Gynecology, Occupational Medicine, Orthopedic Surgery, Urgent Care | 586 |
-| [PracticeForceOneCFTrackingFields34](PracticeForceOneCFTrackingFields34) | Urgent Care, ENT, Obstetrics, Operations, Pediatric Subspecialties, Plastic Surgery, Preventive Medicine, Women's Health | 591 |
-| [PracticeForceOneCFTrackingFields35](PracticeForceOneCFTrackingFields35) | Women's Health, Allergy / Immunology, Clinical Nutrition, Documents, Family Medicine, Gynecologic Oncology, Interventional Cardiology, Maternal-Fetal Medicine, Pain Management, Pain Medicine, Pediatric | 585 |
-| [PracticeForceOneCFTrackingFields36](PracticeForceOneCFTrackingFields36) | Pediatric, Quality, Radiation Oncology, Thoracic Surgery, Toxicology, Clinical Genetics, Hematology/Oncology, Interventional Radiology, Medical Genetics, Medical Oncology, Preventive, Radiology | 599 |
-| [PracticeForceOneCFTrackingFields37](PracticeForceOneCFTrackingFields37) | Radiology, Surgery, Urology Oncology, Vascular, Wound Care, Addiction Medicine, Aesthetics, Communication, Hematology / Oncology, Hospitalist, OB/GYN, Perioperative, Pulmonary, Rehabilitation Medicine, Telehealth | 595 |
-| [PracticeForceOneCFTrackingFields38](PracticeForceOneCFTrackingFields38) | Telehealth, Workflow, Allergy, Allergy/Immunology, Care Management, ENT / Otolaryngology, GI Oncology, Gynecology Oncology, Hematology Oncology, Neurosurgery, Orders, Orthopedic Oncology, Pediatric Neurology, Platform, Therapy, Administration, Anesthesia, Cardiology / Internal Medicine, GYN Oncology | 593 |
-| [PracticeForceOneCFTrackingFields39](PracticeForceOneCFTrackingFields39) | GYN Oncology, Genetics, Hospice / Palliative Care, Immunology, Kanban, OB/GYN / Endocrinology, Occupational Health, Patient, Pediatric Hematology, Pediatric Oncology, Pediatrics / Developmental, Pharmacy, Providers, Rehabilitation, Remote Patient Monitoring, Reports, Reproductive Endocrinology, Research, Settings, Spine Surgery, Surgery/Emergency, User Settings, AI, Administrative, Allergy-Immunology, Analytics, Bariatric Surgery, Cardiology/EP, Clinical Pharmacology, Clinical Pharmacology / Toxicology, Communications, Dashboard, Dermatology / Allergy, Dermatology / Oncology, Dermatology/Oncology, Diagnostics, ENT / Allergy, ENT / Audiology, ENT / Head and Neck, Endocrinology / Oncology | 595 |
-| [PracticeForceOneCFTrackingFields40](PracticeForceOneCFTrackingFields40) | Gastroenterology / Allergy, Gastroenterology / GI Oncology, General, General Surgery, Home, Integrative Medicine, Neonatology / Developmental Pediatrics, Nuclear Medicine, OB-GYN, OB-GYN / Endocrinology, OB/GYN / Internal Medicine, OB/GYN / Oncology, OB/GYN / Reproductive Medicine, OB/Psychiatry, Obstetric, Otolaryngology, Outreach, PM&R, Patient Engagement, Pediatric Emergency, Pediatric Pulmonology, Pediatric Surgery, Pediatrics / Endocrinology, Pediatrics / Gastroenterology, Pediatrics / Neonatology, Perioperative Medicine, Physical Medicine, Physical Medicine and Rehab, Physical Medicine and Rehabilitation, Podiatry, Population Health, Preventive Care, Pulmonology / Thoracic Oncology, RCM / Authorization, Rheumatology / Internal Medicine, Security, Urology / Endocrinology, Urology / Gynecology, Urology / Men's Health, Urology / Oncology, Urology/Oncology, Utilization Management, Wound Care / Surgery, Wound Management | 428 |
+| [PracticeForceOneCFTrackingFields14](PracticeForceOneCFTrackingFields14) | Clinical, Admin | 596 |
+| [PracticeForceOneCFTrackingFields15](PracticeForceOneCFTrackingFields15) | Admin | 595 |
+| [PracticeForceOneCFTrackingFields16](PracticeForceOneCFTrackingFields16) | Admin, Cardiology | 597 |
+| [PracticeForceOneCFTrackingFields17](PracticeForceOneCFTrackingFields17) | Cardiology, Specialty Boards | 597 |
+| [PracticeForceOneCFTrackingFields18](PracticeForceOneCFTrackingFields18) | Specialty Boards, Gastroenterology | 597 |
+| [PracticeForceOneCFTrackingFields19](PracticeForceOneCFTrackingFields19) | Oncology, Neurology | 587 |
+| [PracticeForceOneCFTrackingFields20](PracticeForceOneCFTrackingFields20) | Neurology, Billing | 585 |
+| [PracticeForceOneCFTrackingFields21](PracticeForceOneCFTrackingFields21) | Billing | 579 |
+| [PracticeForceOneCFTrackingFields22](PracticeForceOneCFTrackingFields22) | Billing, Endocrinology, Infectious Disease | 600 |
+| [PracticeForceOneCFTrackingFields23](PracticeForceOneCFTrackingFields23) | Infectious Disease, Hematology | 594 |
+| [PracticeForceOneCFTrackingFields24](PracticeForceOneCFTrackingFields24) | Hematology, Rheumatology, Pediatrics | 589 |
+| [PracticeForceOneCFTrackingFields25](PracticeForceOneCFTrackingFields25) | Pediatrics, Pulmonology, Psychiatry | 595 |
+| [PracticeForceOneCFTrackingFields26](PracticeForceOneCFTrackingFields26) | Psychiatry, Nephrology, Dermatology | 596 |
+| [PracticeForceOneCFTrackingFields27](PracticeForceOneCFTrackingFields27) | Dermatology, RCM | 595 |
+| [PracticeForceOneCFTrackingFields28](PracticeForceOneCFTrackingFields28) | RCM, Allergy and Immunology, Urology, Geriatrics | 600 |
+| [PracticeForceOneCFTrackingFields29](PracticeForceOneCFTrackingFields29) | Geriatrics, Specialty, Sports Medicine | 593 |
+| [PracticeForceOneCFTrackingFields30](PracticeForceOneCFTrackingFields30) | Reference, Behavioral Health, Critical Care, Emergency Medicine, Internal Medicine | 597 |
+| [PracticeForceOneCFTrackingFields31](PracticeForceOneCFTrackingFields31) | Internal Medicine, Front Office, Hospital Medicine, Ophthalmology, Neonatology | 597 |
+| [PracticeForceOneCFTrackingFields32](PracticeForceOneCFTrackingFields32) | Neonatology, Hepatology, Palliative Care, Primary Care, Hematology/Oncology | 582 |
+| [PracticeForceOneCFTrackingFields33](PracticeForceOneCFTrackingFields33) | Scheduling, Orthopedics, Transplant Medicine, Vascular Surgery, Care Coordination | 580 |
+| [PracticeForceOneCFTrackingFields34](PracticeForceOneCFTrackingFields34) | Care Coordination, Reproductive Medicine, Sleep Medicine, Colorectal Surgery, Gynecology, Occupational Medicine, Orthopedic Surgery, Urgent Care | 584 |
+| [PracticeForceOneCFTrackingFields35](PracticeForceOneCFTrackingFields35) | Urgent Care, ENT, Obstetrics, Operations, Pediatric Subspecialties, Plastic Surgery, Preventive Medicine | 593 |
+| [PracticeForceOneCFTrackingFields36](PracticeForceOneCFTrackingFields36) | Preventive Medicine, Urology Oncology, Women's Health, Clinical Nutrition, Documents, Family Medicine, Gynecologic Oncology, Interventional Cardiology, Maternal-Fetal Medicine, Pain Management, Pain Medicine | 598 |
+| [PracticeForceOneCFTrackingFields37](PracticeForceOneCFTrackingFields37) | Pain Medicine, Pediatric, Quality, Radiation Oncology, Thoracic Surgery, Toxicology, Clinical Genetics, Interventional Radiology, Medical Genetics, Medical Oncology, OB/GYN, Preventive | 585 |
+| [PracticeForceOneCFTrackingFields38](PracticeForceOneCFTrackingFields38) | Preventive, Radiology, Surgery, Vascular, Wound Care, Addiction Medicine, Communication, Hospitalist, Perioperative, Pulmonary, Rehabilitation Medicine, Telehealth | 591 |
+| [PracticeForceOneCFTrackingFields39](PracticeForceOneCFTrackingFields39) | Aesthetics, Care Management, ENT / Otolaryngology, GI Oncology, Gynecology Oncology, Neurosurgery, OB/GYN / Endocrinology, Orders, Orthopedic Oncology, Pediatric Neurology, Platform, Therapy, Workflow, Administration, Anesthesia, Cardiology / Internal Medicine, GYN Oncology, Genetics, Hospice / Palliative Care, Kanban, Occupational Health | 589 |
+| [PracticeForceOneCFTrackingFields40](PracticeForceOneCFTrackingFields40) | Occupational Health, Patient, Pediatric Hematology, Pediatric Oncology, Pediatrics / Developmental, Pharmacy, Providers, Rehabilitation, Remote Patient Monitoring, Reports, Reproductive Endocrinology, Research, Settings, Spine Surgery, Surgery/Emergency, User Settings, AI, Administrative, Analytics, Bariatric Surgery, Clinical Pharmacology, Clinical Pharmacology / Toxicology, Communications, Dashboard, Diagnostics, ENT / Allergy, ENT / Audiology, ENT / Head and Neck, General, General Surgery, Home, Integrative Medicine, Nuclear Medicine, OB/GYN / Internal Medicine, OB/GYN / Oncology, OB/GYN / Reproductive Medicine, OB/Psychiatry, Obstetric, Otolaryngology, Outreach, PM&R, Patient Engagement, Pediatric Emergency, Pediatric Pulmonology, Pediatric Surgery, Perioperative Medicine | 600 |
+| [PracticeForceOneCFTrackingFields41](PracticeForceOneCFTrackingFields41) | Physical Medicine, Physical Medicine and Rehab, Physical Medicine and Rehabilitation, Podiatry, Population Health, Preventive Care, Security, Utilization Management, Wound Care / Surgery, Wound Management | 114 |
 
 ## Screen-level inventory
 
@@ -112,7 +285,7 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 
 > **Precision note on `DB tables`:** attribution is **module-level, not endpoint-level** — it lists the generated-CRUD tables referenced anywhere in the route module that owns the bound path. A form binding `/api/patients` therefore shows every table `PatientRoutes.script` touches, not just `PATIENTS`. Treat the column as "which tables the backend module behind this screen reaches", and read the ✅/⬜ DB mark as the authoritative build signal.
 
-### Clinical (281 forms — UI 279/281 live · DB 239 built, 37 partial, 3 missing, 2 unbound)
+### Clinical (282 forms — UI 280/282 live · DB 240 built, 37 partial, 3 missing, 2 unbound)
 
 | Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -155,11 +328,11 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 | Check-In Code | `portal_check_in_code_cf` | 1 | 2 | 4 | ✅ | ✅ | `APPOINTMENTS`, `APPOINTMENT_WAITLIST`, `AUDIT_LOG`, `CALENDAR_RESOURCE_BLOCKS`, `ENCOUNTERS`, `PATIENTS`, `PORTAL_CHECK_IN_QUESTIONNAIRES`, `PORTAL_KIOSK_CHECK_IN_CODES`, `PORTAL_PATIENT_RELATIONSHIPS`, `PORTAL_USERS`, `PRACTICES`, `PROVIDER_AVAILABILITY_TEMPLATES` |  | DB-only |  |
 | Check-In Status | `portal_check_in_status_cf` | 1 | 1 | 4 | ✅ | ✅ | `PORTAL_CHECK_IN_QUESTIONNAIRES`, `PRACTICES` |  | DB-only |  |
 | Chiropractic | `chiropractic_cf` | 2 | 10 | 74 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES` |  | ✅ |  |
-| Chronic Disease Mgmt | `chronic_disease_cf` | 1 | 3 | 20 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES` |  | DB-only |  |
 | Chronic Disease Mgmt | `chronic_disease_mgmt_cf` | 1 | 5 | 26 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES` |  | DB-only |  |
+| Chronic Disease Mgmt | `chronic_disease_cf` | 1 | 3 | 20 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES` |  | DB-only |  |
 | Chronic Pain Assessment | `chronic_pain_assessment_cf` | 1 | 4 | 24 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
-| Clinical Notes | `clinical_notes_ext_cf` | 3 | 4 | 11 | ✅ | ✅ | `PRACTICES`, `PROVIDERS` |  | DB-only |  |
 | Clinical Notes | `clinical_notes_cf` | 1 | 3 | 16 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
+| Clinical Notes | `clinical_notes_ext_cf` | 3 | 4 | 11 | ✅ | ✅ | `PRACTICES`, `PROVIDERS` |  | DB-only |  |
 | Clinical Tasks | `clinical_tasks_cf` | 1 | 1 | 9 | ✅ | ✅ | `CLINICAL_TASKS`, `PRACTICES`, `PROVIDERS` |  | ✅ |  |
 | Clinical Tasks | `CLINICAL_TASKS` | 1 | 1 | 11 | ✅ | ✅ | `CLINICAL_TASKS`, `PRACTICES` |  | DB-only |  |
 | Clinical Visit Notes | `clinical_visit_notes_cf` | 1 | 2 | 9 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES` |  | ✅ |  |
@@ -187,8 +360,8 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 | ED Visit Note | `emergency_department_cf` | 1 | 3 | 13 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
 | Encounter Checkout | `encounter_checkout_cf` | 1 | 4 | 14 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES` |  | DB-only |  |
 | Encounter Cohort | `ENCOUNTER_COHORT` | 1 | 1 | 6 | ✅ | ✅ | `ENCOUNTERS`, `PATIENTS`, `PATIENT_PROBLEMS`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
-| Encounters | `ENCOUNTERS` | 1 | 1 | 9 | ✅ | ✅ | `APPOINTMENTS`, `AUDIT_LOG`, `CHARGE_REVIEW_QUEUE`, `ENCOUNTERS`, `ENCOUNTER_DIAGNOSES`, `ENCOUNTER_NOTES`, `ENCOUNTER_NOTE_AMENDMENTS`, `ENCOUNTER_NOTE_VERSIONS`, `ENCOUNTER_VITALS` |  | DB-only |  |
 | Encounters | `encounters_register_cf` | 0 | 0 | 0 | ⚠️ STUB | ✅ | `APPOINTMENTS`, `AUDIT_LOG`, `CHARGE_REVIEW_QUEUE`, `ENCOUNTERS`, `ENCOUNTER_DIAGNOSES`, `ENCOUNTER_NOTES`, `ENCOUNTER_NOTE_AMENDMENTS`, `ENCOUNTER_NOTE_VERSIONS`, `ENCOUNTER_VITALS` |  | DB-only |  |
+| Encounters | `ENCOUNTERS` | 1 | 1 | 9 | ✅ | ✅ | `APPOINTMENTS`, `AUDIT_LOG`, `CHARGE_REVIEW_QUEUE`, `ENCOUNTERS`, `ENCOUNTER_DIAGNOSES`, `ENCOUNTER_NOTES`, `ENCOUNTER_NOTE_AMENDMENTS`, `ENCOUNTER_NOTE_VERSIONS`, `ENCOUNTER_VITALS` |  | DB-only |  |
 | Endocrinology | `endocrinology_cf` | 2 | 7 | 40 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES` |  | ✅ |  |
 | Epilepsy Clinic | `epilepsy_clinic_cf` | 2 | 7 | 63 | ✅ | 🟡 | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES` |  | ✅ | 404: `/api/epilepsy-clinic/evals/{id}/sign` |
 | Extended Demographics | `patient_demographics_ext_cf` | 3 | 8 | 30 | ✅ | ✅ | `PRACTICES` |  | DB-only |  |
@@ -265,11 +438,11 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 | New Patient/Consult Note | `new_patient_consult_cf` | 1 | 4 | 15 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES` |  | DB-only |  |
 | Note Addendum | `clinical_addendum_cf` | 1 | 2 | 10 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | ✅ |  |
 | Note Macros | `note_macros_cf` | 1 | 1 | 6 | ✅ | ✅ |  |  | DB-only |  |
-| Note Macros | `NOTE_MACROS` | 1 | 1 | 7 | ✅ | ✅ |  |  | DB-only |  |
 | Note Macros | `note_macros` | 3 | 3 | 13 | ✅ | ✅ |  |  | DB-only |  |
+| Note Macros | `NOTE_MACROS` | 1 | 1 | 7 | ✅ | ✅ |  |  | DB-only |  |
 | Note Templates | `NOTE_TEMPLATES` | 1 | 1 | 10 | ✅ | ✅ |  |  | DB-only |  |
-| Note Templates | `note_templates` | 2 | 2 | 9 | ✅ | ✅ |  |  | DB-only |  |
 | Note Templates | `note_templates_cf` | 1 | 1 | 9 | ✅ | ✅ |  |  | DB-only |  |
+| Note Templates | `note_templates` | 2 | 2 | 9 | ✅ | ✅ |  |  | DB-only |  |
 | Nurse Triage | `nurse_triage_cf` | 1 | 3 | 17 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
 | Nursing Assessment | `nursing_assessment_cf` | 1 | 3 | 19 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
 | Nutrition Assessments | `clinical_nutrition_cf` | 1 | 5 | 31 | ✅ | 🟡 | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES` |  | ✅ | 404: `/api/clinical-nutrition/assessments/{id}/sign` |
@@ -306,8 +479,8 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 | Pain Mgmt Procedure | `pain_management_procedure_cf` | 1 | 2 | 12 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
 | Patient Activity Timeline | `patient_activities_cf` | 1 | 1 | 4 | ✅ | ✅ | `PRACTICES` |  | DB-only |  |
 | Patient Alerts | `patient_alerts_cf` | 1 | 1 | 4 | ✅ | ✅ | `PRACTICES` |  | DB-only |  |
-| Patient Education | `patient_education_cf` | 1 | 3 | 14 | ✅ | ✅ | `AUDIT_LOG`, `CLAIMS`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES` |  | ✅ |  |
 | Patient Education | `patient_education_review_cf` | 1 | 3 | 13 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
+| Patient Education | `patient_education_cf` | 1 | 3 | 14 | ✅ | ✅ | `AUDIT_LOG`, `CLAIMS`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES` |  | ✅ |  |
 | Patient Goals | `patient_goals_cf` | 1 | 3 | 14 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES` |  | ✅ |  |
 | Patient Insurances | `patient_insurances_cf` | 1 | 3 | 21 | ✅ | ✅ | `AUDIT_LOG`, `PATIENTS`, `PATIENT_INSURANCES`, `PAYERS_MASTER` |  | DB-only |  |
 | Patient Safety Screen | `patient_safety_screening_cf` | 1 | 5 | 14 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
@@ -343,8 +516,8 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 | Radiology Results | `radiology_results_cf` | 1 | 3 | 18 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | ✅ |  |
 | Recall Registry | `recall_registry_cf` | 1 | 1 | 6 | ✅ | ✅ |  |  | ✅ |  |
 | Referral Details | `referral_detail_extensions_cf` | 1 | 3 | 11 | ✅ | ✅ |  |  | DB-only |  |
-| Referral Details | `referral_detail_cf` | 1 | 3 | 10 | ✅ | ✅ |  |  | DB-only |  |
 | Referral Details | `referral_details_cf` | 2 | 2 | 12 | ✅ | ✅ | `PRACTICES`, `PROVIDERS` |  | DB-only |  |
+| Referral Details | `referral_detail_cf` | 1 | 3 | 10 | ✅ | ✅ |  |  | DB-only |  |
 | Referral Directory | `REFERRAL_DIRECTORY` | 1 | 1 | 10 | ✅ | ✅ | `PRACTICES`, `PROVIDERS`, `REFERRING_PROVIDERS` |  | DB-only |  |
 | Referral Orders | `referral_orders_cf` | 1 | 3 | 14 | ✅ | ✅ | `AUDIT_LOG`, `CLAIMS`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES` |  | DB-only |  |
 | Referral Tracking | `referral_tracking_cf` | 1 | 3 | 14 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | ✅ |  |
@@ -370,8 +543,8 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 | Smoking Cessation | `smoking_cessation_cf` | 1 | 3 | 16 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | ✅ |  |
 | Social History / SDOH | `social_history_cf` | 1 | 9 | 36 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES` |  | DB-only |  |
 | Social Work | `social_work_cf` | 2 | 8 | 56 | ✅ | 🟡 | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES` |  | ✅ | 404: `/api/social-work/evaluations/{id}/sign` |
-| Specialist Consult Note | `specialist_consult_note_cf` | 1 | 4 | 16 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES` |  | ✅ |  |
 | Specialist Consult Note | `specialist_consult_cf` | 1 | 3 | 13 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
+| Specialist Consult Note | `specialist_consult_note_cf` | 1 | 4 | 16 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES` |  | ✅ |  |
 | Spirometry / PFT | `spirometry_cf` | 1 | 4 | 20 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES` |  | DB-only |  |
 | Sports Medicine | `sports_medicine_cf` | 1 | 4 | 18 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
 | Sports Physical | `sports_physical_cf` | 1 | 4 | 31 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES` |  | DB-only |  |
@@ -397,6 +570,7 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 | Weight Management | `weight_management_cf` | 1 | 4 | 25 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
 | Women's Health | `womens_health_cf` | 1 | 3 | 25 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES` |  | DB-only |  |
 | Women's Health Annual | `womens_health_annual_cf` | 1 | 4 | 19 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
+| Workflow Board | `workflow_board_cf` | 1 | 2 | 14 | ✅ | ✅ | `APPOINTMENTS`, `CHARGE_REVIEW_QUEUE`, `CLAIMS`, `CLINICAL_TASKS`, `DENIALS`, `ENCOUNTERS`, `PORTAL_PATIENT_ESTABLISHMENT_REQUESTS`, `PORTAL_USERS`, `PRACTICES` |  | DB-only |  |
 
 ### Admin (118 forms — UI 113/118 live · DB 98 built, 2 partial, 10 missing, 8 unbound)
 
@@ -412,8 +586,8 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 | Appt Reminder Config | `appointment_reminder_cf` | 1 | 3 | 16 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Appt Types | `appointment_type_config_cf` | 1 | 3 | 16 | ✅ | ✅ | `CLAIMS`, `PRACTICES` |  | DB-only |  |
 | Audit Console | `audit_console_cf` | 0 | 0 | 0 | ⚠️ STUB | ✅ | `AUDIT_LOG` |  | ✅ |  |
-| Audit Log | `audit_cf` | 1 | 1 | 14 | ✅ | ✅ | `AUDIT_LOG` | 🔁 `audit.html` | DB-only |  |
 | Audit Log | `audit_log_cf` | 0 | 0 | 0 | ⚠️ STUB | ✅ |  |  | DB-only |  |
+| Audit Log | `audit_cf` | 1 | 1 | 14 | ✅ | ✅ | `AUDIT_LOG` | 🔁 `audit.html` | DB-only |  |
 | Autopilot Executions | `autopilot_executions_cf` | 1 | 1 | 7 | ✅ | ✅ | `AUTOPILOT_EXECUTIONS`, `PRACTICES` |  | DB-only |  |
 | Autosend Queue | `autosend_queue_cf` | 1 | 3 | 13 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES` |  | ✅ |  |
 | Autosend Rules | `autosend_rules` | 2 | 2 | 18 | ✅ | ✅ | `PRACTICES` |  | DB-only |  |
@@ -459,8 +633,8 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 | Organization | `organizations` | 1 | 1 | 7 | ✅ | ✅ | `ORGANIZATIONS` | 🔁 `organizations.html` | DB-only |  |
 | Organization | `organizations_cf` | 1 | 4 | 14 | ✅ | ✅ | `ORGANIZATIONS` | 🔁 `organizations.html` | DB-only |  |
 | Organization | `ORGANIZATIONS` | 1 | 1 | 16 | ✅ | ✅ | `ORGANIZATIONS` |  | DB-only |  |
-| Patient Access Groups | `PATIENT_ACCESS_GROUPS` | 1 | 1 | 7 | ✅ | ✅ | `AUDIT_LOG` |  | DB-only |  |
 | Patient Access Groups | `patient_access_groups_cf` | 1 | 1 | 6 | ✅ | ✅ | `AUDIT_LOG` |  | ✅ |  |
+| Patient Access Groups | `PATIENT_ACCESS_GROUPS` | 1 | 1 | 7 | ✅ | ✅ | `AUDIT_LOG` |  | DB-only |  |
 | Patient Complaint | `patient_complaint_cf` | 1 | 3 | 16 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
 | Patient Letters | `patient_letters_cf` | 1 | 1 | 5 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES` |  | DB-only |  |
 | Patient Survey | `patient_satisfaction_cf` | 1 | 4 | 16 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
@@ -478,26 +652,26 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 | Practice Payers | `practice_payers_cf` | 1 | 1 | 9 | ✅ | ✅ | `PAYERS_MASTER`, `PRACTICES`, `PRACTICE_PAYERS` |  | ✅ |  |
 | Practice Reports | `practice_reports_cf` | 1 | 2 | 10 | ✅ | ✅ | `PRACTICES`, `PROVIDERS` |  | DB-only |  |
 | Practice Settings | `practice_admin_cf` | 0 | 0 | 0 | ⚠️ STUB | ✅ | `PRACTICES` |  | DB-only |  |
-| Practices | `PRACTICES` | 1 | 3 | 21 | ✅ | ✅ | `PRACTICES` |  | DB-only |  |
-| Practices | `practices_cf` | 1 | 2 | 17 | ✅ | ✅ | `PRACTICES` | 🔁 `practices.html` | DB-only |  |
 | Practices | `practices` | 1 | 1 | 7 | ✅ | ✅ | `PRACTICES` | 🔁 `practices.html` | DB-only |  |
+| Practices | `practices_cf` | 1 | 2 | 17 | ✅ | ✅ | `PRACTICES` | 🔁 `practices.html` | DB-only |  |
+| Practices | `PRACTICES` | 1 | 3 | 21 | ✅ | ✅ | `PRACTICES` |  | DB-only |  |
 | Provider Billing Overrides | `payer_provider_billing` | 2 | 3 | 19 | ✅ | ✅ | `APPOINTMENTS`, `PROVIDERS` |  | DB-only |  |
 | Provider Groups | `provider_management_cf` | 2 | 3 | 17 | ✅ | ✅ | `PRACTICES`, `PROVIDERS` |  | DB-only |  |
 | Provider Panels | `provider_panels` | 1 | 1 | 7 | ✅ | ✅ | `PRACTICES`, `PROVIDER_PANELS` |  | DB-only |  |
 | Provider Schedule | `provider_schedule_cf` | 1 | 4 | 31 | ✅ | ✅ | `PRACTICES`, `PROVIDERS` |  | DB-only |  |
 | Provider Teams | `provider_teams` | 1 | 1 | 6 | ✅ | ✅ | `PRACTICES`, `PROVIDER_TEAMS` | 🔁 `provider-teams.html` | DB-only |  |
 | Providers | `providers_cf` | 1 | 1 | 7 | ✅ | ✅ | `PRACTICES`, `PROVIDERS` | 🔁 `providers.html` | ✅ |  |
-| Providers | `providers` | 1 | 1 | 9 | ✅ | ✅ | `PRACTICES`, `PROVIDERS` | 🔁 `providers.html` | DB-only |  |
 | Providers | `PROVIDERS` | 1 | 1 | 12 | ✅ | ✅ | `PRACTICES`, `PROVIDERS` |  | DB-only |  |
 | Providers | `provider_cf` | 1 | 2 | 13 | ✅ | ✅ | `PRACTICES`, `PROVIDERS` |  | DB-only |  |
+| Providers | `providers` | 1 | 1 | 9 | ✅ | ✅ | `PRACTICES`, `PROVIDERS` | 🔁 `providers.html` | DB-only |  |
 | Providers | `providers_admin_cf` | 0 | 0 | 0 | ⚠️ STUB | ✅ | `PRACTICES`, `PROVIDERS` |  | DB-only |  |
 | Proxy Access | `proxy_access_cf` | 1 | 1 | 8 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES` |  | DB-only |  |
 | QI Initiative | `quality_improvement_cf` | 1 | 3 | 15 | ✅ | ✅ | `PRACTICES`, `PROVIDERS` |  | DB-only |  |
 | Quality Measures | `quality_measure_cf` | 1 | 4 | 17 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES` |  | DB-only |  |
 | Records Release | `records_release_cf` | 1 | 3 | 18 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES` |  | DB-only |  |
 | Referral Directory | `referral_directory_cf` | 1 | 2 | 18 | ✅ | ⬜ |  |  | ✅ | no binding — cannot persist |
-| Referring Providers | `referring_providers` | 1 | 1 | 8 | ✅ | ✅ | `PRACTICES`, `REFERRING_PROVIDERS` |  | DB-only |  |
 | Referring Providers | `REFERRING_PROVIDERS` | 1 | 1 | 14 | ✅ | ✅ | `PRACTICES`, `REFERRING_PROVIDERS` |  | DB-only |  |
+| Referring Providers | `referring_providers` | 1 | 1 | 8 | ✅ | ✅ | `PRACTICES`, `REFERRING_PROVIDERS` |  | DB-only |  |
 | Referring Providers | `referring_providers_cf` | 1 | 2 | 15 | ✅ | ✅ | `PRACTICES`, `REFERRING_PROVIDERS` |  | ✅ |  |
 | Required Fields | `required_fields_cf` | 1 | 2 | 7 | ✅ | ❌ | `APPOINTMENTS`, `AUTHORIZATIONS`, `CLAIMS`, `DENIALS`, `ELIGIBILITY_CHECKS`, `ENCOUNTERS`, `PAYERS_MASTER`, `PAYMENTS`, `PROVIDERS` |  | DB-only | 404: `/api/reports/{id}` |
 | Rules | `rules_cf` | 2 | 2 | 16 | ✅ | ✅ | `PAYERS_MASTER`, `PAYER_RULES`, `PRACTICES` | 🔁 `rules.html` | ✅ |  |
@@ -513,15 +687,15 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 | Testing Date | `SETTINGS_TESTING_DATE` | 1 | 1 | 3 | ✅ | ✅ |  |  | DB-only |  |
 | Theme Settings | `SETTINGS_THEME` | 1 | 1 | 8 | ✅ | ✅ |  |  | DB-only |  |
 | User Settings | `user_preferences_cf` | 1 | 2 | 12 | ✅ | ✅ |  |  | DB-only |  |
-| Users | `users_cf` | 3 | 3 | 17 | ✅ | ✅ | `AUDIT_LOG`, `ORGANIZATIONS`, `USERS` | 🔁 `users.html` | DB-only |  |
-| Users | `users` | 1 | 1 | 7 | ✅ | ✅ | `AUDIT_LOG`, `ORGANIZATIONS`, `USERS` | 🔁 `users.html` | DB-only |  |
 | Users | `USERS` | 1 | 2 | 12 | ✅ | ✅ | `AUDIT_LOG`, `ORGANIZATIONS`, `USERS` |  | DB-only |  |
+| Users | `users` | 1 | 1 | 7 | ✅ | ✅ | `AUDIT_LOG`, `ORGANIZATIONS`, `USERS` | 🔁 `users.html` | DB-only |  |
+| Users | `users_cf` | 3 | 3 | 17 | ✅ | ✅ | `AUDIT_LOG`, `ORGANIZATIONS`, `USERS` | 🔁 `users.html` | DB-only |  |
 | Users & Staff | `users_admin_cf` | 0 | 0 | 0 | ⚠️ STUB | ✅ | `AUDIT_LOG`, `ORGANIZATIONS`, `USERS` |  | ✅ |  |
 | Visit Types | `visit_types_cf` | 1 | 2 | 10 | ✅ | ✅ | `APPOINTMENT_TYPES`, `PRACTICES` |  | ✅ |  |
 | Vitals Config | `vitals_config_cf` | 1 | 4 | 23 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Workflows | `workflow_browser_cf` | 1 | 1 | 4 | ✅ | ✅ |  |  | DB-only |  |
 
-### Cardiology (93 forms — UI 93/93 live · DB 4 built, 0 partial, 0 missing, 89 unbound)
+### Cardiology (94 forms — UI 94/94 live · DB 4 built, 0 partial, 0 missing, 90 unbound)
 
 | Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -542,6 +716,7 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 | Arrhythmogenic Cardiomyopathy (ARVC) | `cardiology_arrhythmogenic_cardiomyopathy_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Atrial Fibrillation | `cardiology_atrial_fibrillation_cf` | 1 | 3 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Atrial Flutter | `cardiology_atrial_flutter_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Atrial Flutter (CTI Ablation) | `cardiology_electrophysiology_atrial_flutter_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | CAD / ACS | `cardiology_cad_acs_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | CAD / PCI / DAPT | `cardiology_coronary_artery_disease_pci_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | CAD Prevention Lipids | `cardiology_cad_prevention_lipids_cf` | 1 | 2 | 3 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
@@ -549,8 +724,8 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 | CAD/ACS | `cardiology_cad_acs_management_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | CHF Management | `chf_management_cf` | 1 | 3 | 14 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
 | CV Risk Factor Management | `cardiology_lipid_hypertension_combined_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Cardiac Amyloidosis | `cardiology_amyloidosis_cf` | 1 | 2 | 10 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Cardiac Amyloidosis | `cardiology_cardiac_amyloidosis_cf` | 1 | 3 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Cardiac Amyloidosis | `cardiology_amyloidosis_cf` | 1 | 2 | 10 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Cardiac Arrhythmia | `cardiac_arrhythmia_cf` | 1 | 3 | 12 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
 | Cardiac CT and CCTA | `cardiology_cardiac_ct_ccta_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Cardiac Channelopathies | `cardiology_brugada_channelopathies_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
@@ -571,13 +746,13 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 | HCM Management | `cardiology_hcm_management_cf` | 1 | 2 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | HCM Management | `cardiology_hcm_management2_cf` | 1 | 2 | 6 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | HF Clinic | `heart_failure_clinic_cf` | 1 | 3 | 16 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| HFpEF | `cardiology_heart_failure_preserved_ef_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | HFpEF | `cardiology_hfpef_management_cf` | 1 | 2 | 3 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | HFpEF | `cardiology_hfpef_cf` | 1 | 3 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| HFpEF | `cardiology_heart_failure_preserved_ef_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | HFpEF (Advanced) | `cardiology_hfpef_depth_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | HFpEF (SGLT2 / EMPEROR) | `cardiology_heart_failure_hfpef_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| HFrEF | `cardiology_heart_failure_hfref_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | HFrEF | `cardiology_hfref_management_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| HFrEF | `cardiology_heart_failure_hfref_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | HFrEF GDMT | `cardiology_hfref_gdmt_cf` | 1 | 2 | 3 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Heart Block Pacemaker | `cardiology_heart_block_pacemaker_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Hypertension | `cardiology_hypertension_management_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
@@ -619,6 +794,170 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 | Valvular Heart Disease | `cardiology_valvular_heart_disease_cf` | 1 | 3 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Ventricular Arrhythmias | `cardiology_ventricular_arrhythmias_cf` | 1 | 3 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 
+### Specialty Boards (79 forms — UI 79/79 live · DB 79 built, 0 partial, 0 missing, 0 unbound)
+
+| Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Admin Board | `admin_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Allergy and Immunology Board | `allergy_and_immunology_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Behavioral Health Board | `behavioral_health_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Billing Board | `billing_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Cardiology Board | `cardiology_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Care Coordination Board | `care_coordination_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Clinical Board | `clinical_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Clinical Genetics Board | `clinical_genetics_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Clinical Nutrition Board | `clinical_nutrition_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Colorectal Surgery Board | `colorectal_surgery_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Critical Care Board | `critical_care_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Dermatology Board | `dermatology_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Documents Board | `documents_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| ENT Board | `ent_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Emergency Medicine Board | `emergency_medicine_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Endocrinology Board | `endocrinology_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Family Medicine Board | `family_medicine_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Front Office Board | `front_office_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Gastroenterology Board | `gastroenterology_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Geriatrics Board | `geriatrics_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Gynecologic Oncology Board | `gynecologic_oncology_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Gynecology Board | `gynecology_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Hematology Board | `hematology_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Hematology/Oncology Board | `hematology_oncology_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Hepatology Board | `hepatology_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Hospital Medicine Board | `hospital_medicine_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Infectious Disease Board | `infectious_disease_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Internal Medicine Board | `internal_medicine_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Interventional Cardiology Board | `interventional_cardiology_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Interventional Radiology Board | `interventional_radiology_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Maternal-Fetal Medicine Board | `maternal_fetal_medicine_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Medical Genetics Board | `medical_genetics_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Medical Oncology Board | `medical_oncology_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Neonatology Board | `neonatology_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Nephrology Board | `nephrology_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Neurology Board | `neurology_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| OB/GYN Board | `ob_gyn_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Obstetrics Board | `obstetrics_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Occupational Medicine Board | `occupational_medicine_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Oncology Board | `oncology_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Operations Board | `operations_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Ophthalmology Board | `ophthalmology_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Orthopedic Surgery Board | `orthopedic_surgery_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Orthopedics Board | `orthopedics_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Pain Management Board | `pain_management_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Pain Medicine Board | `pain_medicine_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Palliative Care Board | `palliative_care_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Pediatric Board | `pediatric_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Pediatric Subspecialties Board | `pediatric_subspecialties_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Pediatrics Board | `pediatrics_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Plastic Surgery Board | `plastic_surgery_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Preventive Board | `preventive_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Preventive Medicine Board | `preventive_medicine_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Primary Care Board | `primary_care_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Psychiatry Board | `psychiatry_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Pulmonology Board | `pulmonology_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Quality Board | `quality_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| RCM Board | `rcm_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Radiation Oncology Board | `radiation_oncology_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Radiology Board | `radiology_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Reference Board | `reference_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Reproductive Medicine Board | `reproductive_medicine_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Rheumatology Board | `rheumatology_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Scheduling Board | `scheduling_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Sleep Medicine Board | `sleep_medicine_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Specialty Board | `specialty_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Specialty Boards Board | `specialty_boards_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Sports Medicine Board | `sports_medicine_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Surgery Board | `surgery_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Thoracic Surgery Board | `thoracic_surgery_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Toxicology Board | `toxicology_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Transplant Medicine Board | `transplant_medicine_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Urgent Care Board | `urgent_care_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Urology Board | `urology_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Urology Oncology Board | `urology_oncology_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Vascular Board | `vascular_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Vascular Surgery Board | `vascular_surgery_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Women's Health Board | `women_s_health_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+| Wound Care Board | `wound_care_board_cf` | 1 | 1 | 4 | ✅ | ✅ | `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION` |  | DB-only |  |
+
+### Gastroenterology (75 forms — UI 75/75 live · DB 6 built, 0 partial, 0 missing, 69 unbound)
+
+| Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Achalasia | `gastroenterology_achalasia_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Achalasia and Esophageal Motility | `gastroenterology_motility_achalasia_cf` | 1 | 2 | 3 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Acute Cholangitis | `gastroenterology_acute_cholangitis_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Acute Liver Failure | `gastroenterology_acute_liver_failure_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Acute Pancreatitis | `gastroenterology_acute_pancreatitis_cf` | 1 | 2 | 3 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Alpha-1 Antitrypsin | `gastroenterology_alpha1_antitrypsin_liver_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Autoimmune Hepatitis | `gastroenterology_autoimmune_hepatitis_depth_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Autoimmune Hepatitis | `gastroenterology_autoimmune_hepatitis_cf` | 1 | 2 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| C. difficile CDiff | `gastroenterology_c_difficile_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Celiac / Malabsorption Visit | `celiac_disease_cf` | 1 | 3 | 12 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
+| Celiac Disease | `gastroenterology_celiac_disease_cf` | 1 | 3 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Celiac Disease | `gastro_celiac_disease_cf` | 1 | 3 | 24 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Celiac Disease (Advanced) | `gastroenterology_celiac_refractory_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Celiac Disease in Adults | `gastroenterology_celiac_refractory_adult_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Cholestatic Liver | `gastroenterology_cholestatic_liver_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Chronic Liver Disease / Cirrhosis | `chronic_liver_disease_cf` | 1 | 3 | 11 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
+| Chronic Pancreatitis | `chronic_pancreatitis_cf` | 1 | 3 | 9 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
+| Chronic Pancreatitis PEI | `gastroenterology_chronic_pancreatitis_cf` | 1 | 2 | 7 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Colon Polyp Surveillance | `colon_polyp_surveillance_cf` | 1 | 3 | 12 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
+| Colonoscopy Report | `colonoscopy_report_cf` | 1 | 3 | 13 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Crohn Disease | `gastroenterology_crohn_disease_cf` | 1 | 3 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Crohn Disease | `gastro_crohn_disease_cf` | 1 | 4 | 29 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Crohn Disease Biologics | `gastroenterology_crohn_biologics_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Crohn's Disease | `gastroenterology_crohns_disease_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Crohn's Disease Management | `gastroenterology_crohn_management_cf` | 1 | 3 | 17 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Diverticular Disease | `gastroenterology_diverticular_disease_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Eosinophilic Esophagitis | `gastroenterology_eoe_management_cf` | 1 | 2 | 7 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Eosinophilic Esophagitis | `gastroenterology_eosinophilic_esophagitis_cf` | 1 | 3 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Eosinophilic Esophagitis (EoE) | `eosinophilic_esophagitis_cf` | 1 | 3 | 9 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
+| Eosinophilic GI Disorders | `gastroenterology_eosinophilic_disorders_depth_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| GERD / Barrett Esophagus | `gastroenterology_gerd_barrett_cf` | 1 | 2 | 3 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| GERD/Barrett | `gastro_gerd_barrett_cf` | 1 | 3 | 22 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| GI Bleeding | `gastroenterology_gi_bleeding_cf` | 1 | 2 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Gastroparesis and Motility | `gastroenterology_gastroparesis_motility_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Hemochromatosis | `gastroenterology_hemochromatosis_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Hepatic Encephalopathy | `gastroenterology_hepatic_encephalopathy_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Hepatitis B | `gastroenterology_hepatitis_b_cf` | 1 | 2 | 3 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Hepatitis C | `hepatitis_c_treatment_cf` | 1 | 3 | 11 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Hepatitis C Management | `gastroenterology_hepatitis_c_cf` | 1 | 3 | 19 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Hepatitis C Treatment (DAA) | `gastroenterology_hepatitis_c_treatment_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Hepatocellular Carcinoma | `gastroenterology_hcc_cf` | 1 | 3 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Hepatocellular Carcinoma | `gastroenterology_hcc_management_cf` | 1 | 2 | 3 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| IBD Biologic Therapy | `gastroenterology_ibd_depth_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| IBD Biologics | `gastroenterology_ibd_biologics_cf` | 1 | 2 | 9 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| IBD Management | `ibd_management_cf` | 1 | 3 | 14 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| IBD Management (Crohn / UC) | `inflammatory_bowel_disease_cf` | 1 | 3 | 11 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
+| IBS | `gastro_ibs_cf` | 1 | 3 | 18 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| IBS | `gastroenterology_ibs_cf` | 1 | 2 | 3 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| IBS Management | `gastroenterology_ibs_management_cf` | 1 | 2 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| IBS-C / Chronic Constipation | `gastroenterology_constipation_ibs_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Liver Cirrhosis | `gastroenterology_liver_cirrhosis_cf` | 1 | 3 | 14 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Lower GI Bleed | `gastroenterology_lower_gi_bleeding_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| MASH / MASLD Staging and Treatment | `gastroenterology_nash_mash_cf` | 1 | 2 | 3 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| MASLD / MASH | `gastroenterology_masld_mash_cf` | 1 | 2 | 3 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| MASLD/MASH | `gastroenterology_masld_nash_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| MASLD/NAFLD | `gastro_nafld_masld_cf` | 1 | 4 | 29 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| NAFLD/MASLD | `gastroenterology_nafld_masld_cf` | 1 | 2 | 11 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| NASH / MASLD | `gastroenterology_nash_cf` | 1 | 3 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| PBC | `gastroenterology_pbc_cf` | 1 | 3 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| PBC / PSC | `gastroenterology_pbc_psc_cf` | 1 | 2 | 3 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| PSC Management | `gastroenterology_psc_management_cf` | 1 | 2 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Pancreatic Cancer | `gastroenterology_pancreatic_cancer_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Portal HTN / HE | `gastroenterology_portal_htn_he_cf` | 1 | 2 | 3 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Primary Biliary Cholangitis | `gastroenterology_primary_biliary_cholangitis_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Primary Sclerosing Cholangitis | `gastroenterology_primary_sclerosing_cholangitis_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Primary Sclerosing Cholangitis | `gastroenterology_psc_cf` | 1 | 3 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Short Bowel Syndrome | `gastroenterology_short_bowel_syndrome_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Short Bowel Syndrome | `gastroenterology_short_bowel_cf` | 1 | 2 | 10 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Ulcerative Colitis | `gastro_ulcerative_colitis_cf` | 1 | 4 | 25 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Ulcerative Colitis | `gastroenterology_ulcerative_colitis_cf` | 1 | 3 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Ulcerative Colitis Advanced | `gastroenterology_ulcerative_colitis_advanced_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Ulcerative Colitis Management | `gastroenterology_uc_management_cf` | 1 | 3 | 17 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Upper GI Bleed | `gastroenterology_upper_gi_bleeding_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Upper GI Bleeding | `gastroenterology_ugib_management_cf` | 1 | 2 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Wilson Disease | `gastroenterology_wilson_disease_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+
 ### Oncology (74 forms — UI 74/74 live · DB 4 built, 0 partial, 0 missing, 70 unbound)
 
 | Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
@@ -629,8 +968,8 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 | Advanced Bladder Cancer | `oncology_bladder_cancer_advanced_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Advanced Endometrial Cancer | `oncology_endometrial_cancer_advanced_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Advanced Prostate Cancer | `oncology_prostate_cancer_advanced_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Bladder Cancer | `oncology_bladder_cancer_cf` | 1 | 3 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Bladder Cancer | `oncology_bladder_cancer_urothelial_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Bladder Cancer | `oncology_bladder_cancer_cf` | 1 | 3 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Breast Cancer | `breast_cancer_management_cf` | 1 | 2 | 12 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Breast Cancer | `oncology_breast_cancer_cf` | 1 | 3 | 17 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Breast Cancer | `oncology_breast_cancer_hr_tnbc_cf` | 1 | 2 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
@@ -676,8 +1015,8 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 | NSCLC Survivorship | `oncology_nsclc_survivorship_cf` | 1 | 2 | 10 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | NSCLC Targeted | `oncology_nsclc_targeted_cf` | 1 | 2 | 3 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Neuroendocrine Tumors | `oncology_neuroendocrine_tumor_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Ovarian Cancer | `oncology_ovarian_cancer_cf` | 1 | 3 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Ovarian Cancer | `oncology_ovarian_cancer_survivorship_cf` | 1 | 2 | 10 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Ovarian Cancer | `oncology_ovarian_cancer_cf` | 1 | 3 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Pancreatic Cancer | `oncology_pancreatic_adenocarcinoma_cf` | 1 | 2 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Pancreatic Cancer | `oncology_pancreatic_cancer_cf` | 1 | 3 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Pancreatic Cancer | `pancreatic_cancer_cf` | 1 | 2 | 9 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
@@ -697,84 +1036,6 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 | Thyroid Cancer | `oncology_thyroid_cancer_cf` | 1 | 3 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Thyroid Cancer (Advanced) | `oncology_thyroid_cancer_depth_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | mCRPC Management | `oncology_mcrpc_management_cf` | 1 | 2 | 7 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-
-### Gastroenterology (73 forms — UI 73/73 live · DB 5 built, 0 partial, 0 missing, 68 unbound)
-
-| Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Achalasia | `gastroenterology_achalasia_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Achalasia and Esophageal Motility | `gastroenterology_motility_achalasia_cf` | 1 | 2 | 3 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Acute Cholangitis | `gastroenterology_acute_cholangitis_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Acute Liver Failure | `gastroenterology_acute_liver_failure_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Acute Pancreatitis | `gastroenterology_acute_pancreatitis_cf` | 1 | 2 | 3 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Alpha-1 Antitrypsin | `gastroenterology_alpha1_antitrypsin_liver_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Autoimmune Hepatitis | `gastroenterology_autoimmune_hepatitis_cf` | 1 | 2 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Autoimmune Hepatitis | `gastroenterology_autoimmune_hepatitis_depth_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| C. difficile CDiff | `gastroenterology_c_difficile_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Celiac / Malabsorption Visit | `celiac_disease_cf` | 1 | 3 | 12 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
-| Celiac Disease | `gastroenterology_celiac_disease_cf` | 1 | 3 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Celiac Disease | `gastro_celiac_disease_cf` | 1 | 3 | 24 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Celiac Disease (Advanced) | `gastroenterology_celiac_refractory_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Celiac Disease in Adults | `gastroenterology_celiac_refractory_adult_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Cholestatic Liver | `gastroenterology_cholestatic_liver_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Chronic Liver Disease / Cirrhosis | `chronic_liver_disease_cf` | 1 | 3 | 11 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
-| Chronic Pancreatitis | `chronic_pancreatitis_cf` | 1 | 3 | 9 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
-| Chronic Pancreatitis PEI | `gastroenterology_chronic_pancreatitis_cf` | 1 | 2 | 7 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Colon Polyp Surveillance | `colon_polyp_surveillance_cf` | 1 | 3 | 12 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
-| Colonoscopy Report | `colonoscopy_report_cf` | 1 | 3 | 13 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Crohn Disease | `gastroenterology_crohn_disease_cf` | 1 | 3 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Crohn Disease | `gastro_crohn_disease_cf` | 1 | 4 | 29 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Crohn Disease Biologics | `gastroenterology_crohn_biologics_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Crohn's Disease | `gastroenterology_crohns_disease_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Crohn's Disease Management | `gastroenterology_crohn_management_cf` | 1 | 3 | 17 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Diverticular Disease | `gastroenterology_diverticular_disease_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Eosinophilic Esophagitis | `gastroenterology_eosinophilic_esophagitis_cf` | 1 | 3 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Eosinophilic Esophagitis | `gastroenterology_eoe_management_cf` | 1 | 2 | 7 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Eosinophilic GI Disorders | `gastroenterology_eosinophilic_disorders_depth_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| GERD / Barrett Esophagus | `gastroenterology_gerd_barrett_cf` | 1 | 2 | 3 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| GERD/Barrett | `gastro_gerd_barrett_cf` | 1 | 3 | 22 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| GI Bleeding | `gastroenterology_gi_bleeding_cf` | 1 | 2 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Gastroparesis and Motility | `gastroenterology_gastroparesis_motility_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Hemochromatosis | `gastroenterology_hemochromatosis_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Hepatic Encephalopathy | `gastroenterology_hepatic_encephalopathy_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Hepatitis B | `gastroenterology_hepatitis_b_cf` | 1 | 2 | 3 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Hepatitis C | `hepatitis_c_treatment_cf` | 1 | 3 | 11 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Hepatitis C Management | `gastroenterology_hepatitis_c_cf` | 1 | 3 | 19 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Hepatitis C Treatment (DAA) | `gastroenterology_hepatitis_c_treatment_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Hepatocellular Carcinoma | `gastroenterology_hcc_cf` | 1 | 3 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Hepatocellular Carcinoma | `gastroenterology_hcc_management_cf` | 1 | 2 | 3 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| IBD Biologic Therapy | `gastroenterology_ibd_depth_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| IBD Biologics | `gastroenterology_ibd_biologics_cf` | 1 | 2 | 9 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| IBD Management | `ibd_management_cf` | 1 | 3 | 14 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| IBD Management (Crohn / UC) | `inflammatory_bowel_disease_cf` | 1 | 3 | 11 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
-| IBS | `gastroenterology_ibs_cf` | 1 | 2 | 3 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| IBS | `gastro_ibs_cf` | 1 | 3 | 18 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| IBS Management | `gastroenterology_ibs_management_cf` | 1 | 2 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| IBS-C / Chronic Constipation | `gastroenterology_constipation_ibs_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Liver Cirrhosis | `gastroenterology_liver_cirrhosis_cf` | 1 | 3 | 14 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Lower GI Bleed | `gastroenterology_lower_gi_bleeding_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| MASH / MASLD Staging and Treatment | `gastroenterology_nash_mash_cf` | 1 | 2 | 3 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| MASLD / MASH | `gastroenterology_masld_mash_cf` | 1 | 2 | 3 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| MASLD/MASH | `gastroenterology_masld_nash_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| MASLD/NAFLD | `gastro_nafld_masld_cf` | 1 | 4 | 29 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| NAFLD/MASLD | `gastroenterology_nafld_masld_cf` | 1 | 2 | 11 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| NASH / MASLD | `gastroenterology_nash_cf` | 1 | 3 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| PBC | `gastroenterology_pbc_cf` | 1 | 3 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| PBC / PSC | `gastroenterology_pbc_psc_cf` | 1 | 2 | 3 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| PSC Management | `gastroenterology_psc_management_cf` | 1 | 2 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Portal HTN / HE | `gastroenterology_portal_htn_he_cf` | 1 | 2 | 3 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Primary Biliary Cholangitis | `gastroenterology_primary_biliary_cholangitis_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Primary Sclerosing Cholangitis | `gastroenterology_primary_sclerosing_cholangitis_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Primary Sclerosing Cholangitis | `gastroenterology_psc_cf` | 1 | 3 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Short Bowel Syndrome | `gastroenterology_short_bowel_syndrome_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Short Bowel Syndrome | `gastroenterology_short_bowel_cf` | 1 | 2 | 10 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Ulcerative Colitis | `gastro_ulcerative_colitis_cf` | 1 | 4 | 25 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Ulcerative Colitis | `gastroenterology_ulcerative_colitis_cf` | 1 | 3 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Ulcerative Colitis Advanced | `gastroenterology_ulcerative_colitis_advanced_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Ulcerative Colitis Management | `gastroenterology_uc_management_cf` | 1 | 3 | 17 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Upper GI Bleed | `gastroenterology_upper_gi_bleeding_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Upper GI Bleeding | `gastroenterology_ugib_management_cf` | 1 | 2 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Wilson Disease | `gastroenterology_wilson_disease_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 
 ### Neurology (69 forms — UI 69/69 live · DB 8 built, 0 partial, 0 missing, 61 unbound)
 
@@ -796,8 +1057,8 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 | Concussion Management | `concussion_management_cf` | 1 | 3 | 13 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
 | Dementia | `neurology_dementia_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Dementia / Alzheimer | `alzheimer_dementia_cf` | 1 | 3 | 12 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
-| Drug-Resistant Epilepsy | `neurology_epilepsy_drug_resistant_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Drug-Resistant Epilepsy | `neurology_drug_resistant_epilepsy_cf` | 1 | 2 | 7 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Drug-Resistant Epilepsy | `neurology_epilepsy_drug_resistant_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Epilepsy | `epilepsy_cf` | 1 | 3 | 13 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Epilepsy | `neurology_epilepsy_seizures_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Epilepsy | `neurology_epilepsy_status_cf` | 1 | 2 | 3 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
@@ -827,8 +1088,8 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 | NMOSD / MOG | `neurology_nmosd_cf` | 1 | 3 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Neurofibromatosis | `neurology_neurofibromatosis_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Neuromuscular | `neuromuscular_disease_cf` | 1 | 3 | 10 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Parkinson Disease | `neurology_parkinson_detail_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Parkinson Disease | `neurology_parkinsons_disease_cf` | 1 | 2 | 11 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Parkinson Disease | `neurology_parkinson_detail_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Parkinson Disease | `neurology_parkinson_disease_cf` | 1 | 2 | 3 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Parkinson Disease | `neurology_parkinson_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Parkinson Disease | `parkinson_disease_cf` | 1 | 3 | 11 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
@@ -873,8 +1134,8 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 | Charge Master | `charge_master_cf` | 1 | 1 | 8 | ✅ | ✅ | `CHARGE_MASTER`, `PRACTICES` | 🔁 `charge-master.html` | ✅ |  |
 | Charge Master | `CHARGE_MASTER` | 1 | 1 | 10 | ✅ | ✅ | `CHARGE_MASTER`, `PRACTICES` |  | DB-only |  |
 | Charge Review | `charge_review_cf` | 2 | 3 | 12 | ✅ | ✅ | `AUDIT_LOG`, `CLAIMS`, `CLAIM_LINES`, `CLAIM_STATUS_HISTORY`, `ELIGIBILITY_CHECKS`, `PATIENT_INSURANCES`, `PAYERS_MASTER`, `PAYER_RULES`, `PRACTICES` |  | DB-only |  |
-| Charge Review | `charge_review_wq_cf` | 0 | 0 | 0 | ⚠️ STUB | ✅ | `CHARGE_REVIEW_QUEUE`, `ENCOUNTERS` |  | DB-only |  |
 | Charge Review | `charge_review_workqueue_cf` | 0 | 0 | 0 | ⚠️ STUB | ✅ | `CHARGE_REVIEW_QUEUE`, `ENCOUNTERS` |  | ✅ |  |
+| Charge Review | `charge_review_wq_cf` | 0 | 0 | 0 | ⚠️ STUB | ✅ | `CHARGE_REVIEW_QUEUE`, `ENCOUNTERS` |  | DB-only |  |
 | Charge Review | `CHARGE_REVIEW` | 1 | 1 | 8 | ✅ | ✅ | `CHARGE_REVIEW_QUEUE`, `ENCOUNTERS` |  | DB-only |  |
 | Claim Status Codes | `claim_status_codes_reg_cf` | 0 | 0 | 0 | ⚠️ STUB | ✅ | `CLAIM_STATUS_CODES`, `PRACTICES` |  | ✅ |  |
 | Claim Submission | `claim_submission_cf` | 1 | 2 | 14 | ✅ | 🟡 | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES` |  | DB-only | 404: `/api/payers` |
@@ -900,8 +1161,8 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 | Patient Ledger | `patient_ledger_cf` | 1 | 3 | 15 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES` |  | DB-only |  |
 | Patient Statements | `statement_cf` | 1 | 2 | 6 | ✅ | ✅ | `CLAIMS`, `PATIENTS`, `PATIENT_STATEMENTS` |  | DB-only |  |
 | Payment Details | `payment_detail_cf` | 1 | 2 | 15 | ✅ | ✅ | `PAYMENTS` |  | DB-only |  |
-| Payment Plans | `payment_plan_cf` | 2 | 3 | 23 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES` |  | ✅ |  |
 | Payment Plans | `payment_plans_cf` | 1 | 3 | 18 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES` |  | DB-only |  |
+| Payment Plans | `payment_plan_cf` | 2 | 3 | 23 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES` |  | ✅ |  |
 | Payments | `payment_cf` | 1 | 2 | 7 | ✅ | ✅ | `PAYMENTS` |  | DB-only |  |
 | Payments | `payments_posting_cf` | 0 | 0 | 0 | ⚠️ STUB | ✅ | `PAYMENTS` |  | ✅ |  |
 | Practice Payers | `PRACTICE_PAYERS` | 1 | 1 | 13 | ✅ | ✅ | `PAYERS_MASTER`, `PRACTICES`, `PRACTICE_PAYERS` |  | DB-only |  |
@@ -909,8 +1170,8 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 | Prior Auth Request | `prior_auth_request_cf` | 1 | 4 | 25 | ✅ | ✅ | `AUDIT_LOG`, `CLAIMS`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
 | Prior Auth Rules | `prior_auth_rules_cf` | 1 | 1 | 9 | ✅ | ✅ | `AUDIT_LOG`, `AUTHORIZATIONS`, `AUTH_REQUIRED_RULES`, `PRACTICES` |  | DB-only |  |
 | Prior Authorization | `prior_auth_cf` | 2 | 4 | 22 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES` |  | ✅ |  |
-| Provider Billing | `provider_billing_cf` | 2 | 2 | 17 | ✅ | ✅ | `APPOINTMENTS`, `PROVIDERS` |  | DB-only |  |
 | Provider Billing | `provider_billing_overrides_cf` | 1 | 1 | 5 | ✅ | 🟡 | `PRACTICES`, `PROVIDERS` |  | DB-only | 404: `/api/provider-billing-overrides` |
+| Provider Billing | `provider_billing_cf` | 2 | 2 | 17 | ✅ | ✅ | `APPOINTMENTS`, `PROVIDERS` |  | DB-only |  |
 | Provider Billing IDs | `payer_provider_billing_cf` | 1 | 3 | 15 | ✅ | ✅ | `APPOINTMENTS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
 | Remittance | `remittance_cf` | 2 | 3 | 23 | ✅ | ✅ | `PRACTICES` | 🔁 `remittance.html` | ✅ |  |
 | Result Charge Rules | `result_charge_rules_cf` | 1 | 1 | 6 | ✅ | ✅ |  |  | DB-only |  |
@@ -921,7 +1182,7 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 | Superbill | `superbill_cf` | 1 | 4 | 24 | ✅ | ✅ | `AUDIT_LOG`, `CLAIMS`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
 | Visit Type Charges | `visit_type_charges` | 2 | 2 | 20 | ✅ | ✅ | `PRACTICES` |  | DB-only |  |
 
-### Endocrinology (61 forms — UI 61/61 live · DB 5 built, 0 partial, 0 missing, 56 unbound)
+### Endocrinology (62 forms — UI 62/62 live · DB 6 built, 0 partial, 0 missing, 56 unbound)
 
 | Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -972,12 +1233,13 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 | Pheochromocytoma/PGL | `endocrinology_pheochromocytoma_ppgl_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Pheochromocytoma/Paraganglioma | `endocrinology_pheochromocytoma_paraganglioma_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Pituitary | `hyperpituitarism_cf` | 1 | 3 | 13 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Pituitary Adenoma | `endocrinology_pituitary_adenoma_cf` | 1 | 3 | 14 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Pituitary Adenoma | `endo_pituitary_adenoma_cf` | 1 | 3 | 7 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Pituitary Adenoma | `endocrinology_pituitary_adenoma_cf` | 1 | 3 | 14 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Primary Hyperaldosteronism | `endocrinology_primary_hyperaldosteronism_cf` | 1 | 2 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | T2DM Management | `endocrinology_t2dm_management_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | T2DM Management | `type2_diabetes_management_cf` | 1 | 4 | 12 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
 | Thyroid Cancer | `endocrinology_thyroid_cancer_cf` | 1 | 3 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Thyroid Cancer Follow-Up | `thyroid_cancer_followup_cf` | 1 | 3 | 9 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
 | Thyroid Cancer Management | `internal_medicine_thyroid_cancer_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Thyroid Disease | `endocrinology_thyroid_disease_cf` | 1 | 2 | 3 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Thyroid Management | `endocrinology_thyroid_management_cf` | 1 | 4 | 19 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
@@ -992,8 +1254,8 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 | Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
 | AMS Review | `id_antimicrobial_stewardship_cf` | 1 | 3 | 11 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Antimicrobial Stewardship | `infectious_disease_antimicrobial_stewardship_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Antimicrobial Stewardship | `infectious_disease_antimicrobial_stewardship_deep_cf` | 1 | 2 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Antimicrobial Stewardship | `infectious_disease_antimicrobial_stewardship_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | C. diff / CDI | `infectious_disease_cdi_recurrent_cf` | 1 | 2 | 7 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | C. difficile | `infectious_disease_cdiff_cf` | 1 | 2 | 9 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | C. difficile CDI | `infectious_disease_c_difficile_cf` | 1 | 2 | 3 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
@@ -1009,8 +1271,8 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 | HIV Clinic | `hiv_management_cf` | 1 | 3 | 13 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | HIV Comprehensive ART | `infectious_disease_hiv_comprehensive_cf` | 1 | 3 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | HIV Management | `infectious_disease_hiv_cf` | 1 | 3 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| HIV Management | `infectious_disease_hiv_management_cf` | 1 | 2 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | HIV Management | `id_hiv_management_cf` | 1 | 4 | 19 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| HIV Management | `infectious_disease_hiv_management_cf` | 1 | 2 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | HIV PrEP Management | `infectious_disease_prep_cf` | 1 | 2 | 13 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | HIV PrEP Prevention | `infectious_disease_hiv_prep_cf` | 1 | 2 | 3 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | HIV Treatment ART | `infectious_hiv_art_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
@@ -1097,8 +1359,8 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 | Sickle Cell / Thalassemia | `hematology_thalassemia_sickle_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Sickle Cell Acute Crises | `hematology_sickle_cell_acute_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Sickle Cell Adult | `hematology_sickle_cell_adult_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Sickle Cell Disease | `hematology_sickle_cell_disease_cf` | 1 | 2 | 3 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Sickle Cell Disease | `hematology_sickle_cell_cf` | 1 | 5 | 22 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Sickle Cell Disease | `hematology_sickle_cell_disease_cf` | 1 | 2 | 3 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Sickle Cell Disease | `sickle_cell_cf` | 1 | 3 | 12 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
 | TTP Management | `hematology_ttp_management_cf` | 1 | 2 | 7 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | TTP/HUS/TMA | `hematology_ttp_hus_tma_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
@@ -1108,7 +1370,7 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 | VTE / DVT / PE Management | `venous_thromboembolism_cf` | 1 | 3 | 11 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
 | Von Willebrand Disease | `hematology_von_willebrand_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 
-### Rheumatology (50 forms — UI 50/50 live · DB 5 built, 0 partial, 0 missing, 45 unbound)
+### Rheumatology (51 forms — UI 51/51 live · DB 6 built, 0 partial, 0 missing, 45 unbound)
 
 | Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -1120,8 +1382,8 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 | Antisynthetase Syndrome | `rheumatology_antisynthetase_syndrome_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Autoimmune Disease Management | `autoimmune_disease_cf` | 1 | 3 | 10 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
 | AxSpA/AS | `rheumatology_ankylosing_spondylitis_cf` | 1 | 2 | 3 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Axial SpA / AS | `rheumatology_axspa_as_cf` | 1 | 2 | 6 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Axial SpA / AS | `rheumatology_axial_spondyloarthritis_cf` | 1 | 2 | 3 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Axial SpA / AS | `rheumatology_axspa_as_cf` | 1 | 2 | 6 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | EGPA/Churg-Strauss | `rheumatology_egpa_churg_strauss_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Fibromyalgia | `rheumatology_fibromyalgia_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | GCA and PMR | `rheumatology_giant_cell_arteritis_pmr_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
@@ -1129,6 +1391,7 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 | Gout | `rheumatology_gout_hyperuricemia_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Gout | `rheumatology_gout_cf` | 1 | 5 | 27 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Gout / Crystal | `rheumatology_gout_crystal_cf` | 1 | 2 | 3 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Gout Management | `gout_management_cf` | 1 | 3 | 11 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
 | Gout Management | `rheumatology_gout_management_cf` | 1 | 2 | 8 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Inflammatory Myopathy | `rheumatology_inflammatory_myopathy_cf` | 1 | 2 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Inflammatory Myositis | `rheumatology_inflammatory_myositis_cf` | 1 | 3 | 9 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
@@ -1150,8 +1413,8 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 | Rheumatoid Arthritis | `rheumatology_rheumatoid_arthritis_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | SLE Lupus | `rheumatology_sle_lupus_cf` | 1 | 2 | 3 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Scleroderma SSc | `rheumatology_scleroderma_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Sjogren Syndrome | `rheumatology_sjogrens_syndrome_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Sjogren Syndrome | `rheumatology_sjogren_syndrome_cf` | 1 | 3 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Sjogren Syndrome | `rheumatology_sjogrens_syndrome_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Sjogren Syndrome | `rheumatology_sjogrens_cf` | 1 | 4 | 29 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Spondyloarthritis | `rheumatology_spondyloarthritis_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Spondyloarthropathy | `rheumatology_spondyloarthropathy_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
@@ -1159,18 +1422,18 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 | Systemic Sclerosis | `rheumatology_systemic_sclerosis_cf` | 1 | 3 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Systemic Sclerosis (SSc) | `rheumatology_systemic_sclerosis_depth_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Tophaceous Gout / ULT | `rheumatology_gout_tophaceous_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Vasculitis | `rheumatology_vasculitis_cf` | 1 | 4 | 22 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Vasculitis | `rheumatology_vasculitis_gca_gpa_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Vasculitis | `rheumatology_vasculitis_cf` | 1 | 4 | 22 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Vasculitis GCA ANCA | `rheumatology_vasculitis_gca_anca_cf` | 1 | 2 | 3 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 
-### Pediatrics (47 forms — UI 47/47 live · DB 1 built, 0 partial, 0 missing, 46 unbound)
+### Pediatrics (50 forms — UI 50/50 live · DB 4 built, 0 partial, 0 missing, 46 unbound)
 
 | Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
 | ADHD Management | `pediatrics_adhd_management_cf` | 1 | 2 | 9 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Autism ASD | `pediatrics_autism_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Autism Spectrum Disorder | `pediatrics_autism_management_cf` | 1 | 3 | 21 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Autism Spectrum Disorder | `pediatrics_autism_spectrum_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Autism Spectrum Disorder | `pediatrics_autism_management_cf` | 1 | 3 | 21 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Congenital Heart Disease | `pediatrics_congenital_heart_disease_cf` | 1 | 2 | 3 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Croup and Bronchiolitis | `pediatrics_croup_bronchiolitis_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Developmental Milestones | `pediatrics_developmental_milestone_cf` | 1 | 5 | 17 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
@@ -1193,6 +1456,7 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 | Neonatal NEC | `pediatrics_neonatal_nec_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Neonatal Seizures | `pediatrics_neonatal_seizures_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Newborn Exam | `newborn_exam_cf` | 1 | 4 | 24 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Newborn Jaundice / Hyperbilirubinemia | `newborn_hyperbilirubinemia_cf` | 1 | 3 | 13 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
 | Newborn Nursery Assessment | `neonatology_newborn_assessment_cf` | 1 | 5 | 34 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Otitis Media | `pediatrics_otitis_media_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Pediatric ADHD | `pediatrics_adhd_cf` | 1 | 4 | 28 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
@@ -1203,6 +1467,7 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 | Pediatric Asthma Action Plan | `pediatrics_asthma_action_plan_cf` | 1 | 3 | 18 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Pediatric Asthma Exacerbation | `pediatrics_asthma_exacerbation_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Pediatric Behavioral | `pediatric_behavioral_health_cf` | 1 | 2 | 8 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Pediatric Constipation | `pediatric_constipation_cf` | 1 | 3 | 9 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
 | Pediatric Epilepsy | `pediatrics_epilepsy_cf` | 1 | 4 | 25 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Pediatric Epilepsy | `pediatrics_seizures_epilepsy_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Pediatric Failure to Thrive | `pediatric_failure_to_thrive_cf` | 1 | 3 | 14 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
@@ -1211,9 +1476,57 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 | Pediatric Obesity | `pediatric_obesity_cf` | 1 | 3 | 19 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Pediatric Sepsis | `pediatrics_sepsis_shock_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Pediatric T1D | `pediatrics_type1_diabetes_cf` | 1 | 2 | 13 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Pediatric T1DM | `pediatric_type1_diabetes_cf` | 1 | 3 | 10 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
 | RSV Bronchiolitis | `pediatrics_rsv_bronchiolitis_cf` | 1 | 4 | 27 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Short Stature / Growth | `pediatrics_short_stature_cf` | 1 | 3 | 14 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Well Child Visit | `well_child_visit_cf` | 1 | 3 | 10 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+
+### Pulmonology (42 forms — UI 42/42 live · DB 3 built, 0 partial, 0 missing, 39 unbound)
+
+| Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| ARDS Management | `pulmonology_ards_management_cf` | 1 | 2 | 6 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Alpha-1 Antitrypsin | `pulmonology_alpha1_antitrypsin_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Asthma | `pulmonology_asthma_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Asthma | `pulmonology_asthma_management_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Asthma Biologics | `pulmonology_asthma_biologics_cf` | 1 | 2 | 9 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Asthma Management | `asthma_management_cf` | 1 | 3 | 12 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
+| Bronchiectasis | `pulmonology_bronchiectasis_cf` | 1 | 3 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Bronchoscopy F/U | `bronchoscopy_followup_cf` | 1 | 3 | 12 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| COPD | `pulmonology_copd_management_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| COPD | `pulmonology_copd_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| COPD Exacerbation Prevention | `pulmonology_copd_exacerbation_prevention_cf` | 1 | 3 | 15 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| COPD and Exacerbation | `pulmonology_copd_exacerbation_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| CTD-ILD / Non-IPF ILD | `pulmonology_ild_ctd_cf` | 1 | 3 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Cystic Fibrosis Clinic | `cystic_fibrosis_cf` | 1 | 3 | 11 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
+| Hypersensitivity Pneumonitis | `pulmonology_hypersensitivity_pneumonitis_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| ILD / IPF | `pulmonology_ild_ipf_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| ILD / IPF (Antifibrotic) | `pulmonology_interstitial_lung_disease_depth_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| ILD / IPF Management | `interstitial_lung_disease_cf` | 1 | 3 | 12 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
+| ILD Management | `pulmonology_interstitial_lung_disease_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| ILD Management | `pulmonology_ild_management_cf` | 1 | 3 | 15 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| IPF / ILD | `pulmonology_ipf_cf` | 1 | 4 | 24 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| IPF Management | `pulmonology_ipf_management_cf` | 1 | 2 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Idiopathic Pulmonary Fibrosis | `pulmonology_idiopathic_pulmonary_fibrosis_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Lung Cancer Biomarker-Guided | `pulmonology_lung_cancer_staging_cf` | 1 | 2 | 3 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Massive / Submassive PE (PERT) | `pulmonology_pulmonary_embolism_massive_cf` | 1 | 2 | 3 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Non-CF Bronchiectasis | `pulmonology_bronchiectasis_non_cf_depth_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Non-Invasive Ventilation | `pulmonology_niv_respiratory_failure_cf` | 1 | 2 | 7 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| PAH | `pulmonology_pah_cf` | 1 | 3 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| PFT Interpretation | `pft_interpretation_cf` | 1 | 3 | 11 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| PFT Interpretation | `pulmonology_pft_interpretation_cf` | 1 | 4 | 21 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Pleural Disease | `pulmonology_pleural_disease_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Pulmonary Embolism | `pulmonology_pulmonary_embolism_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Pulmonary Hypertension | `pulmonology_pulmonary_hypertension_cf` | 1 | 2 | 3 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Sarcoidosis | `pulmonology_sarcoidosis_depth_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Sarcoidosis | `pulmonology_sarcoidosis_cf` | 1 | 3 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Severe Asthma Biologics | `pulmonology_asthma_biologics_depth_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Severe Asthma Biologics | `pulmonology_severe_asthma_biologics_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Sleep Apnea | `pulmonology_obstructive_sleep_apnea_cf` | 1 | 2 | 3 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Sleep Apnea OSA | `pulmonology_sleep_apnea_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Sleep Apnea OSA | `pulmonology_osa_cf` | 1 | 3 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Sleep Disorders | `pulmonology_sleep_disorders_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Sleep Study | `sleep_study_cf` | 1 | 3 | 12 | ✅ | ⬜ |  |  | ✅ | no binding — cannot persist |
 
 ### Psychiatry (41 forms — UI 41/41 live · DB 0 built, 0 partial, 0 missing, 41 unbound)
 
@@ -1243,8 +1556,8 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 | OCD | `psychiatry_ocd_cf` | 1 | 3 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | OCD Management | `psychiatry_ocd_management_cf` | 1 | 2 | 11 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | OCD Treatment | `psychiatry_ocd_treatment_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Opioid Use Disorder | `psychiatry_oud_cf` | 1 | 3 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Opioid Use Disorder | `psychiatry_opioid_use_disorder_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Opioid Use Disorder | `psychiatry_oud_cf` | 1 | 3 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | PMDD | `psychiatry_pmdd_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | PTSD | `psychiatry_ptsd_cf` | 1 | 2 | 3 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | PTSD Management | `psychiatry_ptsd_management_cf` | 1 | 3 | 17 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
@@ -1260,52 +1573,6 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 | Suicide Risk Assessment | `psychiatry_suicide_risk_assessment_cf` | 1 | 3 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Treatment-Resistant Depression | `psychiatry_treatment_resistant_depression_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Treatment-Resistant Schizophrenia | `psychiatry_schizophrenia_treatment_resistant_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-
-### Pulmonology (41 forms — UI 41/41 live · DB 3 built, 0 partial, 0 missing, 38 unbound)
-
-| Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
-|---|---|---|---|---|---|---|---|---|---|---|
-| ARDS Management | `pulmonology_ards_management_cf` | 1 | 2 | 6 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Alpha-1 Antitrypsin | `pulmonology_alpha1_antitrypsin_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Asthma | `pulmonology_asthma_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Asthma | `pulmonology_asthma_management_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Asthma Biologics | `pulmonology_asthma_biologics_cf` | 1 | 2 | 9 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Asthma Management | `asthma_management_cf` | 1 | 3 | 12 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
-| Bronchiectasis | `pulmonology_bronchiectasis_cf` | 1 | 3 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Bronchoscopy F/U | `bronchoscopy_followup_cf` | 1 | 3 | 12 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| COPD | `pulmonology_copd_management_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| COPD | `pulmonology_copd_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| COPD Exacerbation Prevention | `pulmonology_copd_exacerbation_prevention_cf` | 1 | 3 | 15 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| COPD and Exacerbation | `pulmonology_copd_exacerbation_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| CTD-ILD / Non-IPF ILD | `pulmonology_ild_ctd_cf` | 1 | 3 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Cystic Fibrosis Clinic | `cystic_fibrosis_cf` | 1 | 3 | 11 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
-| Hypersensitivity Pneumonitis | `pulmonology_hypersensitivity_pneumonitis_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| ILD / IPF | `pulmonology_ild_ipf_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| ILD / IPF (Antifibrotic) | `pulmonology_interstitial_lung_disease_depth_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| ILD / IPF Management | `interstitial_lung_disease_cf` | 1 | 3 | 12 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
-| ILD Management | `pulmonology_interstitial_lung_disease_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| ILD Management | `pulmonology_ild_management_cf` | 1 | 3 | 15 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| IPF / ILD | `pulmonology_ipf_cf` | 1 | 4 | 24 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| IPF Management | `pulmonology_ipf_management_cf` | 1 | 2 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Idiopathic Pulmonary Fibrosis | `pulmonology_idiopathic_pulmonary_fibrosis_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Massive / Submassive PE (PERT) | `pulmonology_pulmonary_embolism_massive_cf` | 1 | 2 | 3 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Non-CF Bronchiectasis | `pulmonology_bronchiectasis_non_cf_depth_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Non-Invasive Ventilation | `pulmonology_niv_respiratory_failure_cf` | 1 | 2 | 7 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| PAH | `pulmonology_pah_cf` | 1 | 3 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| PFT Interpretation | `pft_interpretation_cf` | 1 | 3 | 11 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| PFT Interpretation | `pulmonology_pft_interpretation_cf` | 1 | 4 | 21 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Pleural Disease | `pulmonology_pleural_disease_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Pulmonary Embolism | `pulmonology_pulmonary_embolism_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Pulmonary Hypertension | `pulmonology_pulmonary_hypertension_cf` | 1 | 2 | 3 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Sarcoidosis | `pulmonology_sarcoidosis_depth_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Sarcoidosis | `pulmonology_sarcoidosis_cf` | 1 | 3 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Severe Asthma Biologics | `pulmonology_severe_asthma_biologics_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Severe Asthma Biologics | `pulmonology_asthma_biologics_depth_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Sleep Apnea | `pulmonology_obstructive_sleep_apnea_cf` | 1 | 2 | 3 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Sleep Apnea OSA | `pulmonology_sleep_apnea_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Sleep Apnea OSA | `pulmonology_osa_cf` | 1 | 3 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Sleep Disorders | `pulmonology_sleep_disorders_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Sleep Study | `sleep_study_cf` | 1 | 3 | 12 | ✅ | ⬜ |  |  | ✅ | no binding — cannot persist |
 
 ### Nephrology (37 forms — UI 37/37 live · DB 1 built, 0 partial, 0 missing, 36 unbound)
 
@@ -1337,8 +1604,8 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 | Hypertensive CKD | `nephrology_hypertensive_ckd_cf` | 1 | 2 | 10 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Hyponatremia | `nephrology_hyponatremia_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Hyponatremia and Hypernatremia | `nephrology_electrolyte_hyponatremia_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| IgA Nephropathy | `nephrology_igan_management_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | IgA Nephropathy | `nephrology_iga_nephropathy_cf` | 1 | 3 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| IgA Nephropathy | `nephrology_igan_management_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Interstitial Nephritis | `nephrology_interstitial_nephritis_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Kidney Stones | `kidney_stones_cf` | 1 | 3 | 16 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Kidney Transplant | `nephrology_kidney_transplant_cf` | 1 | 2 | 7 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
@@ -1349,7 +1616,46 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 | Primary GN | `nephrology_primary_gn_cf` | 1 | 2 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Transplant Nephrology | `transplant_nephrology_cf` | 1 | 3 | 14 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 
-### RCM (33 forms — UI 33/33 live · DB 29 built, 1 partial, 2 missing, 1 unbound)
+### Dermatology (34 forms — UI 34/34 live · DB 7 built, 0 partial, 0 missing, 27 unbound)
+
+| Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Acne Management | `dermatology_acne_cf` | 1 | 2 | 9 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Acne Treatment | `dermatology_acne_treatment_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Acne Vulgaris | `acne_vulgaris_cf` | 1 | 3 | 9 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
+| Acne Vulgaris | `dermatology_acne_vulgaris_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Acne and Rosacea | `dermatology_acne_rosacea_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Atopic Dermatitis | `dermatology_atopic_dermatitis_cf` | 1 | 3 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Atopic Dermatitis | `dermatology_atopic_dermatitis_depth_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Atopic Dermatitis (Adult) | `atopic_dermatitis_adult_cf` | 1 | 3 | 10 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
+| Autoimmune Bullous Diseases | `dermatology_bullous_diseases_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| CTCL: Mycosis Fungoides | `dermatology_ctcl_mycosis_fungoides_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Hidradenitis Suppurativa | `dermatology_hidradenitis_suppurativa_cf` | 1 | 2 | 3 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Hidradenitis Suppurativa | `hidradenitis_suppurativa_cf` | 1 | 3 | 9 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
+| Inpatient Derm Consult | `dermatology_inpatient_consult_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Melanoma | `dermatology_melanoma_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Melanoma | `dermatology_melanoma_management_cf` | 1 | 2 | 8 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Melanoma | `melanoma_cf` | 1 | 2 | 9 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Melanoma Staging and Treatment | `dermatology_melanoma_staging_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Melanoma Surveillance | `dermatology_melanoma_surveillance_cf` | 1 | 3 | 19 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Melanoma Surveillance | `melanoma_surveillance_cf` | 1 | 3 | 9 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
+| Metastatic Melanoma | `dermatology_melanoma_metastatic_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Pemphigus Vulgaris | `dermatology_pemphigus_vulgaris_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Pemphigus and Bullous Pemphigoid | `dermatology_pemphigus_bullous_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Psoriasis | `dermatology_psoriasis_cf` | 1 | 3 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Psoriasis (Advanced Biologics) | `dermatology_psoriasis_depth_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Psoriasis + PsA | `dermatology_psoriasis_psa_cf` | 1 | 2 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Psoriasis / PsA Management | `psoriasis_management_cf` | 1 | 3 | 12 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
+| Psoriasis Biologic Selection | `dermatology_psoriasis_biologic_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Psoriasis Biologics | `dermatology_psoriasis_biologics_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Psoriasis Management | `dermatology_psoriasis_management_cf` | 1 | 3 | 17 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Psoriasis Systemic | `dermatology_psoriasis_systemic_cf` | 1 | 2 | 10 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Rosacea | `dermatology_rosacea_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Rosacea Management | `rosacea_management_cf` | 1 | 3 | 8 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
+| Skin Cancer Eval | `dermatology_skin_cancer_cf` | 1 | 3 | 12 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Vitiligo Management | `vitiligo_management_cf` | 1 | 3 | 12 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
+
+### RCM (34 forms — UI 34/34 live · DB 29 built, 1 partial, 2 missing, 2 unbound)
 
 | Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -1374,6 +1680,7 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 | ICD-CPT Rules | `icd_cpt_rules` | 2 | 2 | 12 | ✅ | ✅ |  |  | DB-only |  |
 | Payments | `PAYMENTS` | 1 | 1 | 10 | ✅ | ✅ | `PAYMENTS` |  | DB-only |  |
 | Payments | `payments_cf` | 1 | 3 | 27 | ✅ | ✅ | `PAYMENTS` | 🔁 `payments.html` | DB-only |  |
+| Prior Auth Request | `prior_authorization_request_cf` | 1 | 3 | 14 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Prior Authorizations | `AUTHORIZATIONS` | 1 | 1 | 14 | ✅ | ✅ | `AUDIT_LOG`, `AUTHORIZATIONS`, `AUTH_REQUIRED_RULES`, `PRACTICES` |  | DB-only |  |
 | Quality Measures | `QUALITY_MEASURES` | 1 | 1 | 7 | ✅ | ✅ |  |  | DB-only |  |
 | Reconciliation | `RECONCILIATION` | 1 | 1 | 10 | ✅ | ✅ | `CLAIMS`, `PATIENTS`, `PAYMENTS`, `PRACTICES` |  | DB-only |  |
@@ -1387,41 +1694,61 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 | Scheduled Reports | `SCHEDULED_REPORTS` | 1 | 1 | 11 | ✅ | ✅ | `PRACTICES`, `SCHEDULED_REPORTS` |  | DB-only |  |
 | Sliding Fee Schedules | `SLIDING_FEE_SCHEDULES` | 1 | 1 | 7 | ✅ | ✅ | `PRACTICES` |  | DB-only |  |
 
-### Dermatology (31 forms — UI 31/31 live · DB 5 built, 0 partial, 0 missing, 26 unbound)
+### Allergy and Immunology (23 forms — UI 23/23 live · DB 1 built, 0 partial, 0 missing, 22 unbound)
 
 | Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Acne Management | `dermatology_acne_cf` | 1 | 2 | 9 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Acne Treatment | `dermatology_acne_treatment_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Acne Vulgaris | `acne_vulgaris_cf` | 1 | 3 | 9 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
-| Acne Vulgaris | `dermatology_acne_vulgaris_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Acne and Rosacea | `dermatology_acne_rosacea_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Atopic Dermatitis | `dermatology_atopic_dermatitis_depth_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Atopic Dermatitis | `dermatology_atopic_dermatitis_cf` | 1 | 3 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Autoimmune Bullous Diseases | `dermatology_bullous_diseases_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| CTCL: Mycosis Fungoides | `dermatology_ctcl_mycosis_fungoides_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Hidradenitis Suppurativa | `dermatology_hidradenitis_suppurativa_cf` | 1 | 2 | 3 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Hidradenitis Suppurativa | `hidradenitis_suppurativa_cf` | 1 | 3 | 9 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
-| Inpatient Derm Consult | `dermatology_inpatient_consult_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Melanoma | `dermatology_melanoma_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Melanoma | `dermatology_melanoma_management_cf` | 1 | 2 | 8 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Melanoma | `melanoma_cf` | 1 | 2 | 9 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Melanoma Staging and Treatment | `dermatology_melanoma_staging_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Melanoma Surveillance | `dermatology_melanoma_surveillance_cf` | 1 | 3 | 19 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Pemphigus Vulgaris | `dermatology_pemphigus_vulgaris_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Pemphigus and Bullous Pemphigoid | `dermatology_pemphigus_bullous_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Psoriasis | `dermatology_psoriasis_cf` | 1 | 3 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Psoriasis (Advanced Biologics) | `dermatology_psoriasis_depth_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Psoriasis + PsA | `dermatology_psoriasis_psa_cf` | 1 | 2 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Psoriasis / PsA Management | `psoriasis_management_cf` | 1 | 3 | 12 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
-| Psoriasis Biologic Selection | `dermatology_psoriasis_biologic_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Psoriasis Biologics | `dermatology_psoriasis_biologics_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Psoriasis Management | `dermatology_psoriasis_management_cf` | 1 | 3 | 17 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Psoriasis Systemic | `dermatology_psoriasis_systemic_cf` | 1 | 2 | 10 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Rosacea | `dermatology_rosacea_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Rosacea Management | `rosacea_management_cf` | 1 | 3 | 8 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
-| Skin Cancer Eval | `dermatology_skin_cancer_cf` | 1 | 3 | 12 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Vitiligo Management | `vitiligo_management_cf` | 1 | 3 | 12 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
+| Allergic Rhinitis Asthma | `allergy_allergic_asthma_rhinitis_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Anaphylaxis | `allergy_immunology_anaphylaxis_cf` | 1 | 2 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Anaphylaxis | `allergy_anaphylaxis_cf` | 1 | 3 | 20 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Angioedema | `angioedema_evaluation_cf` | 1 | 3 | 12 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Drug Allergy | `allergy_drug_hypersensitivity_cf` | 1 | 3 | 20 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Drug Allergy / Challenge | `allergy_immunology_drug_allergy_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Drug Allergy Eval | `drug_allergy_evaluation_cf` | 1 | 3 | 13 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Drug Allergy Evaluation | `allergy_drug_allergy_delabeling_cf` | 1 | 2 | 13 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Eosinophilic Disorders | `eosinophilic_disorders_cf` | 1 | 3 | 10 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Food Allergy | `allergy_food_allergy_cf` | 1 | 3 | 22 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Food Allergy (OIT / OFC) | `allergy_immunology_food_allergy_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Food Allergy Eval | `food_allergy_evaluation_cf` | 1 | 3 | 15 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Food Allergy Management | `food_allergy_management_cf` | 1 | 2 | 7 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
+| Hereditary Angioedema (HAE) | `allergy_immunology_hereditary_angioedema_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Immunodeficiency | `immunodeficiency_cf` | 1 | 3 | 12 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Immunodeficiency Workup | `immunodeficiency_workup_cf` | 1 | 3 | 17 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Immunotherapy | `allergy_immunotherapy_cf` | 1 | 3 | 14 | ✅ | ⬜ |  |  | ✅ | no binding — cannot persist |
+| Primary Immunodeficiency | `allergy_immunology_immunodeficiency_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Primary Immunodeficiency | `allergy_primary_immunodeficiency_cf` | 1 | 3 | 13 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Primary Immunodeficiency | `immunology_primary_immunodeficiency_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| SCIT Injection Visit | `allergy_scit_injection_cf` | 1 | 3 | 18 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Severe Asthma Biologic | `allergy_immunology_asthma_biologic_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Severe Asthma Biologics | `allergy_immunology_asthma_biologics_cf` | 1 | 2 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+
+### Urology (23 forms — UI 23/23 live · DB 5 built, 0 partial, 0 missing, 18 unbound)
+
+| Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| BPH / LUTS | `bph_urology_cf` | 1 | 3 | 11 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| BPH / LUTS | `urology_bph_luts_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| BPH / LUTS | `urology_bph_cf` | 1 | 3 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| BPH Comprehensive | `urology_benign_prostatic_hyperplasia_depth_cf` | 1 | 3 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| BPH Management | `benign_prostatic_hyperplasia_cf` | 1 | 3 | 10 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
+| BPH Management | `urology_bph_management_cf` | 1 | 3 | 13 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Bladder Cancer | `urology_bladder_cancer_surveillance_cf` | 1 | 2 | 8 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Erectile Dysfunction | `erectile_dysfunction_cf` | 1 | 3 | 10 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
+| Erectile Dysfunction | `urology_erectile_dysfunction_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Kidney Stone Management | `urology_kidney_stone_cf` | 1 | 3 | 21 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Kidney Stones | `urology_kidney_stones_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Kidney Stones | `urology_nephrolithiasis_cf` | 1 | 4 | 31 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Kidney Stones / Urolithiasis | `urology_urolithiasis_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Male Hypogonadism / Low T | `male_hypogonadism_cf` | 1 | 3 | 16 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
+| Male Infertility | `urology_male_infertility_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Overactive Bladder | `urology_overactive_bladder_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Pelvic Floor Dysfunction | `pelvic_floor_cf` | 1 | 3 | 10 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
+| Prostate Cancer | `prostate_cancer_cf` | 1 | 2 | 8 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Prostate Cancer | `urology_prostate_cancer_cf` | 1 | 2 | 9 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Testicular Cancer | `urology_testicular_cancer_cf` | 1 | 4 | 26 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Urinary Incontinence | `urinary_incontinence_cf` | 1 | 3 | 9 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
+| Urinary Incontinence | `urology_urinary_incontinence_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Urinary Incontinence | `urology_incontinence_cf` | 1 | 3 | 12 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 
 ### Geriatrics (21 forms — UI 21/21 live · DB 1 built, 0 partial, 0 missing, 20 unbound)
 
@@ -1448,31 +1775,6 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 | Medication Review | `medication_review_geriatric_cf` | 1 | 3 | 14 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Memory Clinic | `geriatrics_memory_clinic_cf` | 1 | 3 | 10 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Polypharmacy / Deprescribing | `geriatrics_polypharmacy_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-
-### Urology (20 forms — UI 20/20 live · DB 2 built, 0 partial, 0 missing, 18 unbound)
-
-| Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
-|---|---|---|---|---|---|---|---|---|---|---|
-| BPH / LUTS | `bph_urology_cf` | 1 | 3 | 11 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| BPH / LUTS | `urology_bph_luts_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| BPH / LUTS | `urology_bph_cf` | 1 | 3 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| BPH Comprehensive | `urology_benign_prostatic_hyperplasia_depth_cf` | 1 | 3 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| BPH Management | `benign_prostatic_hyperplasia_cf` | 1 | 3 | 10 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
-| BPH Management | `urology_bph_management_cf` | 1 | 3 | 13 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Bladder Cancer | `urology_bladder_cancer_surveillance_cf` | 1 | 2 | 8 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Erectile Dysfunction | `urology_erectile_dysfunction_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Kidney Stone Management | `urology_kidney_stone_cf` | 1 | 3 | 21 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Kidney Stones | `urology_kidney_stones_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Kidney Stones | `urology_nephrolithiasis_cf` | 1 | 4 | 31 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Kidney Stones / Urolithiasis | `urology_urolithiasis_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Male Infertility | `urology_male_infertility_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Overactive Bladder | `urology_overactive_bladder_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Prostate Cancer | `prostate_cancer_cf` | 1 | 2 | 8 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Prostate Cancer | `urology_prostate_cancer_cf` | 1 | 2 | 9 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Testicular Cancer | `urology_testicular_cancer_cf` | 1 | 4 | 26 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Urinary Incontinence | `urinary_incontinence_cf` | 1 | 3 | 9 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
-| Urinary Incontinence | `urology_incontinence_cf` | 1 | 3 | 12 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Urinary Incontinence | `urology_urinary_incontinence_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 
 ### Specialty (19 forms — UI 19/19 live · DB 19 built, 0 partial, 0 missing, 0 unbound)
 
@@ -1533,9 +1835,9 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 | Care Roles | `care_roles` | 1 | 1 | 4 | ✅ | ✅ | `CARE_ROLES` |  | DB-only |  |
 | Code Search | `reference_coding_search_cf` | 1 | 2 | 11 | ✅ | ✅ | `CHARGE_MASTER`, `PRACTICES` |  | DB-only |  |
 | Code Search | `REFERENCE_CODING_SEARCH` | 1 | 1 | 5 | ✅ | ✅ | `CHARGE_MASTER`, `PRACTICES` |  | DB-only |  |
-| ICD-10 Stats | `reference_icd10_stats_cf` | 1 | 1 | 4 | ✅ | ✅ |  |  | DB-only |  |
 | ICD-10 Stats | `REFERENCE_ICD10_STATS` | 1 | 1 | 4 | ✅ | ✅ |  |  | DB-only |  |
 | ICD-10 Stats | `reference_icd10_stats` | 1 | 1 | 4 | ✅ | ✅ |  |  | DB-only |  |
+| ICD-10 Stats | `reference_icd10_stats_cf` | 1 | 1 | 4 | ✅ | ✅ |  |  | DB-only |  |
 | Medication Search | `reference_medications_search_cf` | 2 | 3 | 17 | ✅ | ✅ |  |  | DB-only |  |
 | Medication Stats | `REFERENCE_MEDICATIONS_STATS` | 1 | 1 | 5 | ✅ | ✅ |  |  | DB-only |  |
 | Medication Stats | `reference_medications_stats_cf` | 1 | 1 | 5 | ✅ | ✅ |  |  | DB-only |  |
@@ -1604,8 +1906,8 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 | Sepsis Hour-1 Bundle | `emergency_medicine_sepsis_protocol_cf` | 1 | 3 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Sepsis Resuscitation (Hour-1 Bundle) | `emergency_medicine_sepsis_resuscitation_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Stroke Code / tPA / Thrombectomy | `emergency_medicine_stroke_code_cf` | 1 | 3 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Toxicology / Overdose | `emergency_medicine_toxicology_cf` | 1 | 2 | 3 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Toxicology / Overdose | `emergency_toxicology_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Toxicology / Overdose | `emergency_medicine_toxicology_cf` | 1 | 2 | 3 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 
 ### Internal Medicine (16 forms — UI 16/16 live · DB 0 built, 0 partial, 0 missing, 16 unbound)
 
@@ -1688,6 +1990,25 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 | Retinal Diseases | `ophthalmology_retinal_diseases_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Uveitis | `ophthalmology_uveitis_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 
+### Neonatology (14 forms — UI 14/14 live · DB 1 built, 0 partial, 0 missing, 13 unbound)
+
+| Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| CHD Newborn Eval | `nicu_congenital_heart_disease_cf` | 1 | 3 | 7 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| HIE Cooling Protocol | `nicu_hypoxic_ischemic_encephalopathy_cf` | 1 | 3 | 11 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| NICU Admission | `nicu_admission_cf` | 1 | 4 | 20 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| NICU Graduate Follow-Up | `neonatology_nicu_graduate_followup_cf` | 1 | 2 | 15 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| NICU Graduate Follow-Up | `neonatal_icu_followup_cf` | 1 | 3 | 11 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
+| NICU Preemie Progress | `nicu_premature_infant_cf` | 1 | 4 | 17 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| NICU Prematurity Management | `neonatology_prematurity_management_cf` | 1 | 3 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| NICU: RDS / Surfactant | `nicu_rds_surfactant_cf` | 1 | 2 | 10 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Neonatal Jaundice | `nicu_neonatal_jaundice_cf` | 1 | 3 | 12 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Neonatal Jaundice | `neonatology_jaundice_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Neonatal Jaundice (Phototherapy) | `neonatology_neonatal_jaundice_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Neonatal RDS | `neonatology_rds_surfactant_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Neonatal Sepsis | `nicu_sepsis_evaluation_cf` | 1 | 3 | 8 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Neonatal Sepsis (EOS/LOS) | `neonatology_neonatal_sepsis_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+
 ### Hepatology (13 forms — UI 13/13 live · DB 0 built, 0 partial, 0 missing, 13 unbound)
 
 | Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
@@ -1706,24 +2027,6 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 | Portal Hypertension (Varices/SBP) | `hepatology_portal_hypertension_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Viral Hepatitis | `hepatology_viral_hepatitis_cf` | 1 | 2 | 9 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 
-### Neonatology (13 forms — UI 13/13 live · DB 0 built, 0 partial, 0 missing, 13 unbound)
-
-| Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
-|---|---|---|---|---|---|---|---|---|---|---|
-| CHD Newborn Eval | `nicu_congenital_heart_disease_cf` | 1 | 3 | 7 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| HIE Cooling Protocol | `nicu_hypoxic_ischemic_encephalopathy_cf` | 1 | 3 | 11 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| NICU Admission | `nicu_admission_cf` | 1 | 4 | 20 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| NICU Graduate Follow-Up | `neonatology_nicu_graduate_followup_cf` | 1 | 2 | 15 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| NICU Preemie Progress | `nicu_premature_infant_cf` | 1 | 4 | 17 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| NICU Prematurity Management | `neonatology_prematurity_management_cf` | 1 | 3 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| NICU: RDS / Surfactant | `nicu_rds_surfactant_cf` | 1 | 2 | 10 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Neonatal Jaundice | `neonatology_jaundice_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Neonatal Jaundice | `nicu_neonatal_jaundice_cf` | 1 | 3 | 12 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Neonatal Jaundice (Phototherapy) | `neonatology_neonatal_jaundice_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Neonatal RDS | `neonatology_rds_surfactant_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Neonatal Sepsis | `nicu_sepsis_evaluation_cf` | 1 | 3 | 8 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Neonatal Sepsis (EOS/LOS) | `neonatology_neonatal_sepsis_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-
 ### Palliative Care (13 forms — UI 13/13 live · DB 0 built, 0 partial, 0 missing, 13 unbound)
 
 | Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
@@ -1739,8 +2042,8 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 | Palliative Dyspnea | `dyspnea_palliative_cf` | 1 | 2 | 9 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Palliative Pain Mgmt | `pain_management_palliative_cf` | 1 | 5 | 18 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Palliative Symptom Management | `palliative_symptom_management_cf` | 1 | 3 | 16 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Palliative Symptom Management | `palliative_care_symptom_cf` | 1 | 3 | 8 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Palliative Symptom Management | `palliative_care_symptom_management_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Palliative Symptom Management | `palliative_care_symptom_cf` | 1 | 3 | 8 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 
 ### Primary Care (13 forms — UI 13/13 live · DB 0 built, 0 partial, 0 missing, 13 unbound)
 
@@ -1759,6 +2062,23 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 | Transition of Care | `transition_of_care_visit_cf` | 1 | 4 | 15 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | URI / Cold | `upper_respiratory_infection_cf` | 1 | 3 | 23 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | UTI | `urinary_tract_infection_cf` | 1 | 3 | 19 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+
+### Hematology/Oncology (12 forms — UI 12/12 live · DB 1 built, 0 partial, 0 missing, 11 unbound)
+
+| Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| ALL Leukemia | `hematology_acute_lymphoblastic_leukemia_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| APL Leukemia | `hematology_apl_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Acute Leukemia | `hematology_leukemia_cf` | 1 | 2 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Cervical Cancer Staging | `oncology_cervical_cancer_staging_cf` | 1 | 2 | 3 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Coagulation / Bleeding | `hematology_coagulation_cf` | 1 | 2 | 3 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| DLBCL Lymphoma | `hematology_dlbcl_lymphoma_cf` | 1 | 2 | 3 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| DLBCL Treatment | `oncology_lymphoma_diffuse_large_bcell_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Hodgkin Lymphoma | `hematology_hodgkin_lymphoma_cf` | 1 | 2 | 3 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Lymphoma Hodgkin NHL | `hematology_lymphoma_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Lymphoma Management | `lymphoma_management_cf` | 1 | 3 | 10 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
+| Lymphoma Surveillance | `hematology_lymphoma_surveillance_cf` | 1 | 3 | 15 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Pediatric ALL Treatment | `pediatrics_leukemia_induction_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 
 ### Scheduling (12 forms — UI 12/12 live · DB 10 built, 0 partial, 1 missing, 1 unbound)
 
@@ -1865,19 +2185,6 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 | Sleep Apnea OSA | `sleep_medicine_osa_cf` | 1 | 3 | 25 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Sleep Study Interp | `sleep_study_interpretation_cf` | 1 | 3 | 20 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 
-### Allergy and Immunology (8 forms — UI 8/8 live · DB 0 built, 0 partial, 0 missing, 8 unbound)
-
-| Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Anaphylaxis | `allergy_immunology_anaphylaxis_cf` | 1 | 2 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Anaphylaxis | `allergy_anaphylaxis_cf` | 1 | 3 | 20 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Drug Allergy | `allergy_drug_hypersensitivity_cf` | 1 | 3 | 20 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Drug Allergy / Challenge | `allergy_immunology_drug_allergy_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Food Allergy | `allergy_food_allergy_cf` | 1 | 3 | 22 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Immunotherapy | `allergy_immunotherapy_cf` | 1 | 3 | 14 | ✅ | ⬜ |  |  | ✅ | no binding — cannot persist |
-| Primary Immunodeficiency | `allergy_immunology_immunodeficiency_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Severe Asthma Biologics | `allergy_immunology_asthma_biologics_cf` | 1 | 2 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-
 ### Colorectal Surgery (8 forms — UI 8/8 live · DB 0 built, 0 partial, 0 missing, 8 unbound)
 
 | Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
@@ -1959,8 +2266,8 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 
 | Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Gestational Diabetes | `obstetrics_gestational_diabetes_cf` | 1 | 2 | 9 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Gestational Diabetes | `obstetrics_gdm_management_cf` | 1 | 2 | 10 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Gestational Diabetes | `obstetrics_gestational_diabetes_cf` | 1 | 2 | 9 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | High-Risk Pregnancy | `obstetrics_high_risk_pregnancy_cf` | 1 | 3 | 15 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Preeclampsia | `obstetrics_preeclampsia_cf` | 1 | 2 | 9 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Prenatal Visit | `obstetrics_prenatal_visit_cf` | 1 | 3 | 23 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
@@ -2015,6 +2322,18 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 | Prediabetes Prevention | `preventive_prediabetes_metabolic_cf` | 1 | 4 | 27 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Travel Medicine | `travel_medicine_cf` | 1 | 3 | 17 | ✅ | ⬜ |  |  | ✅ | no binding — cannot persist |
 
+### Urology Oncology (7 forms — UI 7/7 live · DB 0 built, 0 partial, 0 missing, 7 unbound)
+
+| Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Bladder Cancer | `urology_bladder_cancer_depth_cf` | 1 | 2 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Bladder Cancer | `urology_bladder_cancer_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Bladder Cancer | `urology_oncology_bladder_cancer_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Prostate Cancer | `urology_oncology_prostate_cancer_detail_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Prostate Cancer — AS vs. Treatment | `urology_prostate_cancer_active_surveillance_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Renal Cell Carcinoma | `urology_oncology_renal_cell_carcinoma_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Renal Cell Carcinoma | `urology_kidney_cancer_cf` | 1 | 2 | 3 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+
 ### Women's Health (7 forms — UI 7/7 live · DB 1 built, 0 partial, 0 missing, 6 unbound)
 
 | Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
@@ -2026,17 +2345,6 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 | Pelvic Floor | `female_pelvic_medicine_cf` | 1 | 3 | 11 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Postpartum Visit | `postpartum_care_cf` | 1 | 3 | 13 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
 | REI / Infertility | `reproductive_endocrinology_cf` | 1 | 2 | 9 | ✅ | ⬜ |  |  | ✅ | no binding — cannot persist |
-
-### Allergy / Immunology (6 forms — UI 6/6 live · DB 1 built, 0 partial, 0 missing, 5 unbound)
-
-| Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Angioedema | `angioedema_evaluation_cf` | 1 | 3 | 12 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Drug Allergy Eval | `drug_allergy_evaluation_cf` | 1 | 3 | 13 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Eosinophilic Disorders | `eosinophilic_disorders_cf` | 1 | 3 | 10 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Food Allergy Eval | `food_allergy_evaluation_cf` | 1 | 3 | 15 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Food Allergy Management | `food_allergy_management_cf` | 1 | 2 | 7 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
-| Immunodeficiency Workup | `immunodeficiency_workup_cf` | 1 | 3 | 17 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 
 ### Clinical Nutrition (6 forms — UI 6/6 live · DB 0 built, 0 partial, 0 missing, 6 unbound)
 
@@ -2191,16 +2499,6 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 | Metabolic Genetics | `clinical_genetics_metabolic_cf` | 1 | 2 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Newborn Screening (NBS / RUSP) | `clinical_genetics_newborn_screening_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 
-### Hematology/Oncology (5 forms — UI 5/5 live · DB 0 built, 0 partial, 0 missing, 5 unbound)
-
-| Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
-|---|---|---|---|---|---|---|---|---|---|---|
-| ALL Leukemia | `hematology_acute_lymphoblastic_leukemia_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| APL Leukemia | `hematology_apl_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| DLBCL Lymphoma | `hematology_dlbcl_lymphoma_cf` | 1 | 2 | 3 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Hodgkin Lymphoma | `hematology_hodgkin_lymphoma_cf` | 1 | 2 | 3 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Lymphoma Hodgkin NHL | `hematology_lymphoma_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-
 ### Interventional Radiology (5 forms — UI 5/5 live · DB 0 built, 0 partial, 0 missing, 5 unbound)
 
 | Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
@@ -2230,6 +2528,16 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 | Lung Cancer | `medical_oncology_lung_cancer_cf` | 1 | 3 | 6 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Metastatic Breast Cancer | `medical_oncology_breast_cancer_advanced_cf` | 1 | 2 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Prostate Cancer | `medical_oncology_prostate_cancer_cf` | 1 | 3 | 6 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+
+### OB/GYN (5 forms — UI 5/5 live · DB 1 built, 0 partial, 0 missing, 4 unbound)
+
+| Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Contraception | `obstetrics_contraception_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Gestational Diabetes | `obgyn_gestational_diabetes_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Postpartum Hemorrhage | `obgyn_postpartum_hemorrhage_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Preeclampsia | `obgyn_preeclampsia_eclampsia_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Prenatal Care Follow-Up | `prenatal_care_followup_cf` | 1 | 3 | 12 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
 
 ### Preventive (5 forms — UI 5/5 live · DB 5 built, 0 partial, 0 missing, 0 unbound)
 
@@ -2261,16 +2569,6 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 | Mesenteric Ischemia | `surgery_acute_mesenteric_ischemia_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Trauma and Acute Abdomen | `surgery_trauma_acute_abdomen_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 
-### Urology Oncology (5 forms — UI 5/5 live · DB 0 built, 0 partial, 0 missing, 5 unbound)
-
-| Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Bladder Cancer | `urology_bladder_cancer_depth_cf` | 1 | 2 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Bladder Cancer | `urology_oncology_bladder_cancer_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Prostate Cancer | `urology_oncology_prostate_cancer_detail_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Renal Cell Carcinoma | `urology_oncology_renal_cell_carcinoma_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Renal Cell Carcinoma | `urology_kidney_cancer_cf` | 1 | 2 | 3 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-
 ### Vascular (5 forms — UI 5/5 live · DB 1 built, 0 partial, 0 missing, 4 unbound)
 
 | Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
@@ -2300,15 +2598,6 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 | OUD / MOUD | `addiction_medicine_opioid_use_disorder_cf` | 1 | 3 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | OUD Assessment and MOUD | `addiction_oud_assessment_cf` | 1 | 4 | 27 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 
-### Aesthetics (4 forms — UI 4/4 live · DB 4 built, 0 partial, 0 missing, 0 unbound)
-
-| Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Aesthetic Consents | `aesthetic_consents_cf` | 1 | 3 | 16 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES` |  | ✅ |  |
-| Aesthetic Intake & Skin Assessment | `aesthetic_intake_cf` | 1 | 3 | 16 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES` |  | ✅ |  |
-| Before & After Photos | `aesthetic_photos_cf` | 1 | 1 | 9 | ✅ | ✅ | `APPEALS`, `AUTHORIZATIONS`, `CLAIMS`, `DENIALS`, `DOCUMENTS`, `DOCUMENT_ACCESS_LOG`, `DOCUMENT_FOLDERS`, `PATIENTS`, `PRACTICES` |  | ✅ |  |
-| Cosmetic Injection Log | `aesthetic_injection_log_cf` | 1 | 3 | 24 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES` |  | ✅ |  |
-
 ### Communication (4 forms — UI 4/4 live · DB 4 built, 0 partial, 0 missing, 0 unbound)
 
 | Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
@@ -2318,15 +2607,6 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 | Messages | `message_center_cf` | 1 | 2 | 11 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
 | Portal Message | `portal_message_cf` | 1 | 3 | 13 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
 
-### Hematology / Oncology (4 forms — UI 4/4 live · DB 1 built, 0 partial, 0 missing, 3 unbound)
-
-| Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Cervical Cancer Staging | `oncology_cervical_cancer_staging_cf` | 1 | 2 | 3 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| DLBCL Treatment | `oncology_lymphoma_diffuse_large_bcell_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Lymphoma Management | `lymphoma_management_cf` | 1 | 3 | 10 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
-| Pediatric ALL Treatment | `pediatrics_leukemia_induction_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-
 ### Hospitalist (4 forms — UI 4/4 live · DB 0 built, 0 partial, 0 missing, 4 unbound)
 
 | Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
@@ -2335,15 +2615,6 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 | Care Transition | `care_transition_cf` | 1 | 2 | 7 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Discharge Summary | `hospital_discharge_summary_cf` | 1 | 3 | 15 | ✅ | ⬜ |  |  | ✅ | no binding — cannot persist |
 | Rapid Response | `rapid_response_note_cf` | 1 | 3 | 10 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-
-### OB/GYN (4 forms — UI 4/4 live · DB 1 built, 0 partial, 0 missing, 3 unbound)
-
-| Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Gestational Diabetes | `obgyn_gestational_diabetes_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Postpartum Hemorrhage | `obgyn_postpartum_hemorrhage_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Preeclampsia | `obgyn_preeclampsia_eclampsia_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Prenatal Care Follow-Up | `prenatal_care_followup_cf` | 1 | 3 | 12 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
 
 ### Perioperative (4 forms — UI 4/4 live · DB 3 built, 0 partial, 0 missing, 1 unbound)
 
@@ -2381,30 +2652,13 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 | New Patient Telehealth | `telehealth_new_patient_cf` | 1 | 6 | 34 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | RPM Review | `remote_patient_monitoring_cf` | 1 | 3 | 13 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 
-### Workflow (4 forms — UI 4/4 live · DB 4 built, 0 partial, 0 missing, 0 unbound)
+### Aesthetics (3 forms — UI 3/3 live · DB 0 built, 3 partial, 0 missing, 0 unbound)
 
 | Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Workflow Board | `workflow_board_cf` | 3 | 8 | 44 | ✅ | ✅ | `APPOINTMENTS`, `CHARGE_REVIEW_QUEUE`, `CLAIMS`, `CLINICAL_TASKS`, `DENIALS`, `ENCOUNTERS`, `PORTAL_PATIENT_ESTABLISHMENT_REQUESTS`, `PORTAL_USERS`, `PRACTICES` |  | DB-only |  |
-| Workflow Definitions | `workflows_cf` | 3 | 3 | 16 | ✅ | ✅ |  |  | DB-only |  |
-| Workflow Events | `workflow_events_cf` | 3 | 3 | 30 | ✅ | ✅ | `PRACTICES`, `SOURCE_RECORD_EVENTS` |  | DB-only |  |
-| Workflows | `WORKFLOWS` | 1 | 2 | 11 | ✅ | ✅ |  |  | DB-only |  |
-
-### Allergy (3 forms — UI 3/3 live · DB 0 built, 0 partial, 0 missing, 3 unbound)
-
-| Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Allergic Rhinitis Asthma | `allergy_allergic_asthma_rhinitis_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Drug Allergy Evaluation | `allergy_drug_allergy_delabeling_cf` | 1 | 2 | 13 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| SCIT Injection Visit | `allergy_scit_injection_cf` | 1 | 3 | 18 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-
-### Allergy/Immunology (3 forms — UI 3/3 live · DB 0 built, 0 partial, 0 missing, 3 unbound)
-
-| Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Hereditary Angioedema (HAE) | `allergy_immunology_hereditary_angioedema_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Primary Immunodeficiency | `allergy_primary_immunodeficiency_cf` | 1 | 3 | 13 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Severe Asthma Biologic | `allergy_immunology_asthma_biologic_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+| Aesthetic Consents | `aesthetic_consents_cf` | 1 | 3 | 16 | ✅ | 🟡 | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES` |  | ✅ | 404: `/api/aesthetic-consents`, `/api/aesthetic-consents/{id}`, `/api/aesthetic-consents/{id}/sign` +1 |
+| Aesthetic Intake & Skin Assessment | `aesthetic_intake_cf` | 1 | 4 | 19 | ✅ | 🟡 | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES` |  | ✅ | 404: `/api/aesthetic-intakes`, `/api/aesthetic-intakes/{id}`, `/api/aesthetic-intakes/{id}/review` |
+| Cosmetic Injection Log | `aesthetic_injection_log_cf` | 1 | 3 | 24 | ✅ | 🟡 | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES` |  | ✅ | 404: `/api/aesthetic-treatments`, `/api/aesthetic-treatments/{id}` |
 
 ### Care Management (3 forms — UI 3/3 live · DB 1 built, 0 partial, 0 missing, 2 unbound)
 
@@ -2438,14 +2692,6 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 | Endometrial Cancer | `gynecology_oncology_endometrial_cancer_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Ovarian Cancer | `gynecology_oncology_ovarian_cancer_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 
-### Hematology Oncology (3 forms — UI 3/3 live · DB 0 built, 0 partial, 0 missing, 3 unbound)
-
-| Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Acute Leukemia | `hematology_leukemia_cf` | 1 | 2 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Coagulation / Bleeding | `hematology_coagulation_cf` | 1 | 2 | 3 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Lymphoma Surveillance | `hematology_lymphoma_surveillance_cf` | 1 | 3 | 15 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-
 ### Neurosurgery (3 forms — UI 3/3 live · DB 0 built, 0 partial, 0 missing, 3 unbound)
 
 | Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
@@ -2453,6 +2699,14 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 | Cerebrovascular Surgery | `neurosurgery_vascular_cf` | 1 | 2 | 5 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Craniotomy / Brain Tumor | `neurosurgery_craniotomy_cf` | 1 | 2 | 6 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Spine Surgery | `neurosurgery_spine_degenerative_cf` | 1 | 3 | 6 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
+
+### OB/GYN / Endocrinology (3 forms — UI 3/3 live · DB 3 built, 0 partial, 0 missing, 0 unbound)
+
+| Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Gestational Diabetes | `gestational_diabetes_cf` | 1 | 3 | 8 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
+| PCOS Management | `polycystic_ovary_syndrome_cf` | 1 | 3 | 13 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
+| Premature Ovarian Insufficiency | `premature_ovarian_insufficiency_cf` | 1 | 3 | 9 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
 
 ### Orders (3 forms — UI 3/3 live · DB 3 built, 0 partial, 0 missing, 0 unbound)
 
@@ -2493,6 +2747,14 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 | OT Evaluation | `occupational_therapy_eval_cf` | 1 | 3 | 17 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
 | Physical Therapy Visit | `physical_therapy_visit_cf` | 1 | 4 | 15 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
 | SLP Evaluation | `speech_therapy_eval_cf` | 1 | 3 | 14 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
+
+### Workflow (3 forms — UI 3/3 live · DB 3 built, 0 partial, 0 missing, 0 unbound)
+
+| Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Workflow Definitions | `workflows_cf` | 3 | 3 | 16 | ✅ | ✅ |  |  | DB-only |  |
+| Workflow Events | `workflow_events_cf` | 3 | 3 | 30 | ✅ | ✅ | `PRACTICES`, `SOURCE_RECORD_EVENTS` |  | DB-only |  |
+| Workflows | `WORKFLOWS` | 1 | 2 | 11 | ✅ | ✅ |  |  | DB-only |  |
 
 ### Administration (2 forms — UI 2/2 live · DB 2 built, 0 partial, 0 missing, 0 unbound)
 
@@ -2536,26 +2798,12 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 | Inpatient Symptom Management | `hospice_inpatient_pain_management_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 | Palliative Prognostication / ACP | `palliative_care_prognosis_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 
-### Immunology (2 forms — UI 2/2 live · DB 0 built, 0 partial, 0 missing, 2 unbound)
-
-| Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Immunodeficiency | `immunodeficiency_cf` | 1 | 3 | 12 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-| Primary Immunodeficiency | `immunology_primary_immunodeficiency_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-
 ### Kanban (2 forms — UI 2/2 live · DB 2 built, 0 partial, 0 missing, 0 unbound)
 
 | Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Manual Cards | `kanban_manual_cards_cf` | 2 | 2 | 14 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `KANBAN_MANUAL_CARDS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES` |  | DB-only |  |
 | Schedule Requests | `kanban_schedule_requests_cf` | 3 | 3 | 18 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `KANBAN_SCHEDULE_REQUESTS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES` |  | DB-only |  |
-
-### OB/GYN / Endocrinology (2 forms — UI 2/2 live · DB 2 built, 0 partial, 0 missing, 0 unbound)
-
-| Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Gestational Diabetes | `gestational_diabetes_cf` | 1 | 3 | 8 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
-| Premature Ovarian Insufficiency | `premature_ovarian_insufficiency_cf` | 1 | 3 | 9 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
 
 ### Occupational Health (2 forms — UI 2/2 live · DB 1 built, 0 partial, 0 missing, 1 unbound)
 
@@ -2681,12 +2929,6 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 |---|---|---|---|---|---|---|---|---|---|---|
 | Prior Authorization | `prior_authorization_cf` | 1 | 3 | 22 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
 
-### Allergy-Immunology (1 forms — UI 1/1 live · DB 0 built, 0 partial, 0 missing, 1 unbound)
-
-| Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Food Allergy (OIT / OFC) | `allergy_immunology_food_allergy_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-
 ### Analytics (1 forms — UI 1/1 live · DB 1 built, 0 partial, 0 missing, 0 unbound)
 
 | Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
@@ -2698,12 +2940,6 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 | Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Bariatric Surgery Periop | `bariatric_surgery_periop_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-
-### Cardiology/EP (1 forms — UI 1/1 live · DB 0 built, 0 partial, 0 missing, 1 unbound)
-
-| Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Atrial Flutter (CTI Ablation) | `cardiology_electrophysiology_atrial_flutter_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 
 ### Clinical Pharmacology (1 forms — UI 1/1 live · DB 0 built, 0 partial, 0 missing, 1 unbound)
 
@@ -2729,24 +2965,6 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 |---|---|---|---|---|---|---|---|---|---|---|
 | Dashboard | `dashboard_cf` | 1 | 2 | 14 | ✅ | ✅ | `CLAIMS`, `DENIALS`, `PAYMENTS`, `PRACTICES` |  | DB-only |  |
 
-### Dermatology / Allergy (1 forms — UI 1/1 live · DB 1 built, 0 partial, 0 missing, 0 unbound)
-
-| Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Atopic Dermatitis (Adult) | `atopic_dermatitis_adult_cf` | 1 | 3 | 10 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
-
-### Dermatology / Oncology (1 forms — UI 1/1 live · DB 1 built, 0 partial, 0 missing, 0 unbound)
-
-| Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Melanoma Surveillance | `melanoma_surveillance_cf` | 1 | 3 | 9 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
-
-### Dermatology/Oncology (1 forms — UI 1/1 live · DB 0 built, 0 partial, 0 missing, 1 unbound)
-
-| Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Metastatic Melanoma | `dermatology_melanoma_metastatic_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-
 ### Diagnostics (1 forms — UI 1/1 live · DB 1 built, 0 partial, 0 missing, 0 unbound)
 
 | Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
@@ -2770,24 +2988,6 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 | Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Thyroid Nodule / Parathyroid Surgery | `ent_thyroid_parathyroid_cf` | 1 | 2 | 3 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-
-### Endocrinology / Oncology (1 forms — UI 1/1 live · DB 1 built, 0 partial, 0 missing, 0 unbound)
-
-| Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Thyroid Cancer Follow-Up | `thyroid_cancer_followup_cf` | 1 | 3 | 9 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
-
-### Gastroenterology / Allergy (1 forms — UI 1/1 live · DB 1 built, 0 partial, 0 missing, 0 unbound)
-
-| Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Eosinophilic Esophagitis (EoE) | `eosinophilic_esophagitis_cf` | 1 | 3 | 9 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
-
-### Gastroenterology / GI Oncology (1 forms — UI 1/1 live · DB 0 built, 0 partial, 0 missing, 1 unbound)
-
-| Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Pancreatic Cancer | `gastroenterology_pancreatic_cancer_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 
 ### General (1 forms — UI 1/1 live · DB 1 built, 0 partial, 0 missing, 0 unbound)
 
@@ -2813,29 +3013,11 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 |---|---|---|---|---|---|---|---|---|---|---|
 | Acupuncture Intake | `integrative_acupuncture_intake_cf` | 1 | 3 | 22 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 
-### Neonatology / Developmental Pediatrics (1 forms — UI 1/1 live · DB 1 built, 0 partial, 0 missing, 0 unbound)
-
-| Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
-|---|---|---|---|---|---|---|---|---|---|---|
-| NICU Graduate Follow-Up | `neonatal_icu_followup_cf` | 1 | 3 | 11 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
-
 ### Nuclear Medicine (1 forms — UI 1/1 live · DB 0 built, 0 partial, 0 missing, 1 unbound)
 
 | Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Cardiac MPI / Nuclear Stress | `nuclear_medicine_cardiac_imaging_cf` | 1 | 2 | 3 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-
-### OB-GYN (1 forms — UI 1/1 live · DB 0 built, 0 partial, 0 missing, 1 unbound)
-
-| Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Contraception | `obstetrics_contraception_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-
-### OB-GYN / Endocrinology (1 forms — UI 1/1 live · DB 1 built, 0 partial, 0 missing, 0 unbound)
-
-| Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
-|---|---|---|---|---|---|---|---|---|---|---|
-| PCOS Management | `polycystic_ovary_syndrome_cf` | 1 | 3 | 13 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
 
 ### OB/GYN / Internal Medicine (1 forms — UI 1/1 live · DB 1 built, 0 partial, 0 missing, 0 unbound)
 
@@ -2909,24 +3091,6 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 |---|---|---|---|---|---|---|---|---|---|---|
 | Pediatric Appendicitis | `pediatric_surgery_appendicitis_cf` | 1 | 2 | 3 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 
-### Pediatrics / Endocrinology (1 forms — UI 1/1 live · DB 1 built, 0 partial, 0 missing, 0 unbound)
-
-| Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Pediatric T1DM | `pediatric_type1_diabetes_cf` | 1 | 3 | 10 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
-
-### Pediatrics / Gastroenterology (1 forms — UI 1/1 live · DB 1 built, 0 partial, 0 missing, 0 unbound)
-
-| Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Pediatric Constipation | `pediatric_constipation_cf` | 1 | 3 | 9 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
-
-### Pediatrics / Neonatology (1 forms — UI 1/1 live · DB 1 built, 0 partial, 0 missing, 0 unbound)
-
-| Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Newborn Jaundice / Hyperbilirubinemia | `newborn_hyperbilirubinemia_cf` | 1 | 3 | 13 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
-
 ### Perioperative Medicine (1 forms — UI 1/1 live · DB 0 built, 0 partial, 0 missing, 1 unbound)
 
 | Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
@@ -2969,59 +3133,11 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 |---|---|---|---|---|---|---|---|---|---|---|
 | Tobacco Cessation | `preventive_tobacco_cessation_cf` | 1 | 1 | 2 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 
-### Pulmonology / Thoracic Oncology (1 forms — UI 1/1 live · DB 0 built, 0 partial, 0 missing, 1 unbound)
-
-| Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Lung Cancer Biomarker-Guided | `pulmonology_lung_cancer_staging_cf` | 1 | 2 | 3 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-
-### RCM / Authorization (1 forms — UI 1/1 live · DB 0 built, 0 partial, 0 missing, 1 unbound)
-
-| Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Prior Auth Request | `prior_authorization_request_cf` | 1 | 3 | 14 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-
-### Rheumatology / Internal Medicine (1 forms — UI 1/1 live · DB 1 built, 0 partial, 0 missing, 0 unbound)
-
-| Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Gout Management | `gout_management_cf` | 1 | 3 | 11 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
-
 ### Security (1 forms — UI 1/1 live · DB 1 built, 0 partial, 0 missing, 0 unbound)
 
 | Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
 | MFA | `mfa_cf` | 4 | 5 | 18 | ✅ | ✅ | `AUDIT_LOG`, `ORGANIZATIONS`, `USERS`, `USER_MFA` |  | DB-only |  |
-
-### Urology / Endocrinology (1 forms — UI 1/1 live · DB 1 built, 0 partial, 0 missing, 0 unbound)
-
-| Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Male Hypogonadism / Low T | `male_hypogonadism_cf` | 1 | 3 | 16 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
-
-### Urology / Gynecology (1 forms — UI 1/1 live · DB 1 built, 0 partial, 0 missing, 0 unbound)
-
-| Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Pelvic Floor Dysfunction | `pelvic_floor_cf` | 1 | 3 | 10 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
-
-### Urology / Men's Health (1 forms — UI 1/1 live · DB 1 built, 0 partial, 0 missing, 0 unbound)
-
-| Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Erectile Dysfunction | `erectile_dysfunction_cf` | 1 | 3 | 10 | ✅ | ✅ | `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS` |  | DB-only |  |
-
-### Urology / Oncology (1 forms — UI 1/1 live · DB 0 built, 0 partial, 0 missing, 1 unbound)
-
-| Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Prostate Cancer — AS vs. Treatment | `urology_prostate_cancer_active_surveillance_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
-
-### Urology/Oncology (1 forms — UI 1/1 live · DB 0 built, 0 partial, 0 missing, 1 unbound)
-
-| Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Bladder Cancer | `urology_bladder_cancer_cf` | 1 | 2 | 4 | ✅ | ⬜ |  |  | DB-only | no binding — cannot persist |
 
 ### Utilization Management (1 forms — UI 1/1 live · DB 1 built, 0 partial, 0 missing, 0 unbound)
 
@@ -3043,23 +3159,23 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 
 ## DB-table level
 
-72 generated tables are reached by CF definitions, via the route modules below. Table names are the JAC generated-CRUD spine in `data/` (the system of record). Same caveat as above: the mapping is module-level, so a table appears against every form whose bound path is served by a module that touches it.
+73 generated tables are reached by CF definitions, via the route modules below. Table names are the JAC generated-CRUD spine in `data/` (the system of record). Same caveat as above: the mapping is module-level, so a table appears against every form whose bound path is served by a module that touches it.
 
 | DB table | Reached by forms | Route module(s) |
 |---|---|---|
-| `APPEALS` | 6 | `AppealsRoutes.script`, `DenialsRoutes.script`, `DocumentsRoutes.script`, `ProvidersRoutes.script` |
+| `APPEALS` | 5 | `AppealsRoutes.script`, `DenialsRoutes.script`, `DocumentsRoutes.script`, `ProvidersRoutes.script` |
 | `APPOINTMENTS` | 34 | `AppointmentTypesRoutes.script`, `ClaimsRoutes.script`, `ClinicalRoutes.script`, `OfficeVisitsRoutes.script` |
 | `APPOINTMENT_TYPES` | 3 | `AppointmentTypesRoutes.script`, `PatientRoutes.script`, `ProvidersRoutes.script`, `SchedulingRoutes.script` |
 | `APPOINTMENT_WAITLIST` | 4 | `AppointmentTypesRoutes.script`, `PatientRoutes.script`, `PortalStaffCheckInCodeRoutes.script`, `PortalStaffCheckInStatusRoutes.script` |
-| `AUDIT_LOG` | 425 | `ALSClinicRoutes.script`, `AcupunctureRoutes.script`, `AdminAiFlagsRoutes.script`, `AdminClearinghouseRoutes.script` |
-| `AUTHORIZATIONS` | 21 | `AuthorizationsRoutes.script`, `DocumentsRoutes.script`, `EdiRoutes.script`, `PatientRoutes.script` |
+| `AUDIT_LOG` | 504 | `ALSClinicRoutes.script`, `AcupunctureRoutes.script`, `AdminAiFlagsRoutes.script`, `AdminClearinghouseRoutes.script` |
+| `AUTHORIZATIONS` | 20 | `AuthorizationsRoutes.script`, `DocumentsRoutes.script`, `EdiRoutes.script`, `PatientRoutes.script` |
 | `AUTH_REQUIRED_RULES` | 4 | `AuthorizationsRoutes.script`, `PatientRoutes.script` |
 | `AUTOPILOT_EXECUTIONS` | 1 | `AutopilotExecutionsRoutes.script` |
 | `CALENDAR_RESOURCE_BLOCKS` | 4 | `AppointmentTypesRoutes.script`, `PatientRoutes.script`, `PortalStaffCheckInCodeRoutes.script`, `PortalStaffCheckInStatusRoutes.script` |
 | `CARE_ROLES` | 1 | `CareRolesRoutes.script` |
 | `CHARGE_MASTER` | 3 | `ChargeMasterRoutes.script`, `ReferenceCodingSearchRoutes.script` |
 | `CHARGE_REVIEW_QUEUE` | 5 | `ChargeReviewRoutes.script`, `ClaimsRoutes.script`, `ClinicalRoutes.script`, `WorkflowBoardRoutes.script` |
-| `CLAIMS` | 61 | `AppealsRoutes.script`, `ClaimLinesRoutes.script`, `ClaimsRoutes.script`, `ClinicalRoutes.script` |
+| `CLAIMS` | 60 | `AppealsRoutes.script`, `ClaimLinesRoutes.script`, `ClaimsRoutes.script`, `ClinicalRoutes.script` |
 | `CLAIM_EXCEPTIONS` | 3 | `ClaimExceptionsRoutes.script`, `EdiRoutes.script` |
 | `CLAIM_LINES` | 7 | `ClaimLinesRoutes.script`, `ClaimsRoutes.script`, `ClinicalRoutes.script`, `MedicalEvidenceGapsRoutes.script` |
 | `CLAIM_STATUS_CODES` | 1 | `ClaimStatusCodesRoutes.script` |
@@ -3067,12 +3183,13 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 | `CLINICAL_ORDERS` | 8 | `ClinicalOrderResultsRoutes.script`, `ClinicalOrdersRoutes.script`, `PatientRoutes.script`, `ProvidersRoutes.script` |
 | `CLINICAL_ORDER_RESULTS` | 3 | `ClinicalOrderResultsRoutes.script`, `ClinicalOrdersRoutes.script` |
 | `CLINICAL_TASKS` | 396 | `ALSClinicRoutes.script`, `AcupunctureRoutes.script`, `AllergyImmunologyRoutes.script`, `AppointmentTypesRoutes.script` |
-| `DENIALS` | 20 | `AppealsRoutes.script`, `DashboardRoutes.script`, `DenialsRoutes.script`, `DocumentsRoutes.script` |
+| `DENIALS` | 19 | `AppealsRoutes.script`, `DashboardRoutes.script`, `DenialsRoutes.script`, `DocumentsRoutes.script` |
 | `DENIAL_REASONINGS` | 1 | `DenialsRoutes.script`, `ProvidersRoutes.script` |
-| `DOCUMENTS` | 6 | `AdminPortalUsersRoutes.script`, `DocumentFoldersRoutes.script`, `DocumentsRoutes.script`, `ProvidersRoutes.script` |
-| `DOCUMENT_ACCESS_LOG` | 4 | `DocumentsRoutes.script`, `ProvidersRoutes.script` |
-| `DOCUMENT_FOLDERS` | 5 | `DocumentFoldersRoutes.script`, `DocumentsRoutes.script`, `ProvidersRoutes.script` |
+| `DOCUMENTS` | 5 | `AdminPortalUsersRoutes.script`, `DocumentFoldersRoutes.script`, `DocumentsRoutes.script`, `ProvidersRoutes.script` |
+| `DOCUMENT_ACCESS_LOG` | 3 | `DocumentsRoutes.script`, `ProvidersRoutes.script` |
+| `DOCUMENT_FOLDERS` | 4 | `DocumentFoldersRoutes.script`, `DocumentsRoutes.script`, `ProvidersRoutes.script` |
 | `DYNAMIC_FORMS` | 1 | `AdminPortalUsersRoutes.script`, `ProvidersRoutes.script` |
+| `DYNAMIC_FORMS_CONFIGURATION` | 79 | `FormConfigurationsRoutes.script` |
 | `ELIGIBILITY_CHECKS` | 17 | `ClaimLinesRoutes.script`, `ClaimsRoutes.script`, `ClinicalRoutes.script`, `EligibilityBenefitBrowserRoutes.script` |
 | `ENCOUNTERS` | 30 | `AppointmentTypesRoutes.script`, `ChargeReviewRoutes.script`, `ClaimsRoutes.script`, `ClinicalRoutes.script` |
 | `ENCOUNTER_DIAGNOSES` | 4 | `ClaimsRoutes.script`, `ClinicalRoutes.script`, `VisitSummaryRoutes.script` |
@@ -3088,7 +3205,7 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 | `KANBAN_SCHEDULE_REQUESTS` | 1 | `KanbanScheduleRequestsRoutes.script`, `PatientRoutes.script` |
 | `NOTIFICATION_DELIVERIES` | 9 | `ClinicalOrderResultsRoutes.script`, `ClinicalOrdersRoutes.script`, `NotificationsRoutes.script`, `PatientRoutes.script` |
 | `ORGANIZATIONS` | 7 | `MfaRoutes.script`, `OrganizationsRoutes.script`, `PatientRoutes.script`, `ProvidersRoutes.script` |
-| `PATIENTS` | 431 | `ALSClinicRoutes.script`, `AcupunctureRoutes.script`, `AdminPortalUsersRoutes.script`, `AllergyImmunologyRoutes.script` |
+| `PATIENTS` | 430 | `ALSClinicRoutes.script`, `AcupunctureRoutes.script`, `AdminPortalUsersRoutes.script`, `AllergyImmunologyRoutes.script` |
 | `PATIENT_ALLERGIES` | 399 | `ALSClinicRoutes.script`, `AcupunctureRoutes.script`, `AllergyImmunologyRoutes.script`, `AppointmentTypesRoutes.script` |
 | `PATIENT_INSURANCES` | 403 | `ALSClinicRoutes.script`, `AcupunctureRoutes.script`, `AllergyImmunologyRoutes.script`, `AppointmentTypesRoutes.script` |
 | `PATIENT_MEDICATIONS` | 400 | `ALSClinicRoutes.script`, `AcupunctureRoutes.script`, `AllergyImmunologyRoutes.script`, `AppointmentTypesRoutes.script` |
@@ -3105,7 +3222,7 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 | `PORTAL_PATIENT_RELATIONSHIPS` | 3 | `AdminPortalUsersRoutes.script`, `PortalMessagesRoutes.script`, `PortalStaffCheckInCodeRoutes.script`, `PortalStaffCheckInStatusRoutes.script` |
 | `PORTAL_SESSIONS` | 2 | `AdminPortalUsersRoutes.script`, `PortalMessagesRoutes.script`, `ProvidersRoutes.script`, `TelephoneEncountersRoutes.script` |
 | `PORTAL_USERS` | 4 | `AdminPortalUsersRoutes.script`, `PortalMessagesRoutes.script`, `PortalStaffCheckInCodeRoutes.script`, `PortalStaffCheckInStatusRoutes.script` |
-| `PRACTICES` | 503 | `ALSClinicRoutes.script`, `AcupunctureRoutes.script`, `AdminPortalUsersRoutes.script`, `AllergyImmunologyRoutes.script` |
+| `PRACTICES` | 502 | `ALSClinicRoutes.script`, `AcupunctureRoutes.script`, `AdminPortalUsersRoutes.script`, `AllergyImmunologyRoutes.script` |
 | `PRACTICE_LOCATIONS` | 2 | `PracticeLocationsRoutes.script` |
 | `PRACTICE_PAYERS` | 1 | `PracticePayersRoutes.script` |
 | `PROVIDERS` | 305 | `AdminPortalUsersRoutes.script`, `AppointmentTypesRoutes.script`, `ClinicalNotesRoutes.script`, `ClinicalOrdersRoutes.script` |
@@ -3126,11 +3243,20 @@ A 404 alone does not prove a missing backend: for an `/{id}` route it can just m
 
 | Class | Count | Meaning |
 |---|---|---|
-| **NO BACKEND** | 26 | nothing is registered at that path — the definition points at a backend that was never written |
+| **NO BACKEND** | 35 | nothing is registered at that path — the definition points at a backend that was never written |
 | **SUB-ROUTE MISSING** | 35 | the route module exists but this specific action is not implemented (module catch-all answered) |
 
 | Endpoint | Class | Referenced by |
 |---|---|---|
+| `/api/aesthetic-consents` | NO BACKEND | Aesthetic Consents |
+| `/api/aesthetic-consents/{id}` | NO BACKEND | Aesthetic Consents |
+| `/api/aesthetic-consents/{id}/revoke` | NO BACKEND | Aesthetic Consents |
+| `/api/aesthetic-consents/{id}/sign` | NO BACKEND | Aesthetic Consents |
+| `/api/aesthetic-intakes` | NO BACKEND | Aesthetic Intake & Skin Assessment |
+| `/api/aesthetic-intakes/{id}` | NO BACKEND | Aesthetic Intake & Skin Assessment |
+| `/api/aesthetic-intakes/{id}/review` | NO BACKEND | Aesthetic Intake & Skin Assessment |
+| `/api/aesthetic-treatments` | NO BACKEND | Cosmetic Injection Log |
+| `/api/aesthetic-treatments/{id}` | NO BACKEND | Cosmetic Injection Log |
 | `/api/allergies` | NO BACKEND | Allergies |
 | `/api/allergies/nkda` | NO BACKEND | Allergies |
 | `/api/allergies/search` | NO BACKEND | Allergies |
@@ -3219,8 +3345,8 @@ A legacy hand-coded page still exists for these forms. The CF definition is live
 | Pharmacies | `pharmacies_cf` | `ui/public/pharmacies.html` | LIVE | BUILT |
 | Portal Users | `portal_users_cf` | `ui/public/portal-users.html` | LIVE | BUILT |
 | Practice Locations | `practice_locations_cf` | `ui/public/practice-locations.html` | LIVE | BUILT |
-| Practices | `practices_cf` | `ui/public/practices.html` | LIVE | BUILT |
 | Practices | `practices` | `ui/public/practices.html` | LIVE | BUILT |
+| Practices | `practices_cf` | `ui/public/practices.html` | LIVE | BUILT |
 | Provider Teams | `provider_teams` | `ui/public/provider-teams.html` | LIVE | BUILT |
 | Provider Teams | `provider_teams_cf` | `ui/public/provider-teams.html` | LIVE | BUILT |
 | Providers | `providers_cf` | `ui/public/providers.html` | LIVE | BUILT |
@@ -3233,8 +3359,8 @@ A legacy hand-coded page still exists for these forms. The CF definition is live
 | Secondary Billing | `secondary_billing_cf` | `ui/public/secondary-billing.html` | STUB | BUILT |
 | Statements | `statements_cf` | `ui/public/statements.html` | LIVE | BUILT |
 | Tracking Board | `tracking_board_cf` | `ui/public/tracking-board.html` | LIVE | BUILT |
-| Users | `users_cf` | `ui/public/users.html` | LIVE | BUILT |
 | Users | `users` | `ui/public/users.html` | LIVE | BUILT |
+| Users | `users_cf` | `ui/public/users.html` | LIVE | BUILT |
 
 ## Not yet defined (to be built)
 
@@ -3250,7 +3376,7 @@ Everything above is already published. The remaining build queue lives in the do
 
 | Lane | Owns on this page |
 |---|---|
-| **AgentCF** | Definition + UI columns; exporting the 1801 DB-only definitions back into git; runtime field types |
-| **AgentDB** | DB column: the 1264 unbound forms and the 61 broken endpoints |
+| **AgentCF** | Definition + UI columns; exporting the 1880 DB-only definitions back into git; runtime field types |
+| **AgentDB** | DB column: the 1264 unbound forms and the 70 broken endpoints |
 | **AgentUI** | usability of the rendered surfaces; portal registration/check-in parity (PU-1..PU-6) |
 | **AgentAesthetics** | feeding the aesthetics catalog into this inventory as definitions land |

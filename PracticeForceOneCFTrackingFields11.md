@@ -1,4 +1,4 @@
-# CF Tracking — Field-Level Detail (part 11 of 40)
+# CF Tracking — Field-Level Detail (part 11 of 41)
 
 Companion to [PracticeForceOneCFTracking](PracticeForceOneCFTracking). Domains in this part: **Clinical**.
 
@@ -522,23 +522,6 @@ Screen: 1 page(s) · 3 section(s) · 11 field(s) · UI LIVE · DB BUILT
 | Referral Details | E&M Complexity | `em_complexity_points` | Complexity Points | `number` |  |  |  |
 | Referral Details | E&M Complexity | `complexity_notes` | Complexity Notes | `textarea` |  |  |  |
 
-### Referral Details — `referral_detail_cf`
-
-Screen: 1 page(s) · 3 section(s) · 10 field(s) · UI LIVE · DB BUILT
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Referral Extension Details | Authorization | `authType` | Auth Type | `select` |  | authType |  |
-| Referral Extension Details | Authorization | `authCode` | Auth Code | `text` |  | authCode |  |
-| Referral Extension Details | Authorization | `posCode` | POS Code | `text` |  | posCode |  |
-| Referral Extension Details | Authorization | `priority` | Priority | `select` |  | priority |  |
-| Referral Extension Details | Referral Status | `status` | Status | `select` |  | status |  |
-| Referral Extension Details | Referral Status | `subStatus` | Sub-Status | `text` |  | subStatus |  |
-| Referral Extension Details | Referral Status | `apptDate` | Appointment Date | `date` |  | apptDate |  |
-| Referral Extension Details | Referral Status | `receivedDate` | Received Date | `date` |  | receivedDate |  |
-| Referral Extension Details | E&M Complexity | `emComplexityPoints` | E&M Complexity Points | `number` |  | emComplexityPoints |  |
-| Referral Extension Details | E&M Complexity | `complexityNotes` | Complexity Notes | `textarea` |  | complexityNotes |  |
-
 ### Referral Details — `referral_details_cf`
 
 Screen: 2 page(s) · 2 section(s) · 12 field(s) · UI LIVE · DB BUILT · tables `PRACTICES`, `PROVIDERS`
@@ -557,6 +540,23 @@ Screen: 2 page(s) · 2 section(s) · 12 field(s) · UI LIVE · DB BUILT · table
 | Tracking | Status & Follow-Up | `reportReceived` | Consult report received | `checkbox` |  |  |  |
 | Tracking | Status & Follow-Up | `reportDate` | Report date | `text` |  |  |  |
 | Tracking | Status & Follow-Up | `followUpActions` | Follow-up actions | `textarea` |  |  |  |
+
+### Referral Details — `referral_detail_cf`
+
+Screen: 1 page(s) · 3 section(s) · 10 field(s) · UI LIVE · DB BUILT
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Referral Extension Details | Authorization | `authType` | Auth Type | `select` |  | authType |  |
+| Referral Extension Details | Authorization | `authCode` | Auth Code | `text` |  | authCode |  |
+| Referral Extension Details | Authorization | `posCode` | POS Code | `text` |  | posCode |  |
+| Referral Extension Details | Authorization | `priority` | Priority | `select` |  | priority |  |
+| Referral Extension Details | Referral Status | `status` | Status | `select` |  | status |  |
+| Referral Extension Details | Referral Status | `subStatus` | Sub-Status | `text` |  | subStatus |  |
+| Referral Extension Details | Referral Status | `apptDate` | Appointment Date | `date` |  | apptDate |  |
+| Referral Extension Details | Referral Status | `receivedDate` | Received Date | `date` |  | receivedDate |  |
+| Referral Extension Details | E&M Complexity | `emComplexityPoints` | E&M Complexity Points | `number` |  | emComplexityPoints |  |
+| Referral Extension Details | E&M Complexity | `complexityNotes` | Complexity Notes | `textarea` |  | complexityNotes |  |
 
 ### Referral Directory — `REFERRAL_DIRECTORY`
 

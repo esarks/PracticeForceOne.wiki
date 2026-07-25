@@ -1,4 +1,4 @@
-# CF Tracking — Field-Level Detail (part 2 of 40)
+# CF Tracking — Field-Level Detail (part 2 of 41)
 
 Companion to [PracticeForceOneCFTracking](PracticeForceOneCFTracking). Domains in this part: **Clinical**.
 
@@ -695,33 +695,6 @@ Screen: 2 page(s) · 10 section(s) · 74 field(s) · UI LIVE · DB BUILT · tabl
 | Visits | Adjunct Therapies | `therapeuticExercise` | Therapeutic Exercise | `checkbox` |  |  |  |
 | Visits | Adjunct Therapies | `nextVisitDate` | Next Visit Date | `date` |  |  |  |
 
-### Chronic Disease Mgmt — `chronic_disease_cf`
-
-Screen: 1 page(s) · 3 section(s) · 20 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Chronic Disease Management | Condition & Patient | `patientId` | Patient | `typeahead` | Y |  |  |
-| Chronic Disease Management | Condition & Patient | `condition` | Condition | `select` | Y |  |  |
-| Chronic Disease Management | Condition & Patient | `conditionOther` | Other Condition | `text` |  |  |  |
-| Chronic Disease Management | Condition & Patient | `diagnosisDate` | Diagnosis Date | `date` |  |  |  |
-| Chronic Disease Management | Condition & Patient | `managementDate` | Management Visit Date | `date` | Y |  |  |
-| Chronic Disease Management | Disease Control Status | `controlStatus` | Disease Control | `select` |  |  |  |
-| Chronic Disease Management | Disease Control Status | `a1c` | A1C (%) | `number` |  |  |  |
-| Chronic Disease Management | Disease Control Status | `a1cDate` | A1C Date | `date` |  |  |  |
-| Chronic Disease Management | Disease Control Status | `ldl` | LDL (mg/dL) | `number` |  |  |  |
-| Chronic Disease Management | Disease Control Status | `ldlDate` | LDL Date | `date` |  |  |  |
-| Chronic Disease Management | Disease Control Status | `eGFR` | eGFR (if CKD) | `number` |  |  |  |
-| Chronic Disease Management | Disease Control Status | `bpGoalMet` | Blood pressure goal met (<140/90 or per guideline) | `checkbox` |  |  |  |
-| Chronic Disease Management | Disease Control Status | `medicationAdherence` | Medication Adherence | `select` |  |  |  |
-| Chronic Disease Management | Management Plan | `medicationChanges` | Medication Changes | `textarea` |  |  |  |
-| Chronic Disease Management | Management Plan | `lifestyleGoals` | Lifestyle Goals | `textarea` |  |  |  |
-| Chronic Disease Management | Management Plan | `monitoringPlan` | Monitoring Plan | `textarea` |  |  |  |
-| Chronic Disease Management | Management Plan | `selfManagementEducation` | Self-management education provided | `checkbox` |  |  |  |
-| Chronic Disease Management | Management Plan | `specialistReferral` | Specialist Referral | `text` |  |  |  |
-| Chronic Disease Management | Management Plan | `nextVisit` | Next Follow-Up | `select` |  |  |  |
-| Chronic Disease Management | Management Plan | `cdmNotes` | Management Notes | `textarea` |  |  |  |
-
 ### Chronic Disease Mgmt — `chronic_disease_mgmt_cf`
 
 Screen: 1 page(s) · 5 section(s) · 26 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`
@@ -754,3 +727,30 @@ Screen: 1 page(s) · 5 section(s) · 26 field(s) · UI LIVE · DB BUILT · table
 | Chronic Disease Management Visit | CDM Plan Update | `orderThisVisit` | Orders Placed Today | `textarea` |  |  |  |
 | Chronic Disease Management Visit | CDM Plan Update | `cdmEducation` | Education / Counseling Provided | `textarea` |  |  |  |
 | Chronic Disease Management Visit | CDM Plan Update | `returnVisitDays` | Return Visit (days) | `number` |  |  |  |
+
+### Chronic Disease Mgmt — `chronic_disease_cf`
+
+Screen: 1 page(s) · 3 section(s) · 20 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Chronic Disease Management | Condition & Patient | `patientId` | Patient | `typeahead` | Y |  |  |
+| Chronic Disease Management | Condition & Patient | `condition` | Condition | `select` | Y |  |  |
+| Chronic Disease Management | Condition & Patient | `conditionOther` | Other Condition | `text` |  |  |  |
+| Chronic Disease Management | Condition & Patient | `diagnosisDate` | Diagnosis Date | `date` |  |  |  |
+| Chronic Disease Management | Condition & Patient | `managementDate` | Management Visit Date | `date` | Y |  |  |
+| Chronic Disease Management | Disease Control Status | `controlStatus` | Disease Control | `select` |  |  |  |
+| Chronic Disease Management | Disease Control Status | `a1c` | A1C (%) | `number` |  |  |  |
+| Chronic Disease Management | Disease Control Status | `a1cDate` | A1C Date | `date` |  |  |  |
+| Chronic Disease Management | Disease Control Status | `ldl` | LDL (mg/dL) | `number` |  |  |  |
+| Chronic Disease Management | Disease Control Status | `ldlDate` | LDL Date | `date` |  |  |  |
+| Chronic Disease Management | Disease Control Status | `eGFR` | eGFR (if CKD) | `number` |  |  |  |
+| Chronic Disease Management | Disease Control Status | `bpGoalMet` | Blood pressure goal met (<140/90 or per guideline) | `checkbox` |  |  |  |
+| Chronic Disease Management | Disease Control Status | `medicationAdherence` | Medication Adherence | `select` |  |  |  |
+| Chronic Disease Management | Management Plan | `medicationChanges` | Medication Changes | `textarea` |  |  |  |
+| Chronic Disease Management | Management Plan | `lifestyleGoals` | Lifestyle Goals | `textarea` |  |  |  |
+| Chronic Disease Management | Management Plan | `monitoringPlan` | Monitoring Plan | `textarea` |  |  |  |
+| Chronic Disease Management | Management Plan | `selfManagementEducation` | Self-management education provided | `checkbox` |  |  |  |
+| Chronic Disease Management | Management Plan | `specialistReferral` | Specialist Referral | `text` |  |  |  |
+| Chronic Disease Management | Management Plan | `nextVisit` | Next Follow-Up | `select` |  |  |  |
+| Chronic Disease Management | Management Plan | `cdmNotes` | Management Notes | `textarea` |  |  |  |

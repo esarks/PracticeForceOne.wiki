@@ -1,4 +1,4 @@
-# CF Tracking — Field-Level Detail (part 12 of 40)
+# CF Tracking — Field-Level Detail (part 12 of 41)
 
 Companion to [PracticeForceOneCFTracking](PracticeForceOneCFTracking). Domains in this part: **Clinical**.
 
@@ -517,6 +517,26 @@ Screen: 2 page(s) · 8 section(s) · 56 field(s) · UI LIVE · DB PARTIAL · tab
 | Follow-Up Visits | Visit | `sdohUpdateNotes` | SDOH Update Notes | `textarea` |  |  |  |
 | Follow-Up Visits | Visit | `visitNotes` | Visit Notes | `textarea` |  |  |  |
 
+### Specialist Consult Note — `specialist_consult_cf`
+
+Screen: 1 page(s) · 3 section(s) · 13 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Specialist Consultation Note | Patient & Referral Context | `patientId` | Patient | `typeahead` | Y |  |  |
+| Specialist Consultation Note | Patient & Referral Context | `consultDate` | Consultation Date | `date` | Y |  |  |
+| Specialist Consultation Note | Patient & Referral Context | `consultType` | Consultation Type | `select` | Y |  |  |
+| Specialist Consultation Note | Patient & Referral Context | `referringProvider` | Referring Provider | `text` |  |  |  |
+| Specialist Consultation Note | Patient & Referral Context | `consultingProvider` | Consulting Provider / Specialist | `typeahead` | Y |  |  |
+| Specialist Consultation Note | Patient & Referral Context | `consultingSpecialty` | Consulting Specialty | `select` |  |  |  |
+| Specialist Consultation Note | Patient & Referral Context | `reasonForConsult` | Reason for Consultation | `textarea` | Y |  |  |
+| Specialist Consultation Note | History & Clinical Summary | `hpiSummary` | History of Present Illness / Relevant History | `textarea` | Y |  |  |
+| Specialist Consultation Note | History & Clinical Summary | `pertinentWorkup` | Pertinent Prior Workup | `textarea` |  |  |  |
+| Specialist Consultation Note | Consultation Exam & Assessment | `consultExam` | Physical Examination Findings | `textarea` | Y |  |  |
+| Specialist Consultation Note | Consultation Exam & Assessment | `consultAssessment` | Assessment | `textarea` | Y |  |  |
+| Specialist Consultation Note | Consultation Exam & Assessment | `consultPlan` | Recommendations / Plan | `textarea` | Y |  |  |
+| Specialist Consultation Note | Consultation Exam & Assessment | `returnToReferring` | Return to Referring Provider | `select` |  |  |  |
+
 ### Specialist Consult Note — `specialist_consult_note_cf`
 
 Screen: 1 page(s) · 4 section(s) · 16 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`
@@ -539,26 +559,6 @@ Screen: 1 page(s) · 4 section(s) · 16 field(s) · UI LIVE · DB BUILT · table
 | Specialist Consultation Note | Care Coordination | `followUpWithPcp` | Follow-up with PCP recommended | `checkbox` |  |  |  |
 | Specialist Consultation Note | Care Coordination | `coManagement` | Co-management arrangement established | `checkbox` |  |  |  |
 | Specialist Consultation Note | Care Coordination | `transferOfCare` | Transfer of care (specialist now primary for this condition) | `checkbox` |  |  |  |
-
-### Specialist Consult Note — `specialist_consult_cf`
-
-Screen: 1 page(s) · 3 section(s) · 13 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Specialist Consultation Note | Patient & Referral Context | `patientId` | Patient | `typeahead` | Y |  |  |
-| Specialist Consultation Note | Patient & Referral Context | `consultDate` | Consultation Date | `date` | Y |  |  |
-| Specialist Consultation Note | Patient & Referral Context | `consultType` | Consultation Type | `select` | Y |  |  |
-| Specialist Consultation Note | Patient & Referral Context | `referringProvider` | Referring Provider | `text` |  |  |  |
-| Specialist Consultation Note | Patient & Referral Context | `consultingProvider` | Consulting Provider / Specialist | `typeahead` | Y |  |  |
-| Specialist Consultation Note | Patient & Referral Context | `consultingSpecialty` | Consulting Specialty | `select` |  |  |  |
-| Specialist Consultation Note | Patient & Referral Context | `reasonForConsult` | Reason for Consultation | `textarea` | Y |  |  |
-| Specialist Consultation Note | History & Clinical Summary | `hpiSummary` | History of Present Illness / Relevant History | `textarea` | Y |  |  |
-| Specialist Consultation Note | History & Clinical Summary | `pertinentWorkup` | Pertinent Prior Workup | `textarea` |  |  |  |
-| Specialist Consultation Note | Consultation Exam & Assessment | `consultExam` | Physical Examination Findings | `textarea` | Y |  |  |
-| Specialist Consultation Note | Consultation Exam & Assessment | `consultAssessment` | Assessment | `textarea` | Y |  |  |
-| Specialist Consultation Note | Consultation Exam & Assessment | `consultPlan` | Recommendations / Plan | `textarea` | Y |  |  |
-| Specialist Consultation Note | Consultation Exam & Assessment | `returnToReferring` | Return to Referring Provider | `select` |  |  |  |
 
 ### Spirometry / PFT — `spirometry_cf`
 

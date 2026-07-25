@@ -1,4 +1,4 @@
-# CF Tracking — Field-Level Detail (part 8 of 40)
+# CF Tracking — Field-Level Detail (part 8 of 41)
 
 Companion to [PracticeForceOneCFTracking](PracticeForceOneCFTracking). Domains in this part: **Clinical**.
 
@@ -154,20 +154,6 @@ Screen: 1 page(s) · 1 section(s) · 6 field(s) · UI LIVE · DB BUILT
 | Note Macro | Macro Details | `is_smart_note` | Smart Note (AI-assisted) | `checkbox` |  |  |  |
 | Note Macro | Macro Details | `active` | Active | `checkbox` |  |  |  |
 
-### Note Macros — `NOTE_MACROS`
-
-Screen: 1 page(s) · 1 section(s) · 7 field(s) · UI LIVE · DB BUILT
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Note Macro / Smart Note | Note Macro (ECW-CL-83/84; note_macros table; user-managed shortcuts expanding to canned text; isSmartNote=true enables embedded interactive prompts) | `nmId` | Macro ID (read-only UUID) | `text` |  |  |  |
-| Note Macro / Smart Note | Note Macro (ECW-CL-83/84; note_macros table; user-managed shortcuts expanding to canned text; isSmartNote=true enables embedded interactive prompts) | `nmName` | Macro Name (required; max 200 chars) | `text` | Y |  |  |
-| Note Macro / Smart Note | Note Macro (ECW-CL-83/84; note_macros table; user-managed shortcuts expanding to canned text; isSmartNote=true enables embedded interactive prompts) | `nmShortcut` | Shortcut (required; max 20 chars; typed to expand) | `text` | Y |  |  |
-| Note Macro / Smart Note | Note Macro (ECW-CL-83/84; note_macros table; user-managed shortcuts expanding to canned text; isSmartNote=true enables embedded interactive prompts) | `nmScope` | Scope (global/assessments/hpi/procedure/treatment; default global) | `text` |  |  |  |
-| Note Macro / Smart Note | Note Macro (ECW-CL-83/84; note_macros table; user-managed shortcuts expanding to canned text; isSmartNote=true enables embedded interactive prompts) | `nmContent` | Expanded Content Text (required; canned text or smart-note template) | `textarea` | Y |  |  |
-| Note Macro / Smart Note | Note Macro (ECW-CL-83/84; note_macros table; user-managed shortcuts expanding to canned text; isSmartNote=true enables embedded interactive prompts) | `nmIsSmartNote` | Is Smart Note (true/false; enables interactive prompt tokens) | `checkbox` |  |  |  |
-| Note Macro / Smart Note | Note Macro (ECW-CL-83/84; note_macros table; user-managed shortcuts expanding to canned text; isSmartNote=true enables embedded interactive prompts) | `nmActive` | Active (true/false; default true) | `checkbox` |  |  |  |
-
 ### Note Macros — `note_macros`
 
 Screen: 3 page(s) · 3 section(s) · 13 field(s) · UI LIVE · DB BUILT
@@ -188,6 +174,20 @@ Screen: 3 page(s) · 3 section(s) · 13 field(s) · UI LIVE · DB BUILT
 | Expand Macro | nmExpandSection | `nmExpandPracticeId` | Practice ID (optional) | `text` |  |  |  |
 | Expand Macro | nmExpandSection | `nmExpandResult` | Expanded Content | `textarea` |  |  |  |
 
+### Note Macros — `NOTE_MACROS`
+
+Screen: 1 page(s) · 1 section(s) · 7 field(s) · UI LIVE · DB BUILT
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Note Macro / Smart Note | Note Macro (ECW-CL-83/84; note_macros table; user-managed shortcuts expanding to canned text; isSmartNote=true enables embedded interactive prompts) | `nmId` | Macro ID (read-only UUID) | `text` |  |  |  |
+| Note Macro / Smart Note | Note Macro (ECW-CL-83/84; note_macros table; user-managed shortcuts expanding to canned text; isSmartNote=true enables embedded interactive prompts) | `nmName` | Macro Name (required; max 200 chars) | `text` | Y |  |  |
+| Note Macro / Smart Note | Note Macro (ECW-CL-83/84; note_macros table; user-managed shortcuts expanding to canned text; isSmartNote=true enables embedded interactive prompts) | `nmShortcut` | Shortcut (required; max 20 chars; typed to expand) | `text` | Y |  |  |
+| Note Macro / Smart Note | Note Macro (ECW-CL-83/84; note_macros table; user-managed shortcuts expanding to canned text; isSmartNote=true enables embedded interactive prompts) | `nmScope` | Scope (global/assessments/hpi/procedure/treatment; default global) | `text` |  |  |  |
+| Note Macro / Smart Note | Note Macro (ECW-CL-83/84; note_macros table; user-managed shortcuts expanding to canned text; isSmartNote=true enables embedded interactive prompts) | `nmContent` | Expanded Content Text (required; canned text or smart-note template) | `textarea` | Y |  |  |
+| Note Macro / Smart Note | Note Macro (ECW-CL-83/84; note_macros table; user-managed shortcuts expanding to canned text; isSmartNote=true enables embedded interactive prompts) | `nmIsSmartNote` | Is Smart Note (true/false; enables interactive prompt tokens) | `checkbox` |  |  |  |
+| Note Macro / Smart Note | Note Macro (ECW-CL-83/84; note_macros table; user-managed shortcuts expanding to canned text; isSmartNote=true enables embedded interactive prompts) | `nmActive` | Active (true/false; default true) | `checkbox` |  |  |  |
+
 ### Note Templates — `NOTE_TEMPLATES`
 
 Screen: 1 page(s) · 1 section(s) · 10 field(s) · UI LIVE · DB BUILT
@@ -205,22 +205,6 @@ Screen: 1 page(s) · 1 section(s) · 10 field(s) · UI LIVE · DB BUILT
 | Clinical Note Template | Note Template (ECW-CL-77; note_templates + note_template_sections; generic or patient-specific; section-scoped SOAP merge; CC association; order-set linkage; org/practice-scoped) | `ntOrderSetIds` | Order Set IDs (comma-separated UUIDs; linked order sets) | `text` |  |  |  |
 | Clinical Note Template | Note Template (ECW-CL-77; note_templates + note_template_sections; generic or patient-specific; section-scoped SOAP merge; CC association; order-set linkage; org/practice-scoped) | `ntActive` | Active (true/false; default true) | `checkbox` |  |  |  |
 
-### Note Templates — `note_templates`
-
-Screen: 2 page(s) · 2 section(s) · 9 field(s) · UI LIVE · DB BUILT
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Note Templates | ntListSection | `ntId` | ID | `text` |  |  |  |
-| Note Templates | ntListSection | `ntName` | Name | `text` |  |  |  |
-| Note Templates | ntListSection | `ntCategory` | Category | `text` |  |  |  |
-| Note Templates | ntListSection | `ntActive` | Active | `text` |  |  |  |
-| Note Templates | ntListSection | `ntCreatedAt` | Created At | `text` |  |  |  |
-| Template Details | ntEditSection | `ntEditName` | Template Name | `text` | Y |  |  |
-| Template Details | ntEditSection | `ntEditCategory` | Category | `text` |  |  |  |
-| Template Details | ntEditSection | `ntEditContent` | Content | `textarea` |  |  |  |
-| Template Details | ntEditSection | `ntEditPracticeId` | Practice ID (optional) | `text` |  |  |  |
-
 ### Note Templates — `note_templates_cf`
 
 Screen: 1 page(s) · 1 section(s) · 9 field(s) · UI LIVE · DB BUILT
@@ -236,6 +220,22 @@ Screen: 1 page(s) · 1 section(s) · 9 field(s) · UI LIVE · DB BUILT
 | Note Template | Template Details | `is_public` | Shared with Practice | `checkbox` |  |  |  |
 | Note Template | Template Details | `is_favorite` | Favorite | `checkbox` |  |  |  |
 | Note Template | Template Details | `active` | Active | `checkbox` |  |  |  |
+
+### Note Templates — `note_templates`
+
+Screen: 2 page(s) · 2 section(s) · 9 field(s) · UI LIVE · DB BUILT
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Note Templates | ntListSection | `ntId` | ID | `text` |  |  |  |
+| Note Templates | ntListSection | `ntName` | Name | `text` |  |  |  |
+| Note Templates | ntListSection | `ntCategory` | Category | `text` |  |  |  |
+| Note Templates | ntListSection | `ntActive` | Active | `text` |  |  |  |
+| Note Templates | ntListSection | `ntCreatedAt` | Created At | `text` |  |  |  |
+| Template Details | ntEditSection | `ntEditName` | Template Name | `text` | Y |  |  |
+| Template Details | ntEditSection | `ntEditCategory` | Category | `text` |  |  |  |
+| Template Details | ntEditSection | `ntEditContent` | Content | `textarea` |  |  |  |
+| Template Details | ntEditSection | `ntEditPracticeId` | Practice ID (optional) | `text` |  |  |  |
 
 ### Nurse Triage — `nurse_triage_cf`
 
