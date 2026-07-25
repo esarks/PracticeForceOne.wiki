@@ -1,7 +1,7 @@
 # PracticeForceOne Kanban Editor — Definition Reference
 
-Last updated: 2026-07-24
-**Last reviewed: 2026-07-24**
+Last updated: 2026-07-25
+**Last reviewed: 2026-07-25** (re-derived tag-by-tag from `ui/public/kanban.js` on live build 1963)
 Status: Authoritative reference for every tag and sub-tag recognized by the Kanban Engine.
 
 Related: [PracticeForceOneKanban.md](PracticeForceOneKanban.md)
@@ -11,16 +11,21 @@ Related: [PracticeForceOneKanban.md](PracticeForceOneKanban.md)
 ## Overview
 
 The Kanban Engine is definition-driven. All card face layouts, right-panel section orders, action
-buttons, lane transitions, and chip sets come from three rows in `engine_configs`:
+buttons, lane transitions, chip sets, blocker copy, and review gates come from **six** row shapes in
+`engine_configs`:
 
-| `engine_configs.type` | `engine_configs.key` | Controls |
-|---|---|---|
-| `kanban_card` | `lanes` | Lane catalog (order, titles, roles, transitions) |
-| `kanban_card` | `<laneId>` | Card face layout (rows, actions, subtitle) |
-| `kanban_panel` | `<laneId>` | Right-panel section order and content |
+| `engine_configs.type` | `engine_configs.key` | Controls | Section |
+|---|---|---|---|
+| `kanban_card` | `lanes` | Lane catalog (order, titles, roles, transitions) | §1 |
+| `kanban_card` | `<laneId>` | Card face layout (rows, actions, subtitle) | §2 |
+| `kanban_panel` | `<laneId>` | Right-panel section order and content | §3 |
+| `kanban_card` | `blockers` | Blocker catalog — label / explanation / fix link / root cause | §11.1 |
+| `kanban_card` | `review_gate` | Review-gate checklist per lane + review-type labels | §11.2 |
+| `kanban_override` | `overrides` | Per-card lane overrides written by `advance` / `revert` | §11.3 |
 
 The Kanban Editor at `/ui/kanban-editor.html` writes and reads these rows. You can also PUT them
-directly via `/api/engine-configs`.
+directly via `/api/engine-configs`. Every row is resolved **per practice × stage** (pre-production /
+production); a missing row falls back to hardcoded behavior, never to an error.
 
 ---
 
@@ -59,6 +64,15 @@ blocked_review
 The `value` is an **ordered array** of lane objects. Array order is the canonical workflow sequence
 (left → right on the board); `advance`/`revert` on each lane drive the definition-based forward and
 backward transitions rendered by the `move` panel section and `action-button`/`undo-button` controls.
+
+> **What a definition transition actually does.** `advance.to` / `revert.to` move the card **on the
+> board only** — the engine writes a `kanban_override` row (`{ "<cardId>": "<laneId>" }`, see §11.3)
+> and re-renders. It does **not** write the underlying entity's status: a definition `advance` on a
+> `ready_for_intake` card does not check the patient in or set `appointments.status`. Backend status
+> writes come from the engine's built-in `card.nextAction` (the "Send to Room", "Check in" etc.
+> buttons the board computes per lane), which is what `action-button` falls through to when the lane
+> has no `advance.to`. Use definition transitions for board/workflow shaping; leave real state
+> changes to the computed action.
 
 ### Lane object
 
@@ -122,6 +136,10 @@ The card's primary identity line (patient name or record title) with an assignme
 |---|---|---|---|
 | `field` | string | `"title"` | Card field to render as the bold title |
 | `showAssignment` | boolean | `true` | When true, renders the assignment chip (assigned-to name or role) next to the title |
+
+The **VIP heart** (♥ filled when the patient has a chart note, ♡ otherwise; click opens the note
+dialog) renders automatically *only* when `field` is `"title"` or omitted **and** the card carries a
+`patientId`. Pointing `field` at any other card field silently drops the heart.
 
 ```json
 { "type": "title", "field": "title", "showAssignment": true }
@@ -208,10 +226,49 @@ lead block. The definition takes precedence over the backend-computed `card.next
 |---|---|---|
 | `label` | string | Button/link label |
 | `href` | string | URL template with `{fieldName}` tokens; when set, renders as an `<a>` link instead of a button |
+| `action` | string | Built-in behavior instead of a link: `"advance"` (on `next`) or `"revert"` (on `backward`). See below. |
 | `showWhen` | string | Card field name; item only renders when that field is truthy |
 | `hideWhen` | string | Card field name; item is hidden when that field is truthy |
 
 `next` may be an array — the engine picks the first entry whose `showWhen`/`hideWhen` conditions pass.
+
+##### `action` values
+
+| Value | Valid on | Behavior |
+|---|---|---|
+| `"advance"` | `next` | Renders the primary button as a lane advance: moves the card to the lane catalog's `advance.to` (§1) by writing a `kanban_override` row. With no `advance.to` on the lane it alerts *"Advance transition not configured for this lane."* |
+| `"revert"` | `backward` | Renders the Back chip as a lane revert: moves the card to the lane catalog's `revert.to`. Without `action`, `backward` renders as a plain `href` link. |
+
+**Precedence:** `href` wins over `action`. An entry with both renders as a link and the `action` is
+ignored.
+
+**Two caveats worth knowing before you author:**
+
+1. **`action` is card-face only.** The card face honors `action: "advance"` / `"revert"`; the
+   **right-panel** lead block renders `next` only when it has an `href` and otherwise falls back to
+   the engine-computed action button, and renders `backward` only as an `href` link. So a def whose
+   `next`/`backward` uses `action` shows the definition button on the card but the computed button in
+   the panel. To drive the panel, use the `nextResolution` section's `action-button` / `undo-button`
+   controls (§3.1) — those read the same lane catalog `advance.to` / `revert.to`.
+2. **`action` on `secondary[]` is parsed but inert.** Secondary items render as links in both the
+   card face and the panel; only `href` is honored. Give every secondary entry an `href`.
+
+The live `ready_for_intake` card definition uses exactly this shape:
+
+```json
+"actions": {
+  "next":     { "action": "advance", "label": "Next ->" },
+  "backward": { "action": "revert",  "label": "<- Back" },
+  "secondary": [
+    { "label": "Modify appointment",
+      "href": "/ui/cf.html?formType=appointments_cf&recordId={appointmentId}&practiceId={practiceId}",
+      "showWhen": "appointmentId" }
+  ],
+  "showJourney": true,
+  "showEvents": true,
+  "showDelete": false
+}
+```
 
 ```json
 "actions": {
@@ -966,6 +1023,95 @@ Insert these between `lead` and `nextResolution` to give staff more context:
 3. Click **▶ Promote to Production** when ready
 
 See §8 for the complete `example_review` right panel definition.
+
+---
+
+## 11. Business-rules & state definitions
+
+Three more definition rows drive the board. They ride the same practice × stage plumbing as the
+lane/card/panel rows, and each falls back to hardcoded behavior when absent.
+
+### 11.1 Blocker catalog — `kanban_card` key=`blockers`
+
+Drives the **Why Blocked** rows (`whyBlocked` panel section) and the blocker chips. The `value` is an
+**object map**, not an array: each key is a blocker id (or a substring to match against one).
+
+| Tag | Type | Description |
+|---|---|---|
+| `label` | string | Display label for the blocker chip/row (falls back to the raw blocker id) |
+| `explanation` | string | Plain-English sentence shown under the blocker |
+| `rootCause` | string | Why this happens — shown as the diagnostic line |
+| `fix` | object | `{ label, url }` — renders a fix link. `url` supports two tokens: `{nextHref}` (the card's computed next destination) and `{denialDeepLink}` (the card's denial deep link); both fall back to the next href. |
+| `match[]` | string[] | Extra substrings that should resolve to this entry |
+
+**Resolution order:** exact key match → any entry whose key (normalized) is a substring of the
+blocker → any entry with a `match[]` substring hit → no entry (hardcoded fallback).
+
+```json
+{
+  "encounter_container_needed": {
+    "label": "No encounter yet",
+    "explanation": "This visit has no encounter container, so clinical intake cannot start.",
+    "rootCause": "Check-in created the appointment but the encounter was never opened.",
+    "fix": { "label": "Open check-in", "url": "{nextHref}" },
+    "match": ["encounter container", "needs encounter"]
+  }
+}
+```
+
+### 11.2 Review gates — `kanban_card` key=`review_gate`
+
+Drives the **review-gate checklist** (the `gate` panel section): which review types must be signed
+off before a card advances, per lane.
+
+| Tag | Type | Description |
+|---|---|---|
+| `lanes` | object | `{ "<laneId>": ["registration", "chart", …] }` — the review types required in that lane. A lane absent from the map uses the hardcoded gate. |
+| `labels` | object | `{ "<reviewType>": "Display Label" }` — display name per review type |
+
+```json
+{
+  "lanes":  { "review_registration": ["registration"], "insurance_exception": ["registration", "chart"] },
+  "labels": { "registration": "Registration", "chart": "Chart" }
+}
+```
+
+### 11.3 Card lane overrides — `kanban_override` key=`overrides`
+
+Written by the engine, not usually hand-authored. The `value` is a flat map of card id → lane id:
+
+```json
+{ "appointment:2f1c…:ready_for_intake": "ready_to_encounter" }
+```
+
+Every definition `advance` / `revert` (§2.2 `action`, and the `move` section's buttons) PUTs this
+row. Because it is keyed by **card id**, an override survives board reloads but is dropped when the
+card's identity changes across a real status transition (e.g. an appointment card becoming an
+encounter card). Clearing a card's entry returns it to its computed lane.
+
+---
+
+## Review Epilog — 2026-07-25 (AgentDLP)
+
+Re-derived every tag and sub-tag directly from `ui/public/kanban.js` against live build 1963 and
+reconciled the document. **Verified unchanged:** the 4 card row types (`title`/`field`/`subtitle`/
+`chips`), all 15 `nextResolution` control kinds, the 3 chip-item kinds, all 16 panel section types
+(incl. the `custom` alias for `details`), the `showEvents`/`showJourney`/`showDelete` defaults
+(true unless explicitly `false`), lane `hidden`, `requireInputs`, and `resolveHref`'s
+`{fieldName}` → `encodeURIComponent(card[field])` substitution (unknown tokens resolve to empty).
+
+**Corrected / added this pass:**
+
+- **`actions.*.action`** (`"advance"` / `"revert"`) was entirely undocumented even though the live
+  lane definitions use it — added to §2.2 with precedence (`href` beats `action`), the card-face-only
+  caveat, and the inert-on-`secondary` caveat.
+- **Definition transitions write a board override, not entity status** — stated up front in §1; the
+  previous wording let "advance" read as a real workflow state change.
+- **Three definition rows were missing from the Overview** (`blockers`, `review_gate`,
+  `kanban_override/overrides`) — documented in the new §11 with their exact shapes and the blocker
+  resolution order.
+- **VIP heart rule** on the `title` row (only renders for `field: "title"`/omitted with a
+  `patientId`) — added to §2.1.
 
 ## Review Epilog — 2026-07-24
 
