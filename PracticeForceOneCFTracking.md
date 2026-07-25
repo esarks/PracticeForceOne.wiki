@@ -406,7 +406,285 @@ Also: definition edits are immediate and global to a practice — there is no st
 
 **Handoff rule (founder, 2026-07-25):** finished clinical-documentation surfaces are handed to AgentUI to embed in the clinical documentation menu — as a machine-readable manifest, not prose. A surface nobody wired into the menu is invisible work.
 
-# Part III — Inventories
+# Part III — Hierarchical view of the surfaces
+
+Every published surface, from top-level care domain down to the individual form. Domains are a product taxonomy layered over the 161 nav groups — the groups themselves are what the definitions declare; the domain grouping is editable in `gen-tracking.py` and meant to be argued with.
+
+```mermaid
+graph LR
+  ROOT["PracticeForceOne<br/>2062 CF surfaces"]
+  ROOT --> D0["Medical Subspecialties<br/>18 specialties · 635 surfaces<br/>7% persist"]
+  ROOT --> D1["Unclassified (catch-all groups)<br/>3 specialties · 307 surfaces<br/>98% persist"]
+  ROOT --> D2["Platform & Administration<br/>12 specialties · 243 surfaces<br/>91% persist"]
+  ROOT --> D3["Surgery & Procedural<br/>27 specialties · 141 surfaces<br/>11% persist"]
+  ROOT --> D4["Women's & Children's<br/>20 specialties · 131 surfaces<br/>13% persist"]
+  ROOT --> D5["Cancer Care<br/>12 specialties · 124 surfaces<br/>7% persist"]
+  ROOT --> D6["Primary & Longitudinal Care<br/>14 specialties · 102 surfaces<br/>10% persist"]
+  ROOT --> D7["Revenue Cycle<br/>2 specialties · 100 surfaces<br/>94% persist"]
+  ROOT --> D8["Acute, Emergency & Hospital<br/>8 specialties · 76 surfaces<br/>0% persist"]
+  ROOT --> D9["Behavioral & Mental Health<br/>4 specialties · 62 surfaces<br/>8% persist"]
+  ROOT --> D10["Other clinical<br/>22 specialties · 44 surfaces<br/>70% persist"]
+  ROOT --> D11["Rehab & Therapies<br/>9 specialties · 43 surfaces<br/>7% persist"]
+  ROOT --> D12["Diagnostics & Ancillary<br/>9 specialties · 27 surfaces<br/>4% persist"]
+  ROOT --> D13["Front Office & Access<br/>2 specialties · 27 surfaces<br/>89% persist"]
+```
+
+| Domain | Specialties | Surfaces | Persist | Fields | Deepest specialty |
+|---|---|---|---|---|---|
+| **Medical Subspecialties** | 18 | 635 | 47 (7%) | 4,443 | Cardiology (94) |
+| **Unclassified (catch-all groups)** | 3 | 307 | 302 (98%) | 7,995 | Clinical (282) |
+| **Platform & Administration** | 12 | 243 | 221 (91%) | 2,210 | Admin (118) |
+| **Surgery & Procedural** | 27 | 141 | 15 (11%) | 1,280 | Urology (23) |
+| **Women's & Children's** | 20 | 131 | 17 (13%) | 1,288 | Pediatrics (50) |
+| **Cancer Care** | 12 | 124 | 9 (7%) | 650 | Oncology (74) |
+| **Primary & Longitudinal Care** | 14 | 102 | 10 (10%) | 1,323 | Geriatrics (21) |
+| **Revenue Cycle** | 2 | 100 | 94 (94%) | 1,321 | Billing (66) |
+| **Acute, Emergency & Hospital** | 8 | 76 | 0 (0%) | 713 | Critical Care (16) |
+| **Behavioral & Mental Health** | 4 | 62 | 5 (8%) | 575 | Psychiatry (41) |
+| **Other clinical** | 22 | 44 | 31 (70%) | 561 | Communication (4) |
+| **Rehab & Therapies** | 9 | 43 | 3 (7%) | 516 | Sports Medicine (19) |
+| **Diagnostics & Ancillary** | 9 | 27 | 1 (4%) | 306 | Clinical Genetics (5) |
+| **Front Office & Access** | 2 | 27 | 24 (89%) | 441 | Front Office (15) |
+
+### Domain -> specialty -> board
+
+`UI` = surfaces that render · `DB` = surfaces that persist · board = the generated launch board (specialties with fewer than 5 forms do not get one and should be menu leaves instead).
+
+#### Medical Subspecialties — 18 specialties, 635 surfaces, 7% persist
+
+| Specialty | Surfaces | UI | DB | Fields | Board |
+|---|---|---|---|---|---|
+| Cardiology | 94 | 94 | 4 (4%) | 578 | `cardiology_board_cf` |
+| Gastroenterology | 75 | 75 | 6 (8%) | 541 | `gastroenterology_board_cf` |
+| Neurology | 69 | 69 | 8 (12%) | 446 | `neurology_board_cf` |
+| Endocrinology | 62 | 62 | 6 (10%) | 422 | `endocrinology_board_cf` |
+| Infectious Disease | 56 | 56 | 1 (2%) | 375 | `infectious_disease_board_cf` |
+| Hematology | 55 | 55 | 4 (7%) | 390 | `hematology_board_cf` |
+| Rheumatology | 51 | 51 | 6 (12%) | 334 | `rheumatology_board_cf` |
+| Pulmonology | 42 | 42 | 3 (7%) | 269 | `pulmonology_board_cf` |
+| Nephrology | 37 | 37 | 1 (3%) | 276 | `nephrology_board_cf` |
+| Dermatology | 34 | 34 | 7 (21%) | 223 | `dermatology_board_cf` |
+| Allergy and Immunology | 23 | 23 | 1 (4%) | 240 | `allergy_and_immunology_board_cf` |
+| Hepatology | 13 | 13 | 0 (0%) | 81 | `hepatology_board_cf` |
+| Sleep Medicine | 9 | 9 | 0 (0%) | 125 | `sleep_medicine_board_cf` |
+| Interventional Cardiology | 6 | 6 | 0 (0%) | 43 | `interventional_cardiology_board_cf` |
+| Toxicology | 6 | 6 | 0 (0%) | 47 | `toxicology_board_cf` |
+| Integrative Medicine | 1 | 1 | 0 (0%) | 22 | _leaf_ |
+| Nuclear Medicine | 1 | 1 | 0 (0%) | 3 | _leaf_ |
+| Physical Medicine | 1 | 1 | 0 (0%) | 28 | _leaf_ |
+
+#### Unclassified (catch-all groups) — 3 specialties, 307 surfaces, 98% persist
+
+| Specialty | Surfaces | UI | DB | Fields | Board |
+|---|---|---|---|---|---|
+| Clinical | 282 | 280 | 277 (98%) | 7,617 | `clinical_board_cf` |
+| Specialty | 19 | 19 | 19 (100%) | 250 | `specialty_board_cf` |
+| Pediatric | 6 | 6 | 6 (100%) | 128 | `pediatric_board_cf` |
+
+#### Platform & Administration — 12 specialties, 243 surfaces, 91% persist
+
+| Specialty | Surfaces | UI | DB | Fields | Board |
+|---|---|---|---|---|---|
+| Admin | 118 | 113 | 100 (85%) | 1,447 | `admin_board_cf` |
+| Specialty Boards | 79 | 79 | 79 (100%) | 316 | `specialty_boards_board_cf` |
+| Reference | 17 | 17 | 17 (100%) | 105 | `reference_board_cf` |
+| Operations | 7 | 6 | 6 (86%) | 76 | `operations_board_cf` |
+| Documents | 6 | 5 | 6 (100%) | 59 | `documents_board_cf` |
+| Quality | 6 | 6 | 3 (50%) | 68 | `quality_board_cf` |
+| Platform | 3 | 3 | 3 (100%) | 23 | _leaf_ |
+| Administration | 2 | 2 | 2 (100%) | 34 | _leaf_ |
+| Reports | 2 | 2 | 2 (100%) | 33 | _leaf_ |
+| Administrative | 1 | 1 | 1 (100%) | 22 | _leaf_ |
+| Analytics | 1 | 1 | 1 (100%) | 9 | _leaf_ |
+| Security | 1 | 1 | 1 (100%) | 18 | _leaf_ |
+
+#### Surgery & Procedural — 27 specialties, 141 surfaces, 11% persist
+
+| Specialty | Surfaces | UI | DB | Fields | Board |
+|---|---|---|---|---|---|
+| Urology | 23 | 23 | 5 (22%) | 226 | `urology_board_cf` |
+| Ophthalmology | 15 | 15 | 2 (13%) | 127 | `ophthalmology_board_cf` |
+| Orthopedics | 11 | 11 | 1 (9%) | 102 | `orthopedics_board_cf` |
+| Transplant Medicine | 10 | 10 | 0 (0%) | 130 | `transplant_medicine_board_cf` |
+| Vascular Surgery | 10 | 10 | 0 (0%) | 53 | `vascular_surgery_board_cf` |
+| Colorectal Surgery | 8 | 8 | 0 (0%) | 43 | `colorectal_surgery_board_cf` |
+| Orthopedic Surgery | 8 | 8 | 0 (0%) | 77 | `orthopedic_surgery_board_cf` |
+| ENT | 7 | 7 | 0 (0%) | 97 | `ent_board_cf` |
+| Plastic Surgery | 7 | 7 | 0 (0%) | 53 | `plastic_surgery_board_cf` |
+| Thoracic Surgery | 6 | 6 | 0 (0%) | 34 | `thoracic_surgery_board_cf` |
+| Surgery | 5 | 5 | 0 (0%) | 37 | `surgery_board_cf` |
+| Vascular | 5 | 5 | 1 (20%) | 18 | `vascular_board_cf` |
+| Wound Care | 5 | 5 | 0 (0%) | 79 | `wound_care_board_cf` |
+| Perioperative | 4 | 4 | 3 (75%) | 61 | _leaf_ |
+| ENT / Otolaryngology | 3 | 3 | 0 (0%) | 32 | _leaf_ |
+| Anesthesia | 2 | 2 | 0 (0%) | 32 | _leaf_ |
+| Spine Surgery | 2 | 2 | 0 (0%) | 9 | _leaf_ |
+| Bariatric Surgery | 1 | 1 | 0 (0%) | 4 | _leaf_ |
+| ENT / Allergy | 1 | 1 | 1 (100%) | 9 | _leaf_ |
+| ENT / Audiology | 1 | 1 | 1 (100%) | 10 | _leaf_ |
+| ENT / Head and Neck | 1 | 1 | 0 (0%) | 3 | _leaf_ |
+| General Surgery | 1 | 1 | 0 (0%) | 4 | _leaf_ |
+| Otolaryngology | 1 | 1 | 0 (0%) | 4 | _leaf_ |
+| Perioperative Medicine | 1 | 1 | 0 (0%) | 6 | _leaf_ |
+| Podiatry | 1 | 1 | 0 (0%) | 3 | _leaf_ |
+| Wound Care / Surgery | 1 | 1 | 1 (100%) | 9 | _leaf_ |
+| Wound Management | 1 | 1 | 0 (0%) | 18 | _leaf_ |
+
+#### Women's & Children's — 20 specialties, 131 surfaces, 13% persist
+
+| Specialty | Surfaces | UI | DB | Fields | Board |
+|---|---|---|---|---|---|
+| Pediatrics | 50 | 50 | 4 (8%) | 564 | `pediatrics_board_cf` |
+| Neonatology | 14 | 14 | 1 (7%) | 128 | `neonatology_board_cf` |
+| Reproductive Medicine | 9 | 9 | 0 (0%) | 148 | `reproductive_medicine_board_cf` |
+| Gynecology | 8 | 8 | 0 (0%) | 22 | `gynecology_board_cf` |
+| Obstetrics | 7 | 7 | 0 (0%) | 77 | `obstetrics_board_cf` |
+| Pediatric Subspecialties | 7 | 7 | 0 (0%) | 56 | `pediatric_subspecialties_board_cf` |
+| Women's Health | 7 | 7 | 1 (14%) | 84 | `women_s_health_board_cf` |
+| Maternal-Fetal Medicine | 6 | 6 | 0 (0%) | 57 | `maternal_fetal_medicine_board_cf` |
+| OB/GYN | 5 | 5 | 1 (20%) | 20 | `ob_gyn_board_cf` |
+| OB/GYN / Endocrinology | 3 | 3 | 3 (100%) | 30 | _leaf_ |
+| Pediatric Neurology | 3 | 3 | 1 (33%) | 17 | _leaf_ |
+| Pediatric Hematology | 2 | 2 | 1 (50%) | 12 | _leaf_ |
+| Pediatrics / Developmental | 2 | 2 | 2 (100%) | 20 | _leaf_ |
+| Reproductive Endocrinology | 2 | 2 | 0 (0%) | 10 | _leaf_ |
+| OB/GYN / Internal Medicine | 1 | 1 | 1 (100%) | 10 | _leaf_ |
+| OB/GYN / Reproductive Medicine | 1 | 1 | 1 (100%) | 9 | _leaf_ |
+| Obstetric | 1 | 1 | 1 (100%) | 14 | _leaf_ |
+| Pediatric Emergency | 1 | 1 | 0 (0%) | 3 | _leaf_ |
+| Pediatric Pulmonology | 1 | 1 | 0 (0%) | 4 | _leaf_ |
+| Pediatric Surgery | 1 | 1 | 0 (0%) | 3 | _leaf_ |
+
+#### Cancer Care — 12 specialties, 124 surfaces, 7% persist
+
+| Specialty | Surfaces | UI | DB | Fields | Board |
+|---|---|---|---|---|---|
+| Oncology | 74 | 74 | 4 (5%) | 413 | `oncology_board_cf` |
+| Hematology/Oncology | 12 | 12 | 1 (8%) | 58 | `hematology_oncology_board_cf` |
+| Urology Oncology | 7 | 7 | 0 (0%) | 19 | `urology_oncology_board_cf` |
+| Gynecologic Oncology | 6 | 6 | 0 (0%) | 27 | `gynecologic_oncology_board_cf` |
+| Radiation Oncology | 6 | 6 | 0 (0%) | 39 | `radiation_oncology_board_cf` |
+| Medical Oncology | 5 | 5 | 0 (0%) | 26 | `medical_oncology_board_cf` |
+| GI Oncology | 3 | 3 | 0 (0%) | 6 | _leaf_ |
+| Gynecology Oncology | 3 | 3 | 0 (0%) | 6 | _leaf_ |
+| Orthopedic Oncology | 3 | 3 | 0 (0%) | 12 | _leaf_ |
+| GYN Oncology | 2 | 2 | 2 (100%) | 19 | _leaf_ |
+| Pediatric Oncology | 2 | 2 | 1 (50%) | 15 | _leaf_ |
+| OB/GYN / Oncology | 1 | 1 | 1 (100%) | 10 | _leaf_ |
+
+#### Primary & Longitudinal Care — 14 specialties, 102 surfaces, 10% persist
+
+| Specialty | Surfaces | UI | DB | Fields | Board |
+|---|---|---|---|---|---|
+| Geriatrics | 21 | 21 | 1 (5%) | 203 | `geriatrics_board_cf` |
+| Internal Medicine | 16 | 16 | 0 (0%) | 88 | `internal_medicine_board_cf` |
+| Primary Care | 13 | 13 | 0 (0%) | 260 | `primary_care_board_cf` |
+| Care Coordination | 9 | 9 | 1 (11%) | 124 | `care_coordination_board_cf` |
+| Occupational Medicine | 8 | 8 | 0 (0%) | 104 | `occupational_medicine_board_cf` |
+| Preventive Medicine | 7 | 7 | 0 (0%) | 169 | `preventive_medicine_board_cf` |
+| Clinical Nutrition | 6 | 6 | 0 (0%) | 80 | `clinical_nutrition_board_cf` |
+| Family Medicine | 6 | 6 | 0 (0%) | 27 | `family_medicine_board_cf` |
+| Preventive | 5 | 5 | 5 (100%) | 103 | `preventive_board_cf` |
+| Telehealth | 4 | 4 | 0 (0%) | 88 | _leaf_ |
+| Care Management | 3 | 3 | 1 (33%) | 45 | _leaf_ |
+| Cardiology / Internal Medicine | 2 | 2 | 2 (100%) | 21 | _leaf_ |
+| Population Health | 1 | 1 | 0 (0%) | 9 | _leaf_ |
+| Preventive Care | 1 | 1 | 0 (0%) | 2 | _leaf_ |
+
+#### Revenue Cycle — 2 specialties, 100 surfaces, 94% persist
+
+| Specialty | Surfaces | UI | DB | Fields | Board |
+|---|---|---|---|---|---|
+| Billing | 66 | 61 | 64 (97%) | 912 | `billing_board_cf` |
+| RCM | 34 | 34 | 30 (88%) | 409 | `rcm_board_cf` |
+
+#### Acute, Emergency & Hospital — 8 specialties, 76 surfaces, 0% persist
+
+| Specialty | Surfaces | UI | DB | Fields | Board |
+|---|---|---|---|---|---|
+| Critical Care | 16 | 16 | 0 (0%) | 128 | `critical_care_board_cf` |
+| Emergency Medicine | 16 | 16 | 0 (0%) | 106 | `emergency_medicine_board_cf` |
+| Hospital Medicine | 15 | 15 | 0 (0%) | 113 | `hospital_medicine_board_cf` |
+| Palliative Care | 13 | 13 | 0 (0%) | 141 | `palliative_care_board_cf` |
+| Urgent Care | 8 | 8 | 0 (0%) | 162 | `urgent_care_board_cf` |
+| Hospitalist | 4 | 4 | 0 (0%) | 51 | _leaf_ |
+| Hospice / Palliative Care | 2 | 2 | 0 (0%) | 8 | _leaf_ |
+| Surgery/Emergency | 2 | 2 | 0 (0%) | 4 | _leaf_ |
+
+#### Behavioral & Mental Health — 4 specialties, 62 surfaces, 8% persist
+
+| Specialty | Surfaces | UI | DB | Fields | Board |
+|---|---|---|---|---|---|
+| Psychiatry | 41 | 41 | 0 (0%) | 313 | `psychiatry_board_cf` |
+| Behavioral Health | 16 | 16 | 5 (31%) | 209 | `behavioral_health_board_cf` |
+| Addiction Medicine | 4 | 4 | 0 (0%) | 51 | _leaf_ |
+| OB/Psychiatry | 1 | 1 | 0 (0%) | 2 | _leaf_ |
+
+#### Other clinical — 22 specialties, 44 surfaces, 70% persist
+
+| Specialty | Surfaces | UI | DB | Fields | Board |
+|---|---|---|---|---|---|
+| Communication | 4 | 4 | 4 (100%) | 49 | _leaf_ |
+| Pulmonary | 4 | 4 | 0 (0%) | 13 | _leaf_ |
+| Aesthetics | 3 | 3 | 3 (100%) | 59 | _leaf_ |
+| Neurosurgery | 3 | 3 | 0 (0%) | 17 | _leaf_ |
+| Orders | 3 | 3 | 3 (100%) | 48 | _leaf_ |
+| Workflow | 3 | 3 | 3 (100%) | 57 | `workflow_board_cf` |
+| Kanban | 2 | 2 | 2 (100%) | 32 | _leaf_ |
+| Occupational Health | 2 | 2 | 1 (50%) | 27 | _leaf_ |
+| Patient | 2 | 2 | 1 (50%) | 23 | _leaf_ |
+| Providers | 2 | 2 | 2 (100%) | 19 | _leaf_ |
+| Remote Patient Monitoring | 2 | 2 | 0 (0%) | 47 | _leaf_ |
+| Research | 2 | 2 | 1 (50%) | 28 | _leaf_ |
+| Settings | 2 | 2 | 2 (100%) | 15 | _leaf_ |
+| User Settings | 2 | 2 | 1 (50%) | 12 | _leaf_ |
+| AI | 1 | 1 | 1 (100%) | 9 | _leaf_ |
+| Communications | 1 | 1 | 1 (100%) | 8 | _leaf_ |
+| Dashboard | 1 | 1 | 1 (100%) | 14 | _leaf_ |
+| General | 1 | 1 | 1 (100%) | 31 | _leaf_ |
+| Home | 1 | 1 | 1 (100%) | 10 | _leaf_ |
+| Outreach | 1 | 1 | 1 (100%) | 9 | _leaf_ |
+| Patient Engagement | 1 | 1 | 1 (100%) | 22 | _leaf_ |
+| Utilization Management | 1 | 1 | 1 (100%) | 12 | _leaf_ |
+
+#### Rehab & Therapies — 9 specialties, 43 surfaces, 7% persist
+
+| Specialty | Surfaces | UI | DB | Fields | Board |
+|---|---|---|---|---|---|
+| Sports Medicine | 19 | 19 | 0 (0%) | 248 | `sports_medicine_board_cf` |
+| Pain Management | 6 | 6 | 0 (0%) | 83 | `pain_management_board_cf` |
+| Pain Medicine | 6 | 6 | 0 (0%) | 57 | `pain_medicine_board_cf` |
+| Rehabilitation Medicine | 4 | 4 | 0 (0%) | 43 | _leaf_ |
+| Therapy | 3 | 3 | 3 (100%) | 46 | _leaf_ |
+| Rehabilitation | 2 | 2 | 0 (0%) | 19 | _leaf_ |
+| Physical Medicine and Rehab | 1 | 1 | 0 (0%) | 11 | _leaf_ |
+| Physical Medicine and Rehabilitation | 1 | 1 | 0 (0%) | 4 | _leaf_ |
+| PM&R | 1 | 1 | 0 (0%) | 5 | _leaf_ |
+
+#### Diagnostics & Ancillary — 9 specialties, 27 surfaces, 4% persist
+
+| Specialty | Surfaces | UI | DB | Fields | Board |
+|---|---|---|---|---|---|
+| Clinical Genetics | 5 | 5 | 0 (0%) | 23 | `clinical_genetics_board_cf` |
+| Interventional Radiology | 5 | 5 | 0 (0%) | 67 | `interventional_radiology_board_cf` |
+| Medical Genetics | 5 | 5 | 0 (0%) | 52 | `medical_genetics_board_cf` |
+| Radiology | 5 | 5 | 0 (0%) | 71 | `radiology_board_cf` |
+| Genetics | 2 | 2 | 0 (0%) | 31 | _leaf_ |
+| Pharmacy | 2 | 2 | 0 (0%) | 37 | _leaf_ |
+| Clinical Pharmacology | 1 | 1 | 0 (0%) | 3 | _leaf_ |
+| Clinical Pharmacology / Toxicology | 1 | 1 | 0 (0%) | 2 | _leaf_ |
+| Diagnostics | 1 | 1 | 1 (100%) | 20 | _leaf_ |
+
+#### Front Office & Access — 2 specialties, 27 surfaces, 89% persist
+
+| Specialty | Surfaces | UI | DB | Fields | Board |
+|---|---|---|---|---|---|
+| Front Office | 15 | 14 | 14 (93%) | 232 | `front_office_board_cf` |
+| Scheduling | 12 | 12 | 10 (83%) | 209 | `scheduling_board_cf` |
+
+**Full expansion to every individual form** — domain -> specialty -> form, with per-form UI/DB marks and launch URLs — is in [PracticeForceOneCFTrackingHierarchy](PracticeForceOneCFTrackingHierarchy) (kept separate so both pages render).
+
+# Part IV — Inventories
 
 ## Screen-level inventory
 
@@ -3510,13 +3788,15 @@ Everything above is already published. The remaining build queue lives in the do
 | **AgentUI** | usability of the rendered surfaces; portal registration/check-in parity (PU-1..PU-6) |
 | **AgentAesthetics** | feeding the aesthetics catalog into this inventory as definitions land |
 
-# Part IV — Change log
+# Part V — Change log
 
 Newest first. Each entry records what changed in the CF program and what it cost or revealed, so the document carries history rather than only the current snapshot.
 
 ### 2026-07-25
 
-- **Document expanded** to cover scope *and* development process (Parts II–IV), per founder direction to make it the most inclusive record of the CF program.
+- **Hierarchical view added** (Part III): care domain -> specialty -> board, with the full expansion to every form in a companion page. The rollup immediately exposed the sharpest split in the programme (see below). Classifier bugs worth remembering: plain substring matching filed **Gastroenterology** under Surgery (it contains "ent") and **Neurology** under Surgery (it contains "urology"). Domain keys now match only at a word start.
+- **The persistence split is by domain, not by luck.** Operational surfaces are wired — Platform/Admin 91%, Revenue Cycle 94%, Front Office 89% — while the clinical specialties that justify the product are not: Medical Subspecialties 7%, Cancer Care 7%, Surgery 11%, Primary Care 10%, **Acute/Emergency 0%**. We built the business of the clinic before the practice of medicine.
+- **Document expanded** to cover scope *and* development process (Parts II–V), per founder direction to make it the most inclusive record of the CF program.
 - **Effort sizing, persistence metric and community-data requirements added.** Headline: the UI surface is 99.8% built and full clinical depth is 1–3 weeks of one agent; persistence is 27.2% and is the real programme; coded data is 0% and is the real value.
 - **nav.group normalised**: 28 names -> 15 canonical, 43 definitions updated, 189 -> 161 groups, zero duplicate spellings left. Allergy and Immunology went 8 -> 23 (it had been split across five spellings). A first version of the rule would have folded Oncology (74) into Hematology/Oncology (5) — caught in dry run, never applied. **Always dry-run a merge.**
 - **79 specialty launch boards + a board index** published as definitions (zero deploy); menu entry added via the per-practice menu definition. Boards are content-based: specialty dropdown, data-derived chips, per-row Open.
