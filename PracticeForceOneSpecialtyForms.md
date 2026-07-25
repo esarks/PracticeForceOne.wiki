@@ -21,6 +21,7 @@ uncomfortable, it is stated plainly rather than softened.
 | How does a provider know which are needed? | **They don't, and nothing tells them.** No diagnosis, problem, encounter type or care-gap routes a provider to a form. The only ways in are the launcher, the specialty board, the sidebar, or a pasted URL. |
 | What do they do for a family practice? | **Nothing as-is.** 44% are referral-out specialties, 18% of the catalog is duplicated, and none can save. |
 | Where would they save to — does the backend exist? | **It mostly does, and it is empty.** 92% of forms map to a registered API domain over ~200 tables, but **no clinical specialty table in production holds a single row**, and 229 tables have never been created at all. **A binding problem, not a backend problem** — see [The data domain behind the forms](#the-data-domain-behind-the-forms). |
+| How much work until it does? | **8–13 days of one agent** on the shared-binding path — or 8–15 weeks if each form is mapped field-by-field onto typed specialty columns. See [Level of effort](#level-of-effort--what-it-costs-to-make-the-data-domain-real). |
 
 The corpus is a **catalog of authored screens**, not yet a clinical documentation system. That is a
 real asset — the hard part (breadth of clinical content) exists — but it is one wiring step away
@@ -428,6 +429,66 @@ The four steps in *What would make this corpus real* stand. This section sharpen
 - **Expect first-write DDL.** For 229 tables, the first clinical save is also the `CREATE TABLE`.
   Pre-creating them (or moving them into the canonical schema) is cheap and removes a live-visit
   failure mode.
+
+### Level of effort — what it costs to make the data domain real
+
+> **Measured vs estimated.** The rates below are measured from this repo's git history and from the
+> production database. The *sizing* that uses them is an estimate, and each row names its basis.
+
+**Measured authoring throughput (backend, one agent).** 460 `util/*Routes.script` modules were added
+over **26 active days**: peak days of **160 / 104 / 96** modules (generated batches), median **2/day**
+for hand-authored ones. Definition (form) authoring runs at **~11/hour** in generated-batch mode per
+the CF tracker's own measurement.
+
+**The estimate swings ~50× on one decision**, so it is presented as two paths rather than a number:
+
+| | **Path A — shared clinical-document binding** | **Path B — per-specialty typed columns** |
+|---|---|---|
+| What a form saves into | one governed document/encounter-note domain; answers stored as a payload keyed to patient + encounter + formType | mapped field-by-field onto the ~200 existing specialty tables' columns |
+| Unit of work | **per domain** (~118 mapped groups), then one scripted stamp across definitions | **per form** (1,821 forms × ~13.7 fields ≈ 25k field mappings) |
+| Effort | **8–13 days** | **300–600 hours** (~8–15 weeks of one agent) |
+| Result | every form persists, retrievable, auditable; structured extras added later where they earn it | fully typed clinical data per specialty |
+| Risk | payload data is not queryable as columns until promoted | cements 537 non-canonical tables; 50× the cost for data nobody has asked to query yet |
+
+**Path A, itemised** (the recommended one; each row's basis in brackets):
+
+| # | Work | Effort | Basis |
+|---|---|---|---|
+| 1 | Design + build the shared binding target (table in the **canonical** XML, generated CRUD, one route, tenant scoping) | **1–2 days** | measured: a route module with tables is ~½–1 day hand-authored (median 2/day) |
+| 2 | Settle the binding pattern and prove it end-to-end on one form per care domain (~12) | **1–2 days** | today's DB-4 fix — 3 modules, 7 sites, compile-verified — took ~1 h; the per-domain unit is comparable |
+| 3 | Stamp `binding.create/update` across 1,821 definitions and publish | **1 day** | measured: `publish-cf-definitions.mjs` published 69 definitions in one scripted run, zero deploy |
+| 4 | Create the ~10 genuinely missing domains — **Family Medicine and Primary Care first** | **1–2 days** | measured: 96–160 modules/day in batch mode; ~10 needed after deduping labels |
+| 5 | Pre-create the 229 never-created tables, or fold them into the canonical schema | **1 day** | scripted DDL pass; the DDL already exists in the route code |
+| 6 | Verify a real write per domain (~118) and fix what surfaces | **2–4 days** | today's audit found 1 dead root and 7 wrong response shapes across the first 3 domains examined — expect a similar defect rate |
+| | **Total** | **8–13 days of one agent** | |
+
+**What "done" means at each rung**, so progress is checkable rather than declared:
+
+| Rung | Test | Today |
+|---|---|---|
+| 1 | A form's answers survive a page reload | **fails** — 0/120 sampled forms can save |
+| 2 | Saved answers appear in the patient chart | fails |
+| 3 | A clinical specialty table in production holds ≥1 row | **fails — every one is empty** |
+| 4 | A provider is offered the right form from the encounter's diagnosis | fails — no such mapping exists (step 2 of *What would make this corpus real*) |
+| 5 | Specialty data is queryable/reportable as coded data | not started |
+
+Rungs 1–3 are Path A. **Rung 4 is the highest-value item on this page and is not a data-layer
+task** — it is a rules/definition mapping owned by the CF and workflow lanes, sized separately.
+Rung 5 is where Path B's typed columns would eventually earn their cost, per specialty, driven by an
+actual reporting requirement rather than up front.
+
+**Caveat on this sizing.** The 8–13 days assumes the binding pattern is agreed once and applied by
+script, that no per-form clinical review is required (the definitions already exist and are not being
+re-authored), and one agent working continuously. It excludes the canonical-schema migration of the
+537 non-canonical tables — a governance programme measured in weeks, not part of making the corpus
+save. It also excludes any clinical curation of *which* forms should survive; the page above argues
+~40 curated family-practice templates would serve better than 1,821 bound ones, and that judgement
+would cut this estimate substantially rather than add to it.
+
+**Immediate AgentDB queue** (the lane that owns rungs 1–3, current as of 2026-07-25): deploy-verify
+the `{items,count}` envelope fix and the patient sub-resource PUT/DELETE shipped today
+(commit `50bd03bc3`); resolve the one dead API root (`/api/edi-queue`); then rung 1 above, which is
+blocked on nothing but the binding-pattern decision.
 
 ### Caveats on this section
 
