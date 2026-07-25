@@ -279,6 +279,135 @@ curl "$BASE/api/form-configurations?formType=X" # one definition, with its full 
 | [PracticeForceOneCFTrackingFields40](PracticeForceOneCFTrackingFields40) | Occupational Health, Patient, Pediatric Hematology, Pediatric Oncology, Pediatrics / Developmental, Pharmacy, Providers, Rehabilitation, Remote Patient Monitoring, Reports, Reproductive Endocrinology, Research, Settings, Spine Surgery, Surgery/Emergency, User Settings, AI, Administrative, Analytics, Bariatric Surgery, Clinical Pharmacology, Clinical Pharmacology / Toxicology, Communications, Dashboard, Diagnostics, ENT / Allergy, ENT / Audiology, ENT / Head and Neck, General, General Surgery, Home, Integrative Medicine, Nuclear Medicine, OB/GYN / Internal Medicine, OB/GYN / Oncology, OB/GYN / Reproductive Medicine, OB/Psychiatry, Obstetric, Otolaryngology, Outreach, PM&R, Patient Engagement, Pediatric Emergency, Pediatric Pulmonology, Pediatric Surgery, Perioperative Medicine | 600 |
 | [PracticeForceOneCFTrackingFields41](PracticeForceOneCFTrackingFields41) | Physical Medicine, Physical Medicine and Rehab, Physical Medicine and Rehabilitation, Podiatry, Population Health, Preventive Care, Security, Utilization Management, Wound Care / Surgery, Wound Management | 114 |
 
+> This document is the canonical, continuously-evolving record of the CF program: scope **and** how
+> the work is done. It is regenerated from the live system — **never hand-edit it**; edit
+> `gen-tracking.py` and re-run, or the next regeneration silently drops your change.
+
+# Part II — How a CF surface actually gets built
+
+### The pipeline, end to end
+
+| # | Step | Command / mechanism | Deploy? |
+|---|---|---|---|
+| 1 | Author the definition (`pfo-cf-v1` JSON) | seed in `ui/public/form-configs/<name>-default.json`, or generated | — |
+| 2 | **Publish to the Definition Repository** | `node bin/publish-cf-definitions.mjs` (PUT `/api/form-configurations`) | **none** |
+| 3 | Verify it renders | GET the row back; headless screenshot (see Verification) | — |
+| 4 | Make it reachable | specialty board (auto) + menu definition (AgentUI) | **none** |
+| 5 | Bind persistence | route + entity (AgentDB) | deploy |
+| 6 | Hand off to AgentUI | `node bin/export-clinical-handoff.mjs` + AGENTS.md note | — |
+
+**Step 2 is the one people skip and it is fatal.** The runtime renders ONLY from `/api/form-configurations` rows. A committed seed file that was never PUT is a **dark definition**: 404 as a static asset until the next deploy AND zero DB rows, so the screen exists for nobody. 69 definitions were found dark on 2026-07-25.
+
+### What needs a deploy and what does not
+
+This is the highest-leverage thing to know in this program — the shared tree is frequently too dirty to deploy, and most CF work does not need one.
+
+| Change | Deploy? | Why |
+|---|---|---|
+| New/edited form definition | **No** | DB row, read at page load |
+| New specialty board | **No** | it is just a definition |
+| Menu / nav restructure | **No** | `engine_configs` row (`type=menu`) |
+| Kanban lanes, terminology, workflow defs | **No** | `engine_configs` rows |
+| Field-type whitelist entry | **Yes** | validated server-side in `FormConfigurationsRoutes.script` |
+| New field type rendering | **Yes** | `cf-runtime.js` is a static asset |
+| New endpoint / table | **Yes** | JAC route + generated CRUD |
+| Anything under `ui/public/` | **Yes** | baked into the container image |
+
+`bin/cloud-deploy.ps1` uploads the **working tree** and hard-refuses a dirty one (exit 1). So one lane's uncommitted files block every lane's deploys — commit before asking for one.
+
+### The `pfo-cf-v1` contract
+
+```
+{ contract:"pfo-cf-v1", entity, idField, entityTitle?, description?,
+  nav:{ label, group, icon, perm, show },        // launcher/menu metadata
+  list:{ method, url, itemsKey },                // where rows come from
+  search:{ columns, filters[], quickFilters[], rowActions[], rowHref, bulkActions[],
+           columnFilters, defaultSort, pageSize, noNew, savedSearches, serverSearch },
+  lookups:{...},                                  // shared option sources
+  pages:[ { id, title, binding:{read,create,update},
+            sections:[ { id, title, columns:<int>, fields:[ {id,label,type,required,showIf,computed} ] } ] } ] }
+```
+
+Traps in the shape itself: `sections[].columns` is a layout column **count** (a number), not an array of columns — code that iterates it throws. `nav.show` controls catalog membership, not just menu visibility. `idField` defaults matter for row identity in lists.
+
+### Runtime capability catalogue — 371 field types
+
+The runtime is the product; these are the capabilities every future screen inherits for free:
+
+| Capability | Declared as | Notes |
+|---|---|---|
+| **371 field types** | `field.type` | text/select/number/date through clinical instruments (PHQ-9, GAD-7, NIHSS, ROS grids, injection maps, signatures) |
+| Conditional display | `showIf` | field/section visibility driven by other answers |
+| Computed fields | `computed` | derived values (scores, BMI, totals) |
+| Collections | collection fields | repeating rows with add/edit/remove + bulk actions |
+| Tabs & wizards | `tabs`, wizard pages | multi-step capture |
+| Archetypes | `archetype:"register"\|"workqueue"` | a whole list+detail screen in ~10 lines |
+| Terminology engine | `type=terminology` definition | rename Patient→Client globally, no code change |
+| Work queues | `lifecycle.transitions` | status model + per-row action buttons |
+| Saved searches, quick filters, column filters, CSV export | `search.*` | list ergonomics, free |
+| Auto-save, signatures, print view | page/field flags | |
+
+### Conventions (violating these breaks tooling)
+
+| Thing | Rule |
+|---|---|
+| formType | `<name>-default.json` -> `<name>_cf` (hyphens to underscores) |
+| Create vs update | CREATE = `PUT /api/form-configurations` (id in body); UPDATE = `PUT /api/form-configurations/{id}` with the full row |
+| List read | `GET /api/form-configurations?formType=X` — a bare list is rejected; `?catalog=1` returns the launcher catalog |
+| Launch URL | `/ui/cf.html?formType=X&label=<clean label>` — **always** pass `label` |
+| nav metadata | every definition stamps `{label, group, icon, perm, show}` |
+| Generated artefacts | stamp `generatedBy`/`boardKind`; **never** identify by formType suffix |
+| Provenance | definitions belong in git as well as the DB (see Governance) |
+
+### Tooling
+
+| Script | Purpose |
+|---|---|
+| `bin/publish-cf-definitions.mjs` | publish seed definitions to the repository; `--dry/--force/--only`; skips formTypes that already have rows |
+| `bin/build-specialty-board.mjs` | generate content-based specialty launch boards; `--all` |
+| `bin/normalize-nav-groups.mjs` | merge duplicate `nav.group` spellings; `--dry` first, always |
+| `bin/export-clinical-handoff.mjs` | the AgentUI handoff manifest (`docs/handoff/`) |
+| `bin/patch-nav-catalog.mjs` | merge nav metadata from seeds into live rows |
+| `tests/ui/capture-screens.mjs` | manifest-driven headless screenshots |
+| `gen-tracking.py` + `harvest-cf.mjs` + `probe-endpoints.mjs` + `classify-404.mjs` | regenerate THIS document |
+
+### Verification — what counts as proof
+
+A surface is not "done" on a green PUT. Proof is: (1) the row reads back `status=active` with the expected page/field counts, (2) it appears in `?catalog=1`, (3) a headless screenshot shows rendered rows/fields — **wait on the tbody, not the page load**, because the catalog fetch (600 KB) lands well after `Page.loadEventFired` and an early capture shows a false "Loading…", and (4) for a bound surface, a write actually persists.
+
+### Known traps (each cost real time)
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| Screen "exists" but nobody can open it | dark definition — seed committed, never PUT | `publish-cf-definitions.mjs` |
+| Menu edit has no effect | sidebar reads **per-practice x stage** menu BEFORE the org row | write `?practice=<id>&stage=prod` **and** `preprod` |
+| Probe says endpoint missing | 404 on `/{id}` often means "no such row", not "no such route" | re-probe the collection root before believing it |
+| Field counter returns 0 | `sections[].columns` is a number | only iterate arrays |
+| Route grep finds nothing | paths are `createContext(contextPath + "/patients")` | match the optional `contextPath +` prefix |
+| Real screens vanish from the menu | cleanup matched the `_board_cf` name suffix | match `generatedBy`, never the name |
+| Heading is a 3-line keyword blob | `formName` used as title when no `?label=` | pass `label` on every launch URL |
+| Specialty split across two boards | duplicate `nav.group` spellings | `normalize-nav-groups.mjs` |
+
+### Governance
+
+**1880 of 2062 definitions exist only in the database.** They are live but not in source control: they cannot be diffed, code-reviewed, or restored after a bad restage, and no PR ever showed them. Definitions are application behaviour and belong under version control like code. Open item, owned by AgentCF.
+
+Also: definition edits are immediate and global to a practice — there is no staging gate on a form definition beyond the `prod`/`preprod` menu stage. Back up any `engine_configs` row before editing it (`GET` it to a file first); a bad menu write is invisible until a user complains.
+
+### Lane ownership
+
+| Lane | Owns |
+|---|---|
+| **AgentCF** | the CF runtime, the `pfo-cf-v1` contract, definitions, specialty boards, this document |
+| **AgentDB** | persistence: routes, entities, generated CRUD — the 1,250 unbound surfaces |
+| **AgentUI** | navigation and usability: where a surface lives in the menu, how it reads |
+| **AgentAesthetics** | the aesthetics domain catalogue feeding new definitions |
+| Platform steward | the Unified Persistence Contract and the generic-response-store decision |
+
+**Handoff rule (founder, 2026-07-25):** finished clinical-documentation surfaces are handed to AgentUI to embed in the clinical documentation menu — as a machine-readable manifest, not prose. A surface nobody wired into the menu is invisible work.
+
+# Part III — Inventories
+
 ## Screen-level inventory
 
 Every published CF form, by nav domain. `Flds` = fields in the definition. Endpoints are what the definition binds to; ❌/🟡 rows name the failing path.
@@ -3380,3 +3509,26 @@ Everything above is already published. The remaining build queue lives in the do
 | **AgentDB** | DB column: the 1264 unbound forms and the 70 broken endpoints |
 | **AgentUI** | usability of the rendered surfaces; portal registration/check-in parity (PU-1..PU-6) |
 | **AgentAesthetics** | feeding the aesthetics catalog into this inventory as definitions land |
+
+# Part IV — Change log
+
+Newest first. Each entry records what changed in the CF program and what it cost or revealed, so the document carries history rather than only the current snapshot.
+
+### 2026-07-25
+
+- **Document expanded** to cover scope *and* development process (Parts II–IV), per founder direction to make it the most inclusive record of the CF program.
+- **Effort sizing, persistence metric and community-data requirements added.** Headline: the UI surface is 99.8% built and full clinical depth is 1–3 weeks of one agent; persistence is 27.2% and is the real programme; coded data is 0% and is the real value.
+- **nav.group normalised**: 28 names -> 15 canonical, 43 definitions updated, 189 -> 161 groups, zero duplicate spellings left. Allergy and Immunology went 8 -> 23 (it had been split across five spellings). A first version of the rule would have folded Oncology (74) into Hematology/Oncology (5) — caught in dry run, never applied. **Always dry-run a merge.**
+- **79 specialty launch boards + a board index** published as definitions (zero deploy); menu entry added via the per-practice menu definition. Boards are content-based: specialty dropdown, data-derived chips, per-row Open.
+- **Launch labels fixed**: boards and the launcher pass `&label=`, so headings no longer show the keyword-stuffed `formName`.
+- **69 dark definitions published.** They had been committed as seeds but never PUT, so they existed for nobody. This is why step 2 of the pipeline is called out above.
+- **Incident:** a cleanup that matched the `_board_cf` name suffix deactivated `tracking_board_cf` and `workflow_board_cf` — real pre-existing screens. Both restored and verified; generated artefacts now carry `generatedBy`. **Never identify by name pattern.**
+- **Measurement corrections**: an initial claim of 151 missing endpoints was wrong (90 were probe artefacts from `/{id}` 404s meaning "no such row"); an initial field count of ~0 per form was wrong (`sections[].columns` is a number). Both fixed before publication.
+
+### Before 2026-07-25
+
+- CF runtime reached 300+ field types (batches through 100); ECW screen-level parity completed; the launcher became dynamic over the catalog; the menu moved into the DB as a definition.
+
+---
+
+_Generated by `gen-tracking.py` from the live system. Forms 2062, fields 23,622, measured against build 1964 on 2026-07-25. To update: re-run the harvest chain, never hand-edit._
