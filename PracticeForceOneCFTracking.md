@@ -110,6 +110,8 @@ curl "$BASE/api/form-configurations?formType=X" # one definition, with its full 
 
 Every published CF form, by nav domain. `Flds` = fields in the definition. Endpoints are what the definition binds to; ❌/🟡 rows name the failing path.
 
+> **Precision note on `DB tables`:** attribution is **module-level, not endpoint-level** — it lists the generated-CRUD tables referenced anywhere in the route module that owns the bound path. A form binding `/api/patients` therefore shows every table `PatientRoutes.script` touches, not just `PATIENTS`. Treat the column as "which tables the backend module behind this screen reaches", and read the ✅/⬜ DB mark as the authoritative build signal.
+
 ### Clinical (281 forms — UI 279/281 live · DB 239 built, 37 partial, 3 missing, 2 unbound)
 
 | Form | formType | Pg | Sec | Flds | UI | DB | DB tables | Legacy | In git | Notes |
@@ -3041,7 +3043,7 @@ Every published CF form, by nav domain. `Flds` = fields in the definition. Endpo
 
 ## DB-table level
 
-72 generated tables are reached by CF definitions, via the route modules below. Table names are the JAC generated-CRUD spine in `data/` (the system of record).
+72 generated tables are reached by CF definitions, via the route modules below. Table names are the JAC generated-CRUD spine in `data/` (the system of record). Same caveat as above: the mapping is module-level, so a table appears against every form whose bound path is served by a module that touches it.
 
 | DB table | Reached by forms | Route module(s) |
 |---|---|---|
