@@ -31,6 +31,14 @@ from being usable, and the wiring step is where the value is.
 
 ## DIRECTIVE: Specialty Form Wiring (founder, 2026-07-25)
 
+> **SUPERSEDED the same day** by the governing directive
+> **[PracticeForceOne Clinical Documentation System](PracticeForceOneClinicalDocumentationSystem)** —
+> "you are no longer building configurable forms; you are building the Clinical Documentation
+> System." That page is now authoritative for all three lanes: one documentation architecture, the
+> canonical Clinical Document as system of record, a 13-point definition of done, and composable
+> clinical modules as the future unit of reuse. The section below is kept because it is the
+> narrower form of the same decision and its lane requirements still hold.
+
 **This supersedes the recommendations further down this page.** The analysis below produced the
 question; this is the answer. **Specialty-form persistence is now a priority. Stop expanding the
 form catalog** except where required to complete an active clinical workflow.
