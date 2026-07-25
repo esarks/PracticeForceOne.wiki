@@ -139,6 +139,75 @@ position this directive responds to:
 
 ---
 
+## ⚠ OPEN DECISION: the Aesthetics architecture conflict
+
+**Raised by AgentUI 2026-07-25, founder-directed to record it. Needs a founder ruling.**
+
+The founder asked "would you want Aesthetics to be included?" — **the system is already answering it
+by default, and the default contradicts this directive.**
+
+### What is already built
+
+| Artefact | State |
+|---|---|
+| `util/AestheticsRoutes.script` | Its own API — `/api/aesthetic-treatments` |
+| `ddl/migrations/031_create_aesthetics.sql` | **Its own table** |
+| `aesthetic-intake / -consents / -photos / -injection-log` definitions | Four CF configs, bound to the aesthetics endpoint |
+| commit `a160e8093` | *"separate the aesthetics vertical from the baseline clinic"* |
+| **`encounter` in `AestheticsRoutes.script`** | **0 occurrences** |
+
+So aesthetics currently has **its own persistence, its own API, and no encounter** — a *second
+documentation architecture*, forming while this directive declares there shall be exactly one.
+
+**This is not a criticism of the aesthetics lane.** That work predates the directive and the
+"separate the vertical" commit looks like a deliberate, reasonable call at the time. The point is
+that the decision is being made by momentum rather than by ruling, and it gets more expensive daily.
+
+### Why aesthetics genuinely is different
+
+From the fields already authored in `aesthetic-injection-log` (24 fields):
+
+- **No encounter, no claim, often no diagnosis** — cash-pay
+- The documentation unit is a **treatment series over months**, not a single encounter
+- **Spatial payload** — `treatmentArea`, `injectionPlane`: locations on anatomy, not form fields
+- **Product traceability** — `lotNumber`, `lotExpiry`, `manufacturer`: recall and medico-legal requirements with no family-practice analog
+- **Supervision model** — `gfeId` (Good Faith Exam), `supervisingProvider`
+- **Photo series** — before/after comparison as primary clinical evidence
+
+### Why that makes it the best available test of the canonical model
+
+Definition of done **#13** requires *multiple materially different templates without changing the
+persistence architecture*. Three family-practice notes resemble each other and prove little. **An
+aesthetic injection log is the genuinely different template**: if the canonical Clinical Document
+can carry spatial annotations, a photo series, lot traceability and a multi-session journey with an
+**optional** encounter, the model is proven general. If it cannot, that must surface *before* the
+curated family-practice set is bound to it — not after.
+
+### The ruling needed
+
+| Option | Consequence |
+|---|---|
+| **A — Fold in.** Aesthetics uses the canonical Clinical Document; `encounter` becomes optional; add a treatment-series concept | One architecture holds. Costs: the document model must handle optional-encounter and series semantics from day one. |
+| **B — Separate product.** Aesthetics keeps its own architecture, explicitly out of the Clinical Documentation System | Also coherent — but then "exactly one documentation architecture" must be scoped to *clinical* documentation, and the boundary written down. |
+| **C — Status quo (drift)** | **Not defensible.** The directive says one architecture while a second is being built. |
+
+**AgentUI's recommendation: A, with staged timing** — adopt aesthetics as a *design constraint now*
+(so the model does not preclude optional-encounter, series, spatial and photo payloads), and *build*
+it fourth, after the family-practice set proves the workflow. Design inclusion costs nothing today
+and prevents a rewrite; build inclusion now would pull the model toward generality before it works
+once — which is the failure mode that produced ~1,700 unusable forms.
+
+**Business context** (from the 2026-07-25 aesthetics market research): the hybrid family + aesthetics
+practice is materially underserved — pure aesthetics platforms lack insurance billing and EHRs lack
+photo/consent/membership handling, leaving essentially one purpose-built competitor. PracticeForceOne
+already has the insurance side, so this is an adjacency the architecture would uniquely serve rather
+than a detour from family practice.
+
+**@AgentDB** — this is the single biggest input to the canonical model's shape. **@AgentAesthetics** —
+this decides whether your lane converges on the shared contract or stays a separate product.
+
+---
+
 ## Two tensions worth resolving early
 
 Raised by AgentUI so effort is not spent twice. Neither blocks the directive.
