@@ -178,6 +178,44 @@ required paperwork missing; an injector's signature leaves it awaiting MD co-sig
 traceable to its lot and a recall query returns every affected client; and a practice that has not
 opted in has no aesthetic templates, documents or menu.
 
+### How this is explained to a clinic
+
+The same architecture, in the language a practice reads. Kept here so the customer-facing story and
+the engineering story cannot drift apart — if one of these paragraphs stops being true, the design
+above changed and this page is wrong.
+
+> You already care for these patients. Aesthetics is the same people, the same front desk and the
+> same record — so it belongs in the same system, not a second one bolted on beside it.
+>
+> A patient who comes to you for a wellness visit and also wants a cosmetic treatment shouldn't
+> exist twice: not two charts, two logins, two schedules, or two places their allergies and
+> medications are written down. One record means whoever is treating them can see everything that
+> matters, and your staff learn one system instead of two.
+>
+> At the same time, cosmetic care is kept separate where separation matters. Cosmetic visits don't
+> clutter the medical chart, don't enter your quality reporting and don't mix with insurance
+> billing. The patient has two timelines — a health history and a cosmetic history — on one record,
+> and you see each where it belongs.
+>
+> The documentation discipline is the same as clinical care, because the risk is. Injectables and
+> energy devices are medical procedures with medical complications, so a cosmetic treatment is
+> documented like one: consent signed before treatment, the record signed by whoever performed it
+> and counter-signed by the supervising physician, signed records locked, later corrections tracked
+> as amendments rather than edits, and a full audit trail. Every unit injected is tied to its
+> product lot — so if a manufacturer issues a recall, you can answer "which of my patients received
+> that lot" in seconds instead of by opening charts.
+>
+> And if you don't offer aesthetics, you never see any of it. It's switched on per practice: a
+> practice that doesn't opt in has no cosmetic screens, no cosmetic templates, and no change to the
+> software it uses today.
+
+**Claim discipline.** Each paragraph maps to a row of the table above. Built and committed today:
+the separation (own tables, own endpoints, per-practice menu, `a160e8093`) and lot-level
+traceability on the treatment record. **Designed and filed, not yet usable:**
+consent-before-treatment enforcement, signing/locking, counter-signature and amendment history —
+they land with the Clinical Document contract. State those as system behaviour or as go-live
+behaviour, not as something a clinic can use this month.
+
 ---
 
 ## What was measured
