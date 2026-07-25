@@ -51,8 +51,15 @@ draft ──► completed ──► signed ──► (amend) ──► new row: 
 ```
 
 - `draft`, `completed` — editable via `PUT`.
-- `signed` — **locked**. `PUT` returns `409 DOCUMENT_LOCKED`. Nothing in the API updates a signed row.
+- `signed` — **content-locked**. `PUT` returns `409 DOCUMENT_LOCKED`. The answers, signer and signature
+  timestamp of a signed document are never altered by any call in this API.
 - `voided` — locked; retained for audit, excluded from lists unless `includeVoided=true`.
+
+**Precisely one status transition is permitted on a signed document: `void`** (`voidReason` required,
+fully audited). It is deliberate: a note filed on the wrong patient must be retractable, and voiding
+is how that is done in a clinical record — never deletion, never an edit. Voiding records who, when
+and why, and **does not touch `ANSWERS`, `SIGNED_BY` or `SIGNED_AT`**, so the signed content remains
+exactly what was attested. Everything else about a signed row is immutable.
 
 **"Amended" is derived, never stored on the original.** Amending **inserts a new row**
 (`versionNo+1`, `amendsInstanceId` → the signed row, same `rootInstanceId`). The signed original is
