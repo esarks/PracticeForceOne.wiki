@@ -1,0 +1,588 @@
+table	owning_module	exists_in_prod	rows	in_canonical_xml	modules_referencing	classification
+acupuncture_evaluations	AcupunctureRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+acupuncture_sessions	AcupunctureRoutes	True	0	False	1	D infrastructure only
+addiction_assessments	AddictionMedicineRoutes	False	0	False	1	C obsolete / never used
+adhd_evaluations	PediatricDevelopmentRoutes	False	0	False	1	C obsolete / never used
+adolescent_sexual_health	AdolescentMedicineRoutes	False	0	False	2	C obsolete / never used
+adolescent_wellness_exams	AdolescentMedicineRoutes	False	0	False	1	C obsolete / never used
+advance_directives	AdvanceDirectiveRoutes	True	0	False	5	B optional structured extension (empty)
+aesthetic_outcome_assessments	PlasticSurgeryRoutes	False	0	False	1	C obsolete / never used
+ai_assessments	AllergyImmunologyRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+ai_feature_flags	AiFlagCache	True	982	True	3	A canonical structured entity
+ai_immunotherapy_sessions	AllergyImmunologyRoutes	True	0	False	1	D infrastructure only
+ai_skin_tests	AllergyImmunologyRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+allergy_immunotherapy_injections	AllergyImmunotherapyRoutes	False	0	False	1	C obsolete / never used
+allergy_immunotherapy_protocols	AllergyImmunotherapyRoutes	False	0	False	1	C obsolete / never used
+als_evals	ALSClinicRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+als_visits	ALSClinicRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+ambulatory_cardiac_orders	AmbulCardiacMonitorRoutes	False	0	False	1	A canonical structured entity
+ambulatory_cardiac_reports	AmbulCardiacMonitorRoutes	False	0	False	1	C obsolete / never used
+antepartum_tests	ObstetricsRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+anticoag_enrollments	AnticoagulationClinicRoutes	False	0	False	1	C obsolete / never used
+anticoag_visits	AnticoagulationClinicRoutes	False	0	False	1	C obsolete / never used
+app_settings	ClockHelper	True	0	False	2	D infrastructure only
+appeal_drafts	AppealDrafter	True	0	True	3	A canonical structured entity
+application_rbac	RbacSchema	True	0	False	1	B optional structured extension (empty, single-consumer)
+appointment_asap_list	AppointmentQueueRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+appointment_bump_list	AppointmentQueueRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+appointment_provider_overrides	ProviderBillingOverridesRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+appointment_types	PracticeEhrBridgeSchema	True	336	False	7	B optional structured extension (in use)
+appointment_waitlist	PracticeEhrBridgeSchema	True	3	True	3	A canonical structured entity
+appointments	PracticeEhrBridgeSchema	True	59	True	39	A canonical structured entity
+aquatic_evaluations	AquaticTherapyRoutes	False	0	False	1	C obsolete / never used
+aquatic_sessions	AquaticTherapyRoutes	False	0	False	1	D infrastructure only
+ar_follow_up_log	ARManagementRoutes	False	0	False	2	D infrastructure only
+ar_work_queue_items	ARManagementRoutes	False	0	False	2	C obsolete / never used
+art_cycles	ReproductiveEndoRoutes	False	0	False	1	C obsolete / never used
+audiograms	AudiologyRoutes	False	0	False	2	C obsolete / never used
+autosend_queue	AutosendRulesRoutes	True	0	False	1	D infrastructure only
+autosend_rules	AutosendRulesRoutes	True	0	False	1	D infrastructure only
+awv_visit_records	AWVRoutes	False	0	False	2	C obsolete / never used
+bariatric_assessments	BariatricSurgeryRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+bariatric_evals	BariatricMedicineRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+bariatric_follow_ups	BariatricSurgeryRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+bariatric_followups	BariatricMedicineRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+batch_message_campaigns	BatchMessagingRoutes	False	0	False	2	C obsolete / never used
+batch_message_recipients	BatchMessagingRoutes	False	0	False	2	C obsolete / never used
+bh_crisis_flags	BehavioralHealthRoutes	False	0	False	2	D infrastructure only
+bh_screening_items	BehavioralHealthRoutes	False	0	False	2	C obsolete / never used
+bh_screenings	BehavioralHealthRoutes	False	0	False	2	C obsolete / never used
+bh_session_notes	BehavioralHealthRoutes	False	0	False	2	C obsolete / never used
+bh_treatment_plans	BehavioralHealthRoutes	False	0	False	2	C obsolete / never used
+billing_case_types	BillingCasesRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+billing_cases	BillingCasesRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+billing_notes	BillingConfigRoutes	True	0	False	8	B optional structured extension (empty)
+biofeedback_evaluations	BiofeedbackRoutes	False	0	False	1	C obsolete / never used
+biofeedback_sessions	BiofeedbackRoutes	False	0	False	1	D infrastructure only
+breast_onc_evals	BreastOncologyRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+breast_onc_visits	BreastOncologyRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+burn_admissions	BurnCenterRoutes	False	0	False	1	C obsolete / never used
+burn_rehab_logs	BurnCenterRoutes	False	0	False	1	D infrastructure only
+burn_wound_assessments	BurnCenterRoutes	False	0	False	1	C obsolete / never used
+calendar_resource_blocks	PracticeEhrBridgeSchema	True	0	True	3	A canonical structured entity
+call_back_requests	WebEncounterOutreachRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+campaign_messages	MessagingCampaignsRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+cardiac_catheterizations	InterventionalCardiologyRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+cardiac_rehab_enrollments	CardiacRehabRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+cardiac_rehab_sessions	CardiacRehabRoutes	True	0	False	1	D infrastructure only
+cardio_assessments	CardioRoutes	False	0	False	1	C obsolete / never used
+cardio_echo_records	CardioRoutes	False	0	False	1	C obsolete / never used
+cardio_stress_records	CardioRoutes	False	0	False	1	C obsolete / never used
+care_groups	CareGroupsRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+care_plan_goals	CarePlanRoutes	True	0	False	4	B optional structured extension (empty)
+care_plan_interventions	CarePlanRoutes	True	0	False	2	B optional structured extension (empty)
+case_management_cases	CaseManagementRoutes	False	0	False	1	C obsolete / never used
+case_management_contacts	CaseManagementRoutes	False	0	False	1	C obsolete / never used
+catheter_ablations	CardiacEPRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+ccm_enrollments	CCMMonthlyNoteRoutes	True	0	False	2	B optional structured extension (empty)
+ccm_monthly_contacts	CCMMonthlyNoteRoutes	False	0	False	2	C obsolete / never used
+cdm_care_metrics	ChronicDiseaseManagementRoutes	True	0	False	2	B optional structured extension (empty)
+cdm_patient_enrollments	ChronicDiseaseManagementRoutes	True	0	False	3	B optional structured extension (empty)
+cds_alert_logs	CdsAlertRoutes	False	0	False	2	D infrastructure only
+cds_rules	CdsAlertRoutes	True	483	True	3	A canonical structured entity
+cdt_sessions	LymphedemaRoutes	False	0	False	1	D infrastructure only
+charge_master	PracticeEhrBridgeSchema	True	132	True	6	A canonical structured entity
+charge_review_queue	PracticeEhrBridgeSchema	True	24	True	6	A canonical structured entity
+chart_prep_checklist_items	ChartPrepRoutes	False	0	False	2	C obsolete / never used
+chart_prep_tasks	ChartPrepRoutes	False	0	False	2	C obsolete / never used
+check_in_questionnaire_responses	PatientCheckInRoutes	True	0	False	2	B optional structured extension (empty)
+chiropractic_evaluations	ChiropracticRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+chiropractic_visits	ChiropracticRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+chronic_disease_programs	ChronicDiseaseManagementRoutes	True	0	False	3	B optional structured extension (empty)
+claim_adjustment_lines	ClaimsAdjustmentRoutes	False	0	False	2	C obsolete / never used
+claim_adjustments	ClaimsAdjustmentRoutes	False	0	False	2	C obsolete / never used
+claim_resubmissions	ClaimResubmissionRoutes	True	0	False	2	B optional structured extension (empty)
+claim_status_codes	ClaimStatusCodesRoutes	True	330	True	2	A canonical structured entity
+clinical_addenda	ClinicalAddendumRoutes	False	0	False	2	C obsolete / never used
+clinical_notes	ClinicalNotesRoutes	True	0	False	11	B optional structured extension (empty)
+clinical_orders	LabOrderRoutes	True	5694	True	9	A canonical structured entity
+clinical_tasks	ClinicalDataSchema	True	2	True	8	A canonical structured entity
+clinical_visit_metrics	ClinicalVisitNoteRoutes	True	0	False	2	B optional structured extension (empty)
+clinical_visit_notes	ClinicalVisitNoteRoutes	True	0	False	2	B optional structured extension (empty)
+cochlear_implant_records	AudiologyRoutes	False	0	False	2	C obsolete / never used
+cognitive_assessments	CognitiveAssessmentRoutes	False	0	False	2	C obsolete / never used
+colorectal_onc_evals	ColorectalOncologyRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+colorectal_onc_visits	ColorectalOncologyRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+competency_evaluations	ForensicPsychiatryRoutes	False	0	False	1	C obsolete / never used
+compression_garments	LymphedemaRoutes	False	0	False	1	C obsolete / never used
+concussion_evaluations	ConcussionRehabRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+concussion_sessions	ConcussionRehabRoutes	True	0	False	1	D infrastructure only
+consent_to_treat_records	ConsentToTreatRoutes	True	0	False	2	B optional structured extension (empty)
+controlled_rx_policy	ChargeCaptureRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+coverage_rules	ClaimsBulkRoutes	True	0	False	6	D infrastructure only
+cpap_records	SleepMedicineRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+craniotomy_procedures	NeurosurgeryRoutes	True	0	False	1	A canonical structured entity
+criminal_responsibility_evals	ForensicPsychiatryRoutes	False	0	False	1	C obsolete / never used
+damage_control_records	TraumaSurgeryRoutes	False	0	False	1	C obsolete / never used
+dbs_programming_sessions	MovementDisordersRoutes	False	0	False	1	D infrastructure only
+dcs_assessments	HyperbaricMedicineRoutes	False	0	False	1	C obsolete / never used
+denial_reasonings	DenialReasoner	True	0	True	6	A canonical structured entity
+derm_biopsies	DermatologyRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+derm_lesions	DermatologyRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+derm_patch_tests	DermatologyRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+derm_phototherapy_sessions	DermatologyRoutes	True	0	False	1	D infrastructure only
+derm_wound_assessments	DermatologyRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+detox_records	AddictionMedicineRoutes	False	0	False	1	C obsolete / never used
+developmental_assessments	PediatricDevelopmentRoutes	False	0	False	1	C obsolete / never used
+device_implants	CardiacEPRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+diagnostic_orders	DiagnosticOrdersRoutes	True	154	False	1	A canonical structured entity
+discharge_follow_ups	HospitalDischargeSummaryRoutes	True	0	False	2	B optional structured extension (empty)
+discharge_instructions	DischargeInstructionsRoutes	True	0	False	5	B optional structured extension (empty)
+discharge_medications	HospitalDischargeSummaryRoutes	True	0	False	3	A canonical structured entity
+discharge_summaries	HospitalMedicineRoutes	False	0	False	3	C obsolete / never used
+document_access_log	DocumentsRoutes	True	286	True	2	A canonical structured entity
+document_tags	DocumentManagementRoutes	False	0	False	2	C obsolete / never used
+document_versions	DocumentsRoutes	True	626	False	2	B optional structured extension (in use)
+documents	DocumentsRoutes	True	890	True	20	A canonical structured entity
+domain_events	DomainEventRoutes	False	0	False	2	D infrastructure only
+drug_interaction_overrides	DrugInteractionsRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+dry_needling_evaluations	DryNeedlingRoutes	False	0	False	1	C obsolete / never used
+dry_needling_sessions	DryNeedlingRoutes	False	0	False	1	D infrastructure only
+dsme_programs	DsmeRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+dsme_sessions	DsmeRoutes	True	0	False	1	D infrastructure only
+dynamic_forms	PortalSupport	True	5331	True	14	A canonical structured entity
+dynamic_forms_configuration	PortalSupport	True	3121	True	8	A canonical structured entity
+ed_assessments	EatingDisordersRoutes	False	0	False	1	C obsolete / never used
+ed_medical_monitoring	EatingDisordersRoutes	False	0	False	1	C obsolete / never used
+ed_refeeding_logs	EatingDisordersRoutes	False	0	False	1	D infrastructure only
+education_materials	PatientEducationRoutes	True	0	False	2	B optional structured extension (empty)
+eligibility_schedules	EligibilityRoutes	True	0	True	3	A canonical structured entity
+eligibility_svc_category_map	ScheduleEnhancementsRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+em_coding_history	EMCodingRoutes	False	0	False	2	C obsolete / never used
+em_encounters	EmergencyMedicineRoutes	False	0	False	1	A canonical structured entity
+em_fast_exams	EmergencyMedicineRoutes	False	0	False	1	C obsolete / never used
+em_procedures	EmergencyMedicineRoutes	False	0	False	1	A canonical structured entity
+encounter_assessment_notes	EncounterClinicalSectionsRoutes	False	0	False	1	C obsolete / never used
+encounter_charges	PracticeEhrBridgeSchema	True	3	False	4	B optional structured extension (in use)
+encounter_checkout_summary	EncounterCheckoutRoutes	True	0	False	2	B optional structured extension (empty)
+encounter_diagnoses	PracticeEhrBridgeSchema	True	4	True	7	A canonical structured entity
+encounter_education_handouts	PatientEducationRoutes	True	0	False	2	B optional structured extension (empty)
+encounter_follow_up_instructions	EncounterCheckoutRoutes	True	0	False	2	B optional structured extension (empty)
+encounter_hpi	EncounterClinicalSectionsRoutes	False	0	False	2	C obsolete / never used
+encounter_medication_reconciliation	MedicationReconciliationRoutes	True	0	False	2	B optional structured extension (empty)
+encounter_note_amendments	PracticeEhrBridgeSchema	True	1	True	3	A canonical structured entity
+encounter_note_versions	PracticeEhrBridgeSchema	True	65	True	3	A canonical structured entity
+encounter_notes	PracticeEhrBridgeSchema	True	33	True	5	A canonical structured entity
+encounter_physical_exam	EncounterPhysicalExamRoutes	False	0	False	2	C obsolete / never used
+encounter_quality_attestations	QualityMeasuresRoutes	True	0	False	3	B optional structured extension (empty)
+encounter_reconciliation_summary	MedicationReconciliationRoutes	True	0	False	2	B optional structured extension (empty)
+encounter_referral_orders	EncounterCheckoutRoutes	True	0	False	2	A canonical structured entity
+encounter_ros	EncounterClinicalSectionsRoutes	False	0	False	2	C obsolete / never used
+encounter_smart_forms	SmartFormsRoutes	False	0	False	2	C obsolete / never used
+encounter_vitals	ClinicalDataSchema	True	12	True	10	A canonical structured entity
+encounters	PracticeEhrBridgeSchema	True	62	True	45	A canonical structured entity
+endo_assessments	EndocrinologyRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+endo_cgm_summaries	EndocrinologyRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+endo_diabetes_logs	EndocrinologyRoutes	True	0	False	1	D infrastructure only
+endo_insulin_adjustments	EndocrinologyRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+engine_configs	EngineConfigStore	True	3766	False	3	D infrastructure only
+ent_assessments	ENTRoutes	False	0	False	1	C obsolete / never used
+ent_audiometry	ENTRoutes	False	0	False	1	C obsolete / never used
+ent_vestibular	ENTRoutes	False	0	False	1	C obsolete / never used
+ep_studies	CardiacEPRoutes	True	0	False	3	B optional structured extension (empty)
+epilepsy_evals	EpilepsyClinicRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+epilepsy_visits	EpilepsyClinicRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+era_adjustments	EraRemittanceRoutes	True	0	False	2	B optional structured extension (empty)
+era_batches	EraRemittanceRoutes	True	0	False	2	B optional structured extension (empty)
+era_claim_lines	EraRemittanceRoutes	True	0	False	2	B optional structured extension (empty)
+ereferral_requests	ReferralManagementRoutes	False	0	False	1	C obsolete / never used
+erx_audit_events	ClinicalDataSchema	True	2	True	4	A canonical structured entity
+erx_messages	ClinicalDataSchema	True	4	True	3	A canonical structured entity
+erx_pharmacies	ClinicalDataSchema	True	19	True	4	A canonical structured entity
+erx_prescriptions	ClinicalDataSchema	True	2	True	4	A canonical structured entity
+external_identifiers	PracticeEhrPartnerEventSchema	True	0	False	1	B optional structured extension (empty, single-consumer)
+external_interfaces	ClinicalDataSchema	True	2	False	4	B optional structured extension (in use)
+external_partner_events	ClinicalDataSchema	True	426	False	4	D infrastructure only
+eye_exams	OphthalmologyRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+eye_imaging_interpretations	OphthalmologyRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+eye_refractions	OphthalmologyRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+eye_visual_fields	OphthalmologyRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+fall_risk_assessments	FallRiskAssessmentRoutes	False	0	False	2	C obsolete / never used
+fax_documents	FaxRoutes	True	0	False	1	A canonical structured entity
+fee_schedule_entries	FeeScheduleRoutes	False	0	False	2	C obsolete / never used
+fee_schedule_rates	PatientChargeDetailsRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+fee_schedules	FeeScheduleRoutes	True	0	False	7	B optional structured extension (empty)
+fertility_consultations	FertilityRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+fertility_cycles	FertilityRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+fertility_monitoring	ReproductiveEndoRoutes	False	0	False	2	C obsolete / never used
+fertility_workups	ReproductiveMedRoutes	False	0	False	2	C obsolete / never used
+fetal_surveillance	MaternalFetalMedicineRoutes	False	0	False	2	C obsolete / never used
+form_submission_history	FormSubmissionRoutes	False	0	False	2	C obsolete / never used
+form_submissions	FormSubmissionRoutes	False	0	False	2	C obsolete / never used
+ga_assessments	GenderAffirmingCareRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+ga_followups	GenderAffirmingCareRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+general_surgery_consults	GeneralSurgeryRoutes	False	0	False	1	C obsolete / never used
+general_surgery_followups	GeneralSurgeryRoutes	False	0	False	1	C obsolete / never used
+general_surgery_procedures	GeneralSurgeryRoutes	False	0	False	1	A canonical structured entity
+genetics_assessments	GeneticsCounselingRoutes	False	0	False	1	C obsolete / never used
+genetics_tests	GeneticsCounselingRoutes	False	0	False	1	C obsolete / never used
+geriatric_assessments	GeriatricAssessmentRoutes	False	0	False	2	C obsolete / never used
+geriatric_frailty	GeriatricsRoutes	False	0	False	1	C obsolete / never used
+geriatric_med_reviews	GeriatricsRoutes	False	0	False	1	C obsolete / never used
+geripsych_evals	GeriatricPsychiatryRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+geripsych_visits	GeriatricPsychiatryRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+gi_assessments	GastroenterologyRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+gi_fibroscan	GastroenterologyRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+gi_ibd_activity	GastroenterologyRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+gi_motility_studies	GastroenterologyRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+gi_procedures	GastroenterologyRoutes	True	0	False	1	A canonical structured entity
+group_npi_rules	ProviderBillingOverridesRoutes	False	0	False	1	D infrastructure only
+guarantor_patients	GuarantorRoutes	True	0	False	1	A canonical structured entity
+guarantors	GuarantorRoutes	True	0	False	2	B optional structured extension (empty)
+gyn_assessments	GynecologyRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+gyn_colposcopy_notes	GynecologyRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+gyn_onc_evals	GynecologicOncologyRoutes	False	0	False	1	C obsolete / never used
+gyn_onc_visits	GynecologicOncologyRoutes	False	0	False	1	C obsolete / never used
+hand_evaluations	HandTherapyRoutes	False	0	False	1	C obsolete / never used
+hand_sessions	HandTherapyRoutes	False	0	False	1	D infrastructure only
+hand_surgery_procedures	HandSurgeryRoutes	False	0	False	1	A canonical structured entity
+hbo_courses	HyperbaricMedicineRoutes	False	0	False	1	C obsolete / never used
+hbo_sessions	HyperbaricMedicineRoutes	False	0	False	2	D infrastructure only
+head_neck_onc_evals	HeadNeckOncologyRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+head_neck_onc_visits	HeadNeckOncologyRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+headache_evals	HeadacheClinicRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+headache_visits	HeadacheClinicRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+health_maintenance_rules	HealthMaintenanceRoutes	True	0	False	2	D infrastructure only
+hearing_aid_fittings	AudiologyRoutes	False	0	False	2	C obsolete / never used
+hema_anticoagulation_records	HematologyRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+hema_assessments	HematologyRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+hema_bone_marrow_reports	HematologyRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+hematology_onc_evals	HematologyOncologyRoutes	False	0	False	1	C obsolete / never used
+hematology_onc_visits	HematologyOncologyRoutes	False	0	False	1	C obsolete / never used
+hepatology_assessments	HepatologyRoutes	False	0	False	1	C obsolete / never used
+hepatology_biopsies	HepatologyRoutes	False	0	False	1	C obsolete / never used
+hipaa_authorizations	HIPAAAuthorizationRoutes	False	0	False	2	C obsolete / never used
+hospital_discharge_summaries	HospitalDischargeSummaryRoutes	True	0	False	2	B optional structured extension (empty)
+icd_cpt_rules	ChargeCaptureRoutes	True	0	False	1	D infrastructure only
+icu_admissions	CriticalCareRoutes	False	0	False	2	C obsolete / never used
+icu_daily_assessments	CriticalCareRoutes	False	0	False	1	C obsolete / never used
+icu_procedures	CriticalCareRoutes	False	0	False	1	A canonical structured entity
+id_assessments	InfectiousDiseaseRoutes	False	0	False	1	C obsolete / never used
+id_hiv_records	InfectiousDiseaseRoutes	False	0	False	1	C obsolete / never used
+id_travel_consults	InfectiousDiseaseRoutes	False	0	False	1	C obsolete / never used
+immunization_administrations	ImmunizationAdminRoutes	False	0	False	3	C obsolete / never used
+immunization_schedule_items	ImmunizationScheduleRoutes	False	0	False	2	C obsolete / never used
+immunization_schedules	ImmunizationScheduleRoutes	False	0	False	2	C obsolete / never used
+immunosuppression_plans	TransplantMedicineRoutes	False	0	False	1	C obsolete / never used
+incident_report_actions	IncidentReportRoutes	True	0	False	2	B optional structured extension (empty)
+incident_reports	IncidentReportRoutes	True	0	False	2	B optional structured extension (empty)
+infusion_orders	InfusionTherapyRoutes	False	0	False	1	A canonical structured entity
+infusion_sessions	InfusionTherapyRoutes	False	0	False	1	D infrastructure only
+injection_administration_log	InjectionAdminRoutes	True	0	False	2	D infrastructure only
+inpatient_admissions	HospitalMedicineRoutes	False	0	False	1	C obsolete / never used
+integrative_assessments	IntegrativeMedicineRoutes	False	0	False	1	C obsolete / never used
+integrative_nutrition	IntegrativeMedicineRoutes	False	0	False	1	C obsolete / never used
+interpreter_requests	InterpreterServicesRoutes	True	0	False	2	B optional structured extension (empty)
+interpreter_sessions	InterpreterServicesRoutes	True	0	False	2	D infrastructure only
+intraop_anesthesia_records	AnesthesiologyRoutes	False	0	False	1	C obsolete / never used
+ir_consultations	InterventionalRadiologyRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+ir_procedures	InterventionalRadiologyRoutes	True	0	False	1	A canonical structured entity
+ivf_cycles	ReproductiveMedRoutes	False	0	False	4	C obsolete / never used
+kanban_card_overrides	ClinicalDataSchema	True	126	True	2	A canonical structured entity
+kanban_lane_configs	KanbanLaneConfigsRoutes	True	0	False	1	D infrastructure only
+kanban_manual_cards	ClinicalDataSchema	True	0	True	4	A canonical structured entity
+kanban_schedule_requests	ClinicalDataSchema	True	0	True	3	A canonical structured entity
+keyword_phrases	ClinicalNotesExtensionsRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+lactation_consultations	LactationMedicineRoutes	False	0	False	1	C obsolete / never used
+lactation_followups	LactationMedicineRoutes	False	0	False	1	C obsolete / never used
+letter_dunning_series	LetterEngineRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+letter_executions	LetterTemplatesRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+letter_templates	LetterEngineRoutes	True	0	False	2	D infrastructure only
+lymphedema_assessments	LymphedemaRoutes	False	0	False	1	C obsolete / never used
+massage_evaluations	MassageTherapyRoutes	False	0	False	1	C obsolete / never used
+massage_sessions	MassageTherapyRoutes	False	0	False	1	D infrastructure only
+mat_records	AddictionMedicineRoutes	False	0	False	1	C obsolete / never used
+medical_certifications	MedicalCertificationsRoutes	True	0	False	2	B optional structured extension (empty)
+medication_adherence_logs	ClinicalPharmacyRoutes	False	0	False	1	D infrastructure only
+melanoma_evals	MelanomaOncologyRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+melanoma_visits	MelanomaOncologyRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+memory_evals	MemoryClinicRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+memory_visits	MemoryClinicRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+messaging_campaigns	MessagingCampaignsRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+mfm_consults	MaternalFetalMedicineRoutes	False	0	False	1	C obsolete / never used
+mfm_procedures	MaternalFetalMedicineRoutes	False	0	False	1	A canonical structured entity
+microsurgery_procedures	HandSurgeryRoutes	False	0	False	1	A canonical structured entity
+mnt_assessments	ClinicalNutritionRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+mnt_evaluations	DietitianRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+mnt_followups	ClinicalNutritionRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+mnt_sessions	DietitianRoutes	True	0	False	1	D infrastructure only
+mock_partner_scenarios	PracticeEhrPartnerEventSchema	True	0	False	2	B optional structured extension (empty)
+movement_disorder_scales	MovementDisordersRoutes	False	0	False	1	C obsolete / never used
+movement_disorder_visits	MovementDisordersRoutes	False	0	False	1	C obsolete / never used
+ms_evals	MultipleSclerosisClinicRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+ms_visits	MultipleSclerosisClinicRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+mtm_sessions	ClinicalPharmacyRoutes	False	0	False	1	D infrastructure only
+nephro_assessments	NephrologyRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+nephro_dialysis_sessions	NephrologyRoutes	True	0	False	1	D infrastructure only
+nephro_kidney_biopsies	NephrologyRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+neuro_assessments	NeurologyRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+neuro_emg_studies	NeurologyRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+neuro_seizure_events	NeurologyRoutes	True	0	False	1	D infrastructure only
+neurooncology_evals	NeuroOncologyRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+neurooncology_visits	NeuroOncologyRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+neuropsych_evaluations	NeuropsychTestingRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+neuropsych_feedback	NeuropsychTestingRoutes	True	0	False	2	B optional structured extension (empty)
+neurosurgery_consults	NeurosurgeryRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+nicu_admissions	NeonatologyRoutes	False	0	False	1	C obsolete / never used
+nicu_daily_notes	NeonatologyRoutes	False	0	False	1	C obsolete / never used
+note_macros	NoteMacrosRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+note_template_sections	NoteTemplatesRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+note_templates	NoteTemplatesRoutes	True	0	False	1	D infrastructure only
+notification_deliveries	ClinicalDataSchema	True	6054	True	14	A canonical structured entity
+nuclear_scans	NuclearMedicineRoutes	False	0	False	1	C obsolete / never used
+nutrition_assessments	NutritionAssessmentRoutes	False	0	False	2	C obsolete / never used
+nutrition_diet_plans	NutritionAssessmentRoutes	False	0	False	2	C obsolete / never used
+nutrition_weight_entries	NutritionAssessmentRoutes	False	0	False	2	C obsolete / never used
+obgyn_prenatal_records	GynecologyRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+obstetric_records	ObstetricsRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+occ_med_evals	OccupationalMedRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+occ_med_exams	OccupationalMedicineRoutes	False	0	False	1	C obsolete / never used
+occ_med_injuries	OccupationalMedicineRoutes	False	0	False	1	C obsolete / never used
+occ_med_visits	OccupationalMedRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+onco_assessments	OncologyRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+onco_chemo_administrations	OncologyRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+onco_tumor_board_cases	OncologyRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+optical_prescriptions	OphthalmologyRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+optometry_contact_lenses	OptometryRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+optometry_exams	OptometryRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+order_aoe_templates	ClinicalNotesExtensionsRoutes	True	0	False	1	D infrastructure only
+order_dx_pointers	ClinicalNotesExtensionsRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+order_set_items	OrderSetsRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+order_sets	OrderSetsRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+order_user_defaults	ClinicalNotesExtensionsRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+ortho_assessments	OrthopaedicsRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+ortho_fracture_records	OrthopaedicsRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+ortho_joint_replacements	OrthopaedicsRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+ot_evaluations	OccupationalTherapyRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+ot_sessions	OccupationalTherapyRoutes	True	0	False	2	D infrastructure only
+outreach_campaigns	PopulationHealthOutreachRoutes	True	0	False	2	B optional structured extension (empty)
+outreach_contacts	PopulationHealthOutreachRoutes	True	0	False	2	B optional structured extension (empty)
+pacu_records	AnesthesiologyRoutes	False	0	False	1	C obsolete / never used
+pain_assessments	PainManagementRoutes	False	0	False	1	C obsolete / never used
+pain_cs_agreements	PainManagementRoutes	False	0	False	1	C obsolete / never used
+pain_evaluations	PainMedicineRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+pain_procedures	PainManagementRoutes	False	0	False	1	A canonical structured entity
+pain_uds_results	PainManagementRoutes	False	0	False	1	A canonical structured entity
+pain_visits	PainMedicineRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+palliative_assessments	PalliativeCareRoutes	False	0	False	1	C obsolete / never used
+palliative_hospice	PalliativeCareRoutes	False	0	False	1	C obsolete / never used
+partner_callback_queue	ClinicalDataSchema	True	213	False	4	D infrastructure only
+patient_access_group_members	PatientAccessGroupsRoutes	True	3	False	2	B optional structured extension (in use)
+patient_access_groups	PatientAccessGroupsRoutes	True	4	False	2	B optional structured extension (in use)
+patient_account_transactions	PatientLedgerRoutes	True	0	False	2	B optional structured extension (empty)
+patient_addresses	PatientAddressesRoutes	True	460	False	2	B optional structured extension (in use)
+patient_alerts	PatientAlertsRoutes	True	434	False	3	B optional structured extension (in use)
+patient_allergies	ClinicalDataSchema	True	8	True	16	A canonical structured entity
+patient_allergy_verifications	AllergyVerificationRoutes	True	1	False	1	B optional structured extension (in use)
+patient_care_gap_records	CareGapManagementRoutes	False	0	False	2	C obsolete / never used
+patient_care_goals	PatientGoalsCareRoutes	False	0	False	2	C obsolete / never used
+patient_care_plans	CarePlanRoutes	True	0	False	2	B optional structured extension (empty)
+patient_chart_notes	SecureNotesRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+patient_check_ins	PatientCheckInRoutes	True	30	False	4	B optional structured extension (in use)
+patient_communication_preferences	PatientCommunicationPreferencesRoutes	True	14	False	1	D infrastructure only
+patient_confidentiality	ConfidentialChartRoutes	True	12	False	2	B optional structured extension (in use)
+patient_copay_ledger	PatientLedgerRoutes	True	0	False	2	B optional structured extension (empty)
+patient_demographics_ext	PatientDemographicsExtRoutes	True	14	False	3	B optional structured extension (in use)
+patient_demographics_log	ScheduleEnhancementsRoutes	True	0	False	1	D infrastructure only
+patient_document_verifications	PatientDocumentVerificationsRoutes	True	411	False	3	B optional structured extension (in use)
+patient_documents	DocumentManagementRoutes	False	0	False	2	A canonical structured entity
+patient_family_history_attestation	FamilyHistoryRoutes	False	0	False	1	C obsolete / never used
+patient_family_history_conditions_dict	FamilyHistoryRoutes	False	0	False	1	C obsolete / never used
+patient_family_history_conds	FamilyHistoryRoutes	False	0	False	1	C obsolete / never used
+patient_family_history_members	FamilyHistoryRoutes	False	0	False	2	C obsolete / never used
+patient_family_links	PatientFamilyLinksRoutes	True	296	False	2	B optional structured extension (in use)
+patient_goal_progress	PatientGoalsCareRoutes	False	0	False	2	C obsolete / never used
+patient_grievance_responses	PatientGrievanceRoutes	True	0	False	2	B optional structured extension (empty)
+patient_grievances	PatientGrievanceRoutes	True	0	False	2	B optional structured extension (empty)
+patient_health_maintenance	HealthMaintenanceRoutes	True	0	False	2	B optional structured extension (empty)
+patient_immunizations	ImmunizationsRoutes	True	163	False	2	A canonical structured entity
+patient_implants	ImplantsRoutes	False	0	False	2	C obsolete / never used
+patient_letter_log	LetterEngineRoutes	True	0	False	1	D infrastructure only
+patient_letters	LetterEngineRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+patient_medications	ClinicalDataSchema	True	19	True	19	A canonical structured entity
+patient_messages	PortalMessagesRoutes	True	316	False	4	B optional structured extension (in use)
+patient_no_show_log	RecallListRoutes	False	0	False	2	D infrastructure only
+patient_pages	PatientPagesRoutes	True	145	False	2	B optional structured extension (in use)
+patient_payment_plans	PatientPaymentPlanRoutes	True	0	False	2	B optional structured extension (empty)
+patient_problems	ClinicalDataSchema	True	11	True	14	A canonical structured entity
+patient_recall_entries	RecallListRoutes	False	0	False	2	C obsolete / never used
+patient_satisfaction_responses	PatientSatisfactionRoutes	True	0	False	2	B optional structured extension (empty)
+patient_satisfaction_surveys	PatientSatisfactionRoutes	True	0	False	2	B optional structured extension (empty)
+patient_sdoh	PatientSdohRoutes	True	1	False	2	B optional structured extension (in use)
+patient_self_intakes	PatientSelfIntakeRoutes	False	0	False	2	C obsolete / never used
+patient_social_history	SocialHistoryRoutes	True	0	False	2	B optional structured extension (empty)
+patient_transfers	PatientTransferRoutes	True	0	False	2	B optional structured extension (empty)
+patient_visit_status	PatientVisitStatusRoutes	True	427	False	3	B optional structured extension (in use)
+payer_provider_billing_ids	ProviderBillingOverridesRoutes	False	0	False	1	C obsolete / never used
+payment_plan_installments	PatientPaymentPlanRoutes	True	0	False	2	B optional structured extension (empty)
+pci_procedures	InterventionalCardiologyRoutes	True	0	False	1	A canonical structured entity
+peer_to_peer_reviews	PeerToPeerReviewRoutes	False	0	False	2	C obsolete / never used
+pelvic_evaluations	PelvicFloorTherapyRoutes	False	0	False	1	C obsolete / never used
+pelvic_sessions	PelvicFloorTherapyRoutes	False	0	False	1	D infrastructure only
+peripheral_nerve_procedures	HandSurgeryRoutes	False	0	False	1	A canonical structured entity
+pet_ct_scans	NuclearMedicineRoutes	False	0	False	1	C obsolete / never used
+pharmacogenomics_results	ClinicalPharmacyRoutes	False	0	False	1	A canonical structured entity
+physical_exam_defaults	EncounterPhysicalExamRoutes	False	0	False	2	C obsolete / never used
+plastic_surgery_consults	PlasticSurgeryRoutes	False	0	False	1	C obsolete / never used
+pm_task_runs	OperationsReportsRoutes	True	0	False	1	D infrastructure only
+pmr_assessments	PhysicalMedicineRoutes	False	0	False	1	C obsolete / never used
+pmr_fce_records	PhysicalMedicineRoutes	False	0	False	1	C obsolete / never used
+pmr_prosthetic_records	PhysicalMedicineRoutes	False	0	False	1	C obsolete / never used
+poc_test_results	PointOfCareTestingRoutes	True	0	False	2	A canonical structured entity
+podiatry_assessments	PodiatryRoutes	False	0	False	1	C obsolete / never used
+podiatry_orthotics	PodiatryRoutes	False	0	False	1	C obsolete / never used
+portal_activation_invites	PortalInvitesRoutes	True	152	False	1	B optional structured extension (in use)
+portal_audit_events	PortalSupport	True	683	True	4	A canonical structured entity
+portal_check_in_questionnaires	PortalSupport	True	2	True	8	A canonical structured entity
+portal_demographic_updates	PortalDemographicUpdatesRoutes	True	147	False	1	B optional structured extension (in use)
+portal_email_confirmations	PortalSupport	True	31	True	7	A canonical structured entity
+portal_kiosk_check_in_codes	PortalSupport	True	10	True	5	A canonical structured entity
+portal_message_threads	PatientPortalMessagesRoutes	False	0	False	1	C obsolete / never used
+portal_messages	PatientPortalMessagesRoutes	False	0	False	2	C obsolete / never used
+portal_password_resets	PortalAuthForgotPasswordRoutes	False	0	False	1	C obsolete / never used
+portal_patient_establishment_requests	PortalSupport	True	29	True	8	A canonical structured entity
+portal_patient_relationships	PortalSupport	True	3	True	19	A canonical structured entity
+portal_patient_requests	PortalRequestsRoutes	True	455	False	1	B optional structured extension (in use)
+portal_quick_access_codes	PortalSupport	True	2	True	5	A canonical structured entity
+portal_sessions	PortalSupport	True	38	True	22	A canonical structured entity
+portal_users	PortalSupport	True	15	True	27	A canonical structured entity
+practice_locations	PracticeEhrBridgeSchema	True	0	True	4	A canonical structured entity
+preanesthesia_evals	AnesthesiologyRoutes	False	0	False	2	C obsolete / never used
+prenatal_visits	ObstetricsRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+prescription_refill_requests	PrescriptionRefillRoutes	False	0	False	2	C obsolete / never used
+preventive_care_screenings	PreventiveCareRoutes	True	0	False	2	B optional structured extension (empty)
+preventive_exams	PreventiveMedicineRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+prior_auth_attachments	PriorAuthRoutes	True	0	False	2	B optional structured extension (empty)
+prior_auth_requests	PriorAuthRoutes	True	0	False	2	B optional structured extension (empty)
+prior_authorizations	PriorAuthorizationRoutes	False	0	False	2	C obsolete / never used
+procedure_consent_forms	ProcedureConsentRoutes	False	0	False	2	C obsolete / never used
+procedure_notes	ProcedureNoteRoutes	False	0	False	8	C obsolete / never used
+provider_availability	PracticeEhrBridgeSchema	True	5703	False	5	B optional structured extension (in use)
+provider_availability_templates	PracticeEhrBridgeSchema	True	7	True	4	A canonical structured entity
+provider_locations	PracticeEhrBridgeSchema	True	0	False	3	B optional structured extension (empty)
+provider_practices	PracticeEhrBridgeSchema	True	213	False	10	B optional structured extension (in use)
+psych_assessments	PsychiatryRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+psych_safety_plans	PsychiatryRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+psych_sud_records	PsychiatryRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+pt_evaluations	PhysicalTherapyRoutes	True	0	False	2	B optional structured extension (empty)
+pt_outcome_measures	PhysicalTherapyRoutes	True	0	False	2	B optional structured extension (empty)
+pt_session_notes	PhysicalTherapyRoutes	True	0	False	2	B optional structured extension (empty)
+pulm_assessments	PulmonologyRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+pulm_asthma_action_plans	PulmonologyRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+pulm_oxygen_prescriptions	PulmonologyRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+pulm_pft_results	PulmonologyRoutes	True	0	False	1	A canonical structured entity
+pulmonary_rehab_enrollments	PulmonaryRehabRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+pulmonary_rehab_sessions	PulmonaryRehabRoutes	True	0	False	1	D infrastructure only
+quality_measure_catalog	QualityMeasuresRoutes	True	15	False	2	D infrastructure only
+radiation_fractions	RadiationOncologyRoutes	False	0	False	3	C obsolete / never used
+radiation_toxicities	RadiationOncologyRoutes	False	0	False	2	C obsolete / never used
+radiation_tx_plans	RadiationOncologyRoutes	False	0	False	2	C obsolete / never used
+radiology_results	RadiologyResultsRoutes	False	0	False	2	A canonical structured entity
+radionuclide_therapies	NuclearMedicineRoutes	False	0	False	1	C obsolete / never used
+rbac_application_actions	RbacSchema	True	0	False	2	B optional structured extension (empty)
+rbac_applications	RbacSchema	True	0	False	2	B optional structured extension (empty)
+rbac_feature_permissions	RbacSchema	True	0	False	3	B optional structured extension (empty)
+rbac_role_permissions	RbacSchema	True	0	False	4	B optional structured extension (empty)
+rbac_roles	RbacSchema	True	0	True	2	A canonical structured entity
+reconstructive_procedures	PlasticSurgeryRoutes	False	0	False	1	A canonical structured entity
+record_locks	RecordLocksRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+referral_detail_extensions	ClinicalNotesExtensionsRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+referral_tracking	ReferralTrackingRoutes	True	0	False	2	B optional structured extension (empty)
+referrals	ReferralsRoutes	True	154	False	63	B optional structured extension (in use)
+rei_consults	ReproductiveEndoRoutes	False	0	False	1	C obsolete / never used
+rei_cycles	ReproductiveEndocrinologyRoutes	False	0	False	1	C obsolete / never used
+rei_evals	ReproductiveEndocrinologyRoutes	False	0	False	1	C obsolete / never used
+reminder_configurations	AppointmentReminderRoutes	False	0	False	2	C obsolete / never used
+reminder_logs	AppointmentReminderRoutes	False	0	False	2	D infrastructure only
+resubmission_attachments	ClaimResubmissionRoutes	True	0	False	2	B optional structured extension (empty)
+result_charge_rules	ChargeCaptureRoutes	True	0	False	1	D infrastructure only
+review_attestations	ClinicalDataSchema	True	516	True	4	A canonical structured entity
+rheum_assessments	RheumatologyRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+rheum_infusion_logs	RheumatologyRoutes	True	0	False	1	D infrastructure only
+rheum_joint_exams	RheumatologyRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+ros_defaults	EncounterClinicalSectionsRoutes	False	0	False	1	C obsolete / never used
+rpm_alerts	RemotePatientMonitoringRoutes	True	0	False	2	B optional structured extension (empty)
+rpm_enrollments	RemotePatientMonitoringRoutes	True	0	False	2	B optional structured extension (empty)
+rpm_readings	RemotePatientMonitoringRoutes	True	0	False	2	B optional structured extension (empty)
+rx_formulary_status	RxPrescribingRoutes	False	0	False	1	C obsolete / never used
+rx_provider_credentials	RxPrescribingRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+rx_sig_options	RxPrescribingRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+rx_transmission_log	RxPrescribingRoutes	False	0	False	1	D infrastructure only
+schedule_slot_config	ScheduleEnhancementsRoutes	True	0	False	1	D infrastructure only
+scheduling_requests	ClinicalDataSchema	False	0	False	2	C obsolete / never used
+school_work_notes	SchoolWorkNoteRoutes	False	0	False	2	C obsolete / never used
+sci_admissions	SpinalCordInjuryRoutes	False	0	False	1	C obsolete / never used
+sci_rehab_sessions	SpinalCordInjuryRoutes	False	0	False	1	D infrastructure only
+script_builder_runs	ScriptBuilderRoutes	True	0	True	1	A canonical structured entity
+script_builder_scripts	ScriptBuilderRoutes	True	0	True	1	A canonical structured entity
+semen_analyses	ReproductiveMedRoutes	False	0	False	2	C obsolete / never used
+sleep_consults	SleepMedicineRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+sleep_screenings	SleepStudyRoutes	False	0	False	1	C obsolete / never used
+sleep_studies	SleepMedicineRoutes	True	0	False	2	B optional structured extension (empty)
+sleep_therapy_prescriptions	SleepStudyRoutes	False	0	False	1	C obsolete / never used
+sliding_fee_schedules	SlidingFeeRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+sliding_fee_tiers	SlidingFeeRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+smart_note_prompts	NoteMacrosRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+smoking_cessation_programs	SmokingCessationRoutes	False	0	False	1	C obsolete / never used
+smoking_cessation_visits	SmokingCessationRoutes	False	0	False	1	C obsolete / never used
+social_work_evaluations	SocialWorkRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+social_work_visits	SocialWorkRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+source_record_events	ClinicalDataSchema	True	13660	True	20	A canonical structured entity
+specialist_consult_notes	SpecialistConsultNoteRoutes	False	0	False	2	C obsolete / never used
+speech_evaluations	SpeechTherapyRoutes	False	0	False	1	C obsolete / never used
+speech_sessions	SpeechTherapyRoutes	False	0	False	1	D infrastructure only
+spine_procedures	NeurosurgeryRoutes	True	0	False	1	A canonical structured entity
+sports_concussions	SportsMedicineRoutes	False	0	False	1	C obsolete / never used
+sports_physicals	SportsMedicineRoutes	False	0	False	1	C obsolete / never used
+staff_credentials	StaffCredentialsRoutes	True	0	False	2	B optional structured extension (empty)
+staff_schedules	StaffSchedulingRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+staff_time_off	StaffSchedulingRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+structural_heart_procedures	InterventionalCardiologyRoutes	True	0	False	1	A canonical structured entity
+telehealth_session_notes	TelehealthVisitRoutes	True	0	False	2	B optional structured extension (empty)
+telehealth_sessions	TelehealthVisitRoutes	True	0	False	2	D infrastructure only
+telemedicine_visits	TelemedicineRoutes	False	0	False	1	C obsolete / never used
+telephone_encounter_log	TelephoneEncountersRoutes	True	0	False	1	D infrastructure only
+telephone_encounters	TelephoneEncountersRoutes	True	0	False	1	A canonical structured entity
+thoracic_consults	ThoracicSurgeryRoutes	False	0	False	1	C obsolete / never used
+thoracic_onc_evals	ThoracicOncologyRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+thoracic_onc_visits	ThoracicOncologyRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+thoracic_pathology_reviews	ThoracicSurgeryRoutes	False	0	False	1	C obsolete / never used
+thoracic_procedures	ThoracicSurgeryRoutes	False	0	False	1	A canonical structured entity
+tms_sessions	TmsRoutes	False	0	False	1	D infrastructure only
+tms_treatment_courses	TmsRoutes	False	0	False	1	C obsolete / never used
+tox_consults	MedicalToxicologyRoutes	False	0	False	1	C obsolete / never used
+tox_followups	MedicalToxicologyRoutes	False	0	False	1	C obsolete / never used
+transfer_care_summaries	PatientTransferRoutes	True	0	False	2	B optional structured extension (empty)
+transition_care_plans	AdolescentMedicineRoutes	False	0	False	1	C obsolete / never used
+transplant_records	TransplantMedicineRoutes	False	0	False	1	C obsolete / never used
+trauma_assessments	TraumaSurgeryRoutes	False	0	False	1	C obsolete / never used
+trauma_followup_records	TraumaSurgeryRoutes	False	0	False	1	C obsolete / never used
+travel_consultations	TravelMedicineRoutes	False	0	False	1	C obsolete / never used
+travel_return_visits	TravelMedicineRoutes	False	0	False	1	C obsolete / never used
+triage_assessments	TriageAssessmentRoutes	True	0	False	2	B optional structured extension (empty)
+tx_hep_evals	TransplantHepatologyRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+tx_hep_visits	TransplantHepatologyRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+urgent_care_visits	UrgentCareRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+uro_assessments	UrologyRoutes	True	0	False	2	B optional structured extension (empty)
+uro_cystoscopy_notes	UrologyRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+uro_voiding_diary_entries	UrologyRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+user_access_group_grants	PatientAccessGroupsRoutes	True	0	False	2	B optional structured extension (empty)
+user_favorites	UserFavoritesRoutes	True	0	False	3	B optional structured extension (empty)
+user_preferences	UserPreferencesRoutes	True	4	False	1	D infrastructure only
+user_roles	RbacSchema	True	0	False	4	B optional structured extension (empty)
+vascular_assessments	VascularRoutes	False	0	False	1	C obsolete / never used
+vascular_evals	VascularMedicineRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+vascular_visits	VascularMedicineRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+vascular_wounds	VascularRoutes	False	0	False	1	C obsolete / never used
+vestibular_evaluations	VestibularTherapyRoutes	False	0	False	1	C obsolete / never used
+vestibular_sessions	VestibularTherapyRoutes	False	0	False	1	D infrastructure only
+violence_risk_assessments	ForensicPsychiatryRoutes	False	0	False	1	C obsolete / never used
+visit_charge_details	PatientChargeDetailsRoutes	True	0	False	2	B optional structured extension (empty)
+visit_summary_declines	TreatmentTimelineRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+visit_summary_defaults	VisitSummaryRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+visit_summary_preferences	TreatmentTimelineRoutes	True	0	False	1	D infrastructure only
+visit_type_charges	BillingConfigRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+waitlist_entries	WaitlistManagementRoutes	True	0	False	2	B optional structured extension (empty)
+web_encounters	WebEncounterOutreachRoutes	True	0	False	1	A canonical structured entity
+wound_cases	WoundCareRoutes	True	0	False	1	B optional structured extension (empty, single-consumer)
+wound_sessions	WoundCareRoutes	True	0	False	1	D infrastructure only
