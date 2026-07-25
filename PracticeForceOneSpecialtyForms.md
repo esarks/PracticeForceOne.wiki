@@ -216,6 +216,47 @@ consent-before-treatment enforcement, signing/locking, counter-signature and ame
 they land with the Clinical Document contract. State those as system behaviour or as go-live
 behaviour, not as something a clinic can use this month.
 
+### How this is explained to practice owners
+
+Same architecture, framed as the business and liability case rather than the workflow case. The
+clinical audience above asks *"how does this fit my day"*; owners ask *"why does this belong in my
+practice at all"*.
+
+> The patients are already yours. Aesthetics is one of the few service lines a practice can add
+> without buying new patient relationships — the demand is sitting in your existing panel. It is
+> cash-pay: collected at time of service, no claim, no clearinghouse, no denial, no 45-day wait. For
+> a practice carrying the administrative weight of insurance billing, that revenue behaves very
+> differently from the rest of the book.
+>
+> Running it on a second system quietly taxes that. A separate med-spa platform means a second
+> subscription, a second training burden, a second patient database that disagrees with your first,
+> and staff reconciling between them every day. The margin advantage of cash-pay is exactly what
+> those overheads eat.
+>
+> One record, two timelines. Cosmetic care sits alongside the clinical chart, not inside it.
+> Cosmetic visits do not clutter the medical record, do not enter quality reporting and do not mix
+> with insurance billing — while your front desk works one schedule and your clinicians see one
+> patient history. The operational simplicity of one system with the reporting separation of two.
+>
+> The risk case matters more than the revenue case. Injectables and energy devices are medical
+> procedures with medical complications, and the exposure lands on the practice and its medical
+> director. So the system enforces the discipline instead of relying on habit: consent signed before
+> treatment, records signed by whoever performed the procedure and counter-signed by the supervising
+> physician, signed records locked, corrections tracked as amendments rather than edits, and a full
+> audit trail. Every unit injected is tied to its product lot — so when a manufacturer issues a
+> recall, you answer "which of my patients received that lot" in seconds rather than by pulling
+> charts. That is the difference between a defensible record and a spreadsheet, and it is the part a
+> separate booking-and-payments tool does not give you.
+>
+> And it is yours to switch on. It is enabled per practice — one location can run aesthetics while
+> the rest of the group is untouched. A practice that does not opt in sees no cosmetic screens and
+> no change to the software it uses today.
+
+**No figures on purpose.** This statement carries no market size, revenue-per-patient or margin
+numbers. Any number added here must come from the founder's own data — an invented benchmark in an
+owner-facing letter is the one error that cannot be walked back. The same claim discipline as the
+clinic statement applies to the paperwork paragraph.
+
 ---
 
 ## What was measured
