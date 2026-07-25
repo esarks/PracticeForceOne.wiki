@@ -33,7 +33,7 @@ an instance of a definition, and a document in the chart.
 | Provider | `PROVIDER_ID` | nullable |
 | Form Definition | `FORM_TYPE`, `FORM_DEFINITION_ID` | `FORM_TYPE` is the CF `formType`, e.g. `aortic_stenosis_cf` |
 | Form Version | `FORM_DEFINITION_VERSION` | **pinned at save, carried forward on amendment, never rewritten** |
-| Structured Payload | `ANSWERS` | JSON object, stored verbatim — never rendered HTML, never flattened note text |
+| Structured Payload | `ANSWERS` | JSON object — never rendered HTML, never flattened note text. Preserved **value-for-value**: every key, value, type (booleans, numbers, `0`) and **array order** survives exactly. JSON *object key order* is not preserved (the payload is validated and re-serialized) and is not semantically meaningful — compare payloads canonically, not by string equality. |
 | Draft/Completed/Signed/Amended/Void | `STATUS` (+ derived, below) | |
 | Created / Updated / Signed by | `CREATED_BY/AT`, `UPDATED_BY/AT`, `SIGNED_BY/AT`, `VOIDED_BY/AT` | |
 | Version Chain | `ROOT_INSTANCE_ID`, `AMENDS_INSTANCE_ID`, `VERSION_NO`, `AMENDMENT_REASON` | |
@@ -105,8 +105,14 @@ POST /api/clinical-documents
         "created": true, "auditWritten": true }
 ```
 
-`answers` is **your form's payload, unmodified**. No field of it is interpreted, reshaped or
-promoted by this API.
+`answers` is **your form's payload**. No field of it is interpreted, reshaped or promoted by this
+API. It round-trips value-for-value (see the payload row above); only JSON object key order changes.
+
+**Audit note for implementers:** the audit event deliberately does **not** carry a foreign-key link
+to the encounter. `source_record_events.encounter_id` references `encounters(id)`, and a document
+may legitimately carry an encounter id that does not resolve (external, not yet persisted, later
+removed) — losing the audit entry over that is unacceptable in a clinical record. The event's
+`sourceId` identifies the document, which carries the encounter, so no context is lost.
 
 ### Read
 
@@ -203,10 +209,33 @@ procedures, claims — are unaffected by this contract and remain the system of 
 
 ## Proof status
 
-**Honest state at publication:** the schema is applied to the production database, the generated CRUD
-compiles, the route compiles, phase0 (557 modules) and the router build clean, and the architecture
-guard passes with 0 failures. **A deploy is in flight and no runtime call has been made yet.** Until
-the proof below is posted, treat the contract as the intended shape, not a verified one.
+**LIVE on build 1967** (`a76cbb34`, 2026-07-25). First end-to-end run against the deployed API:
+**58 of 68 assertions pass.** What is proven, and what is not, in full:
+
+| Rung (founder's definition of done) | Result |
+|---|---|
+| 2. answers save | ✅ 3 materially different templates saved |
+| 3. answers survive reload | ✅ value-for-value, incl. booleans, numbers, `0`, nested arrays; definition version pinned |
+| 4. appears in the patient chart + encounter | ✅ chart list, encounter list exact |
+| 5. signing locks the original | ✅ signed; `PUT` → `409 DOCUMENT_LOCKED`; content unchanged; `locked:true` |
+| 6. amendment creates a traceable version | ✅ v2 with `amendsInstanceId` + shared `rootInstanceId`; **original unchanged**, `superseded:true`; chain ordered v1→v2 |
+| 7. two-organization isolation | ⚠️ **partial** — unauthenticated read refused, foreign-practice create refused (403). **Second-org credentials not yet available**, so cross-org read/update/sign/list is UNPROVEN |
+| 8. several templates, one model | ✅ wellness / diabetes / skin-lesion |
+| 9. no form-specific table | ✅ all three through `/api/clinical-documents` alone |
+| search · draft resume · void | ✅ every dimension; draft edit persisted; void excluded from chart, retrievable with `includeVoided=true`; signed-then-voided keeps answers + signer + timestamp |
+| **audit history** | ❌ **failed on the first run — fixed, redeploying** |
+
+**The audit defect, stated plainly.** Every audit write silently failed
+(`auditWritten:false`, history empty). Root cause: `source_record_events.encounter_id` is a foreign
+key to `encounters(id)`, and the event insert violated it whenever the document's encounter id did
+not resolve. The clinical writes were never affected — the reply's `auditWritten:false` is exactly
+the signal that made it visible rather than silent, which is why that field exists. Fixed by not
+FK-linking the event to the encounter (see the audit note above) and by logging the failure detail
+server-side. **Re-proof pending the next deploy; this row is not green until it is.**
+
+Two corrections this run forced on the contract itself: the payload is preserved *value-for-value*,
+not byte-for-byte (object key order changes — compare canonically); and a signed document is
+*content*-locked, with `void` as the one permitted status transition.
 
 The proof this must pass — the founder's shared definition of done — is:
 
