@@ -246,11 +246,14 @@ same model · 9. no form-specific table needed.
 
 Rungs 2–9 are this contract's; results will be appended here and to `AGENTS.md`.
 
-**One known risk, stated up front:** the patched JAC generator toolchain is absent from the build
-machine, so `CLINICAL_FORM_INSTANCESCrud` was generated with untyped JDBC binding (string binding for
-timestamp/date/integer) while every other table is typed. It should work — the pool sets
-`stringtype=unspecified` — but it is unproven, and if a write fails on a timestamp or integer column,
-that is the cause and the fix is regeneration with the patched toolchain.
+**A risk I raised and then disproved, recorded so nobody re-raises it:** the patched JAC generator is
+absent from the build machine, so locally this table's CRUD was generated with untyped JDBC binding
+(strings for timestamp/date/integer) while every other table is typed. Two checks closed it: (1) a
+direct JDBC probe against the real table bound uuid, integer, timestamptz and date all as strings and
+Postgres accepted and stored every one correctly (the pool sets `stringtype=unspecified`); (2) the
+cloud pipeline regenerates the data layer hermetically and **deletes the uploaded data classes before
+recompiling**, so production runs the cloud toolchain's output regardless of what any PC generated.
+The local/cloud generator divergence is a tree-hygiene problem, not a runtime one.
 
 ---
 
