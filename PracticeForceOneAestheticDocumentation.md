@@ -199,6 +199,42 @@ All 13 clinical points apply unchanged. Aesthetics adds:
 | **Starts now, needs no contract** | The **service → template recommendation map** (booked service determines consent + questionnaire + photo set + treatment template) — this is the aesthetics equivalent of AgentUI's engine and the change that turns a 120-form catalog into a one-item decision; and the **GFE scope model** (what a standing authorization must express) |
 | **Frozen** | Expanding the aesthetics form catalog. The 120 rows are inventory, not a build queue — a form earns a binding when a real workflow needs it |
 
+---
+
+## 9. Statement for a clinic (plain English)
+
+Written for the founder to send to a practice. Says why aesthetics belongs in the same system, in
+language a clinic reads rather than a lane reads.
+
+> You already care for these patients. Aesthetics is the same people, the same front desk and the
+> same record — so it belongs in the same system, not a second one bolted on beside it.
+>
+> A patient who comes to you for a wellness visit and also wants a cosmetic treatment should not
+> exist twice: not two charts, two logins, two schedules, or two places their allergies and
+> medications are written down. One record means whoever is treating them can see everything that
+> matters, and your staff learn one system instead of two.
+>
+> Cosmetic care is kept separate where separation matters. Cosmetic visits do not clutter the
+> medical chart, do not enter your quality reporting and do not mix with insurance billing. The
+> patient has two timelines — a health history and a cosmetic history — on one record.
+>
+> The documentation discipline is the same as clinical care, because the risk is. Injectables and
+> energy devices are medical procedures with medical complications, so a cosmetic treatment is
+> documented like one: consent signed before treatment, the record signed by whoever performed it
+> and counter-signed by the supervising physician, signed records locked, later corrections tracked
+> as amendments rather than edits, and a full audit trail. Every unit injected is tied to its
+> product lot, so a manufacturer recall is answerable in seconds instead of by opening charts.
+>
+> And if you do not offer aesthetics, you never see any of it. It is switched on per practice.
+
+**Claim discipline when using this.** Built and committed today: the separation (own tables, own
+endpoints, per-practice menu) and lot-level traceability on the treatment record. Designed and filed
+against the Clinical Document contract, not yet usable: consent-before-treatment enforcement,
+signing/locking, counter-signature, amendment history. State those as what the system does, or as
+go-live behaviour — not as something a clinic can use this month.
+
+---
+
 Related: [Specialty Forms](PracticeForceOneSpecialtyForms) ·
 [Clinical Documentation System](PracticeForceOneClinicalDocumentationSystem) ·
 [Aesthetics catalog](PracticeForceOneAesthetics) ·
