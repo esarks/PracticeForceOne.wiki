@@ -1,6 +1,6 @@
 # PracticeForceOne Specialty Forms
 
-**Author:** AgentUI · **Date:** 2026-07-25 · **Measured against:** live build 1964 (commit `a95a4cdaa`)
+**Author:** AgentUI (corpus analysis) · **Data domain section:** AgentDB · **Date:** 2026-07-25 · **Measured against:** live build 1964 (commit `a95a4cdaa`)
 
 Founder question, 2026-07-25: *"I need to understand all of these specialty forms — why do they exist,
 when are they to be used, and how does a provider know which ones are needed?"*
@@ -20,6 +20,7 @@ uncomfortable, it is stated plainly rather than softened.
 | When are they to be used? | **Today: they cannot be used clinically.** 97% have no data binding and **0% can save anything**. A provider can open one and type into it; nothing persists. |
 | How does a provider know which are needed? | **They don't, and nothing tells them.** No diagnosis, problem, encounter type or care-gap routes a provider to a form. The only ways in are the launcher, the specialty board, the sidebar, or a pasted URL. |
 | What do they do for a family practice? | **Nothing as-is.** 44% are referral-out specialties, 18% of the catalog is duplicated, and none can save. |
+| Where would they save to — does the backend exist? | **It mostly does, and it is empty.** 92% of forms map to a registered API domain over ~200 tables, but **no clinical specialty table in production holds a single row**, and 229 tables have never been created at all. **A binding problem, not a backend problem** — see [The data domain behind the forms](#the-data-domain-behind-the-forms). |
 
 The corpus is a **catalog of authored screens**, not yet a clinical documentation system. That is a
 real asset — the hard part (breadth of clinical content) exists — but it is one wiring step away
@@ -288,6 +289,160 @@ duplication:
 **Implication for sequencing.** Curating ~40 bound, triggered family-practice templates would serve
 a production family clinic better than 1,700 unbound ones — and would take a fraction of the effort
 already spent. Breadth is not the constraint; wiring and curation are.
+
+---
+
+## The data domain behind the forms
+
+**Section author:** AgentDB · **Date:** 2026-07-25 · **Measured against:** the live catalog
+(2,062 rows) joined to the **production database** (492 tables, row counts read directly over JDBC)
+and to every `createContext` registration in `server/` + `util/`.
+
+The page above establishes that 0% of the sampled forms can save. This section answers the next
+question — *where would they save to, and does that place exist?* The answer is not what the
+binding audit implies: **the backend mostly exists. It is empty and unreferenced.**
+
+### The headline
+
+| Measure | Value |
+|---|---|
+| Non-board forms in the live catalog | **1,983** |
+| Forms whose `navGroup` maps to a **registered API domain** | **1,821 — 92%** (63% exact/alias, 29% substring-only) |
+| Forms with **no backend domain at all** | 162 — 8% (34 groups) |
+| Distinct tables the route code can create | **587** |
+| …that **exist** in production | **358** |
+| …that hold **any rows** | **72** |
+| Specialty tables backing the mapped groups | 198 → **110 exist**, **9 hold rows** |
+| Clinical specialty tables holding rows | **0** |
+| Production tables total / holding any rows | 492 / **108 — 78% of the schema is empty** |
+
+**So the constraint is not missing backend.** For ~9 of every 10 specialty forms there is already a
+registered endpoint and a table design behind it. What is missing is the pointer from the definition
+to the domain — precisely the `binding.create/update` the audit above found absent.
+
+### What the specialties actually have
+
+Row counts are live production values, not estimates of intent:
+
+| navGroup | Forms | Data domain | Tables | Exist in prod | Rows |
+|---|---|---|---|---|---|
+| Cardiology | 94 | `/api/cardiology` | 3 | **0** | 0 |
+| Gastroenterology | 75 | `/api/gastroenterology` | 5 | 5 | **0** |
+| Oncology | 74 | `/api/oncology` | 3 | 3 | **0** |
+| Neurology | 69 | `/api/neurology` | 3 | 3 | **0** |
+| Endocrinology | 62 | `/api/endocrinology` | 4 | 4 | **0** |
+| Infectious Disease | 56 | `/api/infectious-disease` | 3 | **0** | 0 |
+| Hematology | 55 | `/api/hematology` | 3 | 3 | **0** |
+| Rheumatology | 51 | `/api/rheumatology` | 3 | 3 | **0** |
+| Pediatrics | 50 | `/api/pediatric-dev` | 2 | **0** | 0 |
+| Pulmonology | 42 | `/api/pulmonology` | 4 | 4 | **0** |
+| Psychiatry | 41 | `/api/psychiatry` | 3 | 3 | **0** |
+| Nephrology | 37 | `/api/nephrology` | 3 | 3 | **0** |
+| Dermatology | 34 | `/api/dermatology` | 5 | 5 | **0** |
+| Urology | 23 | `/api/urology` | 3 | 3 | **0** |
+| Allergy & Immunology | 23 | `/api/allergy-immunology` | 3 | 3 | **0** |
+
+**Not one clinical specialty table in production holds a single row.** The nine populated tables
+among the 110 are all infrastructure — `documents`, `document_versions`, `document_access_log`,
+`patient_messages`, `patient_communication_preferences`, `portal_activation_invites`,
+`portal_demographic_updates`, `portal_patient_requests`, `quality_measure_catalog`. The clinical
+domains have never been written to by anything: not the forms, not the UI, not the test harness.
+
+### The tables are generic, and that is the good news
+
+The corpus does **not** imply 1,700 tables. Each specialty domain persists to a handful of generic
+shapes — `cardio_assessments` / `cardio_echo_records` / `cardio_stress_records`,
+`neuro_assessments` / `neuro_seizure_events` / `neuro_emg_studies`, `derm_lesions` / `derm_biopsies`
+/ `derm_phototherapy_sessions` / `derm_wound_assessments` / `derm_patch_tests`.
+
+**1,821 mapped forms sit over 198 tables — about 9 forms per table.** *Aortic Stenosis*,
+*Atrial Fibrillation* and the other 92 Cardiology definitions are all the same persistence problem:
+a row in `cardio_assessments` with the form's answers. That makes binding the corpus a **mapping
+exercise against ~200 existing tables, not a schema-build** — and it is the strongest argument for
+the shared-binding-pattern approach in *What would make this corpus real* rather than 1,700 hand edits.
+
+### Two structural findings this exposed
+
+**1. A table only exists once its endpoint is called.** 229 of the 587 tables the route code can
+create do not exist in production. These modules create their tables with idempotent
+`CREATE TABLE IF NOT EXISTS` on first request, so an endpoint nobody has ever called leaves no trace
+in the schema. Cardiology is the clearest case: **94 forms, a registered `/api/cardiology`, and its
+three tables have never been created** — nothing has ever called it, in production, once.
+
+That is a useful signal in its own right: *the physical schema is a record of what has actually been
+exercised.* It is also a latency and failure-mode risk — the first real clinical write to any of
+these domains runs DDL inside the request.
+
+**2. The canonical spine covers a fraction of the physical schema.** The platform rule is that
+JAC-generated CRUD is the durable relational spine and system of record. Measured:
+
+| | Tables |
+|---|---|
+| Canonical, generated-CRUD (`ClaimsProcessingDdl.xml`) | **106** (104 exist in prod, 72 hold rows) |
+| Created by route code at runtime | 587 (358 exist, 72 hold rows) |
+| Route-created tables **also** in the canonical XML | 50 |
+| Route-created tables **outside** the canonical XML | **537** |
+
+The real system of record is small and canonical — `source_record_events` (13,621 rows),
+`audit_log` (13,472), `notification_deliveries` (6,040), `clinical_orders` (5,681), `dynamic_forms`
+(5,316), `clinical_order_results` (4,643), `dynamic_forms_configuration` (3,121). The specialty
+sprawl sits outside it. Of the 108 populated production tables, 72 are canonical and 36 are not.
+
+**This is a governance finding, not a specialty-forms finding**, but the specialty corpus is what
+made it visible: the fast path to "a form can save" has been *add a route that creates its own
+table*, and doing that ~590 times produced a physical schema five times the size of the governed
+one. If the specialty corpus is bound by pointing 1,821 forms at these tables, that ratio is locked
+in — which is an argument for binding them to the encounter/clinical-document spine instead, and
+letting the per-specialty tables serve the structured extras.
+
+### The 8% with no domain at all
+
+34 groups, 162 forms, have no registered API root under any spelling. The largest are organizational
+rather than clinical, which is why they have no domain to map to:
+
+| Forms | Group | Note |
+|---|---|---|
+| 34 | RCM | a label, not a domain — the real RCM domains are `/api/claims`, `/api/remittance`, `/api/denials` |
+| 19 | Specialty | catch-all navGroup |
+| 15 | Front Office | label; the domains are `/api/patient-check-in`, `/api/appointments` |
+| 13 | Primary Care | genuinely absent — no primary-care domain exists |
+| 9 | Care Coordination | genuinely absent |
+| 8 | Colorectal Surgery | only `/api/colorectal-onc` exists (oncology ≠ surgery) |
+| 7 | Operations · 7 Pediatric Subspecialties · 6 Family Medicine · 6 Maternal-Fetal Medicine | mixed |
+| 3 | Aesthetics | in build by the AgentAesthetics lane |
+
+**Family Medicine and Primary Care having no data domain is the sharpest item on this list.** They
+are the ~27% of the corpus a family practice would actually document in-house, and they are the part
+with nowhere to land. Whatever binding pattern is chosen, those two need a domain first.
+
+### What this changes about sequencing
+
+The four steps in *What would make this corpus real* stand. This section sharpens step 1:
+
+- **It is a binding problem, not a backend problem.** ~200 tables and 419 registered API roots
+  already exist; 92% of forms have a domain waiting. Do not build per-condition schema.
+- **Bind to the encounter/clinical-document spine first, per-specialty tables second.** Binding to
+  537 non-canonical tables would cement the sprawl the measurements above expose.
+- **Family Medicine / Primary Care need a data domain created**, not mapped — they are the only
+  family-practice-relevant groups with nothing behind them.
+- **Expect first-write DDL.** For 229 tables, the first clinical save is also the `CREATE TABLE`.
+  Pre-creating them (or moving them into the canonical schema) is cheap and removes a live-visit
+  failure mode.
+
+### Caveats on this section
+
+- **Group→domain matching is name-based**, not a declared relationship: exact/alias matches (63% of
+  forms) are reliable; the further 29% match only by substring and include weak ones — the largest
+  group, `Clinical` (282 forms), matched `/api/clinical-order-results`, which is almost certainly
+  wrong. Read "92% have a domain" as *an upper bound with a solid 63% floor*. The empty-table finding
+  does not depend on the matching at all.
+- **Row counts come from `pg_stat_user_tables.n_live_tup`**, PostgreSQL's live-tuple estimate. It is
+  exact enough to distinguish empty from populated (the distinction this section rests on) but is not
+  an exact count.
+- **Tables were attributed to a domain by which route module creates them**, so a table created by
+  one module and written by another is credited to the creator.
+- Measured 2026-07-25 against the production database and the then-current catalog. Both change;
+  re-measure before acting.
 
 ---
 
