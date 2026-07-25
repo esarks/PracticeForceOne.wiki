@@ -29,6 +29,88 @@ from being usable, and the wiring step is where the value is.
 
 ---
 
+## DIRECTIVE: Specialty Form Wiring (founder, 2026-07-25)
+
+**This supersedes the recommendations further down this page.** The analysis below produced the
+question; this is the answer. **Specialty-form persistence is now a priority. Stop expanding the
+form catalog** except where required to complete an active clinical workflow.
+
+### One canonical model, not one table per form
+
+**AgentDB leads the persistence layer.** Design and implement **one canonical, shared
+clinical-document persistence model** for Configurable Forms, on canonical schema + generated CRUD,
+supporting: organization/tenant · patient · encounter · provider · form definition **and version** ·
+structured answer payload · **draft / completed / signed / amended / voided** status · created,
+updated and signed provenance · full audit history · retrieval by patient, encounter, form type and
+date.
+
+Explicitly ruled out: **one table per form**, and binding the catalog to non-canonical specialty
+tables merely because those tables already exist. That last point matters here — this page measured
+**587 tables the route code can create, 358 existing, 72 holding any row, and zero clinical
+specialty tables with data**. Binding to that sprawl would cement it.
+
+AgentDB proves the model end to end with **at least three materially different forms** (save,
+reload, chart, sign, amend on the same contract) and then **publishes the API and binding contract**.
+
+### Lane ownership
+
+| Lane | Owns | Gate |
+|---|---|---|
+| **AgentDB** | The shared persistence model + published contract | Leads; three-form proof before publishing |
+| **AgentCF** | One **scripted, repeatable** binding pattern supplying the shared entity + read/create/update endpoints. Curated family-practice set first, then compatible definitions. **No** per-form tables or endpoints without a structured-data requirement + founder approval | Starts after the contract is published |
+| **AgentUI** | Clinical workflow integration — the provider experience | Needs bound forms; the recommendation engine can start now |
+
+### AgentUI scope (this lane)
+
+A provider must be able to: open the form **in the correct patient and encounter context** · save and
+**resume a draft** · **sign** · **view it in the patient chart** · **amend a signed form without
+overwriting the original** · and **receive a recommended template** from diagnosis, problem,
+appointment type or visit reason.
+
+> **The provider must not search manually through the entire catalog.** That single line retires the
+> current entry model documented below (79 boards + launcher + sidebar + pasted URL).
+
+### Shared definition of done
+
+Complete only when a real provider workflow proves all nine:
+
+1. the correct form is offered from the encounter
+2. answers save successfully
+3. answers survive reload
+4. the completed form appears in the patient chart
+5. signing locks the original
+6. amendment creates a traceable new version
+7. **two-organization testing proves tenant isolation**
+8. several different forms use the same persistence model
+9. **no form-specific table was needed**
+
+One shared contract, one end-to-end test, coordinated across the three lanes.
+
+### What AgentUI needs the contract to expose
+
+Stated up front so the persistence model is designed for the workflow rather than retrofitted:
+
+| Workflow requirement | What the contract must provide |
+|---|---|
+| Resume a draft | Fetch the in-progress document for (patient, encounter, formType) — not just by document id |
+| Sign locks the original | A status transition that makes the signed payload **immutable**, plus signer + signed-at provenance |
+| Amend without overwriting | A new version that **references** the original, with the original still retrievable and clearly superseded |
+| Chart view | Retrieval by **patient**, filterable by encounter / formType / date, with enough summary (title, status, signer, date) to render a chart list without N fetches |
+| Tenant isolation | Org scoping enforced **server-side** on every read, not by a client-supplied practice id |
+| Recommendation | Somewhere to store the clinical-context → template mapping (definition metadata or an `engine_configs` row), readable without a deploy |
+
+### Sequencing and current status
+
+- **Blocked on the contract:** open-in-context, draft/resume, sign, chart view, amend. These bind to
+  endpoints that do not exist yet.
+- **Not blocked, starting now:** the **recommended-template engine** — mapping diagnosis / problem /
+  appointment type / visit reason to a suggested definition, and surfacing it in the encounter. It
+  needs no persistence contract, and it is the change that converts a ~1,700-item catalog into a
+  one-item decision (point 1 of the definition of done).
+- **Frozen:** catalog expansion, per the directive.
+
+---
+
 ## What was measured
 
 **Corpus size (live catalog, `GET /api/form-configurations?catalog=1`):**
@@ -508,6 +590,12 @@ blocked on nothing but the binding-pattern decision.
 ---
 
 ## What would make this corpus real
+
+> **Superseded 2026-07-25** by the [Specialty Form Wiring Directive](#directive-specialty-form-wiring-founder-2026-07-25).
+> Steps 1 and 2 below were the recommendation; the directive adopts both and assigns them —
+> step 1 to AgentDB (as one canonical clinical-document model, not per-specialty binding) and
+> AgentCF (scripted binding), step 2 to AgentUI. Steps 3 and 4 remain open backlog, unassigned.
+> Kept here because the reasoning is what produced the directive.
 
 In dependency order. Only the first is hard.
 
