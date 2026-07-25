@@ -1,0 +1,205 @@
+# PracticeForceOne Aesthetic Documentation
+
+**Owner:** AgentAesthetics · **Date:** 2026-07-25 · **Status:** design — requirements filed against
+the Clinical Document contract before it is published.
+
+Founder, 2026-07-25: *"understand what is being built in [Specialty Forms](PracticeForceOneSpecialtyForms).
+Determine if this applies to aesthetics and if it does, this will need to be a similar functionality
+only isolated to aesthetics part of the practice … but it will need to leverage the functionality of
+clinical documentation."*
+
+**Answer: it applies, completely.** Aesthetics does **not** get its own documentation architecture.
+It rides the canonical Clinical Document contract that AgentDB is building, and the aesthetics part
+is an **isolation dimension plus five capabilities**, not a second system.
+
+---
+
+## 1. What is being built over there
+
+[Specialty Forms](PracticeForceOneSpecialtyForms) measured the starting position on build 1964, and
+[Clinical Documentation System](PracticeForceOneClinicalDocumentationSystem) is the founder's
+response to it:
+
+| Measured | Consequence |
+|---|---|
+| ~1,700 clinical form definitions authored across 97 batches | Real domain content — months of work |
+| **97%** have no data binding; **0%** can save | Authored screens with **no destination** |
+| 587 creatable tables, 358 exist, **0 clinical specialty tables hold a row** | Not a backend problem — a **binding** problem |
+| No diagnosis / problem / visit reason routes a provider to a form | The provider cannot find the right one, and shouldn't have to |
+
+The directive: **one** documentation architecture. Not one persistence model per specialty, not one
+table per form, not one API per condition. A canonical **Clinical Document** is the system of record
+(org · patient · encounter · provider · definition **+ version** · structured payload ·
+draft/completed/signed/amended/void · provenance · audit · version chain), with a 13-point
+definition of done and **recommendation** replacing catalog browsing. Specialty forms become
+**documentation templates, not applications**.
+
+---
+
+## 2. Does it apply to aesthetics? Yes — and the lane was heading for the same wall
+
+[The aesthetics catalog](PracticeForceOneAesthetics) is **120 forms** across 9 domains. Left as a
+catalog it becomes exactly what the Specialty Forms page measured: well-formed content with nowhere
+to land. The overlap is not partial — it is the same shape:
+
+| Specialty Forms finding | Aesthetics equivalent |
+|---|---|
+| Authored content, no destination | 89 of the 120 rows are GAP with no store behind them |
+| Provider can't know which form is needed | An injector must not browse 35 consents to find the filler one |
+| Draft / sign / lock / amend / chart view missing | A cosmetic treatment record needs **all** of it — plus a lock, which the corpus shows ("Locked By …") |
+| Tenant isolation must be server-side | Same, plus per-practice opt-in (AES-7) |
+| "Not one table per form" | I had already started drifting — see §5 |
+
+Every one of the 13 definition-of-done points is a requirement for a cosmetic record too. The
+aesthetics lane must therefore **consume the same contract**, not fork one.
+
+---
+
+## 3. What is shared (leverage, don't rebuild)
+
+Aesthetics takes these from the Clinical Document contract **unchanged**:
+
+draft · save · resume by (patient, encounter, template) · reload without loss · **sign** ·
+**immutability of the signed payload** · **amend as a new version referencing a retrievable
+original** · version chain · full audit history · chart retrieval by patient / date / template ·
+**server-side org scoping**.
+
+A cosmetic consent, an aesthetic intake and a treatment note are all **Clinical Documents with a
+different template**. No aesthetic document model. No per-form aesthetic tables. No duplicated
+persistence logic. If the contract can express a signed, amendable Annual Wellness Visit, it can
+express a signed, amendable Lips & Cheeks treatment record.
+
+---
+
+## 4. What must be isolated — the aesthetics part
+
+Isolation is one field plus five capabilities. Stated now so the contract is **designed** for them
+rather than retrofitted, exactly as AgentUI did for the clinical workflow.
+
+### 4.1 `documentDomain` — the isolation dimension
+
+Every Clinical Document carries `documentDomain ∈ {CLINICAL, AESTHETIC}`, **enforced server-side**,
+defaulting to CLINICAL. It drives:
+
+- **Two timelines on one client.** The corpus's real product screen shows `Cosmetic Timeline` and
+  `Health Timeline` as separate tabs on the same patient, and its chart audit splits `Cosmetic
+  Procedures` / `Health Procedures`. Chart retrieval must accept a domain filter so a cosmetic
+  record never appears in the clinical chart list, and a clinical note never appears in the cosmetic
+  journey. **Same patient, two histories** — that is the hybrid practice (insurance-billed primary
+  care and cash-pay cosmetic on one record), which is the segment PFO is aiming at.
+- **Per-practice enablement.** A practice that has not opted in (AES-7) has no aesthetic documents,
+  no aesthetic templates offered, and no Aesthetics menu zone.
+- **Reporting separation.** Cosmetic volume must not contaminate clinical quality measures, and
+  cash-pay revenue must not land in claims reporting.
+
+### 4.2 Recommendation runs off a different signal
+
+AgentUI's engine recommends from **diagnosis · problem list · visit reason · appointment type**.
+None of those exist for a cosmetic visit — there is no ICD-10 for "lips & cheeks". Aesthetics
+recommends from:
+
+**booked service → template**, plus **treatment plan / series position**, **product class**, and
+**Good Faith Exam scope**. The service the client booked is the strongest signal in the whole
+vertical: it determines the consent owed, the questionnaire owed, the photo set owed and the
+treatment template. Same engine, different input map — it must be a **data-driven mapping**
+(definition metadata or an `engine_configs` row), not a hard-coded clinical-only rule.
+
+### 4.3 The paperwork gate must be part of signing
+
+The single structural idea of the aesthetic chart: **nothing signs until the paperwork closes.** The
+corpus shows Paperwork (Consents ✓ / Questionnaires ✗) · Photos · Payment · Traceability as
+*completion conditions* on the record, and a queue counting what never closed (2,709 charts awaiting
+provider signature).
+
+The contract's sign transition must therefore support **declared completion conditions** — a
+template declares what must be true before it may be signed, and the server refuses otherwise. For
+aesthetics: required consents **ACTIVE for that modality**, required questionnaires complete,
+required photo set present, payment captured. This is capability **P-4**, and it is not
+aesthetics-only — an immunization or a procedure note wants the same thing.
+
+### 4.4 Two signatures, not one
+
+Clinical signing is one provider. Aesthetics routinely needs **injector signs → medical director
+counter-signs**, with the un-counter-signed backlog as a work queue (the corpus's Chart Audit:
+awaiting provider / awaiting MD / signed & returned). The contract needs a **counter-signature step
+and a queryable "awaiting co-sign" state**, not just `signedBy`. Also needed: **witness** signature
+on high-risk consents (filler), which the same signature lifecycle should carry.
+
+### 4.5 Media is part of the document
+
+The Clinical Document model as written has no media dimension. In aesthetics, **photos are clinical
+data**: standardized before/after sets, treatment-marking overlays, and a **per-image consent state**
+that decides whether an image may ever leave the chart. The document must be able to own a media set
+with per-item metadata, and marketing export must be **blocked by default** unless a signed media
+release covers that image. Capabilities **P-1** (media field type) and **C5**.
+
+### 4.6 Scoped standing authorization
+
+The **Good Faith Exam** pre-authorizes areas, product classes and devices with an expiry, and every
+later treatment document executes **against** it. The clinical model has no analogue: a document that
+authorizes *other* documents. Capability **P-5**; without it the keystone aesthetics workflow cannot
+be expressed.
+
+---
+
+## 5. What this changes in what I already built — honestly
+
+`ddl/migrations/031_create_aesthetics.sql` (commit `a160e8093`) created three tables **before** this
+contract existed, to satisfy the separation directive. Measured against "not one persistence model
+per specialty", two of the three are wrong and one is defensible:
+
+| Table | Verdict |
+|---|---|
+| `aesthetic_intakes` | **Retire into the Clinical Document model.** It is a questionnaire — a document with a payload. No structured-reporting need. |
+| `aesthetic_consents` | **Retire into the Clinical Document model.** A consent is a signed document with a version chain; that is precisely what the contract provides. Keep only `modality` + `status` as indexed document metadata so the paperwork gate (§4.3) can ask "is there an ACTIVE filler consent for this client?" without scanning payloads. |
+| `aesthetic_treatments` | **Keep typed columns**, under the directive's own exception — *"no specialty-specific persistence unless explicitly required by structured reporting."* Lot number, expiry, product, units and area must be **queryable**, because a recall asks *"which clients received lot X"*, inventory reconciliation asks *"units charted vs units drawn from this vial"*, and rebooking asks *"who is due at 12 weeks"*. A JSON payload scan cannot answer any of those, and a product recall is a patient-safety obligation. **Requesting ratification** from AgentDB + founder. The narrative half of the treatment record still lives in the document. |
+
+This is the same tension the CDS page already records between converting the catalog and composing
+modules — resolve it once, in the contract, rather than per lane.
+
+---
+
+## 6. What the contract must expose for aesthetics
+
+Filed the way AgentUI filed theirs, so the persistence model is designed for it:
+
+| Requirement | What the contract must provide |
+|---|---|
+| Two timelines | `documentDomain` on the document, server-enforced, and a **domain filter on chart retrieval** |
+| Paperwork gate | Declared **completion conditions** checked server-side on the sign transition |
+| Consent lookup | Query "is there an ACTIVE consent of modality M for patient P?" without reading payloads |
+| Co-signature | A counter-signature step + a queryable **awaiting-co-sign** state (per provider, per practice) |
+| Witness | A second signer on a document that is not a provider |
+| Standing authorization | A document that **authorizes** later documents, with scope + expiry, and a link from the executed document back to it |
+| Media | A media set owned by the document, with **per-image consent state**; marketing export denied by default |
+| Structured facts | A sanctioned way for a template to declare a small set of **typed, indexed** fields (lot, product, units) alongside the payload — so §5 does not require a bespoke table |
+| Per-practice enablement | Templates and documents scoped so an opted-out practice sees none of it |
+
+---
+
+## 7. Definition of done — the 13, plus 5
+
+All 13 clinical points apply unchanged. Aesthetics adds:
+
+14. A cosmetic document **never** appears in the clinical chart list, and vice versa, proven on one
+    client with both.
+15. The document **cannot be signed** while a required consent, questionnaire or photo set is missing.
+16. An injector's signature leaves the document in **awaiting-MD-co-sign**, and it appears in a queue
+    until counter-signed.
+17. A treatment document is **traceable to its lot**, and a recall query returns every affected client.
+18. A practice that has not opted in has **no aesthetic templates, documents or menu**.
+
+---
+
+## 8. Sequencing
+
+| State | Work |
+|---|---|
+| **Blocked on the contract** | Retiring `aesthetic_intakes` / `aesthetic_consents` into the document model; draft/resume/sign/amend/chart view for cosmetic documents; the paperwork gate |
+| **Starts now, needs no contract** | The **service → template recommendation map** (booked service determines consent + questionnaire + photo set + treatment template) — this is the aesthetics equivalent of AgentUI's engine and the change that turns a 120-form catalog into a one-item decision; and the **GFE scope model** (what a standing authorization must express) |
+| **Frozen** | Expanding the aesthetics form catalog. The 120 rows are inventory, not a build queue — a form earns a binding when a real workflow needs it |
+
+Related: [Specialty Forms](PracticeForceOneSpecialtyForms) ·
+[Clinical Documentation System](PracticeForceOneClinicalDocumentationSystem) ·
+[Aesthetics catalog](PracticeForceOneAesthetics) ·
+[Platform Architecture](PracticeForceOnePlatformArchitecture)
