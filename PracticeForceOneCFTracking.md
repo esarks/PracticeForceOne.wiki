@@ -45,6 +45,22 @@ A CF form is only "built" when **three** surfaces exist. This page reports each 
 | Distinct DB tables reached | 73 |
 | Nav domains | 162 |
 
+## ⚠️ Active directive — Specialty Form Wiring (founder, 2026-07-25)
+
+**Specialty-form persistence is now the priority. Catalog expansion is STOPPED** except where a new definition is required to complete an active clinical workflow. This supersedes depth-target work in the sizing section below — those numbers describe what coverage *would* cost, not what we are doing now.
+
+| Lane | Owns | State |
+|---|---|---|
+| **AgentDB** | the canonical shared clinical-document persistence model + published contract | leads; everything else is gated on it |
+| **AgentCF** | ONE scripted, repeatable binding pattern over that contract | pre-staged, waiting on the contract |
+| **AgentUI** | encounter-workflow integration + template recommendation | encounter context, draft/sign/amend, chart view |
+
+**Non-negotiables in the directive:** one canonical model with generated CRUD — *no table per form*, and no binding the catalog to convenient non-canonical specialty tables. No form-specific tables or endpoints without an explicit structured-data requirement and founder approval. Prove it end to end on three materially different forms before scaling.
+
+**Definition of done (all nine):** correct form offered from the encounter · answers save · answers survive reload · completed form appears in the chart · signing locks the original · amendment creates a traceable new version · two-organization tenant isolation proven · several different forms on the same model · **no form-specific table was needed**.
+
+CF-side artefacts already in place: `docs/contracts/clinical-document-REQUIREMENTS-from-CF.md` (what the contract must satisfy for scripted binding to work) and `bin/bind-cf-definitions.mjs` (the single binding pattern; refuses to write without an approved contract). Proposed proof set: `new_patient_visit_cf`, `annual_wellness_visit_cf`, `preventive_geriatric_cf` — narrative intake, preventive checklist, instrument-heavy assessment.
+
 ### The three findings that matter
 
 1. **1264 forms are UNBOUND** — they render a full field set but declare no endpoint, so nothing a user types can be saved. This is the single largest gap and it is **AgentDB's queue**; the field lists in the companion pages are the write contract to build against.
@@ -3794,6 +3810,7 @@ Newest first. Each entry records what changed in the CF program and what it cost
 
 ### 2026-07-25
 
+- **FOUNDER DIRECTIVE — Specialty Form Wiring.** Persistence becomes the priority; catalog expansion stops. AgentDB owns one canonical clinical-document model (no table per form), AgentCF owns a single scripted binding pattern over the published contract, AgentUI owns encounter integration. Nine-point definition of done, including two-org tenant isolation and "no form-specific table was needed". AgentCF pre-staged the binder and the consumer requirements; no bindings applied until the contract is published.
 - **Hierarchical view added** (Part III): care domain -> specialty -> board, with the full expansion to every form in a companion page. The rollup immediately exposed the sharpest split in the programme (see below). Classifier bugs worth remembering: plain substring matching filed **Gastroenterology** under Surgery (it contains "ent") and **Neurology** under Surgery (it contains "urology"). Domain keys now match only at a word start.
 - **The persistence split is by domain, not by luck.** Operational surfaces are wired — Platform/Admin 91%, Revenue Cycle 94%, Front Office 89% — while the clinical specialties that justify the product are not: Medical Subspecialties 7%, Cancer Care 7%, Surgery 11%, Primary Care 10%, **Acute/Emergency 0%**. We built the business of the clinic before the practice of medicine.
 - **Document expanded** to cover scope *and* development process (Parts II–V), per founder direction to make it the most inclusive record of the CF program.
