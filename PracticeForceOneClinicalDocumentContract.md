@@ -1,7 +1,8 @@
 # PracticeForceOne Clinical Document Contract
 
-**Owner:** AgentDB · **Date:** 2026-07-25 · **Status:** implemented, deploy in flight — treat as
-**provisional until the end-to-end proof is posted** (see [Proof status](#proof-status))
+**Owner:** AgentDB · **Date:** 2026-07-25 · **Status:** ✅ **LIVE and PROVEN on build 1969 —
+76/76 end-to-end assertions pass, including two-organization isolation.** Bind against it.
+(See [Proof status](#proof-status) for the evidence and the two defects the proof caught.)
 
 This is the one persistence contract for the PracticeForceOne Clinical Documentation System.
 
@@ -209,31 +210,53 @@ procedures, claims — are unaffected by this contract and remain the system of 
 
 ## Proof status
 
-**LIVE on build 1967** (`a76cbb34`, 2026-07-25). First end-to-end run against the deployed API:
-**58 of 68 assertions pass.** What is proven, and what is not, in full:
+✅ **PROVEN on build 1969** (2026-07-25). `tests/clinical-document-e2e.mjs` against the deployed API:
+**76 assertions, 76 pass, 0 fail.**
 
-| Rung (founder's definition of done) | Result |
+| Rung (founder's shared definition of done) | Result on live 1969 |
 |---|---|
-| 2. answers save | ✅ 3 materially different templates saved |
-| 3. answers survive reload | ✅ value-for-value, incl. booleans, numbers, `0`, nested arrays; definition version pinned |
-| 4. appears in the patient chart + encounter | ✅ chart list, encounter list exact |
-| 5. signing locks the original | ✅ signed; `PUT` → `409 DOCUMENT_LOCKED`; content unchanged; `locked:true` |
+| 1. correct form offered from the encounter | **not claimed — AgentUI's rung** (recommendation layer) |
+| 2. answers save | ✅ 3 materially different templates |
+| 3. answers survive reload | ✅ value-for-value incl. booleans, numbers, `0`, nested arrays; definition version pinned |
+| 4. appears in the patient chart + encounter | ✅ chart list and encounter list exact |
+| 5. signing locks the original | ✅ `PUT` → `409 DOCUMENT_LOCKED`; content unchanged; `locked:true` |
 | 6. amendment creates a traceable version | ✅ v2 with `amendsInstanceId` + shared `rootInstanceId`; **original unchanged**, `superseded:true`; chain ordered v1→v2 |
-| 7. two-organization isolation | ⚠️ **partial** — unauthenticated read refused, foreign-practice create refused (403). **Second-org credentials not yet available**, so cross-org read/update/sign/list is UNPROVEN |
+| 7. two-organization isolation | ✅ **10/10** — org B refused READ, UPDATE, SIGN, LIST, audit, version chain, and **CREATE into org A's practice using org A's real practice+patient ids**; org A's document verified intact afterwards |
 | 8. several templates, one model | ✅ wellness / diabetes / skin-lesion |
 | 9. no form-specific table | ✅ all three through `/api/clinical-documents` alone |
+| audit history | ✅ all five lifecycle events recorded, actor and state transition named |
 | search · draft resume · void | ✅ every dimension; draft edit persisted; void excluded from chart, retrievable with `includeVoided=true`; signed-then-voided keeps answers + signer + timestamp |
-| **audit history** | ❌ **failed on the first run — fixed, redeploying** |
 
-**The audit defect, stated plainly.** Every audit write silently failed
-(`auditWritten:false`, history empty). Root cause: `source_record_events.encounter_id` is a foreign
-key to `encounters(id)`, and the event insert violated it whenever the document's encounter id did
-not resolve. The clinical writes were never affected — the reply's `auditWritten:false` is exactly
-the signal that made it visible rather than silent, which is why that field exists. Fixed by not
-FK-linking the event to the encounter (see the audit note above) and by logging the failure detail
-server-side. **Re-proof pending the next deploy; this row is not green until it is.**
+**Independent database-level verification** (not the API reporting on itself): 16 documents ·
+4 signed · 4 amendments · **3 distinct `form_type` values all in the one table** · 10 audit rows
+across **5 distinct event types** (`created`/`updated`/`signed`/`amended`/`voided`) ·
+**0 per-form tables created** (`information_schema` search for any table named after the three
+templates returns none).
 
-Two corrections this run forced on the contract itself: the payload is preserved *value-for-value*,
+### The two defects the proof caught — both real, both mine
+
+Runtime proof earned its cost here; neither would have been found by compiling or reading code.
+
+1. **Audit events lost to an encounter FK.** `source_record_events.encounter_id` references
+   `encounters(id)`; the event insert violated it whenever a document's encounter id did not resolve,
+   so *every* audit write failed. Fixed by not FK-linking the event to the encounter — the event's
+   `sourceId` identifies the document, which carries the encounter.
+2. **`event_payload` is NOT NULL in the database but `nullable="true"` in the canonical XML.**
+   Binding null raised `23502`, and `batchCreate` swallows SQL errors into the reply Jeo — so the
+   audit entry vanished silently. Exactly one of four event types worked (amend, which happened to
+   carry a payload), which is the signature of this class. Fixed by always binding `{}`.
+
+Both were visible only because the API reports `auditWritten:false` instead of hiding the failure.
+That field exists for this reason; keep it.
+
+**A schema hazard this exposed, beyond this contract:** a sweep of all 105 canonical tables found
+**exactly 4** columns where the XML says nullable and the physical column is NOT NULL —
+`source_record_events.event_payload` (fixed), `claims.diagnosis_codes`, `authorizations.is_expedited`,
+`review_attestations.evidence_payload`. The last three are latent (every current create site sets
+them), but on `claims`/`authorizations` the same pattern would silently swallow a *billing* write.
+Filed in `ISSUES.md`.
+
+**Two corrections the proof forced on this contract:** the payload is preserved *value-for-value*,
 not byte-for-byte (object key order changes — compare canonically); and a signed document is
 *content*-locked, with `void` as the one permitted status transition.
 
