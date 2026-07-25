@@ -127,6 +127,148 @@ the `navGroup` level.
 
 ---
 
+## How was it decided that these forms were needed?
+
+Founder question, 2026-07-25. Answered from the written record — directives in
+[PracticeForceOneCFTable](PracticeForceOneCFTable) and `AGENTS.md` — not from recollection.
+
+**What was actually directed:**
+
+| Date | Directive (paraphrased from the record) |
+|---|---|
+| 2026-07-08 | **Standing policy:** ALL future UI ships as Configurable Forms — new screens are `pfo-cf-v1` JSON definitions, never hand-coded pages. |
+| 2026-07-09 | **Platform mandate:** "the runtime is now the product." P1 = execute the ECW program; every slice a reusable capability. |
+| 2026-07-10 | **Governing:** success is ONE question — *"can a real clinic successfully complete an entire patient visit?"* **Workflow over features. Demonstration over infrastructure.** Anything that does not improve the August demonstration is deferred unless required infrastructure. |
+| 2026-07-16 | ECW rollup numbers unacceptable — make **ECW parity** a priority now. |
+| 2026-07-18 | AgentCF scope narrowed to building **ECW migration definitions** into the repo as fast as possible. |
+
+**What the mandate actually sized.** The ECW parity target was **screen-level: 250/250 COMPLETE**.
+The CF master table records **"540+ CF definitions LIVE"** as of build 1943.
+
+**What exists.** The live catalog holds **2,062 entries** (1,983 excluding generated boards; 1,684
+clinical).
+
+So roughly **1,400 entries exist beyond the last figure the master table records, and ~1,700 clinical
+forms against a 250-screen parity mandate.** Searching the directives, the CF table and the ECW
+ledger, **no requirement names the individual condition forms** — there is no row calling for
+"Aortic Stenosis", "Ankylosing Spondylitis" or "Adult-Onset Still Disease". They were produced as
+**lane-generated breadth** under a "maximize ECW parity per hour" reading of the parity directive,
+in 97 batch commits.
+
+Two honest observations about that:
+
+1. It runs against the 2026-07-10 governing rule it was working under — *workflow over features,
+   defer anything that does not improve the demonstration*. A condition template that cannot save
+   does not move the demo path.
+2. **Nobody decided these specific forms were needed.** The decision that was made was
+   "CF is the architecture" + "close ECW parity"; the condition-level corpus is an extrapolation of
+   that, not an instruction. This page exists because that extrapolation was never written down.
+
+---
+
+## How was it decided these should be included, from the eCW survey?
+
+Founder question, 2026-07-25. Checked against the survey artefacts themselves.
+
+**Short answer: they were not. The eCW survey did not ask for them, and nothing traces them back to it.**
+
+The eCW survey (AgentECW: 457 desktop screenshots + 15 PDFs, `Downloads\ecw`, INDEX.md) produced a
+ledger of **269 distinct `ECW-*` findings** across 20 ID families — `ECW-AD` admin, `ECW-BI`
+billing, `ECW-CL` clinical, `ECW-DOC` documents, `ECW-FO` front office, `ECW-GL` global chrome,
+`ECW-LB` labs, `ECW-OR` orders, `ECW-PT` portal, `ECW-RX` prescriptions, `ECW-SC` scheduling,
+`ECW-SEC` security, and so on.
+
+**Those findings are about how eCW's screens behave, not about clinical conditions.** Representative
+`ECW-CL` rows:
+
+| Row | Finding |
+|---|---|
+| ECW-CL-1 | clinical · Encounters window |
+| ECW-CL-2 | clinical · Right Chart Panel |
+| ECW-CL-3 | clinical · progress note anatomy |
+| ECW-CL-4 | clinical · HPI capture |
+| ECW-CL-5 | clinical · Medication Reconciliation |
+| ECW-CL-6 | clinical · structured histories |
+| ECW-CL-7 | clinical · Vitals |
+
+**Three checks, all negative:**
+
+1. **No ECW finding names a condition template.** Searching the ECW ledger and the clinical matrix
+   for *aortic stenosis*, *ankylosing spondylitis*, *gout management*, *epilepsy*, *melanoma*,
+   *Parkinson disease*, *glomerulonephritis*, *adult-onset Still disease* returns **zero hits in
+   every ECW wiki page**.
+2. **The CF→ECW crosswalk does not map them.** `PracticeForceOneCFtoECWCrosswalk` — created under
+   founder directive 2026-07-16 precisely so CF work could be credited against ECW findings — lists
+   platform screens (EncounterCF → CL-3/4/5/9, Patient ChartCF → CL-2/FO-1/FO-16). **No condition
+   template appears in the crosswalk**, meaning none of them closes an ECW finding.
+3. **The scale does not match.** 269 survey findings and a 250-screen parity target versus ~1,700
+   clinical definitions.
+
+**What the survey actually implied for clinical documentation** was depth in *one* place: the
+progress note (`ECW-CL-3`, `CL-4` HPI, `CL-9` assessment/plan) — eCW's own model, where a physician
+documents inside the note and uses templates *within* it, rather than navigating to a separate
+per-disease screen.
+
+So the condition corpus is best described as an **extrapolation from the parity directive rather
+than a finding of the survey**: "close ECW parity" was read as "cover every specialty and condition
+an EHR might have," when the survey itself had enumerated 269 specific screen behaviours. The
+survey's own answer to "what clinical documentation does eCW have" was *the progress note and its
+structures* — which is also, not coincidentally, where these forms would have to bind to become
+useful.
+
+---
+
+## What real purpose do they satisfy at a production family practice?
+
+Classifying the 1,684 clinical forms by whether a **family practice documents that work in-house**
+or **refers it out** (the specialist documents it in their own system):
+
+| Category | Forms | Share of clinical |
+|---|---|---|
+| Family-practice documentable (Family Medicine, Primary Care, Pediatrics, Preventive, Geriatrics, Behavioral Health, Clinical, Women's Health, OB/GYN, Urgent Care, Sports/Occupational Med) | **463** | **27%** |
+| Referral-out specialties (Oncology families, Cardiology/EP, Nephrology, Rheumatology, GI, Pulmonology, ID, the surgical specialties, Neonatology, Critical Care, Radiology, Transplant…) | **741** | **44%** |
+| Unclassified / mixed (Dermatology, Allergy & Immunology, Emergency Medicine, Addiction Medicine, compound labels…) | 480 | 29% |
+
+**About three of every four clinical forms describe work a family practice does not document.** A
+family physician refers a suspected ankylosing spondylitis to rheumatology; the rheumatologist
+documents it in their own record. A melanoma-oncology template has no user in a family clinic.
+
+**And the relevant quarter is itself duplicated.** Within the 463 family-relevant forms:
+*Annual Wellness Visit* appears twice, *After Visit Summary* and *After-Visit Summary* both exist,
+as do *Acute Care Visit* / *Acute/Sick Visit* and *Adult Preventive Care* / *Adult Preventive
+Visit*.
+
+Corpus-wide (excluding boards): **256 labels collide after normalization, accounting for 354
+redundant entries — 18% of the catalog.** The worst are not cross-specialty legitimacy but plain
+duplication:
+
+| Count | Label | Groups |
+|---|---|---|
+| 6× | Bladder Cancer | Oncology, Urology Oncology, Urology |
+| 5× | Epilepsy | **Neurology (all five in one group)** |
+| 5× | Prostate Cancer | Medical Oncology, Oncology, Urology, Urology Oncology |
+| 5× | Parkinson Disease | Neurology |
+| 4× | Hepatitis B | Gastroenterology, Infectious Disease, Hepatology |
+| 4× | Gestational Diabetes | OB/GYN / Endocrinology, OB/GYN, Obstetrics |
+
+**The fair answer to "what real purpose."** Two things it genuinely bought, and one it did not:
+
+- **It matured the runtime.** Authoring ~1,700 clinical shapes forced the CF engine through most of
+  its field types and layouts. Under "the runtime is the product," that was real value — and the
+  runtime is in good shape as a result.
+- **It is a content head-start.** The domain content is written. If ~40 family-practice
+  presentations were curated out of it, bound to the encounter and triggered by diagnosis, that is
+  a genuine accelerator.
+- **It does not currently serve a production family practice at all.** 0% can save; 73% describe
+  another specialty's work; 18% are duplicates. A family clinic going live tomorrow would use
+  none of it as-is.
+
+**Implication for sequencing.** Curating ~40 bound, triggered family-practice templates would serve
+a production family clinic better than 1,700 unbound ones — and would take a fraction of the effort
+already spent. Breadth is not the constraint; wiring and curation are.
+
+---
+
 ## What would make this corpus real
 
 In dependency order. Only the first is hard.
