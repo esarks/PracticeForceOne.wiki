@@ -15,9 +15,11 @@ uncomfortable, it is stated plainly rather than softened.
 
 | Question | Answer |
 |---|---|
-| Why do they exist? | They were produced as a **breadth/parity exercise** — 97 batch commits of CF definitions, mapping eCW-equivalent specialty coverage into the Definition Repository. |
+| Why do they exist? | A **breadth/parity exercise** — 97 batch commits of CF definitions. **No directive, CF row or eCW finding asked for the individual condition forms**; they are an extrapolation of "close ECW parity". |
+| Were they derived from the eCW survey? | **No.** The survey produced 269 `ECW-*` findings about *screen behaviour*; none names a condition template, and the CF→ECW crosswalk maps none of them. |
 | When are they to be used? | **Today: they cannot be used clinically.** 97% have no data binding and **0% can save anything**. A provider can open one and type into it; nothing persists. |
 | How does a provider know which are needed? | **They don't, and nothing tells them.** No diagnosis, problem, encounter type or care-gap routes a provider to a form. The only ways in are the launcher, the specialty board, the sidebar, or a pasted URL. |
+| What do they do for a family practice? | **Nothing as-is.** 44% are referral-out specialties, 18% of the catalog is duplicated, and none can save. |
 
 The corpus is a **catalog of authored screens**, not yet a clinical documentation system. That is a
 real asset — the hard part (breadth of clinical content) exists — but it is one wiring step away
@@ -30,8 +32,13 @@ from being usable, and the wiring step is where the value is.
 **Corpus size (live catalog, `GET /api/form-configurations?catalog=1`):**
 
 - **2,062** catalog entries
+- **1,983** excluding the 79 generated specialty boards
 - **162** distinct `navGroup` values
-- **1,693** of them clinical (excluding Admin/Billing/Documents/Operations/Quality/Reference/Scheduling/Front Office/RCM/Care Coordination and the 79 generated boards)
+- **~1,690** of them clinical — precisely **1,693** excluding Admin/Billing/Documents/Operations/
+  Quality/Reference/Scheduling/Front Office/RCM/Care Coordination + boards, or **1,684** if
+  Settings/User Settings/Communication(s) are also treated as non-clinical. Both figures appear
+  below because two passes used slightly different exclusion lists; the difference (9 forms) does
+  not move any conclusion.
 - **63 of 162** groups contain **2 or fewer** forms
 
 **Binding audit** — stratified sample of **120** clinical forms, up to 3 per group across all 151
@@ -59,9 +66,15 @@ These are **well-formed clinical content with no destination**.
 ## Why they exist
 
 The corpus was built by the AgentCF lane across **97 batch commits** (`feat(cf-configs): add batch
-NN — …`), continuing through 2026-07-24. The goal was **eCW parity by breadth**: for every specialty
-and condition an eCW customer would expect, publish a matching definition so the platform can claim
-coverage and so the Configurable Forms runtime is exercised against real clinical shapes.
+NN — …`), continuing through 2026-07-24. The working goal was **eCW parity by breadth**: for every
+specialty and condition an eCW customer might expect, publish a matching definition so the platform
+can claim coverage and so the Configurable Forms runtime is exercised against real clinical shapes.
+
+**That goal was the lane's own interpretation, not the directive** — see
+[How was it decided](#how-was-it-decided-that-these-forms-were-needed) and
+[the eCW-survey traceability check](#how-was-it-decided-these-should-be-included-from-the-ecw-survey)
+below. The directive said "close ECW parity" against a 269-finding, 250-screen survey; "every
+condition an EHR might have" was added on top of it.
 
 That was a reasonable thing to do and it produced something genuinely valuable: ~1,700 clinical
 content definitions is months of domain work, and it stress-tested the CF runtime hard enough to
@@ -124,6 +137,15 @@ generation run until the generator excludes its own output.
 
 Normalizing the boards alone is cosmetic — they regenerate from `navGroup`, so the fix belongs at
 the `navGroup` level.
+
+**Fixed 2026-07-25 (founder: "specialty board should not default the patient"):** every board also
+inherited the fleet-wide carried patient, so opening one pre-filled its search box with the current
+patient's name and the board looked empty. `noPatientCarry: true` is now stamped on all **79**
+generated boards (zero-deploy) and set by `bin/build-specialty-board.mjs` for future ones — the same
+rule Providers / Payers / Visit Types already used. Boards were matched on the `generatedBy`
+provenance marker, never the `_board_cf` suffix, so the three real pre-existing screens
+(`tracking_board_cf`, `workflow_board_cf` ×2) were correctly left alone. **Config change confirmed
+via the API; on-screen behaviour not yet re-verified.**
 
 ---
 
@@ -287,9 +309,21 @@ In dependency order. Only the first is hard.
 
 ## Honest caveats on this page
 
-- The binding audit is a **stratified sample of 120**, not all 1,693 clinical forms. The signal is
-  strong (0/120 writable) but the exact percentage across the full corpus is not measured.
-- "Why they exist" is inferred from commit history and lane charters, not from a written spec.
+- The binding audit is a **stratified sample of 120**, not all ~1,690 clinical forms. The signal is
+  strong (0/120 writable, 116/120 with no binding at all) but the exact full-corpus percentage is
+  not measured.
+- **"Why they exist" is now sourced, but partly by absence.** The directives are quoted from the CF
+  master table and `AGENTS.md`; the claim that nothing asked for the individual condition forms
+  rests on *searching* the directives, the CF table, the ECW ledger and the CF→ECW crosswalk and
+  finding no such row. Absence of a record is not proof that no verbal decision was made — if one
+  was, it is not written down anywhere I can find, which is itself the point.
+- The **family-practice / referral-out split is my clinical classification** of 162 `navGroup`
+  values, not a clinician's. The 27/44/29 split would shift somewhat under a different assignment;
+  the "majority is referral-out" conclusion is robust to reasonable reassignment, the exact
+  percentages are not.
+- Duplicate detection normalizes case and punctuation, so it counts *near*-identical labels. Some of
+  the 256 collisions are legitimate cross-specialty entries (a shared "Prostate Cancer" in Urology
+  and Oncology); the five `Epilepsy` forms inside a single Neurology group are not.
 - This page describes **build 1964**. The corpus changes frequently; re-measure before acting.
 
 Related: [PracticeForceOne Platform Architecture](PracticeForceOnePlatformArchitecture) ·
