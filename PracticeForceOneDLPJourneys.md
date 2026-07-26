@@ -19,36 +19,16 @@ There are **four journeys** today. DLP1–3 are self-cleaning, chained, and halt
 
 ### DLP8 — added 2026-07-26 (AgentUI)
 
-`bin/dlp8-verify.mjs` · evidence in `bin/dlp8-results/` · run: `node bin/dlp8-verify.mjs [baseUrl]`
+Full detail, including the honest scoreboard, lives on its own page:
+**[PracticeForceOneDLP8](PracticeForceOneDLP8)**.
 
-Two deliberate departures from the DLP1–3 contract, both founder-directed:
+In brief: a 19-step portal→claims spine focused on the clinical documentation lifecycle. On live
+build 1974 it read **13 passed / 5 failed / 1 gap**, which resolves to **one real defect (step 6
+self-book 400), one bug in the test itself, three cascades that never ran, and one false pass**
+(step 18 cannot fail without a second-org token, so tenant isolation is still an open question).
+The documentation lifecycle — draft → sign → 409 content-lock → amend → version lineage — passes
+genuinely.
 
-1. **It is NOT self-cleaning.** *"When the DLP is finished, leave the evidence in tact."* There is no
-   teardown — every fixture (portal user, chart, appointment, encounter, document, claim) is left in
-   place and the identities are printed at the end so a run can be inspected afterwards.
-2. **It asserts an ABSENCE.** Step 8 expects the documentation-inference engine to be missing and
-   reports it as a `GAP`, not a failure — so the distance between the
-   [North Star](PracticeForceOneNorthStar) and the platform is *measured* on every run instead of
-   assumed.
-
-**Result on live build 1974 (2026-07-26): 13 passed, 5 failed, 1 gap** — but the headline number
-misleads in both directions, so the honest reading is recorded here:
-
-| Step | Reality |
-|---|---|
-| 4 — answers persisted to chart | **False failure — bug in the test.** The API returns snake_case (`first_name`, `preferred_language`); the assertion used camelCase. `race`/`ethnicity` matched only because they are single words, which is exactly why it scored 2/7 and not 0/7. The merge works. |
-| 6 — patient self-books a slot | **Real defect.** 1000 openings offered, booking returns HTTP 400. AgentUI lane. |
-| 7 · 16 · 17 — encounter, claim, claim-retrieval | **Cascades, never exercised.** Fixture line shows `appt=` and `encounter=` empty — step 6 produced no appointment, so these three never ran. HTTP 0 on 17 is a malformed URL from an empty claim id. |
-| 18 — tenant isolation | **False PASS.** It reports "cross-practice read HTTP 200" *as passing*. Without a second-org token the step cannot fail, and a step that cannot fail is not a test. Should be `GAP`. The underlying question — can one practice read another's clinical document? — is **open**. |
-| 14 — version lineage | Passes, but reports "33 versions" for a document created seconds earlier — almost certainly counting chart-wide versions rather than this document's lineage. **Passing for the wrong reason.** |
-
-So: **one real defect, one test bug, three steps that never ran, one false pass.** The portal→claims
-chain is not proven broken — it is *unproven*, which is worse, because fixing step 6 may reveal
-three more failures behind it.
-
-**What DLP8 does prove solidly today:** the clinical documentation lifecycle (steps 9–14 — draft →
-reload → sign → HTTP 409 on post-signature edit → amendment as version 2 → lineage retrievable) and
-that the inference engine does not exist (step 8).
 
 ---
 
