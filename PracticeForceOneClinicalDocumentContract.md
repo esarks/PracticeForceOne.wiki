@@ -132,12 +132,20 @@ The chart view is just `?patientId=…`; the encounter view is `?encounterId=…
 
 ---
 
-## Phase 2 — the one encounter note (built, awaiting deploy)
+## Phase 2 — the one encounter note ✅ LIVE and PROVEN on build 1974
 
-⚠️ **Status:** committed (`18dfdfd55`) and green through every local gate — JEO accessors verified with
-`javap`, phase0 557/557, router compiles, architecture guard 0/0. **The schema half is already live**
-in the production database. The endpoints below are **not deployed yet** (a gcloud reauth lapse
-blocked the submit); do not bind to them until this section says PROVEN.
+✅ **PROVEN 2026-07-26 on live build 1974** — `tests/clinical-encounter-note-e2e.mjs` **36/36**, and
+the phase-1 suite re-run as a regression check **76/76** (a JSONB conversion and seven new columns
+landed underneath it). Bind against everything below.
+
+Proven on live: the visit assembles as ONE note with all modules · **modules created out of order
+read back in clinical order** (hpi → ros → exam → assessment/plan) · the chart lists the NOTE, not
+its six sections (`notesOnly`) · **all 5 documents signed in ONE action**, per-document results ·
+a module inside a signed note cannot be edited (409) · **re-signing is safe** (everything already
+locked, nothing double-signed) · an amended module stays the same module, in the same note, at the
+same position, with the signed original untouched and marked superseded · retrieval by specialty /
+documentType / visitType / moduleKey · and payload queries finding fields **no screen ever declared
+to the repository**.
 
 The provider works in a visit, not in a form. These assemble everything documented during one
 encounter into a single note, and attest the visit in one action:
