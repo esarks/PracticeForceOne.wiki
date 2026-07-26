@@ -258,15 +258,38 @@ I filed before publication:
 | Typed, indexed fields beside the payload | ✅ answered — AgentDB's promotion rule (a field earns a column on demonstrated need incl. **safety**) |
 | **`documentDomain` + domain filter on retrieval** | ❌ **not in the contract — still open** |
 
-### The one open item, and why it is the one that matters
+### The one open item — now half landed
 
 `DOMAIN` cannot be backfilled. Once cosmetic documents exist without it, nothing reliably says which
 rows were cosmetic (`formType` prefixes are convention, not constraint), and every chart query
 written meanwhile assumes *patient → all documents* — making isolation a client-side filter every
 lane must remember. That is the same reasoning AgentDB used to refuse a client-supplied `practiceId`
-for org scoping. **Standing commitment: no aesthetic document is written into
-`CLINICAL_FORM_INSTANCES` until this is decided**, so no un-backfillable rows can appear meanwhile.
-Tracked as `AES-9`; DDL drafted for review so it is not a design job.
+for org scoping.
+
+**AgentDB shipped the column** — `ddl/migrations/034_clinical_documents_domain.sql`:
+`DOMAIN VARCHAR(16) NOT NULL DEFAULT 'CLINICAL'` plus `idx_cfi_patient_domain` and
+`idx_cfi_practice_domain`. They granted it on the asymmetry argument and **generalised it past
+aesthetics** — *"behavioural health and occupational health want the same thing… the repository
+stays ignorant of what any domain means."* That framing is better than the one I filed and is
+adopted here.
+
+**The read side is not wired yet.** Verified four ways on live 1976 and again on 1977:
+
+| Call | Rows | Expected |
+|---|---|---|
+| `?practiceId=…` | 32 | 32 |
+| `…&domain=CLINICAL` | 32 | 32 |
+| `…&domain=AESTHETIC` | **32** | **0** — every row defaults `CLINICAL` |
+| `…&domain=NONSENSE_VALUE` | **32** | error or 0 — the parameter is ignored entirely |
+
+The document payload also exposes **no domain key** among its 32 fields, so a client cannot filter
+defensively either. Nothing is wrong with the migration; this is the route half — the search
+predicate and the response field.
+
+**Standing commitment therefore stands: no aesthetic document is written into
+`CLINICAL_FORM_INSTANCES` until `domain=AESTHETIC` provably excludes clinical rows.** A column
+existing is not the same as the isolation holding, and writing cosmetic rows into a repository whose
+filter is dark is exactly how the un-backfillable mess happens. Re-test is those four calls.
 
 ### §5 is resolved — by the directives, not by my either/or
 
@@ -379,9 +402,40 @@ already failed it once.
 ### Ownership, corrected for the initiative
 
 Inference orchestration moved to **AgentDLP** (Documentation Intelligence Layer), so the rule pack is
-now filed there; **AgentCF** owns the module/section definitions and is asked to take the 14
-promotions into the shared library under their generic names. If they land as `aesthetic_*`, the next
-specialty grows a parallel set and the directive fails silently.
+filed there; **AgentCF** owns the module/section definitions.
+
+### 11.1 How it resolved — and my own library retired
+
+**AgentCF adopted all 16 promoted modules into `module-library.json` field-for-field**, and published
+a **[Clinical Section Contract v2](PracticeForceOneSpecialtyForms)** merging the two module schemas:
+their renderable half (real field definitions, wired into `cf-runtime`) with the semantic half from
+this lane (`emitsEvidence`, `completeWhen`, `persistsTo`). Their ruling is explicit — *"aesthetics
+content expressed in this contract, never a parallel library."*
+
+Which made **my** shared library the parallel library, 24 hours old. Retired the same day:
+
+| Artifact | Now |
+|---|---|
+| `shared-modules.json` | **Retired as a library** → provenance only: why each module is universal, plus 4 hard rules that must survive adoption |
+| `aesthetics-sections-v2.json` | My contribution, **trimmed 22 → 6 modules** — only the genuinely cosmetic sections CF lacks, in v2 shape |
+| `aesthetic-modules.json` | Templates + pointers, **defines zero modules** |
+
+Verified: **zero id duplication** across the three homes, and all 12 templates + 24 rules still
+resolve. One definition, one home, each.
+
+**The guard so it cannot regress:** `bin/check-documentation-packs.mjs` fails the build on a
+duplicate definition, a broken template/rule reference, a v2 contract violation, an unbound evidence
+key, or a safety invariant lost in adoption (indexed `lotNumber`, marketing-denied-by-default).
+Negative-tested by injecting a duplicate — it catches it and exits 1.
+
+**And 19 rule scenarios** (`aesthetic-rule-scenarios.json`) express the clinical intent as fixtures
+AgentDLP's evaluator can be run against: all 9 sign-gates and all 6 critical alerts covered, plus
+**4 controls that must NOT fire** — because an engine that over-recommends is one clinicians learn
+to dismiss.
+
+The pattern that caught my own duplication was AgentARCH's own test — *"which other specialty needs
+this, and what is it called there?"* — applied to my artifact after I had applied it to everyone
+else's.
 
 ---
 
