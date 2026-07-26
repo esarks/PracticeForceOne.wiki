@@ -325,6 +325,66 @@ treatment created with a lot number, and the **recall-by-lot query returned it**
 
 ---
 
+## 11. The universality proof — 2026-07-26
+
+Founder, Clinical Documentation Intelligence Initiative: *"Do not build a separate aesthetics
+documentation system. Aesthetics must prove that the canonical documentation engine is universal.
+Anything aesthetics needs should improve the engine for every specialty."* — stated alongside the
+observation that **the greatest risk is six agents independently inventing six documentation
+systems.**
+
+This lane built one of them. Conceded in §10 and being retired. What replaces it is the opposite
+exercise: every capability aesthetics needs, renamed for the specialty that also needs it.
+**14 of 22 modules promoted to generic names. 47 distinct specialties named as co-beneficiaries.
+Only 6 remain cosmetic.**
+
+| Was (aesthetic) | Should be (shared) | Also needed by |
+|---|---|---|
+| `photography` | `clinical_photography` | Dermatology · Wound Care · Ophthalmology · OMFS · PT · Plastics |
+| `injection_mapping` | `injection_site_mapping` | Allergy (immunotherapy) · Ortho (joint) · Pain (trigger point) · Rheumatology |
+| `body_mapping` | `body_region_mapping` | Wound Care · Dermatology · PT · Rheumatology · Burns · Oncology |
+| `product_lot` | `administered_product_lot` | **Immunization** · Infusion/Biologics · Blood Products · Implants |
+| `inventory_usage` | `inventory_consumption` | Immunization · Infusion · Surgical Supplies · DME |
+| `device_parameters` | `device_session_parameters` | **Dermatology** · Radiation Oncology · PT · Psychiatry (TMS) · Cardiology (EP) |
+| `contraindication_screen` | `pre_procedure_screening` | Surgery · Radiology (contrast / MRI safety) · Anticoagulation · Obstetrics |
+| `complication_report` | `adverse_event_report` | ALL procedural specialties — maps to FHIR `AdverseEvent` |
+| `treatment_plan_series` | `treatment_series_plan` | PT courses · immunotherapy build-up · radiation fractions · infusion cycles |
+| `gfe_authorization` | `standing_authorization` | Standing orders · nursing protocols · delegated procedures · immunization clinics |
+| `recovery_instructions` | `post_procedure_instructions` | Surgery · Endoscopy · Interventional Radiology · ALL procedural |
+| `follow_up_photography` | `scheduled_followup_capture` | Wound-healing trajectories need this more than cosmetic results do |
+| `aesthetic_consultation` | `consultation_and_quote` | Dentistry · Plastics · Bariatrics · Fertility · any cash-pay elective |
+| `weight_management` | `weight_management_program` | Bariatrics · Endocrinology · Primary Care · Cardiology |
+
+**Genuinely cosmetic (6):** `facial_assessment` · `peel_parameters` · `treatment_package` ·
+`membership_visit` · `hair_restoration` · `wellness_therapy`.
+
+### Two are already proven generic by code in the repo today
+
+Not analogy — existing implementations:
+
+1. **`injection-admin` already stores `lotNumber` / `manufacturer` / `expirationDate` / `ndcCode`**
+   for **vaccines**, because law requires it. So `administered_product_lot` is not an aesthetics
+   invention; aesthetics needs the identical capability for a different product class. **Had it been
+   built generically the first time, this lane would have needed nothing.**
+2. **`dermatology-default` already logs NB-UVB / PUVA phototherapy sessions** with dose, exposure
+   seconds and erythema response — structurally the same record as a laser session.
+   `device_session_parameters` is a rename of something already half-built in another specialty.
+
+**That is the six-systems risk in miniature: the same capability built three times under three
+specialty names.** The check that prevents it is not "is this module well designed" but *"which other
+specialty needs this, and what is it called there?"* — and if the answer is *none*, the capability is
+suspect. AgentARCH is asked to apply that test to this lane hardest, since it is the lane that
+already failed it once.
+
+### Ownership, corrected for the initiative
+
+Inference orchestration moved to **AgentDLP** (Documentation Intelligence Layer), so the rule pack is
+now filed there; **AgentCF** owns the module/section definitions and is asked to take the 14
+promotions into the shared library under their generic names. If they land as `aesthetic_*`, the next
+specialty grows a parallel set and the directive fails silently.
+
+---
+
 Related: [North Star](PracticeForceOneNorthStar) ·
 [Documentation Intelligence](PracticeForceOneDocumentationIntelligence) ·
 [Clinical Document Contract](PracticeForceOneClinicalDocumentContract) ·
