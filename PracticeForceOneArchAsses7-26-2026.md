@@ -117,4 +117,36 @@ Interpretation, not deletion: the EDI and copilot tables are plausibly reached v
 
 ---
 
-*Assessment produced 2026-07-26 from live guardrail runs and static scans; no code was modified. Prior assessment for comparison: [PracticeForceOneArchitectureAssessment](PracticeForceOneArchitectureAssessment) (in the app root of ArchitectsCompanion).*
+## 6. Addendum — remediation executed later on 2026-07-26 (AgentARCH)
+
+The founder appointed AgentARCH as architecture purity steward after this assessment published; the following §5 items were then executed the same day.
+
+### 6.1 Code fixes (commit `d33cd87f2`, all 8 touched modules compile-verified via `bin/check-module.ps1`)
+
+- **Rec 3 DONE** — the three new where-clause sites in `PatientAllergiesRoutes`/`PatientProblemsRoutes` converted to canonical inline `SqlSafe.lit()`; ratchet re-run: **PASS at baseline 154** (was WARN 157).
+- **Rec 6 DONE** — all 11 JAC-unsafe regex forms eliminated from `util/` (`\d`→`[0-9]`, `\.`→`[.]`, semantically identical Java regex) in AdminPortalUsersRoutes, InputSanitizer, JsonHelper, RequestLogger, SecurityFilter, ValidationHelper. Re-scan finds zero.
+- **Rec 4 DONE** — the 4 stray generated `util/*.java` files removed from git (~3,400 lines).
+- **Rec 9 PART DONE** — `CLAUDE.md` corrected (generator dirty-flag fix A.1.a marked verified-landed; router figure fixed to 9.9k registration-only lines). `DocumentationIndex.md` Codex-CI/CD staleness still open.
+
+### 6.2 Hygiene sweep (recs 2 and 5)
+
+Everything deleted below was **untracked and already gitignored** (`*.log`, `*.bak`, `data/*.new`, `data/*.html`) — recognized byproducts, not source; no git history was touched by the deletions.
+
+| Action | Detail |
+|---|---|
+| `data/*.bak` — **360 deleted** | Regeneration backups; canonical scripts remain in git. |
+| `data/*.new` — **345 of 348 deleted** | Triage rule: deleted only where the live counterpart (`.script`/`.xml`) exists and is the same age or newer — i.e. the regen was applied. **3 orphans KEPT and flagged**: `OrderWorklistView.new`, `OverdueOrdersView.new`, `ResultInboxView.new` — generated views whose `.script` was never promoted; regen owner must adopt or discard. |
+| `data/*.html` — **223 deleted**, `data/*.log` — **10 deleted** | JAC-generated per-table doc pages and run logs; regenerate on demand. |
+| Root `*.log` — **72 archived** | Moved to `docs/archive/local-logs-2026-07-26/` (stays untracked/gitignored — no repo bloat; deploy evidence remains recoverable). |
+| 8 dated root docs — **archived via `git mv`** | `5-17-2026 Worklist(*).md`, `6-8-26 Assessment/Remediation Plan`, `6-9-2026 UAT Inventory/Quality Audit (csv+md)`, `6-9-26 Assessment.md` → `docs/archive/root-docs-2026-07-26/`. Reference check first: only other stale/legacy docs pointed at them. Root `.md` count 99 → 93 (more candidates remain — conservative first pass). |
+| `web/` (empty) **removed** · `tmp/` **cleared** | `tmp/icd10-cm-2026-apr` extract deleted; the source zip at root is tracked and retained. |
+
+**Deliberately left alone:** the 112 uncommitted modified `data/*` files + untracked migration 034 (regen owner's in-flight work — flagged in AGENTS.md, not mine to resolve); tracked root binaries (pptx/docx/xlsx/zip/csv/pngs — deliberately committed, founder's call); `pfo-wiki-sync/` (documented read-only legacy, deletion needs founder OK); MR4 planning docs (still referenced from `CLAUDE.md`); `node_modules` (used by the `.mjs` tooling).
+
+### 6.3 Remaining open from §5
+
+Items 1 (data drift commit — regen owner), 2-residual (3 orphan `.new`), 7 (definitions out of Java), 8 (22 unreferenced CRUD dispositions), 9-residual (`DocumentationIndex.md`), 10 (paper-only: table-driven registration, engine path for specialty surfaces).
+
+---
+
+*Assessment produced 2026-07-26 from live guardrail runs and static scans (§1–§5 pre-remediation; §6 records same-day remediation). Prior assessment for comparison: [PracticeForceOneArchitectureAssessment](PracticeForceOneArchitectureAssessment) (in the app root of ArchitectsCompanion).*
