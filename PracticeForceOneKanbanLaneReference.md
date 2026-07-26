@@ -1,6 +1,20 @@
 # PracticeForceOne — Kanban Lane Reference (live definitions)
 
-**Last reviewed: 2026-07-24**
+**Last reviewed: 2026-07-26** — all 42 embedded blocks regenerated from the LIVE
+`engine_configs` rows (Bay Area Cardiology, **prod** stage). Every block was stale: the doc still
+showed the old `subtitleFields`/`extraFields` shape, while live definitions have moved to
+`rows[]` + `actions{next,backward,secondary,showEvents,showJourney,showDelete}`.
+
+**Lane-behaviour changes landed 2026-07-26 (live on build 1974):**
+- Primary button labels now state what the button DOES: Patient Arrived = **Open Check-In** (it opens
+  Check-In, it does not start an encounter), Rooming/Intake = **Open Encounter**, Ready For Provider =
+  **Start Provider Encounter** (this is the one that advances the visit).
+- **Open Encounter** added as a secondary on Ready For Rooming and Ready For Provider — a lane
+  definition's `secondary[]` REPLACES the in-code actions, which had silently removed the only route
+  to the encounter from Rooming.
+- `Back ?` labels on 9 lanes repaired to `Back →` (a cp1252 round-trip had degraded the arrow).
+- Chrome flags (`showEvents`/`showJourney`/`showDelete`) now follow the lane a card is RENDERED IN, so
+  configuring **All Work** governs the All Work column; unset flags still fall back to the card's own lane.
 
 **What this is:** the *actual, current* definition for **every Kanban lane** — the **card face**
 (`kanban_card`) and the **right panel** (`kanban_panel`), pulled live from `engine_configs`. Use it as
@@ -34,8 +48,68 @@ _renders like:_ `Review Registration | pending-confirmation | requested reason |
 // kanban_card["review_registration"]
 {
   "legacy": "Review Registration | pending-confirmation | requested reason | requested provider | practice",
-  "subtitle": "{subtitle}",
-  "extraFields": []
+  "rows": [
+    {
+      "field": "title",
+      "showAssignment": true,
+      "type": "title"
+    },
+    {
+      "field": "patientDob",
+      "format": "date",
+      "label": "DOB",
+      "type": "field"
+    },
+    {
+      "type": "subtitle",
+      "fields": [
+        "reviewTypeLabel",
+        "registrationStatus",
+        "visitReason",
+        "providerName",
+        "practiceName",
+        "appointmentLinked",
+        "submittedWhen"
+      ],
+      "separator": " | "
+    },
+    {
+      "type": "chips"
+    }
+  ],
+  "actions": {
+    "next": [
+      {
+        "showWhen": "patientId",
+        "hideWhen": "portalUserId",
+        "label": "Review Chart",
+        "href": "/ui/patient-chart.html?patientId={patientId}&practiceId={practiceId}&source=kanban&review=check-in&checkInId={checkInId}"
+      },
+      {
+        "showWhen": "portalUserId",
+        "label": "Review Registration",
+        "href": "/ui/cf.html?formType=portal_users_cf&recordId={portalUserId}&practiceId={practiceId}&label=Portal+User&seed=/ui/form-configs/portal-users-default.json"
+      }
+    ],
+    "secondary": [
+      {
+        "showWhen": "patientId",
+        "label": "Open Patient Chart",
+        "href": "/ui/patient-chart.html?patientId={patientId}&practiceId={practiceId}&source=kanban"
+      },
+      {
+        "showWhen": "appointmentId",
+        "label": "Open Appointment",
+        "href": "/ui/practice-ehr-calendar.html?appointmentId={appointmentId}&patientId={patientId}&source=kanban"
+      },
+      {
+        "showWhen": "patientId",
+        "hideWhen": "appointmentId",
+        "label": "Schedule Patient",
+        "href": "/ui/cf.html?formType=appointments_cf&new=1&patientId={patientId}&patientName={patientName}&practiceId={practiceId}&label=Appointment&seed=/ui/form-configs/appointments-default.json"
+      }
+    ]
+  }
 }
 ```
 
@@ -53,24 +127,24 @@ _renders like:_ `Review Registration | pending-confirmation | requested reason |
       "title": "Registration",
       "rows": [
         {
-          "label": "Patient",
-          "field": "patientName"
+          "field": "patientName",
+          "label": "Patient"
         },
         {
-          "label": "DOB",
-          "field": "patientDob"
+          "field": "patientDob",
+          "label": "DOB"
         },
         {
-          "label": "Phone",
-          "field": "phone"
+          "field": "phone",
+          "label": "Phone"
         },
         {
-          "label": "Requested provider",
-          "field": "providerName"
+          "field": "providerName",
+          "label": "Requested provider"
         },
         {
-          "label": "Requested reason",
-          "field": "visitReason"
+          "field": "visitReason",
+          "label": "Requested reason"
         }
       ]
     },
@@ -110,11 +184,7 @@ _renders like:_ `registration status | requested reason | requested provider | p
 
 ```jsonc
 // kanban_card["patient_needs_schedule"]
-{
-  "legacy": "registration status | requested reason | requested provider | preferred time",
-  "subtitle": "{subtitle}",
-  "extraFields": []
-}
+{}
 ```
 
 **Right panel** — sections: `lead` → `details` → `nextResolution` → `autopilots` → `whyBlocked` → `why` → `move` → `scheduling` → `technical`
@@ -131,24 +201,33 @@ _renders like:_ `registration status | requested reason | requested provider | p
       "title": "Patient",
       "rows": [
         {
-          "label": "Patient",
-          "field": "patientName"
+          "field": "patientName",
+          "label": "Patient"
         },
         {
-          "label": "DOB",
-          "field": "patientDob"
+          "field": "patientDob",
+          "label": "DOB"
         },
         {
-          "label": "Phone",
-          "field": "phone"
+          "field": "phone",
+          "label": "Phone"
         },
         {
-          "label": "Reason",
-          "field": "visitReason"
+          "field": "visitReason",
+          "label": "Reason"
         }
       ]
     },
     {
+      "controls": [
+        {
+          "kind": "action-button",
+          "label": "Send for Review"
+        },
+        {
+          "kind": "undo-button"
+        }
+      ],
       "type": "nextResolution"
     },
     {
@@ -159,9 +238,6 @@ _renders like:_ `registration status | requested reason | requested provider | p
     },
     {
       "type": "why"
-    },
-    {
-      "type": "move"
     },
     {
       "type": "scheduling"
@@ -182,14 +258,47 @@ _renders like:_ `appt time | provider | visit reason`
 ```jsonc
 // kanban_card["patient_scheduled"]
 {
-  "legacy": "appt time | provider | visit reason",
-  "subtitleFields": [
-    "apptWhen",
-    "providerName",
-    "visitReason"
+  "rows": [
+    {
+      "field": "title",
+      "showAssignment": true,
+      "type": "title"
+    },
+    {
+      "field": "patientDob",
+      "format": "date",
+      "label": "DOB",
+      "type": "field"
+    },
+    {
+      "type": "subtitle",
+      "fields": [
+        "appointmentDate",
+        "providerName",
+        "practiceName"
+      ],
+      "separator": " | "
+    },
+    {
+      "type": "chips"
+    }
   ],
-  "separator": " | ",
-  "extraFields": []
+  "actions": {
+    "next": {
+      "action": "advance",
+      "label": "Patient Arrived"
+    },
+    "secondary": [
+      {
+        "label": "Open Appointment",
+        "href": "/ui/appointment-details.html?appointmentId={appointmentId}&practiceId={practiceId}"
+      },
+      {
+        "label": "Modify Appointment",
+        "href": "/ui/practice-ehr-calendar.html?appointmentId={appointmentId}&practiceId={practiceId}"
+      }
+    ]
+  }
 }
 ```
 
@@ -207,24 +316,24 @@ _renders like:_ `appt time | provider | visit reason`
       "title": "Appointment",
       "rows": [
         {
-          "label": "Patient",
-          "field": "patientName"
+          "field": "patientName",
+          "label": "Patient"
         },
         {
-          "label": "Appointment",
-          "field": "apptWhen"
+          "field": "apptWhen",
+          "label": "Appointment"
         },
         {
-          "label": "Provider",
-          "field": "providerName"
+          "field": "providerName",
+          "label": "Provider"
         },
         {
-          "label": "Reason",
-          "field": "visitReason"
+          "field": "visitReason",
+          "label": "Reason"
         },
         {
-          "label": "Room",
-          "field": "room"
+          "field": "room",
+          "label": "Room"
         }
       ]
     },
@@ -262,14 +371,56 @@ _renders like:_ `appt time | provider | visit reason`
 ```jsonc
 // kanban_card["patient_arrived"]
 {
-  "legacy": "appt time | provider | visit reason",
   "subtitleFields": [
     "apptWhen",
     "providerName",
     "visitReason"
   ],
+  "rows": [
+    {
+      "field": "title",
+      "showAssignment": true,
+      "type": "title"
+    },
+    {
+      "field": "patientDob",
+      "format": "date",
+      "label": "DOB",
+      "type": "field"
+    },
+    {
+      "type": "subtitle",
+      "fields": [
+        "apptWhen",
+        "visitReason",
+        "providerName"
+      ],
+      "separator": " | "
+    },
+    {
+      "type": "chips"
+    }
+  ],
   "separator": " | ",
-  "extraFields": []
+  "actions": {
+    "secondary": [
+      {
+        "showWhen": "appointmentId",
+        "label": "Modify appointment",
+        "href": "/ui/cf.html?formType=appointments_cf&recordId={appointmentId}&practiceId={practiceId}&label=Appointment&seed=/ui/form-configs/appointments-default.json"
+      }
+    ],
+    "next": {
+      "label": "Open Check-In"
+    },
+    "showJourney": true,
+    "showDelete": false,
+    "backward": {
+      "label": "Back → (Modify Appointment)",
+      "href": "/ui/cf.html?formType=appointments_cf&recordId={appointmentId}&practiceId={practiceId}&label=Appointment&seed=/ui/form-configs/appointments-default.json"
+    },
+    "showEvents": true
+  }
 }
 ```
 
@@ -287,24 +438,24 @@ _renders like:_ `appt time | provider | visit reason`
       "title": "Arrival",
       "rows": [
         {
-          "label": "Patient",
-          "field": "patientName"
+          "field": "patientName",
+          "label": "Patient"
         },
         {
-          "label": "Appointment",
-          "field": "apptWhen"
+          "field": "apptWhen",
+          "label": "Appointment"
         },
         {
-          "label": "Provider",
-          "field": "providerName"
+          "field": "providerName",
+          "label": "Provider"
         },
         {
-          "label": "Reason",
-          "field": "visitReason"
+          "field": "visitReason",
+          "label": "Reason"
         },
         {
-          "label": "Room",
-          "field": "room"
+          "field": "room",
+          "label": "Room"
         }
       ]
     },
@@ -345,14 +496,57 @@ _renders like:_ `appt time | provider | visit reason (eligibility/auth blocker)`
 ```jsonc
 // kanban_card["insurance_exception"]
 {
-  "legacy": "appt time | provider | visit reason (eligibility/auth blocker)",
   "subtitleFields": [
     "apptWhen",
     "providerName",
     "visitReason"
   ],
+  "rows": [
+    {
+      "field": "title",
+      "showAssignment": true,
+      "type": "title"
+    },
+    {
+      "field": "patientDob",
+      "format": "date",
+      "label": "DOB",
+      "type": "field"
+    },
+    {
+      "type": "subtitle",
+      "fields": [
+        "apptWhen",
+        "visitReason",
+        "providerName"
+      ],
+      "separator": " | "
+    },
+    {
+      "type": "chips"
+    }
+  ],
   "separator": " | ",
-  "extraFields": []
+  "actions": {
+    "secondary": [
+      {
+        "showWhen": "appointmentId",
+        "label": "Modify appointment",
+        "href": "/ui/cf.html?formType=appointments_cf&recordId={appointmentId}&practiceId={practiceId}&label=Appointment&seed=/ui/form-configs/appointments-default.json"
+      }
+    ],
+    "next": {
+      "label": "Open Appointment",
+      "href": "/ui/practice-ehr-calendar.html?appointmentId={appointmentId}&patientId={patientId}&practiceId={practiceId}&source=kanban"
+    },
+    "showJourney": true,
+    "showDelete": false,
+    "backward": {
+      "label": "Back → (Modify Appointment)",
+      "href": "/ui/cf.html?formType=appointments_cf&recordId={appointmentId}&practiceId={practiceId}&label=Appointment&seed=/ui/form-configs/appointments-default.json"
+    },
+    "showEvents": true
+  }
 }
 ```
 
@@ -370,20 +564,20 @@ _renders like:_ `appt time | provider | visit reason (eligibility/auth blocker)`
       "title": "Insurance",
       "rows": [
         {
-          "label": "Patient",
-          "field": "patientName"
+          "field": "patientName",
+          "label": "Patient"
         },
         {
-          "label": "Payer",
-          "field": "payerName"
+          "field": "payerName",
+          "label": "Payer"
         },
         {
-          "label": "Insurance",
-          "field": "primaryInsurance"
+          "field": "primaryInsurance",
+          "label": "Insurance"
         },
         {
-          "label": "Copay",
-          "field": "insuranceCopay"
+          "field": "insuranceCopay",
+          "label": "Copay"
         }
       ]
     },
@@ -424,14 +618,61 @@ _renders like:_ `appt time | provider | visit reason`
 ```jsonc
 // kanban_card["ready_for_intake"]
 {
-  "legacy": "appt time | provider | visit reason",
   "subtitleFields": [
     "apptWhen",
     "providerName",
     "visitReason"
   ],
+  "rows": [
+    {
+      "field": "title",
+      "showAssignment": true,
+      "type": "title"
+    },
+    {
+      "field": "patientDob",
+      "format": "date",
+      "label": "DOB",
+      "type": "field"
+    },
+    {
+      "type": "subtitle",
+      "fields": [
+        "apptWhen",
+        "visitReason",
+        "providerName"
+      ],
+      "separator": " | "
+    },
+    {
+      "type": "chips"
+    }
+  ],
   "separator": " | ",
-  "extraFields": []
+  "actions": {
+    "secondary": [
+      {
+        "showWhen": "encounterId",
+        "label": "Open Encounter",
+        "href": "/ui/cf.html?formType=encounter_cf&label=Encounter&seed=/ui/form-configs/encounter-default.json&recordId={encounterId}&practiceId={practiceId}"
+      },
+      {
+        "showWhen": "appointmentId",
+        "label": "Modify appointment",
+        "href": "/ui/cf.html?formType=appointments_cf&recordId={appointmentId}&practiceId={practiceId}&label=Appointment&seed=/ui/form-configs/appointments-default.json"
+      }
+    ],
+    "next": {
+      "label": "Send to Room"
+    },
+    "showJourney": true,
+    "showDelete": false,
+    "backward": {
+      "label": "Back → (Modify Appointment)",
+      "href": "/ui/cf.html?formType=appointments_cf&recordId={appointmentId}&practiceId={practiceId}&label=Appointment&seed=/ui/form-configs/appointments-default.json"
+    },
+    "showEvents": true
+  }
 }
 ```
 
@@ -449,24 +690,24 @@ _renders like:_ `appt time | provider | visit reason`
       "title": "Rooming",
       "rows": [
         {
-          "label": "Patient",
-          "field": "patientName"
+          "field": "patientName",
+          "label": "Patient"
         },
         {
-          "label": "Appointment",
-          "field": "apptWhen"
+          "field": "apptWhen",
+          "label": "Appointment"
         },
         {
-          "label": "Provider",
-          "field": "providerName"
+          "field": "providerName",
+          "label": "Provider"
         },
         {
-          "label": "Room",
-          "field": "room"
+          "field": "room",
+          "label": "Room"
         },
         {
-          "label": "Reason",
-          "field": "visitReason"
+          "field": "visitReason",
+          "label": "Reason"
         }
       ]
     },
@@ -504,14 +745,58 @@ _renders like:_ `appt time | provider | visit reason`
 ```jsonc
 // kanban_card["ready_to_encounter"]
 {
-  "legacy": "appt time | provider | visit reason",
   "subtitleFields": [
     "apptWhen",
-    "providerName",
-    "visitReason"
+    "visitDate",
+    "chiefComplaint",
+    "visitReason",
+    "providerName"
+  ],
+  "rows": [
+    {
+      "field": "title",
+      "showAssignment": true,
+      "type": "title"
+    },
+    {
+      "field": "patientDob",
+      "format": "date",
+      "label": "DOB",
+      "type": "field"
+    },
+    {
+      "type": "subtitle",
+      "fields": [
+        "stateLabel",
+        "roomDisplay",
+        "providerName"
+      ],
+      "separator": " | "
+    },
+    {
+      "type": "chips"
+    }
   ],
   "separator": " | ",
-  "extraFields": []
+  "actions": {
+    "secondary": [
+      {
+        "showWhen": "appointmentId",
+        "label": "Modify appointment",
+        "href": "/ui/cf.html?formType=appointments_cf&recordId={appointmentId}&practiceId={practiceId}&label=Appointment&seed=/ui/form-configs/appointments-default.json"
+      }
+    ],
+    "next": {
+      "label": "Open Encounter"
+    },
+    "showJourney": true,
+    "showDelete": false,
+    "backward": {
+      "label": "Back → (Modify Appointment)",
+      "href": "/ui/cf.html?formType=appointments_cf&recordId={appointmentId}&practiceId={practiceId}&label=Appointment&seed=/ui/form-configs/appointments-default.json"
+    },
+    "showEvents": true
+  }
 }
 ```
 
@@ -529,20 +814,20 @@ _renders like:_ `appt time | provider | visit reason`
       "title": "Intake",
       "rows": [
         {
-          "label": "Patient",
-          "field": "patientName"
+          "field": "patientName",
+          "label": "Patient"
         },
         {
-          "label": "Provider",
-          "field": "providerName"
+          "field": "providerName",
+          "label": "Provider"
         },
         {
-          "label": "Room",
-          "field": "room"
+          "field": "room",
+          "label": "Room"
         },
         {
-          "label": "Chief complaint",
-          "field": "chiefComplaint"
+          "field": "chiefComplaint",
+          "label": "Chief complaint"
         }
       ]
     },
@@ -580,14 +865,61 @@ _renders like:_ `appt time | provider | visit reason`
 ```jsonc
 // kanban_card["ready_for_provider"]
 {
-  "legacy": "appt time | provider | visit reason",
   "subtitleFields": [
     "apptWhen",
     "providerName",
     "visitReason"
   ],
+  "rows": [
+    {
+      "field": "title",
+      "showAssignment": true,
+      "type": "title"
+    },
+    {
+      "field": "patientDob",
+      "format": "date",
+      "label": "DOB",
+      "type": "field"
+    },
+    {
+      "type": "subtitle",
+      "fields": [
+        "stateLabel",
+        "roomDisplay",
+        "providerName"
+      ],
+      "separator": " | "
+    },
+    {
+      "type": "chips"
+    }
+  ],
   "separator": " | ",
-  "extraFields": []
+  "actions": {
+    "secondary": [
+      {
+        "showWhen": "encounterId",
+        "label": "Open Encounter",
+        "href": "/ui/practice-ehr-encounter.html?id={encounterId}&patientId={patientId}&source=kanban"
+      },
+      {
+        "showWhen": "appointmentId",
+        "label": "Modify appointment",
+        "href": "/ui/cf.html?formType=appointments_cf&recordId={appointmentId}&practiceId={practiceId}&label=Appointment&seed=/ui/form-configs/appointments-default.json"
+      }
+    ],
+    "next": {
+      "label": "Start Provider Encounter"
+    },
+    "showJourney": true,
+    "showDelete": false,
+    "backward": {
+      "label": "Back → (Modify Appointment)",
+      "href": "/ui/cf.html?formType=appointments_cf&recordId={appointmentId}&practiceId={practiceId}&label=Appointment&seed=/ui/form-configs/appointments-default.json"
+    },
+    "showEvents": true
+  }
 }
 ```
 
@@ -605,20 +937,20 @@ _renders like:_ `appt time | provider | visit reason`
       "title": "Encounter",
       "rows": [
         {
-          "label": "Patient",
-          "field": "patientName"
+          "field": "patientName",
+          "label": "Patient"
         },
         {
-          "label": "Provider",
-          "field": "providerName"
+          "field": "providerName",
+          "label": "Provider"
         },
         {
-          "label": "Room",
-          "field": "room"
+          "field": "room",
+          "label": "Room"
         },
         {
-          "label": "Chief complaint",
-          "field": "chiefComplaint"
+          "field": "chiefComplaint",
+          "label": "Chief complaint"
         }
       ]
     },
@@ -656,14 +988,51 @@ _renders like:_ `visit date | chief complaint | provider`
 ```jsonc
 // kanban_card["visit_in_progress"]
 {
-  "legacy": "visit date | chief complaint | provider",
   "subtitleFields": [
     "visitDate",
     "chiefComplaint",
     "providerName"
   ],
+  "rows": [
+    {
+      "field": "title",
+      "showAssignment": true,
+      "type": "title"
+    },
+    {
+      "field": "patientDob",
+      "format": "date",
+      "label": "DOB",
+      "type": "field"
+    },
+    {
+      "type": "subtitle",
+      "fields": [
+        "visitDate",
+        "chiefComplaint",
+        "providerName"
+      ],
+      "separator": " | "
+    },
+    {
+      "type": "chips"
+    }
+  ],
   "separator": " | ",
-  "extraFields": []
+  "actions": {
+    "secondary": [],
+    "next": {
+      "label": "Open Encounter",
+      "href": "/ui/practice-ehr-encounter.html?encounterId={encounterId}&patientId={patientId}&practiceId={practiceId}&source=kanban"
+    },
+    "showJourney": true,
+    "showDelete": false,
+    "backward": {
+      "label": "Back → (Encounter)",
+      "href": "/ui/practice-ehr-encounter.html?id={encounterId}&patientId={patientId}&source=kanban"
+    },
+    "showEvents": true
+  }
 }
 ```
 
@@ -681,20 +1050,20 @@ _renders like:_ `visit date | chief complaint | provider`
       "title": "Encounter",
       "rows": [
         {
-          "label": "Patient",
-          "field": "patientName"
+          "field": "patientName",
+          "label": "Patient"
         },
         {
-          "label": "Provider",
-          "field": "providerName"
+          "field": "providerName",
+          "label": "Provider"
         },
         {
-          "label": "Room",
-          "field": "room"
+          "field": "room",
+          "label": "Room"
         },
         {
-          "label": "Chief complaint",
-          "field": "chiefComplaint"
+          "field": "chiefComplaint",
+          "label": "Chief complaint"
         }
       ]
     },
@@ -732,14 +1101,45 @@ _renders like:_ `visit date | chief complaint | provider (orders/tasks fall back
 ```jsonc
 // kanban_card["clinical_follow_up"]
 {
-  "legacy": "visit date | chief complaint | provider (orders/tasks fall back to their own line)",
-  "subtitleFields": [
-    "visitDate",
-    "chiefComplaint",
-    "providerName"
+  "rows": [
+    {
+      "field": "title",
+      "showAssignment": true,
+      "type": "title"
+    },
+    {
+      "field": "patientDob",
+      "format": "date",
+      "label": "DOB",
+      "type": "field"
+    },
+    {
+      "type": "subtitle",
+      "fields": [
+        "subjectLabel",
+        "providerNameDisplay",
+        "formattedDueAt"
+      ],
+      "separator": " | "
+    },
+    {
+      "type": "chips"
+    }
   ],
-  "separator": " | ",
-  "extraFields": []
+  "actions": {
+    "next": [
+      {
+        "showWhen": "encounterId",
+        "label": "Open Encounter",
+        "href": "/ui/practice-ehr-encounter.html?encounterId={encounterId}&patientId={patientId}&practiceId={practiceId}&source=kanban&clinicalTaskId={entityId}"
+      },
+      {
+        "hideWhen": "encounterId",
+        "label": "Review Task",
+        "href": "/ui/patient-chart.html?patientId={patientId}&practiceId={practiceId}&source=kanban&review=clinical-follow-up&clinicalTaskId={entityId}"
+      }
+    ]
+  }
 }
 ```
 
@@ -757,20 +1157,20 @@ _renders like:_ `visit date | chief complaint | provider (orders/tasks fall back
       "title": "Follow-up",
       "rows": [
         {
-          "label": "Patient",
-          "field": "patientName"
+          "field": "patientName",
+          "label": "Patient"
         },
         {
-          "label": "Provider",
-          "field": "providerName"
+          "field": "providerName",
+          "label": "Provider"
         },
         {
-          "label": "Reason",
-          "field": "visitReason"
+          "field": "visitReason",
+          "label": "Reason"
         },
         {
-          "label": "Due",
-          "field": "dueAt"
+          "field": "dueAt",
+          "label": "Due"
         }
       ]
     },
@@ -808,14 +1208,51 @@ _renders like:_ `visit date | chief complaint | provider`
 ```jsonc
 // kanban_card["documentation_incomplete"]
 {
-  "legacy": "visit date | chief complaint | provider",
   "subtitleFields": [
     "visitDate",
     "chiefComplaint",
     "providerName"
   ],
+  "rows": [
+    {
+      "field": "title",
+      "showAssignment": true,
+      "type": "title"
+    },
+    {
+      "field": "patientDob",
+      "format": "date",
+      "label": "DOB",
+      "type": "field"
+    },
+    {
+      "type": "subtitle",
+      "fields": [
+        "visitDate",
+        "chiefComplaint",
+        "providerName"
+      ],
+      "separator": " | "
+    },
+    {
+      "type": "chips"
+    }
+  ],
   "separator": " | ",
-  "extraFields": []
+  "actions": {
+    "secondary": [],
+    "next": {
+      "label": "Open Encounter",
+      "href": "/ui/practice-ehr-encounter.html?encounterId={encounterId}&patientId={patientId}&practiceId={practiceId}&source=kanban"
+    },
+    "showJourney": true,
+    "showDelete": false,
+    "backward": {
+      "label": "Back → (Encounter)",
+      "href": "/ui/practice-ehr-encounter.html?id={encounterId}&patientId={patientId}&source=kanban"
+    },
+    "showEvents": true
+  }
 }
 ```
 
@@ -833,16 +1270,16 @@ _renders like:_ `visit date | chief complaint | provider`
       "title": "Documentation",
       "rows": [
         {
-          "label": "Patient",
-          "field": "patientName"
+          "field": "patientName",
+          "label": "Patient"
         },
         {
-          "label": "Provider",
-          "field": "providerName"
+          "field": "providerName",
+          "label": "Provider"
         },
         {
-          "label": "Visit date",
-          "field": "visitDate"
+          "field": "visitDate",
+          "label": "Visit date"
         }
       ]
     },
@@ -880,14 +1317,51 @@ _renders like:_ `visit date | chief complaint | provider`
 ```jsonc
 // kanban_card["ready_to_sign"]
 {
-  "legacy": "visit date | chief complaint | provider",
   "subtitleFields": [
     "visitDate",
     "chiefComplaint",
     "providerName"
   ],
+  "rows": [
+    {
+      "field": "title",
+      "showAssignment": true,
+      "type": "title"
+    },
+    {
+      "field": "patientDob",
+      "format": "date",
+      "label": "DOB",
+      "type": "field"
+    },
+    {
+      "type": "subtitle",
+      "fields": [
+        "visitDate",
+        "chiefComplaint",
+        "providerName"
+      ],
+      "separator": " | "
+    },
+    {
+      "type": "chips"
+    }
+  ],
   "separator": " | ",
-  "extraFields": []
+  "actions": {
+    "secondary": [],
+    "next": {
+      "label": "Open Encounter",
+      "href": "/ui/practice-ehr-encounter.html?encounterId={encounterId}&patientId={patientId}&practiceId={practiceId}&source=kanban"
+    },
+    "showJourney": true,
+    "showDelete": false,
+    "backward": {
+      "label": "Back → (Encounter)",
+      "href": "/ui/practice-ehr-encounter.html?id={encounterId}&patientId={patientId}&source=kanban"
+    },
+    "showEvents": true
+  }
 }
 ```
 
@@ -905,16 +1379,16 @@ _renders like:_ `visit date | chief complaint | provider`
       "title": "Sign-off",
       "rows": [
         {
-          "label": "Patient",
-          "field": "patientName"
+          "field": "patientName",
+          "label": "Patient"
         },
         {
-          "label": "Provider",
-          "field": "providerName"
+          "field": "providerName",
+          "label": "Provider"
         },
         {
-          "label": "Visit date",
-          "field": "visitDate"
+          "field": "visitDate",
+          "label": "Visit date"
         }
       ]
     },
@@ -952,14 +1426,41 @@ _renders like:_ `visit date | chief complaint | provider`
 ```jsonc
 // kanban_card["ready_for_coding"]
 {
-  "legacy": "visit date | chief complaint | provider",
-  "subtitleFields": [
-    "visitDate",
-    "chiefComplaint",
-    "providerName"
+  "rows": [
+    {
+      "field": "title",
+      "showAssignment": true,
+      "type": "title"
+    },
+    {
+      "field": "patientDob",
+      "format": "date",
+      "label": "DOB",
+      "type": "field"
+    },
+    {
+      "type": "subtitle",
+      "fields": [
+        "visitDate",
+        "chiefComplaint",
+        "providerName"
+      ],
+      "separator": " | "
+    },
+    {
+      "type": "chips"
+    }
   ],
-  "separator": " | ",
-  "extraFields": []
+  "actions": {
+    "next": {
+      "label": "Open Encounter",
+      "href": "/ui/practice-ehr-encounter.html?encounterId={encounterId}&patientId={patientId}&practiceId={practiceId}&source=kanban"
+    },
+    "backward": {
+      "label": "Back → (Encounter)",
+      "href": "/ui/practice-ehr-encounter.html?id={encounterId}&patientId={patientId}&source=kanban"
+    }
+  }
 }
 ```
 
@@ -977,20 +1478,20 @@ _renders like:_ `visit date | chief complaint | provider`
       "title": "Coding",
       "rows": [
         {
-          "label": "Patient",
-          "field": "patientName"
+          "field": "patientName",
+          "label": "Patient"
         },
         {
-          "label": "Provider",
-          "field": "providerName"
+          "field": "providerName",
+          "label": "Provider"
         },
         {
-          "label": "Claim",
-          "field": "claimLabel"
+          "field": "claimLabel",
+          "label": "Claim"
         },
         {
-          "label": "Visit date",
-          "field": "visitDate"
+          "field": "visitDate",
+          "label": "Visit date"
         }
       ]
     },
@@ -1028,14 +1529,47 @@ _renders like:_ `Claim # | amount | payer`
 ```jsonc
 // kanban_card["ready_to_claim"]
 {
-  "legacy": "Claim # | amount | payer",
   "subtitleFields": [
     "claimLabel",
     "amountFmt",
     "payerName"
   ],
+  "rows": [
+    {
+      "field": "title",
+      "showAssignment": true,
+      "type": "title"
+    },
+    {
+      "field": "patientDob",
+      "format": "date",
+      "label": "DOB",
+      "type": "field"
+    },
+    {
+      "type": "subtitle",
+      "fields": [
+        "visitDate",
+        "chiefComplaint",
+        "providerName"
+      ],
+      "separator": " | "
+    },
+    {
+      "type": "chips"
+    }
+  ],
   "separator": " | ",
-  "extraFields": []
+  "actions": {
+    "secondary": [],
+    "next": {
+      "label": "Create Claim",
+      "href": "/ui/patient-chart.html?patientId={patientId}&practiceId={practiceId}&source=kanban&focus=claim"
+    },
+    "showJourney": false,
+    "showDelete": false,
+    "showEvents": true
+  }
 }
 ```
 
@@ -1053,20 +1587,20 @@ _renders like:_ `Claim # | amount | payer`
       "title": "Claim",
       "rows": [
         {
-          "label": "Claim",
-          "field": "claimLabel"
+          "field": "claimLabel",
+          "label": "Claim"
         },
         {
-          "label": "Amount",
-          "field": "amountFmt"
+          "field": "amountFmt",
+          "label": "Amount"
         },
         {
-          "label": "Payer",
-          "field": "payerName"
+          "field": "payerName",
+          "label": "Payer"
         },
         {
-          "label": "Patient",
-          "field": "patientName"
+          "field": "patientName",
+          "label": "Patient"
         }
       ]
     },
@@ -1104,14 +1638,47 @@ _renders like:_ `Claim # | amount | payer`
 ```jsonc
 // kanban_card["claim_needs_scrub"]
 {
-  "legacy": "Claim # | amount | payer",
   "subtitleFields": [
     "claimLabel",
     "amountFmt",
     "payerName"
   ],
+  "rows": [
+    {
+      "field": "title",
+      "showAssignment": true,
+      "type": "title"
+    },
+    {
+      "field": "patientDob",
+      "format": "date",
+      "label": "DOB",
+      "type": "field"
+    },
+    {
+      "type": "subtitle",
+      "fields": [
+        "claimLabel",
+        "amountFmt",
+        "payerName"
+      ],
+      "separator": " | "
+    },
+    {
+      "type": "chips"
+    }
+  ],
   "separator": " | ",
-  "extraFields": []
+  "actions": {
+    "secondary": [],
+    "next": {
+      "label": "Scrub Claim",
+      "href": "/ui/claims.html?id={entityId}&patientId={patientId}&practiceId={practiceId}&source=kanban&focus={lane}"
+    },
+    "showJourney": false,
+    "showDelete": false,
+    "showEvents": true
+  }
 }
 ```
 
@@ -1129,20 +1696,20 @@ _renders like:_ `Claim # | amount | payer`
       "title": "Claim",
       "rows": [
         {
-          "label": "Claim",
-          "field": "claimLabel"
+          "field": "claimLabel",
+          "label": "Claim"
         },
         {
-          "label": "Amount",
-          "field": "amountFmt"
+          "field": "amountFmt",
+          "label": "Amount"
         },
         {
-          "label": "Payer",
-          "field": "payerName"
+          "field": "payerName",
+          "label": "Payer"
         },
         {
-          "label": "Patient",
-          "field": "patientName"
+          "field": "patientName",
+          "label": "Patient"
         }
       ]
     },
@@ -1180,14 +1747,47 @@ _renders like:_ `Claim # | amount | payer`
 ```jsonc
 // kanban_card["ready_to_submit"]
 {
-  "legacy": "Claim # | amount | payer",
   "subtitleFields": [
     "claimLabel",
     "amountFmt",
     "payerName"
   ],
+  "rows": [
+    {
+      "field": "title",
+      "showAssignment": true,
+      "type": "title"
+    },
+    {
+      "field": "patientDob",
+      "format": "date",
+      "label": "DOB",
+      "type": "field"
+    },
+    {
+      "type": "subtitle",
+      "fields": [
+        "claimLabel",
+        "amountFmt",
+        "payerName"
+      ],
+      "separator": " | "
+    },
+    {
+      "type": "chips"
+    }
+  ],
   "separator": " | ",
-  "extraFields": []
+  "actions": {
+    "secondary": [],
+    "next": {
+      "label": "Submit Claim",
+      "href": "/ui/claims.html?id={entityId}&patientId={patientId}&practiceId={practiceId}&source=kanban&focus={lane}"
+    },
+    "showJourney": false,
+    "showDelete": false,
+    "showEvents": true
+  }
 }
 ```
 
@@ -1205,20 +1805,20 @@ _renders like:_ `Claim # | amount | payer`
       "title": "Claim",
       "rows": [
         {
-          "label": "Claim",
-          "field": "claimLabel"
+          "field": "claimLabel",
+          "label": "Claim"
         },
         {
-          "label": "Amount",
-          "field": "amountFmt"
+          "field": "amountFmt",
+          "label": "Amount"
         },
         {
-          "label": "Payer",
-          "field": "payerName"
+          "field": "payerName",
+          "label": "Payer"
         },
         {
-          "label": "Patient",
-          "field": "patientName"
+          "field": "patientName",
+          "label": "Patient"
         }
       ]
     },
@@ -1256,14 +1856,47 @@ _renders like:_ `Claim # | amount | payer`
 ```jsonc
 // kanban_card["payer_response"]
 {
-  "legacy": "Claim # | amount | payer",
   "subtitleFields": [
     "claimLabel",
     "amountFmt",
     "payerName"
   ],
+  "rows": [
+    {
+      "field": "title",
+      "showAssignment": true,
+      "type": "title"
+    },
+    {
+      "field": "patientDob",
+      "format": "date",
+      "label": "DOB",
+      "type": "field"
+    },
+    {
+      "type": "subtitle",
+      "fields": [
+        "claimLabel",
+        "amountFmt",
+        "payerName"
+      ],
+      "separator": " | "
+    },
+    {
+      "type": "chips"
+    }
+  ],
   "separator": " | ",
-  "extraFields": []
+  "actions": {
+    "secondary": [],
+    "next": {
+      "label": "View Claim",
+      "href": "/ui/claims.html?id={entityId}&patientId={patientId}&practiceId={practiceId}&source=kanban&focus={lane}"
+    },
+    "showJourney": false,
+    "showDelete": false,
+    "showEvents": true
+  }
 }
 ```
 
@@ -1281,20 +1914,20 @@ _renders like:_ `Claim # | amount | payer`
       "title": "Payer",
       "rows": [
         {
-          "label": "Claim",
-          "field": "claimLabel"
+          "field": "claimLabel",
+          "label": "Claim"
         },
         {
-          "label": "Amount",
-          "field": "amountFmt"
+          "field": "amountFmt",
+          "label": "Amount"
         },
         {
-          "label": "Payer",
-          "field": "payerName"
+          "field": "payerName",
+          "label": "Payer"
         },
         {
-          "label": "Balance",
-          "field": "balance"
+          "field": "balance",
+          "label": "Balance"
         }
       ]
     },
@@ -1332,14 +1965,47 @@ _renders like:_ `Claim # | amount | payer`
 ```jsonc
 // kanban_card["denial_appeal"]
 {
-  "legacy": "Claim # | amount | payer",
   "subtitleFields": [
     "claimLabel",
     "amountFmt",
     "payerName"
   ],
+  "rows": [
+    {
+      "field": "title",
+      "showAssignment": true,
+      "type": "title"
+    },
+    {
+      "field": "patientDob",
+      "format": "date",
+      "label": "DOB",
+      "type": "field"
+    },
+    {
+      "type": "subtitle",
+      "fields": [
+        "claimLabel",
+        "amountFmt",
+        "payerName"
+      ],
+      "separator": " | "
+    },
+    {
+      "type": "chips"
+    }
+  ],
   "separator": " | ",
-  "extraFields": []
+  "actions": {
+    "secondary": [],
+    "next": {
+      "label": "View Denial",
+      "href": "/ui/denials.html?claimId={entityId}&patientId={patientId}&practiceId={practiceId}&source=kanban"
+    },
+    "showJourney": false,
+    "showDelete": false,
+    "showEvents": true
+  }
 }
 ```
 
@@ -1357,20 +2023,20 @@ _renders like:_ `Claim # | amount | payer`
       "title": "Denial",
       "rows": [
         {
-          "label": "Claim",
-          "field": "claimLabel"
+          "field": "claimLabel",
+          "label": "Claim"
         },
         {
-          "label": "Amount",
-          "field": "amountFmt"
+          "field": "amountFmt",
+          "label": "Amount"
         },
         {
-          "label": "Payer",
-          "field": "payerName"
+          "field": "payerName",
+          "label": "Payer"
         },
         {
-          "label": "Balance",
-          "field": "balance"
+          "field": "balance",
+          "label": "Balance"
         }
       ]
     },
@@ -1408,14 +2074,47 @@ _renders like:_ `Claim # | amount | payer`
 ```jsonc
 // kanban_card["ar_follow_up"]
 {
-  "legacy": "Claim # | amount | payer",
   "subtitleFields": [
     "claimLabel",
     "amountFmt",
     "payerName"
   ],
+  "rows": [
+    {
+      "field": "title",
+      "showAssignment": true,
+      "type": "title"
+    },
+    {
+      "field": "patientDob",
+      "format": "date",
+      "label": "DOB",
+      "type": "field"
+    },
+    {
+      "type": "subtitle",
+      "fields": [
+        "claimLabel",
+        "amountFmt",
+        "payerName"
+      ],
+      "separator": " | "
+    },
+    {
+      "type": "chips"
+    }
+  ],
   "separator": " | ",
-  "extraFields": []
+  "actions": {
+    "secondary": [],
+    "next": {
+      "label": "A/R Follow-Up",
+      "href": "/ui/ar-followup.html?claimId={entityId}&patientId={patientId}&practiceId={practiceId}&source=kanban"
+    },
+    "showJourney": false,
+    "showDelete": false,
+    "showEvents": true
+  }
 }
 ```
 
@@ -1433,20 +2132,20 @@ _renders like:_ `Claim # | amount | payer`
       "title": "A/R",
       "rows": [
         {
-          "label": "Claim",
-          "field": "claimLabel"
+          "field": "claimLabel",
+          "label": "Claim"
         },
         {
-          "label": "Payer",
-          "field": "payerName"
+          "field": "payerName",
+          "label": "Payer"
         },
         {
-          "label": "Balance",
-          "field": "balance"
+          "field": "balance",
+          "label": "Balance"
         },
         {
-          "label": "Amount",
-          "field": "amountFmt"
+          "field": "amountFmt",
+          "label": "Amount"
         }
       ]
     },
@@ -1484,14 +2183,47 @@ _renders like:_ `Claim # | amount | payer`
 ```jsonc
 // kanban_card["patient_balance"]
 {
-  "legacy": "Claim # | amount | payer",
   "subtitleFields": [
     "claimLabel",
     "amountFmt",
     "payerName"
   ],
+  "rows": [
+    {
+      "field": "title",
+      "showAssignment": true,
+      "type": "title"
+    },
+    {
+      "field": "patientDob",
+      "format": "date",
+      "label": "DOB",
+      "type": "field"
+    },
+    {
+      "type": "subtitle",
+      "fields": [
+        "visitReason",
+        "providerName",
+        "practiceName"
+      ],
+      "separator": " | "
+    },
+    {
+      "type": "chips"
+    }
+  ],
   "separator": " | ",
-  "extraFields": []
+  "actions": {
+    "secondary": [],
+    "next": {
+      "label": "Open Patient Chart",
+      "href": "/ui/patient-chart.html?patientId={patientId}&practiceId={practiceId}&source=kanban&focus=balance"
+    },
+    "showJourney": false,
+    "showDelete": false,
+    "showEvents": true
+  }
 }
 ```
 
@@ -1509,20 +2241,20 @@ _renders like:_ `Claim # | amount | payer`
       "title": "Balance",
       "rows": [
         {
-          "label": "Patient",
-          "field": "patientName"
+          "field": "patientName",
+          "label": "Patient"
         },
         {
-          "label": "Balance",
-          "field": "balance"
+          "field": "balance",
+          "label": "Balance"
         },
         {
-          "label": "Payer",
-          "field": "payerName"
+          "field": "payerName",
+          "label": "Payer"
         },
         {
-          "label": "Phone",
-          "field": "phone"
+          "field": "phone",
+          "label": "Phone"
         }
       ]
     },
@@ -1560,9 +2292,37 @@ _renders like:_ `state | room | note`
 ```jsonc
 // kanban_card["blocked_review"]
 {
-  "legacy": "state | room | note",
-  "subtitle": "{subtitle}",
-  "extraFields": []
+  "rows": [
+    {
+      "field": "title",
+      "showAssignment": true,
+      "type": "title"
+    },
+    {
+      "field": "patientDob",
+      "format": "date",
+      "label": "DOB",
+      "type": "field"
+    },
+    {
+      "type": "subtitle",
+      "fields": [
+        "visitReason",
+        "providerName",
+        "practiceName"
+      ],
+      "separator": " | "
+    },
+    {
+      "type": "chips"
+    }
+  ],
+  "actions": {
+    "next": {
+      "label": "Open Patient Chart",
+      "href": "/ui/patient-chart.html?patientId={patientId}&practiceId={practiceId}&source=kanban"
+    }
+  }
 }
 ```
 
@@ -1580,20 +2340,20 @@ _renders like:_ `state | room | note`
       "title": "Work item",
       "rows": [
         {
-          "label": "Patient",
-          "field": "patientName"
+          "field": "patientName",
+          "label": "Patient"
         },
         {
-          "label": "Owner role",
-          "field": "ownerRole"
+          "field": "ownerRole",
+          "label": "Owner role"
         },
         {
-          "label": "Assigned to",
-          "field": "assignedTo"
+          "field": "assignedTo",
+          "label": "Assigned to"
         },
         {
-          "label": "Due",
-          "field": "dueAt"
+          "field": "dueAt",
+          "label": "Due"
         }
       ]
     },
