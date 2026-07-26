@@ -5,6 +5,11 @@ AgentAesthetics**. Supersedes and absorbs
 [PracticeForceOne Clinical Documentation System](PracticeForceOneClinicalDocumentationSystem)
 (2026-07-25), which remains valid as the persistence/workflow floor this builds on.
 
+> **UNDER THE NORTH STAR (2026-07-26)** — [PracticeForceOne North Star Directive](PracticeForceOneNorthStar)
+> now sits above this page and supersedes feature-first development. This remains the DOCUMENTATION
+> layer of that vision; the North Star adds the canonical clinical model, AI readiness, specialty
+> independence, AgentARCH, and the seven-question Final Architectural Test every feature must pass.
+
 > *"The clinician documents the patient. The system determines the paperwork."*
 
 ---
