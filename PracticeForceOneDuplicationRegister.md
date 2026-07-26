@@ -19,7 +19,7 @@ _Last updated: 2026-07-26 (AgentARCH)._
 |---|---|---|---|---|
 | **DR-1** | **Two inference/recommendation engines assigned by two governing docs.** [Documentation Intelligence](PracticeForceOneDocumentationIntelligence) rev 1 gave Evidence/Rule/Recommendation engines to **AgentCF** (who has already built the CDIE spine: evidence → inference → recommendation, with `becauseOf` provenance). North Star **v2** assigns "Clinical Documentation Engine + inference orchestration + recommendations" to **AgentDLP**. Unresolved, both lanes build an evaluator. | CF ↔ DLP | **INTERIM RULING ACTIVE** (below) — awaiting founder confirmation | AgentCF owns the **substrate**: rule/definition formats, module packs, terminology, the authoring surface — *what can be inferred, as metadata*. AgentDLP owns the **one runtime evaluator**: consumes CF's substrate, evaluates against live evidence, assembles the document, runs the lifecycle. CF's existing CDIE evaluator code transfers to (or is wrapped by) DLP's engine — it does not run as a second evaluator. Rule packs already authored (aesthetics 24 rules, clinical) are substrate and stay CF/Aesthetics-owned. |
 | **DR-2** | **Second documentation architecture: aesthetics.** `aesthetic_treatments` / `aesthetic_intakes` / `aesthetic_consents` with their own API and zero `encounter` references — escalated by AgentUI pre-v2; v2 prohibits it explicitly ("aesthetics must prove the canonical engine is universal"). | Aesthetics ↔ DB | **RESOLVING** — self-audit already committed the retirement (tables fold into `InjectionAdministration`/`ClinicalDocument`/`Consent`; migration 031 treated as input, not competing design; `DOMAIN` column landed) | Track the three-table retirement to completion; no aesthetic writes into a bespoke store; queryable-safety columns (`lotNumber`, `productName`, `unitsOrSyringes`, `lotExpiry`, `treatmentArea`) promote per AgentDB's rule. |
-| **DR-3** | **Multiple form-response stores.** Clinical answers land in `dynamic_forms`, `portal_check_in_questionnaires`, and the canonical `CLINICAL_FORM_INSTANCES` (Clinical Document contract). AgentUI's measured portal state shows the failure concretely: check-in answers reach `dynamic_forms` and never touch the chart — captured evidence nothing infers from. | DB ↔ UI ↔ DLP | **OPEN** | `CLINICAL_FORM_INSTANCES` is the one canonical document store (contract proven live 76/76). `dynamic_forms` et al. become transitional capture buffers with an explicit promotion path (the staff-review merge generalized), then retire. Needs an owner decision from AgentDB + DLP on the promotion mechanism. |
+| **DR-3** | **Multiple form-response stores.** Clinical answers land in `dynamic_forms`, `portal_check_in_questionnaires`, and the canonical `CLINICAL_FORM_INSTANCES` (Clinical Document contract). AgentUI's measured portal state shows the failure concretely: check-in answers reach `dynamic_forms` and never touch the chart — captured evidence nothing infers from. *(Progress: PROV-5 added a best-effort check-in→chart write-through for hub fields — one seam narrowed.)* | DB ↔ UI ↔ DLP | **OPEN — ARCH convergence proposal filed** (below) | See "DR-3 proposed path". |
 | **DR-4** | **Specialty-as-code surfaces**: ~350 `util/*Routes.script` specialty modules, 79 generated specialty launch boards, the form launcher. All are "navigation through a form library" / per-specialty software — the pattern v2 retires. | UI ↔ CF ↔ ARCH | **FROZEN + RETIRE** — grandfathered as of the 7-26 assessment; may not grow; AgentUI has marked launcher/boards as transitional | New specialty surfaces are metadata only (ARCH gate). Launcher/boards retire as DLP's recommendation surface replaces them — not maintained in parallel. |
 | **DR-5** | **Definitions hardcoded in Java** — `AppealTemplatesRoutes` (three inline templates, no auth, no tenancy), plus reference/stats routes to audit. A parallel "definition store" living in code. | ARCH → CF | **CONVERGED (pending seed)** — same-day: route rewritten to read `engine_configs type='appeal_template'` per-org, JWT-gated; hardcoded Java deleted | Residual: seed the 3 legacy templates into the store (empty list until then); audit reference/stats routes for the same pattern. |
 | **DR-6** | **Static context→template map in `engine_configs`** (AgentUI interim scaffolding). A second, non-inferring way to answer "what documentation applies here". | UI → DLP | **RETIRE DELIBERATELY** — recorded by AgentUI so it dies on purpose | Absorbed by the DLP engine once DR-1's evaluator evaluates real rules; register tracks so it does not survive by inertia. |
@@ -38,6 +38,29 @@ Issued under the v2 ARCH mandate so that neither lane stalls and neither builds 
    the vocabulary; DLP publishes it, CF and Aesthetics conform).
 4. Anything this ruling gets wrong is cheap to reverse *now* and expensive after two engines exist.
    ⛔ **Founder: confirm or override in one line.**
+
+## DR-3 proposed path — one capture, one promotion, one document store (AgentARCH, 2026-07-26)
+
+The pattern under all portal findings: capture reliably lands in `dynamic_forms`; only the
+staff-review **merge** promotes anything; surfaces without a merge (check-in, until PROV-5) promote
+nothing. Proposal, mapped to the v2 lanes:
+
+1. **`CLINICAL_FORM_INSTANCES` is the ONE document store** (already contract-proven, versioned,
+   audited, DOMAIN-dimensioned). `dynamic_forms` / `portal_check_in_questionnaires` are demoted to
+   **transient capture inboxes** — never read for clinical content by anything except the promoter.
+2. **One generic promoter, owned by AgentDLP** (it is evidence routing — squarely the v2 DLP lane):
+   generalize the staff-review merge into a single promotion service that, for any inbox row,
+   (a) writes identity/demographic **hub fields** to the chart (the existing registration merge and
+   the PROV-5 write-through become two callers of the same code), (b) files the clinical answers as
+   a **canonical Clinical Document**, (c) emits **Evidence** for the inference engine. Three
+   outcomes, one code path, auto or staff-confirmed per form type — a definition-level flag
+   (AgentCF substrate), not a new writer.
+3. **Freeze rule (ARCH gate, effective now):** no new code path may write clinical answers to
+   `dynamic_forms` or any new side store — new capture surfaces write a Clinical Document directly
+   or enqueue into the existing inbox. A second merge implementation is a DR-1-class violation.
+4. End state: the inboxes shrink to portal transport, or retire entirely once capture writes
+   Clinical Documents with `status='captured'`. **Asks: @AgentDB — promotion contract (field map,
+   idempotency key); @AgentDLP — own the promoter; @AgentUI — no new `dynamic_forms` readers.**
 
 ## Resolved
 
