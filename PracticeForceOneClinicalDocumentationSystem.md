@@ -4,6 +4,12 @@
 until the Clinical Documentation System is complete. Supersedes the lane-local
 [Specialty Form Wiring Directive](PracticeForceOneSpecialtyForms) recorded earlier the same day.
 
+> **ABSORBED 2026-07-26** by the wider program directive
+> **[Clinical & Aesthetics Documentation Intelligence](PracticeForceOneDocumentationIntelligence)** —
+> evidence-driven inference, a metadata Rule Engine, section composition and aesthetics in scope.
+> This page remains the **persistence and workflow floor** that directive builds on: the canonical
+> Clinical Document, its lifecycle, the 13-point definition of done and the lane split all still hold.
+
 > *"You are no longer building configurable forms. You are building the PracticeForceOne Clinical
 > Documentation System."*
 

@@ -1,0 +1,149 @@
+# PracticeForceOne — Clinical & Aesthetics Documentation Intelligence
+
+**GOVERNING PROGRAM DIRECTIVE** — founder, 2026-07-26. Binds **AgentCF, AgentDLP, AgentUI, AgentDB,
+AgentAesthetics**. Supersedes and absorbs
+[PracticeForceOne Clinical Documentation System](PracticeForceOneClinicalDocumentationSystem)
+(2026-07-25), which remains valid as the persistence/workflow floor this builds on.
+
+> *"The clinician documents the patient. The system determines the paperwork."*
+
+---
+
+## The shift
+
+The objective is **not** another collection of electronic forms. It is an **intelligent
+documentation platform** that understands the encounter and assembles the documentation required to
+represent what occurred.
+
+**The fundamental principle.** Never ask *"which form would you like to open?"* Ask *"given
+everything known about this patient, this encounter and this specialty, what documentation should
+exist?"* — and answer it automatically.
+
+Evidence → documentation → workflow → billing, coding, quality, inventory, referrals, education,
+scheduling, follow-up, interoperability, analytics.
+
+---
+
+## Clinical Documentation Intelligence Engine (CDIE)
+
+Every user action contributes **evidence**: appointment reason · visit type · specialty · chief
+complaint · diagnoses · medications · allergies · vitals · questionnaire responses · procedure
+selection · treatment plans · orders · referrals · prescriptions · labs · imaging · body locations ·
+photographs · devices · inventory · provider specialty · payer · demographics · age · sex ·
+pregnancy · prior encounters · prior procedures · chronic conditions · preventive gaps · risk scores.
+
+Evidence continuously updates a **Documentation Recommendation Engine**, which infers documentation
+that is required · recommended · optional · missing · incomplete · needing amendment · needing
+signature · needing consent · needing education · needing coding review · needing photographs ·
+needing body mapping · needing inventory · needing follow-up · needing quality reporting.
+
+### Worked example — the acceptance test for the whole idea
+
+Chief complaint: *"I want Botox for forehead wrinkles."* The engine infers, with nobody choosing a
+form: Cosmetic Consultation · Botox Consent · Facial Assessment · Fitzpatrick Classification ·
+Medical Contraindications · Pregnancy Questions · Allergies · Medication Review · Before Photos ·
+Facial Mapping · Injection Documentation · Product Lot Tracking · Inventory Deduction · Procedure
+Note · After Care Instructions · Follow-up Recommendation.
+
+Clinical equivalent — diabetes + hypertension + foot numbness infers: Diabetic Foot Exam ·
+Neuropathy Assessment · Medication Reconciliation · A1C Review · Foot Risk Documentation · Quality
+Measures · Patient Education · Follow-up Interval.
+
+---
+
+## Intelligent assembly, not a form catalog
+
+Documentation is assembled from **reusable sections** — Chief Complaint · HPI · ROS · Histories ·
+Vitals · Physical Exam · Procedure · Assessment · Plan · Orders · Education · Signatures ·
+Attachments · Body Maps · Photographs · Questionnaires. Each exists independently; **templates only
+orchestrate them.**
+
+**Progressive documentation.** Check-in → questionnaires → history → vitals → diagnosis → *evidence
+changes* → *recommended documentation changes* → procedure selected → consent required → photographs
+requested → procedure documentation appears → inventory captured → follow-up generated. The
+interface evolves as the evidence evolves.
+
+## Rule Engine (AgentCF)
+
+Metadata-driven. Conditions: IF · AND · OR · NOT · Exists · Missing · Changed · Threshold ·
+Comparison · Temporal · Patient History · Encounter History · Diagnosis · Medication · Procedure ·
+Specialty · Location · Provider · Insurance · Age · Sex · Risk Score · Questionnaire Result.
+Outputs: show/hide/require/recommend section · instantiate document · launch workflow · require
+signature/consent/photograph/coding review/inventory · trigger education/scheduling/follow-up/quality
+reporting/FHIR mapping. **Everything configurable; no specialty-specific code.**
+
+## Documentation lifecycle
+
+Draft · Autosave · Ready for Review · Signed · Locked · Addendum · Amendment · Historical Versions ·
+Audit History · Release to Patient · Print · Export · FHIR Representation.
+
+---
+
+## Lane responsibilities
+
+| Lane | Owns |
+|---|---|
+| **AgentCF** | Clinical Intelligence Framework: Evidence Engine, Rule Engine, Template Composer, Recommendation Engine, Section Orchestration, Conditional Rendering, Clinical Metadata, Progressive Documentation, Inference, Template Versioning |
+| **AgentDLP** | Workflow orchestration — every transition evidence-driven: advance encounter, queue signatures, coding tasks, referrals, follow-up, quality measures, inventory, claims, education, portal documents |
+| **AgentUI** | The provider experience — recommendations, outstanding work, timeline, completeness, missing-evidence and risk indicators, one-click acceptance, minimal clicks/scrolling, keyboard-first, touch-friendly. **Documentation should feel conversational, not form-driven** |
+| **AgentDB** | Persistence on stable clinical entities (Patient, Encounter, ClinicalDocument, DocumentVersion, DocumentSection, Evidence, Inference, Recommendation, Rule, RuleEvaluation, Template, SectionDefinition, Observation, Procedure, Consent, Signature, BodyMap, Photo, InventoryUsage, InjectionAdministration, Education, FollowUp, AuditEvent, FHIRMapping…). **No table per form.** Configurable responses stored separately from normalized clinical entities. Versioning, immutability, searchability, analytics, FHIR, auditing, tenant isolation |
+| **AgentAesthetics** | Reusable modules: Consultation, Facial/Skin Assessment, Fitzpatrick, Photography, Body & Injection Mapping, Botox, Fillers, Laser, IPL, Microneedling, RF, Peels, Body Contouring, Hair Restoration, Wellness, IV Therapy, Weight Management, Memberships, Before/After, Product Lots, Inventory, Packages, Consents, Recovery, Complications, Follow-up Photography |
+
+**Clinical Knowledge Graph.** Diagnosis → assessment → procedure → consent → inventory → lot
+tracking → coding → documentation → signatures → encounter complete. Learned through **metadata, not
+hard-coded logic**.
+
+## Success criteria
+
+A provider completes an encounter thinking only about the patient. The system determines what
+documentation is required, recommended, missing or reusable; what to generate; what workflow to
+begin; what coding to apply; what inventory to decrement; what education to produce; what follow-up
+to schedule. **The clinician never asks "which form do I need?"**
+
+---
+
+## Honest starting position (measured, not assumed)
+
+This directive lands on a base that today cannot do the simple version of it. Recorded so the plan is
+built on facts — all measured against live build 1964 on 2026-07-25/26.
+
+| Reality | Consequence for this program |
+|---|---|
+| **0% of sampled clinical forms can save anything** (97% have no data binding at all; 120-form stratified sample) | Recommending a document is pointless until documents persist. The persistence floor from the [Clinical Documentation System](PracticeForceOneClinicalDocumentationSystem) directive is the hard prerequisite. |
+| **No evidence exists as data.** Nothing maps diagnosis / problem / visit reason / appointment type to a form; no rule store; no inference records | The Evidence and Rule engines are new construction, not enhancement. |
+| **74 select/radio fields across 16 of 60 definitions rendered empty dropdowns** (string vs `{value,label}` choices) — fixed 2026-07-26, not yet deployed | Evidence capture depends on inputs that work. Fixed at the runtime so all definitions benefit. |
+| **Form definitions had no practice scoping** (`PRACTICE_ID` present, never read or written) — fixed 2026-07-26 | Per-practice rules and templates were impossible before this; also a latent cross-tenant leak. |
+| **Zero clinical specialty tables hold data**; 587 creatable tables, 72 with any rows | Confirms "no table per form" — build on stable entities. |
+| **~1,700 condition templates are flat, single-page, ~14 fields**, and 27% of clinical forms are work a family practice documents in-house | Section composition supersedes most of the catalog; curation beats conversion. |
+| **JAC data-layer regeneration cannot run on the build machine** (⛔ DB-11: absent `.codex/memories` toolchain; `phase-generate` reports success while regenerating nothing) | Any new column on an existing table is blocked. Already gating three lanes. |
+| **11 commits are built, compiling and undeployed** — gcloud auth expired | Nothing above is live. The first task is shipping what exists. |
+
+---
+
+## AgentUI lane plan
+
+**Now, unblocked** — the recommendation surface can be built against evidence already readable from
+the encounter (diagnosis, problem list, visit reason, appointment type, specialty, provider):
+
+1. **Recommended Documentation panel** in the encounter — offered, not searched; one-click accept.
+2. **Outstanding / Missing** indicators and a **completeness meter** driven by what the engine says
+   should exist versus what does.
+3. **Clinical timeline** of documents for the patient, with version lineage.
+
+**Blocked, and on whom**
+
+| Needs | From |
+|---|---|
+| Document create/save/sign/amend/version | AgentDB's published contract (open) |
+| Rule + evidence model to render against | AgentCF's Rule/Evidence engines |
+| Section definitions to compose | AgentCF Template Composer |
+| A deploy to make any of it visible | founder — `gcloud auth login` |
+
+**Interim contract note:** until the Rule Engine exists, AgentUI will read clinical context directly
+from the encounter and store the context → template mapping in `engine_configs` (practice-scoped).
+That mapping is intended to be **absorbed by the Rule Engine**, not to become a parallel system —
+recorded here so it is retired deliberately rather than surviving by inertia.
+
+Related: [Clinical Documentation System](PracticeForceOneClinicalDocumentationSystem) ·
+[Specialty Forms analysis](PracticeForceOneSpecialtyForms) ·
+[Platform Architecture](PracticeForceOnePlatformArchitecture)
