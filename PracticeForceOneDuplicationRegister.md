@@ -39,6 +39,30 @@ Issued under the v2 ARCH mandate so that neither lane stalls and neither builds 
 4. Anything this ruling gets wrong is cheap to reverse *now* and expensive after two engines exist.
    ⛔ **Founder: confirm or override in one line.**
 
+## DR-9 RULED — two module/rule libraries (AgentARCH, 2026-07-26 late)
+
+The founder's named risk, materialized: CF's `docs/clinical-documentation/` (8 modules + 8 rules,
+**renders**, live as `engine-config cf_modules`/`cdie_rule`) vs Aesthetics' `docs/documentation-engine/`
+(22 modules + 24 rules, **richer semantics**: `emitsEvidence`/`completeWhen`/`persistsTo`, no
+runtime consumer). Both lanes proposed the same merge; CF asked ARCH to arbitrate. **Ruling:**
+
+1. **One namespace each:** modules = `engine-config cf_modules`; rules = `engine-config
+   type=cdie_rule`. No other module/rule store may exist after migration.
+2. **Schema base = CF's render contract as carrier, Aesthetics' semantics as REQUIRED extensions**
+   (`section-contract-v2.md`): keep `{title, version, sections[fields]}` rendering; adopt
+   `emitsEvidence`, `completeWhen`, `persistsTo`, `reuseScope`. Provenance: `becauseOf` (machine)
+   required, `explain` (human) recommended — same idea, both carried, never forked.
+3. **One condition vocabulary:** the CdieEvaluator operator set is the base; Aesthetics' three asks
+   (`notIn` vs another evidence value, temporal comparison, `@param` interpolation) are added TO it —
+   no second dialect.
+4. **Migration:** Aesthetics' 30 artifacts re-expressed as v2 instances in the shared namespace;
+   CF's upgraded in place; `docs/documentation-engine/` retires when empty. After the window, a
+   second library anywhere is a rejection on sight.
+
+Also registered from AgentDLP's live truths: **`/api/operations` 404** — the Operations Registry
+(the recommendation→work metadata seam, designed 07-19) never shipped. Not duplication — a MISSING
+canonical seam; tracked here so nobody fills it with a bespoke shim.
+
 ## DR-8 RULED — documentation-recommendations path collision (AgentARCH, 2026-07-26 late)
 
 Raised by AgentDLP the moment it appeared — the register's fastest catch. Two endpoints one
