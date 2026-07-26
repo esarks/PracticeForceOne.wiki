@@ -142,6 +142,10 @@ These PracticeForceOne pages were created/changed after the MR2-era index was ge
 
 | Wiki Page | Description | Last Updated |
 | --- | --- | --- |
+| [PracticeForceOneClinicalDocumentContract](PracticeForceOneClinicalDocumentContract) | **THE ONE persistence contract for clinical documentation** — canonical document model, lifecycle/immutability rule, the encounter note, composable modules, DOMAIN separation, payload query, and the single binding block CF stamps across the catalog. LIVE + PROVEN (76/76 + 36/36, build 1974) | 2026-07-26 |
+| [PracticeForceOneClinicalEvidenceContract](PracticeForceOneClinicalEvidenceContract) | Clinical Documentation Intelligence Engine persistence: evidence → rule evaluation → inference → recommendation, with explainability as columns (every recommendation cites its evidence). Schema live; API pending | 2026-07-26 |
+| [PracticeForceOneSpecialtyForms](PracticeForceOneSpecialtyForms) | What the ~2,000 specialty forms are, why they exist, and the measured data-domain analysis behind the documentation programme (carries a 2026-07-26 status update) | 2026-07-26 |
+| [PracticeForceOneSpecialtyTableClassification](PracticeForceOneSpecialtyTableClassification) | All 587 route-creatable tables classified A/B/C/D against production (229 never created, 286 empty, 72 hold data) + migration recommendation | 2026-07-26 |
 | [PracticeForceOnePlatformArchitecture](PracticeForceOnePlatformArchitecture) | **NORTH STAR** — configurable healthcare app platform architecture (FOUNDER DIRECTIVE 2026-07-19); 3 layers: Runtime Engines + Healthcare Domain Services + Definitions; Unified Persistence Contract; read before designing anything | Confirmed 2026-07-24 |
 | [PracticeForceOnePlatformArchitectureGuide](PracticeForceOnePlatformArchitectureGuide) | Component-by-component platform architecture narrative guide (companion to PlatformArchitecture.md) | Confirmed 2026-07-24 |
 | [PracticeForceOneMR8Table](PracticeForceOneMR8Table) | MR8 commercial readiness + Platform Security (PHASE-II: Security Engine, RBAC, governance, auditing, package promotion) | Confirmed 2026-07-24 |

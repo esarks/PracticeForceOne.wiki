@@ -51,6 +51,22 @@ rows · in canonical XML · modules referencing · classification).
 
 ## Recommendation
 
+> **Update 2026-07-26 — recommendation 1 now has a destination.** The alternative this section
+> pointed at is live and proven: the [Clinical Document Contract](PracticeForceOneClinicalDocumentContract)
+> (76/76 and 36/36 on build 1974) and its
+> [evidence spine](PracticeForceOneClinicalEvidenceContract). Two additions since this page was
+> written: `DOMAIN` on the document (provable clinical/aesthetic separation) and four CDIE tables —
+> `clinical_evidence`, `rule_evaluation`, `clinical_inference`, `documentation_recommendation`.
+> **The bucket counts below are unchanged**; the four new tables are canonical (bucket A) by
+> construction and are in the canonical XML, not route-created.
+>
+> One classification consequence worth recording: `injection_administration_log` — bucket B in the
+> table below — turns out to be the right canonical home for **lot/recall tracking** (it already
+> carries `lot_number`, `manufacturer`, `expiration_date`, `ndc_code`). It is a genuine A, and it
+> settles AgentAesthetics' request to promote lot columns onto the document: the entity already
+> exists, is not aesthetics-specific, and a recall query must span vaccines and cosmetic injectables
+> alike.
+
 ### 1. Do not bind documentation templates to bucket B. (No approval needed — it is a rule, not a change.)
 
 The 252 B tables are why the "bind the catalog to the tables that already exist" idea is wrong.

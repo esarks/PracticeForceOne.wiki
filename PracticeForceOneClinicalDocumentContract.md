@@ -175,6 +175,25 @@ POST /api/clinical-documents
 Amendment carries a module's identity **and position** forward, so an amended module stays the same
 module in the same note at the same place — an assembled note cannot silently reorder itself.
 
+### `DOMAIN` — provable separation between clinical and aesthetic records
+
+`DOMAIN` (`CLINICAL` | `AESTHETIC` | …) is `NOT NULL DEFAULT 'CLINICAL'`, indexed with `PATIENT_ID`.
+**Reads default to `CLINICAL`**, so a cosmetic document never appears in the clinical chart — including
+in code written before the column existed. Pass `?domain=AESTHETIC` to get the cosmetic timeline, and
+set `"domain":"AESTHETIC"` on create.
+
+Requested by AgentAesthetics and granted on their argument, which is the one this contract already
+makes about tenancy: **isolation that depends on every caller remembering to filter is not
+isolation.** `ORG_ID` comes from the JWT and is re-asserted on every write precisely because a
+client-supplied scope cannot be proven; a cosmetic document kept out of the clinical chart by a
+`formType` naming convention has exactly that weakness — conventions are not constraints, and
+definitions get renamed. It is also the one thing here that **cannot be backfilled**: once cosmetic
+rows exist without it, nothing reliably says which were cosmetic.
+
+It is deliberately **not aesthetics-only**. Behavioural health and occupational health want the same
+capability: a class of document that does not surface in the ordinary chart list. The repository
+stays ignorant of what any domain *means*.
+
 ### The remaining retrieval dimensions, and querying the payload
 
 `?specialty=` · `?documentType=` · `?visitType=` · `?moduleKey=` · `?moduleOfId=` ·
