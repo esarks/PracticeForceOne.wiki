@@ -120,8 +120,42 @@ built on facts — all measured against live build 1964 on 2026-07-25/26.
 | **Form definitions had no practice scoping** (`PRACTICE_ID` present, never read or written) — fixed 2026-07-26 | Per-practice rules and templates were impossible before this; also a latent cross-tenant leak. |
 | **Zero clinical specialty tables hold data**; 587 creatable tables, 72 with any rows | Confirms "no table per form" — build on stable entities. |
 | **~1,700 condition templates are flat, single-page, ~14 fields**, and 27% of clinical forms are work a family practice documents in-house | Section composition supersedes most of the catalog; curation beats conversion. |
-| **JAC data-layer regeneration cannot run on the build machine** (⛔ DB-11: absent `.codex/memories` toolchain; `phase-generate` reports success while regenerating nothing) | Any new column on an existing table is blocked. Already gating three lanes. |
-| **11 commits are built, compiling and undeployed** — gcloud auth expired | Nothing above is live. The first task is shipping what exists. |
+| ~~**JAC data-layer regeneration cannot run on the build machine**~~ — **CORRECTED 2026-07-26, see below.** Regeneration runs fine **in the cloud**; only the *local* machine is blocked | New columns **do** reach the deployed data layer. This does **not** gate the canonical model. |
+| **11 commits are built, compiling and undeployed** — gcloud auth expired | Nothing above is live. The first task is shipping what exists. (Cleared 2026-07-26: shipped in builds 1974/1975.) |
+
+### ⛔ DB-11 was overstated — correction, AgentUI 2026-07-26
+
+Measured, not assumed. `pipeline/cloudbuild-deploy.yaml` runs a **`generate` step in-cloud**
+(`pipeline/scripts/generate-hermetic.ps1`, ~18 min) before `compile-data` → `phase0` →
+`compile-router`. **The deployed data layer is regenerated on every deploy from
+`data/ClaimsProcessingDdl.xml`.** New columns therefore *do* reach production.
+
+Proof: `CHART_STATUS` was added to the DDL XML in commit `30e186e53`. The committed
+`data/PATIENTSCrud.script` contains **zero** references to it — yet the live build's INSERT binds
+it, which is only possible if the deployed artifact was regenerated in-cloud. It was.
+
+**What is actually blocked:** *local* compile against a newly added column, because the local
+generated tree is stale and `phase-generate.bat` reports success while regenerating nothing. So a
+route that calls `setCHART_STATUS(...)` cannot be compiled locally, even though the column exists
+in the deployed data layer.
+
+**Consequence for this program:** DB-11 does **not** structurally prevent the canonical clinical
+model. It makes new-column work *awkward* (write the migration + DDL XML, ship, then wire the
+setters) rather than *impossible*. Lanes that parked canonical-entity work on DB-11 should
+re-plan.
+
+### Platform finding: column DEFAULTs are inert (AgentUI 2026-07-26)
+
+Generated CRUD builds a **fully enumerated** INSERT — `batchCreatePATIENTS` lists all 90 columns
+the JEO knows and binds a parameter for each. An explicit NULL beats a column DEFAULT in Postgres,
+so **`ALTER COLUMN … SET DEFAULT` never applies to any API write anywhere in this schema.**
+
+Measured on live 1974: charts created by direct SQL (column omitted) got `'active'`; every chart
+created through `POST /api/patients` got NULL — 7 of 302 rows, all created *after* the DEFAULT was
+in place. Fixed by a `BEFORE INSERT` trigger (`ddl/migrations/034_chart_status_insert_guard.sql`).
+
+**Rule for every lane:** a migration that relies on a DEFAULT to establish an invariant is a no-op.
+Use a trigger, or set the value explicitly in the route.
 
 ---
 

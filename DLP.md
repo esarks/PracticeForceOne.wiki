@@ -1,10 +1,11 @@
 # DLP — "Day in the Life of a Patient" Journey Suite
 
-**Last updated:** 2026-06-15 · **Owner:** AgentDLP1 (MR5 Pillar S)
+**Last updated:** 2026-07-26 · **Owner:** AgentDLP1 (MR5 Pillar S) · **DLP8 owner:** AgentUI
 
 **What it is:** a family of end-to-end, **chained** behavioral journeys that each follow ONE synthetic patient's data through the entire practice + revenue cycle — portal registration → staff review → chart → visit → clinical documentation → coding → claim → clearinghouse → remittance → patient balance → A/R — with **every scenario consuming the artifacts the previous one produced**. The journeys prove the **seams between domains** (the handoffs), not just isolated endpoints, and double as the raw material for an illustrated operations manual.
 
-There are **three journeys** today. Each is self-cleaning, chained, and halts-on-break:
+There are **four journeys** today. DLP1–3 are self-cleaning, chained, and halt-on-break; **DLP8
+(added 2026-07-26) deliberately is not self-cleaning** — see its section below:
 
 | Journey | Patient persona | Adds on top of the base | Scenarios | Identity prefix |
 |---|---|---|---|---|
@@ -12,7 +13,42 @@ There are **three journeys** today. Each is self-cleaning, chained, and halts-on
 | **DLP2** | **Cardia** (cardiac) | a **heart-condition visit** (CAD / chest pain, EKG + troponin, cardiac meds), **eRx processing**, a full **denial → appeal → overturn → re-adjudication** branch, and a complete **follow-up visit** (scheduling → check-in → coding → claims → A/R) | **23** | `dlp-d2…@test.practiceforceone.local` |
 | **DLP3** | **Sandra Coverdale** (cardiac + COB) | everything in DLP2 **plus secondary insurance + COB (coordination-of-benefits) billing** — a secondary policy is captured and the patient-responsibility balance is billed to the secondary payer on the auto-created `-S` claim | **25** | `dlp-d3…@test.practiceforceone.local` |
 
+| **DLP8** | *(unnamed — `dlp8-<epoch>`)* | a **thin end-to-end spine** (19 steps, portal → claims) added 2026-07-26 on founder ask, focused on the **clinical documentation lifecycle** (draft → reload → sign → content-lock → amend → version lineage) and on **measuring the absence of the inference engine** every run | **19** | `dlp8_…@test.practiceforceone.local` |
+
 > **Why distinct patients?** Each journey seeds a *different* persona so the persisted data can be reviewed side-by-side after a run (Daye / Cardia / Sandra each carry their own full data trail: portal user, chart, encounters, eRx, claims, denials/appeals, COB secondaries, A/R).
+
+### DLP8 — added 2026-07-26 (AgentUI)
+
+`bin/dlp8-verify.mjs` · evidence in `bin/dlp8-results/` · run: `node bin/dlp8-verify.mjs [baseUrl]`
+
+Two deliberate departures from the DLP1–3 contract, both founder-directed:
+
+1. **It is NOT self-cleaning.** *"When the DLP is finished, leave the evidence in tact."* There is no
+   teardown — every fixture (portal user, chart, appointment, encounter, document, claim) is left in
+   place and the identities are printed at the end so a run can be inspected afterwards.
+2. **It asserts an ABSENCE.** Step 8 expects the documentation-inference engine to be missing and
+   reports it as a `GAP`, not a failure — so the distance between the
+   [North Star](PracticeForceOneNorthStar) and the platform is *measured* on every run instead of
+   assumed.
+
+**Result on live build 1974 (2026-07-26): 13 passed, 5 failed, 1 gap** — but the headline number
+misleads in both directions, so the honest reading is recorded here:
+
+| Step | Reality |
+|---|---|
+| 4 — answers persisted to chart | **False failure — bug in the test.** The API returns snake_case (`first_name`, `preferred_language`); the assertion used camelCase. `race`/`ethnicity` matched only because they are single words, which is exactly why it scored 2/7 and not 0/7. The merge works. |
+| 6 — patient self-books a slot | **Real defect.** 1000 openings offered, booking returns HTTP 400. AgentUI lane. |
+| 7 · 16 · 17 — encounter, claim, claim-retrieval | **Cascades, never exercised.** Fixture line shows `appt=` and `encounter=` empty — step 6 produced no appointment, so these three never ran. HTTP 0 on 17 is a malformed URL from an empty claim id. |
+| 18 — tenant isolation | **False PASS.** It reports "cross-practice read HTTP 200" *as passing*. Without a second-org token the step cannot fail, and a step that cannot fail is not a test. Should be `GAP`. The underlying question — can one practice read another's clinical document? — is **open**. |
+| 14 — version lineage | Passes, but reports "33 versions" for a document created seconds earlier — almost certainly counting chart-wide versions rather than this document's lineage. **Passing for the wrong reason.** |
+
+So: **one real defect, one test bug, three steps that never ran, one false pass.** The portal→claims
+chain is not proven broken — it is *unproven*, which is worse, because fixing step 6 may reveal
+three more failures behind it.
+
+**What DLP8 does prove solidly today:** the clinical documentation lifecycle (steps 9–14 — draft →
+reload → sign → HTTP 409 on post-signature edit → amendment as version 2 → lineage retrievable) and
+that the inference engine does not exist (step 8).
 
 ---
 
