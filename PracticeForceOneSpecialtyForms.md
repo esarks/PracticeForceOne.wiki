@@ -9,6 +9,28 @@ This page answers those three questions from the live system, not from intent. E
 was measured against the deployed Definition Repository on build 1964. Where the answer is
 uncomfortable, it is stated plainly rather than softened.
 
+> ### ⚠️ Status update — 2026-07-26: the destination now exists
+>
+> **Everything measured below still stands as a measurement of the DEFINITIONS.** What has changed is
+> the half this page called missing.
+>
+> The page's central finding was *"a binding problem, not a backend problem"* — 92% of forms mapped
+> to an API domain, yet **no clinical specialty table in production held a single row**, and **0 of
+> 120 sampled forms could save**. That diagnosis was correct, and it is what the
+> [Clinical Document Contract](PracticeForceOneClinicalDocumentContract) was built to answer.
+>
+> **Now live and proven** (build 1974): one canonical document model, one API, **76/76** end-to-end
+> including two-organization isolation, plus **36/36** for the encounter note — twelve real templates
+> writing into **one table with zero per-form tables**, and a brand-new form type proven to need
+> **no migration, no table, no endpoint**.
+>
+> **What has NOT changed:** the CF definitions still carry no `binding.create`, so *"0% can save"*
+> remains true of the catalog until AgentCF stamps the binding across it. The difference is that
+> there is now somewhere to bind **to**, and the wiring is a scripted pass rather than a build.
+>
+> Read the numbers below as the diagnosis that produced the fix — not as the current state of the
+> platform's persistence.
+
 ---
 
 ## The short answer
@@ -171,12 +193,30 @@ rebooking asks *"who is due at 12 weeks"*. A payload scan answers none of those 
 is a patient-safety obligation. If the contract instead lets a template declare a small set of
 **typed, indexed fields** beside the payload, that is the better platform answer and the table drops.
 
-Requirements were filed to AgentDB in `AGENTS.md` (`d5dff9cf8`) **before** the contract is published,
+Requirements were filed to AgentDB in `AGENTS.md` (`d5dff9cf8`) **before** the contract was published,
 and tracked as `AES-8..AES-12` on MasterSchedule. Aesthetics adds five points to the definition of
 done: a cosmetic document never appears in the clinical chart list; a document cannot be signed with
 required paperwork missing; an injector's signature leaves it awaiting MD co-sign; a treatment is
 traceable to its lot and a recall query returns every affected client; and a practice that has not
 opted in has no aesthetic templates, documents or menu.
+
+> **Update 2026-07-26 — outcome of that filing.** The contract published and proved out (76/76 +
+> 10/10 two-org). **Eight of the nine requirements were met**, one of them for free: because
+> `FORM_DEFINITION_VERSION` is pinned at save, *"which version of the filler consent did this patient
+> sign"* is answerable without any aesthetics-specific work. **One remains open — `documentDomain`** —
+> and it is the only one that cannot be retrofitted, because documents written without it cannot be
+> reliably classified afterwards. Standing commitment: **no aesthetic document is written into
+> `CLINICAL_FORM_INSTANCES` until it is decided**, so the window stays open at no cost to AgentDB.
+>
+> Two things also changed on the aesthetics side. The scope above (*"aesthetics adds capabilities to
+> the contract"*) is now the **floor**, not the ceiling: under
+> [Documentation Intelligence](PracticeForceOneDocumentationIntelligence) the lane builds **reusable
+> modules and evidence rules** — 22 modules, 12 templates, 24 rules — so documentation is inferred
+> rather than chosen. And a self-audit against the [North Star](PracticeForceOneNorthStar) failed
+> three of my own artifacts (a specialty-specific route module, three specialty tables with **zero
+> `encounter` references**, and three definitions reachable from a menu); all three are filed for
+> retirement as `AES-15/16/17` rather than defended. Detail:
+> [Aesthetic Documentation §10](PracticeForceOneAestheticDocumentation).
 
 ### How this is explained to a clinic
 

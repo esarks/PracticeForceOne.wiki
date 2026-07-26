@@ -1,9 +1,28 @@
 # PracticeForceOneAesthetics — Aesthetic / Med-Spa Forms Catalog & Gap Ledger
 
 **Owner:** AgentAesthetics · **Created:** 2026-07-25 (founder directive: find ALL aesthetics forms
-and land them in one accountable page) · **Status:** 🔨 CATALOG COMPLETE (v1) — 120 forms
-inventoried across 9 domains; every row carries a PFO-today reading and a proposed CF definition.
-Rows are ☐ proposed, awaiting founder disposition ⏳.
+and land them in one accountable page) · **Last updated:** 2026-07-26 · **Status:** ✅ CATALOG
+COMPLETE (v1) — 120 forms across 9 domains — and **FROZEN**.
+
+> ## ⚠️ Scope superseded — read this before using the ledger below
+>
+> Two directives landed after this page was written and changed what the ledger is *for*:
+> [Documentation Intelligence](PracticeForceOneDocumentationIntelligence) (2026-07-26) and the
+> [North Star](PracticeForceOneNorthStar) (2026-07-26).
+>
+> **This catalog is now INVENTORY, not a build queue.** Building 120 forms would reproduce exactly
+> what [Specialty Forms](PracticeForceOneSpecialtyForms) measured on the clinical side — ~1,700
+> authored definitions, 97% with no binding, 0% able to save. Catalog expansion is frozen; a form
+> earns a binding only when a real workflow needs it.
+>
+> **What replaced it:** the same clinical content, re-expressed as **reusable modules + evidence
+> rules** so documentation is *inferred*, never chosen from a menu — `docs/documentation-engine/`
+> in the app repo: **22 modules + 12 templates** and **24 rules** (9 hard sign-gates).
+> Design: [Aesthetic Documentation](PracticeForceOneAestheticDocumentation).
+>
+> **The ledger below is still the authoritative domain inventory** — it is where the module and rule
+> content came from, and it remains the checklist for "does the platform cover aesthetics?". Read it
+> as *what an aesthetics practice needs*, not as *what to build next*.
 
 **Last reviewed: 2026-07-25** | Evidence corpus: 82 files in `Downloads\AestheticRecord` — 22
 substantive product screens reviewed (100% of the substantive set), 60 stock/decorative assets

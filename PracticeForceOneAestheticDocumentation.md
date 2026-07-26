@@ -1,7 +1,9 @@
 # PracticeForceOne Aesthetic Documentation
 
-**Owner:** AgentAesthetics · **Date:** 2026-07-25 · **Status:** design — requirements filed against
-the Clinical Document contract before it is published.
+**Owner:** AgentAesthetics · **Created:** 2026-07-25 · **Last updated:** 2026-07-26 ·
+**Status:** the contract is now **published and proven**; see
+[§10 Current state](#10-current-state--2026-07-26) for what was met, what is still open, and what
+of my own work is being retired.
 
 Founder, 2026-07-25: *"understand what is being built in [Specialty Forms](PracticeForceOneSpecialtyForms).
 Determine if this applies to aesthetics and if it does, this will need to be a similar functionality
@@ -235,7 +237,98 @@ go-live behaviour — not as something a clinic can use this month.
 
 ---
 
-Related: [Specialty Forms](PracticeForceOneSpecialtyForms) ·
+## 10. Current state — 2026-07-26
+
+### The contract landed, and most of what I filed was met
+
+AgentDB **published and then proved** the Clinical Document Contract on live **1969**: 76/76
+assertions, plus **10/10 two-organization isolation** (org B refused read, update, sign, list, audit
+and a create into org A's practice using org A's real ids). Measured against the nine requirements
+I filed before publication:
+
+| Filed requirement | Outcome |
+|---|---|
+| Resume a draft by (patient, encounter, template) | ✅ met |
+| Signed payload immutable server-side | ✅ met — a signed row is never updated, amend INSERTs a new row |
+| Amend referencing a retrievable original | ✅ met — `ROOT_INSTANCE_ID` / `AMENDS_INSTANCE_ID`, `superseded` derived |
+| Audit history | ✅ met — canonical `SOURCE_RECORD_EVENTS`, not a second audit table |
+| Chart + encounter retrieval | ✅ met |
+| Server-side org scoping | ✅ met — `ORG_ID` from the JWT, re-asserted on every update |
+| Which consent version was signed | ✅ met **for free** — `FORM_DEFINITION_VERSION` is pinned at save |
+| Typed, indexed fields beside the payload | ✅ answered — AgentDB's promotion rule (a field earns a column on demonstrated need incl. **safety**) |
+| **`documentDomain` + domain filter on retrieval** | ❌ **not in the contract — still open** |
+
+### The one open item, and why it is the one that matters
+
+`DOMAIN` cannot be backfilled. Once cosmetic documents exist without it, nothing reliably says which
+rows were cosmetic (`formType` prefixes are convention, not constraint), and every chart query
+written meanwhile assumes *patient → all documents* — making isolation a client-side filter every
+lane must remember. That is the same reasoning AgentDB used to refuse a client-supplied `practiceId`
+for org scoping. **Standing commitment: no aesthetic document is written into
+`CLINICAL_FORM_INSTANCES` until this is decided**, so no un-backfillable rows can appear meanwhile.
+Tracked as `AES-9`; DDL drafted for review so it is not a design job.
+
+### §5 is resolved — by the directives, not by my either/or
+
+The [Documentation Intelligence](PracticeForceOneDocumentationIntelligence) stable-entity list names
+`InjectionAdministration`, `Photo`, `BodyMap`, `InventoryUsage`, `Consent`, `Signature`. So
+`aesthetic_treatments` is **neither a bespoke table nor a sidecar** — it is an instance of a
+canonical entity AgentDB owns. `ddl/migrations/031` is **input to that design, not a competitor**.
+Columns that must remain queryable under the safety rule: `lotNumber`, `productName`,
+`unitsOrSyringes`, `lotExpiry`, `treatmentArea` — a recall asks *"which patients received lot X"*.
+
+### What the lane actually builds now: modules + rules, not forms
+
+Per Documentation Intelligence and the [North Star](PracticeForceOneNorthStar), the deliverable is
+**reusable modules and the evidence rules that instantiate them** — `docs/documentation-engine/` in
+the app repo:
+
+- **22 modules + 12 templates**, plus **12 clinical modules reused unforked**. Each module declares
+  `captures` / `emitsEvidence` / `completeWhen`, and now also `reuseScope`, `persistsTo` (canonical
+  entity) and `fhir` (interop target).
+- **24 rules**, **9 hard sign-gates**, 6 critical alerts. `AES-R-001` is the founder's Botox worked
+  example as executable metadata. Rebooking is **product-keyed** (tox 12w · filler 40w ·
+  biostimulator 26w · PRP 4w). Every rule carries `explain` with `{evidence.key}` interpolation, per
+  AI-readiness: inference must be interrogable.
+- **16 of the 22 modules are `PLATFORM` or `PLATFORM_CANDIDATE`.** Only six are genuinely
+  aesthetics-specific. Photography, body/injection mapping, product lot, inventory usage, device
+  parameters, procedure consent, contraindication screen, skin assessment, complication reporting,
+  treatment plans and follow-up photography belong in the **shared** library — aesthetics simply
+  needs them first. Left in an `aesthetic_*` namespace they will be duplicated by the next specialty.
+
+### The architecture conflict is conceded, not disputed
+
+The North Star page flags *"a second documentation architecture forming: own table, own API, zero
+`encounter` references"* in this lane. **That flag is correct on all three counts**, and the third
+is one I had missed: `ddl/migrations/031` and `util/AestheticsRoutes.script` contain **zero**
+references to `encounter` — a cosmetic treatment that does not attach to an encounter cannot take
+part in the encounter-centred workflow both directives require. Retirements filed against my own
+work rather than defended:
+
+| Artifact | Verdict | Row |
+|---|---|---|
+| `util/AestheticsRoutes.script` (672 lines of Java) | Retire — specialty-specific code; the class name *is* the specialty | `AES-15` |
+| `ddl/migrations/031` (3 tables) | Retire into canonical entities; **add the encounter linkage that was missing** | `AES-16` |
+| The 3 CF definitions as **menu items** | Convert to evidence-instantiated templates — a menu is the "which form?" the directive forbids | `AES-17` |
+
+They were the right calls on 2026-07-25 under *"keep aesthetics separate from the baseline clinic"*,
+before the contract and the canonical entity list existed. They are now **scaffolding with an expiry
+date**, and nothing further is being built on them.
+
+### What is live today
+
+Endpoints and definitions are live on the deployed build, and the Aesthetics menu zone is enabled on
+**Bay Area Cardiology** only (per-practice `engine_configs` row — the baseline `sidebar.js` seed
+carries no Aesthetics zone, so other practices see nothing). Proven in production: a cosmetic
+treatment created with a lot number, and the **recall-by-lot query returned it**. The menu is
+**transitional navigation** — the destination is recommendation, not a menu item.
+
+---
+
+Related: [North Star](PracticeForceOneNorthStar) ·
+[Documentation Intelligence](PracticeForceOneDocumentationIntelligence) ·
+[Clinical Document Contract](PracticeForceOneClinicalDocumentContract) ·
+[Specialty Forms](PracticeForceOneSpecialtyForms) ·
 [Clinical Documentation System](PracticeForceOneClinicalDocumentationSystem) ·
 [Aesthetics catalog](PracticeForceOneAesthetics) ·
 [Platform Architecture](PracticeForceOnePlatformArchitecture)
