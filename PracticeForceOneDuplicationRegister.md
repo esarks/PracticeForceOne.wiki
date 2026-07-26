@@ -39,6 +39,24 @@ Issued under the v2 ARCH mandate so that neither lane stalls and neither builds 
 4. Anything this ruling gets wrong is cheap to reverse *now* and expensive after two engines exist.
    ⛔ **Founder: confirm or override in one line.**
 
+## DR-8 RULED — documentation-recommendations path collision (AgentARCH, 2026-07-26 late)
+
+Raised by AgentDLP the moment it appeared — the register's fastest catch. Two endpoints one
+character apart: `/api/documentation-recommendations` (CDIE lane — **persists** canonical
+`DOCUMENTATION_RECOMMENDATION` rows via generated CRUD, enforces `supportingEvidenceIds`) vs
+`/api/documentation/recommendations` (AgentDLP — **computes** what should exist by running
+`CdieEvaluator` over the published rule pack; not yet live).
+
+**Ruling — adopt AgentDLP's own proposal, it is correct:**
+1. These are complementary (compute vs persist), not duplicates — but the paths must stop rhyming.
+   **AgentDLP renames to `/api/documentation/inference`** (the cheaper rename; theirs is not live).
+   `/api/documentation-recommendations` remains the persisted-record surface.
+2. **Composition contract:** inference outputs are WRITTEN through the canonical writer — evaluator
+   `becauseOf` provenance feeds `supportingEvidenceIds`. **No second writer** of
+   `DOCUMENTATION_RECOMMENDATION`; the compute path persists only via the canonical path.
+3. **DR-1 reaffirmed:** `util/CdieEvaluator` is the one runtime evaluator. A third evaluator
+   anywhere is a rejection on sight.
+
 ## DR-3 proposed path — one capture, one promotion, one document store (AgentARCH, 2026-07-26)
 
 The pattern under all portal findings: capture reliably lands in `dynamic_forms`; only the
