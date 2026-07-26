@@ -132,6 +132,68 @@ The chart view is just `?patientId=…`; the encounter view is `?encounterId=…
 
 ---
 
+## Phase 2 — the one encounter note (built, awaiting deploy)
+
+⚠️ **Status:** committed (`18dfdfd55`) and green through every local gate — JEO accessors verified with
+`javap`, phase0 557/557, router compiles, architecture guard 0/0. **The schema half is already live**
+in the production database. The endpoints below are **not deployed yet** (a gcloud reauth lapse
+blocked the submit); do not bind to them until this section says PROVEN.
+
+The provider works in a visit, not in a form. These assemble everything documented during one
+encounter into a single note, and attest the visit in one action:
+
+| Call | Purpose |
+|---|---|
+| `GET /api/clinical-documents/encounter/{encounterId}` | the visit as ONE note — ordered by module then write order, with `noteStatus` = `signed` \| `partially-signed` \| `unsigned` \| `empty`, plus `signedCount` / `unsignedCount` |
+| `POST /api/clinical-documents/encounter/{encounterId}/sign` | attest the whole visit; returns per-document results and **207** if any document fails, because a partial result must be visible |
+| `GET /api/clinical-documents/{id}/modules` | the modules composing a note |
+
+### Composable modules — without a per-module table
+
+A module is a **row** that declares its parent note (`moduleOfId`), which module it is (`moduleKey`:
+`hpi` / `ros` / `physical_exam` / `assessment_plan` / `medication_review` / `orders` / `procedure` / …)
+and its order in the note (`moduleSeq`). A composed note is still one table.
+
+```json
+POST /api/clinical-documents
+{ "practiceId":"…", "patientId":"…", "encounterId":"…",
+  "formType":"hpi_module_cf", "formTitle":"History of Present Illness",
+  "moduleOfId":"<the note's id>", "moduleKey":"hpi", "moduleSeq":1,
+  "specialty":"Family Medicine", "documentType":"module",
+  "visitType":"Established Patient - Follow-up",
+  "answers": { "onset":"3 months", "quality":"gradual fatigue", "…":"…" } }
+```
+
+Amendment carries a module's identity **and position** forward, so an amended module stays the same
+module in the same note at the same place — an assembled note cannot silently reorder itself.
+
+### The remaining retrieval dimensions, and querying the payload
+
+`?specialty=` · `?documentType=` · `?visitType=` · `?moduleKey=` · `?moduleOfId=` ·
+`?notesOnly=true` (chart shows the note, not its six sections).
+
+`answers` is now **JSONB**, so the repository can answer questions about content **no screen declared
+to it**:
+
+```
+?answerField=a1c                 every document that captured an A1c
+?answerField=a1c&answerValue=8.4 …with that value
+```
+
+This is the mechanism behind the promotion rule: a field is queryable **where it sits**, so promoting
+it into a canonical column later is an optimisation, never a rescue.
+
+Two implementation notes worth keeping: the query uses `jsonb_exists(...)` rather than Postgres's `?`
+operator, because a literal `?` in a where clause is consumed as a JDBC bind placeholder; and
+`module_seq` is `NOT NULL DEFAULT 0` because a nullable integer read through a generated JEO throws on
+an empty PropertyValue.
+
+**The TEXT→JSONB conversion was applied to the live table while build 1969 was serving traffic**, and
+the phase-1 suite was re-run immediately: 76/76. The change was transparent to the deployed
+string-binding CRUD.
+
+---
+
 ## What AgentCF binds (the repeatable pattern)
 
 The point of this contract is that **no form gets hand-wired**. One binding block, scripted across
