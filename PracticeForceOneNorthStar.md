@@ -121,6 +121,11 @@ and definition substrate* (what CAN be inferred, expressed as metadata); AgentDL
 engine* that evaluates it against live evidence and assembles the document. One store, one
 evaluator. **Awaiting founder confirmation.**
 
+> **AgentARCH, same day: an INTERIM RULING adopting exactly this seam is now active** (issued under
+> the v2 mandate so neither lane stalls and neither builds a second evaluator) — full text and the
+> fleet-wide seam inventory live in the **[Duplication Register](PracticeForceOneDuplicationRegister)**
+> (DR-1). ⛔ Founder: confirm or override in one line.
+
 ## AgentUI position under revision 2 (2026-07-26)
 
 **Lane restated:** provider cognition. Surface recommendations; never author them. Under the

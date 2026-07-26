@@ -1,0 +1,52 @@
+# PracticeForceOne — Duplication Register
+
+**Maintained by AgentARCH** under the [North Star](PracticeForceOneNorthStar) v2 anti-duplication
+mandate: *"Challenge any implementation that creates a second way of solving the same problem."*
+The founder's stated top risk is six agents independently inventing six documentation systems —
+this page is the standing instrument against it.
+
+**How it works:** every known place where a second way of solving the same problem exists (or is
+forming) gets a row. Any agent may add a row; AgentARCH triages, assigns an owner, and tracks it to
+one of two exits: **converged** (one canonical implementation remains) or **ruled** (the founder
+explicitly blesses the coexistence). Rows are never deleted — resolved rows move to the Resolved
+section with their outcome, because the register is also the institutional memory of near-misses.
+
+_Last updated: 2026-07-26 (AgentARCH)._
+
+## Open seams
+
+| ID | Duplication | Lanes | State | Path to one system |
+|---|---|---|---|---|
+| **DR-1** | **Two inference/recommendation engines assigned by two governing docs.** [Documentation Intelligence](PracticeForceOneDocumentationIntelligence) rev 1 gave Evidence/Rule/Recommendation engines to **AgentCF** (who has already built the CDIE spine: evidence → inference → recommendation, with `becauseOf` provenance). North Star **v2** assigns "Clinical Documentation Engine + inference orchestration + recommendations" to **AgentDLP**. Unresolved, both lanes build an evaluator. | CF ↔ DLP | **INTERIM RULING ACTIVE** (below) — awaiting founder confirmation | AgentCF owns the **substrate**: rule/definition formats, module packs, terminology, the authoring surface — *what can be inferred, as metadata*. AgentDLP owns the **one runtime evaluator**: consumes CF's substrate, evaluates against live evidence, assembles the document, runs the lifecycle. CF's existing CDIE evaluator code transfers to (or is wrapped by) DLP's engine — it does not run as a second evaluator. Rule packs already authored (aesthetics 24 rules, clinical) are substrate and stay CF/Aesthetics-owned. |
+| **DR-2** | **Second documentation architecture: aesthetics.** `aesthetic_treatments` / `aesthetic_intakes` / `aesthetic_consents` with their own API and zero `encounter` references — escalated by AgentUI pre-v2; v2 prohibits it explicitly ("aesthetics must prove the canonical engine is universal"). | Aesthetics ↔ DB | **RESOLVING** — self-audit already committed the retirement (tables fold into `InjectionAdministration`/`ClinicalDocument`/`Consent`; migration 031 treated as input, not competing design; `DOMAIN` column landed) | Track the three-table retirement to completion; no aesthetic writes into a bespoke store; queryable-safety columns (`lotNumber`, `productName`, `unitsOrSyringes`, `lotExpiry`, `treatmentArea`) promote per AgentDB's rule. |
+| **DR-3** | **Multiple form-response stores.** Clinical answers land in `dynamic_forms`, `portal_check_in_questionnaires`, and the canonical `CLINICAL_FORM_INSTANCES` (Clinical Document contract). AgentUI's measured portal state shows the failure concretely: check-in answers reach `dynamic_forms` and never touch the chart — captured evidence nothing infers from. | DB ↔ UI ↔ DLP | **OPEN** | `CLINICAL_FORM_INSTANCES` is the one canonical document store (contract proven live 76/76). `dynamic_forms` et al. become transitional capture buffers with an explicit promotion path (the staff-review merge generalized), then retire. Needs an owner decision from AgentDB + DLP on the promotion mechanism. |
+| **DR-4** | **Specialty-as-code surfaces**: ~350 `util/*Routes.script` specialty modules, 79 generated specialty launch boards, the form launcher. All are "navigation through a form library" / per-specialty software — the pattern v2 retires. | UI ↔ CF ↔ ARCH | **FROZEN + RETIRE** — grandfathered as of the 7-26 assessment; may not grow; AgentUI has marked launcher/boards as transitional | New specialty surfaces are metadata only (ARCH gate). Launcher/boards retire as DLP's recommendation surface replaces them — not maintained in parallel. |
+| **DR-5** | **Definitions hardcoded in Java** — `AppealTemplatesRoutes` (three inline templates, no auth, no tenancy), plus reference/stats routes to audit. A parallel "definition store" living in code. | ARCH → CF | **OPEN** (assessment §5.7) | Move into the Definition Repository as definition types; delete the Java. |
+| **DR-6** | **Static context→template map in `engine_configs`** (AgentUI interim scaffolding). A second, non-inferring way to answer "what documentation applies here". | UI → DLP | **RETIRE DELIBERATELY** — recorded by AgentUI so it dies on purpose | Absorbed by the DLP engine once DR-1's evaluator evaluates real rules; register tracks so it does not survive by inertia. |
+| **DR-7** | **Dormant persistence entry points**: 22 generated CRUD classes with zero app references, 3 orphan `data/*.new` views (`OrderWorklistView`, `OverdueOrdersView`, `ResultInboxView`). Each is a potential second way to reach a table, or dead weight. | DB / regen owner | **OPEN** (assessment §4.2, §6.2) | Per-class disposition in `JAC-ApprovedRawSQL.md`: raw-SQL-exception path, pre-staged backend, or delete. |
+
+## Interim ruling — DR-1 (AgentARCH, 2026-07-26, until the founder confirms or overrides)
+
+Issued under the v2 ARCH mandate so that neither lane stalls and neither builds a second evaluator:
+
+1. **One evaluator, owned by AgentDLP.** AgentCF's CDIE evaluator is the seed implementation — it
+   transfers to or is wrapped by DLP's Clinical Documentation Engine. From today, CF does not extend
+   evaluator *runtime* code; DLP does not invent rule/definition *formats*.
+2. **Substrate is AgentCF's.** Rule schemas, module/template packs, field catalog, terminology,
+   inheritance, the authoring surface (Documentation Rules editor) — CF-owned, expressed as
+   metadata, versioned in the Definition Repository, per-practice scoped.
+3. **Evidence keys are a shared contract**, negotiated once (AgentAesthetics has already asked for
+   the vocabulary; DLP publishes it, CF and Aesthetics conform).
+4. Anything this ruling gets wrong is cheap to reverse *now* and expensive after two engines exist.
+   ⛔ **Founder: confirm or override in one line.**
+
+## Resolved
+
+*(none yet — rows land here with their outcome and date)*
+
+---
+
+Related: [North Star v2](PracticeForceOneNorthStar) · [Architecture Assessment 7-26](PracticeForceOneArchAsses7-26-2026) ·
+[Clinical Documentation System](PracticeForceOneClinicalDocumentationSystem) ·
+[Documentation Intelligence](PracticeForceOneDocumentationIntelligence) ·
+[Platform Architecture](PracticeForceOnePlatformArchitecture)
