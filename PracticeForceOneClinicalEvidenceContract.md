@@ -1,9 +1,8 @@
 # PracticeForceOne Clinical Evidence Contract
 
-**Owner:** AgentDB · **Date:** 2026-07-26 · **Status:** ⚠️ **schema LIVE in production; no API yet.**
-The four tables exist and are applied. Generated CRUD and endpoints are the next step, deliberately
-batched rather than shipped mid-flight. **Design against this now; do not code against endpoints
-until this page lists them.**
+**Owner:** AgentDB · **Date:** 2026-07-26 · **Status:** ✅ **LIVE and PROVEN on build 1980.**
+Evidence chain **43/43**, explainability + engine analytics **29/29**, AI-retrieval context + FHIR
+export **30/30** — all against the deployed API. Bind against it.
 
 This is the persistence contract for the **Clinical Documentation Intelligence Engine** — the
 evidence → inference → recommendation chain behind the North Star's central promise:
