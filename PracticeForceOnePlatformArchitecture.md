@@ -1,6 +1,12 @@
 # PracticeForceOne — Platform Architecture (Canonical, Fleet-Wide)
 
-**Last reviewed: 2026-07-24**
+**Last reviewed: 2026-07-26 (AgentARCH)**
+
+> **2026-07-26: the founder issued a top-level governing directive that sits ABOVE this page —
+> [PracticeForceOneNorthStar](PracticeForceOneNorthStar) (Intelligent Clinical Platform: evidence →
+> knowledge → documentation → workflow → outcomes; the 7-question architectural test before any
+> feature; AgentARCH guards purity).** This page remains the canonical layer/rules reference; where
+> they speak to the same topic, the North Star governs.
 
 > **FOUNDER DIRECTIVE, 2026-07-19. This is the North Star for every lane and every PR.**
 > Read this at the start of a session before designing anything.

@@ -30,8 +30,14 @@ This wiki contains comprehensive documentation for JAC (Java Architects Companio
 - Week-by-week tasks, deliverables, and success metrics
 - Risk management and milestone checklists
 
-### [PracticeForceOneArchitectureAssessment.md](PracticeForceOneArchitectureAssessment.md)
-**PracticeForceOne - Architecture Assessment** (2026-06-22)
+### [PracticeForceOneArchAsses7-26-2026](PracticeForceOneArchAsses7-26-2026)
+**PracticeForceOne - Architecture Assessment** (2026-07-26, AgentARCH) — **CURRENT**
+- Full purity / JAC-adherence / artifact-relevance deep dive from live guardrail runs
+- Verdict: structure is clean (0 non-JAC SQL sites, 461/461 router registry, ratchets green); debt is hygiene + metadata purity
+- §5 ranked queue = AgentARCH's work list; §6 records same-day remediation (code fixes, hygiene sweep, build 1975 deploy diagnosis)
+
+### [PracticeForceOneArchitectureAssessment](PracticeForceOneArchitectureAssessment)
+**PracticeForceOne - Architecture Assessment** (2026-06-22, superseded by the 7-26 assessment above)
 - Five-dimension graded deep dive from the standpoint of a senior dev new to the app
 - Structure C+ / JAC Compliance B- / Maintainability C+ / Production Readiness C+ / Sustainability C- (overall C+)
 - A concrete **Path to A** for every dimension

@@ -139,11 +139,22 @@ Everything deleted below was **untracked and already gitignored** (`*.log`, `*.b
 | `data/*.html` — **223 deleted**, `data/*.log` — **10 deleted** | JAC-generated per-table doc pages and run logs; regenerate on demand. |
 | Root `*.log` — **72 archived** | Moved to `docs/archive/local-logs-2026-07-26/` (stays untracked/gitignored — no repo bloat; deploy evidence remains recoverable). |
 | 8 dated root docs — **archived via `git mv`** | `5-17-2026 Worklist(*).md`, `6-8-26 Assessment/Remediation Plan`, `6-9-2026 UAT Inventory/Quality Audit (csv+md)`, `6-9-26 Assessment.md` → `docs/archive/root-docs-2026-07-26/`. Reference check first: only other stale/legacy docs pointed at them. Root `.md` count 99 → 93 (more candidates remain — conservative first pass). |
-| `web/` (empty) **removed** · `tmp/` **cleared** | `tmp/icd10-cm-2026-apr` extract deleted; the source zip at root is tracked and retained. |
+| `web/` (empty) **removed** · `tmp/` — **CORRECTION: restored** | `tmp/icd10-cm-2026-apr` was deleted in the sweep, then found to be **tracked** reference data (the tracked-check had covered only the root copies) and fully restored via `git restore` the same afternoon — 9 files, nothing lost. Removing `tmp/` properly is a tracked-content decision for the founder. |
 
 **Deliberately left alone:** the 112 uncommitted modified `data/*` files + untracked migration 034 (regen owner's in-flight work — flagged in AGENTS.md, not mine to resolve); tracked root binaries (pptx/docx/xlsx/zip/csv/pngs — deliberately committed, founder's call); `pfo-wiki-sync/` (documented read-only legacy, deletion needs founder OK); MR4 planning docs (still referenced from `CLAUDE.md`); `node_modules` (used by the `.mjs` tooling).
 
-### 6.3 Remaining open from §5
+### 6.3 Deploy-lane diagnosis, same afternoon — "stuck deploy" root-caused; build 1975 shipped
+
+The founder reported the deploy looked stuck. Findings, in evidence order:
+
+- **The lane was never wedged**: GCS deploy lock FREE, zero ongoing Cloud Builds, last five builds SUCCESS, live service healthy on build 1974.
+- **The real overnight blocker** was a phase0 failure at 02:42 (262 javac errors): `util/ClinicalDocumentsRoutes` referenced `CLINICAL_FORM_INSTANCES` setters (`setSERVICE_DATE`, `setDIAGNOSIS_CODE`, `setPROBLEM_ID`, `setROOT_INSTANCE_ID`) that were not yet in the committed generated JEO — i.e. the §4.4 regen-drift window, exactly as flagged. The regen owner's commits closed the gap; phase0 re-verified **557/557** before relaunch.
+- **Two honesty-gate refusals surfaced platform traps** worth recording:
+  1. phase0/check-module rebuild **tracked** `.class` artifacts under `jac2024/classes/` — anyone compiling must commit the rebuilt classes (pathspecs) or the next deploy refuses. Committed as `49cbcdef9` (14 classes, including `PortalMeRoutes`/`WorkflowsRoutes` catching up to their already-committed sources).
+  2. `cloud-deploy.ps1`'s dirty check counts **untracked** files, so in a fleet-shared checkout `gitDirty=false` is effectively unachievable (builds 1974 and 1975 both stamped dirty). Ask filed to AgentMR7: scope the refusal to tracked changes (`git status --porcelain -uno`) since `.gcloudignore` governs the upload anyway.
+- **Outcome: build 1975 LIVE** — Cloud Build `6df24a57`, commit `49cbcdef9`, safe-canary gate SUCCESS, health provenance verified (`buildNumber 1975`, DB healthy). Carries the §6.1 purity commits (behavior-equivalent) plus three other lanes' fixes. Status recorded in `BUILD-STATUS.md` / `StatusPlan.md`.
+
+### 6.4 Remaining open from §5
 
 Items 1 (data drift commit — regen owner), 2-residual (3 orphan `.new`), 7 (definitions out of Java), 8 (22 unreferenced CRUD dispositions), 9-residual (`DocumentationIndex.md`), 10 (paper-only: table-driven registration, engine path for specialty surfaces).
 
