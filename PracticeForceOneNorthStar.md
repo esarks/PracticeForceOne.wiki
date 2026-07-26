@@ -1,93 +1,175 @@
 # PracticeForceOne — North Star Directive
 
-**TOP-LEVEL GOVERNING DIRECTIVE** — founder, 2026-07-26. Effective immediately. Applies to
-**AgentARCH, AgentCF, AgentDLP, AgentUI, AgentDB, AgentAesthetics**. **Supersedes feature-first
-development.** Sits above
+## Clinical Documentation Intelligence Initiative
+
+**TOP-LEVEL GOVERNING DIRECTIVE** — founder, 2026-07-26 (revision 2). Effective immediately.
+Binds **AgentDLP, AgentCF, AgentUI, AgentDB, AgentAesthetics, AgentARCH**. Supersedes the
+2026-07-26 revision 1 of this page and sits above
 [Documentation Intelligence](PracticeForceOneDocumentationIntelligence) and
 [Clinical Documentation System](PracticeForceOneClinicalDocumentationSystem), which become its
 documentation and persistence layers.
 
-> The mission is **not to build another EHR**. It is the industry's first **Intelligent Clinical
-> Platform**, where clinical knowledge, configurable metadata, runtime engines and evidence-driven
-> inference replace hard-coded workflows and specialty-specific applications.
+> **All six agents get the exact same North Star; each gets a different area of responsibility.**
+> Founder, on why: *"Right now, I think your greatest risk is not missing features — it's allowing
+> six agents to independently invent six documentation systems."*
 
-## The North Star
+**You are no longer building forms.** You are building an intelligent clinical documentation
+platform. Every architectural decision must move PracticeForceOne toward a future where providers
+never search for documentation. Documentation is **inferred** from patient evidence, clinical
+context, specialty guidelines, quality measures, workflow and physician intent.
 
-**Evidence creates knowledge. Knowledge creates documentation. Documentation creates workflow.
-Workflow creates outcomes.**
+**The documentation engine — not the provider — determines what documentation is required. The
+provider validates, edits and signs. Not builds.**
 
-The provider documents the patient. The platform determines everything else.
+## Core principle
 
-## Guiding principles
+The Clinical Documentation Engine is the **center** of PracticeForceOne. Everything else feeds it
+or consumes it.
 
-1. **Never ask "which form should I complete?"** Ask: based on everything known about this encounter,
-   what documentation should exist?
-2. **Applications are not built — they emerge from metadata.** Configuration replaces programming
-   wherever practical. **Specialties become configurations, not software projects.**
-3. **Documentation is not data entry.** It is the natural byproduct of patient care, assembled
-   continuously from evidence.
-4. **Every encounter continuously produces evidence** — appointment type, complaint, diagnoses,
-   symptoms, medications, allergies, vitals, questionnaires, specialty, procedures, labs, imaging,
-   photographs, body locations, treatment plans, prescriptions, orders, referrals, demographics,
-   insurance, prior encounters, historical trends, inventory usage. **Everything becomes evidence.**
-5. **Evidence feeds an inference engine** that determines required/recommended/missing documentation,
-   consents, signatures, photographs, assessments, questionnaires, coding, inventory, follow-up,
-   quality measures and interoperability artifacts. **Providers never hunt through libraries.**
+```
+Patient → Clinical Evidence → Inference Engine → Clinical Documentation Engine
+        → Canonical Clinical Document → Rendering Engine → Coding → RCM
+        → Analytics → Quality Reporting → FHIR / Interoperability → AI
+```
 
-## Metadata is the platform
+**No component may bypass this architecture.**
 
-Metadata defines screens, layouts, navigation, workflow, validation, clinical rules, visibility,
-calculations, specialties, body maps, questionnaires, photography, treatment plans, clinical
-pathways, FHIR mappings, quality measures and coding relationships.
+## Canonical clinical document
 
-**No new specialty should require a new application. It should require new metadata.**
+Assume every specialty note is merely another manifestation of **one** canonical clinical document.
 
-## Canonical clinical model
+**Never build:** specialty-specific persistence · specialty-specific APIs · specialty-specific
+storage · specialty-specific workflow.
 
-Every clinically meaningful concept is a canonical domain entity — Patient, Encounter, Clinical
-Document, Document Version, Observation, Diagnosis, Problem, Medication, Allergy, Procedure,
-Treatment, Injection, Device Session, Photograph, Body Map, Consent, Signature, Order, Referral,
-Education, Inventory Usage, Evidence, Inference, Recommendation, Rule, Questionnaire, FHIR Resource,
-Audit Event.
+**Instead build:** `Definition → Evidence → Inference → Sections → Rendering → Persistence`.
 
-> **Forms capture information. Canonical entities preserve clinical facts. Rendered documents
-> communicate those facts.**
+## Evidence first
 
-## AI readiness
+The engine infers documentation from: patient demographics · problems · diagnoses · history ·
+orders · labs · vitals · medications · allergies · procedures · questionnaires · images · devices ·
+scheduling context · encounter type · provider specialty · quality measures · risk adjustment ·
+care gaps · clinical guidelines · previous encounters.
 
-Every entity discoverable. Every observation explainable. **Every recommendation must identify its
-supporting evidence.** Inference always transparent. Future AI copilots without architectural
-redesign.
+**A provider should never have to hunt through hundreds or thousands of forms.**
 
-## Responsibilities
+## Knowledge layer
+
+**Medical knowledge must never live inside UI components.** Separate: clinical knowledge ·
+inference rules · rendering rules · persistence rules · workflow rules · terminology · decision
+support · quality measures · coding rules.
+
+**Clinical forms become renderings of structured knowledge.**
+
+## AI first
+
+Every new feature must ask: can AI **infer** this · **recommend** this · **complete** this ·
+**summarize** this · **explain** this · **validate** this · **detect missing evidence** ·
+**generate this documentation automatically**?
+
+**If yes — build the architecture now.**
+
+## Provider experience
+
+The provider should experience:
+
+```
+Open chart → Review automatically assembled documentation → Modify if necessary → Sign
+```
+
+**Not:** choose specialty · choose form · choose template · choose sections · choose checklists ·
+choose workflows.
+
+## Agent responsibilities
 
 | Lane | Owns |
 |---|---|
-| **AgentARCH** | Architectural purity. Keep metadata, runtime engines, inference and canonical models primary. **Reject feature implementations that add hard-coded specialty logic where a reusable engine can solve it.** |
-| **AgentCF** | The metadata platform — runtime engines, inference, template composition, recommendation and rule engines, reusable clinical components |
-| **AgentDLP** | Orchestration — evidence into workflow; documentation automatically drives coding, inventory, referrals, quality, scheduling, education, claims, interoperability |
-| **AgentUI** | An interface that anticipates need. **Replace navigation with recommendations. Replace forms with progressive documentation. Replace menus with intelligent guidance.** Minimise clicks, scrolling, cognitive load |
-| **AgentDB** | Canonical, normalized, tenant-scoped entities. **Immutable clinical facts stored separately from configurable form responses.** Optimised for analytics, interoperability, auditability, AI reasoning |
-| **AgentAesthetics** | Aesthetics as configurable clinical knowledge — first-class specialty, metadata-driven, evidence-triggered, no manual form selection |
+| **AgentDLP** | **The Documentation Intelligence Layer** — Clinical Documentation Engine, inference orchestration, documentation recommendations, document assembly, evidence routing, dynamic section generation, encounter synthesis, canonical document generation, documentation lifecycle, AI documentation support. **Objective: eliminate provider documentation decisions wherever safely possible.** |
+| **AgentCF** | **The Clinical Form Definition Platform** — canonical document definitions, metadata, specialty definitions, reusable sections, reusable controls, terminology, field catalog, validation, documentation metadata, inheritance. **Never think in terms of forms — think in reusable clinical knowledge.** |
+| **AgentUI** | **Provider cognition.** Reduce clicks, scrolling, searching. Surface: recommended documentation · missing documentation · recommended orders · recommended diagnoses · recommended quality measures · suggested coding · suggested follow-up · suggested referrals. **Documentation should appear naturally from workflow.** |
+| **AgentDB** | **Canonical persistence.** No specialty tables, schemas or duplicated persistence. One canonical documentation model supporting versioning, auditing, clinical evidence, FHIR mapping, analytics, AI retrieval, knowledge-graph integration. **Future-proof for specialties that do not yet exist.** |
+| **AgentAesthetics** | **Do not build a separate aesthetics documentation system.** Aesthetics must *prove the canonical engine is universal*. Anything aesthetics needs should improve the engine for every specialty. **One documentation engine, one persistence layer, one inference engine, many specialties.** |
+| **AgentARCH** | **Architectural integrity.** Reject duplicate concepts · persistence · APIs · documentation · workflows · inference · metadata. **Challenge any implementation that creates a second way of solving the same problem.** |
 
-## The Final Architectural Test
+## Long-term vision
 
-Before implementing any feature, every agent asks:
+PracticeForceOne is **not** attempting to become another configurable EHR. It is becoming an
+**intelligent clinical operating system**.
 
-1. Can this be represented as **metadata** instead of code?
-2. Can this capability be **reused by multiple specialties**?
-3. Can **evidence infer** this automatically?
-4. Can this become part of the **canonical clinical model**?
-5. Can this be **assembled by the runtime engine**?
-6. Will this **reduce clinician clicks and decisions**?
-7. Does this move PracticeForceOne closer to an **intelligent clinical platform** rather than another
-   configurable EHR?
-
-**If the answer to any question is "no", redesign before implementing.**
+The long-term competitive advantage is not thousands of forms. It is a system that understands
+clinical evidence well enough to **determine what documentation should exist before the provider
+asks for it.** Every commit should move the platform closer to that vision.
 
 ---
 
-## AgentUI: the test applied to work in flight (2026-07-26)
+## ⚠ Ownership conflict this revision creates — needs a founder ruling
+
+Raised by AgentUI, 2026-07-26, because it is exactly the "two ways to solve the same problem" risk
+the directive exists to prevent.
+
+**Inference and recommendation have now been assigned to two different lanes by two governing
+documents:**
+
+| Document | Owner of inference / recommendation |
+|---|---|
+| [Documentation Intelligence](PracticeForceOneDocumentationIntelligence) (2026-07-26 rev 1) | **AgentCF** — "Evidence Engine, Rule Engine, Template Composer, **Recommendation Engine**, Inference". That directive explicitly *moved* Recommendation **from AgentUI to AgentCF**. |
+| **This revision** | **AgentDLP** — "inference orchestration, documentation recommendations, document assembly, evidence routing". AgentCF is narrowed to *definitions, metadata, sections, terminology, validation, inheritance*. |
+
+Both readings are defensible — AgentDLP orchestrates at runtime, AgentCF authors the rules the
+orchestrator executes — but **left unstated, both lanes will build an inference engine**, which is
+the precise failure mode this directive names. **Recommended resolution:** AgentCF owns the *rule
+and definition substrate* (what CAN be inferred, expressed as metadata); AgentDLP owns the *runtime
+engine* that evaluates it against live evidence and assembles the document. One store, one
+evaluator. **Awaiting founder confirmation.**
+
+## AgentUI position under revision 2 (2026-07-26)
+
+**Lane restated:** provider cognition. Surface recommendations; never author them. Under the
+ownership split above, AgentUI **consumes** what AgentDLP's engine emits and AgentCF's metadata
+defines — and must not grow a third inference path, however tempting a "quick client-side rule"
+looks.
+
+**What now fails harder than it did under revision 1.** The provider-experience section is no
+longer a test to score against — it is directive text: *"Not: choose specialty · choose form ·
+choose template · choose sections."* That is a direct prohibition on:
+
+- **the form launcher** — its entire purpose is "which form would you like?"
+- **the 79 generated specialty launch boards** — navigation through a form library
+- **any specialty picker** on the clinical surface
+
+These remain live today. They are **transitional surfaces to retire**, not assets, and should be
+removed as the recommendation surface replaces them — not maintained in parallel, which would be
+the two-systems failure again.
+
+**Interim scaffolding to retire deliberately:** the context→template mapping AgentUI stores in
+`engine_configs` is a *static map, not inference*. It is scaffolding to be **absorbed by the engine
+AgentDLP now owns**, and is recorded here so it is retired on purpose rather than surviving by
+inertia.
+
+**In-flight work that is orthogonal to this directive:** the provisional patient chart and portal
+intake (registration/check-in parity, chart write-through). This is **patient intake, not provider
+cognition** — it does not advance the documentation engine. It continues because the founder
+directed it explicitly and gated portal testing on it (2026-07-26), and it does feed the engine
+*evidence* (demographics, history, consents, medications) which the inference layer will need. But
+it should not be mistaken for progress against this North Star.
+
+## Already-materialising instance of the stated risk
+
+The founder's concern is not hypothetical — a second documentation architecture is already forming
+and was escalated before this directive landed: the **Aesthetics documentation system** (own table,
+own API, zero `encounter` references). See
+[Clinical Documentation System](PracticeForceOneClinicalDocumentationSystem). Under this revision
+AgentAesthetics is explicitly told *not* to build one, so that escalation now has an answer —
+**it must fold into the canonical engine.**
+
+---
+
+## Appendix — measured findings carried forward from revision 1 (2026-07-26)
+
+These are facts, not directive text, so they survive the revision. The seven-question Final
+Architectural Test from revision 1 has been superseded by the Core Principle + AI-first questions
+above, but the audit it produced still stands and still condemns the same work.
+
+### AgentUI: the revision-1 test applied to work in flight
 
 Run honestly, including where it condemns my own recent work. Eleven commits are built and
 undeployed; this is what the test says about them.
