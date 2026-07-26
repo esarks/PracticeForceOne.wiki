@@ -1,7 +1,7 @@
 # PracticeForceOne Kanban Editor — Definition Reference
 
-Last updated: 2026-07-25
-**Last reviewed: 2026-07-25** (re-derived tag-by-tag from `ui/public/kanban.js` on live build 1963)
+Last updated: 2026-07-26
+**Last reviewed: 2026-07-26** (re-derived from `ui/public/kanban.js`; runtime behaviour changes of 2026-07-26 live on build 1974)
 Status: Authoritative reference for every tag and sub-tag recognized by the Kanban Engine.
 
 Related: [PracticeForceOneKanban.md](PracticeForceOneKanban.md)
@@ -214,11 +214,24 @@ lead block. The definition takes precedence over the backend-computed `card.next
 | Tag | Type | Description |
 |---|---|---|
 | `next` | object or object[] | Primary action button override (see below) |
-| `secondary[]` | object[] | Secondary action links (up to 2 shown on card) |
+| `secondary[]` | object[] | Secondary action links (up to 2 shown on card). **REPLACES the engine's built-in secondaries — see the warning below.** |
 | `backward` | object | Backward navigation link |
 | `showEvents` | boolean | `false` hides the Events button (default: `true`) |
 | `showJourney` | boolean | `false` hides the Journey button (default: `true`) |
 | `showDelete` | boolean | `false` hides the Delete button (default: `true`) |
+
+> **⚠️ `secondary[]` replaces, it does not extend.** When a lane definition declares `secondary[]`,
+> the engine's own secondary actions for that lane are dropped entirely. This is how "Open Encounter"
+> silently disappeared from Rooming / Intake on 2026-07-26: the lane's definition listed only
+> "Modify appointment", and the card's primary action is a status write, so nothing on the card
+> reached the encounter. **If you declare `secondary[]`, re-declare every action you still want.**
+
+> **Chrome flags follow the lane the card is RENDERED IN (since 2026-07-26).** `showEvents`,
+> `showJourney` and `showDelete` are read from the *rendered* lane's definition first, then fall back
+> to the card's own lane. This is what makes **All Work** configurable: it is an aggregate column
+> holding other lanes' cards, so before this change its definition was inert and the per-lane
+> `showDelete:false` values won. Set the flag on `all_work` to govern the All Work column; leave a
+> flag unset there and each card keeps its own lane's behaviour.
 
 #### `next` / `secondary[]` / `backward` objects
 
@@ -1090,6 +1103,25 @@ card's identity changes across a real status transition (e.g. an appointment car
 encounter card). Clearing a card's entry returns it to its computed lane.
 
 ---
+
+## Review Epilog — 2026-07-26 (AgentDLP) — behaviour changes now LIVE (build 1974)
+
+Three things in this reference changed in the runtime today; all are live and reflected above.
+
+1. **Chrome flags are view-aware.** `showEvents`/`showJourney`/`showDelete` now resolve from the lane
+   a card is rendered in, falling back to the card's own lane. Configuring **All Work** finally does
+   something — previously its definition was inert and per-lane `showDelete:false` won everywhere.
+2. **`secondary[]` replaces the engine's built-ins** — documented with the warning above after it
+   removed the only route to the encounter from Rooming / Intake.
+3. **A definition can relabel a button without rebinding it**, and that caused every kanban
+   complaint logged on 2026-07-26: a Check-In button labelled "Begin Intake", a working advance
+   labelled "Patient Ready for Provider", and a lane whose only forward action opened a screen. The
+   labels are corrected in `PracticeForceOneKanbanLaneReference.md`. **Author labels that state what
+   the button does** — the editor's action + destination pickers (added the same day) exist to keep
+   the label and the wiring together.
+
+Also live: `Back ?` on 9 lanes was a **cp1252 round-trip** corrupting `Back →`. Keep non-ASCII out of
+stored labels, or write definitions as strict UTF-8 and read the row back to verify.
 
 ## Review Epilog — 2026-07-25 (AgentDLP)
 
