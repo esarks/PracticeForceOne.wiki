@@ -141,19 +141,6 @@ Screen: 1 page(s) · 2 section(s) · 10 field(s) · UI LIVE · DB BUILT · table
 | Clinical Note Addendum / Late Entry | Reason & Content | `addendumContent` | Addendum Content | `textarea` | Y |  |  |
 | Clinical Note Addendum / Late Entry | Reason & Content | `originalNoteCorrected` | Original Note Status | `select` |  |  |  |
 
-### Note Macros — `note_macros_cf`
-
-Screen: 1 page(s) · 1 section(s) · 6 field(s) · UI LIVE · DB BUILT
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Note Macro | Macro Details | `name` | Macro Name | `text` | Y |  |  |
-| Note Macro | Macro Details | `shortcut` | Shortcut Key | `text` | Y |  |  |
-| Note Macro | Macro Details | `scope` | Scope | `select` | Y |  |  |
-| Note Macro | Macro Details | `content` | Macro Content | `textarea` | Y |  |  |
-| Note Macro | Macro Details | `is_smart_note` | Smart Note (AI-assisted) | `checkbox` |  |  |  |
-| Note Macro | Macro Details | `active` | Active | `checkbox` |  |  |  |
-
 ### Note Macros — `note_macros`
 
 Screen: 3 page(s) · 3 section(s) · 13 field(s) · UI LIVE · DB BUILT
@@ -173,6 +160,19 @@ Screen: 3 page(s) · 3 section(s) · 13 field(s) · UI LIVE · DB BUILT
 | Expand Macro | nmExpandSection | `nmExpandShortcut` | Shortcut | `text` | Y |  |  |
 | Expand Macro | nmExpandSection | `nmExpandPracticeId` | Practice ID (optional) | `text` |  |  |  |
 | Expand Macro | nmExpandSection | `nmExpandResult` | Expanded Content | `textarea` |  |  |  |
+
+### Note Macros — `note_macros_cf`
+
+Screen: 1 page(s) · 1 section(s) · 6 field(s) · UI LIVE · DB BUILT
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Note Macro | Macro Details | `name` | Macro Name | `text` | Y |  |  |
+| Note Macro | Macro Details | `shortcut` | Shortcut Key | `text` | Y |  |  |
+| Note Macro | Macro Details | `scope` | Scope | `select` | Y |  |  |
+| Note Macro | Macro Details | `content` | Macro Content | `textarea` | Y |  |  |
+| Note Macro | Macro Details | `is_smart_note` | Smart Note (AI-assisted) | `checkbox` |  |  |  |
+| Note Macro | Macro Details | `active` | Active | `checkbox` |  |  |  |
 
 ### Note Macros — `NOTE_MACROS`
 

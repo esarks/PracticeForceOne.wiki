@@ -6,6 +6,160 @@ Every field of every published CF definition in these domains, exactly as the ru
 
 ## Specialty Boards
 
+### Preventive Board — `preventive_board_cf`
+
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
+
+### Preventive Medicine Board — `preventive_medicine_board_cf`
+
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
+
+### Primary Care Board — `primary_care_board_cf`
+
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
+
+### Psychiatry Board — `psychiatry_board_cf`
+
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
+
+### Pulmonology Board — `pulmonology_board_cf`
+
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
+
+### Quality Board — `quality_board_cf`
+
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
+
+### RCM Board — `rcm_board_cf`
+
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
+
+### Radiation Oncology Board — `radiation_oncology_board_cf`
+
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
+
+### Radiology Board — `radiology_board_cf`
+
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
+
+### Reference Board — `reference_board_cf`
+
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
+
+### Reproductive Medicine Board — `reproductive_medicine_board_cf`
+
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
+
+### Rheumatology Board — `rheumatology_board_cf`
+
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
+
+### Scheduling Board — `scheduling_board_cf`
+
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
+
+### Sleep Medicine Board — `sleep_medicine_board_cf`
+
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Form | Form | `label` | Form | `text` |  |  |  |
+| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
+| Form | Form | `formName` | Full name | `text` |  |  |  |
+| Form | Form | `formType` | Form type | `text` |  |  |  |
+
 ### Specialty Board — `specialty_board_cf`
 
 Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
@@ -271,18 +425,6 @@ Screen: 1 page(s) · 3 section(s) · 12 field(s) · UI LIVE · DB BUILT · table
 | Celiac Disease / Malabsorption Visit | Labs & Management | `nutritionLabs` | Nutritional Deficiency Monitoring | `textarea` | Y |  |  |
 | Celiac Disease / Malabsorption Visit | Labs & Management | `plan` | Assessment & Plan | `textarea` | Y |  |  |
 
-### Celiac Disease — `gastroenterology_celiac_disease_cf`
-
-Screen: 1 page(s) · 3 section(s) · 5 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Celiac Disease: Diagnosis, Gluten-Free Diet, Monitoring, and Refractory Celiac | Celiac Disease Diagnosis: Serology, HLA, Biopsy, and Non-Classical Presentations | `celiac_class` | Celiac Disease Diagnosis: Positive tTG-IgA Plus Small Bowel Biopsy Marsh Classification; Serology: tTG-IgA Tissue Transglutaminase Most Sensitive Specific 95% 95%; Anti-Endomysial EMA IgA Highly Specific 99%; Deamidated Gliadin Peptide DGP IgA IgG Useful IgA Deficiency; Total IgA Level First Exclude Selective IgA Deficiency 2-3% Celiac; If IgA Deficient Use IgG Tests DGP IgG or tTG IgG; HLA-DQ2 DQ8 Typing: DQ2 90-95%; DQ8 5%; Absence Rules Out Celiac 99% NPV; Biopsy Duodenum at Least 4 Biopsies Including Bulb D1; Marsh Revised Oberhuber: Marsh 0 Normal; Marsh 1 Increased Intraepithelial Lymphocytes IEL Above 25/100 Epithelial; Marsh 2 Crypt Hyperplasia Plus IEL; Marsh 3a Partial Villous Atrophy; 3b Subtotal; 3c Complete VA; Villi:Crypt Ratio Below 2:1; Celiac Presentations Classical: Diarrhea Malabsorption Bloating Weight Loss Steatorrhea; Non-Classical 60-70%: Iron-Deficiency Anemia Unexplained; Osteoporosis; Elevated Transaminases Unexplained; Peripheral Neuropathy; Ataxia Gluten; Dermatitis Herpetiformis DH Skin; Infertility; Short Stature Children; Mood Disorders; Extra-Intestinal Always Screen Risk; Diagnosis On Gluten: Must Be Eating Gluten 6-8 Weeks Before Biopsy or 2 Weeks Minimum; Seronegative Plus Symptoms Consider HLA; Avoid Empiric Gluten-Free Trial Before Biopsy | `select` |  |  |  |
-| Celiac Disease: Diagnosis, Gluten-Free Diet, Monitoring, and Refractory Celiac | Celiac Disease Diagnosis: Serology, HLA, Biopsy, and Non-Classical Presentations | `celiac_associated` | Celiac Monitoring and Associated Conditions | `text` |  |  |  |
-| Celiac Disease: Diagnosis, Gluten-Free Diet, Monitoring, and Refractory Celiac | Celiac Disease Treatment: Gluten-Free Diet, Micronutrient Repletion, and Refractory | `celiac_treatment` | Celiac Disease Treatment Gluten-Free Diet: Lifelong Strict GFD Only Established Treatment; Gluten Sources: Wheat Barley Rye Triticale; Oats Generally Safe Uncontaminated Certified Purity Protocol; Threshold Below 10-20mg Gluten Per Day; Micronutrient Correction: Iron IV If Oral Not Absorbing; Ferrous Sulfate 325mg QD-TID If Oral Works; Folate 1mg QD; B12 IM Monthly If Severe Deficiency; Vitamins A D E K If Malabsorption; Calcium 1000mg Vitamin D 2000IU QD; Zinc; Magnesium; Non-Responsive Celiac: Evaluate Adherence First 90%; Dietitian Re-Evaluation; Hidden Gluten Sources; SIBO Small Intestinal Bacterial Overgrowth Common Comorbid; Lactose Intolerance Damaged Villi; Microscopic Colitis; Irritable Bowel Overlap; IgA Nephropathy; Refractory Celiac RCD: RCD I: Budesonide 9mg QD Steroid; Open-Capsule Budesonide Intestinal Delivery; Prednisolone; Azathioprine; RCD II: Very High EATL Risk 40-50% 5Y; Cladribine 2CDA; Autologous Stem Cell Transplant Selected; Tofacitinib Emerging JAK; Investigational Therapies: Latiglutenase Enzyme Supplement Degrades Gluten; Nexvax2 Vaccine Tolerance; Larazotide Acetate Tight Junction; ZED1227 TG2 Inhibitor; TAK-101 Nanoparticle Tolerance Induction Phase 2 2024 | `select` |  |  |  |
-| Celiac Disease: Diagnosis, Gluten-Free Diet, Monitoring, and Refractory Celiac | Celiac Disease Treatment: Gluten-Free Diet, Micronutrient Repletion, and Refractory | `celiac_notes_detail` | Celiac Disease Management Plan and Notes: tTG-IgA Baseline and Trend, EMA Biopsy Result Marsh Grade, HLA-DQ2 DQ8 Status, GFD Duration and Dietitian Assessment, Iron Folate B12 Vitamin D Calcium Current, DEXA Result T-Score, Comorbidities SIBO Lactose Colitis, Oats Introduction Status, Adherence Challenges, RCD Type If Diagnosed, Lymphoma Surveillance Schedule, Coordination Notes | `textarea` |  |  |  |
-| Celiac Disease: Diagnosis, Gluten-Free Diet, Monitoring, and Refractory Celiac | Celiac Disease Management Notes | `celiac_mgmt_notes` | Celiac Disease Management Notes and Gastroenterology/Endoscopy Suite Biopsy/Dietitian Gluten-Free Training/Hematology Iron Infusion/Bone Health Endocrinology DEXA/Neurology Gluten Neuropathy Ataxia/Dermatology Dermatitis Herpetiformis/Genetics/Pathology Marsh Grade/Oncology EATL Lymphoma/Nursing Education/Social Work Financial Celiac/Patient Support National Celiac Association/Coordination Notes | `textarea` |  |  |  |
-
 ### Celiac Disease — `gastro_celiac_disease_cf`
 
 Screen: 1 page(s) · 3 section(s) · 24 field(s) · UI LIVE · DB UNBOUND
@@ -313,6 +455,18 @@ Screen: 1 page(s) · 3 section(s) · 24 field(s) · UI LIVE · DB UNBOUND
 | Celiac Disease Management | Nutritional Deficiencies and Complications | `celiac_refractory_cd` | Refractory Celiac Disease (no response after 12 months GFD) | `select` |  |  |  |
 | Celiac Disease Management | Nutritional Deficiencies and Complications | `celiac_lymphoma_concern` | Enteropathy-Associated T-cell Lymphoma (EATL) Concern | `select` |  |  |  |
 | Celiac Disease Management | Nutritional Deficiencies and Complications | `celiac_notes` | Additional Notes | `textarea` |  |  |  |
+
+### Celiac Disease — `gastroenterology_celiac_disease_cf`
+
+Screen: 1 page(s) · 3 section(s) · 5 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Celiac Disease: Diagnosis, Gluten-Free Diet, Monitoring, and Refractory Celiac | Celiac Disease Diagnosis: Serology, HLA, Biopsy, and Non-Classical Presentations | `celiac_class` | Celiac Disease Diagnosis: Positive tTG-IgA Plus Small Bowel Biopsy Marsh Classification; Serology: tTG-IgA Tissue Transglutaminase Most Sensitive Specific 95% 95%; Anti-Endomysial EMA IgA Highly Specific 99%; Deamidated Gliadin Peptide DGP IgA IgG Useful IgA Deficiency; Total IgA Level First Exclude Selective IgA Deficiency 2-3% Celiac; If IgA Deficient Use IgG Tests DGP IgG or tTG IgG; HLA-DQ2 DQ8 Typing: DQ2 90-95%; DQ8 5%; Absence Rules Out Celiac 99% NPV; Biopsy Duodenum at Least 4 Biopsies Including Bulb D1; Marsh Revised Oberhuber: Marsh 0 Normal; Marsh 1 Increased Intraepithelial Lymphocytes IEL Above 25/100 Epithelial; Marsh 2 Crypt Hyperplasia Plus IEL; Marsh 3a Partial Villous Atrophy; 3b Subtotal; 3c Complete VA; Villi:Crypt Ratio Below 2:1; Celiac Presentations Classical: Diarrhea Malabsorption Bloating Weight Loss Steatorrhea; Non-Classical 60-70%: Iron-Deficiency Anemia Unexplained; Osteoporosis; Elevated Transaminases Unexplained; Peripheral Neuropathy; Ataxia Gluten; Dermatitis Herpetiformis DH Skin; Infertility; Short Stature Children; Mood Disorders; Extra-Intestinal Always Screen Risk; Diagnosis On Gluten: Must Be Eating Gluten 6-8 Weeks Before Biopsy or 2 Weeks Minimum; Seronegative Plus Symptoms Consider HLA; Avoid Empiric Gluten-Free Trial Before Biopsy | `select` |  |  |  |
+| Celiac Disease: Diagnosis, Gluten-Free Diet, Monitoring, and Refractory Celiac | Celiac Disease Diagnosis: Serology, HLA, Biopsy, and Non-Classical Presentations | `celiac_associated` | Celiac Monitoring and Associated Conditions | `text` |  |  |  |
+| Celiac Disease: Diagnosis, Gluten-Free Diet, Monitoring, and Refractory Celiac | Celiac Disease Treatment: Gluten-Free Diet, Micronutrient Repletion, and Refractory | `celiac_treatment` | Celiac Disease Treatment Gluten-Free Diet: Lifelong Strict GFD Only Established Treatment; Gluten Sources: Wheat Barley Rye Triticale; Oats Generally Safe Uncontaminated Certified Purity Protocol; Threshold Below 10-20mg Gluten Per Day; Micronutrient Correction: Iron IV If Oral Not Absorbing; Ferrous Sulfate 325mg QD-TID If Oral Works; Folate 1mg QD; B12 IM Monthly If Severe Deficiency; Vitamins A D E K If Malabsorption; Calcium 1000mg Vitamin D 2000IU QD; Zinc; Magnesium; Non-Responsive Celiac: Evaluate Adherence First 90%; Dietitian Re-Evaluation; Hidden Gluten Sources; SIBO Small Intestinal Bacterial Overgrowth Common Comorbid; Lactose Intolerance Damaged Villi; Microscopic Colitis; Irritable Bowel Overlap; IgA Nephropathy; Refractory Celiac RCD: RCD I: Budesonide 9mg QD Steroid; Open-Capsule Budesonide Intestinal Delivery; Prednisolone; Azathioprine; RCD II: Very High EATL Risk 40-50% 5Y; Cladribine 2CDA; Autologous Stem Cell Transplant Selected; Tofacitinib Emerging JAK; Investigational Therapies: Latiglutenase Enzyme Supplement Degrades Gluten; Nexvax2 Vaccine Tolerance; Larazotide Acetate Tight Junction; ZED1227 TG2 Inhibitor; TAK-101 Nanoparticle Tolerance Induction Phase 2 2024 | `select` |  |  |  |
+| Celiac Disease: Diagnosis, Gluten-Free Diet, Monitoring, and Refractory Celiac | Celiac Disease Treatment: Gluten-Free Diet, Micronutrient Repletion, and Refractory | `celiac_notes_detail` | Celiac Disease Management Plan and Notes: tTG-IgA Baseline and Trend, EMA Biopsy Result Marsh Grade, HLA-DQ2 DQ8 Status, GFD Duration and Dietitian Assessment, Iron Folate B12 Vitamin D Calcium Current, DEXA Result T-Score, Comorbidities SIBO Lactose Colitis, Oats Introduction Status, Adherence Challenges, RCD Type If Diagnosed, Lymphoma Surveillance Schedule, Coordination Notes | `textarea` |  |  |  |
+| Celiac Disease: Diagnosis, Gluten-Free Diet, Monitoring, and Refractory Celiac | Celiac Disease Management Notes | `celiac_mgmt_notes` | Celiac Disease Management Notes and Gastroenterology/Endoscopy Suite Biopsy/Dietitian Gluten-Free Training/Hematology Iron Infusion/Bone Health Endocrinology DEXA/Neurology Gluten Neuropathy Ataxia/Dermatology Dermatitis Herpetiformis/Genetics/Pathology Marsh Grade/Oncology EATL Lymphoma/Nursing Education/Social Work Financial Celiac/Patient Support National Celiac Association/Coordination Notes | `textarea` |  |  |  |
 
 ### Celiac Disease (Advanced) — `gastroenterology_celiac_refractory_cf`
 
@@ -535,6 +689,18 @@ Screen: 1 page(s) · 1 section(s) · 2 field(s) · UI LIVE · DB UNBOUND
 | Diverticular Disease — Diverticulitis and Complications | Diagnosis, Classification, and Management | `divt_f1` | Diverticular Disease Evaluation: DIVERTICULOSIS (Outpouchings Colonic Mucosa Submucosa Through Weak Points Vasa Recta; Prevalence Over 40 pct Age 60Y; Over 70 pct Age 80Y; LEFT COLON Sigmoid Most Common Western; RIGHT COLON More Asian Populations; USUALLY ASYMPTOMATIC Most; SYMPTOMATIC UNCOMPLICATED DIVERTICULAR DISEASE SUDD = Recurrent Abdominal Pain No Acute Flare; Chronic); PATHOPHYSIOLOGY (Low Fiber Diet Western Increased Intraluminal Pressure; Physical Inactivity Obesity Red Meat NSAID Smoking Increase Risk; HIGH FIBER DIET Protective; GUT MICROBIOME Dysbiosis); DIVERTICULITIS (Microperforation Macro Diverticulum -> Pericolonic Inflammation; 5-15 pct Diverticulosis Lifetime; LEFT LOWER QUADRANT PAIN CLASSIC; Fever; Change Bowel Habits; Nausea; DIAGNOSIS CT ABDOMEN PELVIS IV CONTRAST (Pericolonic Fat Stranding; Wall Thickening; Phlegmon; Abscess; Perforation; Fistula; Sensitivity 94 pct Specificity 99 pct; ULTRASOUND IF NO CT Available Lower Sensitivity; X-RAY Free Air If Perforation); HINCHEY CLASSIFICATION: Stage I = Pericolic Abscess Phlegmon; Stage II = Pelvic Retroperitoneal Abscess; Stage III = Purulent Peritonitis Contained; Stage IV = Fecal Peritonitis Free Perforation; MODIFIED HINCHEY: Ia Pericolic Phlegmon; Ib Pericolic Abscess; II Pelvic Abscess; III Purulent Peritonitis; IV Fecal; UNCOMPLICATED: No Abscess Free Air Fistula Obstruction; COMPLICATED: Abscess Perforation Fistula Obstruction; LABS (CBC Leukocytosis; CRP Elevated; NOT Required CT Confirms; CA-19-9 CA-125 Can Elevate Colonic Inflammation Do Not Over-Interpret); FOLLOW-UP COLONOSCOPY 6-8W After Acute Diverticulitis To Exclude Malignancy Segment Exclude Crohn | `text` |  |  |  |
 | Diverticular Disease — Diverticulitis and Complications | Diagnosis, Classification, and Management | `divt_f2` | Antibiotic Treatment, Abscess, and Surgery | `select` |  |  |  |
 
+### Eosinophilic Esophagitis — `gastroenterology_eosinophilic_esophagitis_cf`
+
+Screen: 1 page(s) · 3 section(s) · 5 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Eosinophilic Esophagitis: Diagnosis, Dietary Elimination, PPI, Swallowed Steroids, Dupilumab, and Dilation | EoE Diagnosis: Endoscopy EREFS Score, Biopsy 15 Eos/HPF, Allergy Trigger, and PPI-Responsive Classification | `eoe_class` | Eosinophilic Esophagitis Diagnosis: Symptoms: Dysphagia Adults; Food Impaction Emergency; Vomiting Children; Heartburn; Chest Pain; Endoscopy Features EREFS Score: E Edema: Mucosal Pallor 0-1; R Rings Fixed Trachealization 0-3; E Exudates White Spots 0-2; F Furrows Linear Furrowing 0-2; S Stricture 0-1; Total 0-9 Higher Worse; Histology Required: At Least 15 Eosinophils Per High-Power Field Eos/HPF; Both Proximal Mid Distal Biopsies Needed; PPI Trial First All Cases: Standard Dose 8 Weeks Then Repeat Endoscopy; PPI-Responsive EoE Now Same Pathophysiology as EoE Not Separate; Dietary Triggers: Cow Milk Most Common 50-60%; Wheat 40%; Egg Soy Nuts Seafood; Six-Food Elimination Diet SFED Most Effective; Four-Food FFED Milk Wheat Egg Soy; Step-Up vs Step-Down Strategies; Reintroduction Endoscopy After Each Food Reintroduced; Allergy Testing IgE Serum RAST Less Predictive Food Triggers; Patch Testing More Predictive But Inconsistent; Molecular: TSLP IL-5 IL-13 IL-33 Type 2 Pathway; Th2 Similar to Atopic Dermatitis Asthma; TGF-beta Fibrosis Subepithelial Remodeling; CCL26 Eotaxin-3 Eosinophil Chemoattractant; Gene Expression Profile EGIDs; EoE in Atopic Patients 10%; Comorbidities Allergic: Asthma 30%; Allergic Rhinitis 50%; Atopic Dermatitis; Food Allergy; Connective Tissue Disorders Marfan Ehlers-Danlos; Down Syndrome; Celiac Disease Overlap; Anti-Reflux Medications Proton Pump Inhibitors; H2 Blockers Second; Stricture Rings Require Dilation Even If Inflammation Controlled | `select` |  |  |  |
+| Eosinophilic Esophagitis: Diagnosis, Dietary Elimination, PPI, Swallowed Steroids, Dupilumab, and Dilation | EoE Diagnosis: Endoscopy EREFS Score, Biopsy 15 Eos/HPF, Allergy Trigger, and PPI-Responsive Classification | `eoe_workup` | EoE Workup and Dietary Trigger Assessment | `text` |  |  |  |
+| Eosinophilic Esophagitis: Diagnosis, Dietary Elimination, PPI, Swallowed Steroids, Dupilumab, and Dilation | EoE Treatment: Dietary Elimination, PPI, Swallowed Steroids, Dupilumab, and Esophageal Dilation | `eoe_treatment` | EoE Treatment: PPI Proton Pump Inhibitors: Omeprazole 40mg BID or Pantoprazole 40mg BID 8 Weeks Then Assess; Indefinite Maintenance; PPI Can Reduce Eosinophils Up to 50%; Dietary Elimination Therapy: Two-Food Elimination Milk Wheat; Four-Food Milk Wheat Egg Soy; Six-Food SFED All 6 Groups; Most Effective for Long-Term Remission; Requires Endoscopy After Each Reintroduction; Dietitian Essential; Elemental Formula Children Refractory; Swallowed Corticosteroids Topical: Fluticasone 440-880mcg Puffed Swallowed Without Spacer BID-QID; Budesonide Oral Viscous BIS Slurry Budesonide Capsules 2-4mg Mixed Honey Sucralose; Jocasta Budesonide Orodispersible 1mg BID-QID FDA 2023 EoE; Jorveza 2 Tables BID EU EoE Budesonide; Histological Response 70-80%; No Swallowing or Eating 30 Minutes After; Side Effects Esophageal Candidiasis Oral Thrush; Biologic: Dupilumab Dupixent FDA 2022 First Biologic EoE: IL-4R Alpha Block IL-4 IL-13 TRISTAN Trial; 300mg Q2W SC; Histological Remission 60% vs 5%; Dysphagia Improvement; Benefit Atopic Comorbidities Simultaneously; SE Injection Site Reaction Conjunctivitis; Emerging Biologics: Benralizumab Anti-IL-5 Receptor MESSINA Trial; Cendakimab Anti-IL-13 Receptor; Mepolizumab Anti-IL-5; Phase 3 Trials Ongoing; Dilation Endoscopic: Indicated Symptomatic Rings Strictures or Narrow-Caliber Esophagus Below 13mm; After Inflammation Controlled Preferred; Savary Mallory Bougienage or Through-Scope Balloon; Maximum Dilation 16-18mm; Immediate Symptom Relief; Does Not Treat Inflammation; May Need Repeated Every 6-18M; Perforation Risk 0.3-0.5%; Pain Post-Dilation 24H; Esophagram Pre-Dilation If Length Stricture; Maintenance Therapy Indefinitely Required All Patients | `select` |  |  |  |
+| Eosinophilic Esophagitis: Diagnosis, Dietary Elimination, PPI, Swallowed Steroids, Dupilumab, and Dilation | EoE Treatment: Dietary Elimination, PPI, Swallowed Steroids, Dupilumab, and Esophageal Dilation | `eoe_notes_detail` | EoE Management Plan and Notes: EREFS Score Baseline, Biopsy Peak Eos/HPF, PPI Response, Dietary Trigger Identified Milk Wheat, Elimination Diet Plan 2-Food 4-Food 6-Food, Dietitian Referral, Swallowed Steroid Fluticasone Budesonide, Dupilumab Plan Atopic Comorbidities, Emerging Biologic Trial, Dilation Need Stricture Rings, Endoscopy Monitoring Schedule, Coordination Notes | `textarea` |  |  |  |
+| Eosinophilic Esophagitis: Diagnosis, Dietary Elimination, PPI, Swallowed Steroids, Dupilumab, and Dilation | EoE Management Notes | `eoe_mgmt_notes` | EoE Management Notes and Gastroenterology GI Endoscopy Dilation/Allergy-Immunology Food Trigger Identification Skin Prick Testing/Registered Dietitian 6-Food Elimination Reintroduction Plan/Pediatric Gastroenterology If Child/Dermatology Atopic Dermatitis Dupilumab/Pulmonology Asthma Dupilumab Dual Benefit/Pharmacy Dupilumab Prior Authorization Swallowed Steroid Technique Education/Speech Therapy Dysphagia Severe/Coordination Notes | `textarea` |  |  |  |
+
 ### Eosinophilic Esophagitis — `gastroenterology_eoe_management_cf`
 
 Screen: 1 page(s) · 2 section(s) · 7 field(s) · UI LIVE · DB UNBOUND
@@ -548,18 +714,6 @@ Screen: 1 page(s) · 2 section(s) · 7 field(s) · UI LIVE · DB UNBOUND
 | EoE: Diagnosis, Dietary/Pharmacologic Treatment, and Dilation | EoE Treatment: PPI, Topical Steroids, Dupilumab, Diet, Dilation | `eoe_dupilumab` | Dupilumab (Dupixent) for EoE | `select` |  |  |  |
 | EoE: Diagnosis, Dietary/Pharmacologic Treatment, and Dilation | EoE Treatment: PPI, Topical Steroids, Dupilumab, Diet, Dilation | `eoe_dilation` | Esophageal Dilation and Dietary Therapy — dilation: for fibrostenotic EoE (rings, stricture, food impaction); does NOT treat eosinophilic inflammation; symptoms improved but histology unchanged; endoscopic dilation: Savary-Gilliard wire-guided bougie OR through-the-scope (TTS) balloon dilators; target diameter: 15-18 mm (adult); conservative step-up (1-2 mm per session); high perforation risk in EoE if not aware (warn patient; increased vs standard esophageal dilation; subcutaneous emphysema); concurrent anti-inflammatory therapy recommended; serial dilations Q3-6 months PRN; dietary therapy: elemental diet (amino acid formula; removes all food antigens): 90%+ remission rate; impractical long-term for most adults; used in pediatric refractory; empiric elimination: SFED (6-food elimination diet: milk, wheat, egg, soy, peanuts, seafood): remission 72%; FFED (4-food: milk, wheat, egg, soy): 54%; 2-FED (milk + wheat): 43%; sequential reintroduction one food every 6 weeks + EGD to identify trigger; personalized allergen testing-directed diets: lower overall efficacy; allergy referral for IgE-mediated food allergy; EoE nutrition support counseling; dietitian referral essential for dietary management; strict dietary adherence required; psychological support for food restriction | `text` |  |  |  |
 | EoE: Diagnosis, Dietary/Pharmacologic Treatment, and Dilation | EoE Treatment: PPI, Topical Steroids, Dupilumab, Diet, Dilation | `eoe_notes` | EoE Management Notes and Gastroenterology/Allergy/Immunology/Nutrition/ENT Coordination | `textarea` |  |  |  |
-
-### Eosinophilic Esophagitis — `gastroenterology_eosinophilic_esophagitis_cf`
-
-Screen: 1 page(s) · 3 section(s) · 5 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Eosinophilic Esophagitis: Diagnosis, Dietary Elimination, PPI, Swallowed Steroids, Dupilumab, and Dilation | EoE Diagnosis: Endoscopy EREFS Score, Biopsy 15 Eos/HPF, Allergy Trigger, and PPI-Responsive Classification | `eoe_class` | Eosinophilic Esophagitis Diagnosis: Symptoms: Dysphagia Adults; Food Impaction Emergency; Vomiting Children; Heartburn; Chest Pain; Endoscopy Features EREFS Score: E Edema: Mucosal Pallor 0-1; R Rings Fixed Trachealization 0-3; E Exudates White Spots 0-2; F Furrows Linear Furrowing 0-2; S Stricture 0-1; Total 0-9 Higher Worse; Histology Required: At Least 15 Eosinophils Per High-Power Field Eos/HPF; Both Proximal Mid Distal Biopsies Needed; PPI Trial First All Cases: Standard Dose 8 Weeks Then Repeat Endoscopy; PPI-Responsive EoE Now Same Pathophysiology as EoE Not Separate; Dietary Triggers: Cow Milk Most Common 50-60%; Wheat 40%; Egg Soy Nuts Seafood; Six-Food Elimination Diet SFED Most Effective; Four-Food FFED Milk Wheat Egg Soy; Step-Up vs Step-Down Strategies; Reintroduction Endoscopy After Each Food Reintroduced; Allergy Testing IgE Serum RAST Less Predictive Food Triggers; Patch Testing More Predictive But Inconsistent; Molecular: TSLP IL-5 IL-13 IL-33 Type 2 Pathway; Th2 Similar to Atopic Dermatitis Asthma; TGF-beta Fibrosis Subepithelial Remodeling; CCL26 Eotaxin-3 Eosinophil Chemoattractant; Gene Expression Profile EGIDs; EoE in Atopic Patients 10%; Comorbidities Allergic: Asthma 30%; Allergic Rhinitis 50%; Atopic Dermatitis; Food Allergy; Connective Tissue Disorders Marfan Ehlers-Danlos; Down Syndrome; Celiac Disease Overlap; Anti-Reflux Medications Proton Pump Inhibitors; H2 Blockers Second; Stricture Rings Require Dilation Even If Inflammation Controlled | `select` |  |  |  |
-| Eosinophilic Esophagitis: Diagnosis, Dietary Elimination, PPI, Swallowed Steroids, Dupilumab, and Dilation | EoE Diagnosis: Endoscopy EREFS Score, Biopsy 15 Eos/HPF, Allergy Trigger, and PPI-Responsive Classification | `eoe_workup` | EoE Workup and Dietary Trigger Assessment | `text` |  |  |  |
-| Eosinophilic Esophagitis: Diagnosis, Dietary Elimination, PPI, Swallowed Steroids, Dupilumab, and Dilation | EoE Treatment: Dietary Elimination, PPI, Swallowed Steroids, Dupilumab, and Esophageal Dilation | `eoe_treatment` | EoE Treatment: PPI Proton Pump Inhibitors: Omeprazole 40mg BID or Pantoprazole 40mg BID 8 Weeks Then Assess; Indefinite Maintenance; PPI Can Reduce Eosinophils Up to 50%; Dietary Elimination Therapy: Two-Food Elimination Milk Wheat; Four-Food Milk Wheat Egg Soy; Six-Food SFED All 6 Groups; Most Effective for Long-Term Remission; Requires Endoscopy After Each Reintroduction; Dietitian Essential; Elemental Formula Children Refractory; Swallowed Corticosteroids Topical: Fluticasone 440-880mcg Puffed Swallowed Without Spacer BID-QID; Budesonide Oral Viscous BIS Slurry Budesonide Capsules 2-4mg Mixed Honey Sucralose; Jocasta Budesonide Orodispersible 1mg BID-QID FDA 2023 EoE; Jorveza 2 Tables BID EU EoE Budesonide; Histological Response 70-80%; No Swallowing or Eating 30 Minutes After; Side Effects Esophageal Candidiasis Oral Thrush; Biologic: Dupilumab Dupixent FDA 2022 First Biologic EoE: IL-4R Alpha Block IL-4 IL-13 TRISTAN Trial; 300mg Q2W SC; Histological Remission 60% vs 5%; Dysphagia Improvement; Benefit Atopic Comorbidities Simultaneously; SE Injection Site Reaction Conjunctivitis; Emerging Biologics: Benralizumab Anti-IL-5 Receptor MESSINA Trial; Cendakimab Anti-IL-13 Receptor; Mepolizumab Anti-IL-5; Phase 3 Trials Ongoing; Dilation Endoscopic: Indicated Symptomatic Rings Strictures or Narrow-Caliber Esophagus Below 13mm; After Inflammation Controlled Preferred; Savary Mallory Bougienage or Through-Scope Balloon; Maximum Dilation 16-18mm; Immediate Symptom Relief; Does Not Treat Inflammation; May Need Repeated Every 6-18M; Perforation Risk 0.3-0.5%; Pain Post-Dilation 24H; Esophagram Pre-Dilation If Length Stricture; Maintenance Therapy Indefinitely Required All Patients | `select` |  |  |  |
-| Eosinophilic Esophagitis: Diagnosis, Dietary Elimination, PPI, Swallowed Steroids, Dupilumab, and Dilation | EoE Treatment: Dietary Elimination, PPI, Swallowed Steroids, Dupilumab, and Esophageal Dilation | `eoe_notes_detail` | EoE Management Plan and Notes: EREFS Score Baseline, Biopsy Peak Eos/HPF, PPI Response, Dietary Trigger Identified Milk Wheat, Elimination Diet Plan 2-Food 4-Food 6-Food, Dietitian Referral, Swallowed Steroid Fluticasone Budesonide, Dupilumab Plan Atopic Comorbidities, Emerging Biologic Trial, Dilation Need Stricture Rings, Endoscopy Monitoring Schedule, Coordination Notes | `textarea` |  |  |  |
-| Eosinophilic Esophagitis: Diagnosis, Dietary Elimination, PPI, Swallowed Steroids, Dupilumab, and Dilation | EoE Management Notes | `eoe_mgmt_notes` | EoE Management Notes and Gastroenterology GI Endoscopy Dilation/Allergy-Immunology Food Trigger Identification Skin Prick Testing/Registered Dietitian 6-Food Elimination Reintroduction Plan/Pediatric Gastroenterology If Child/Dermatology Atopic Dermatitis Dupilumab/Pulmonology Asthma Dupilumab Dual Benefit/Pharmacy Dupilumab Prior Authorization Swallowed Steroid Technique Education/Speech Therapy Dysphagia Severe/Coordination Notes | `textarea` |  |  |  |
 
 ### Eosinophilic Esophagitis (EoE) — `eosinophilic_esophagitis_cf`
 
@@ -1118,112 +1272,3 @@ Screen: 1 page(s) · 2 section(s) · 10 field(s) · UI LIVE · DB UNBOUND
 | Short Bowel Syndrome (SBS): Management and Intestinal Rehabilitation | Rehabilitation and Medical Therapy | `sbs_oxalate` | Oxalate Nephrolithiasis Prevention (SBS with Colon) | `select` |  |  |  |
 | Short Bowel Syndrome (SBS): Management and Intestinal Rehabilitation | Rehabilitation and Medical Therapy | `sbs_intestinal_transplant` | Intestinal Transplant Evaluation | `select` |  |  |  |
 | Short Bowel Syndrome (SBS): Management and Intestinal Rehabilitation | Rehabilitation and Medical Therapy | `sbs_notes` | SBS Management Notes and Gastroenterology/Nutrition/Surgery/Nephrology Coordination | `textarea` |  |  |  |
-
-### Ulcerative Colitis — `gastro_ulcerative_colitis_cf`
-
-Screen: 1 page(s) · 4 section(s) · 25 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Ulcerative Colitis Management | Disease Extent and Activity | `uc_montreal_extent` | Montreal Classification (Extent) | `select` |  |  |  |
-| Ulcerative Colitis Management | Disease Extent and Activity | `uc_current_activity` | Disease Activity (Mayo Score) | `select` |  |  |  |
-| Ulcerative Colitis Management | Disease Extent and Activity | `uc_stool_frequency` | Stool Frequency per Day (above normal) | `number` |  |  |  |
-| Ulcerative Colitis Management | Disease Extent and Activity | `uc_rectal_bleeding` | Rectal Bleeding | `select` |  |  |  |
-| Ulcerative Colitis Management | Disease Extent and Activity | `uc_physician_global` | Physician Global Assessment | `select` |  |  |  |
-| Ulcerative Colitis Management | Disease Extent and Activity | `uc_endoscopic_finding` | Last Endoscopic Finding (Mayo subscore) | `select` |  |  |  |
-| Ulcerative Colitis Management | Disease Extent and Activity | `uc_scope_date` | Last Colonoscopy Date | `date` |  |  |  |
-| Ulcerative Colitis Management | Laboratory Monitoring | `uc_crp` | CRP (mg/L) | `number` |  |  |  |
-| Ulcerative Colitis Management | Laboratory Monitoring | `uc_esr` | ESR (mm/hr) | `number` |  |  |  |
-| Ulcerative Colitis Management | Laboratory Monitoring | `uc_fecal_calprotectin` | Fecal Calprotectin (mcg/g) | `number` |  |  |  |
-| Ulcerative Colitis Management | Laboratory Monitoring | `uc_albumin` | Albumin (g/dL) | `number` |  |  |  |
-| Ulcerative Colitis Management | Laboratory Monitoring | `uc_hgb` | Hemoglobin (g/dL) | `number` |  |  |  |
-| Ulcerative Colitis Management | Laboratory Monitoring | `uc_wbc` | WBC (x10^9/L) | `number` |  |  |  |
-| Ulcerative Colitis Management | Laboratory Monitoring | `uc_biologic_trough` | Biologic Trough Level (mcg/mL) | `number` |  |  |  |
-| Ulcerative Colitis Management | Laboratory Monitoring | `uc_anti_drug_ab` | Anti-Drug Antibodies | `select` |  |  |  |
-| Ulcerative Colitis Management | Medical Therapy | `uc_maintenance_agent` | Maintenance Agent | `select` |  |  |  |
-| Ulcerative Colitis Management | Medical Therapy | `uc_steroid_dependent` | Steroid Dependence | `select` |  |  |  |
-| Ulcerative Colitis Management | Medical Therapy | `uc_5asa_dose` | Mesalamine Dose and Formulation | `text` |  |  |  |
-| Ulcerative Colitis Management | Medical Therapy | `uc_biologic_combination` | Combination with Immunomodulator | `select` |  |  |  |
-| Ulcerative Colitis Management | Surveillance and Surgery | `uc_crc_surveillance` | CRC Surveillance (IBD 8+ years, E2/E3) | `select` |  |  |  |
-| Ulcerative Colitis Management | Surveillance and Surgery | `uc_dysplasia_found` | Dysplasia on Surveillance | `select` |  |  |  |
-| Ulcerative Colitis Management | Surveillance and Surgery | `uc_psc_coinfection` | Primary Sclerosing Cholangitis (PSC) | `select` |  |  |  |
-| Ulcerative Colitis Management | Surveillance and Surgery | `uc_colectomy_discussion` | Colectomy Discussion | `select` |  |  |  |
-| Ulcerative Colitis Management | Surveillance and Surgery | `uc_extraintestinal` | Extraintestinal Manifestations | `textarea` |  |  |  |
-| Ulcerative Colitis Management | Surveillance and Surgery | `uc_notes` | Additional Notes | `textarea` |  |  |  |
-
-### Ulcerative Colitis — `gastroenterology_ulcerative_colitis_cf`
-
-Screen: 1 page(s) · 3 section(s) · 5 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Ulcerative Colitis: Disease Classification, Activity Assessment, and Biologic Therapy | UC Diagnosis: Montreal Classification, Mayo Score, and Endoscopic Assessment | `uc_class` | UC Montreal Classification: Extent E1 Proctitis To Rectosigmoid; E2 Left-Sided To Splenic Flexure; E3 Extensive Pancolitis; Severity S0 Remission; S1 Mild Below 4 Stools Minimal Blood; S2 Moderate 4-6 Stools Moderate Blood Minimal Systemic; S3 Severe Above 6 Bloody Stools Systemic Symptoms Tachycardia Fever Anemia CRP Elevated; Mayo Score: Stool Frequency 0-3; Rectal Bleeding 0-3; Physician Global Assessment 0-3; Endoscopic Sub-Score 0-3; Total 0-12; Endoscopic Score 0-1 Remission 2-3 Moderate-Severe; Partial Mayo; UCEIS UC Endoscopic Index Severity; Fecal Calprotectin Above 150-250 Active; SCCAI Simple Clinical Colitis Activity; Acute Severe UC Truelove-Witts; Hospitalization Criteria; CMV Colitis Superinfection Biopsy Immunocompromised; C-Diff Testing; Dysplasia Surveillance Pancolitis 8-10 Years Annual Chromoendoscopy; PSC Annual Colonoscopy | `select` |  |  |  |
-| Ulcerative Colitis: Disease Classification, Activity Assessment, and Biologic Therapy | UC Diagnosis: Montreal Classification, Mayo Score, and Endoscopic Assessment | `uc_features` | UC Clinical Features and Extraintestinal Manifestations: Bloody Diarrhea Cardinal Feature; Tenesmus; Urgency; Fecal Incontinence Severe; Mucus; Cramping; Weight Loss Severe; Extraintestinal EIM: Peripheral Arthritis Ankylosing Spondylitis; Erythema Nodosum; Pyoderma Gangrenosum; Uveitis; Primary Sclerosing Cholangitis PSC 5-8% UC; PSC ANCA Positive; Thromboembolism VTE DVT PE IBD Risk; Acute Severe UC Hospitalization IV Steroids Cyclosporine Infliximab Rescue Colectomy; Toxic Megacolon Abdominal X-Ray Transverse Colon Above 6cm; Perforation; Surgery Rates 10-15% Lifetime UC; IPAA Ileal Pouch Anal Anastomosis J-Pouch Mucosectomy; Total Proctocolectomy; Pouchitis Antibiotics Ciprofloxacin Metronidazole; Vedolizumab Pouchitis Indication 2023; Diversion Ileostomy Bridge; Colorectal Cancer Surveillance -- UC CLINICAL PRESENTATION AND EXTRAINTESTINAL MANIFESTATIONS: CARDINAL SYMPTOMS [RECTAL BLEEDING; URGENT DIARRHEA; TENESMUS]: BLOODY DIARRHEA [PRINCIPAL SYMPTOM; FREQUENCY CORRELATES WITH SEVERITY]; TENESMUS [FREQUENT URGENCY FEEL INCOMPLETE EVACUATION; RECTAL DISEASE]; MUCUS DISCHARGE; CRAMPING/PAIN [LLQ OR DIFFUSE; ASSOCIATED URGENCY]; NOCTURNAL DIARRHEA [MARKER SEVERITY]; WEIGHT LOSS [MODERATE-SEVERE PROLONGED]; FATIGUE [COMMON; IRON DEFICIENCY; INFLAMMATION]; EXTRAINTESTINAL MANIFESTATIONS [EIM]: GUT-PARALLEL: PERIPHERAL ARTHRITIS TYPE 1 [PAUCIARTICULAR; LARGE JOINTS; FLARES WITH BOWEL]; ERYTHEMA NODOSUM [SHIN NODULES]; ORAL ULCERS; GUT-INDEPENDENT: ANKYLOSING SPONDYLITIS/SACROILIITIS [HLA-B27; ANTI-TNF EFFECTIVE BOTH]; PYODERMA GANGRENOSUM [NECROTIC ULCERS; ANTI-TNF CYCLOSPORINE]; UVEITIS ANTERIOR [OPHTHALMOLOGY; TOPICAL STEROIDS]; PSC [PRIMARY SCLEROSING CHOLANGITIS; 5-8% UC; BILIARY STRICTURES; BEADED APPEARANCE CHOLANGIOGRAM; URSODIOL; ANNUAL COLONOSCOPY ALL PSC-UC; DOMINANT STRICTURE CHOLANGITIS; LIVER TRANSPLANT END-STAGE]; HEPATITIS B REACTIVATION [SCREEN ALL BEFORE BIOLOGICS; VACCINATE; PROPHYLACTIC ENTECAVIR IF CORE ANTIBODY POSITIVE]; ACUTE SEVERE UC [HOSPITALIZED MANAGEMENT]: IV METHYLPREDNISOLONE [60 mg/DAY DIVIDED; RESPONSE ASSESSMENT 3-5 DAYS]; IV HYDROCORTISONE ALTERNATIVE; RESCUE THERAPY IF INADEQUATE RESPONSE [INFLIXIMAB 5 mg/kg COLECTOMY-SPARING; CYCLOSPORINE 2-4 mg/kg/DAY IV]; SURGICAL REFERRAL EARLY [COLORECTAL SURGERY INVOLVEMENT DAY 1 HOSPITALIZATION]; TOXIC MEGACOLON [TRANSVERSE COLON ABOVE 6cm ABDOMINAL XRAY; BOWEL WALL EDEMA; NG TUBE; MINIMIZE OPIOIDS ANTIDIARRHEALS; URGENT COLECTOMY]; PERFORATION [EMERGENCY COLECTOMY]; SURGERY UC [LIFETIME 10-15%; INDICATIONS: MEDICALLY REFRACTORY; DYSPLASIA/CRC; ACUTE SEVERE; TOXIC MEGACOLON]: TOTAL PROCTOCOLECTOMY + IPAA [J-POUCH; GOLD STANDARD ELECTIVE; MUCOSECTOMY OR DOUBLE-STAPLE ANASTOMOSIS; 3-STAGE PROCEDURE]; POUCHITIS [MOST COMMON COMPLICATION IPAA; 50% LIFETIME; CIPROFLOXACIN 500 mg BID x2W; METRONIDAZOLE; VEDOLIZUMAB [REMEDI-HV TRIAL: VEDOLIZUMAB FDA 2023 POUCHITIS]] | `text` |  |  |  |
-| Ulcerative Colitis: Disease Classification, Activity Assessment, and Biologic Therapy | UC Medical Therapy: 5-ASA, Advanced Biologics, and Small Molecule Agents | `uc_treatment` | UC Medical Treatment: Mild-Moderate E1-E2: 5-ASA Mesalamine Oral 2-4.8g QD; Mesalamine Suppository 1g QHS Proctitis; Mesalamine Enema 4g QHS Left-Sided; Combination Oral+Rectal Superior; Sulfasalazine 500mg-4g QD Arthritis Benefit; Balsalazide; Maintenance 5-ASA Indefinitely; Corticosteroids Induction Only: Prednisone 40-60mg Oral; Budesonide MMX 9mg Mild-Moderate Left-Sided; Rectal Hydrocortisone Foam; Moderate-Severe Biologics First-Line: Vedolizumab 300mg IV Q8W Gut-Selective GEMINI; Infliximab 5mg/kg IV W0 W2 W6 Q8W; Adalimumab 160-80-40mg Q2W; Golimumab SQ 200mg 100mg Q4W; Ustekinumab IV Induction then SQ Q8W UNIFI; Risankizumab 1200mg IV x3 then 360mg SQ Q8W TRUE NORTH INSPIRE; Ozanimod Zeposia S1P1 0.92mg QD True North; Etrasimod Velsipity 2mg QD; Filgotinib Jyseleca EU 200mg QD JAK1; Tofacitinib Xeljanz 10mg BID x8W then 5mg BID JAK1/2 Faster; VDZ Safer; TDM Infliximab Trough Above 3-5 | `select` |  |  |  |
-| Ulcerative Colitis: Disease Classification, Activity Assessment, and Biologic Therapy | UC Medical Therapy: 5-ASA, Advanced Biologics, and Small Molecule Agents | `uc_notes_detail` | UC Management Plan and Notes: Montreal Extent and Severity, Mayo Score, Calprotectin CRP, Current Therapy and Duration, Biologic Trough Anti-Drug Antibody, Mucosal Healing Status Last Scope, PSC Status, Dysplasia Surveillance Schedule, Vaccination Status Before Biologic, Acute Severe UC Protocol if Hospitalized, Surgical Referral Status, J-Pouch Notes, Coordination Notes | `textarea` |  |  |  |
-| Ulcerative Colitis: Disease Classification, Activity Assessment, and Biologic Therapy | UC Management Notes | `uc_mgmt_notes` | UC Management Notes and Gastroenterology IBD Specialist/Colorectal Surgery IPAA J-Pouch/Pharmacy 5-ASA Biologic TDM/Hepatology PSC/Radiology CT Abdomen/Pathology Biopsy CMV Dysplasia/Dermatology PG/Rheumatology EIM Arthritis/Ophthalmology Uveitis/Social Work Financial Aid/Nursing Education/Coordination Notes | `textarea` |  |  |  |
-
-### Ulcerative Colitis Advanced — `gastroenterology_ulcerative_colitis_advanced_cf`
-
-Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Ulcerative Colitis — Biologic and JAK Therapy | UC Biologic and Small Molecule Selection | `uc_f1` | UC Assessment and Biologic Selection: ACTIVITY: Mayo Score 0-12; Partial Mayo Clinical (Stool Frequency; Bleeding; PGA); BIOMARKERS: Fecal Calprotectin Over 250 = Active; Target Under 50-100 Remission; CRP; Albumin; TREAT-TO-TARGET: Clinical Plus Endoscopic Remission (Mayo Endo Score 0-1); Histologic Emerging; ANTI-TNF: Infliximab 5 mg/kg IV 0/2/6W Q8W (ACT-1/2); Adalimumab 160/80/40 mg Q2W; Combination with Thiopurine Prevents Antibodies; TDM Trough Over 3-5 mcg/mL Infliximab; VEDOLIZUMAB 300 mg IV 0/2/6W Q8W or SQ Q2W (GEMINI; Gut-Selective; Safer Systemic Infections; Prefer Elderly; Immunocompromised; Malignancy History; Slower Onset 14W); USTEKINUMAB IV Weight-Based Induction Then 90 mg SQ Q8W (UNIFI; Good Safety Profile; Prior TNF Failure) | `text` |  |  |  |
-| Ulcerative Colitis — Biologic and JAK Therapy | UC Biologic and Small Molecule Selection | `uc_f2` | UC JAK Inhibitors and S1P Modulators: Tofacitinib 10 mg BID x8W Then 5-10 mg BID Maintenance (OCTAVE; Fastest Onset; Boxed Warning MACE VTE Malignancy; Avoid Age Over 50 with CVD Risk Factors; Lipids; CK; Live Vaccines Stop); Upadacitinib 45 mg QD Induction Then 15 mg Maintenance (U-ACHIEVE; U-ACCOMPLISH; Selective JAK1; Acne; CK; Herpes Zoster; Better Safety Than Tofacitinib); Ozanimod 0.92 mg QD S1P (TRUE NORTH; Lymphopenia; Cardiac Monitoring First Dose); Etrasimod 2 mg QD (ELEVATE UC) | `select` |  |  |  |
-| Ulcerative Colitis — Biologic and JAK Therapy | Severe UC and Colectomy | `uc_f3` | Severe Acute UC Management: TRUELOVE-WITTS SEVERE: 6+ Bloody Stools/Day Plus Systemic Toxicity (Fever Over 37.8C; Tachycardia Over 90; Hgb Under 10.5; ESR Over 30); TREATMENT: IV Methylprednisolone 40-60 mg/day or IV Hydrocortisone 100 mg Q8H; NPO; IV Fluids; DVT Prophylaxis; Rule Out CDiff; Rule Out CMV (Biopsy); ASSESS Day 3 (Oxford Score: CRP Over 45 Plus 9+ Stools = 85% Colectomy Risk); RESCUE THERAPY If Not Responding: INFLIXIMAB 5 mg/kg IV (CYSIF Trial; ACCELERATED 3-Dose 0-3-7 Days If Very Ill); Cyclosporine 2-4 mg/kg/day IV Alternative; COLECTOMY DAY 5-7 If No Response; TOXIC MEGACOLON (Transverse Over 6 cm; Peritoneal Signs; Fever; Tachycardia): SURGICAL EMERGENCY; SURGERY: Subtotal Colectomy Plus Ileostomy; IPAA Ileal Pouch Anal Anastomosis Elective Later | `text` |  |  |  |
-| Ulcerative Colitis — Biologic and JAK Therapy | Severe UC and Colectomy | `uc_f4` | UC Monitoring and Special Populations: PRE-BIOLOGIC: TB IGRA; HBV Screen (HBsAg; HBcAb; Prophylaxis Entecavir If HBsAg+); HIV; Vaccines Updated; 5-ASA Oral Mesalamine Mild-Moderate; Not Sufficient Moderate-Severe Requiring Biologics; DYSPLASIA SURVEILLANCE: Pancolitis Colonoscopy Q1-2 Years After 8-10 Years; PSC-UC Annual From Diagnosis; PREGNANCY: Continue Infliximab Through Delivery; Vedolizumab Generally Safe; MTX Contraindicated; Tofacitinib/Upadacitinib Avoid; Stop Biologics 3rd Trimester Only If Stable Deep Remission (Risk Flare vs. Neonatal Immunosuppression); Neonates Avoid Live Vaccines x6 Months if Exposed to Anti-TNF In Utero; PSC OVERLAP: Ursodiol; Annual Cholangioscopy; Immunosuppression Does Not Prevent PSC Progression; CRC Risk 2x Higher PSC-UC | `text` |  |  |  |
-
-### Ulcerative Colitis Management — `gastroenterology_uc_management_cf`
-
-Screen: 1 page(s) · 3 section(s) · 17 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Ulcerative Colitis Management | Disease Characterization and Activity | `uc_extent` | UC Extent (Montreal Classification) | `select` |  |  |  |
-| Ulcerative Colitis Management | Disease Characterization and Activity | `uc_disease_severity` | Current Disease Activity (Mayo Score / Simple Clinical Colitis Activity Index) | `select` |  |  |  |
-| Ulcerative Colitis Management | Disease Characterization and Activity | `uc_stool_freq` | Average Daily Stool Frequency (last 2 weeks) | `text` |  |  |  |
-| Ulcerative Colitis Management | Disease Characterization and Activity | `uc_blood_stool` | Blood in Stool | `select` |  |  |  |
-| Ulcerative Colitis Management | Disease Characterization and Activity | `uc_fecal_calprotectin` | Fecal Calprotectin (mcg/g) — below 50 = remission; 50-250 = borderline; above 250 = active inflammation | `text` |  |  |  |
-| Ulcerative Colitis Management | Disease Characterization and Activity | `uc_crp` | CRP (mg/L) | `text` |  |  |  |
-| Ulcerative Colitis Management | Disease Characterization and Activity | `uc_hgb` | Hemoglobin (g/dL) — iron deficiency anemia from chronic blood loss | `text` |  |  |  |
-| Ulcerative Colitis Management | Endoscopy and Surveillance | `uc_last_scope` | Date of Most Recent Colonoscopy | `text` |  |  |  |
-| Ulcerative Colitis Management | Endoscopy and Surveillance | `uc_mayo_endoscopic` | Mayo Endoscopic Score (MES) | `select` |  |  |  |
-| Ulcerative Colitis Management | Endoscopy and Surveillance | `uc_dysplasia_surveillance` | Colorectal Cancer / Dysplasia Surveillance | `select` |  |  |  |
-| Ulcerative Colitis Management | Endoscopy and Surveillance | `uc_psc` | Primary Sclerosing Cholangitis (PSC) Comorbidity | `select` |  |  |  |
-| Ulcerative Colitis Management | Medical Treatment Plan | `uc_aminosalicylate` | Aminosalicylate (5-ASA) — first-line for mild-moderate UC | `select` |  |  |  |
-| Ulcerative Colitis Management | Medical Treatment Plan | `uc_steroid` | Corticosteroids | `select` |  |  |  |
-| Ulcerative Colitis Management | Medical Treatment Plan | `uc_biologic` | Biologic or Small Molecule Therapy | `select` |  |  |  |
-| Ulcerative Colitis Management | Medical Treatment Plan | `uc_colectomy_discussion` | Surgical Discussion | `select` |  |  |  |
-| Ulcerative Colitis Management | Medical Treatment Plan | `uc_vaccinations` | Vaccination Status on Immunosuppression | `select` |  |  |  |
-| Ulcerative Colitis Management | Medical Treatment Plan | `uc_notes` | UC Management Notes | `textarea` |  |  |  |
-
-### Upper GI Bleed — `gastroenterology_upper_gi_bleeding_cf`
-
-Screen: 1 page(s) · 1 section(s) · 2 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Upper GI Bleeding — Risk Stratification and Endoscopy | Assessment and Treatment | `ugib_f1` | UGIB Evaluation: ETIOLOGY (PEPTIC ULCER DISEASE PUD Most Common 50 pct; H Pylori NSAIDs Aspirin; Duodenal Anterior Most Perforate; Posterior GDA Bleed; PORTAL HYPERTENSION VARICEAL 15-20 pct; Esophageal Gastric Varices; Highest Mortality; MALLORY-WEISS TEARS 5-10 pct; Vomiting Forceful; ANGIODYSPLASIA Arteriovenous Malformations; MALIGNANCY; DIEULAFOY LESION Aberrant Artery; AORTOENTERIC FISTULA Post AAA Repair; Sentinel Bleed; HEMOBILIA Trauma); PRESENTATION (Hematemesis Fresh Blood Or Coffee Grounds; Melena Black Tarry Stool Odor Upper Source); INITIAL MANAGEMENT RESUSCITATION: TWO LARGE BORE IVs 18G Or Larger Antecubital; NS LR Crystalloid FIRST 1-2L; PRBCS TRANSFUSE Hgb Under 7 (Or Under 8 CAD Active Coronary; Portal Hypertension Conservative Strategy); CROSSMATCH 2-4 UNITS; FFP PLATELTS If Coagulopathy Active Variceal; REVERSE ANTICOAGULATION (Vitamin K Warfarin; PCC 4-Factor Kcentra Fast Reversal; Idarucizumab Dabigatran; Andexanet Alfa Factor Xa Rivaroxaban Apixaban; Hold AC); AIRWAY ASSESS (Massive Hematemesis Intubate Before Endoscopy; Risk Aspiration); RISK STRATIFICATION: GLASGOW-BLATCHFORD SCORE GBS PRE-ENDOSCOPY (BUN Hemoglobin SBP HR Melena Syncope Hepatic Disease Heart Failure; GBS 0 = Outpatient Safe No Intervention Needed; Sensitivity 99 pct Zero Score Safe Discharge); ROCKALL SCORE POST-ENDOSCOPY (Age SBP HR Comorbidity Diagnosis Stigmata; Low Risk Score Under 3; High Risk Score Over 8 30-Day Rebleed Mortality); FORREST CLASSIFICATION: Ia Active Spurting; Ib Active Oozing; IIa Visible Vessel; IIb Adherent Clot; IIc Flat Pigmented Spot; III Clean Base; Ia IIb High Rebleed Risk 50-90 pct; III Under 5 pct; ENDOSCOPY TIMING (URGENT Within 12H If Active Bleeding Hemodynamic Instability; EARLY Within 24H Standard All UGIB; VERY EARLY 6H No Benefit SMASH Trial Unless Ongoing; Delay 24-72H If NOAC And Stable Reverse Or Wait; ADEQUATE Resuscitation BEFORE Scope) | `text` |  |  |  |
-| Upper GI Bleeding — Risk Stratification and Endoscopy | Assessment and Treatment | `ugib_f2` | PPI, Endoscopic Therapy, and Variceal Bleeding | `select` |  |  |  |
-
-### Upper GI Bleeding — `gastroenterology_ugib_management_cf`
-
-Screen: 1 page(s) · 2 section(s) · 5 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Acute UGIB: Risk Stratification, Resuscitation, and Endoscopic Therapy | UGIB Diagnosis, Risk Stratification, and Initial Resuscitation | `ugib_scores` | Glasgow-Blatchford Score, Rockall Score, and UGIB Risk Stratification | `select` |  |  |  |
-| Acute UGIB: Risk Stratification, Resuscitation, and Endoscopic Therapy | UGIB Diagnosis, Risk Stratification, and Initial Resuscitation | `ugib_resuscitation` | UGIB Resuscitation, Transfusion Strategy, and Pre-Endoscopy Management — RESUSCITATION: IV ACCESS: 2 large-bore IVs (16G or larger); aggressive resuscitation initially; BLOOD TRANSFUSION: RESTRICTIVE STRATEGY (TRICC trial analogy; VILLANUEVA Lancet 2013 UGIB trial: restrictive Hgb threshold below 7 g/dL [transfuse to Hgb 7-9] vs liberal below 9 [transfuse to 9-11]: RESTRICTIVE SUPERIOR; 6-week mortality 5% vs 9%; P=0.02; rebleed 10% vs 16%; restrictive reduces portal pressure + reduces esophageal variceal rebleed); EXCEPTION: variceal UGIB + massive hemorrhage: more liberal transfusion acceptable; ACTIVELY BLEEDING: transfuse regardless of Hgb; TARGET Hgb ABOVE 7 (above 8 if CAD or hemodynamic instability); FFP + PLATELETS: coagulopathy (INR above 1.5; platelets below 50k: transfuse before endoscopy); MASSIVE TRANSFUSION PROTOCOL (MTP) if exsanguinating; GOAL: hemostasis not euvolemia (over-resuscitation = dilutional coagulopathy + increased portal pressure + variceal rebleed); CIRRHOSIS SPECIAL CONSIDERATIONS: coagulopathy in cirrhosis is NOT the same as anticoagulant coagulopathy (cirrhosis = rebalanced hemostasis: low pro- AND anticoagulant factors; INR misleads; TEG/ROTEM better; avoid empirical FFP for elevated INR in cirrhosis without active coagulopathy); ANTIBIOTICS IN CIRRHOSIS: IV ceftriaxone 1 g/day x7 days (NORFLOXACIN 400 mg twice daily: same efficacy but less IV requirement; ceftriaxone preferred in advanced cirrhosis/ascites; reduces bacterial infections + bacteremia + improves survival; START immediately with suspected variceal UGIB); HEPATIC ENCEPHALOPATHY PREVENTION: lactulose NG or PO; rifaximin; reduce protein absorption with bleeding; PROTON PUMP INHIBITOR: IV PPI BEFORE ENDOSCOPY (HIGH-DOSE: omeprazole 80 mg IV bolus then 8 mg/h infusion OR pantoprazole equivalent; reduces stigmata of hemorrhage at endoscopy; reduces endoscopic interventions; ENDOSCOPY TIMING: non-variceal: within 24h for hemodynamically stable; URGENT within 12h if: continued active bleeding; hemodynamic instability; suspected variceal bleeding; ELECTIVE within 24h: GBS score above 0 stable; TIMING variceal UGIB: within 12h of presentation; OCTREOTIDE START PRE-ENDOSCOPY (variceal): somatostatin analog; 50 mcg IV bolus then 50 mcg/h infusion x5 days; reduces portal pressure; reduces variceal bleeding rate; start BEFORE endoscopy in suspected variceal UGIB; TERLIPRESSIN (ADH analog; 2 mg IV Q4h x 5 days: not available in US; superior to octreotide in some trials; European preferred); ERYTHROMYCIN 250 mg IV 30-120 min before endoscopy: gastric motility agent (increases gastric emptying of clots; improves visualization; reduces need for second endoscopy; PROKINETIC); metoclopramide alternative; DO NOT GIVE erythromycin if QTc prolonged; ANTICOAGULANT REVERSAL: warfarin + INR above 2.5: 4-factor PCC (prothrombin complex concentrate: Kcentra 25-50 IU/kg; faster than FFP; better volume; FDA 2013) + vitamin K 10 mg IV; DABIGATRAN: idarucizumab (Praxbind); FACTOR Xa INHIBITORS: andexanet alfa (AndexXa; FDA 2018); ciraparantag (pending); ANTIPLATELET REVERSAL: platelet transfusion if below 50k or antiplatelet + significant hemorrhage (DDDAVP for mild antiplatelet effect) | `text` |  |  |  |
-| Acute UGIB: Risk Stratification, Resuscitation, and Endoscopic Therapy | Endoscopic Hemostasis, Variceal Management, and Post-Procedure Care | `ugib_endoscopic` | Endoscopic Hemostasis Techniques for Non-Variceal UGIB | `select` |  |  |  |
-| Acute UGIB: Risk Stratification, Resuscitation, and Endoscopic Therapy | Endoscopic Hemostasis, Variceal Management, and Post-Procedure Care | `ugib_variceal` | Variceal Bleeding: Band Ligation, TIPS, Beta-Blockers, and Prophylaxis — ESOPHAGEAL VARICEAL BLEEDING: ACUTE MANAGEMENT: HEMOSTASIS ENDOSCOPY (within 12h): BAND LIGATION (EVL: endoscopic variceal ligation; banding device; first-line; superior to sclerotherapy; repeat every 2-4 weeks until eradication; fewer sessions needed); SCLEROTHERAPY (sodium tetradecyl sulfate; ethanolamine; polidocanol; injection into varix; more complications than EVL: mediastinitis; ulceration; stricture; use if ligation not possible); SENGSTAKEN-BLAKEMORE TUBE (esophageal balloon tamponade: SALVAGE bridge if massive uncontrolled variceal bleed and TIPS not immediately available; NOT first-line; complication: aspiration; esophageal rupture; limit 12-24h then definitive therapy); SELF-EXPANDING METAL STENTS (SX-Ella Danis: removable esophageal stent; bridge to TIPS; avoids risks of balloon tamponade; effective hemorrhage control without compromising endoscopy); TIPS (Transjugular Intrahepatic Portosystemic Shunt): EARLY TIPS (within 72h; especially within 24h for high-risk [Child-Pugh C or B + active bleeding at endoscopy]): PREEMPTIVE TIPS (GARCIA-PAGAN NEJM 2010: early TIPS vs pharmacological + endoscopic in high-risk variceal bleeding: actuarial probability rebleeding at 1 year 3% vs 50%); TIPS INDICATION: failed endoscopic + pharmacological therapy; refractory variceal bleed; prevention rebleed in high-risk (Child-Pugh C); TIPS TECHNIQUE: IR procedure; 8-12 mm polytetrafluoroethylene (PTFE-covered) stent from hepatic vein to portal vein; reduces portal pressure below 12 mmHg; echocardiogram before (TR; RV function: cardio-pulmonary reserve); CONTRAINDICATIONS: hepatic encephalopathy PRIOR to TIPS (worsens HE); primary biliary cholangitis; polycystic liver; severe hepatic failure; congestive heart failure; COMPLICATIONS: hepatic encephalopathy (increased ammonia delivery to systemic circulation: lactulose + rifaximin; adjust stent diameter if refractory HE); hepatic failure; stent occlusion (use covered stents: longer patency); SECONDARY PROPHYLAXIS (PREVENT REBLEED POST-ACUTE): NON-SELECTIVE BETA-BLOCKERS + EVL: NADOLOL or PROPRANOLOL (reduce portal pressure; reduce cardiac output + splanchnic vasoconstriction; initiate once hemostasis achieved; target HR 55-60 bpm); CARVEDILOL (ALPHA1 + NON-SELECTIVE BETA: PREDESCI trial: superior to EVL for high-risk varices primary prophylaxis; FDA for secondary prophylaxis); COMBINATION EVL + NSBB: BOTH required for secondary prophylaxis (reduce rebleed 30-40% vs each alone); PRIMARY PROPHYLAXIS (FIRST VARICEAL BLEED PREVENTION): BAVENO VII GUIDELINES: SMALL VARICES + LOW-RISK: NSBB if high-risk features (red signs; Child-Pugh C); MEDIUM-LARGE VARICES: NSBB preferred (propranolol 20-40 mg twice daily; nadolol 20-40 mg/day) OR EVL (EVL + NSBB if NSBB intolerant); HEPATIC VENOUS PRESSURE GRADIENT (HVPG): target below 12 mmHg = no variceal bleed risk; below 20% reduction from baseline = respond; GASTRIC VARICES: TIPS or BRTO (balloon-occluded retrograde transvenous obliteration: fills with sclerosant; favors fundal varices type 2; access via gastrorenal shunt) | `text` |  |  |  |
-| Acute UGIB: Risk Stratification, Resuscitation, and Endoscopic Therapy | Endoscopic Hemostasis, Variceal Management, and Post-Procedure Care | `ugib_notes` | Upper GI Bleeding Management Notes and Gastroenterology/GI Endoscopy/Hepatology/IR/Surgery/ICU/Nursing Coordination | `textarea` |  |  |  |
-
-### Wilson Disease — `gastroenterology_wilson_disease_cf`
-
-Screen: 1 page(s) · 1 section(s) · 2 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Wilson Disease — Copper Metabolism, Diagnosis, and Chelation Therapy | Wilson Disease Genetics, Diagnosis, and Clinical Features | `wd_f1` | Wilson Disease Evaluation: EPIDEMIOLOGY (1 IN 30000 BIRTHS; AUTOSOMAL RECESSIVE; ATP7B GENE CHROMOSOME 13; COPPER TRANSPORTING ATPase; OVER 500 MUTATIONS; PATHOPHYSIOLOGY (ATP7B DYSFUNCTION: FAILURE COPPER EXCRETION BILE; COPPER ACCUMULATES LIVER; SPILLS INTO BLOOD; DEPOSITS BRAIN CORNEA KIDNEY JOINTS; HEPATIC MANIFESTATIONS FIRST; NEUROPSYCHIATRIC DEVELOPS LATER; CLINICAL FEATURES (HEPATIC: ASYMPTOMATIC ELEVATED LFT; FATTY LIVER; ACUTE HEPATITIS; FULMINANT HEPATIC FAILURE WILSON CRISIS; CHRONIC LIVER DISEASE CIRRHOSIS; HEMOLYTIC ANEMIA COOMBS NEGATIVE WITH LIVER FAILURE CLUE; NEUROPSYCHIATRIC: DYSARTHRIA MOST COMMON EARLY NEUROLOGIC; TREMOR WRITER CRAMP; DYSTONIA PARKINSONISM; PSYCHIATRIC: PERSONALITY CHANGE DEPRESSION PSYCHOSIS; COGNITIVE DECLINE; KAYSER-FLEISCHER KF RINGS (CORNEAL COPPER DEPOSITION; DESCEMET MEMBRANE; SLIT LAMP EXAM REQUIRED; PRESENT NEUROPSYCHIATRIC VIRTUALLY ALL; ABSENT 50 pct HEPATIC PRESENTATION; NOT PATHOGNOMONIC ALSO PBC; SUNFLOWER CATARACT: COPPER LENS SLIT LAMP; DIAGNOSIS LEIPZIG SCORE (GREATER THAN 4 POINTS DIAGNOSIS; KF RINGS 2; NEUROPSYCHIATRIC 2; COOMBS NEG HEMOLYTIC ANEMIA 1; SERUM CERULOPLASMIN UNDER 0.1 g/L 2 OR UNDER 0.2 g/L 1; LIVER COPPER OVER 250 ug/g 2 OR 50-250 ug/g 1; URINARY COPPER OVER 2x ULN 1 OR OVER 5x ULN 2; ATP7B MUTATIONS BOTH ALLELES 4 BOTH 2) | `text` |  |  |  |
-| Wilson Disease — Copper Metabolism, Diagnosis, and Chelation Therapy | Wilson Disease Genetics, Diagnosis, and Clinical Features | `wd_f2` | Chelation Therapy, Monitoring, and Transplant | `select` |  |  |  |

@@ -143,26 +143,6 @@ Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables
 | Alert | Alert Information | `active` | Active | `text` |  | active |  |
 | Alert | Alert Information | `updatedAt` | Updated | `text` |  | updatedAt |  |
 
-### Patient Education — `patient_education_review_cf`
-
-Screen: 1 page(s) · 3 section(s) · 13 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Patient Education Documentation | Patient & Session | `patientId` | Patient | `typeahead` | Y |  |  |
-| Patient Education Documentation | Patient & Session | `educationDate` | Education Date | `date` | Y |  |  |
-| Patient Education Documentation | Patient & Session | `educator` | Educator / Provider | `typeahead` | Y |  |  |
-| Patient Education Documentation | Patient & Session | `sessionDuration` | Session Duration (minutes) | `number` |  |  |  |
-| Patient Education Documentation | Patient & Session | `learnersPresent` | Learner(s) Present | `select` |  |  |  |
-| Patient Education Documentation | Education Topics | `topicCategory` | Primary Topic Category | `select` | Y |  |  |
-| Patient Education Documentation | Education Topics | `topicDetails` | Topics Covered (detail) | `textarea` | Y |  |  |
-| Patient Education Documentation | Education Topics | `materialsGiven` | Education Materials Provided | `textarea` |  |  |  |
-| Patient Education Documentation | Learning Assessment | `learnerReadiness` | Learner Readiness to Learn | `select` |  |  |  |
-| Patient Education Documentation | Learning Assessment | `learnerUnderstanding` | Post-Education Understanding | `select` | Y |  |  |
-| Patient Education Documentation | Learning Assessment | `teachBackMethod` | Assessment Method | `select` |  |  |  |
-| Patient Education Documentation | Learning Assessment | `barriers` | Identified Barriers to Learning / Adherence | `textarea` |  |  |  |
-| Patient Education Documentation | Learning Assessment | `followUpPlan2` | Follow-Up Education Plan | `textarea` |  |  |  |
-
 ### Patient Education — `patient_education_cf`
 
 Screen: 1 page(s) · 3 section(s) · 14 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `CLAIMS`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`
@@ -183,6 +163,26 @@ Screen: 1 page(s) · 3 section(s) · 14 field(s) · UI LIVE · DB BUILT · table
 | Patient Education Materials | Teach-Back / Comprehension | `interpreterUsed` | Medical interpreter used for education session | `checkbox` |  |  |  |
 | Patient Education Materials | Teach-Back / Comprehension | `interpreterLanguage` | Interpreter Language | `text` |  |  |  |
 | Patient Education Materials | Teach-Back / Comprehension | `educationNotes` | Education Session Notes | `textarea` |  |  |  |
+
+### Patient Education — `patient_education_review_cf`
+
+Screen: 1 page(s) · 3 section(s) · 13 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Patient Education Documentation | Patient & Session | `patientId` | Patient | `typeahead` | Y |  |  |
+| Patient Education Documentation | Patient & Session | `educationDate` | Education Date | `date` | Y |  |  |
+| Patient Education Documentation | Patient & Session | `educator` | Educator / Provider | `typeahead` | Y |  |  |
+| Patient Education Documentation | Patient & Session | `sessionDuration` | Session Duration (minutes) | `number` |  |  |  |
+| Patient Education Documentation | Patient & Session | `learnersPresent` | Learner(s) Present | `select` |  |  |  |
+| Patient Education Documentation | Education Topics | `topicCategory` | Primary Topic Category | `select` | Y |  |  |
+| Patient Education Documentation | Education Topics | `topicDetails` | Topics Covered (detail) | `textarea` | Y |  |  |
+| Patient Education Documentation | Education Topics | `materialsGiven` | Education Materials Provided | `textarea` |  |  |  |
+| Patient Education Documentation | Learning Assessment | `learnerReadiness` | Learner Readiness to Learn | `select` |  |  |  |
+| Patient Education Documentation | Learning Assessment | `learnerUnderstanding` | Post-Education Understanding | `select` | Y |  |  |
+| Patient Education Documentation | Learning Assessment | `teachBackMethod` | Assessment Method | `select` |  |  |  |
+| Patient Education Documentation | Learning Assessment | `barriers` | Identified Barriers to Learning / Adherence | `textarea` |  |  |  |
+| Patient Education Documentation | Learning Assessment | `followUpPlan2` | Follow-Up Education Plan | `textarea` |  |  |  |
 
 ### Patient Goals — `patient_goals_cf`
 

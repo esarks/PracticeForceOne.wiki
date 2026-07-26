@@ -6,6 +6,173 @@ Every field of every published CF definition in these domains, exactly as the ru
 
 ## Billing
 
+### Billing Rules — `billing_rules_cf`
+
+Screen: 1 page(s) · 1 section(s) · 10 field(s) · UI LIVE · DB BUILT · tables `PAYERS_MASTER`, `PAYER_RULES`, `PRACTICES`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Billing Rule | Rule Details | `id` | Rule ID | `text` |  |  |  |
+| Billing Rule | Rule Details | `type` | Rule Type | `select` |  |  |  |
+| Billing Rule | Rule Details | `cptCode` | CPT Code | `text` |  |  |  |
+| Billing Rule | Rule Details | `maxUnits` | Max Units | `number` |  |  |  |
+| Billing Rule | Rule Details | `description` | Description | `textarea` |  |  |  |
+| Billing Rule | Rule Details | `rationale` | Rationale | `textarea` |  |  |  |
+| Billing Rule | Rule Details | `effectiveDate` | Effective Date | `date` |  |  |  |
+| Billing Rule | Rule Details | `payerName` | Payer (if payer-specific) | `text` |  |  |  |
+| Billing Rule | Rule Details | `timelyFilingDays` | Timely Filing Days | `number` |  |  |  |
+| Billing Rule | Rule Details | `modifier` | Modifier | `text` |  |  |  |
+
+### Charge Automation — `charge_capture_cf`
+
+Screen: 2 page(s) · 2 section(s) · 9 field(s) · UI LIVE · DB BUILT
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| ICD�?'CPT Auto-Suggest Rules | Charge Rule | `icdCode` | ICD-10 Code | `text` | Y | icdCode |  |
+| ICD�?'CPT Auto-Suggest Rules | Charge Rule | `cptCode` | CPT Code | `text` | Y | cptCode |  |
+| ICD�?'CPT Auto-Suggest Rules | Charge Rule | `description` | Description | `text` |  | description |  |
+| ICD�?'CPT Auto-Suggest Rules | Charge Rule | `autoSuggest` | Auto-Suggest on Charge Entry | `checkbox` |  | autoSuggest |  |
+| ICD�?'CPT Auto-Suggest Rules | Charge Rule | `active` | Active | `checkbox` |  | active |  |
+| Controlled Rx Policies | Controlled Substance Policy | `scheduleLevel` | CSA Schedule | `select` | Y | scheduleLevel |  |
+| Controlled Rx Policies | Controlled Substance Policy | `faxBanned` | Fax Banned | `checkbox` |  | faxBanned |  |
+| Controlled Rx Policies | Controlled Substance Policy | `requiresDeaNumber` | Requires DEA Number | `checkbox` |  | requiresDeaNumber |  |
+| Controlled Rx Policies | Controlled Substance Policy | `notes` | Policy Notes | `textarea` |  | notes |  |
+
+### Charge Details — `patient_charge_details_cf`
+
+Screen: 1 page(s) · 3 section(s) · 14 field(s) · UI LIVE · DB BUILT · tables `APPOINTMENTS`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Charges | PC / SC Split | `pcCharge` | PC Charge ($) | `number` |  |  |  |
+| Charges | PC / SC Split | `scCharge` | SC Charge ($) | `number` |  |  |  |
+| Charges | PC / SC Split | `totalCharge` | Total Charge ($) | `computed` |  |  |  |
+| Charges | Insurance & Copay | `expectedInsurancePayment` | Expected insurance payment ($) | `number` |  |  |  |
+| Charges | Insurance & Copay | `patientResponsibility` | Patient responsibility ($) | `number` |  |  |  |
+| Charges | Insurance & Copay | `copayAmount` | Copay amount ($) | `number` |  |  |  |
+| Charges | Insurance & Copay | `copayCollected` | Copay collected ($) | `number` |  |  |  |
+| Charges | Insurance & Copay | `copayWaived` | Copay waived | `checkbox` |  |  |  |
+| Charges | Insurance & Copay | `copayWaivedReason` | Waiver reason | `text` |  |  |  |
+| Charges | Write-Off & Notes | `writeOffAmount` | Write-off amount ($) | `number` |  |  |  |
+| Charges | Write-Off & Notes | `writeOffReason` | Write-off reason | `text` |  |  |  |
+| Charges | Write-Off & Notes | `feeScheduleOverride` | Fee schedule override | `checkbox` |  |  |  |
+| Charges | Write-Off & Notes | `overrideReason` | Override reason | `text` |  |  |  |
+| Charges | Write-Off & Notes | `statementNote` | Statement note | `text` |  |  |  |
+
+### Charge Entry — `cpt_charge_entry_cf`
+
+Screen: 1 page(s) · 4 section(s) · 22 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| CPT Charge Entry | Visit / Encounter | `patientId` | Patient | `typeahead` | Y |  |  |
+| CPT Charge Entry | Visit / Encounter | `encounterId` | Encounter ID | `text` | Y |  |  |
+| CPT Charge Entry | Visit / Encounter | `dos2` | Date of Service | `date` | Y |  |  |
+| CPT Charge Entry | Visit / Encounter | `renderingProvider` | Rendering Provider | `typeahead` | Y |  |  |
+| CPT Charge Entry | Visit / Encounter | `facilityType` | Facility Type | `select` |  |  |  |
+| CPT Charge Entry | CPT / Procedure Codes | `cpt1` | CPT Code 1 | `text` | Y |  |  |
+| CPT Charge Entry | CPT / Procedure Codes | `cpt1Modifier` | Modifier 1 | `text` |  |  |  |
+| CPT Charge Entry | CPT / Procedure Codes | `cpt1Units` | Units | `number` |  |  |  |
+| CPT Charge Entry | CPT / Procedure Codes | `cpt2` | CPT Code 2 | `text` |  |  |  |
+| CPT Charge Entry | CPT / Procedure Codes | `cpt2Modifier` | Modifier 2 | `text` |  |  |  |
+| CPT Charge Entry | CPT / Procedure Codes | `cpt3` | CPT Code 3 | `text` |  |  |  |
+| CPT Charge Entry | CPT / Procedure Codes | `cpt3Modifier` | Modifier 3 | `text` |  |  |  |
+| CPT Charge Entry | CPT / Procedure Codes | `additionalCPTs` | Additional CPTs / G-Codes | `textarea` |  |  |  |
+| CPT Charge Entry | Diagnoses (ICD-10) | `dx1` | Primary Diagnosis (ICD-10) | `text` | Y |  |  |
+| CPT Charge Entry | Diagnoses (ICD-10) | `dx2` | Secondary Diagnosis | `text` |  |  |  |
+| CPT Charge Entry | Diagnoses (ICD-10) | `dx3` | Third Diagnosis | `text` |  |  |  |
+| CPT Charge Entry | Diagnoses (ICD-10) | `dx4` | Fourth Diagnosis | `text` |  |  |  |
+| CPT Charge Entry | Billing & Compliance Notes | `e_m_level` | E/M Level Justification | `select` |  |  |  |
+| CPT Charge Entry | Billing & Compliance Notes | `timeIfUsed` | Total Time (minutes) — if time-based | `number` |  |  |  |
+| CPT Charge Entry | Billing & Compliance Notes | `telehealth95Modifier` | Telehealth: Modifier 95 appended; synchronous AV technology | `checkbox` |  |  |  |
+| CPT Charge Entry | Billing & Compliance Notes | `coderNotes` | Coder Notes / Flags | `textarea` |  |  |  |
+| CPT Charge Entry | Billing & Compliance Notes | `chargeStatus` | Charge Status | `select` | Y |  |  |
+
+### Charge Master — `charge_master_cf`
+
+Screen: 1 page(s) · 1 section(s) · 8 field(s) · UI LIVE · DB BUILT · tables `CHARGE_MASTER`, `PRACTICES`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| CPT Code | CPT Information | `cptCode` | CPT Code | `text` |  | cptCode |  |
+| CPT Code | CPT Information | `modifier` | Modifier | `text` |  | modifier |  |
+| CPT Code | CPT Information | `description` | Description | `text` |  | description |  |
+| CPT Code | CPT Information | `defaultChargeAmount` | Default Charge | `text` |  | defaultChargeAmount |  |
+| CPT Code | CPT Information | `defaultUnits` | Default Units | `text` |  | defaultUnits |  |
+| CPT Code | CPT Information | `active` | Active | `text` |  | active |  |
+| CPT Code | CPT Information | `effectiveDate` | Effective Date | `text` |  | effectiveDate |  |
+| CPT Code | CPT Information | `notes` | Notes | `textarea` |  | notes |  |
+
+### Charge Master — `CHARGE_MASTER`
+
+Screen: 1 page(s) · 1 section(s) · 10 field(s) · UI LIVE · DB BUILT · tables `CHARGE_MASTER`, `PRACTICES`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Fee Schedule Entry | Fee Schedule Entry | `cmId` | Entry ID (read-only) | `text` |  |  |  |
+| Fee Schedule Entry | Fee Schedule Entry | `cmPracticeId` | Practice ID (required) | `text` | Y |  |  |
+| Fee Schedule Entry | Fee Schedule Entry | `cmCptCode` | CPT/HCPCS Code (required) | `text` | Y |  |  |
+| Fee Schedule Entry | Fee Schedule Entry | `cmModifier` | Modifier (optional) | `text` |  |  |  |
+| Fee Schedule Entry | Fee Schedule Entry | `cmDescription` | Description | `text` |  |  |  |
+| Fee Schedule Entry | Fee Schedule Entry | `cmDefaultChargeAmount` | Default Charge Amount ($) | `text` | Y |  |  |
+| Fee Schedule Entry | Fee Schedule Entry | `cmDefaultUnits` | Default Units (integer) | `text` |  |  |  |
+| Fee Schedule Entry | Fee Schedule Entry | `cmEffectiveDate` | Effective Date (YYYY-MM-DD) | `text` |  |  |  |
+| Fee Schedule Entry | Fee Schedule Entry | `cmActive` | Active | `checkbox` |  |  |  |
+| Fee Schedule Entry | Fee Schedule Entry | `cmNotes` | Notes | `textarea` |  |  |  |
+
+### Charge Review — `charge_review_workqueue_cf`
+
+Screen: 0 page(s) · 0 section(s) · 0 field(s) · UI STUB · DB BUILT · tables `CHARGE_REVIEW_QUEUE`, `ENCOUNTERS`
+
+_No fields declared (nav stub)._
+
+### Charge Review — `CHARGE_REVIEW`
+
+Screen: 1 page(s) · 1 section(s) · 8 field(s) · UI LIVE · DB BUILT · tables `CHARGE_REVIEW_QUEUE`, `ENCOUNTERS`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Charge Review Item | Charge Review | `crId` | Review Item ID (read-only) | `text` |  |  |  |
+| Charge Review Item | Charge Review | `crPracticeId` | Practice ID | `text` |  |  |  |
+| Charge Review Item | Charge Review | `crPatientId` | Patient ID | `text` |  |  |  |
+| Charge Review Item | Charge Review | `crEncounterId` | Encounter ID | `text` |  |  |  |
+| Charge Review Item | Charge Review | `crProcedureCode` | Procedure Code (CPT/HCPCS) | `text` |  |  |  |
+| Charge Review Item | Charge Review | `crChargeAmount` | Charge Amount ($) | `text` |  |  |  |
+| Charge Review Item | Charge Review | `crStatus` | Status (pending/approved/rejected) | `text` |  |  |  |
+| Charge Review Item | Charge Review | `crNote` | Review Note | `textarea` |  |  |  |
+
+### Charge Review — `charge_review_cf`
+
+Screen: 2 page(s) · 3 section(s) · 12 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `CLAIMS`, `CLAIM_LINES`, `CLAIM_STATUS_HISTORY`, `ELIGIBILITY_CHECKS`, `PATIENT_INSURANCES`, `PAYERS_MASTER`, `PAYER_RULES`, `PRACTICES`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Charge Review | Claim Summary | `claimNumber` | Claim # | `text` |  | claimNumber |  |
+| Charge Review | Claim Summary | `serviceDateFrom` | Date of Service | `text` |  | serviceDateFrom |  |
+| Charge Review | Claim Summary | `status` | Status | `text` |  | status |  |
+| Charge Review | Claim Summary | `totalCharge` | Total Charge | `text` |  | totalCharge |  |
+| Charge Review | Claim Summary | `balance` | Balance | `text` |  | balance |  |
+| Charge Review | Claim Summary | `ediStatus` | EDI Status | `text` |  | ediStatus |  |
+| Charge Review | Diagnoses & Notes | `diagnosisCodes` | Diagnosis Codes (ICD-10) | `text` |  | diagnosisCodes |  |
+| Charge Review | Diagnoses & Notes | `billingNotes` | Billing Notes | `textarea` |  | billingNotes |  |
+| Charge Lines | CPT Codes & Charges | `cptCode` | CPT Code | `text` |  | cptCode |  |
+| Charge Lines | CPT Codes & Charges | `description` | Description | `text` |  | description |  |
+| Charge Lines | CPT Codes & Charges | `units` | Units | `text` |  | units |  |
+| Charge Lines | CPT Codes & Charges | `chargeAmount` | Charge | `text` |  | chargeAmount |  |
+
+### Charge Review — `charge_review_wq_cf`
+
+Screen: 0 page(s) · 0 section(s) · 0 field(s) · UI STUB · DB BUILT · tables `CHARGE_REVIEW_QUEUE`, `ENCOUNTERS`
+
+_No fields declared (nav stub)._
+
+### Claim Status Codes — `claim_status_codes_reg_cf`
+
+Screen: 0 page(s) · 0 section(s) · 0 field(s) · UI STUB · DB BUILT · tables `CLAIM_STATUS_CODES`, `PRACTICES`
+
+_No fields declared (nav stub)._
+
 ### Claim Submission — `claim_submission_cf`
 
 Screen: 1 page(s) · 2 section(s) · 14 field(s) · UI LIVE · DB PARTIAL · tables `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`
@@ -663,18 +830,6 @@ Screen: 2 page(s) · 4 section(s) · 22 field(s) · UI LIVE · DB BUILT · table
 | Clinical Justification & Tracking | Authorization Tracking | `peerToPeerDate` | Peer-to-Peer Date (if scheduled) | `date` |  |  |  |
 | Clinical Justification & Tracking | Authorization Tracking | `expirationDate` | Auth Expiration Date | `date` |  |  |  |
 
-### Provider Billing — `provider_billing_overrides_cf`
-
-Screen: 1 page(s) · 1 section(s) · 5 field(s) · UI LIVE · DB PARTIAL · tables `PRACTICES`, `PROVIDERS`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Provider Billing Override | Override | `provider_id` | Provider | `typeahead` |  |  |  |
-| Provider Billing Override | Override | `override_type` | Override Type | `select` |  |  |  |
-| Provider Billing Override | Override | `override_value` | Override Value | `text` | Y |  |  |
-| Provider Billing Override | Override | `effective_date` | Effective Date | `date` |  |  |  |
-| Provider Billing Override | Override | `is_active` | Active | `checkbox` |  |  |  |
-
 ### Provider Billing — `provider_billing_cf`
 
 Screen: 2 page(s) · 2 section(s) · 17 field(s) · UI LIVE · DB BUILT · tables `APPOINTMENTS`, `PROVIDERS`
@@ -698,6 +853,18 @@ Screen: 2 page(s) · 2 section(s) · 17 field(s) · UI LIVE · DB BUILT · table
 | Appointment Provider Overrides | Rendering / Supervising / Pay-To | `renderingName` | Rendering Name | `text` |  | renderingName |  |
 | Appointment Provider Overrides | Rendering / Supervising / Pay-To | `supervisorName` | Supervisor Name | `text` |  | supervisorName |  |
 | Appointment Provider Overrides | Rendering / Supervising / Pay-To | `payToName` | Pay-To Name | `text` |  | payToName |  |
+
+### Provider Billing — `provider_billing_overrides_cf`
+
+Screen: 1 page(s) · 1 section(s) · 5 field(s) · UI LIVE · DB PARTIAL · tables `PRACTICES`, `PROVIDERS`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Provider Billing Override | Override | `provider_id` | Provider | `typeahead` |  |  |  |
+| Provider Billing Override | Override | `override_type` | Override Type | `select` |  |  |  |
+| Provider Billing Override | Override | `override_value` | Override Value | `text` | Y |  |  |
+| Provider Billing Override | Override | `effective_date` | Effective Date | `date` |  |  |  |
+| Provider Billing Override | Override | `is_active` | Active | `checkbox` |  |  |  |
 
 ### Provider Billing IDs — `payer_provider_billing_cf`
 
@@ -763,116 +930,3 @@ Screen: 1 page(s) · 1 section(s) · 6 field(s) · UI LIVE · DB BUILT
 | Lab/Procedure Result Charge Rules | Charge Trigger | `icd10Default` | ICD-10 Default | `text` |  | icd10Default |  |
 | Lab/Procedure Result Charge Rules | Charge Trigger | `description` | Description | `text` |  | description |  |
 | Lab/Procedure Result Charge Rules | Charge Trigger | `units` | Units | `number` |  | units |  |
-
-### Rx Prior Auth — `medication_prior_auth_cf`
-
-Screen: 1 page(s) · 4 section(s) · 19 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Medication Prior Authorization | Patient & Drug | `patientId` | Patient | `typeahead` | Y |  |  |
-| Medication Prior Authorization | Patient & Drug | `requestDate` | Request Date | `date` | Y |  |  |
-| Medication Prior Authorization | Patient & Drug | `requestingProvider` | Requesting Provider | `typeahead` | Y |  |  |
-| Medication Prior Authorization | Patient & Drug | `medicationRequested` | Medication Requested | `text` | Y |  |  |
-| Medication Prior Authorization | Patient & Drug | `medicationNDC` | NDC / Drug Code | `text` |  |  |  |
-| Medication Prior Authorization | Patient & Drug | `medicationQuantity` | Quantity / Days Supply | `text` |  |  |  |
-| Medication Prior Authorization | Insurance | `insurer` | Insurance Plan | `text` | Y |  |  |
-| Medication Prior Authorization | Insurance | `paPhone` | PA Phone Number | `text` |  |  |  |
-| Medication Prior Authorization | Insurance | `paFax` | PA Fax Number | `text` |  |  |  |
-| Medication Prior Authorization | Insurance | `referenceNumber` | PA Reference / Case Number | `text` |  |  |  |
-| Medication Prior Authorization | Insurance | `submissionMethod` | Submission Method | `select` |  |  |  |
-| Medication Prior Authorization | Clinical Justification | `diagnosis` | Primary Diagnosis (ICD-10) | `text` | Y |  |  |
-| Medication Prior Authorization | Clinical Justification | `stepTherapy` | Step Therapy — Prior Drug Trials | `textarea` |  |  |  |
-| Medication Prior Authorization | Clinical Justification | `clinicalNotes` | Additional Clinical Notes | `textarea` |  |  |  |
-| Medication Prior Authorization | PA Status Tracking | `paStatus` | PA Status | `select` | Y |  |  |
-| Medication Prior Authorization | PA Status Tracking | `authNumber` | Authorization Number (if approved) | `text` |  |  |  |
-| Medication Prior Authorization | PA Status Tracking | `authStartDate` | Authorization Start Date | `date` |  |  |  |
-| Medication Prior Authorization | PA Status Tracking | `authEndDate` | Authorization End Date | `date` |  |  |  |
-| Medication Prior Authorization | PA Status Tracking | `denialReason` | Denial Reason (if denied) | `textarea` |  |  |  |
-
-### Secondary Billing — `secondary_billing_cf`
-
-Screen: 0 page(s) · 0 section(s) · 0 field(s) · UI STUB · DB BUILT · tables `CLAIMS`
-
-_No fields declared (nav stub)._
-
-### Sliding Fee — `sliding_fee_cf`
-
-Screen: 2 page(s) · 2 section(s) · 13 field(s) · UI LIVE · DB BUILT · tables `PRACTICES`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Sliding Fee Schedule | Schedule Details | `name` | Schedule Name | `text` | Y | name |  |
-| Sliding Fee Schedule | Schedule Details | `fplYear` | FPL Year | `number` |  | fplYear |  |
-| Sliding Fee Schedule | Schedule Details | `effectiveDate` | Effective Date | `date` |  | effectiveDate |  |
-| Sliding Fee Schedule | Schedule Details | `endDate` | End Date | `date` |  | endDate |  |
-| Sliding Fee Schedule | Schedule Details | `isDefault` | Set as Default Schedule | `checkbox` |  | isDefault |  |
-| Sliding Fee Schedule | Schedule Details | `active` | Active | `checkbox` |  | active |  |
-| Sliding Fee Schedule | Schedule Details | `description` | Description | `textarea` |  | description |  |
-| Evaluate Patient Discount | Patient Eligibility Inputs | `fplPct` | FPL Percentage (%) | `number` |  | fplPct |  |
-| Evaluate Patient Discount | Patient Eligibility Inputs | `familySize` | Family Size | `number` |  | familySize |  |
-| Evaluate Patient Discount | Patient Eligibility Inputs | `chargeCategory` | Charge Category | `select` |  | chargeCategory |  |
-| Evaluate Patient Discount | Patient Eligibility Inputs | `discountPct` | Discount % | `number` |  | discountPct |  |
-| Evaluate Patient Discount | Patient Eligibility Inputs | `flatCopay` | Flat Copay ($) | `text` |  | flatCopay |  |
-| Evaluate Patient Discount | Patient Eligibility Inputs | `tierName` | Tier Name | `text` |  | tierName |  |
-
-### Statements — `statements_cf`
-
-Screen: 3 page(s) · 5 section(s) · 23 field(s) · UI LIVE · DB BUILT · tables `CLAIMS`, `PATIENTS`, `PATIENT_STATEMENTS`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Statements | Filter | `stmtPatientId` | Patient ID | `text` |  |  |  |
-| Statements | Filter | `stmtPracticeId` | Practice ID | `text` |  |  |  |
-| Statements | Statement Summary | `stmtId` | Statement ID | `text` |  |  |  |
-| Statements | Statement Summary | `stmtPatientName` | Patient Name | `text` |  |  |  |
-| Statements | Statement Summary | `stmtNumber` | Statement Number | `text` |  |  |  |
-| Statements | Statement Summary | `stmtFromDate` | From Date | `date` |  |  |  |
-| Statements | Statement Summary | `stmtToDate` | To Date | `date` |  |  |  |
-| Statements | Statement Summary | `stmtTotalCharges` | Total Charges | `text` |  |  |  |
-| Statements | Statement Summary | `stmtTotalPayments` | Total Payments | `text` |  |  |  |
-| Statements | Statement Summary | `stmtTotalAdjustments` | Total Adjustments | `text` |  |  |  |
-| Statements | Statement Summary | `stmtTotalDue` | Total Due | `text` |  |  |  |
-| Statements | Statement Summary | `stmtStatus` | Status | `select` |  |  |  |
-| Statements | Statement Summary | `stmtDeliveryMethod` | Delivery Method | `select` |  |  |  |
-| Statements | Statement Summary | `stmtSentAt` | Sent At | `text` |  |  |  |
-| Statements | Statement Summary | `stmtGeneratedAt` | Generated At | `text` |  |  |  |
-| Generate Statement | Generation Parameters | `stmtGenPatientId` | Patient ID | `text` | Y |  |  |
-| Generate Statement | Generation Parameters | `stmtGenFromDate` | From Date (yyyy-MM-dd) | `date` |  |  |  |
-| Generate Statement | Generation Parameters | `stmtGenToDate` | To Date (yyyy-MM-dd) | `date` |  |  |  |
-| Batch Generate | Batch Parameters | `stmtBatchPracticeId` | Practice ID | `text` | Y |  |  |
-| Batch Generate | Batch Parameters | `stmtBatchFromDate` | From Date (yyyy-MM-dd) | `date` |  |  |  |
-| Batch Generate | Batch Parameters | `stmtBatchToDate` | To Date (yyyy-MM-dd) | `date` |  |  |  |
-| Batch Generate | Batch Parameters | `stmtBatchMinBalance` | Minimum Balance | `number` |  |  |  |
-| Batch Generate | Batch Result | `stmtBatchCount` | Statements Generated | `number` |  |  |  |
-
-### Superbill — `superbill_cf`
-
-Screen: 1 page(s) · 4 section(s) · 24 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `CLAIMS`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Superbill / Charge Entry | Encounter | `patientId` | Patient | `typeahead` | Y |  |  |
-| Superbill / Charge Entry | Encounter | `encounterId` | Encounter ID | `text` | Y |  |  |
-| Superbill / Charge Entry | Encounter | `dos` | Date of Service | `date` | Y |  |  |
-| Superbill / Charge Entry | Encounter | `renderingProvider` | Rendering Provider | `typeahead` | Y |  |  |
-| Superbill / Charge Entry | Encounter | `facilityId` | Facility / POS | `text` |  |  |  |
-| Superbill / Charge Entry | Diagnoses (ICD-10) | `dx1` | Dx 1 (Primary) | `typeahead` | Y |  |  |
-| Superbill / Charge Entry | Diagnoses (ICD-10) | `dx2` | Dx 2 | `typeahead` |  |  |  |
-| Superbill / Charge Entry | Diagnoses (ICD-10) | `dx3` | Dx 3 | `typeahead` |  |  |  |
-| Superbill / Charge Entry | Diagnoses (ICD-10) | `dx4` | Dx 4 | `typeahead` |  |  |  |
-| Superbill / Charge Entry | Procedure Codes (CPT) | `cpt1` | CPT 1 | `typeahead` | Y |  |  |
-| Superbill / Charge Entry | Procedure Codes (CPT) | `cpt1Modifier` | CPT 1 Modifier | `text` |  |  |  |
-| Superbill / Charge Entry | Procedure Codes (CPT) | `cpt1Units` | CPT 1 Units | `number` |  |  |  |
-| Superbill / Charge Entry | Procedure Codes (CPT) | `cpt1Dx` | CPT 1 Pointing Dx | `text` |  |  |  |
-| Superbill / Charge Entry | Procedure Codes (CPT) | `cpt1Charge` | CPT 1 Charge ($) | `number` |  |  |  |
-| Superbill / Charge Entry | Procedure Codes (CPT) | `cpt2` | CPT 2 | `typeahead` |  |  |  |
-| Superbill / Charge Entry | Procedure Codes (CPT) | `cpt2Modifier` | CPT 2 Modifier | `text` |  |  |  |
-| Superbill / Charge Entry | Procedure Codes (CPT) | `cpt2Units` | CPT 2 Units | `number` |  |  |  |
-| Superbill / Charge Entry | Procedure Codes (CPT) | `cpt2Charge` | CPT 2 Charge ($) | `number` |  |  |  |
-| Superbill / Charge Entry | Procedure Codes (CPT) | `cpt3` | CPT 3 | `typeahead` |  |  |  |
-| Superbill / Charge Entry | Procedure Codes (CPT) | `cpt3Charge` | CPT 3 Charge ($) | `number` |  |  |  |
-| Superbill / Charge Entry | Billing Details | `placeOfService` | Place of Service | `select` |  |  |  |
-| Superbill / Charge Entry | Billing Details | `referringProviderId` | Referring Provider | `typeahead` |  |  |  |
-| Superbill / Charge Entry | Billing Details | `copayCollected` | Copay Collected ($) | `number` |  |  |  |
-| Superbill / Charge Entry | Billing Details | `chargeStatus` | Charge Status | `select` |  |  |  |

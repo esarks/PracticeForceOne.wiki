@@ -1,14 +1,499 @@
 # CF Tracking — Field-Level Detail (part 39 of 41)
 
-Companion to [PracticeForceOneCFTracking](PracticeForceOneCFTracking). Domains in this part: **Aesthetics**, **Care Management**, **ENT / Otolaryngology**, **GI Oncology**, **Gynecology Oncology**, **Neurosurgery**, **OB/GYN / Endocrinology**, **Orders**, **Orthopedic Oncology**, **Pediatric Neurology**, **Platform**, **Therapy**, **Workflow**, **Administration**, **Anesthesia**, **Cardiology / Internal Medicine**, **GYN Oncology**, **Genetics**, **Hospice / Palliative Care**, **Kanban**, **Occupational Health**.
+Companion to [PracticeForceOneCFTracking](PracticeForceOneCFTracking). Domains in this part: **Communication**, **Hospitalist**, **Perioperative**, **Pulmonary**, **Rehabilitation Medicine**, **Telehealth**, **Aesthetics**, **Care Management**, **ENT / Otolaryngology**, **GI Oncology**, **Gynecology Oncology**, **Neurosurgery**, **OB/GYN / Endocrinology**, **Orders**, **Orthopedic Oncology**, **Pediatric Neurology**, **Platform**.
 
 Every field of every published CF definition in these domains, exactly as the runtime renders it (read live from `/api/form-configurations`). `bind` is the write target when the definition overrides the field id.
+
+## Communication
+
+### Care Team Message — `care_team_message_cf`
+
+Screen: 1 page(s) · 2 section(s) · 14 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Internal Care Team Message / Task | Message | `patientId` | Related Patient (if applicable) | `typeahead` |  |  |  |
+| Internal Care Team Message / Task | Message | `encounterId` | Related Encounter / Visit | `text` |  |  |  |
+| Internal Care Team Message / Task | Message | `messageDate` | Date | `date` | Y |  |  |
+| Internal Care Team Message / Task | Message | `fromProvider` | From | `typeahead` | Y |  |  |
+| Internal Care Team Message / Task | Message | `toProvider` | To (Assigned) | `typeahead` | Y |  |  |
+| Internal Care Team Message / Task | Message | `messageType` | Type | `select` | Y |  |  |
+| Internal Care Team Message / Task | Message | `priority2` | Priority | `select` | Y |  |  |
+| Internal Care Team Message / Task | Message | `subject2` | Subject | `text` | Y |  |  |
+| Internal Care Team Message / Task | Message | `messageBody` | Message | `textarea` | Y |  |  |
+| Internal Care Team Message / Task | Message | `dueBy` | Due By Date | `date` |  |  |  |
+| Internal Care Team Message / Task | Task Status | `taskStatus` | Status | `select` | Y |  |  |
+| Internal Care Team Message / Task | Task Status | `reply` | Reply / Completion Notes | `textarea` |  |  |  |
+| Internal Care Team Message / Task | Task Status | `completedBy` | Completed By | `typeahead` |  |  |  |
+| Internal Care Team Message / Task | Task Status | `completedDate` | Completed Date | `date` |  |  |  |
+
+### Correspondence — `patient_correspondence_cf`
+
+Screen: 1 page(s) · 2 section(s) · 11 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Patient Correspondence Log | Correspondence Entry | `patientId` | Patient | `typeahead` | Y |  |  |
+| Patient Correspondence Log | Correspondence Entry | `correspondenceDate` | Date | `date` | Y |  |  |
+| Patient Correspondence Log | Correspondence Entry | `correspondenceType` | Type | `select` | Y |  |  |
+| Patient Correspondence Log | Correspondence Entry | `direction` | Direction | `select` |  |  |  |
+| Patient Correspondence Log | Correspondence Entry | `subject` | Subject / Purpose | `select` |  |  |  |
+| Patient Correspondence Log | Correspondence Entry | `staffMember` | Staff / Provider | `typeahead` |  |  |  |
+| Patient Correspondence Log | Correspondence Entry | `durationMinutes` | Duration (minutes) | `number` |  |  |  |
+| Patient Correspondence Log | Notes | `patientContact` | Patient Reached | `select` |  |  |  |
+| Patient Correspondence Log | Notes | `correspondenceNotes` | Notes | `textarea` | Y |  |  |
+| Patient Correspondence Log | Notes | `actionRequired` | Follow-Up Action | `select` |  |  |  |
+| Patient Correspondence Log | Notes | `followUpDate` | Follow-Up Date (if applicable) | `date` |  |  |  |
+
+### Messages — `message_center_cf`
+
+Screen: 1 page(s) · 2 section(s) · 11 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Secure Message Center | Compose Message | `messageType` | Message Type | `select` |  |  |  |
+| Secure Message Center | Compose Message | `recipient` | To (Patient) | `typeahead` |  |  |  |
+| Secure Message Center | Compose Message | `staffRecipient` | To (Staff) | `typeahead` |  |  |  |
+| Secure Message Center | Compose Message | `subject` | Subject | `text` | Y |  |  |
+| Secure Message Center | Compose Message | `messageBody` | Message | `textarea` | Y |  |  |
+| Secure Message Center | Compose Message | `priority` | Priority | `select` |  |  |  |
+| Secure Message Center | Compose Message | `relatedEncounterId` | Related Encounter ID | `text` |  |  |  |
+| Secure Message Center | Inbox | `inboxFilter` | Filter | `select` |  |  |  |
+| Secure Message Center | Inbox | `unreadCount` | Unread Messages | `number` |  |  |  |
+| Secure Message Center | Inbox | `lastMessageDate` | Most Recent Message | `date` |  |  |  |
+| Secure Message Center | Inbox | `inboxNotes` | Message Notes | `textarea` |  |  |  |
+
+### Portal Message — `portal_message_cf`
+
+Screen: 1 page(s) · 3 section(s) · 13 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Patient Portal Secure Message | Message Context | `patientId` | Patient | `typeahead` | Y |  |  |
+| Patient Portal Secure Message | Message Context | `messageDate` | Message Date | `date` | Y |  |  |
+| Patient Portal Secure Message | Message Context | `direction` | Direction | `select` | Y |  |  |
+| Patient Portal Secure Message | Message Context | `category` | Message Category | `select` | Y |  |  |
+| Patient Portal Secure Message | Message Context | `priority` | Priority | `select` |  |  |  |
+| Patient Portal Secure Message | Message Content | `subject` | Subject | `text` | Y |  |  |
+| Patient Portal Secure Message | Message Content | `patientMessage` | Patient's Message (if incoming) | `textarea` |  |  |  |
+| Patient Portal Secure Message | Message Content | `practiceReply` | Practice Reply | `textarea` | Y |  |  |
+| Patient Portal Secure Message | Routing & Resolution | `assignedTo` | Assigned To | `typeahead` |  |  |  |
+| Patient Portal Secure Message | Routing & Resolution | `providerReviewedBy` | Provider Who Reviewed / Approved Reply | `typeahead` |  |  |  |
+| Patient Portal Secure Message | Routing & Resolution | `responseTime` | Response Time | `text` |  |  |  |
+| Patient Portal Secure Message | Routing & Resolution | `messageStatus` | Message Status | `select` | Y |  |  |
+| Patient Portal Secure Message | Routing & Resolution | `encounterId` | Related Encounter (if applicable) | `text` |  |  |  |
+
+## Hospitalist
+
+### Admission Note — `hospital_admission_note_cf`
+
+Screen: 1 page(s) · 3 section(s) · 19 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Hospital Admission Note | Admission Details | `admission_type` | Admission Type | `select` |  |  |  |
+| Hospital Admission Note | Admission Details | `admitting_dx` | Admitting Diagnosis | `text` |  |  |  |
+| Hospital Admission Note | Admission Details | `source` | Admission Source | `select` |  |  |  |
+| Hospital Admission Note | Admission Details | `code_status` | Code Status | `select` |  |  |  |
+| Hospital Admission Note | Clinical Status on Admission | `temp` | Temperature (°F) | `number` |  |  |  |
+| Hospital Admission Note | Clinical Status on Admission | `hr` | Heart Rate (bpm) | `number` |  |  |  |
+| Hospital Admission Note | Clinical Status on Admission | `rr` | Respiratory Rate | `number` |  |  |  |
+| Hospital Admission Note | Clinical Status on Admission | `sbp` | SBP (mmHg) | `number` |  |  |  |
+| Hospital Admission Note | Clinical Status on Admission | `dbp` | DBP (mmHg) | `number` |  |  |  |
+| Hospital Admission Note | Clinical Status on Admission | `spo2` | SpO2 (%) | `number` |  |  |  |
+| Hospital Admission Note | Clinical Status on Admission | `oxygen_support` | Oxygen Support | `select` |  |  |  |
+| Hospital Admission Note | Clinical Status on Admission | `gcs` | GCS (if altered mental status) | `number` |  |  |  |
+| Hospital Admission Note | Admission Plan | `primary_problem` | Primary Problem and Working Diagnosis | `textarea` |  |  |  |
+| Hospital Admission Note | Admission Plan | `active_problems` | Active Medical Problems List | `textarea` |  |  |  |
+| Hospital Admission Note | Admission Plan | `diagnostic_plan` | Diagnostic Plan | `textarea` |  |  |  |
+| Hospital Admission Note | Admission Plan | `therapeutic_plan` | Therapeutic Plan | `textarea` |  |  |  |
+| Hospital Admission Note | Admission Plan | `consults_ordered` | Consults Ordered | `text` |  |  |  |
+| Hospital Admission Note | Admission Plan | `dvt_prophylaxis` | DVT prophylaxis ordered | `checkbox` |  |  |  |
+| Hospital Admission Note | Admission Plan | `diet` | Diet Order | `select` |  |  |  |
+
+### Care Transition — `care_transition_cf`
+
+Screen: 1 page(s) · 2 section(s) · 7 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Care Transition Note | Transition Details | `transition_type` | Type of Transition | `select` |  |  |  |
+| Care Transition Note | Transition Details | `receiving_provider` | Receiving Provider / Team | `text` |  |  |  |
+| Care Transition Note | Clinical Handoff (IPASS) | `illness_severity` | Illness Severity | `select` |  |  |  |
+| Care Transition Note | Clinical Handoff (IPASS) | `patient_summary` | Patient Summary (brief HPI + hospital course) | `textarea` |  |  |  |
+| Care Transition Note | Clinical Handoff (IPASS) | `action_list` | Action List / To-Dos for Receiving Provider | `textarea` |  |  |  |
+| Care Transition Note | Clinical Handoff (IPASS) | `situation_awareness` | Situation Awareness (if patient deteriorates, consider...) | `textarea` |  |  |  |
+| Care Transition Note | Clinical Handoff (IPASS) | `synthesis_by_receiver` | Read-back / synthesis by receiver confirmed (verbal) | `checkbox` |  |  |  |
+
+### Discharge Summary — `hospital_discharge_summary_cf`
+
+Screen: 1 page(s) · 3 section(s) · 15 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Hospital Discharge Summary | Hospitalization Summary | `admission_date` | Admission Date | `date` |  |  |  |
+| Hospital Discharge Summary | Hospitalization Summary | `discharge_date` | Discharge Date | `date` |  |  |  |
+| Hospital Discharge Summary | Hospitalization Summary | `length_of_stay_days` | Length of Stay (days) | `number` |  |  |  |
+| Hospital Discharge Summary | Hospitalization Summary | `principal_dx` | Principal Discharge Diagnosis | `text` |  |  |  |
+| Hospital Discharge Summary | Hospitalization Summary | `secondary_dx` | Secondary Diagnoses / Comorbidities | `textarea` |  |  |  |
+| Hospital Discharge Summary | Hospitalization Summary | `procedures_performed` | Procedures Performed | `textarea` |  |  |  |
+| Hospital Discharge Summary | Clinical Course | `hospital_course` | Brief Hospital Course | `textarea` |  |  |  |
+| Hospital Discharge Summary | Discharge Plan | `disposition` | Discharge Disposition | `select` |  |  |  |
+| Hospital Discharge Summary | Discharge Plan | `condition_at_discharge` | Condition at Discharge | `select` |  |  |  |
+| Hospital Discharge Summary | Discharge Plan | `followup_provider` | Follow-up Physician / Provider | `text` |  |  |  |
+| Hospital Discharge Summary | Discharge Plan | `followup_within_days` | Follow-up Within (days) | `number` |  |  |  |
+| Hospital Discharge Summary | Discharge Plan | `pending_results` | Pending Lab / Culture Results at Discharge | `textarea` |  |  |  |
+| Hospital Discharge Summary | Discharge Plan | `discharge_meds` | Key Discharge Medications / Changes | `textarea` |  |  |  |
+| Hospital Discharge Summary | Discharge Plan | `patient_education` | Patient education and discharge instructions provided | `checkbox` |  |  |  |
+| Hospital Discharge Summary | Discharge Plan | `return_precautions` | Return Precautions (when to return to ED) | `textarea` |  |  |  |
+
+### Rapid Response — `rapid_response_note_cf`
+
+Screen: 1 page(s) · 3 section(s) · 10 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Rapid Response / Code Note | Event Details | `event_type` | Event Type | `select` |  |  |  |
+| Rapid Response / Code Note | Event Details | `event_time` | Event Date / Time | `text` |  |  |  |
+| Rapid Response / Code Note | Event Details | `location` | Location (unit / room) | `text` |  |  |  |
+| Rapid Response / Code Note | Event Details | `triggered_by` | Triggered By | `select` |  |  |  |
+| Rapid Response / Code Note | Presenting Condition | `presenting_issue` | Primary Presenting Issue | `select` |  |  |  |
+| Rapid Response / Code Note | Presenting Condition | `rhythm` | Initial Rhythm (if cardiac) | `select` |  |  |  |
+| Rapid Response / Code Note | Presenting Condition | `rosc` | ROSC achieved (return of spontaneous circulation) | `checkbox` |  |  |  |
+| Rapid Response / Code Note | Interventions and Outcome | `interventions` | Interventions Performed | `textarea` |  |  |  |
+| Rapid Response / Code Note | Interventions and Outcome | `outcome` | Outcome | `select` |  |  |  |
+| Rapid Response / Code Note | Interventions and Outcome | `notes` | Additional Notes | `textarea` |  |  |  |
+
+## Perioperative
+
+### Pre-Anesthesia Eval — `pre_anesthesia_cf`
+
+Screen: 1 page(s) · 3 section(s) · 15 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Pre-Anesthesia Evaluation | Patient & Procedure | `patientId` | Patient | `typeahead` | Y |  |  |
+| Pre-Anesthesia Evaluation | Patient & Procedure | `evalDate` | Evaluation Date | `date` | Y |  |  |
+| Pre-Anesthesia Evaluation | Patient & Procedure | `provider` | Anesthesiologist / CRNA | `typeahead` | Y |  |  |
+| Pre-Anesthesia Evaluation | Patient & Procedure | `plannedProcedure` | Planned Procedure | `text` | Y |  |  |
+| Pre-Anesthesia Evaluation | Patient & Procedure | `surgeonName` | Surgeon | `text` | Y |  |  |
+| Pre-Anesthesia Evaluation | Patient & Procedure | `surgeryDate` | Planned Surgery Date | `date` | Y |  |  |
+| Pre-Anesthesia Evaluation | Patient & Procedure | `anesthesiaType` | Planned Anesthesia Type | `select` | Y |  |  |
+| Pre-Anesthesia Evaluation | Anesthesia-Relevant History | `priorAnesthesia` | Prior Anesthesia / Complications | `select` | Y |  |  |
+| Pre-Anesthesia Evaluation | Anesthesia-Relevant History | `asaClass` | ASA Physical Status Classification | `select` | Y |  |  |
+| Pre-Anesthesia Evaluation | Anesthesia-Relevant History | `airwayAssessment` | Airway Assessment | `textarea` | Y |  |  |
+| Pre-Anesthesia Evaluation | Anesthesia-Relevant History | `significantHx` | Significant Medical History | `textarea` | Y |  |  |
+| Pre-Anesthesia Evaluation | Pre-op Labs & Clearance | `preOpLabs` | Pre-op Labs / Studies | `textarea` | Y |  |  |
+| Pre-Anesthesia Evaluation | Pre-op Labs & Clearance | `medicationManagement` | Medication Management Instructions | `textarea` | Y |  |  |
+| Pre-Anesthesia Evaluation | Pre-op Labs & Clearance | `clearance` | Anesthesia Clearance | `select` | Y |  |  |
+| Pre-Anesthesia Evaluation | Pre-op Labs & Clearance | `anesthesiaPlan` | Anesthesia Plan | `textarea` | Y |  |  |
+
+### Pre-Op Medical Clearance — `perioperative_preop_clearance_cf`
+
+Screen: 1 page(s) · 5 section(s) · 22 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Preoperative Medical Clearance | Surgical Procedure and Risk | `preop_procedure` | Planned Surgical Procedure | `text` |  |  |  |
+| Preoperative Medical Clearance | Surgical Procedure and Risk | `preop_surgeon` | Referring Surgeon and Specialty | `text` |  |  |  |
+| Preoperative Medical Clearance | Surgical Procedure and Risk | `preop_planned_date` | Planned Surgery Date | `date` |  |  |  |
+| Preoperative Medical Clearance | Surgical Procedure and Risk | `preop_anesthesia_type` | Anticipated Anesthesia Type | `select` |  |  |  |
+| Preoperative Medical Clearance | Surgical Procedure and Risk | `preop_surgical_risk` | Surgical Risk Category (ACC/AHA) | `select` |  |  |  |
+| Preoperative Medical Clearance | Surgical Procedure and Risk | `preop_urgency` | Urgency | `select` |  |  |  |
+| Preoperative Medical Clearance | Cardiac Risk Assessment (ACC/AHA Algorithm) | `preop_active_cardiac` | Active Cardiac Conditions (Step 1 — DEFER if present) | `select` |  |  |  |
+| Preoperative Medical Clearance | Cardiac Risk Assessment (ACC/AHA Algorithm) | `preop_revised_cardiac_risk` | Revised Cardiac Risk Index (RCRI) Score | `select` |  |  |  |
+| Preoperative Medical Clearance | Cardiac Risk Assessment (ACC/AHA Algorithm) | `preop_rcri_factors` | RCRI Risk Factors Present | `select` |  |  |  |
+| Preoperative Medical Clearance | Cardiac Risk Assessment (ACC/AHA Algorithm) | `preop_mets` | Functional Capacity (METs) | `select` |  |  |  |
+| Preoperative Medical Clearance | Cardiac Risk Assessment (ACC/AHA Algorithm) | `preop_stress_test` | Preoperative Stress Testing Decision | `select` |  |  |  |
+| Preoperative Medical Clearance | Pulmonary and Other Risk Assessment | `preop_pulm_risk` | Pulmonary Risk Factors | `select` |  |  |  |
+| Preoperative Medical Clearance | Pulmonary and Other Risk Assessment | `preop_anticoag` | Anticoagulation Management | `select` |  |  |  |
+| Preoperative Medical Clearance | Pulmonary and Other Risk Assessment | `preop_glycemic` | Perioperative Glycemic Management (Diabetic Patients) | `select` |  |  |  |
+| Preoperative Medical Clearance | Medication Management Instructions | `preop_hold_meds` | Medications to HOLD Before Surgery (name, how many days, specific instructions) | `textarea` |  |  |  |
+| Preoperative Medical Clearance | Medication Management Instructions | `preop_continue_meds` | Medications to CONTINUE Until Surgery (with sip of water) | `textarea` |  |  |  |
+| Preoperative Medical Clearance | Medication Management Instructions | `preop_npo_instructions` | NPO Instructions | `select` |  |  |  |
+| Preoperative Medical Clearance | Clearance Decision and Optimization | `preop_asa_class` | ASA Physical Status Classification | `select` |  |  |  |
+| Preoperative Medical Clearance | Clearance Decision and Optimization | `preop_clearance_status` | Clearance Decision | `select` |  |  |  |
+| Preoperative Medical Clearance | Clearance Decision and Optimization | `preop_optimization_plan` | Optimization Plan (if deferred — specific targets, referrals, timeline) | `textarea` |  |  |  |
+| Preoperative Medical Clearance | Clearance Decision and Optimization | `preop_labs_ordered` | Preoperative Labs Ordered | `select` |  |  |  |
+| Preoperative Medical Clearance | Clearance Decision and Optimization | `preop_notes` | Clearance Note and Communication to Surgical Team | `textarea` |  |  |  |
+
+### Procedural Sedation — `procedural_sedation_cf`
+
+Screen: 1 page(s) · 3 section(s) · 11 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Procedural Sedation Note | Patient & Procedure | `patientId` | Patient | `typeahead` | Y |  |  |
+| Procedural Sedation Note | Patient & Procedure | `procedureDate` | Procedure Date | `date` | Y |  |  |
+| Procedural Sedation Note | Patient & Procedure | `provider` | Performing Provider | `typeahead` | Y |  |  |
+| Procedural Sedation Note | Patient & Procedure | `sedProvider` | Sedation Provider (if different) | `text` |  |  |  |
+| Procedural Sedation Note | Patient & Procedure | `procedure` | Procedure | `text` | Y |  |  |
+| Procedural Sedation Note | Patient & Procedure | `sedLevel` | Target Sedation Level | `select` | Y |  |  |
+| Procedural Sedation Note | Pre-Procedure | `preSedHx` | Pre-Sedation Assessment | `textarea` | Y |  |  |
+| Procedural Sedation Note | Pre-Procedure | `medications` | Medications Administered | `textarea` | Y |  |  |
+| Procedural Sedation Note | Monitoring & Recovery | `monitoringData` | Monitoring During Procedure | `textarea` | Y |  |  |
+| Procedural Sedation Note | Monitoring & Recovery | `complications` | Complications | `select` | Y |  |  |
+| Procedural Sedation Note | Monitoring & Recovery | `recoveryDischarge` | Recovery & Discharge Criteria | `textarea` | Y |  |  |
+
+### Surgical Medical Clearance — `surgical_clearance_cf`
+
+Screen: 1 page(s) · 3 section(s) · 13 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Pre-Operative Medical Clearance | Patient & Procedure | `patientId` | Patient | `typeahead` | Y |  |  |
+| Pre-Operative Medical Clearance | Patient & Procedure | `visitDate` | Clearance Date | `date` | Y |  |  |
+| Pre-Operative Medical Clearance | Patient & Procedure | `provider` | Clearing Provider (PCP / Internist) | `typeahead` | Y |  |  |
+| Pre-Operative Medical Clearance | Patient & Procedure | `procedure` | Planned Procedure | `text` | Y |  |  |
+| Pre-Operative Medical Clearance | Patient & Procedure | `surgeon` | Surgeon / Specialty | `text` | Y |  |  |
+| Pre-Operative Medical Clearance | Patient & Procedure | `surgeryDate` | Planned Surgery Date | `date` | Y |  |  |
+| Pre-Operative Medical Clearance | Medical Evaluation | `cardiacRisk` | Revised Cardiac Risk Index (RCRI) | `select` | Y |  |  |
+| Pre-Operative Medical Clearance | Medical Evaluation | `functionalCapacity` | Functional Capacity (METs) | `select` | Y |  |  |
+| Pre-Operative Medical Clearance | Medical Evaluation | `activeCardiacConditions` | Active Cardiac Conditions (if any) | `textarea` |  |  |  |
+| Pre-Operative Medical Clearance | Medical Evaluation | `medicalConditions` | Medical Summary & Active Problems | `textarea` | Y |  |  |
+| Pre-Operative Medical Clearance | Clearance Decision | `workupOrdered` | Pre-op Workup Ordered / Reviewed | `textarea` | Y |  |  |
+| Pre-Operative Medical Clearance | Clearance Decision | `clearanceDecision` | Medical Clearance Decision | `select` | Y |  |  |
+| Pre-Operative Medical Clearance | Clearance Decision | `clearanceLetter` | Clearance Letter Summary (for surgeon file) | `textarea` | Y |  |  |
+
+## Pulmonary
+
+### COPD GOLD 2024 — `pulmonology_copd_gold2024_cf`
+
+Screen: 1 page(s) · 2 section(s) · 3 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| COPD GOLD 2024: Diagnosis, Exacerbation Prevention, Pharmacotherapy, and Interventions | COPD Diagnosis, GOLD Grades, ABCE Assessment, and Exacerbation Risk Stratification | `copd_class` | GOLD Spirometry Grades: 1 FEV1 Above 80%; 2 50-79%; 3 30-49%; 4 Below 30%; Post-BD FEV1/FVC Below 0.70 Required; GOLD Groups ABCE: A Low Exacerbation Risk Low Symptoms; B High Symptoms; E High Exacerbation Above 2 Mod or 1 Severe; CAT mMRC; SGRQ; 6MWT; DLCO Alpha-1 Antitrypsin; CT Emphysema Pattern Centrilobular Panlobular | `select` |  |  |  |
+| COPD GOLD 2024: Diagnosis, Exacerbation Prevention, Pharmacotherapy, and Interventions | COPD Diagnosis, GOLD Grades, ABCE Assessment, and Exacerbation Risk Stratification | `copd_treatment` | COPD Pharmacotherapy: Group A SABA PRN; Group B LAMA or LABA Dual LAMA+LABA; Group E Triple ICS+LAMA+LABA IMPACT ETHOS; Dupilumab Dupixent Eos Above 300 BOREAS 34% Exacerbation Reduction; Azithromycin 500mg 3x/wk Reduce Exacerbations; Roflumilast 500mcg QD PDE4; LTOT PaO2 Below 55 SaO2 Below 88%; NPPV Hypercapnia; Rehab; LVRS NETT Upper Lobe; Bronchoscopic BTVA Zephyr -- COPD 2024 PHARMACOTHERAPY: INHALED BRONCHODILATORS [CORNERSTONE; NO TOLERANCE DEVELOPS]: SABA [SHORT-ACTING BETA2 AGONIST; ALBUTEROL/SALBUTAMOL; PRN RESCUE; ALL GROUPS]; SAMA [IPRATROPIUM; ATROVENT; Q6H; ADD-ON OR ALTERNATIVE]; LABA [LONG-ACTING BETA2 AGONIST; FORMOTEROL; INDACATEROL; VILANTEROL; OLODATEROL]; LAMA [LONG-ACTING MUSCARINIC ANTAGONIST; TIOTROPIUM SPIRIVA HANDIHALER/RESPIMAT; UMECLIDINIUM; GLYCOPYRROLATE; ACLIDINIUM; SUPERIOR LABA FOR HYPERINFLATION+EXERCISE]; DUAL LAMA+LABA [GROUP B PREFERRED INITIAL; BETTER SYMPTOM CONTROL VS MONOTHERAPY; UMECLIDINIUM/VILANTEROL [ANORO]; TIOTROPIUM+OLODATEROL [STIOLTO]; GLYCOPYRROLATE/INDACATEROL [ULTIBRO]; GLYCOPYRROLATE/FORMOTEROL [BEVESPI]]; TRIPLE THERAPY [ICS+LAMA+LABA; GROUP E BLOOD EOS ABOVE 100; ALSO GROUP B PERSISTENT SYMPTOMATIC DESPITE DUAL]: IMPACT NEJM 2018 [FLUTICASONE FUROATE/UMECLIDINIUM/VILANTEROL [TRELEGY ELLIPTA] VS DUAL; ANNUAL EXACERBATION RATE 0.91 vs 1.07 VS FF/VI ALONE; ALL-CAUSE MORTALITY SIGNAL]; ETHOS NEJM 2020 [BUDESONIDE/GLYCOPYRROLATE/FORMOTEROL [BREZTRI AEROSPHERE]; MODERATE-SEVERE EXACERBATIONS REDUCED]; ICS RISKS [PNEUMONIA [30% INCREASE COPD ICS+]; ORAL CANDIDIASIS; OSTEOPOROSIS; ADRENAL SUPPRESSION; CATARACT; WITHDRAW ICS IF EOS BELOW 100 LOW BENEFIT/HARM]; DUPILUMAB [ANTI-IL-4Ra; DUPIXENT; BOREAS NEJM 2023: BLOOD EOS ABOVE 300; DUPILUMAB 300 mg Q2W: ANNUAL MOD-SEVERE EXACERBATIONS 0.78 vs 1.10 [RATE RATIO 0.70; 30% REDUCTION]; FEV1 IMPROVEMENT 160 mL VS PLACEBO; FDA 2024 COPD WITH EOS ABOVE 300; FIRST BIOLOGIC APPROVED COPD; 300 mg SC Q2W]; AZITHROMYCIN [500 mg 3x/WEEK OR 250 mg QD; ALBERT NEJM 2011: EXACERBATION REDUCTION 22%; FREQUENT EXACERBATOR PHENOTYPE; HEARING TEST BASELINE; QTc SCREEN; MAC SPUTUM CULTURE SCREEN; EAR TOXICITY CONCERN LONG-TERM]; ROFLUMILAST [DALIRESP; PDE4 INHIBITOR; 500 MCAG QD ORAL; CHRONIC BRONCHITIS + FEV1 BELOW 50% + FREQUENT EXACERBATIONS; NAUSEA WEIGHT LOSS HEADACHE; CONTRAINDICATED LIVER FAILURE]; N-ACETYLCYSTEINE [NAC; 600 mg BID; ANTIOXIDANT MUCOLYTIC; NEPHRIC PROTECTION EVIDENCE LIMITED; LOW-COST]; SMOKING CESSATION [MOST IMPORTANT INTERVENTION; DISEASE-MODIFYING]: VARENICLINE [CHANTIX; 0.5 mg QD WK1; 1 mg BID WK2-12; SUPERIOR NRT; CV SAFETY CONFIRMED EAGLES TRIAL]; BUPROPION [150 mg BID]; COMBINATION [BEST NRT = PATCH+LOZENGE]; E-CIGARETTES [NOT RECOMMENDED; INSUFFICIENT SAFETY]; OXYGEN THERAPY [LTOT LONG-TERM OXYGEN]: INDICATION [REST PaO2 AT OR BELOW 55 mmHg; OR SaO2 AT OR BELOW 88%; OR PaO2 55-59 WITH SECONDARY POLYCYTHEMIA/PULM HTN/EDEMA]; ABOVE 15H/DAY MINIMUM; NOCTURNAL OXYGEN [NOCTURNAL DESATURATION BELOW 88%; NOT CLEARLY PROVEN MORTALITY BENEFIT HOT-HME]; NPPV [NON-INVASIVE POSITIVE PRESSURE VENTILATION; BILEVEL PAP BPAP; ACUTE COPD EXACERBATION WITH HYPERCAPNIC RESPIRATORY FAILURE; CHRONIC NOCTURNAL BPAP + LTOT HOHNSORG NEJM 2017: REDUCED ADMISSION+MORTALITY STABLE HYPERCAPNIC COPD]; LUNG VOLUME REDUCTION: SURGICAL LVRS [NETT NEJM 2003: HETEROGENEOUS UPPER-LOBE EMPHYSEMA + LOW EXERCISE CAPACITY: SUPERIOR MEDICAL; SURVIVAL + QOL]; ENDOBRONCHIAL VALVES [ZEPHYR VALVE; BTVA BRONCHOSCOPIC THERMAL VAPOR ABLATION; VALVE ELIGIBILITY [MINIMAL COLLATERAL VENTILATION]; LIBERATION TRIAL; FEV1 IMPROVEMENT 100-150 mL; APPROPRIATE EMPHYSEMA]; ENDOBRONCHIAL COILS [EUROSTAR]; PULMONARY REHABILITATION [ALL STABLE COPD ABOVE mMRC 1; 12 WEEKS; MOST EFFICACIOUS NON-PHARMACOLOGIC COPD; EXERCISE TOLERANCE; EXACERBATION REDUCTION; EDUCATION] | `text` |  |  |  |
+| COPD GOLD 2024: Diagnosis, Exacerbation Prevention, Pharmacotherapy, and Interventions | COPD Management Notes | `copd_mgmt_notes` | COPD Management Notes and Pulmonology/Respiratory Therapy/Thoracic Surgery/Pharmacy/Nursing/Pulmonary Rehab/Smoking Cessation/Palliative Care/Social Work Coordination | `textarea` |  |  |  |
+
+### ILD/IPF — `pulmonology_ild_ipf_management_cf`
+
+Screen: 1 page(s) · 2 section(s) · 3 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Interstitial Lung Disease and IPF: Diagnosis, Antifibrotic Therapy, and Multidisciplinary Management | ILD Classification, HRCT Diagnosis, and Physiologic Assessment | `ild_class` | ILD Classification: IPF/UIP Basal Subpleural Honeycombing Traction Bronchiectasis; NSIP Bilateral Ground Glass; COP Consolidation; HP Hypersensitivity Pneumonitis Allergen History; CTD-ILD SSc-ILD SLE-ILD RA-ILD; DLCO FVC TLC Restriction; 6MWT SpO2 Desaturation; Multidisciplinary Diagnosis MDT | `select` |  |  |  |
+| Interstitial Lung Disease and IPF: Diagnosis, Antifibrotic Therapy, and Multidisciplinary Management | ILD Classification, HRCT Diagnosis, and Physiologic Assessment | `ild_treatment` | IPF Antifibrotic: Nintedanib INPULSIS NEJM 2014 FVC Decline Reduced 50%; Pirfenidone ASCEND NEJM 2014 Reduce FVC Decline 47.9%; INSTAGE Combination Not Superior; CTD-ILD: Nintedanib SENSCIS SSc-ILD FVC Preserved; Tocilizumab FaSScinate/FOCUSSED; Lung Transplant Bilateral Preferred; LTOT O2 Below 88%; PH-ILD Treprostinil INCREASE -- IPF ANTIFIBROTIC THERAPY [DISEASE-MODIFYING; SLOWS NOT REVERSES]: NINTEDANIB [OFEV; TYROSINE KINASE INHIBITOR [TKI]; TARGETS PDGFR/VEGFR/FGFR [FIBROTIC PATHWAYS]; INPULSIS TRIALS NEJM 2014 [INPULSIS-1 + INPULSIS-2]: NINTEDANIB 150 mg BID vs PLACEBO: ANNUAL FVC DECLINE REDUCED FROM -223 mL TO -113 mL [50% REDUCTION]; FDA 2014; DOSE 150 mg BID WITH FOOD; REDUCE 100 mg BID IF INTOLERABLE; ADVERSE EFFECTS [DIARRHEA [61%; MOST COMMON; LOPERAMIDE; HOLD DOSE]; NAUSEA; LIVER ENZYME ELEVATION [CHECK LFTs Q3M]]; CTD-ILD LABEL: SENSCIS NEJM 2019 [SSc-ILD]: NINTEDANIB 150 mg BID vs PLACEBO: FVC DECLINE -52.4 vs -93.3 mL/YEAR [44% REDUCTION]; FDA 2019 SSc-ILD; ALSO RA-ILD; OTHER CTD-ILD]; PIRFENIDONE [ESBRIET; ANTI-FIBROTIC; MECHANISM [REDUCES TGF-BETA; COLLAGEN SYNTHESIS]; ASCEND NEJM 2014: FVC DECLINE REDUCED 47.9% vs PLACEBO; FDA 2014; 267 mg TID TITRATE OVER 2 WEEKS TO 801 mg TID; ADVERSE EFFECTS [PHOTOSENSITIVITY [USE SUNSCREEN; AVOID PROLONGED SUN]; NAUSEA [TAKE WITH FOOD]; LFT ELEVATION]; INSTAGE TRIAL [NINTEDANIB+PIRFENIDONE COMBINATION: GI TOXICITY HIGHER; NOT SUPERIOR FVC; COMBINATION NOT RECOMMENDED]; SELECTION [NO HEAD-TO-HEAD; PATIENT TOLERABILITY; COST; GI VS PHOTOSENSITIVITY; BOTH EQUALLY EFFECTIVE]; DO NOT DELAY [START AT DIAGNOSIS; REGARDLESS FVC PERCENT PREDICTED]; CTD-ILD SPECIFIC [IMMUNOSUPPRESSION + ANTIFIBROTIC]: SSc-ILD [CYCLOPHOSPHAMIDE [SCLERODERMA LUNG STUDY I]; MYCOPHENOLATE [SLS-II NEJM 2016: MMF VS CYC EQUIVALENT BENEFIT LESS TOXICITY; PREFERRED]; TOCILIZUMAB [FOCUSSED NEJM 2020: FVC PRESERVED TOCILIZUMAB 162 mg QW; FDA 2021 SSc-ILD]; NINTEDANIB]; HP-FIBROTIC [ANTIGEN AVOIDANCE [MOST IMPORTANT]; STEROIDS ACUTE; AZATHIOPRINE/MMF FIBROTIC]; DM-ILD [CYCLOPHOSPHAMIDE; RITUXIMAB MDA-5 AGGRESSIVE]; LUNG TRANSPLANT [ILD/IPF]: BILATERAL SEQUENTIAL LUNG TRANSPLANT [BSLT; PREFERRED OVER SINGLE; BETTER LONG-TERM OUTCOMES]; LISTING CRITERIA [FVC BELOW 80% WITH DECLINE ABOVE 10% IN 6M; DLCO BELOW 40%; DESATURATION BELOW 88% ON 6MWT; HCAP CRITERIA]; WAITLIST PRIORITY [LAS [LUNG ALLOCATION SCORE] HIGHER FOR ILD VS COPD; MEDIAN WAIT 6-24 MONTHS VARIES]; 5-YEAR SURVIVAL 50-55% POST-TRANSPLANT; PH ASSOCIATED ILD [PH-ILD; TREPROSTINIL INHALED [TYVASO; INCREASE TRIAL NEJM 2021: TREPROSTINIL VS PLACEBO ILD+PH: 6MWT +31m; FDA 2021]; LTOT [SUPPLEMENTAL O2; NOCTURNAL; EXERTIONAL; SpO2 BELOW 88%; IMPROVE SYMPTOMS; UNCLEAR SURVIVAL BENEFIT ILD UNLIKE COPD] | `text` |  |  |  |
+| Interstitial Lung Disease and IPF: Diagnosis, Antifibrotic Therapy, and Multidisciplinary Management | ILD/IPF Management Notes | `ild_mgmt_notes` | ILD/IPF Management Notes and Pulmonology/Rheumatology/Radiology/Pathology/Transplant/Pharmacy/Pulmonary Rehab/Palliative Care/Social Work/Nursing Coordination | `textarea` |  |  |  |
+
+### Pulmonary Hypertension — `pulmonology_pulmonary_arterial_hypertension_cf`
+
+Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Pulmonary Arterial Hypertension: Diagnosis, Risk Stratification, and Sequential/Combination Therapy | PAH Diagnosis, WHO Classification, and Hemodynamic Criteria | `pah_class` | WHO 2022 PH Definition: mPAP Above 20 mmHg + PVR Above 2 WU + PAWP Below 15 mmHg; RHC Gold Standard; Group 1 PAH: Idiopathic IPAH Heritable BMPR2 CTD HIV Portal; WHO FC I-IV; 6MWT BNP; PVOD PCH | `select` |  |  |  |
+| Pulmonary Arterial Hypertension: Diagnosis, Risk Stratification, and Sequential/Combination Therapy | PAH Diagnosis, WHO Classification, and Hemodynamic Criteria | `pah_risk` | PAH Risk Stratification: Low WHO FC I-II 6MWT Above 440m BNP Below 50 No RV Dysfunction; Intermediate; High WHO FC IV 6MWT Below 165m BNP Above 300 Pericardial Effusion CI Below 2; Treat-to-Target All Three Low-Risk Goals ESC 2022 -- PAH RISK STRATIFICATION (ESC/ERS 2022; TREAT-TO-TARGET): LOW RISK [FAVORABLE; TARGET; ALL 3 CRITERIA]: WHO FUNCTIONAL CLASS I OR II; 6-MINUTE WALK DISTANCE [6MWT] ABOVE 440 m; NT-proBNP BELOW 300 ng/L [BNP BELOW 50 pg/mL]; NO SIGNS RV FAILURE [PERICARDIAL EFFUSION ABSENT; RA AREA BELOW 18 cm2; TAPSE/PAPE ABOVE 0.32 m/s/mmHg]; CI ABOVE 2.5 L/MIN/M2; SVO2 ABOVE 65%; INTERMEDIATE RISK [2/3 CRITERIA LOW-RISK; MODERATE MORTALITY 5-10%/YEAR]: NOT ALL LOW; NOT ALL HIGH; HIGH RISK [ANY HIGH-RISK FEATURES; HOSPITALIZATION RISK ABOVE 10%/YEAR]: WHO FC IV; 6MWT BELOW 165 m; NT-proBNP ABOVE 1100 [BNP ABOVE 300]; PERICARDIAL EFFUSION; CI BELOW 2 L/MIN/M2; SVO2 BELOW 60%; SBP BELOW 90; ESCALATE THERAPY URGENTLY; ESC 2022 TREAT-TO-TARGET [AGGRESSIVE INITIAL COMBINATION]: GOAL: ALL PATIENTS ACHIEVE LOW-RISK STATUS AT 3-6 MONTHS; COMBINATION FROM DIAGNOSIS; REASSESS RISK EVERY 3-6 MONTHS; IF NOT LOW RISK = ESCALATE; FUNCTIONAL CLASS SYMPTOMS: FC I [NO LIMITATION; ORDINARY PHYSICAL ACTIVITY]; FC II [SLIGHT LIMITATION; COMFORTABLE AT REST; ORDINARY ACTIVITY CAUSES DYSPNEA/FATIGUE/CHEST PAIN/NEAR-SYNCOPE]; FC III [MARKED LIMITATION; COMFORTABLE AT REST; LESS THAN ORDINARY CAUSES SYMPTOMS]; FC IV [UNABLE TO CARRY OUT ANY ACTIVITY; SYMPTOMS AT REST; EVIDENCE RV FAILURE]; MONITORING [EVERY 3-6 MONTHS; CLINICAL; 6MWT; ECHO; LABS; BNP/NT-proBNP; ANNUAL RHC IN EXPERT CENTER]; PAH-SPECIFIC THERAPY DECISION [EXPERT CENTER CONSULTATION FOR ALL PAH] | `text` |  |  |  |
+| Pulmonary Arterial Hypertension: Diagnosis, Risk Stratification, and Sequential/Combination Therapy | PAH Pharmacotherapy: ERA, PDE5i, sGC, Prostacyclin, and Combination | `pah_drugs` | Initial Combination: Ambrisentan+Tadalafil AMBITION NEJM 2015 50% Risk Reduction vs Mono; ERA Bosentan BREATHE-1 Macitentan SERAPHIN; PDE5i Sildenafil Tadalafil; sGC Riociguat PATENT; Selexipag GRIPHON; IV Epoprostenol TRIUMPH; Sotatercept STELLAR ActRIIA Activin Receptor | `select` |  |  |  |
+| Pulmonary Arterial Hypertension: Diagnosis, Risk Stratification, and Sequential/Combination Therapy | PAH Pharmacotherapy: ERA, PDE5i, sGC, Prostacyclin, and Combination | `pah_notes` | PAH Management Notes and Pulmonology/Cardiology/Rheumatology/Heart Failure/Transplant/Pharmacy/Nursing/Palliative Care/Social Work Coordination | `textarea` |  |  |  |
+
+### Severe Asthma — `pulmonology_severe_asthma_cf`
+
+Screen: 1 page(s) · 2 section(s) · 3 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Severe Asthma: Phenotyping, Biologic Selection, and Step Therapy | Severe Asthma Diagnosis, Phenotyping, and Biomarker Assessment | `asthma_class` | GINA 2024 Severity: Step 4-5 High-Dose ICS+LABA; Severe Uncontrolled: Exacerbations ACO or PFT Impairment FEV1 Below 80; T2-High Phenotype: Eosinophil Above 150-300 FeNO Above 20-25 ppb Atopy IgE; T2-Low: Neutrophilic Obesity Smoking; FeNO Fractional Exhaled Nitric Oxide; Induced Sputum; Aspirin-Exacerbated AERD NSAIDs; Vocal Cord Dysfunction | `select` |  |  |  |
+| Severe Asthma: Phenotyping, Biologic Selection, and Step Therapy | Severe Asthma Diagnosis, Phenotyping, and Biomarker Assessment | `asthma_biologic` | Asthma Biologics: Omalizumab Anti-IgE INNOVATE 26% Exacerbation Reduction; Mepolizumab Anti-IL-5 MENSA 53%; Benralizumab Anti-IL-5Ra SIROCCO+CALIMA 51%; Dupilumab IL-4Ra QUEST 48-70%; Tezepelumab Anti-TSLP NAVIGATOR 70% All Phenotypes; Itepekimab Anti-IL-33; Oral Steroid Weaning; Bronchial Thermoplasty; Add-on Azithromycin -- SEVERE ASTHMA BIOLOGICS: OMALIZUMAB [XOLAIR; ANTI-IgE; MONOCLONAL IgG; NEUTRALIZES SERUM IgE; PREVENTS HIGH-AFFINITY FcERI BINDING; INNOVATE TRIAL: 26% REDUCTION SEVERE EXACERBATIONS; FDA 2003 ALLERGIC ASTHMA; ELIGIBILITY [IgE 30-1500 IU/mL + POSITIVE SKIN TEST/SPECIFIC IgE + AGE ABOVE 6Y + MODERATE-SEVERE PERSISTENT]; DOSE [WEIGHT+IgE DOSING TABLE; 150-375 mg SC Q2-4W]; RESPONSE [ASSESS 16 WEEKS; ANAPHYLAXIS [0.1-0.2%; OBSERVE 30 MIN EACH DOSE; REMS]]; MEPOLIZUMAB [NUCALA; ANTI-IL-5; REDUCES EOSINOPHIL PRODUCTION FROM BONE MARROW; MENSA NEJM 2014: EOSINOPHILIC SEVERE ASTHMA [BLOOD EOS ABOVE 150 ICS; ABOVE 300 UNCONTROLLED] 53% EXACERBATION REDUCTION; SIRIUS: 50% ORAL CS REDUCTION; FDA 2015; DOSE 100 mg SC QM; ALSO FDA: EOSINOPHILIC GPA; HYPEREOSINOPHILIC SYNDROME; NASAL POLYPS; SAFETY EXCELLENT; UPPER RESPIRATORY INJECTION SITE]; BENRALIZUMAB [FASENRA; ANTI-IL-5 RECEPTOR ALPHA [IL-5Ra]; DEPLETES EOSINOPHILS VIA ADCC [NEAR-COMPLETE ELIMINATION]; SIROCCO NEJM 2016+CALIMA: 51% EXACERBATION REDUCTION; FDA 2017; ELIGIBILITY [BLOOD EOS ABOVE 300 UNCONTROLLED; ABOVE 150 ICS-SUPPRESSED]; DOSE [30 mg SC Q4W x3 THEN Q8W MAINTENANCE; FASTER EVERY-8-WEEK MAINTENANCE]; ZONDA: 75% ORAL CS REDUCTION; EOSINOPHIL DEPLETION NEAR-COMPLETE DIFFERENT FROM MEPOLIZUMAB RECEPTOR]; DUPILUMAB [DUPIXENT; ANTI-IL-4Ra SUBUNIT [BLOCKS IL-4 + IL-13]; QUEST NEJM 2018: ALL COMERS: 48% EXACERBATION REDUCTION; ABOVE 70% REDUCTION IN EOS ABOVE 150+FeNO ABOVE 25 SUBGROUP; FDA 2018 MODERATE-SEVERE ASTHMA; 200-300 mg SC Q2W; ALSO FDA ATOPIC DERMATITIS; CRSwNP; PRURIGO; EOSINOPHILIC ESOPHAGITIS; EOE; TYPE-1/TYPE-2 DIABETES EXPLORED; PREFERRED NASAL POLYPS COMORBIDITY; PREFERRED AERD; PREFERRED T2-HIGH MULTIPLE COMORBID TYPE-2 CONDITIONS; FeNO ABOVE 25 BEST PREDICTOR]; TEZEPELUMAB [TEZSPIRE; ANTI-TSLP [THYMIC STROMAL LYMPHOPOIETIN; EPITHELIAL ALARMIN; UPSTREAM OF IL-4/IL-5/IL-13]; NAVIGATOR NEJM 2021: ALL-COMERS INCLUDING T2-LOW: 70% EXACERBATION REDUCTION [BROAD POPULATION]; MOST EFFECTIVE IN T2-HIGH BUT BENEFIT T2-LOW; FDA 2021; 210 mg SC QM; PREFERRED IF PHENOTYPE UNCERTAIN OR T2-LOW; BROADEST INDICATION ALL ASTHMA]; ITEPEKIMAB [ANTI-IL-33 ALARMIN; ZEFFIX; LATER TRIAL; OPTION]; DUPIXENT VS TEZEPELUMAB [CLINICAL CHOICE]: T2-HIGH [EOSINOPHILIC+ATOPIC+NASAL POLYPS: DUPILUMAB MULTIPLE COMORBID; T2-HIGH SIMPLE: MEPOLIZUMAB OR BENRALIZUMAB]; UNCERTAIN T2 STATUS [TEZEPELUMAB PREFERRED; BROADEST COVERAGE]; ORAL CORTICOSTEROID-DEPENDENT [ALL BIOLOGICS REDUCE; MEPOLIZUMAB SIRIUS; BENRALIZUMAB ZONDA; OCS REDUCTION PRIMARY ENDPOINT]; BRONCHIAL THERMOPLASTY [BTh; RADIOFREQUENCY ABLATION OF AIRWAY SMOOTH MUSCLE; FDA 2010; REDUCES ASTHMA ATTACKS; REVERSIBLE BRONCHOCONSTRICTION REDUCED; CONSIDER SEVERE ASTHMA BIOLOGIC INELIGIBLE; 3 BRONCHOSCOPY SESSIONS; COUGHING POST-PROCEDURE; BENEFIT UP TO 5 YEARS]; ADD-ON THERAPIES [AZITHROMYCIN 500 mg 3x/WEEK [AZITHRO ASTHMA TRIPLE THERAPY; REDUCES EXACERBATIONS NON-EOSINOPHILIC]; MONTELUKAST; TIOTROPIUM SPIRIVA RESPIMAT [LAMA ADD-ON STEP 4-5] | `text` |  |  |  |
+| Severe Asthma: Phenotyping, Biologic Selection, and Step Therapy | Severe Asthma Management Notes | `asthma_mgmt_notes` | Severe Asthma Management Notes and Pulmonology/Allergy-Immunology/ENT Nasal Polyps/Pharmacy/Nursing/Asthma Educator/Respiratory Therapy/Social Work Coordination | `textarea` |  |  |  |
+
+## Rehabilitation Medicine
+
+### Amputee / Prosthetics — `pmr_amputee_prosthetics_cf`
+
+Screen: 1 page(s) · 3 section(s) · 10 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Amputee and Prosthetics Evaluation | Amputation Information | `level` | Amputation Level | `select` |  |  |  |
+| Amputee and Prosthetics Evaluation | Amputation Information | `etiology` | Amputation Etiology | `select` |  |  |  |
+| Amputee and Prosthetics Evaluation | Amputation Information | `surgery_date` | Date of Amputation | `date` |  |  |  |
+| Amputee and Prosthetics Evaluation | Amputation Information | `stump_healed` | Residual limb healed / closed (prosthetic fitting generally after 6-8 weeks) | `checkbox` |  |  |  |
+| Amputee and Prosthetics Evaluation | Functional Status and Medicare K-Level | `k_level` | Medicare Functional Classification Level (K-level) | `select` |  |  |  |
+| Amputee and Prosthetics Evaluation | Functional Status and Medicare K-Level | `contralateral_limb` | Contralateral Limb Status (pulse, neuropathy, wounds — risk of second amputation) | `text` |  |  |  |
+| Amputee and Prosthetics Evaluation | Functional Status and Medicare K-Level | `phantom_pain` | Phantom limb pain present (mirror therapy, pregabalin, SNRIs, mirror box, TENS) | `checkbox` |  |  |  |
+| Amputee and Prosthetics Evaluation | Prosthetics Plan | `prosthetic_type` | Prosthetic Type (lower extremity) | `select` |  |  |  |
+| Amputee and Prosthetics Evaluation | Prosthetics Plan | `socket_type` | Socket / Suspension | `select` |  |  |  |
+| Amputee and Prosthetics Evaluation | Prosthetics Plan | `preprosthetic_goals` | Pre-Prosthetic Rehabilitation Goals (residual limb shaping, desensitization, strengthening, balance, transfers) | `textarea` |  |  |  |
+
+### Cardiac Rehab — `pmr_cardiac_rehab_cf`
+
+Screen: 1 page(s) · 3 section(s) · 11 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Cardiac Rehabilitation Assessment | Referral Indication | `qualifying_diagnosis` | Qualifying Diagnosis (CMS-covered) | `select` |  |  |  |
+| Cardiac Rehabilitation Assessment | Referral Indication | `event_date` | Index Cardiac Event / Procedure Date | `date` |  |  |  |
+| Cardiac Rehabilitation Assessment | Referral Indication | `ef` | Current LVEF (% — baseline for exercise prescription) | `number` |  |  |  |
+| Cardiac Rehabilitation Assessment | Exercise Risk Stratification (AACVPR) | `risk_level` | Risk Level | `select` |  |  |  |
+| Cardiac Rehabilitation Assessment | Exercise Risk Stratification (AACVPR) | `mets_functional` | Functional Capacity (METs — from exercise stress test; target 5-7 METs by end of CR) | `number` |  |  |  |
+| Cardiac Rehabilitation Assessment | Exercise Risk Stratification (AACVPR) | `beta_blocker` | On beta-blocker (adjust exercise heart rate prescription — use RPE instead of target HR) | `checkbox` |  |  |  |
+| Cardiac Rehabilitation Assessment | Exercise Prescription | `training_hr_target` | Target HR Range (Karvonen formula: resting + 60-80% HRR; or RPE 12-14 on Borg scale if BB) | `text` |  |  |  |
+| Cardiac Rehabilitation Assessment | Exercise Prescription | `session_duration` | Session Duration (minutes — goal 30-60 minutes aerobic) | `number` |  |  |  |
+| Cardiac Rehabilitation Assessment | Exercise Prescription | `sessions_per_week` | Sessions per Week | `select` |  |  |  |
+| Cardiac Rehabilitation Assessment | Exercise Prescription | `total_sessions` | Total Supervised Sessions | `select` |  |  |  |
+| Cardiac Rehabilitation Assessment | Exercise Prescription | `education_topics` | Education Topics (cardiac risk factors, diet, smoking cessation, medication adherence, return to activity, sexual activity) | `textarea` |  |  |  |
+
+### Stroke Rehab — `pmr_stroke_rehab_cf`
+
+Screen: 1 page(s) · 3 section(s) · 13 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Stroke Rehabilitation Assessment | Stroke History | `stroke_date` | Stroke Date | `date` |  |  |  |
+| Stroke Rehabilitation Assessment | Stroke History | `stroke_type` | Stroke Type | `select` |  |  |  |
+| Stroke Rehabilitation Assessment | Stroke History | `territory` | Vascular Territory (MCA / ACA / PCA / basilar / PICA / lacunar) | `text` |  |  |  |
+| Stroke Rehabilitation Assessment | Stroke History | `nihss_on_admission` | NIHSS on Admission (0-42) | `number` |  |  |  |
+| Stroke Rehabilitation Assessment | Stroke History | `mRS_premorbid` | Premorbid Functional Status (mRS) | `select` |  |  |  |
+| Stroke Rehabilitation Assessment | Post-Stroke Deficits | `motor` | Motor Deficits (hemiplegia / hemiparesis — UE/LE; spasticity — Ashworth scale; neglect) | `textarea` |  |  |  |
+| Stroke Rehabilitation Assessment | Post-Stroke Deficits | `aphasia` | Aphasia Type | `select` |  |  |  |
+| Stroke Rehabilitation Assessment | Post-Stroke Deficits | `dysphagia` | Dysphagia (bedside swallow screen — SLP evaluation; MBSS / FEES if fails; aspiration precautions) | `checkbox` |  |  |  |
+| Stroke Rehabilitation Assessment | Post-Stroke Deficits | `cognitive` | Cognitive Deficits (memory, attention, executive function — MoCA score, neglect screen) | `textarea` |  |  |  |
+| Stroke Rehabilitation Assessment | Rehabilitation Plan | `fim_score` | FIM Score (18-126 — 18=total assist; 126=full independence; predicts IRF eligibility) | `number` |  |  |  |
+| Stroke Rehabilitation Assessment | Rehabilitation Plan | `level_of_care` | Recommended Level of Care | `select` |  |  |  |
+| Stroke Rehabilitation Assessment | Rehabilitation Plan | `therapy_goals` | Short-Term Therapy Goals (ambulation, ADL independence, communication) | `textarea` |  |  |  |
+| Stroke Rehabilitation Assessment | Rehabilitation Plan | `spasticity_management` | Spasticity Management (baclofen, tizanidine, botulinum toxin injection — Ashworth ≥2) | `textarea` |  |  |  |
+
+### TBI Rehab — `pmr_tbi_rehab_cf`
+
+Screen: 1 page(s) · 3 section(s) · 9 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| TBI Rehabilitation Assessment | TBI Classification | `severity` | TBI Severity | `select` |  |  |  |
+| TBI Rehabilitation Assessment | TBI Classification | `mechanism` | Mechanism | `select` |  |  |  |
+| TBI Rehabilitation Assessment | TBI Classification | `gcs_lowest` | Lowest GCS Score (post-resuscitation) | `number` |  |  |  |
+| TBI Rehabilitation Assessment | TBI Classification | `pta_duration` | Post-Traumatic Amnesia Duration (PTA — inability to form new memories; document end date) | `text` |  |  |  |
+| TBI Rehabilitation Assessment | Ranchos Los Amigos Scale (Consciousness) | `ranchos_level` | Ranchos Los Amigos Level | `select` |  |  |  |
+| TBI Rehabilitation Assessment | Rehabilitation Plan | `agitation_management` | Agitation Management (amantadine 100-200mg BID — accelerates recovery; avoid benzos/haloperidol; structured environment) | `textarea` |  |  |  |
+| TBI Rehabilitation Assessment | Rehabilitation Plan | `cognitive_rehab` | Cognitive Rehabilitation (memory aids, compensatory strategies, neuropsychology assessment) | `textarea` |  |  |  |
+| TBI Rehabilitation Assessment | Rehabilitation Plan | `therapies` | Therapy Orders (PT: mobility/balance/transfers; OT: ADLs/cognition/splinting; SLP: dysphagia/communication; cognitive) | `textarea` |  |  |  |
+| TBI Rehabilitation Assessment | Rehabilitation Plan | `return_to_work_drive` | Return to Work / Drive Clearance | `select` |  |  |  |
+
+## Telehealth
+
+### Med Management Telehealth — `telehealth_med_management_cf`
+
+Screen: 1 page(s) · 5 section(s) · 21 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Medication Management and Refill Visit | Visit Setup | `medmgmt_consent` | Telehealth Consent | `select` |  |  |  |
+| Medication Management and Refill Visit | Visit Setup | `medmgmt_patient_location` | Patient State / Location (licensing requirement) | `text` |  |  |  |
+| Medication Management and Refill Visit | Visit Setup | `medmgmt_visit_type` | Primary Visit Purpose | `select` |  |  |  |
+| Medication Management and Refill Visit | Chronic Condition Status Review | `medmgmt_conditions` | Primary Condition Being Managed | `select` |  |  |  |
+| Medication Management and Refill Visit | Chronic Condition Status Review | `medmgmt_control_level` | Condition Control Level | `select` |  |  |  |
+| Medication Management and Refill Visit | Chronic Condition Status Review | `medmgmt_self_reported_values` | Patient-Reported Home Monitoring Values (BP readings, blood glucose, peak flow, weight) | `textarea` |  |  |  |
+| Medication Management and Refill Visit | Chronic Condition Status Review | `medmgmt_last_labs_result` | Most Recent Lab Results Reviewed (HbA1c, TSH, lipids, BMP, etc.) | `textarea` |  |  |  |
+| Medication Management and Refill Visit | Medication Adherence and Side Effects | `medmgmt_adherence_level` | Medication Adherence | `select` |  |  |  |
+| Medication Management and Refill Visit | Medication Adherence and Side Effects | `medmgmt_adherence_barriers` | Adherence Barriers | `select` |  |  |  |
+| Medication Management and Refill Visit | Medication Adherence and Side Effects | `medmgmt_side_effects` | Side Effects Reported | `select` |  |  |  |
+| Medication Management and Refill Visit | Medication Adherence and Side Effects | `medmgmt_side_effects_detail` | Side Effect Details | `textarea` |  |  |  |
+| Medication Management and Refill Visit | Medication Review and Changes | `medmgmt_meds_reconciled` | Medication Reconciliation | `select` |  |  |  |
+| Medication Management and Refill Visit | Medication Review and Changes | `medmgmt_refill_plan` | Refill Plan | `select` |  |  |  |
+| Medication Management and Refill Visit | Medication Review and Changes | `medmgmt_pharmacy` | Pharmacy for e-Prescribe (name, location, or chain) | `text` |  |  |  |
+| Medication Management and Refill Visit | Medication Review and Changes | `medmgmt_rx_notes` | Prescription Details (medication, dose, frequency, quantity, refills) | `textarea` |  |  |  |
+| Medication Management and Refill Visit | Medication Review and Changes | `medmgmt_controlled_substance` | Controlled Substance Management | `select` |  |  |  |
+| Medication Management and Refill Visit | Treatment Goals and Follow-Up | `medmgmt_treatment_targets` | Treatment Targets Reviewed (e.g., goal BP under 130/80, HbA1c below 7%) | `textarea` |  |  |  |
+| Medication Management and Refill Visit | Treatment Goals and Follow-Up | `medmgmt_lifestyle` | Lifestyle Counseling | `select` |  |  |  |
+| Medication Management and Refill Visit | Treatment Goals and Follow-Up | `medmgmt_labs_ordered` | Follow-Up Labs Ordered | `select` |  |  |  |
+| Medication Management and Refill Visit | Treatment Goals and Follow-Up | `medmgmt_followup` | Next Visit | `select` |  |  |  |
+| Medication Management and Refill Visit | Treatment Goals and Follow-Up | `medmgmt_notes` | Clinical Notes | `textarea` |  |  |  |
+
+### Mental Health Telehealth — `telehealth_mental_health_cf`
+
+Screen: 1 page(s) · 4 section(s) · 20 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Mental Health Follow-Up (Telehealth) | Visit Setup and Safety Screen | `mh_consent` | Telehealth Consent | `select` |  |  |  |
+| Mental Health Follow-Up (Telehealth) | Visit Setup and Safety Screen | `mh_patient_location` | Patient Current Location / State (licensing) | `text` |  |  |  |
+| Mental Health Follow-Up (Telehealth) | Visit Setup and Safety Screen | `mh_private_setting` | Privacy of Patient Setting | `select` |  |  |  |
+| Mental Health Follow-Up (Telehealth) | Visit Setup and Safety Screen | `mh_safety_screen` | Safety Screen (Suicidality) | `select` |  |  |  |
+| Mental Health Follow-Up (Telehealth) | Visit Setup and Safety Screen | `mh_primary_diagnosis` | Primary Psychiatric Diagnosis | `select` |  |  |  |
+| Mental Health Follow-Up (Telehealth) | Symptom Review and Rating Scales | `mh_phq9_score` | PHQ-9 Score (Depression) | `select` |  |  |  |
+| Mental Health Follow-Up (Telehealth) | Symptom Review and Rating Scales | `mh_gad7_score` | GAD-7 Score (Anxiety) | `select` |  |  |  |
+| Mental Health Follow-Up (Telehealth) | Symptom Review and Rating Scales | `mh_mood_overall` | Patient-Reported Mood (Overall) | `select` |  |  |  |
+| Mental Health Follow-Up (Telehealth) | Symptom Review and Rating Scales | `mh_sleep` | Sleep Quality | `select` |  |  |  |
+| Mental Health Follow-Up (Telehealth) | Symptom Review and Rating Scales | `mh_energy_concentration` | Energy and Concentration | `select` |  |  |  |
+| Mental Health Follow-Up (Telehealth) | Symptom Review and Rating Scales | `mh_functioning` | Functional Status (Work / School / Social) | `select` |  |  |  |
+| Mental Health Follow-Up (Telehealth) | Medication Review | `mh_current_medications` | Current Psychiatric Medications (name, dose, frequency) | `textarea` |  |  |  |
+| Mental Health Follow-Up (Telehealth) | Medication Review | `mh_medication_response` | Response to Current Regimen | `select` |  |  |  |
+| Mental Health Follow-Up (Telehealth) | Medication Review | `mh_side_effects` | Medication Side Effects | `select` |  |  |  |
+| Mental Health Follow-Up (Telehealth) | Medication Review | `mh_adherence` | Medication Adherence | `select` |  |  |  |
+| Mental Health Follow-Up (Telehealth) | Assessment and Treatment Plan | `mh_medication_plan` | Medication Plan | `select` |  |  |  |
+| Mental Health Follow-Up (Telehealth) | Assessment and Treatment Plan | `mh_therapy_status` | Psychotherapy Status | `select` |  |  |  |
+| Mental Health Follow-Up (Telehealth) | Assessment and Treatment Plan | `mh_crisis_plan` | Crisis Resources Reviewed | `select` |  |  |  |
+| Mental Health Follow-Up (Telehealth) | Assessment and Treatment Plan | `mh_follow_up` | Next Appointment | `select` |  |  |  |
+| Mental Health Follow-Up (Telehealth) | Assessment and Treatment Plan | `mh_notes` | Clinical Notes and Plan Details | `textarea` |  |  |  |
+
+### New Patient Telehealth — `telehealth_new_patient_cf`
+
+Screen: 1 page(s) · 6 section(s) · 34 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| New Patient Virtual Visit | Telehealth Consent and Technical Setup | `tele_consent_obtained` | Informed Consent for Telehealth | `select` |  |  |  |
+| New Patient Virtual Visit | Telehealth Consent and Technical Setup | `tele_platform` | Platform Used | `select` |  |  |  |
+| New Patient Virtual Visit | Telehealth Consent and Technical Setup | `tele_tech_quality` | Technical Quality | `select` |  |  |  |
+| New Patient Virtual Visit | Telehealth Consent and Technical Setup | `tele_patient_location` | Patient Location / State During Visit (required for licensing) | `text` |  |  |  |
+| New Patient Virtual Visit | Telehealth Consent and Technical Setup | `tele_provider_location` | Provider Location / State During Visit | `text` |  |  |  |
+| New Patient Virtual Visit | Telehealth Consent and Technical Setup | `tele_interpreter` | Interpreter Services | `select` |  |  |  |
+| New Patient Virtual Visit | History of Present Illness and Reason for Visit | `tele_reason` | Reason for New Patient Visit | `text` |  |  |  |
+| New Patient Virtual Visit | History of Present Illness and Reason for Visit | `tele_referral_source` | Referral Source | `select` |  |  |  |
+| New Patient Virtual Visit | History of Present Illness and Reason for Visit | `tele_primary_concern` | Primary Concern (HPI) | `textarea` |  |  |  |
+| New Patient Virtual Visit | History of Present Illness and Reason for Visit | `tele_hpi_onset` | Onset, Duration, Character, Modifying Factors | `text` |  |  |  |
+| New Patient Virtual Visit | Past Medical and Surgical History | `tele_pmh_list` | Past Medical History (diagnoses, chronic conditions) | `textarea` |  |  |  |
+| New Patient Virtual Visit | Past Medical and Surgical History | `tele_psh_list` | Past Surgical History | `textarea` |  |  |  |
+| New Patient Virtual Visit | Past Medical and Surgical History | `tele_allergies` | Drug Allergies and Reactions | `textarea` |  |  |  |
+| New Patient Virtual Visit | Past Medical and Surgical History | `tele_medications` | Current Medications (name, dose, frequency) | `textarea` |  |  |  |
+| New Patient Virtual Visit | Past Medical and Surgical History | `tele_family_hx` | Family History (first-degree relatives, hereditary conditions) | `textarea` |  |  |  |
+| New Patient Virtual Visit | Past Medical and Surgical History | `tele_social_hx` | Social History Key Points | `select` |  |  |  |
+| New Patient Virtual Visit | Review of Systems | `tele_ros_general` | Constitutional | `select` |  |  |  |
+| New Patient Virtual Visit | Review of Systems | `tele_ros_cv` | Cardiovascular | `select` |  |  |  |
+| New Patient Virtual Visit | Review of Systems | `tele_ros_resp` | Respiratory | `select` |  |  |  |
+| New Patient Virtual Visit | Review of Systems | `tele_ros_gi` | Gastrointestinal | `select` |  |  |  |
+| New Patient Virtual Visit | Review of Systems | `tele_ros_msk` | Musculoskeletal | `select` |  |  |  |
+| New Patient Virtual Visit | Review of Systems | `tele_ros_neuro` | Neurological | `select` |  |  |  |
+| New Patient Virtual Visit | Review of Systems | `tele_ros_psych` | Psychiatric | `select` |  |  |  |
+| New Patient Virtual Visit | Telehealth-Adapted Physical Examination | `tele_gen_appearance` | General Appearance (Visual) | `select` |  |  |  |
+| New Patient Virtual Visit | Telehealth-Adapted Physical Examination | `tele_self_reported_vitals` | Patient-Reported Vitals (home BP, weight, pulse oximetry if available) | `textarea` |  |  |  |
+| New Patient Virtual Visit | Telehealth-Adapted Physical Examination | `tele_skin_visible` | Skin (camera-visible areas) | `select` |  |  |  |
+| New Patient Virtual Visit | Telehealth-Adapted Physical Examination | `tele_exam_limitations` | Examination Limitations Documented (exam limited by telehealth; in-person follow-up recommended for: _____) | `textarea` |  |  |  |
+| New Patient Virtual Visit | Assessment and Plan | `tele_diagnoses` | Assessment (diagnoses and ICD-10 codes) | `textarea` |  |  |  |
+| New Patient Virtual Visit | Assessment and Plan | `tele_plan` | Plan (medications, labs, referrals, follow-up) | `textarea` |  |  |  |
+| New Patient Virtual Visit | Assessment and Plan | `tele_new_rx` | New Prescriptions | `select` |  |  |  |
+| New Patient Virtual Visit | Assessment and Plan | `tele_labs_ordered` | Labs Ordered | `select` |  |  |  |
+| New Patient Virtual Visit | Assessment and Plan | `tele_imaging_ordered` | Imaging Ordered | `select` |  |  |  |
+| New Patient Virtual Visit | Assessment and Plan | `tele_follow_up` | Follow-Up Plan | `select` |  |  |  |
+| New Patient Virtual Visit | Assessment and Plan | `tele_care_coordination` | Care Coordination (PCP notification, specialist letters, care summary sent) | `textarea` |  |  |  |
+
+### RPM Review — `remote_patient_monitoring_cf`
+
+Screen: 1 page(s) · 3 section(s) · 13 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Remote Patient Monitoring Review | RPM Program | `monitoring_type` | Primary Monitoring Type | `select` |  |  |  |
+| Remote Patient Monitoring Review | RPM Program | `monitoring_days_this_period` | Days Monitored This Billing Period | `number` |  |  |  |
+| Remote Patient Monitoring Review | RPM Program | `adherence_pct` | Transmission Adherence (%) | `number` |  |  |  |
+| Remote Patient Monitoring Review | Data Review | `bp_avg_systolic` | Average SBP (if BP monitoring) | `number` |  |  |  |
+| Remote Patient Monitoring Review | Data Review | `bp_avg_diastolic` | Average DBP | `number` |  |  |  |
+| Remote Patient Monitoring Review | Data Review | `glucose_avg` | Average Glucose (mg/dL) | `number` |  |  |  |
+| Remote Patient Monitoring Review | Data Review | `weight_trend` | Weight Trend (if monitored) | `select` |  |  |  |
+| Remote Patient Monitoring Review | Data Review | `alerts_triggered` | Clinical Alerts Triggered This Period | `number` |  |  |  |
+| Remote Patient Monitoring Review | Data Review | `alert_response_actions` | Alert Response Actions Taken | `textarea` |  |  |  |
+| Remote Patient Monitoring Review | Plan | `medication_adjustment` | Medication adjustment based on RPM data | `checkbox` |  |  |  |
+| Remote Patient Monitoring Review | Plan | `patient_counseled` | Patient counseled on RPM findings | `checkbox` |  |  |  |
+| Remote Patient Monitoring Review | Plan | `continue_rpm` | Continue RPM program | `checkbox` |  |  |  |
+| Remote Patient Monitoring Review | Plan | `notes` | Clinical Notes and Plan | `textarea` |  |  |  |
 
 ## Aesthetics
 
 ### Aesthetic Consents — `aesthetic_consents_cf`
 
-Screen: 1 page(s) · 3 section(s) · 16 field(s) · UI LIVE · DB PARTIAL · tables `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`
+Screen: 1 page(s) · 3 section(s) · 16 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`
 
 | Page | Section | Field id | Label | Type | Req | Bind | Opts |
 |---|---|---|---|---|---|---|---|
@@ -31,7 +516,7 @@ Screen: 1 page(s) · 3 section(s) · 16 field(s) · UI LIVE · DB PARTIAL · tab
 
 ### Aesthetic Intake & Skin Assessment — `aesthetic_intake_cf`
 
-Screen: 1 page(s) · 4 section(s) · 19 field(s) · UI LIVE · DB PARTIAL · tables `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`
+Screen: 1 page(s) · 4 section(s) · 19 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`
 
 | Page | Section | Field id | Label | Type | Req | Bind | Opts |
 |---|---|---|---|---|---|---|---|
@@ -57,7 +542,7 @@ Screen: 1 page(s) · 4 section(s) · 19 field(s) · UI LIVE · DB PARTIAL · tab
 
 ### Cosmetic Injection Log — `aesthetic_injection_log_cf`
 
-Screen: 1 page(s) · 3 section(s) · 24 field(s) · UI LIVE · DB PARTIAL · tables `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`
+Screen: 1 page(s) · 3 section(s) · 24 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`
 
 | Page | Section | Field id | Label | Type | Req | Bind | Opts |
 |---|---|---|---|---|---|---|---|
@@ -551,464 +1036,3 @@ Screen: 1 page(s) · 1 section(s) · 8 field(s) · UI LIVE · DB BUILT · tables
 | Work Item | Workflow Board (WorkflowBoardRoutes; GET /api/workflow/board; JWT authenticate; optional practiceId/boardDate/horizonDays; SERVER-SIDE SINGLE-SOURCE OF TRUTH for Kanban + Event Dashboard parity (D7-F7 count-equals-cards invariant); projects ALL entity types: CLAIMS (lane via wbClaimLane: denial_appeal/ar_follow_up/patient_balance/payer_response/claim_needs_scrub/ready_to_submit) + ENCOUNTERS + CHARGE_REVIEW_QUEUE (ready_for_coding/ready_to_claim) + APPOINTMENTS (window-filtered: patient_scheduled/patient_arrived/ready_for_intake/insurance_exception/blocked_review) + PORTAL_USERS (review_registration/patient_needs_schedule) + CLINICAL_TASKS (clinical_follow_up); suppression passes + collapseToOneCardPerPatient; 22-lane WB_LANE_PROGRESSION; B3/D8.11 per-claim riskScore/riskTier from STATUS_REASON; CLAIMSCrud+DENIALSCrud+PRACTICESCrud+ENCOUNTERSCrud+CHARGE_REVIEW_QUEUECrud+APPOINTMENTSCrud+PORTAL_USERSCrud+PORTAL_PATIENT_ESTABLISHMENT_REQUESTSCrud+CLINICAL_TASKSCrud; org-scoped; returns {workItems, laneCounts, entityScope, generatedAt}) | `wbStatus` | Entity Status (normalized lowercase; read-only) | `text` |  |  |  |
 | Work Item | Workflow Board (WorkflowBoardRoutes; GET /api/workflow/board; JWT authenticate; optional practiceId/boardDate/horizonDays; SERVER-SIDE SINGLE-SOURCE OF TRUTH for Kanban + Event Dashboard parity (D7-F7 count-equals-cards invariant); projects ALL entity types: CLAIMS (lane via wbClaimLane: denial_appeal/ar_follow_up/patient_balance/payer_response/claim_needs_scrub/ready_to_submit) + ENCOUNTERS + CHARGE_REVIEW_QUEUE (ready_for_coding/ready_to_claim) + APPOINTMENTS (window-filtered: patient_scheduled/patient_arrived/ready_for_intake/insurance_exception/blocked_review) + PORTAL_USERS (review_registration/patient_needs_schedule) + CLINICAL_TASKS (clinical_follow_up); suppression passes + collapseToOneCardPerPatient; 22-lane WB_LANE_PROGRESSION; B3/D8.11 per-claim riskScore/riskTier from STATUS_REASON; CLAIMSCrud+DENIALSCrud+PRACTICESCrud+ENCOUNTERSCrud+CHARGE_REVIEW_QUEUECrud+APPOINTMENTSCrud+PORTAL_USERSCrud+PORTAL_PATIENT_ESTABLISHMENT_REQUESTSCrud+CLINICAL_TASKSCrud; org-scoped; returns {workItems, laneCounts, entityScope, generatedAt}) | `wbRiskScore` | Risk Score (0-99; claim entity only; B3/D8.11 denial risk; read-only) | `text` |  |  |  |
 | Work Item | Workflow Board (WorkflowBoardRoutes; GET /api/workflow/board; JWT authenticate; optional practiceId/boardDate/horizonDays; SERVER-SIDE SINGLE-SOURCE OF TRUTH for Kanban + Event Dashboard parity (D7-F7 count-equals-cards invariant); projects ALL entity types: CLAIMS (lane via wbClaimLane: denial_appeal/ar_follow_up/patient_balance/payer_response/claim_needs_scrub/ready_to_submit) + ENCOUNTERS + CHARGE_REVIEW_QUEUE (ready_for_coding/ready_to_claim) + APPOINTMENTS (window-filtered: patient_scheduled/patient_arrived/ready_for_intake/insurance_exception/blocked_review) + PORTAL_USERS (review_registration/patient_needs_schedule) + CLINICAL_TASKS (clinical_follow_up); suppression passes + collapseToOneCardPerPatient; 22-lane WB_LANE_PROGRESSION; B3/D8.11 per-claim riskScore/riskTier from STATUS_REASON; CLAIMSCrud+DENIALSCrud+PRACTICESCrud+ENCOUNTERSCrud+CHARGE_REVIEW_QUEUECrud+APPOINTMENTSCrud+PORTAL_USERSCrud+PORTAL_PATIENT_ESTABLISHMENT_REQUESTSCrud+CLINICAL_TASKSCrud; org-scoped; returns {workItems, laneCounts, entityScope, generatedAt}) | `wbRiskTier` | Risk Tier (critical/high/medium/low; claim entity only; read-only) | `text` |  |  |  |
-
-## Therapy
-
-### OT Evaluation — `occupational_therapy_eval_cf`
-
-Screen: 1 page(s) · 3 section(s) · 17 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Occupational Therapy Evaluation | Patient & Referral | `patientId` | Patient | `typeahead` | Y |  |  |
-| Occupational Therapy Evaluation | Patient & Referral | `evalDate` | Evaluation Date | `date` | Y |  |  |
-| Occupational Therapy Evaluation | Patient & Referral | `therapist` | OT / COTA | `typeahead` | Y |  |  |
-| Occupational Therapy Evaluation | Patient & Referral | `referringProvider` | Referring Provider | `typeahead` | Y |  |  |
-| Occupational Therapy Evaluation | Patient & Referral | `referralDiagnosis` | Referral Diagnosis | `text` | Y |  |  |
-| Occupational Therapy Evaluation | Patient & Referral | `referralReason` | Referral Reason | `select` | Y |  |  |
-| Occupational Therapy Evaluation | ADL / IADL Assessment | `fedDressing` | Dressing | `select` | Y |  |  |
-| Occupational Therapy Evaluation | ADL / IADL Assessment | `fedBathing` | Bathing / Hygiene | `select` | Y |  |  |
-| Occupational Therapy Evaluation | ADL / IADL Assessment | `fedToileting` | Toileting | `select` | Y |  |  |
-| Occupational Therapy Evaluation | ADL / IADL Assessment | `fedFeeding` | Feeding / Eating | `select` | Y |  |  |
-| Occupational Therapy Evaluation | ADL / IADL Assessment | `fedMealPrep` | Meal Preparation (IADL) | `select` | Y |  |  |
-| Occupational Therapy Evaluation | ADL / IADL Assessment | `fedMedMgmt` | Medication Management (IADL) | `select` | Y |  |  |
-| Occupational Therapy Evaluation | ADL / IADL Assessment | `adlNarrative` | ADL/IADL Narrative | `textarea` | Y |  |  |
-| Occupational Therapy Evaluation | Goals & Plan | `stGoals` | Short-Term Goals (4 weeks) | `textarea` | Y |  |  |
-| Occupational Therapy Evaluation | Goals & Plan | `ltGoals` | Long-Term Goals (12 weeks) | `textarea` | Y |  |  |
-| Occupational Therapy Evaluation | Goals & Plan | `frequency` | Treatment Frequency | `select` | Y |  |  |
-| Occupational Therapy Evaluation | Goals & Plan | `equipment` | Adaptive Equipment Recommended | `textarea` |  |  |  |
-
-### Physical Therapy Visit — `physical_therapy_visit_cf`
-
-Screen: 1 page(s) · 4 section(s) · 15 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Physical Therapy Visit Note | Patient & Visit | `patientId` | Patient | `typeahead` | Y |  |  |
-| Physical Therapy Visit Note | Patient & Visit | `visitDate` | Visit Date | `date` | Y |  |  |
-| Physical Therapy Visit Note | Patient & Visit | `therapist` | PT / PTA | `typeahead` | Y |  |  |
-| Physical Therapy Visit Note | Patient & Visit | `visitNumber` | Visit Number (this episode) | `number` |  |  |  |
-| Physical Therapy Visit Note | Patient & Visit | `visitType` | Visit Type | `select` | Y |  |  |
-| Physical Therapy Visit Note | Patient & Visit | `diagnosis` | Referring Diagnosis | `text` | Y |  |  |
-| Physical Therapy Visit Note | Subjective | `painScore` | Pain NRS (0-10) | `select` | Y |  |  |
-| Physical Therapy Visit Note | Subjective | `subjectiveReport` | Patient Report | `textarea` | Y |  |  |
-| Physical Therapy Visit Note | Objective | `rom` | ROM / Measurements | `textarea` | Y |  |  |
-| Physical Therapy Visit Note | Objective | `functionalMeasures` | Functional Measures / Tests | `textarea` | Y |  |  |
-| Physical Therapy Visit Note | Treatment & Plan | `interventions` | Interventions Today | `textarea` | Y |  |  |
-| Physical Therapy Visit Note | Treatment & Plan | `hep` | Home Exercise Program (HEP) | `textarea` | Y |  |  |
-| Physical Therapy Visit Note | Treatment & Plan | `ptGoalsProgress` | Goal Progress | `select` | Y |  |  |
-| Physical Therapy Visit Note | Treatment & Plan | `nextVisit` | Next Session | `date` |  |  |  |
-| Physical Therapy Visit Note | Treatment & Plan | `remaining` | Sessions Remaining (authorized) | `number` |  |  |  |
-
-### SLP Evaluation — `speech_therapy_eval_cf`
-
-Screen: 1 page(s) · 3 section(s) · 14 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Speech-Language Pathology Evaluation | Patient & Referral | `patientId` | Patient | `typeahead` | Y |  |  |
-| Speech-Language Pathology Evaluation | Patient & Referral | `evalDate` | Evaluation Date | `date` | Y |  |  |
-| Speech-Language Pathology Evaluation | Patient & Referral | `slp` | SLP / SLPA | `typeahead` | Y |  |  |
-| Speech-Language Pathology Evaluation | Patient & Referral | `referralDx` | Referral Diagnosis | `text` | Y |  |  |
-| Speech-Language Pathology Evaluation | Patient & Referral | `areaOfConcern` | Primary Area of Concern | `select` | Y |  |  |
-| Speech-Language Pathology Evaluation | Swallowing Assessment (if applicable) | `dysphagiaPresent` | Dysphagia concern present | `checkbox` |  |  |  |
-| Speech-Language Pathology Evaluation | Swallowing Assessment (if applicable) | `clinicalSwallow` | Clinical Swallowing Evaluation Result | `select` |  |  |  |
-| Speech-Language Pathology Evaluation | Swallowing Assessment (if applicable) | `iddsiLevel` | IDDSI Diet Texture Level Recommended | `select` |  |  |  |
-| Speech-Language Pathology Evaluation | Language / Speech Assessment | `expressiveLanguage` | Expressive Language | `select` |  |  |  |
-| Speech-Language Pathology Evaluation | Language / Speech Assessment | `receptiveLanguage` | Receptive Language / Comprehension | `select` |  |  |  |
-| Speech-Language Pathology Evaluation | Language / Speech Assessment | `speechIntelligibility` | Speech Intelligibility | `select` |  |  |  |
-| Speech-Language Pathology Evaluation | Language / Speech Assessment | `findingsNarrative` | Clinical Findings Narrative | `textarea` | Y |  |  |
-| Speech-Language Pathology Evaluation | Language / Speech Assessment | `slpGoals` | Treatment Goals | `textarea` | Y |  |  |
-| Speech-Language Pathology Evaluation | Language / Speech Assessment | `slpFrequency` | Treatment Frequency | `select` | Y |  |  |
-
-## Workflow
-
-### Workflow Definitions — `workflows_cf`
-
-Screen: 3 page(s) · 3 section(s) · 16 field(s) · UI LIVE · DB BUILT
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Workflow Definitions | Workflow | `wfsId` | Workflow ID | `text` |  |  |  |
-| Workflow Definitions | Workflow | `wfsName` | Name | `text` |  |  |  |
-| Workflow Definitions | Workflow | `wfsDescription` | Description | `text` |  |  |  |
-| Workflow Definitions | Workflow | `wfsStepCount` | Step Count | `number` |  |  |  |
-| Workflow Definitions | Workflow | `wfsInstanceSource` | Instance Source API | `text` |  |  |  |
-| Step Detail | Workflow Step | `wfsStepId` | Step ID | `text` |  |  |  |
-| Step Detail | Workflow Step | `wfsStepLabel` | Label | `text` |  |  |  |
-| Step Detail | Workflow Step | `wfsStepScreen` | Screen (formType) | `text` |  |  |  |
-| Step Detail | Workflow Step | `wfsStepUrl` | URL Template | `text` |  |  |  |
-| Step Detail | Workflow Step | `wfsStepEntity` | Entity | `text` |  |  |  |
-| Step Detail | Workflow Step | `wfsStepPrev` | Previous Step | `text` |  |  |  |
-| Step Detail | Workflow Step | `wfsStepNext` | Next Step | `text` |  |  |  |
-| Step Detail | Workflow Step | `wfsStepCompleteStatuses` | Complete When Status In | `text` |  |  |  |
-| Step Detail | Workflow Step | `wfsStepLanes` | Board Lanes (JSON) | `textarea` |  |  |  |
-| Edit Workflow Definition | Edit via API | `wfsEditWorkflowId` | Workflow ID to Update | `text` | Y |  |  |
-| Edit Workflow Definition | Edit via API | `wfsEditStepsJson` | Steps Array (JSON) for PUT /api/workflows/{id} | `textarea` | Y |  |  |
-
-### Workflow Events — `workflow_events_cf`
-
-Screen: 3 page(s) · 3 section(s) · 30 field(s) · UI LIVE · DB BUILT · tables `PRACTICES`, `SOURCE_RECORD_EVENTS`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Event Log | Filter | `wePracticeId` | Practice ID (required) | `text` | Y |  |  |
-| Event Log | Filter | `weEventType` | Event Type Filter | `text` |  |  |  |
-| Event Log | Filter | `weSourceType` | Source Type Filter | `text` |  |  |  |
-| Event Log | Filter | `weLimit` | Limit (1-500, default 100) | `number` |  |  |  |
-| Event Detail | Event | `weId` | Event ID | `text` |  |  |  |
-| Event Detail | Event | `weEventTypeDisplay` | Event Type | `text` |  |  |  |
-| Event Detail | Event | `weSourceTypeDisplay` | Source Type | `text` |  |  |  |
-| Event Detail | Event | `weSourceId` | Source ID | `text` |  |  |  |
-| Event Detail | Event | `wePatientId` | Patient ID | `text` |  |  |  |
-| Event Detail | Event | `weEncounterId` | Encounter ID | `text` |  |  |  |
-| Event Detail | Event | `wePriorState` | Prior State | `text` |  |  |  |
-| Event Detail | Event | `weNewState` | New State | `text` |  |  |  |
-| Event Detail | Event | `weActorUserId` | Actor User ID | `text` |  |  |  |
-| Event Detail | Event | `weSummary` | Summary | `text` |  |  |  |
-| Event Detail | Event | `weCreatedAt` | Created At | `text` |  |  |  |
-| Create Event | New Event | `wePostPracticeId` | Practice ID (required) | `text` | Y |  |  |
-| Create Event | New Event | `wePostEventType` | Event Type (required) | `text` | Y |  |  |
-| Create Event | New Event | `wePostSourceType` | Source Type (required) | `text` | Y |  |  |
-| Create Event | New Event | `wePostSourceId` | Source ID (UUID) | `text` |  |  |  |
-| Create Event | New Event | `wePostPatientId` | Patient ID (UUID) | `text` |  |  |  |
-| Create Event | New Event | `wePostEncounterId` | Encounter ID (UUID) | `text` |  |  |  |
-| Create Event | New Event | `wePostPriorState` | Prior State | `text` |  |  |  |
-| Create Event | New Event | `wePostNewState` | New State | `text` |  |  |  |
-| Create Event | New Event | `wePostSummary` | Summary | `text` |  |  |  |
-| Create Event | New Event | `wePostNotify` | Create Notification | `checkbox` |  |  |  |
-| Create Event | New Event | `wePostNotifyRole` | Notify Role | `text` |  |  |  |
-| Create Event | New Event | `wePostSeverity` | Notification Severity | `select` |  |  |  |
-| Create Event | New Event | `wePostTitle` | Notification Title | `text` |  |  |  |
-| Create Event | New Event | `wePostMessage` | Notification Message | `text` |  |  |  |
-| Create Event | New Event | `wePostActionUrl` | Action URL | `text` |  |  |  |
-
-### Workflows — `WORKFLOWS`
-
-Screen: 1 page(s) · 2 section(s) · 11 field(s) · UI LIVE · DB BUILT
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Workflow Definition | Workflow | `wfId` | Workflow ID (e.g. primary-visit) | `text` |  |  |  |
-| Workflow Definition | Workflow | `wfName` | Name | `text` |  |  |  |
-| Workflow Definition | Workflow | `wfDescription` | Description | `text` |  |  |  |
-| Workflow Definition | Workflow | `wfStepCount` | Step Count (in list view) | `text` |  |  |  |
-| Workflow Definition | Steps (detail view) | `wfStepId` | Step ID | `text` |  |  |  |
-| Workflow Definition | Steps (detail view) | `wfStepLabel` | Step Label | `text` |  |  |  |
-| Workflow Definition | Steps (detail view) | `wfStepScreen` | Screen (formType) | `text` |  |  |  |
-| Workflow Definition | Steps (detail view) | `wfStepUrl` | URL Template | `text` |  |  |  |
-| Workflow Definition | Steps (detail view) | `wfStepEntity` | Entity | `text` |  |  |  |
-| Workflow Definition | Steps (detail view) | `wfStepPrev` | Previous Step ID | `text` |  |  |  |
-| Workflow Definition | Steps (detail view) | `wfStepNext` | Next Step ID | `text` |  |  |  |
-
-## Administration
-
-### Staff Credentials — `staff_credentials_cf`
-
-Screen: 1 page(s) · 5 section(s) · 23 field(s) · UI LIVE · DB BUILT
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Credential | Staff Member | `staffId` | Staff ID | `text` | Y |  |  |
-| Credential | Staff Member | `staffName` | Staff Name | `text` |  |  |  |
-| Credential | Staff Member | `staffRole` | Role / Title | `text` |  |  |  |
-| Credential | Credential Details | `credentialType` | Type | `select` | Y |  |  |
-| Credential | Credential Details | `credentialName` | Credential Name | `text` | Y |  |  |
-| Credential | Credential Details | `credentialNumber` | License / Certificate Number | `text` |  |  |  |
-| Credential | Credential Details | `issuingAuthority` | Issuing Authority | `text` |  |  |  |
-| Credential | Credential Details | `issuingState` | State | `text` |  |  |  |
-| Credential | Credential Details | `npi` | NPI | `text` |  |  |  |
-| Credential | Dates | `issuedDate` | Issued Date | `date` |  |  |  |
-| Credential | Dates | `effectiveDate` | Effective Date | `date` |  |  |  |
-| Credential | Dates | `expirationDate` | Expiration Date | `date` |  |  |  |
-| Credential | Dates | `renewalReminderDays` | Reminder Days Before Expiry | `number` |  |  |  |
-| Credential | DEA / CDS Details | `cdsNumber` | CDS Number | `text` |  |  |  |
-| Credential | DEA / CDS Details | `deaSchedule` | DEA Schedule | `text` |  |  |  |
-| Credential | DEA / CDS Details | `primaryState` | Primary State Registration | `checkbox` |  |  |  |
-| Credential | Verification | `verifiedBy` | Verified By | `text` |  |  |  |
-| Credential | Verification | `verifiedDate` | Verified Date | `date` |  |  |  |
-| Credential | Verification | `status` | Status | `select` |  |  |  |
-| Credential | Verification | `documentRef` | Document Reference | `text` |  |  |  |
-| Credential | Verification | `specialties` | Specialties | `text` |  |  |  |
-| Credential | Verification | `restrictions` | Restrictions | `text` |  |  |  |
-| Credential | Verification | `notes` | Notes | `textarea` |  |  |  |
-
-### Staff Scheduling — `staff_scheduling_cf`
-
-Screen: 1 page(s) · 1 section(s) · 11 field(s) · UI LIVE · DB BUILT
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Shift | Shift | `staffId` | Staff ID | `text` | Y |  |  |
-| Shift | Shift | `staffName` | Staff Name | `text` |  |  |  |
-| Shift | Shift | `staffRole` | Role | `text` |  |  |  |
-| Shift | Shift | `shiftDate` | Shift Date | `date` | Y |  |  |
-| Shift | Shift | `shiftType` | Shift Type | `select` |  |  |  |
-| Shift | Shift | `startTime` | Start Time | `text` |  |  |  |
-| Shift | Shift | `endTime` | End Time | `text` |  |  |  |
-| Shift | Shift | `locationId` | Location ID | `text` |  |  |  |
-| Shift | Shift | `locationName` | Location Name | `text` |  |  |  |
-| Shift | Shift | `status` | Status | `select` |  |  |  |
-| Shift | Shift | `notes` | Notes | `text` |  |  |  |
-
-## Anesthesia
-
-### Post-Op / PACU Note — `anesthesia_postop_cf`
-
-Screen: 1 page(s) · 3 section(s) · 13 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Post-Operative / PACU Note | Procedure Completed | `procedure_performed` | Procedure Performed | `text` |  |  |  |
-| Post-Operative / PACU Note | Procedure Completed | `anesthesia_type_used` | Anesthesia Used | `select` |  |  |  |
-| Post-Operative / PACU Note | Procedure Completed | `duration_anesthesia` | Anesthesia Duration (minutes) | `number` |  |  |  |
-| Post-Operative / PACU Note | Procedure Completed | `blood_loss` | Estimated Blood Loss (mL) | `number` |  |  |  |
-| Post-Operative / PACU Note | Procedure Completed | `fluids_given` | Fluids Administered (type and volume mL) | `text` |  |  |  |
-| Post-Operative / PACU Note | PACU Assessment | `aldrete_score` | Aldrete Score (0-10 — ≥9 = discharge eligible from PACU: activity 2, resp 2, circulation 2, consciousness 2, SpO2 2) | `number` |  |  |  |
-| Post-Operative / PACU Note | PACU Assessment | `pain_pacu` | Pain Score in PACU (0-10) | `number` |  |  |  |
-| Post-Operative / PACU Note | PACU Assessment | `nausea_vomiting` | PONV (post-op nausea / vomiting) occurred (treated with ondansetron / promethazine / scopolamine) | `checkbox` |  |  |  |
-| Post-Operative / PACU Note | PACU Assessment | `spo2_pacu` | SpO2 in PACU (%) | `number` |  |  |  |
-| Post-Operative / PACU Note | PACU Assessment | `temperature` | Temperature on Arrival to PACU (°C — hypothermia <36°C: warming measures) | `number` |  |  |  |
-| Post-Operative / PACU Note | Intra/Post-Op Complications | `complications_noted` | Complications | `select` |  |  |  |
-| Post-Operative / PACU Note | Intra/Post-Op Complications | `disposition` | Disposition | `select` |  |  |  |
-| Post-Operative / PACU Note | Intra/Post-Op Complications | `notes` | Post-Operative Notes and Instructions | `textarea` |  |  |  |
-
-### Pre-Op Assessment — `anesthesia_preop_cf`
-
-Screen: 1 page(s) · 5 section(s) · 19 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Pre-Operative Anesthesia Assessment | Surgical Procedure | `planned_procedure` | Planned Procedure and Surgeon | `text` |  |  |  |
-| Pre-Operative Anesthesia Assessment | Surgical Procedure | `surgery_date` | Surgery Date | `date` |  |  |  |
-| Pre-Operative Anesthesia Assessment | Surgical Procedure | `urgency` | Urgency | `select` |  |  |  |
-| Pre-Operative Anesthesia Assessment | Surgical Procedure | `anesthesia_type` | Planned Anesthesia | `select` |  |  |  |
-| Pre-Operative Anesthesia Assessment | ASA Physical Status | `asa_class` | ASA Classification | `select` |  |  |  |
-| Pre-Operative Anesthesia Assessment | ASA Physical Status | `mets` | Functional Capacity (METs) | `select` |  |  |  |
-| Pre-Operative Anesthesia Assessment | Airway Assessment | `mallampati` | Mallampati Class | `select` |  |  |  |
-| Pre-Operative Anesthesia Assessment | Airway Assessment | `mouth_opening` | Mouth Opening (cm — <3 cm = difficult laryngoscopy) | `number` |  |  |  |
-| Pre-Operative Anesthesia Assessment | Airway Assessment | `thyromental_distance` | Thyromental Distance (cm — <6 cm = difficult intubation) | `number` |  |  |  |
-| Pre-Operative Anesthesia Assessment | Airway Assessment | `neck_mobility` | Neck Mobility | `select` |  |  |  |
-| Pre-Operative Anesthesia Assessment | Airway Assessment | `prior_difficult_airway` | History of difficult intubation (review anesthesia records; have video laryngoscope, GlideScope, FOB available) | `checkbox` |  |  |  |
-| Pre-Operative Anesthesia Assessment | Medical History and Medications | `cardiac_risk` | Cardiac History (CAD, CHF, valvular disease, arrhythmias — stents, pacemaker, ICD) | `textarea` |  |  |  |
-| Pre-Operative Anesthesia Assessment | Medical History and Medications | `pulmonary_risk` | Pulmonary History (COPD, OSA, asthma — CPAP use, recent exacerbation) | `textarea` |  |  |  |
-| Pre-Operative Anesthesia Assessment | Medical History and Medications | `medications_to_hold` | Medications to Hold Pre-Op (date/time: ACEi/ARBs day of surgery, anticoagulants per bridge protocol, antidiabetics) | `textarea` |  |  |  |
-| Pre-Operative Anesthesia Assessment | Medical History and Medications | `last_meal` | Last Meal / NPO Status (ASA: 8h solids, 6h light meal, 2h clear liquids for GA) | `text` |  |  |  |
-| Pre-Operative Anesthesia Assessment | Medical History and Medications | `allergies` | Allergies (especially latex, antibiotics, contrast, anesthetic agents) | `textarea` |  |  |  |
-| Pre-Operative Anesthesia Assessment | Anesthesia Plan | `anesthesia_plan` | Anesthesia Plan (induction, maintenance, monitoring, regional adjuncts, anticipated difficult airway plan) | `textarea` |  |  |  |
-| Pre-Operative Anesthesia Assessment | Anesthesia Plan | `antiemetic_prophylaxis` | PONV (post-op nausea/vomiting) prophylaxis planned (Apfel score ≥2: ondansetron + dexamethasone + scopolamine; TIVA consideration) | `checkbox` |  |  |  |
-| Pre-Operative Anesthesia Assessment | Anesthesia Plan | `preop_orders` | Pre-Op Orders Placed (IV access, monitoring, pre-med) | `textarea` |  |  |  |
-
-## Cardiology / Internal Medicine
-
-### Hyperlipidemia Management — `hyperlipidemia_management_cf`
-
-Screen: 1 page(s) · 3 section(s) · 10 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Hyperlipidemia / Dyslipidemia Management Visit | Patient & Risk Stratification | `patientId` | Patient | `typeahead` | Y |  |  |
-| Hyperlipidemia / Dyslipidemia Management Visit | Patient & Risk Stratification | `visitDate` | Visit Date | `date` | Y |  |  |
-| Hyperlipidemia / Dyslipidemia Management Visit | Patient & Risk Stratification | `provider` | Provider | `typeahead` | Y |  |  |
-| Hyperlipidemia / Dyslipidemia Management Visit | Patient & Risk Stratification | `riskCategory` | ASCVD Risk Category (ACC/AHA 2019) | `select` | Y |  |  |
-| Hyperlipidemia / Dyslipidemia Management Visit | Patient & Risk Stratification | `ascvdRisk` | 10-Year ASCVD Risk Estimate (Pooled Cohort Equation, %) | `number` |  |  |  |
-| Hyperlipidemia / Dyslipidemia Management Visit | Patient & Risk Stratification | `cac` | Coronary Artery Calcium (CAC) Score (if obtained) | `text` |  |  |  |
-| Hyperlipidemia / Dyslipidemia Management Visit | Lipid Panel & Labs | `lipidPanel` | Current Fasting Lipid Panel | `textarea` | Y |  |  |
-| Hyperlipidemia / Dyslipidemia Management Visit | Lipid Panel & Labs | `priorLipids` | Lipid Trend on Current Therapy | `textarea` |  |  |  |
-| Hyperlipidemia / Dyslipidemia Management Visit | Treatment Optimization Plan | `statinIntolerance` | Statin Tolerance Assessment | `textarea` | Y |  |  |
-| Hyperlipidemia / Dyslipidemia Management Visit | Treatment Optimization Plan | `plan` | Assessment & Plan | `textarea` | Y |  |  |
-
-### Hypertension Management — `hypertension_management_cf`
-
-Screen: 1 page(s) · 3 section(s) · 11 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Hypertension Management Visit | Patient & BP Assessment | `patientId` | Patient | `typeahead` | Y |  |  |
-| Hypertension Management Visit | Patient & BP Assessment | `visitDate` | Visit Date | `date` | Y |  |  |
-| Hypertension Management Visit | Patient & BP Assessment | `provider` | Provider | `typeahead` | Y |  |  |
-| Hypertension Management Visit | Patient & BP Assessment | `bpRight` | BP Right Arm (mmHg) | `text` | Y |  |  |
-| Hypertension Management Visit | Patient & BP Assessment | `bpLeft` | BP Left Arm (mmHg) | `text` |  |  |  |
-| Hypertension Management Visit | Patient & BP Assessment | `bpStanding` | BP Standing at 1 min (orthostatic) | `text` |  |  |  |
-| Hypertension Management Visit | Patient & BP Assessment | `heartRate` | Heart Rate (bpm) | `number` |  |  |  |
-| Hypertension Management Visit | Patient & BP Assessment | `htnClassification` | BP Classification (JNC 8 / ACC/AHA 2017) | `select` | Y |  |  |
-| Hypertension Management Visit | Target Organ Assessment | `secondaryCauses` | Secondary Hypertension Screening | `textarea` | Y |  |  |
-| Hypertension Management Visit | Target Organ Assessment | `endOrganDamage` | End-Organ Damage Assessment | `textarea` | Y |  |  |
-| Hypertension Management Visit | Treatment Plan | `plan` | Assessment & Antihypertensive Plan | `textarea` | Y |  |  |
-
-## GYN Oncology
-
-### Endometrial Cancer Follow-Up — `endometrial_cancer_followup_cf`
-
-Screen: 1 page(s) · 3 section(s) · 9 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Endometrial Cancer Surveillance Visit | Patient & Cancer History | `patientId` | Patient | `typeahead` | Y |  |  |
-| Endometrial Cancer Surveillance Visit | Patient & Cancer History | `visitDate` | Visit Date | `date` | Y |  |  |
-| Endometrial Cancer Surveillance Visit | Patient & Cancer History | `provider` | GYN Oncologist | `typeahead` | Y |  |  |
-| Endometrial Cancer Surveillance Visit | Patient & Cancer History | `histology` | Endometrial Cancer Histology | `select` | Y |  |  |
-| Endometrial Cancer Surveillance Visit | Patient & Cancer History | `figo` | FIGO Stage at Diagnosis | `select` | Y |  |  |
-| Endometrial Cancer Surveillance Visit | Surveillance Assessment | `recurrenceScreening` | Symptom Review & Physical Exam | `textarea` | Y |  |  |
-| Endometrial Cancer Surveillance Visit | Surveillance Assessment | `labs` | Tumor Markers & Labs | `textarea` | Y |  |  |
-| Endometrial Cancer Surveillance Visit | Late Effects & Surveillance Plan | `lateEffects` | Treatment Late Effects Management | `textarea` | Y |  |  |
-| Endometrial Cancer Surveillance Visit | Late Effects & Surveillance Plan | `plan` | Assessment & Surveillance Plan | `textarea` | Y |  |  |
-
-### Ovarian Cancer Follow-Up — `ovarian_cancer_followup_cf`
-
-Screen: 1 page(s) · 3 section(s) · 10 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Ovarian Cancer Surveillance Visit | Patient & Cancer Characteristics | `patientId` | Patient | `typeahead` | Y |  |  |
-| Ovarian Cancer Surveillance Visit | Patient & Cancer Characteristics | `visitDate` | Visit Date | `date` | Y |  |  |
-| Ovarian Cancer Surveillance Visit | Patient & Cancer Characteristics | `provider` | GYN Oncologist | `typeahead` | Y |  |  |
-| Ovarian Cancer Surveillance Visit | Patient & Cancer Characteristics | `histology` | Ovarian Cancer Histology | `select` | Y |  |  |
-| Ovarian Cancer Surveillance Visit | Patient & Cancer Characteristics | `figo` | FIGO Stage | `select` | Y |  |  |
-| Ovarian Cancer Surveillance Visit | Patient & Cancer Characteristics | `brca` | BRCA / HRD Status | `select` | Y |  |  |
-| Ovarian Cancer Surveillance Visit | Surveillance Assessment | `ca125` | CA-125 Trend (Primary Ovarian Cancer Marker) | `textarea` | Y |  |  |
-| Ovarian Cancer Surveillance Visit | Surveillance Assessment | `imagingToxicity` | Maintenance Therapy Toxicity & Imaging | `textarea` | Y |  |  |
-| Ovarian Cancer Surveillance Visit | Genetic Testing & Long-Term Plan | `genetics` | Genetic Testing & Family Counseling | `textarea` | Y |  |  |
-| Ovarian Cancer Surveillance Visit | Genetic Testing & Long-Term Plan | `plan` | Assessment & Long-Term Plan | `textarea` | Y |  |  |
-
-## Genetics
-
-### Genetic Counseling — `genetic_counseling_cf`
-
-Screen: 1 page(s) · 3 section(s) · 11 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Genetic Counseling Intake | Referral Reason | `reason` | Reason for Referral | `select` |  |  |  |
-| Genetic Counseling Intake | Referral Reason | `family_hx_cancer` | Family History of Cancer (type, age, relationship) | `textarea` |  |  |  |
-| Genetic Counseling Intake | Referral Reason | `family_hx_genetic` | Known Genetic Conditions in Family | `textarea` |  |  |  |
-| Genetic Counseling Intake | Genetic Testing | `prior_genetic_testing` | Prior genetic testing done | `checkbox` |  |  |  |
-| Genetic Counseling Intake | Genetic Testing | `prior_test_result` | Prior Test Result Summary (if done) | `text` |  |  |  |
-| Genetic Counseling Intake | Genetic Testing | `testing_ordered_today` | Testing Ordered Today | `select` |  |  |  |
-| Genetic Counseling Intake | Genetic Testing | `lab` | Testing Laboratory | `text` |  |  |  |
-| Genetic Counseling Intake | Psychosocial Assessment | `patient_understanding` | Patient Understanding of Genetics Concepts | `select` |  |  |  |
-| Genetic Counseling Intake | Psychosocial Assessment | `emotional_response` | Emotional Response / Psychosocial Concerns | `textarea` |  |  |  |
-| Genetic Counseling Intake | Psychosocial Assessment | `insurance_discrimination` | GINA / insurance discrimination concerns discussed | `checkbox` |  |  |  |
-| Genetic Counseling Intake | Psychosocial Assessment | `notes` | Assessment and Plan | `textarea` |  |  |  |
-
-### Hereditary Cancer — `genetics_hereditary_cancer_cf`
-
-Screen: 1 page(s) · 4 section(s) · 20 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Hereditary Cancer Syndrome Evaluation | Family and Personal Cancer History | `hcs_personal_cancer` | Personal Cancer History (type, age at diagnosis, bilateral) | `textarea` |  |  |  |
-| Hereditary Cancer Syndrome Evaluation | Family and Personal Cancer History | `hcs_family_history` | Family Cancer History (first and second degree - cancer type, age, side of family) | `textarea` |  |  |  |
-| Hereditary Cancer Syndrome Evaluation | Family and Personal Cancer History | `hcs_ancestry` | Ashkenazi Jewish Ancestry (BRCA1/2 founder mutations) | `select` |  |  |  |
-| Hereditary Cancer Syndrome Evaluation | Family and Personal Cancer History | `hcs_referral_indication` | Referral Indication | `select` |  |  |  |
-| Hereditary Cancer Syndrome Evaluation | Genetic Testing | `hcs_germline_test_status` | Germline Genetic Testing Status | `select` |  |  |  |
-| Hereditary Cancer Syndrome Evaluation | Genetic Testing | `hcs_panel_type` | Testing Panel Type | `select` |  |  |  |
-| Hereditary Cancer Syndrome Evaluation | Genetic Testing | `hcs_gene_finding` | Pathogenic Variant Identified | `select` |  |  |  |
-| Hereditary Cancer Syndrome Evaluation | Cancer Surveillance Protocol | `hcs_breast_surveillance` | Breast Cancer Surveillance | `select` |  |  |  |
-| Hereditary Cancer Syndrome Evaluation | Cancer Surveillance Protocol | `hcs_colorectal_surveillance` | Colorectal Cancer Surveillance | `select` |  |  |  |
-| Hereditary Cancer Syndrome Evaluation | Cancer Surveillance Protocol | `hcs_ovarian_surveillance` | Ovarian Cancer Surveillance | `select` |  |  |  |
-| Hereditary Cancer Syndrome Evaluation | Cancer Surveillance Protocol | `hcs_endometrial_surveillance` | Endometrial Surveillance (Lynch) | `select` |  |  |  |
-| Hereditary Cancer Syndrome Evaluation | Cancer Surveillance Protocol | `hcs_pancreatic_surveillance` | Pancreatic Cancer Surveillance | `select` |  |  |  |
-| Hereditary Cancer Syndrome Evaluation | Cancer Surveillance Protocol | `hcs_prostate_surveillance` | Prostate Cancer Surveillance (BRCA2, Lynch) | `select` |  |  |  |
-| Hereditary Cancer Syndrome Evaluation | Cancer Surveillance Protocol | `hcs_skin_surveillance` | Skin/Other Surveillance | `select` |  |  |  |
-| Hereditary Cancer Syndrome Evaluation | Risk Reduction | `hcs_rrso` | Risk-Reducing Salpingo-Oophorectomy (RRSO) | `select` |  |  |  |
-| Hereditary Cancer Syndrome Evaluation | Risk Reduction | `hcs_prophylactic_mastectomy` | Risk-Reducing Mastectomy | `select` |  |  |  |
-| Hereditary Cancer Syndrome Evaluation | Risk Reduction | `hcs_chemoprevention_breast` | Chemoprevention (Breast) | `select` |  |  |  |
-| Hereditary Cancer Syndrome Evaluation | Risk Reduction | `hcs_cascade_testing` | Cascade Family Testing (inform at-risk relatives) | `select` |  |  |  |
-| Hereditary Cancer Syndrome Evaluation | Risk Reduction | `hcs_counselor_referral` | Genetic Counselor Follow-Up | `select` |  |  |  |
-| Hereditary Cancer Syndrome Evaluation | Risk Reduction | `hcs_notes` | Additional Notes | `textarea` |  |  |  |
-
-## Hospice / Palliative Care
-
-### Inpatient Symptom Management — `hospice_inpatient_pain_management_cf`
-
-Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Inpatient Hospice — Symptom Management | Pain Management | `pain_severity` | Pain NRS (0-10; patient-reported or behavioral assessment if non-verbal (CPOT, PAINAD scale for dementia); re-assess Q4h or after each intervention; document pain location, character, radiation, aggravating/relieving; opioid-naive vs. opioid-tolerant (tolerant = ≥60 mg MEDD/day); NRS ≥7 = severe; functional goal: NRS ≤3) | `number` |  |  |  |
-| Inpatient Hospice — Symptom Management | Pain Management | `opioid_regimen` | Opioid Dosing at End of Life (morphine preferred (pain + dyspnea); opioid-naive: oral morphine IR 2.5-5 mg Q4h + Q1h PRN (1/6 of total daily dose); IV/SQ if unable to swallow (IV morphine = 3x oral potency); fentanyl patch after stable oral dose established (12.5-25 mcg/hr = 30-60 mg MEDD); hydromorphone for renal impairment; methadone for neuropathic or difficult-to-treat pain (specialized prescribing); titrate 25-50% Q24-48h if ≥4 PRN doses/day used; renal failure: avoid morphine (M6G accumulation), use hydromorphone or fentanyl) | `textarea` |  |  |  |
-| Inpatient Hospice — Symptom Management | Dyspnea and Comfort Medications | `dyspnea_tx` | Dyspnea Management | `select` |  |  |  |
-| Inpatient Hospice — Symptom Management | Dyspnea and Comfort Medications | `comfort_orders` | Standard Comfort Order Set (PRN orders: morphine Q1h IV for pain/dyspnea; lorazepam 0.5-1 mg IV Q2h for anxiety/terminal restlessness; glycopyrrolate 0.2 mg IV Q4h for secretions; haloperidol 0.5-1 mg IV Q8h for delirium; ondansetron 4 mg IV Q6h for nausea; antiperistaltic for diarrhea; skin care/moisture barrier; mouth care; pressure injury prevention; restrict unnecessary monitoring/vital signs; diet per comfort; chaplain/social work; family support; VSED (voluntarily stopping eating and drinking) counseling if requested by patient) | `text` |  |  |  |
-
-### Palliative Prognostication / ACP — `palliative_care_prognosis_cf`
-
-Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Palliative Prognostication and Advance Care Planning | Prognosis Tools and Clinical Indicators | `pps_score` | Palliative Performance Scale (PPS) | `select` |  |  |  |
-| Palliative Prognostication and Advance Care Planning | Prognosis Tools and Clinical Indicators | `surprise_question` | Surprise Question and Triggers (Surprise Question: "Would you be surprised if this patient died in the next 12 months (or 6 months for hospice)?" No = consider goals-of-care discussion; clinical triggers: unplanned hospitalization, multiple ED visits, weight loss >10%, PPS decline >10% in 1 month, albumin <2.5, refractory symptoms, caregiver burden, patient requests prognosis discussion; SPICT tool: supportive/palliative care needs identification; ICD-10 principal palliative diagnosis required for hospice billing; 6-month prognosis if natural disease course) | `text` |  |  |  |
-| Palliative Prognostication and Advance Care Planning | Advance Care Planning and POLST | `acp_documents` | ACP Documents and Scope | `select` |  |  |  |
-| Palliative Prognostication and Advance Care Planning | Advance Care Planning and POLST | `family_meeting` | Goals of Care Family Meeting Framework (REMAP: Reframe why we are meeting; Expect emotion + Empathize; Map out patient values; Align with patient values; Plan treatments based on values; or VitalTalk framework: Ask-Tell-Ask; ask what patient knows, tell prognosis in plain language, ask what matters most; avoid: cure-or-comfort dichotomy; lead with values not treatments; use silence after prognosis; normalize that "hoping for the best" and "preparing for the worst" are compatible; document: family meeting note including who attended, what was discussed, decisions made, follow-up plan) | `text` |  |  |  |
-
-## Kanban
-
-### Manual Cards — `kanban_manual_cards_cf`
-
-Screen: 2 page(s) · 2 section(s) · 14 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `KANBAN_MANUAL_CARDS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Manual Cards | Card Details | `kmcId` | Card ID | `text` |  |  |  |
-| Manual Cards | Card Details | `kmcPatientId` | Patient ID | `text` |  |  |  |
-| Manual Cards | Card Details | `kmcPatientName` | Patient Name | `text` |  |  |  |
-| Manual Cards | Card Details | `kmcPatientDob` | Date of Birth | `text` |  |  |  |
-| Manual Cards | Card Details | `kmcState` | Card State | `select` |  |  |  |
-| Manual Cards | Card Details | `kmcRoomNumber` | Room Number | `text` |  |  |  |
-| Manual Cards | Card Details | `kmcNote` | Note | `textarea` |  |  |  |
-| Manual Cards | Card Details | `kmcPriority` | Priority | `select` |  |  |  |
-| Add Manual Card | New Card | `kmcAddPracticeId` | Practice ID | `text` | Y |  |  |
-| Add Manual Card | New Card | `kmcAddPatientId` | Patient | `typeahead` |  |  |  |
-| Add Manual Card | New Card | `kmcAddState` | Initial State | `select` |  |  |  |
-| Add Manual Card | New Card | `kmcAddRoomNumber` | Room Number | `text` |  |  |  |
-| Add Manual Card | New Card | `kmcAddNote` | Note | `textarea` |  |  |  |
-| Add Manual Card | New Card | `kmcAddPriority` | Priority | `select` |  |  |  |
-
-### Schedule Requests — `kanban_schedule_requests_cf`
-
-Screen: 3 page(s) · 3 section(s) · 18 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `KANBAN_SCHEDULE_REQUESTS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Schedule Requests | Request Details | `ksrId` | Request ID | `text` |  |  |  |
-| Schedule Requests | Request Details | `ksrPatientId` | Patient ID | `text` |  |  |  |
-| Schedule Requests | Request Details | `ksrPatientName` | Patient | `text` |  |  |  |
-| Schedule Requests | Request Details | `ksrPatientDob` | Date of Birth | `text` |  |  |  |
-| Schedule Requests | Request Details | `ksrStatus` | Status | `select` |  |  |  |
-| Schedule Requests | Request Details | `ksrRequestedDate` | Requested Date | `date` |  |  |  |
-| Schedule Requests | Request Details | `ksrSource` | Source | `text` |  |  |  |
-| Schedule Requests | Request Details | `ksrNote` | Note | `textarea` |  |  |  |
-| Schedule Requests | Request Details | `ksrCreatedAt` | Created | `text` |  |  |  |
-| Schedule Requests | Request Details | `ksrUpdatedAt` | Updated | `text` |  |  |  |
-| Create Schedule Request | New Request | `ksrAddPracticeId` | Practice ID | `text` | Y |  |  |
-| Create Schedule Request | New Request | `ksrAddPatientId` | Patient | `typeahead` |  |  |  |
-| Create Schedule Request | New Request | `ksrAddRequestedDate` | Requested Date | `date` |  |  |  |
-| Create Schedule Request | New Request | `ksrAddSource` | Source | `select` |  |  |  |
-| Create Schedule Request | New Request | `ksrAddNote` | Note | `textarea` |  |  |  |
-| Update Request | Update Fields | `ksrUpdId` | Request ID or Patient ID | `text` | Y |  |  |
-| Update Request | Update Fields | `ksrUpdStatus` | New Status | `select` |  |  |  |
-| Update Request | Update Fields | `ksrUpdRequestedDate` | Requested Date | `date` |  |  |  |
-
-## Occupational Health
-
-### Occupational Health / Workers' Comp — `occupational_health_cf`
-
-Screen: 1 page(s) · 3 section(s) · 14 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Occupational Health / Workers' Compensation | Patient & Injury Details | `patientId` | Patient | `typeahead` | Y |  |  |
-| Occupational Health / Workers' Compensation | Patient & Injury Details | `visitDate` | Visit Date | `date` | Y |  |  |
-| Occupational Health / Workers' Compensation | Patient & Injury Details | `provider` | Provider | `typeahead` | Y |  |  |
-| Occupational Health / Workers' Compensation | Patient & Injury Details | `visitType` | Visit Type | `select` | Y |  |  |
-| Occupational Health / Workers' Compensation | Patient & Injury Details | `employer` | Employer | `text` | Y |  |  |
-| Occupational Health / Workers' Compensation | Patient & Injury Details | `injuryDate` | Date of Injury / Exposure | `date` |  |  |  |
-| Occupational Health / Workers' Compensation | Patient & Injury Details | `claimNumber` | WC Claim Number | `text` |  |  |  |
-| Occupational Health / Workers' Compensation | Injury Description & Exam | `injuryMechanism` | Mechanism of Injury | `textarea` | Y |  |  |
-| Occupational Health / Workers' Compensation | Injury Description & Exam | `currentSymptoms` | Current Symptoms | `textarea` | Y |  |  |
-| Occupational Health / Workers' Compensation | Injury Description & Exam | `exam` | Physical Exam | `textarea` | Y |  |  |
-| Occupational Health / Workers' Compensation | Work Status & Plan | `diagnosis` | Work-Related Diagnosis | `text` | Y |  |  |
-| Occupational Health / Workers' Compensation | Work Status & Plan | `workStatus` | Work Status | `select` | Y |  |  |
-| Occupational Health / Workers' Compensation | Work Status & Plan | `restrictions` | Work Restrictions | `textarea` | Y |  |  |
-| Occupational Health / Workers' Compensation | Work Status & Plan | `wcPlan` | Treatment Plan & WC Communication | `textarea` | Y |  |  |

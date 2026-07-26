@@ -6,6 +6,119 @@ Every field of every published CF definition in these domains, exactly as the ru
 
 ## Billing
 
+### Rx Prior Auth — `medication_prior_auth_cf`
+
+Screen: 1 page(s) · 4 section(s) · 19 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Medication Prior Authorization | Patient & Drug | `patientId` | Patient | `typeahead` | Y |  |  |
+| Medication Prior Authorization | Patient & Drug | `requestDate` | Request Date | `date` | Y |  |  |
+| Medication Prior Authorization | Patient & Drug | `requestingProvider` | Requesting Provider | `typeahead` | Y |  |  |
+| Medication Prior Authorization | Patient & Drug | `medicationRequested` | Medication Requested | `text` | Y |  |  |
+| Medication Prior Authorization | Patient & Drug | `medicationNDC` | NDC / Drug Code | `text` |  |  |  |
+| Medication Prior Authorization | Patient & Drug | `medicationQuantity` | Quantity / Days Supply | `text` |  |  |  |
+| Medication Prior Authorization | Insurance | `insurer` | Insurance Plan | `text` | Y |  |  |
+| Medication Prior Authorization | Insurance | `paPhone` | PA Phone Number | `text` |  |  |  |
+| Medication Prior Authorization | Insurance | `paFax` | PA Fax Number | `text` |  |  |  |
+| Medication Prior Authorization | Insurance | `referenceNumber` | PA Reference / Case Number | `text` |  |  |  |
+| Medication Prior Authorization | Insurance | `submissionMethod` | Submission Method | `select` |  |  |  |
+| Medication Prior Authorization | Clinical Justification | `diagnosis` | Primary Diagnosis (ICD-10) | `text` | Y |  |  |
+| Medication Prior Authorization | Clinical Justification | `stepTherapy` | Step Therapy — Prior Drug Trials | `textarea` |  |  |  |
+| Medication Prior Authorization | Clinical Justification | `clinicalNotes` | Additional Clinical Notes | `textarea` |  |  |  |
+| Medication Prior Authorization | PA Status Tracking | `paStatus` | PA Status | `select` | Y |  |  |
+| Medication Prior Authorization | PA Status Tracking | `authNumber` | Authorization Number (if approved) | `text` |  |  |  |
+| Medication Prior Authorization | PA Status Tracking | `authStartDate` | Authorization Start Date | `date` |  |  |  |
+| Medication Prior Authorization | PA Status Tracking | `authEndDate` | Authorization End Date | `date` |  |  |  |
+| Medication Prior Authorization | PA Status Tracking | `denialReason` | Denial Reason (if denied) | `textarea` |  |  |  |
+
+### Secondary Billing — `secondary_billing_cf`
+
+Screen: 0 page(s) · 0 section(s) · 0 field(s) · UI STUB · DB BUILT · tables `CLAIMS`
+
+_No fields declared (nav stub)._
+
+### Sliding Fee — `sliding_fee_cf`
+
+Screen: 2 page(s) · 2 section(s) · 13 field(s) · UI LIVE · DB BUILT · tables `PRACTICES`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Sliding Fee Schedule | Schedule Details | `name` | Schedule Name | `text` | Y | name |  |
+| Sliding Fee Schedule | Schedule Details | `fplYear` | FPL Year | `number` |  | fplYear |  |
+| Sliding Fee Schedule | Schedule Details | `effectiveDate` | Effective Date | `date` |  | effectiveDate |  |
+| Sliding Fee Schedule | Schedule Details | `endDate` | End Date | `date` |  | endDate |  |
+| Sliding Fee Schedule | Schedule Details | `isDefault` | Set as Default Schedule | `checkbox` |  | isDefault |  |
+| Sliding Fee Schedule | Schedule Details | `active` | Active | `checkbox` |  | active |  |
+| Sliding Fee Schedule | Schedule Details | `description` | Description | `textarea` |  | description |  |
+| Evaluate Patient Discount | Patient Eligibility Inputs | `fplPct` | FPL Percentage (%) | `number` |  | fplPct |  |
+| Evaluate Patient Discount | Patient Eligibility Inputs | `familySize` | Family Size | `number` |  | familySize |  |
+| Evaluate Patient Discount | Patient Eligibility Inputs | `chargeCategory` | Charge Category | `select` |  | chargeCategory |  |
+| Evaluate Patient Discount | Patient Eligibility Inputs | `discountPct` | Discount % | `number` |  | discountPct |  |
+| Evaluate Patient Discount | Patient Eligibility Inputs | `flatCopay` | Flat Copay ($) | `text` |  | flatCopay |  |
+| Evaluate Patient Discount | Patient Eligibility Inputs | `tierName` | Tier Name | `text` |  | tierName |  |
+
+### Statements — `statements_cf`
+
+Screen: 3 page(s) · 5 section(s) · 23 field(s) · UI LIVE · DB BUILT · tables `CLAIMS`, `PATIENTS`, `PATIENT_STATEMENTS`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Statements | Filter | `stmtPatientId` | Patient ID | `text` |  |  |  |
+| Statements | Filter | `stmtPracticeId` | Practice ID | `text` |  |  |  |
+| Statements | Statement Summary | `stmtId` | Statement ID | `text` |  |  |  |
+| Statements | Statement Summary | `stmtPatientName` | Patient Name | `text` |  |  |  |
+| Statements | Statement Summary | `stmtNumber` | Statement Number | `text` |  |  |  |
+| Statements | Statement Summary | `stmtFromDate` | From Date | `date` |  |  |  |
+| Statements | Statement Summary | `stmtToDate` | To Date | `date` |  |  |  |
+| Statements | Statement Summary | `stmtTotalCharges` | Total Charges | `text` |  |  |  |
+| Statements | Statement Summary | `stmtTotalPayments` | Total Payments | `text` |  |  |  |
+| Statements | Statement Summary | `stmtTotalAdjustments` | Total Adjustments | `text` |  |  |  |
+| Statements | Statement Summary | `stmtTotalDue` | Total Due | `text` |  |  |  |
+| Statements | Statement Summary | `stmtStatus` | Status | `select` |  |  |  |
+| Statements | Statement Summary | `stmtDeliveryMethod` | Delivery Method | `select` |  |  |  |
+| Statements | Statement Summary | `stmtSentAt` | Sent At | `text` |  |  |  |
+| Statements | Statement Summary | `stmtGeneratedAt` | Generated At | `text` |  |  |  |
+| Generate Statement | Generation Parameters | `stmtGenPatientId` | Patient ID | `text` | Y |  |  |
+| Generate Statement | Generation Parameters | `stmtGenFromDate` | From Date (yyyy-MM-dd) | `date` |  |  |  |
+| Generate Statement | Generation Parameters | `stmtGenToDate` | To Date (yyyy-MM-dd) | `date` |  |  |  |
+| Batch Generate | Batch Parameters | `stmtBatchPracticeId` | Practice ID | `text` | Y |  |  |
+| Batch Generate | Batch Parameters | `stmtBatchFromDate` | From Date (yyyy-MM-dd) | `date` |  |  |  |
+| Batch Generate | Batch Parameters | `stmtBatchToDate` | To Date (yyyy-MM-dd) | `date` |  |  |  |
+| Batch Generate | Batch Parameters | `stmtBatchMinBalance` | Minimum Balance | `number` |  |  |  |
+| Batch Generate | Batch Result | `stmtBatchCount` | Statements Generated | `number` |  |  |  |
+
+### Superbill — `superbill_cf`
+
+Screen: 1 page(s) · 4 section(s) · 24 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `CLAIMS`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Superbill / Charge Entry | Encounter | `patientId` | Patient | `typeahead` | Y |  |  |
+| Superbill / Charge Entry | Encounter | `encounterId` | Encounter ID | `text` | Y |  |  |
+| Superbill / Charge Entry | Encounter | `dos` | Date of Service | `date` | Y |  |  |
+| Superbill / Charge Entry | Encounter | `renderingProvider` | Rendering Provider | `typeahead` | Y |  |  |
+| Superbill / Charge Entry | Encounter | `facilityId` | Facility / POS | `text` |  |  |  |
+| Superbill / Charge Entry | Diagnoses (ICD-10) | `dx1` | Dx 1 (Primary) | `typeahead` | Y |  |  |
+| Superbill / Charge Entry | Diagnoses (ICD-10) | `dx2` | Dx 2 | `typeahead` |  |  |  |
+| Superbill / Charge Entry | Diagnoses (ICD-10) | `dx3` | Dx 3 | `typeahead` |  |  |  |
+| Superbill / Charge Entry | Diagnoses (ICD-10) | `dx4` | Dx 4 | `typeahead` |  |  |  |
+| Superbill / Charge Entry | Procedure Codes (CPT) | `cpt1` | CPT 1 | `typeahead` | Y |  |  |
+| Superbill / Charge Entry | Procedure Codes (CPT) | `cpt1Modifier` | CPT 1 Modifier | `text` |  |  |  |
+| Superbill / Charge Entry | Procedure Codes (CPT) | `cpt1Units` | CPT 1 Units | `number` |  |  |  |
+| Superbill / Charge Entry | Procedure Codes (CPT) | `cpt1Dx` | CPT 1 Pointing Dx | `text` |  |  |  |
+| Superbill / Charge Entry | Procedure Codes (CPT) | `cpt1Charge` | CPT 1 Charge ($) | `number` |  |  |  |
+| Superbill / Charge Entry | Procedure Codes (CPT) | `cpt2` | CPT 2 | `typeahead` |  |  |  |
+| Superbill / Charge Entry | Procedure Codes (CPT) | `cpt2Modifier` | CPT 2 Modifier | `text` |  |  |  |
+| Superbill / Charge Entry | Procedure Codes (CPT) | `cpt2Units` | CPT 2 Units | `number` |  |  |  |
+| Superbill / Charge Entry | Procedure Codes (CPT) | `cpt2Charge` | CPT 2 Charge ($) | `number` |  |  |  |
+| Superbill / Charge Entry | Procedure Codes (CPT) | `cpt3` | CPT 3 | `typeahead` |  |  |  |
+| Superbill / Charge Entry | Procedure Codes (CPT) | `cpt3Charge` | CPT 3 Charge ($) | `number` |  |  |  |
+| Superbill / Charge Entry | Billing Details | `placeOfService` | Place of Service | `select` |  |  |  |
+| Superbill / Charge Entry | Billing Details | `referringProviderId` | Referring Provider | `typeahead` |  |  |  |
+| Superbill / Charge Entry | Billing Details | `copayCollected` | Copay Collected ($) | `number` |  |  |  |
+| Superbill / Charge Entry | Billing Details | `chargeStatus` | Charge Status | `select` |  |  |  |
+
 ### Visit Type Charges — `visit_type_charges`
 
 Screen: 2 page(s) · 2 section(s) · 20 field(s) · UI LIVE · DB BUILT · tables `PRACTICES`
@@ -145,6 +258,18 @@ Screen: 1 page(s) · 3 section(s) · 12 field(s) · UI LIVE · DB BUILT · table
 | Adrenal Insufficiency Management Visit | Replacement Therapy & Sick Day Rules | `replacementMeds` | Glucocorticoid + Mineralocorticoid Replacement | `textarea` | Y |  |  |
 | Adrenal Insufficiency Management Visit | Replacement Therapy & Sick Day Rules | `sickDayRules` | Sick Day / Stress Dosing Rules | `textarea` | Y |  |  |
 
+### Adrenal Insufficiency — `endocrinology_adrenal_insufficiency_cf`
+
+Screen: 1 page(s) · 3 section(s) · 5 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Adrenal Insufficiency: Primary vs Secondary, Hormone Replacement, and Adrenal Crisis | Adrenal Insufficiency Diagnosis: Primary vs Secondary and Biochemical Workup | `ai_class` | Adrenal Insufficiency Diagnosis Primary PAI Addison vs Secondary SAI: Primary PAI: Low Cortisol Plus High ACTH; 21-Hydroxylase Antibody Positive 90% Autoimmune Addison; Adrenal CT: Calcification TB; Infiltrative Lymphoma; Hemorrhage; Bilateral Destruction; Secondary SAI: Low Cortisol Plus Low or Low-Normal ACTH; Central HPA Failure; Most Common Exogenous Steroid Suppression; Pituitary Tumor Post-Surgery; Traumatic; Infiltrative Lymphocytic; Sheehan Postpartum Necrosis; Diagnosis Low Morning Cortisol: Below 3-5 ug/dL Highly Suggestive; ACTH Stimulation Cosyntropin Test: 250 mcg IV or IM 30-60 Minute Cortisol; Peak Below 18-20 ug/dL = Insufficient; Primary Above 250 mcg Dose Both High and Low Dose; Secondary Low Dose 1 mcg May Detect Partial; Basal ACTH: High Primary; Low-Normal Secondary; Serum Aldosterone Renin PAI: Low Aldosterone High Renin; SAI: Normal Aldosterone; 21-Hydroxylase Antibodies Primary Autoimmune; Adrenal Associated Autoimmunity: Thyroid Hashimoto Graves; Type 1 Diabetes; Premature Ovarian Insufficiency; Vitiligo; Celiac; Pernicious Anemia APS1 APS2 Polyglandular Syndrome Screen; Adrenal Imaging CT: Bilateral Enlargement Bilateral Metastases; Hemorrhage Waterhouse-Friderichsen; TB Fungal Histoplasma Calcification | `select` |  |  |  |
+| Adrenal Insufficiency: Primary vs Secondary, Hormone Replacement, and Adrenal Crisis | Adrenal Insufficiency Diagnosis: Primary vs Secondary and Biochemical Workup | `ai_crisis` | Adrenal Crisis Emergency Management and Sick Day Rules | `text` |  |  |  |
+| Adrenal Insufficiency: Primary vs Secondary, Hormone Replacement, and Adrenal Crisis | Adrenal Insufficiency Replacement Therapy and Monitoring | `ai_treatment` | Adrenal Insufficiency Glucocorticoid Replacement: Hydrocortisone 15-25mg/day Divided: 2-3 Doses Higher Morning; AM Dose 10-15mg on Waking; Early Afternoon 5mg; If 3 Doses Earlier Third Dose Avoids Insomnia; Mimic Diurnal Cortisol; Modified-Release Hydrocortisone Plenadren 20-30mg QD More Physiologic Circadian; Plenadren FDA Europe; Chronic-Glucocorticoid-Induced-Hypoglycemia Monitor; Prednisolone 3-5mg QD Alternative; Dexamethasone 0.25-0.5mg QN Longest Duration Not Recommended Long-Term Cushing Risk; Dose by Weight Not Standard; Assess Adequacy: Symptom Resolution Not Overtreated; No Over-Replacement Signs Cushing Weight Gain Osteoporosis; Aldosterone Replacement PRIMARY Only: Fludrocortisone 50-200 mcg QD Morning; Renin Level Guide Adjust; Blood Pressure Edema Monitor; Sodium Potassium Normalize; DHS Goal Supine Renin Upper-Normal; Electrolytes Normalize; DHEA: Dhea-S Low Women PAI; Prasterone 25-50mg QD Women Only; Mood Wellbeing Energy Androgen; Not All Guidelines Recommend; Monitoring All AI: Morning Cortisol Profile 24H Urinary Free Cortisol; Electrolytes Renin PAI; Weight BP; Bone Density DEXA Annually If Overtreated; Glycemia; Quality of Life PRO Questionnaires; Cardiovascular Event Rates Elevated Addison; Immunizations Annual Flu Pneumococcal; Thyroid TSH APS2 | `select` |  |  |  |
+| Adrenal Insufficiency: Primary vs Secondary, Hormone Replacement, and Adrenal Crisis | Adrenal Insufficiency Replacement Therapy and Monitoring | `ai_notes_detail` | Adrenal Insufficiency Management Plan and Notes: Primary vs Secondary Etiology, 21-OH Antibody, CT Adrenal, ACTH Level, Cortisol Peak Stimulation Test, Hydrocortisone Dose Schedule, Fludrocortisone Dose PAI, Renin Level Target, Electrolytes, Stress Dose Education Given, IM Emergency Kit Prescribed and Trained, APS Screen Results, DEXA Bone Density, Coordination Notes | `textarea` |  |  |  |
+| Adrenal Insufficiency: Primary vs Secondary, Hormone Replacement, and Adrenal Crisis | Adrenal Insufficiency Management Notes | `ai_mgmt_notes` | Adrenal Insufficiency Management Notes and Endocrinology/Primary Care Sick Day Rule Training/Emergency Department Standing Order Alert/Pharmacy Fludrocortisone HC Prescription/Nursing Education Emergency Kit Training/Medical Alert Medical ID Bracelet/Bone Health Calcium Vitamin D/OB-GYN Pregnancy Stress Dose Plan/Surgery Perioperative HC Plan/Genetics APS1 APS2 CAH/Coordination Notes | `textarea` |  |  |  |
+
 ### Adrenal Insufficiency — `endo_adrenal_insufficiency_cf`
 
 Screen: 1 page(s) · 3 section(s) · 9 field(s) · UI LIVE · DB UNBOUND
@@ -160,18 +285,6 @@ Screen: 1 page(s) · 3 section(s) · 9 field(s) · UI LIVE · DB UNBOUND
 | Adrenal Insufficiency Management | Glucocorticoid Replacement | `gc_regimen` | Glucocorticoid Regimen | `select` |  |  |  |
 | Adrenal Insufficiency Management | Glucocorticoid Replacement | `fludrocortisone` | Fludrocortisone (Florinef) prescribed (PRIMARY AI only: 0.05-0.2 mg/day; target serum Na, K, sitting/standing BP; renin in upper-normal range) | `checkbox` |  |  |  |
 | Adrenal Insufficiency Management | Glucocorticoid Replacement | `sick_day_rules` | Sick Day Rules Educated (double/triple hydrocortisone dose with fever/illness/surgery; emergency injection kit prescribed; MedicAlert bracelet; adrenal crisis education) | `textarea` |  |  |  |
-
-### Adrenal Insufficiency — `endocrinology_adrenal_insufficiency_cf`
-
-Screen: 1 page(s) · 3 section(s) · 5 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Adrenal Insufficiency: Primary vs Secondary, Hormone Replacement, and Adrenal Crisis | Adrenal Insufficiency Diagnosis: Primary vs Secondary and Biochemical Workup | `ai_class` | Adrenal Insufficiency Diagnosis Primary PAI Addison vs Secondary SAI: Primary PAI: Low Cortisol Plus High ACTH; 21-Hydroxylase Antibody Positive 90% Autoimmune Addison; Adrenal CT: Calcification TB; Infiltrative Lymphoma; Hemorrhage; Bilateral Destruction; Secondary SAI: Low Cortisol Plus Low or Low-Normal ACTH; Central HPA Failure; Most Common Exogenous Steroid Suppression; Pituitary Tumor Post-Surgery; Traumatic; Infiltrative Lymphocytic; Sheehan Postpartum Necrosis; Diagnosis Low Morning Cortisol: Below 3-5 ug/dL Highly Suggestive; ACTH Stimulation Cosyntropin Test: 250 mcg IV or IM 30-60 Minute Cortisol; Peak Below 18-20 ug/dL = Insufficient; Primary Above 250 mcg Dose Both High and Low Dose; Secondary Low Dose 1 mcg May Detect Partial; Basal ACTH: High Primary; Low-Normal Secondary; Serum Aldosterone Renin PAI: Low Aldosterone High Renin; SAI: Normal Aldosterone; 21-Hydroxylase Antibodies Primary Autoimmune; Adrenal Associated Autoimmunity: Thyroid Hashimoto Graves; Type 1 Diabetes; Premature Ovarian Insufficiency; Vitiligo; Celiac; Pernicious Anemia APS1 APS2 Polyglandular Syndrome Screen; Adrenal Imaging CT: Bilateral Enlargement Bilateral Metastases; Hemorrhage Waterhouse-Friderichsen; TB Fungal Histoplasma Calcification | `select` |  |  |  |
-| Adrenal Insufficiency: Primary vs Secondary, Hormone Replacement, and Adrenal Crisis | Adrenal Insufficiency Diagnosis: Primary vs Secondary and Biochemical Workup | `ai_crisis` | Adrenal Crisis Emergency Management and Sick Day Rules | `text` |  |  |  |
-| Adrenal Insufficiency: Primary vs Secondary, Hormone Replacement, and Adrenal Crisis | Adrenal Insufficiency Replacement Therapy and Monitoring | `ai_treatment` | Adrenal Insufficiency Glucocorticoid Replacement: Hydrocortisone 15-25mg/day Divided: 2-3 Doses Higher Morning; AM Dose 10-15mg on Waking; Early Afternoon 5mg; If 3 Doses Earlier Third Dose Avoids Insomnia; Mimic Diurnal Cortisol; Modified-Release Hydrocortisone Plenadren 20-30mg QD More Physiologic Circadian; Plenadren FDA Europe; Chronic-Glucocorticoid-Induced-Hypoglycemia Monitor; Prednisolone 3-5mg QD Alternative; Dexamethasone 0.25-0.5mg QN Longest Duration Not Recommended Long-Term Cushing Risk; Dose by Weight Not Standard; Assess Adequacy: Symptom Resolution Not Overtreated; No Over-Replacement Signs Cushing Weight Gain Osteoporosis; Aldosterone Replacement PRIMARY Only: Fludrocortisone 50-200 mcg QD Morning; Renin Level Guide Adjust; Blood Pressure Edema Monitor; Sodium Potassium Normalize; DHS Goal Supine Renin Upper-Normal; Electrolytes Normalize; DHEA: Dhea-S Low Women PAI; Prasterone 25-50mg QD Women Only; Mood Wellbeing Energy Androgen; Not All Guidelines Recommend; Monitoring All AI: Morning Cortisol Profile 24H Urinary Free Cortisol; Electrolytes Renin PAI; Weight BP; Bone Density DEXA Annually If Overtreated; Glycemia; Quality of Life PRO Questionnaires; Cardiovascular Event Rates Elevated Addison; Immunizations Annual Flu Pneumococcal; Thyroid TSH APS2 | `select` |  |  |  |
-| Adrenal Insufficiency: Primary vs Secondary, Hormone Replacement, and Adrenal Crisis | Adrenal Insufficiency Replacement Therapy and Monitoring | `ai_notes_detail` | Adrenal Insufficiency Management Plan and Notes: Primary vs Secondary Etiology, 21-OH Antibody, CT Adrenal, ACTH Level, Cortisol Peak Stimulation Test, Hydrocortisone Dose Schedule, Fludrocortisone Dose PAI, Renin Level Target, Electrolytes, Stress Dose Education Given, IM Emergency Kit Prescribed and Trained, APS Screen Results, DEXA Bone Density, Coordination Notes | `textarea` |  |  |  |
-| Adrenal Insufficiency: Primary vs Secondary, Hormone Replacement, and Adrenal Crisis | Adrenal Insufficiency Management Notes | `ai_mgmt_notes` | Adrenal Insufficiency Management Notes and Endocrinology/Primary Care Sick Day Rule Training/Emergency Department Standing Order Alert/Pharmacy Fludrocortisone HC Prescription/Nursing Education Emergency Kit Training/Medical Alert Medical ID Bracelet/Bone Health Calcium Vitamin D/OB-GYN Pregnancy Stress Dose Plan/Surgery Perioperative HC Plan/Genetics APS1 APS2 CAH/Coordination Notes | `textarea` |  |  |  |
 
 ### Adrenal/Cushing — `endocrinology_adrenal_cushing_cf`
 
@@ -239,6 +352,15 @@ Screen: 1 page(s) · 3 section(s) · 10 field(s) · UI LIVE · DB UNBOUND
 | Calcium Disorders Evaluation | Hypocalcemia Management | `hypocalcemia_cause` | Hypocalcemia Etiology | `select` |  |  |  |
 | Calcium Disorders Evaluation | Hypocalcemia Management | `calcium_replacement` | Calcium Supplementation (acute: IV calcium gluconate; chronic: calcium carbonate 1000-1500 mg/day with meals; with calcitriol) | `text` |  |  |  |
 
+### Cushing Syndrome — `endocrinology_cushings_syndrome_cf`
+
+Screen: 1 page(s) · 1 section(s) · 2 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Cushing Syndrome — Diagnosis and Treatment | Evaluation and Etiologic Workup | `cs_f1` | Cushing Syndrome Diagnosis: CLINICAL FEATURES: Central Obesity; Facial Plethora Moon Face; Dorsocervical Fat Pad Buffalo Hump; Supraclavicular Fat; Purple Wide Striae Over 1 cm Violaceous; Proximal Muscle Weakness (Difficulty Rising Chair; Hip Flexors); Easy Bruising; Facial Hirsutism; Acne; HTN; Glucose Intolerance DM; Osteoporosis Fragility Fractures; Menstrual Irregularity; Hypokalemia (Ectopic); SCREENING TESTS (Sensitivity All High 95 pct Each Test): 1. LATE NIGHT SALIVARY CORTISOL LNSC (2 Samples; Sensitive; Convenient Home Collection; Circadian Loss Cushing; Under 100 ng/dL Normal; AVOID Tobacco Contamination; Avoid In Night Shift Workers); 2. 24H URINARY FREE CORTISOL UFC (3 Collections; Cortisol Unbound Filtered; Over 4x ULN Diagnostic; False Negative Mild Cushing; False Positive High Fluid Intake Alcoholism Psychiatric Illness); 3. LOW-DOSE 1 MG OVERNIGHT DEXAMETHASONE SUPPRESSION DST (1 mg 11PM; Check Cortisol 8AM; Over 1.8 mcg/dL Abnormal; PSEUDO-CUSHING: Alcoholism Obesity Depression Meds; MEDICATIONS Interfere: Estrogen OCP Phenytoin Carbamazepine Rifampin Elevate CBG or Metabolism); CONFIRM WITH 2 ABNORMAL SCREENING TESTS; ESTABLISH ENDOGENOUS CORTISOL EXCESS; DIFFERENTIATE CD vs ADRENAL vs ECTOPIC: ACTH LEVEL (If ACTH Under 10 pg/mL = ACTH-INDEPENDENT Adrenal Cause CT Adrenals; If ACTH Over 10-20 = ACTH-DEPENDENT Pituitary or Ectopic; HIGH-DOSE 8 mg DST or CRH Test = Suppress Pituitary CD Not Ectopic; MRI PITUITARY 3T Microadenoma 60-70 pct Visual) | `text` |  |  |  |
+| Cushing Syndrome — Diagnosis and Treatment | Evaluation and Etiologic Workup | `cs_f2` | Etiologies and Medical/Surgical Treatment | `select` |  |  |  |
+
 ### Cushing Syndrome — `endocrinology_cushing_syndrome_cf`
 
 Screen: 1 page(s) · 3 section(s) · 5 field(s) · UI LIVE · DB UNBOUND
@@ -250,15 +372,6 @@ Screen: 1 page(s) · 3 section(s) · 5 field(s) · UI LIVE · DB UNBOUND
 | Cushing Syndrome: Diagnosis, Etiology Localization, and Medical Surgical Management | Cushing Syndrome Treatment: Surgery and Steroidogenesis Inhibitors | `cs_treatment` | Cushing Disease Treatment: Transsphenoidal Adenomectomy TSA First-Line; Remission 65-90% Microadenoma; Experienced Pituitary Surgeon; Recurrence 20-30%; Repeat TSA If Residual Tumor; Bilateral Adrenalectomy Definitive Cure Nelson Syndrome Risk; Pituitary Radiation Gamma Knife Stereotactic Radiotherapy; Medical: Steroidogenesis Inhibitors Osilodrostat Isturisa 2mg BID LINC3 FDA 2020; Metyrapone 250-500mg QID Fastest Acting; Ketoconazole 200-1200mg/Day Hepatotoxic; Mifepristone Korlym GR Antagonist FDA 2012 Type 2 DM+Hypertension; Cabergoline Dopamine 0.5-7mg QW Shrinkage; Pasireotide SSA FDA 2012 Pituitary Reduction 15%; Ectopic ACTH Resect Primary Tumor; Adrenal Adenoma Unilateral Adrenalectomy Cure | `select` |  |  |  |
 | Cushing Syndrome: Diagnosis, Etiology Localization, and Medical Surgical Management | Cushing Syndrome Treatment: Surgery and Steroidogenesis Inhibitors | `cs_notes_detail` | Cushing Syndrome Management Plan and Notes: Etiology, UFC Baseline, ACTH Level, IPSS Result, MRI Findings, Surgery Status, Medical Therapy Regimen and Response, Adrenal Insufficiency Replacement, DM/HTN/Osteoporosis Management, Nelson Syndrome Monitoring, Coordination Notes | `textarea` |  |  |  |
 | Cushing Syndrome: Diagnosis, Etiology Localization, and Medical Surgical Management | Cushing Syndrome Management Notes | `cs_mgmt_notes` | Cushing Syndrome Management Notes and Endocrinology/Neurosurgery Pituitary/Interventional Radiology IPSS/Nuclear Medicine 68Ga-DOTATATE/Pharmacy Steroidogenesis/Oncology ACC Ectopic/Ophthalmology Nelson/Radiology RT Gamma Knife/Dietitian/Nursing Patient Education/Social Work Coordination | `textarea` |  |  |  |
-
-### Cushing Syndrome — `endocrinology_cushings_syndrome_cf`
-
-Screen: 1 page(s) · 1 section(s) · 2 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Cushing Syndrome — Diagnosis and Treatment | Evaluation and Etiologic Workup | `cs_f1` | Cushing Syndrome Diagnosis: CLINICAL FEATURES: Central Obesity; Facial Plethora Moon Face; Dorsocervical Fat Pad Buffalo Hump; Supraclavicular Fat; Purple Wide Striae Over 1 cm Violaceous; Proximal Muscle Weakness (Difficulty Rising Chair; Hip Flexors); Easy Bruising; Facial Hirsutism; Acne; HTN; Glucose Intolerance DM; Osteoporosis Fragility Fractures; Menstrual Irregularity; Hypokalemia (Ectopic); SCREENING TESTS (Sensitivity All High 95 pct Each Test): 1. LATE NIGHT SALIVARY CORTISOL LNSC (2 Samples; Sensitive; Convenient Home Collection; Circadian Loss Cushing; Under 100 ng/dL Normal; AVOID Tobacco Contamination; Avoid In Night Shift Workers); 2. 24H URINARY FREE CORTISOL UFC (3 Collections; Cortisol Unbound Filtered; Over 4x ULN Diagnostic; False Negative Mild Cushing; False Positive High Fluid Intake Alcoholism Psychiatric Illness); 3. LOW-DOSE 1 MG OVERNIGHT DEXAMETHASONE SUPPRESSION DST (1 mg 11PM; Check Cortisol 8AM; Over 1.8 mcg/dL Abnormal; PSEUDO-CUSHING: Alcoholism Obesity Depression Meds; MEDICATIONS Interfere: Estrogen OCP Phenytoin Carbamazepine Rifampin Elevate CBG or Metabolism); CONFIRM WITH 2 ABNORMAL SCREENING TESTS; ESTABLISH ENDOGENOUS CORTISOL EXCESS; DIFFERENTIATE CD vs ADRENAL vs ECTOPIC: ACTH LEVEL (If ACTH Under 10 pg/mL = ACTH-INDEPENDENT Adrenal Cause CT Adrenals; If ACTH Over 10-20 = ACTH-DEPENDENT Pituitary or Ectopic; HIGH-DOSE 8 mg DST or CRH Test = Suppress Pituitary CD Not Ectopic; MRI PITUITARY 3T Microadenoma 60-70 pct Visual) | `text` |  |  |  |
-| Cushing Syndrome — Diagnosis and Treatment | Evaluation and Etiologic Workup | `cs_f2` | Etiologies and Medical/Surgical Treatment | `select` |  |  |  |
 
 ### Hashimoto / Hypothyroidism — `endocrinology_hashimoto_hypothyroidism_cf`
 
@@ -1058,156 +1171,3 @@ Screen: 1 page(s) · 3 section(s) · 5 field(s) · UI LIVE · DB UNBOUND
 | HIV and AIDS: Diagnosis, Antiretroviral Therapy, OI Prophylaxis, and PrEP | HIV Pre-Exposure Prophylaxis and Long-Term Comorbidities | `hiv_prep_detail` | PrEP Indication: HIV-Negative High-Risk Gay Bisexual MSM GBMSM; Heterosexual Serodiscordant Couple; PWIDs; STIs Syphilis Gonorrhea; Inconsistent Condom Use; Sex Worker; TDF-FTC Truvada 200-300mg QD FDA 2012; TAF-FTC Descovy FDA 2019 Not Approved Vaginal Exposure; CAB Injectable Q8W FDA 2021 HPTN 083 084; F/TAF Apretude FDA 2021 Q2M; PEP Non-Occupational HIV Exposure Within 72H; TDF-FTC+RAL or DTG 28-Days; Aging with HIV: Cardiovascular ASCVD Higher Risk; Bone DEXA; Cognitive HAND HIV-Associated Neurocognitive Disorder; Cancer Screening; Drug Interactions | `select` |  |  |  |
 | HIV and AIDS: Diagnosis, Antiretroviral Therapy, OI Prophylaxis, and PrEP | HIV Pre-Exposure Prophylaxis and Long-Term Comorbidities | `hiv_notes_detail` | HIV Care Plan Notes: Current ART Regimen Duration, Viral Load CD4 Trend, OI Prophylaxis Status, PrEP Status and Adherence, PEP Completed, Vaccinations (Hep A B Pneumococcal Influenza HPV), STI Screening Schedule, Comorbidity Management, Specialty Referrals, Social Determinants Stable Housing Substance Use Navigator, Ryan White Program ADAP, Coordination Notes | `textarea` |  |  |  |
 | HIV and AIDS: Diagnosis, Antiretroviral Therapy, OI Prophylaxis, and PrEP | HIV and AIDS Management Notes | `hiv_mgmt_notes` | HIV and AIDS Management Notes and Infectious Disease/Primary Care/Pharmacy ART Review/Social Work ADAP Housing/Psychiatry Substance Use/Nephrology Renal/Cardiology CVD/OB-GYN Pregnancy PMTCT/Oncology Cancer Screening/Ophthalmology CMV/Nutrition/Nursing Coordination | `textarea` |  |  |  |
-
-### HIV / ART Management — `infectious_disease_hiv_art_cf`
-
-Screen: 1 page(s) · 2 section(s) · 5 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| HIV: Antiretroviral Therapy, PrEP/PEP, OI Prophylaxis, and Drug Resistance | HIV Diagnosis, Baseline Workup, and ART Initiation | `hiv_diagnosis` | HIV Testing, CDC Staging, and Initial Workup | `select` |  |  |  |
-| HIV: Antiretroviral Therapy, PrEP/PEP, OI Prophylaxis, and Drug Resistance | HIV Diagnosis, Baseline Workup, and ART Initiation | `hiv_art_first` | DHHS-Preferred ART Regimens and When to Start — WHEN TO START ART: TREAT ALL HIV-INFECTED PATIENTS regardless of CD4 count (DHHS 2024; START trial NEJM 2015: immediate vs deferred treatment: significantly lower morbidity at any CD4 count; immediate therapy superior); URGENT ART (within 1-2 weeks): CD4 below 200 (AIDS); acute HIV (high transmission + rapid CD4 decline); HIV-associated nephropathy (HIVAN); HIV-associated neurocognitive disorder (HAND); pregnancy (prevent perinatal transmission); co-existing TB: ART timing depends on CD4 (below 50: ART within 2 weeks of TB treatment start; SAPIT/CAMELIA; risk IRIS acceptable vs mortality; above 50: start ART within 8 weeks; CAMELIA CD4 timing); PREFERRED FIRST-LINE REGIMENS (DHHS 2024): BICTEGRAVIR + TAF + FTC (B/F/TAF; Biktarvy: single-tablet regimen STR; 50/25/200 mg once daily; FDA 2018; INSTI + NRTI/NtRTI backbone; HIGH BARRIER TO RESISTANCE; excellent tolerability; weight gain concern; renal protective TAF vs TDF; NO booster needed; preferred for most patients regardless of CD4; safe in CKD to eGFR above 30); DOLUTEGRAVIR + ABC + 3TC (DTG+ABC/3TC; Triumeq; single tablet once daily: ONLY if HLA-B*57:01 NEGATIVE; abacavir hypersensitivity fatal if HLA*57:01 positive; avoid in high viral load GT above 100k if no resistance test available; preferred in HBV-negative); DOLUTEGRAVIR + 3TC (Dovato: two-drug regimen; FDA 2019; non-inferior to 3-drug in naive patients with no hepatitis B co-infection; no resistance before starting; viral load confirmation below 500k); CABOTEGRAVIR + RILPIVIRINE LONG-ACTING (Cabenuva: IM injection monthly [4-weekly CAB/RPV LA] or 2-monthly [every 8 weeks ATLAS-2M: non-inferior monthly]; FDA 2021 first long-acting injectable ART; ATLAS + FLAIR trials; NO daily pill burden; ADVANTAGE adherence; ADVANTAGE in substance use disorder; MUST: virologically suppressed; no R to CAB or RPV; no prior NNRTI failure; specific drug interactions; clinic visit for injection; not a default but growing preferred option); PREFERRED IF TDF/TAF AVOIDED: dolutegravir + 3TC or DTG/ABC/3TC; ALTERNATIVE REGIMENS: darunavir/ritonavir + TDF/FTC or TAF/FTC (boosted PI); elvitegravir/cobicistat/TAF/FTC (Genvoya); rilpivirine/TAF/FTC (Odefsey; viral load below 100k; CD4 above 200); NREG: doravirine (Pifeltro; 3rd-gen NNRTI; DRIVE-AHEAD); LENACAPAVIR (Sunlenca; first-in-class capsid inhibitor; FDA 2022 heavily pretreated multi-drug resistant HIV; SC injection Q6 months + oral lead-in; ATLAS STUDY multidrug-resistant; Phase 3 CAPSULE: Q6 monthly injection; also HPTN083/HPTN084: PrEP CAB Q8W superior to daily TDF/FTC in men + women) | `text` |  |  |  |
-| HIV: Antiretroviral Therapy, PrEP/PEP, OI Prophylaxis, and Drug Resistance | ART Monitoring, OI Prophylaxis, Drug Resistance, and PrEP/PEP | `hiv_oi` | OI Prophylaxis by CD4 Count and ART Switch Indications | `select` |  |  |  |
-| HIV: Antiretroviral Therapy, PrEP/PEP, OI Prophylaxis, and Drug Resistance | ART Monitoring, OI Prophylaxis, Drug Resistance, and PrEP/PEP | `hiv_prep_pep` | PrEP, PEP, and HIV Prevention Strategies — PrEP (PRE-EXPOSURE PROPHYLAXIS): ORAL PrEP: TDF/FTC (Truvada; FDA 2012: MSM + high-risk heterosexuals; reduces HIV risk 99% when adherent; PARTNERS Trial + iPrEx; generic available); TAF/FTC (Descovy; FDA 2019: MSM + transgender women at-risk; TDF not approved Descovy for heterosexual cisgender women: different trial enrollment; less renal/bone effects; cost); SCREENING BEFORE PrEP: HIV test (confirm HIV negative; 4th gen combo test; if positive: test is standard; PrEP would expose to monotherapy); STI screen; HBV status; renal function (eGFR threshold: TDF/FTC: avoid below 60; TAF/FTC: can use to below 30); MONITORING ON ORAL PrEP: HIV test Q3 months (acute HIV: any positive on PrEP: HOLD PrEP; genotype; treat acute HIV with 3-drug ART); STI screen Q3 months; renal function Q6-12 months; creatinine baseline + annually on TDF; LONG-ACTING PrEP: CABOTEGRAVIR LONG-ACTING INJECTABLE (HPTN 083 cisgender MSM + TG women; HPTN 084 cisgender women: CAB-LA 600 mg IM Q8W [2-monthly] SUPERIOR to daily TDF/FTC; FDA 2021 for HIV PrEP; ADVANTAGEOUS: eliminates daily adherence; no renal drug effects; clinic visit required Q2 months; RPVLA + CABLA: PrEP combination being studied); INDICATION: ANY MSM; heterosexual at substantial risk; PWID; serodiscordant couples; ELIGIBLE IF: HIV-negative; GFR above 30 (TDF); no hepatitis B flare concern; PEP (POST-EXPOSURE PROPHYLAXIS): OCCUPATIONAL PEP: needle-stick or mucous membrane exposure to HIV-positive source; START WITHIN 72 HOURS (sooner = better; no benefit after 72h); REGIMEN: TENOFOVIR DF/FTC + DOLUTEGRAVIR (TDF/FTC 1 tab daily + DTG 50 mg daily x28 days); RALTEGRAVIR (alternative INSTI); AVOID ritonavir-boosted PIs (tolerability); NON-OCCUPATIONAL PEP (nPEP): sexual exposure; injection drug exposure; SAME REGIMEN x28 days; BASELINE HIV TEST; repeat HIV test at 4 weeks + 12 weeks; CONDOM USE during and 4 weeks after; pregnancy test if applicable; STI treatment; HEPATITIS B POST-EXPOSURE: hepatitis B vaccine + HBIG if not immune | `text` |  |  |  |
-| HIV: Antiretroviral Therapy, PrEP/PEP, OI Prophylaxis, and Drug Resistance | ART Monitoring, OI Prophylaxis, Drug Resistance, and PrEP/PEP | `hiv_notes` | HIV/ART Management Notes and Infectious Disease/Pharmacy/Ophthalmology/Neurology/OB-HIV/Social Work/Addiction Medicine Coordination | `textarea` |  |  |  |
-
-### HIV Care Visit — `hiv_care_cf`
-
-Screen: 1 page(s) · 3 section(s) · 13 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| HIV Care Visit | Patient & Regimen | `patientId` | Patient | `typeahead` | Y |  |  |
-| HIV Care Visit | Patient & Regimen | `visitDate` | Visit Date | `date` | Y |  |  |
-| HIV Care Visit | Patient & Regimen | `provider` | HIV Specialist / Provider | `typeahead` | Y |  |  |
-| HIV Care Visit | Patient & Regimen | `hivDiagnosis` | HIV Stage | `select` | Y |  |  |
-| HIV Care Visit | Patient & Regimen | `artRegimen` | Current ART Regimen | `text` | Y |  |  |
-| HIV Care Visit | Patient & Regimen | `artStartDate` | ART Start Date | `date` |  |  |  |
-| HIV Care Visit | Laboratory Review | `viralLoad` | HIV-1 Viral Load | `text` | Y |  |  |
-| HIV Care Visit | Laboratory Review | `cd4Count` | CD4 Count | `text` | Y |  |  |
-| HIV Care Visit | Laboratory Review | `cd4Trend` | CD4 Trend | `select` |  |  |  |
-| HIV Care Visit | Laboratory Review | `otherLabs` | Other Relevant Labs | `textarea` | Y |  |  |
-| HIV Care Visit | Assessment & Plan | `adherence` | ART Adherence Assessment | `select` | Y |  |  |
-| HIV Care Visit | Assessment & Plan | `opportunisticInfections` | OI Prophylaxis Status | `textarea` | Y |  |  |
-| HIV Care Visit | Assessment & Plan | `plan` | Assessment & Plan | `textarea` | Y |  |  |
-
-### HIV Clinic — `hiv_management_cf`
-
-Screen: 1 page(s) · 3 section(s) · 13 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| HIV Management Visit | Disease Status | `cd4_count` | CD4 Count (cells/μL) | `number` |  |  |  |
-| HIV Management Visit | Disease Status | `viral_load` | HIV Viral Load | `select` |  |  |  |
-| HIV Management Visit | Disease Status | `viral_load_numeric` | Viral Load (numeric, if known) | `number` |  |  |  |
-| HIV Management Visit | Disease Status | `aids_defining_illness` | Prior AIDS-defining illness | `checkbox` |  |  |  |
-| HIV Management Visit | ART Regimen | `art_regimen` | Current ART Regimen (list agents) | `text` |  |  |  |
-| HIV Management Visit | ART Regimen | `art_start_date` | ART Start Date | `date` |  |  |  |
-| HIV Management Visit | ART Regimen | `art_adherence` | Adherence | `select` |  |  |  |
-| HIV Management Visit | ART Regimen | `resistance_testing_done` | Resistance testing (genotype) on file | `checkbox` |  |  |  |
-| HIV Management Visit | Prevention and Comorbidities | `oi_prophylaxis` | OI prophylaxis prescribed (TMP-SMX/azithromycin) | `checkbox` |  |  |  |
-| HIV Management Visit | Prevention and Comorbidities | `prep_counseling` | PrEP counseling for partners done | `checkbox` |  |  |  |
-| HIV Management Visit | Prevention and Comorbidities | `tb_screening` | TB screening current | `checkbox` |  |  |  |
-| HIV Management Visit | Prevention and Comorbidities | `hep_b` | Hepatitis B Status | `select` |  |  |  |
-| HIV Management Visit | Prevention and Comorbidities | `notes` | Assessment and Plan | `textarea` |  |  |  |
-
-### HIV Comprehensive ART — `infectious_disease_hiv_comprehensive_cf`
-
-Screen: 1 page(s) · 3 section(s) · 5 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| HIV — Comprehensive ART Management | Baseline Assessment | `cd4` | CD4 Count (cells/μL; normal >500; risk thresholds: <500 = ART indicated; <200 = AIDS, PCP prophylaxis (TMP-SMX); <100 = Toxoplasma prophylaxis; <50 = MAC prophylaxis (azithromycin); track trajectory and correlation with viral load) | `number` |  |  |  |
-| HIV — Comprehensive ART Management | Baseline Assessment | `viral_load` | HIV Viral Load | `select` |  |  |  |
-| HIV — Comprehensive ART Management | ART Regimen Selection | `preferred_regimen` | Preferred ART Regimen (DHHS Guidelines) | `select` |  |  |  |
-| HIV — Comprehensive ART Management | ART Regimen Selection | `oi_prophylaxis` | OI Prophylaxis Status (PCP: TMP-SMX 1 DS daily if CD4 <200 or oropharyngeal candidiasis; alternative: dapsone or atovaquone; Toxoplasma: TMP-SMX (also covers PCP) if IgG positive + CD4 <100; MAC: azithromycin 1200 mg weekly if CD4 <50; discontinue prophylaxis when CD4 >200 × 3 months on ART; CMV retinitis screening if CD4 <50; cryptococcal Ag if CD4 <100 in endemic area) | `text` |  |  |  |
-| HIV — Comprehensive ART Management | HIV Comorbidities | `comorbidity_screening` | Comorbidity Screening Checklist (cardiovascular: Framingham + HIV-specific risk; statin if ASCVD ≥7.5%; renal: UA, creatinine/GFR Q6-12 months; bone: DXA scan if >50 years or male >40 or post-menopausal female; hepatitis B coinfection (HBsAg, surface Ab, core Ab — if negative, vaccinate; treat with TDF/TAF-based); hepatitis C coinfection DAA curative (SOF-based); STI screening Q3-6 months; anal Pap in MSM; cervical Pap annually; lung cancer LDCT if smoking history; psychiatric screening — depression common) | `textarea` |  |  |  |
-
-### HIV Management — `infectious_disease_hiv_cf`
-
-Screen: 1 page(s) · 3 section(s) · 5 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| HIV: Diagnosis, Staging, ART Initiation, and Opportunistic Infection Prophylaxis | HIV Diagnosis and Staging: CD4 Viral Load and WHO/CDC Classification | `hiv_class` | HIV Diagnosis and Classification: Rapid HIV Ag/Ab Combo 4th Gen Positive Screen; Confirmatory Western Blot or HIV-1/2 Differentiation Assay; HIV RNA Viral Load Quantitative PCR; CD4 Count; CDC Stages: Stage 1 CD4 Above 500; Stage 2 CD4 200-499; Stage 3 AIDS CD4 Below 200 or AIDS-Defining Illness; AIDS-Defining Illnesses: PCP Pneumocystis; Toxoplasmosis Brain; CMV Retinitis Gastritis; MAC Mycobacterium Avium Complex; Cryptosporidiosis; Esophageal Candida; Kaposi Sarcoma; NHL Burkitt Immunoblastic Primary CNS; Invasive Cervical Cancer; Disseminated Histoplasmosis Coccidioidomycosis; Cryptococccal Meningitis; TB; Wasting; Dementia; PML Progressive Multifocal Leukoencephalopathy; Laboratory Baseline: CD4 Count Absolute; Viral Load HIV RNA PCR; Resistance Genotype Before ART; HLA-B5701 Abacavir Hypersensitivity; Tropism Coreceptor if CCR5 Antagonist Planned; HBV Surface Antigen Core Ab; HCV Ab; RPR VDRL Syphilis; Toxo IgG; CMV IgG; TB IGRA; STI Screen; PAP Cervical; Hepatitis A and B Vaccination Status | `select` |  |  |  |
-| HIV: Diagnosis, Staging, ART Initiation, and Opportunistic Infection Prophylaxis | HIV Diagnosis and Staging: CD4 Viral Load and WHO/CDC Classification | `hiv_monitoring` | HIV Monitoring Goals and Schedule | `text` |  |  |  |
-| HIV: Diagnosis, Staging, ART Initiation, and Opportunistic Infection Prophylaxis | ART Regimens, Treatment-Naive Guidelines, and PrEP/PEP | `hiv_treatment` | HIV ART Treatment-Naive Preferred Regimens 2024 DHHS Guidelines: Preferred All Populations: BIC/TAF/FTC Biktarvy 50/25/200 QD; DTG/TAF/FTC Dovato-TAF Pending; DTG+TAF/FTC Triumeq Equivalent; Alternative: DTG/3TC Dovato QD Two-Drug Regimen VL Below 500K; RPV/CAB Cabenuva Long-Acting Injectable Monthly or Bimonthly VL Suppressed; INSTI All Preferred Integrase Strand Transfer Inhibitor Backbone; NRTI Backbone TAF Preferred Renal Bone; TDF Alternative Renal Monitoring; ABC/3TC With HLA-B5701 Negative Only; NNRTI Rilpivirine RPV VL Below 100K; Regimen Special Populations: Pregnancy: DTG Preferred; RPV Teratogenicity Data Limited; INI Preferred First Trimester; HBV Coinfection: TDF or TAF Required in Regimen; Tenofovir-Based Only HBV Active; Renal Impairment: TAF Preferred GFR Above 30; ABC/3TC GFR Above 50; DTG Dose Adjustment Rare; Drug Interactions: Rifampin Doubles DTG Dose; Rifabutin Less Interaction; Antacids Separate TAF; Metformin Dolutegravir Mild Creatinine Rise; Boosted PI Interactions Multiple; Virologic Failure Salvage: Resistance Genotype + Phenotype; Integrase Resistance Bictegravir; Darunavir Boosted Cobicistat DRV/c; Doravirine; Ibalizumab Trogarzo Broadly Resistant; Lenacapavir Sunlenca Capsid CD4 Hx Extensive Resistance | `select` |  |  |  |
-| HIV: Diagnosis, Staging, ART Initiation, and Opportunistic Infection Prophylaxis | ART Regimens, Treatment-Naive Guidelines, and PrEP/PEP | `hiv_notes_detail` | HIV Management Plan and Notes: CD4 Count and Trend, Viral Load Current and Peak, Genotype Resistance Pattern, HLA-B5701 Result, Current ART Regimen Start Date, Adherence Assessment, OI Prophylaxis Current, HBV HCV Coinfection Plan, PrEP PEP Counseling, Mental Health Substance Use Screen, STI Annual Screen Date, Vaccination Status, U=U Counseling, Coordination Notes | `textarea` |  |  |  |
-| HIV: Diagnosis, Staging, ART Initiation, and Opportunistic Infection Prophylaxis | HIV Management Notes | `hiv_mgmt_notes` | HIV Management Notes and Infectious Disease Specialist/Pharmacy ART DDI Review/Ophthalmology CMV CD4 Below 50/Hepatology HBV HCV Coinfection/Psychiatry Depression Adherence/Substance Use Treatment/Social Work Housing Food Insecurity ADAP/Case Manager Ryan White/OB-GYN Pregnancy ART/Reproductive Endocrinology/Nursing HIV Education Disclosure Support/Nutrition/Coordination Notes | `textarea` |  |  |  |
-
-### HIV Management — `id_hiv_management_cf`
-
-Screen: 1 page(s) · 4 section(s) · 19 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| HIV Management Visit | HIV Status | `cd4_count` | CD4 Count (cells/μL — <200 = AIDS-defining; <50 = severe immunocompromise) | `number` |  |  |  |
-| HIV Management Visit | HIV Status | `cd4_percent` | CD4 Percentage (%) | `number` |  |  |  |
-| HIV Management Visit | HIV Status | `viral_load` | HIV Viral Load | `select` |  |  |  |
-| HIV Management Visit | HIV Status | `on_art` | On antiretroviral therapy (ART) | `checkbox` |  |  |  |
-| HIV Management Visit | HIV Status | `current_regimen` | Current ART Regimen | `text` |  |  |  |
-| HIV Management Visit | HIV Status | `adherence` | Adherence | `select` |  |  |  |
-| HIV Management Visit | OI Prophylaxis | `pcp_prophylaxis` | PCP prophylaxis (TMP-SMX DS qd — CD4 <200 or <14%) | `checkbox` |  |  |  |
-| HIV Management Visit | OI Prophylaxis | `mac_prophylaxis` | MAC prophylaxis (azithromycin weekly — CD4 <50) | `checkbox` |  |  |  |
-| HIV Management Visit | OI Prophylaxis | `toxo_prophylaxis` | Toxo prophylaxis (TMP-SMX — Toxo IgG+ and CD4 <100) | `checkbox` |  |  |  |
-| HIV Management Visit | OI Prophylaxis | `cmv_screening` | CMV retinitis screening (ophthalmology — CD4 <50 with CMV IgG+) | `checkbox` |  |  |  |
-| HIV Management Visit | Annual Screening / Preventive | `pap_cervical` | Pap / anal Pap per HIV screening protocol (annual; HIV increases HPV dysplasia risk) | `checkbox` |  |  |  |
-| HIV Management Visit | Annual Screening / Preventive | `hcv_screening` | Hepatitis C antibody (annual if ongoing risk) | `checkbox` |  |  |  |
-| HIV Management Visit | Annual Screening / Preventive | `syphilis_gono_chlamydia` | STI panel (syphilis RPR, gonorrhea/chlamydia NAAT — every 3-6 months if sexually active) | `checkbox` |  |  |  |
-| HIV Management Visit | Annual Screening / Preventive | `tb_screening` | TB screening (IGRA — annual if negative + ongoing risk; LTBI treatment if CD4 <200 after ART start) | `checkbox` |  |  |  |
-| HIV Management Visit | Annual Screening / Preventive | `vaccines` | Vaccines Reviewed (pneumococcal, influenza, Hep A/B, HPV, MMR/varicella if CD4 ≥200) | `textarea` |  |  |  |
-| HIV Management Visit | Plan | `regimen_change` | ART regimen change recommended (resistance testing, drug interaction, tolerability) | `checkbox` |  |  |  |
-| HIV Management Visit | Plan | `resistance_testing` | Genotypic resistance testing ordered | `checkbox` |  |  |  |
-| HIV Management Visit | Plan | `prep_discussion` | PrEP discussion for at-risk household members / partners | `checkbox` |  |  |  |
-| HIV Management Visit | Plan | `notes` | Assessment and Plan | `textarea` |  |  |  |
-
-### HIV Management — `infectious_disease_hiv_management_cf`
-
-Screen: 1 page(s) · 2 section(s) · 5 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| HIV: Diagnosis, ART Regimen Selection, Monitoring, OI Prophylaxis, and Prevention | HIV Diagnosis, CD4 Count, Viral Load, and Resistance Testing | `hiv_workup` | HIV-1/2 Antigen/Antibody Combo 4th Gen, p24 Antigen Window, CD4 Count AIDS Below 200, VL Undetectable Below 20-50, Baseline Resistance | `select` |  |  |  |
-| HIV: Diagnosis, ART Regimen Selection, Monitoring, OI Prophylaxis, and Prevention | HIV Diagnosis, CD4 Count, Viral Load, and Resistance Testing | `hiv_art` | ART When to Start, Preferred INSTI Regimens, Cabotegravir LA CABENUVA, Monitoring VL CD4, Switching Strategies -- ART INITIATION (DHHS 2024): WHEN TO START: ART RECOMMENDED FOR ALL PWLHIV REGARDLESS OF CD4 COUNT [UNANIMOUS GUIDELINE RECOMMENDATION; HIV IS A CHRONIC DISEASE; EVERY CELL COUNT BENEFITS FROM TREATMENT; PREVENT TRANSMISSION; REDUCE INFLAMMATION + MORBIDITY]; START IMMEDIATELY [SAME DAY IF POSSIBLE; RAPID ART; EXPRESS CLINIC MODELS; DELAY ONLY FOR SPECIFIC DRUG-DRUG INTERACTIONS OR SAFETY CONCERNS]; EXCEPTIONS WHERE BRIEF DELAY ACCEPTABLE: DRUG INTERACTIONS TO INVESTIGATE; HEPATITIS B CO-INFECTION [CHOOSE HBV-ACTIVE REGIMEN]; CRYPTOCOCCAL MENINGITIS [DELAY ART 4-6 WEEKS POST ANTIFUNGAL INDUCTION TO AVOID IRIS]; TUBERCULOSIS [DELAY ART UNTIL TB STABLE = 2-8 WEEKS; EARLIER IF CD4 BELOW 50 = START ART WITHIN 2 WEEKS]; PREFERRED FIRST-LINE ART REGIMENS (DHHS 2024; INTEGRASE STRAND TRANSFER INHIBITOR [INSTI]-BASED): PREFERRED: BICTEGRAVIR/TAF/FTC [BIC/TAF/FTC; BIKTARVY; SINGLE TABLET QD; NO FOOD REQUIREMENT; HIGH BARRIER TO RESISTANCE [BIC HAS HIGHER RESISTANCE BARRIER THAN EVG/c]; FDA 2018; VL BELOW 50 AT WEEK 48: 92-95% IN TRIALS; GS-US-380-1489 + 1490; SIDE EFFECTS: WELL TOLERATED; HEADACHE; NAUSEA; WEIGHT GAIN [CLASS EFFECT INSTI]; POTENTIAL CONCERN: WEIGHT GAIN ON BIC + TAF MORE THAN OTHER COMBOS; CHROMATIN BINDING [NO RALTEGRAVIR-LIKE RASH]; NO CLINICALLY SIGNIFICANT DRUG INTERACTIONS WITH METFORMIN; CHECK INTERACTIONS WITH OTHER MEDICATIONS]; DOLUTEGRAVIR + ABACAVIR/LAMIVUDINE [DTG/ABC/3TC; TRIUMEQ; SINGLE TABLET QD; REQUIRE HLA-B*5701 NEGATIVE; ABACAVIR HYPERSENSITIVITY CONTRAINDICATED IF HLA-B*5701 POSITIVE; PREFERRED IF NO HLA-B*5701; OLDER PREFERRED IF HBsAg NEGATIVE [ABC NOT ACTIVE HBV]; DTG ALONE ALSO AVAILABLE + PAIR WITH TDF/3TC or TAF/3TC]; DOLUTEGRAVIR + LAMIVUDINE [2-DRUG; DTG/3TC; DOVATO; 2-DRUG REGIMEN; GEMINI-1/2 TRIALS: NON-INFERIOR TO DTG/TAF/FTC [FULL TRIPLE]; ADVANTAGES: LESS EXPOSURE [RENAL; BONE EFFECTS]; LIMITATIONS: NOT FOR VL ABOVE 500,000 [HIGHER VIREMIA]; NOT IN HBV [3TC ALONE HBV INSUFFICIENT]; NOT BEFORE RESULTS RESISTANCE TESTING; INTEGRASE MUTATION CONTRAINDICATION]; ALTERNATIVE: ELVITEGRAVIR/COBICISTAT/TAF/FTC [GENVOYA; LOWER BARRIER TO RESISTANCE; DRUG INTERACTIONS VIA CYP3A4]; DARUNAVIR/COBICISTAT/TAF/FTC [SYMTUZA; PI-BASED; BOOSTED; MORE DRUG INTERACTIONS; FOR RESISTANCE SITUATIONS OR SPECIFIC CONTRAINDICATIONS]; LONG-ACTING INJECTABLE ART: CABOTEGRAVIR LA + RILPIVIRINE LA [CABENUVA; CAB LA + RPV LA; MONTHLY [CAB 400 mg IM + RPV 600 mg IM] or BIMONTHLY [CAB 600 mg + RPV 900 mg Q2 MONTHS]; ATLAS TRIAL + ATLAS 2M TRIAL: NON-INFERIOR TO ORAL DAILY ART FOR VIROLOGICALLY SUPPRESSED PATIENTS; FDA 2021 [MONTHLY]; FDA 2022 [BIMONTHLY]; INDICATION: VIROLOGICALLY SUPPRESSED VL BELOW 50 [SWITCH ONLY]; PRIOR ORAL LEAD-IN OPTIONAL; ATLAS-2M: BIMONTHLY = NON-INFERIOR TO MONTHLY; LIMITATIONS: RILPIVIRINE RESISTANCE RISK [MUST CONFIRM NO PRIOR NNRTI RESISTANCE]; BMI ABOVE 30 REDUCED RPV EXPOSURE [CAUTION]; INJECTION SITE REACTIONS; HIV RNA ABOVE 50 [MISSED INJECTIONS = RESISTANCE RISK; ORAL BRIDGING]; LENACAPAVIR [LEN; CAPSID INHIBITOR; 927 mg SQ Q6 MONTHS; FDA 2022 HEAVILY TREATMENT-EXPERIENCED; SUNLENCA; TWICE-YEARLY INJECTION; PLUS OPTIMIZED BACKGROUND]; VL MONITORING: AFTER ART START: VL AT WEEKS 2-4 [CONFIRM ENGAGEMENT]; MONTH 1-2; MONTH 3-4; MONTH 6; THEN EVERY 6 MONTHS IF STABLE BELOW 50; CD4 MONITORING: EVERY 3-6 MONTHS FIRST 2 YEARS; ANNUALLY IF STABLE CD4 ABOVE 500 [3 YEARS] | `text` |  |  |  |
-| HIV: Diagnosis, ART Regimen Selection, Monitoring, OI Prophylaxis, and Prevention | OI Prophylaxis, Drug Resistance, PrEP, and Treatment-Experienced Patients | `hiv_oi_prophylaxis` | PJP TMP-SMX CD4 Below 200, Toxoplasma Same Threshold, MAC Azithromycin CD4 Below 50, CMV Retinitis Valganciclovir, Cryptococcal Fluconazole | `select` |  |  |  |
-| HIV: Diagnosis, ART Regimen Selection, Monitoring, OI Prophylaxis, and Prevention | OI Prophylaxis, Drug Resistance, PrEP, and Treatment-Experienced Patients | `hiv_prep` | PrEP TDF/FTC Truvada Daily F-PREPARE, TAF/FTC Descovy, CAB LA APRETUDE, Drug Resistance Testing, Treatment-Experienced, IRIS -- HIV PREVENTION (PrEP): PRE-EXPOSURE PROPHYLAXIS [PrEP]: DAILY ORAL TDF/FTC [TRUVADA; TENOFOVIR DISOPROXIL FUMARATE/EMTRICITABINE; 300/200 mg QD; iPrEx TRIAL NEJM 2010: MSM; VL BELOW 4 COPIES IN 93%+ ADHERENT]; PARTNERS PrEP [HETEROSEXUAL COUPLES]; EFFECTIVENESS ABOVE 99% WITH ADHERENCE; GENERIC TDF/FTC NOW AVAILABLE; DAILY ORAL TAF/FTC [DESCOVY; 25/200 mg QD; DISCOVER TRIAL NEJM 2019: NON-INFERIOR TO TDF/FTC IN MSM + TGW; BETTER RENAL + BONE; NOT STUDIED IN VAGINAL INTERCOURSE; FDA 2019 FOR MSM + TRANSGENDER WOMEN; NOT APPROVED FOR PEOPLE WITH RISK FROM RECEPTIVE VAGINAL SEX]; CABOTEGRAVIR LA [CAB LA; APRETUDE; 600 mg IM Q2 MONTHS [AFTER 2 INITIAL MONTHLY DOSES]; HPTN 083 NEJM 2022 [MSM + TGW]: CAB LA SUPERIOR TO TDF/FTC; 66% LOWER INFECTION RATE; HPTN 084 [WOMEN IN SUB-SAHARAN AFRICA]: CAB LA SUPERIOR; 90% LOWER RATE; FDA 2021; HIGHEST EFFICACY PrEP; REQUIRES INJECTION EVERY 2 MONTHS; TESTING HIV AT EACH VISIT; RESISTANCE RISK IF ACQUIRED HIV ON CAB LA]; PrEP ELIGIBILITY [CDC GUIDELINES 2021; PRESCRIBE TO]: ANY SEXUALLY ACTIVE ADULTS WITH ONGOING SUBSTANTIAL RISK: INCONSISTENT CONDOM USE; STI IN PAST 6 MONTHS; DRUG INJECTION; SEXUAL PARTNER WITH HIV [ESPECIALLY UNSUPPRESSED VL]; TESTING BEFORE PrEP [HIV TEST; RENAL FUNCTION; HBsAg; STI SCREEN; PREGNANCY TEST IF APPLICABLE]; FOLLOW-UP: EVERY 3 MONTHS [HIV TEST; STI SCREEN; ADHERENCE; RENAL FUNCTION Q6-12 MONTHS FOR TDF/FTC]; DRUG RESISTANCE MANAGEMENT: TRANSMITTED DRUG RESISTANCE [TDR]: NNRTI RESISTANCE MOST COMMON [K103N; Y181C; G190A; ~10% NEW DIAGNOSES]; NRTI RESISTANCE [M184V/I; LAMIVUDINE/FTC RESISTANCE; COMMON WITH NRTI FAILURE]; INSTI RESISTANCE [RARE AT BASELINE; INCREASING SLOWLY]; MAJOR RESISTANCE TESTING [GENOTYPIC; PHENOTYPIC; VIRTUAL PHENOTYPE; PROVIDER INTERPRETATION + STANFORD HIV DB]; MAJOR RESISTANCE MUTATIONS: NNRTI [K103N: EFV + NVP; Y181C: NVP; G190A: EFV; K65R: TDF]; NRTI [M184V: 3TC/FTC; K65R: TDF; TAMs [THYMIDINE ANALOG MUTATIONS]: M41L; D67N; K70R; L210W; T215Y; AZT EXPOSURE]; PI [MAJOR DARUNAVIR MUTATIONS: V11I; V32I; L33F; I47V; I50V; I54L/M; T74P; L76V; I84V; L89V; 3+ = RESISTANCE]; INSTI [Q148H/R/K; N155H; Y143C; G140S]; TREATMENT-EXPERIENCED PATIENTS [TXP; ART FAILURE; VL ABOVE 50 ON ART]: IDENTIFY FAILURE CAUSE [ADHERENCE; DRUG-DRUG INTERACTION; RESISTANCE; PHARMACOKINETIC]; GENOTYPE [CURRENT VL ABOVE 500 PREFERRED; BELOW 500 = CONSIDER HISTORICAL]; OPTIMIZE REGIMEN [OBT: OPTIMIZED BACKGROUND THERAPY; ACTIVE DRUGS = DRUGS WITH PREDICTED SENSITIVITY]; HIGH BARRIER REGIMENS [DARUNAVIR/r; BICTEGRAVIR; DOLUTEGRAVIR]; LENACAPAVIR [HEAVILY TREATMENT-EXPERIENCED]; IBALIZUMAB [IV; ANTI-CD4 MONOCLONAL; TROFILE NEEDED]; FOSTEMSAVIR [ATTACHMENT INHIBITOR; HEAVILY TXP]; IMMUNE RECONSTITUTION INFLAMMATORY SYNDROME [IRIS]: PARADOXICAL DETERIORATION AFTER ART START [IMMUNE SYSTEM RECOVERS + MOUNTS INFLAMMATORY RESPONSE TO PREVIOUSLY SUBCLINICAL OI]; RISK: RAPID CD4 RISE; HIGH BASELINE VL; CD4 BELOW 50 AT START; EARLY ART [WITHIN 2 WEEKS OF OI; esp CRYPTOCOCCAL MENINGITIS]; COMMON IRIS: CRYPTOCOCCAL MENINGITIS [PARADOXICAL; STEROIDS IF SEVERE]; MAC; TB; CMV; PCP; KAPOSI SARCOMA [FLARE ON ART]; MANAGEMENT: CONTINUE ART [USUALLY]; STEROIDS [PREDNISONE 1 mg/kg if severe]; DO NOT STOP ART UNLESS LIFE-THREATENING; TREAT UNDERLYING OI; UNMASKING IRIS [REVEALING PREVIOUSLY SUBCLINICAL OI AFTER ART]; DISTINGUISH FROM TREATMENT FAILURE [VL; CULTURE; BIOPSY] | `text` |  |  |  |
-| HIV: Diagnosis, ART Regimen Selection, Monitoring, OI Prophylaxis, and Prevention | OI Prophylaxis, Drug Resistance, PrEP, and Treatment-Experienced Patients | `hiv_notes` | HIV Management Notes and Infectious Disease/Case Manager/Social Work/Pharmacy/Psychiatry/Substance Use/OB-GYN/Ophthalmology/Dental Coordination | `textarea` |  |  |  |
-
-### HIV PrEP Management — `infectious_disease_prep_cf`
-
-Screen: 1 page(s) · 2 section(s) · 13 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| HIV Pre-Exposure Prophylaxis (PrEP) Management | PrEP Eligibility and Indication | `prep_indication` | PrEP Indication | `select` |  |  |  |
-| HIV Pre-Exposure Prophylaxis (PrEP) Management | PrEP Eligibility and Indication | `prep_partners` | Partner HIV Status | `select` |  |  |  |
-| HIV Pre-Exposure Prophylaxis (PrEP) Management | PrEP Eligibility and Indication | `prep_recent_sti` | Recent STI (within 12 months) | `select` |  |  |  |
-| HIV Pre-Exposure Prophylaxis (PrEP) Management | PrEP Eligibility and Indication | `prep_hiv_negative` | HIV Testing — Confirmed HIV Negative | `select` |  |  |  |
-| HIV Pre-Exposure Prophylaxis (PrEP) Management | PrEP Regimen and Monitoring | `prep_regimen_type` | PrEP Regimen | `select` |  |  |  |
-| HIV Pre-Exposure Prophylaxis (PrEP) Management | PrEP Regimen and Monitoring | `prep_hiv_q3` | HIV Testing Frequency (mandatory every 3 months on oral PrEP) | `select` |  |  |  |
-| HIV Pre-Exposure Prophylaxis (PrEP) Management | PrEP Regimen and Monitoring | `prep_sti_screen` | STI Screening (every 3-6 months) | `select` |  |  |  |
-| HIV Pre-Exposure Prophylaxis (PrEP) Management | PrEP Regimen and Monitoring | `prep_creatinine` | Creatinine and eGFR (mg/dL and mL/min/1.73m2) — TDF/FTC contraindicated if eGFR below 30; reduce TDF dose at eGFR below 50; monitor every 3-6 months on oral PrEP | `text` |  |  |  |
-| HIV Pre-Exposure Prophylaxis (PrEP) Management | PrEP Regimen and Monitoring | `prep_hepatitis` | Hepatitis B Status (important — TDF/FTC also active against HBV) | `select` |  |  |  |
-| HIV Pre-Exposure Prophylaxis (PrEP) Management | PrEP Regimen and Monitoring | `prep_adherence` | Adherence Assessment | `select` |  |  |  |
-| HIV Pre-Exposure Prophylaxis (PrEP) Management | PrEP Regimen and Monitoring | `prep_condom_counseling` | Risk Reduction Counseling | `select` |  |  |  |
-| HIV Pre-Exposure Prophylaxis (PrEP) Management | PrEP Regimen and Monitoring | `prep_pep_discussion` | PEP Access (Post-Exposure Prophylaxis) | `select` |  |  |  |
-| HIV Pre-Exposure Prophylaxis (PrEP) Management | PrEP Regimen and Monitoring | `prep_notes` | PrEP Notes and Risk Reduction Plan | `textarea` |  |  |  |
-
-### HIV PrEP Prevention — `infectious_disease_hiv_prep_cf`
-
-Screen: 1 page(s) · 2 section(s) · 3 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| HIV PrEP and Prevention: Candidate Selection, PrEP Regimens, and Ongoing Monitoring | PrEP Candidate Assessment, HIV Risk Stratification, and Indication Evaluation | `prep_class` | PrEP Indications: HIV-Negative Confirmed; High-Risk MSM Above 1 Partner No Condoms; PWID Share Needles; Heterosexual Partner HIV+; STI History Past 6M; Serodiscordant Partner VL Detectable; USPSTF Grade A All Sexually Active Adults at Risk; MSM Risk Assessment Receptive Anal Intercourse; Transgender Women High Incidence; Hepatitis B Check Before TDF/FTC; Renal CrCl Before TAF Descovy Above 30 TDF/FTC Above 60 | `select` |  |  |  |
-| HIV PrEP and Prevention: Candidate Selection, PrEP Regimens, and Ongoing Monitoring | PrEP Candidate Assessment, HIV Risk Stratification, and Indication Evaluation | `prep_regimens` | PrEP Regimens: Daily Oral TDF/FTC Truvada Generic 200/300mg QD DISCOVER Non-Inferior CAB; TAF/FTC Descovy 200/25mg QD Superior Renal Bone Non-Inferior MSM; Event-Driven 2+1+1 MSM Only TDF/FTC IPERGAY; Injectable CAB-LA Cabotegravir 600mg IM Q8W HPTN 083 66% vs Oral; HPTN 084 Female; STI Screen Q3M; Renal Q6-12M; PEP TDF+FTC+DTG 28D Within 72H; F-dTDF Oral Film -- PrEP APPROVED REGIMENS: ORAL DAILY PrEP: TDF/FTC [TRUVADA; NOW GENERIC [CIMDUO; TEMIXYS]; 200/300 mg PO QD; FIRST APPROVED PrEP FDA 2012; MSM WOMEN PWID; DISCOVER TRIAL: NON-INFERIOR CAB FOR HIV; SUPERIOR TDF/FTC FOR SYPHILIS/GC/CHLAMYDIA? NOT SHOWN; PROTECTION 99% ADHERENT; LESS EFFICACY WHEN MISSED DOSES; BONE MINERAL DENSITY LOSS 1-3% REVERSIBLE; RENAL TUBULAR PROTEINURIA [FANCONI RARE; MONITOR CrCl Q6M]; ALSO TREAT HBV; CHEAP GENERIC; MOST DATA]; TAF/FTC [DESCOVY; TENOFOVIR ALAFENAMIDE; 200/25 mg PO QD; ADVANCE TRIAL: NON-INFERIOR TDF/FTC FOR MSM/TRANSGENDER WOMEN; BETTER RENAL+BONE PROFILE [LOWER PLASMA TDF CONCENTRATION; INTRACELLULAR SAME]; FDA 2019 MSM+TRANSGENDER WOMEN; NOT STUDIED RECEPTIVE VAGINAL SEX [FDA LIMITATION]; PREFERRED IF OSTEOPOROSIS+RENAL DISEASE CrCl 30-60]; EVENT-DRIVEN PrEP [ON-DEMAND; 2-1-1 REGIMEN]: TDF/FTC 2+1+1 [2 PILLS 2-24H BEFORE SEX + 1 PILL 24H AFTER FIRST DOSE + 1 PILL 24H AFTER SECOND; MSM ONLY [NOT ENOUGH DATA RECEPTIVE VAGINAL SEX]; IPERGAY NEJM 2015: 86% REDUCTION; 79% FEWER DOSES VS DAILY; LOWER COST; PREFERRED INFREQUENT SEX]; NOT RECOMMENDED [PWID; WOMEN WITH VAGINAL EXPOSURE; HBV POSITIVE RISK FLARE]; INJECTABLE CAB-LA [LONG-ACTING CABOTEGRAVIR; APRETUDE; INSTRUCT 2 LOADING INJECTIONS THEN Q8W GLUTEAL IM; FDA 2021]: HPTN 083 NEJM 2021 [MSM+TRANSGENDER WOMEN: CAB 66% LOWER HIV INCIDENCE VS ORAL TDF/FTC [RR 0.34]; SUPERIOR ADHERENCE ADVANTAGE; ISS INJECTION SITE SYMPTOMS 81%]; HPTN 084 NEJM 2021 [CISGENDER WOMEN AFRICA: CAB 89% REDUCTION VS TDF/FTC [DAILY ADHERENCE ISSUE IN CONTROL]]; LOGISTICS [CLINIC VISIT Q8W; REFRIGERATION; TAIL [DRUG PERSISTS 12M POST-LAST INJECTION RESISTANT VIRUS RISK IF HIV EXPOSURE TAIL; TEST BEFORE STOPPING; COVER WITH ORAL]]; PEP [POST-EXPOSURE PROPHYLAXIS]: INDICATION [KNOWN OR POSSIBLE HIV EXPOSURE WITHIN 72H; OCCUPATIONAL [NEEDLESTICK] + NON-OCCUPATIONAL NOPEP]; PREFERRED REGIMEN [TDF/FTC [TRUVADA] + DOLUTEGRAVIR [TIVICAY] x28 DAYS; HIGHLY EFFECTIVE; SUPERIOR OLDER REGIMENS]; WINDOW [WITHIN 72H; EARLIER = BETTER; BEYOND 72H = NOT EFFECTIVE]; TRANSITION TO PrEP [ASSESS ONGOING RISK AT 28 DAY FOLLOW-UP; CONTINUE PrEP IF INDICATED]; ONGOING PrEP MONITORING [Q3 MONTHS]: HIV ANTIGEN/ANTIBODY COMBO TEST; STI SCREEN [GONORRHEA; CHLAMYDIA; SYPHILIS; SITES: GENITAL + RECTAL + PHARYNGEAL]; RENAL FUNCTION [CREATININE; CrCl Q6M TDF/FTC; Q12M TAF OR CAB-LA]; PREGNANCY TEST [MONTHLY PREFERRED PRN]; ADHERENCE COUNSELING; MENTAL HEALTH SCREEN; SUBSTANCE USE; DOXY-PEP [POST-EXPOSURE DOXYCYCLINE PROPHYLAXIS]: DOXYCYCLINE 200 mg SINGLE DOSE WITHIN 72H OF UNPROTECTED SEX [DOXYPEP TRIAL: STI REDUCTION 66-88% SYPHILIS/CHLAMYDIA/GC IN MSM/TRANSGENDER WOMEN; FDA NOT YET APPROVED; CDC INTERIM GUIDANCE 2023; TETRACYCLINE RESISTANCE EMERGING]; GLOBAL PREVENTION [U=U; PEPFAR; CONDOMS; SYRINGE SERVICES; MALE CIRCUMCISION; ORAL PrEP DAPIVIRINE RING WOMEN KABP] | `text` |  |  |  |
-| HIV PrEP and Prevention: Candidate Selection, PrEP Regimens, and Ongoing Monitoring | PrEP and HIV Prevention Management Notes | `prep_mgmt_notes` | PrEP and HIV Prevention Notes and Infectious Disease/Sexual Health/Community Health/LGBTQ Healthcare/Pharmacy/Nursing/Social Work/Harm Reduction/Mental Health/STI Coordination | `textarea` |  |  |  |
-
-### HIV Treatment ART — `infectious_hiv_art_cf`
-
-Screen: 1 page(s) · 1 section(s) · 2 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| HIV Treatment — ART, Monitoring, and Prevention | ART Regimens and Monitoring | `hiv_f1` | HIV ART Evaluation: EPIDEMIOLOGY AND INITIAL EVALUATION (1.2 MILLION LIVING WITH HIV US; 35000 NEW INFECTIONS ANNUALLY; TRANSMISSION Sexual Blood Perinatal; RISK: Receptive Anal Intercourse Highest Risk Per-Exposure; CCRS RECEPTOR MAJOR Co-Receptor Entry; SCREENING USPSTF A Recommendation 15-65Y Once Or Risk-Based; INITIAL WORKUP (CD4 T-CELL COUNT Immune Status; HIV-1 RNA VIRAL LOAD PCR Viremia; GENOTYPE RESISTANCE TESTING Before ART Start; COMPLETE BLOOD COUNT; CMP BMP; HEPATIC FUNCTION TESTS; HEPATITIS A B C; SYPHILIS RPR; GC CHLAMYDIA If STI Risk; GONORRHEA RECTAL OROPHARYNGEAL Extragenital If Receptive; TUBERCULOSIS IGRA Or TST; TOXOPLASMA IgG; CMV SEROLOGY; CXR; PREGNANCY TEST Females; HLA-B5701 If Abacavir Considered Hypersensitivity Prediction; CCRS TROPISM If Maraviroc Considered; ART CURRENT GUIDELINES (TREAT ALL HIV regardless CD4 Count; VIROLOGIC SUPPRESSION GOAL Viral Load Under 50 copies/mL; PREFERRED INITIAL REGIMENS (BICTEGRAVIR TAF FTC BIC EMTRICITABINE TENOFOVIR ALAFENAMIDE BIKTARVY Single Tablet QD Standard; DOLUTEGRAVIR ABACAVIR 3TC TRIUMEQ Single Tablet QD If HLA-B5701 Negative; DOLUTEGRAVIR LAMIVUDINE 2-DRUG DOVATO If Viral Load Under 500k And No HBV; CABOTEGRAVIR RILPIVIRINE IM CABENUVA Every 2 Months Monthly Or Bimonthly Injections Preferred Adherence; DARUNAVIR COBICISTAT TAF FTC SYMTUZA Booster Single Tablet; INSTI INTEGRASE STRAND TRANSFER INHIBITORS MOST PREFERRED (BICTEGRAVIR BIC; DOLUTEGRAVIR DTG; RALTEGRAVIR RAL Twice Daily; CABOTEGRAVIR CAB; HIGH BARRIER Resistance DTG BIC; SE WEIGHT GAIN DTG Especially Women; Mild Neuropsychiatric Insomnia Dizziness; NRTI NUCLEOSIDE REVERSE TRANSCRIPTASE INHIBITOR BACKBONE: TAF TENOFOVIR ALAFENAMIDE Better Renal Bone Than TDF; TDF TENOFOVIR DISOPROXIL FUMARATE Renal Bone SE Monitor; EMTRICITABINE FTC ABACAVIR ABC LAMIVUDINE 3TC) | `text` |  |  |  |
-| HIV Treatment — ART, Monitoring, and Prevention | ART Regimens and Monitoring | `hiv_f2` | OI Prophylaxis, PrEP, and Monitoring Goals | `select` |  |  |  |

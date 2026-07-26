@@ -222,6 +222,17 @@ Screen: 1 page(s) · 2 section(s) · 9 field(s) · UI LIVE · DB UNBOUND
 | Alert Rule | Rule Configuration | `roleScope` | Role Scope (comma separated) | `text` |  |  |  |
 | Alert Rule | Rule Configuration | `overrideRequiresReason` | Override Requires Reason | `checkbox` |  |  |  |
 
+### Appointment Types — `appointment_types_cf`
+
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `APPOINTMENT_TYPES`, `PRACTICES`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Appointment Type | Type Information | `name` | Name | `text` |  | name |  |
+| Appointment Type | Type Information | `defaultDurationMinutes` | Duration (min) | `text` |  | defaultDurationMinutes |  |
+| Appointment Type | Type Information | `color` | Color | `text` |  | color |  |
+| Appointment Type | Type Information | `isActive` | Active | `text` |  | isActive |  |
+
 ### Appointment Types — `APPOINTMENT_TYPES`
 
 Screen: 1 page(s) · 1 section(s) · 7 field(s) · UI LIVE · DB BUILT · tables `APPOINTMENT_TYPES`, `PRACTICES`
@@ -235,17 +246,6 @@ Screen: 1 page(s) · 1 section(s) · 7 field(s) · UI LIVE · DB BUILT · tables
 | Appointment Type | Visit Type (ECW-SC-5) | `atPracticeId` | Practice ID (optional scope) | `text` |  |  |  |
 | Appointment Type | Visit Type (ECW-SC-5) | `atIsActive` | Is Active | `checkbox` |  |  |  |
 | Appointment Type | Visit Type (ECW-SC-5) | `atDescription` | Description | `textarea` |  |  |  |
-
-### Appointment Types — `appointment_types_cf`
-
-Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `APPOINTMENT_TYPES`, `PRACTICES`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Appointment Type | Type Information | `name` | Name | `text` |  | name |  |
-| Appointment Type | Type Information | `defaultDurationMinutes` | Duration (min) | `text` |  | defaultDurationMinutes |  |
-| Appointment Type | Type Information | `color` | Color | `text` |  | color |  |
-| Appointment Type | Type Information | `isActive` | Active | `text` |  | isActive |  |
 
 ### Appt Reminder Config — `appointment_reminder_cf`
 
@@ -360,6 +360,24 @@ Screen: 1 page(s) · 3 section(s) · 13 field(s) · UI LIVE · DB BUILT · table
 | Queue Item Detail | Error / Skip | `errorMessage` | Error Message | `textarea` |  |  |  |
 | Queue Item Detail | Error / Skip | `skipReason` | Skip Reason | `text` |  |  |  |
 
+### Autosend Rules — `autosend_rules_cf`
+
+Screen: 1 page(s) · 4 section(s) · 11 field(s) · UI LIVE · DB BUILT · tables `PRACTICES`, `PROVIDERS`, `REFERRING_PROVIDERS`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Autosend Rules | Rule Context | `name` | Rule Name | `text` | Y |  |  |
+| Autosend Rules | Trigger Criteria | `triggerEvent` | Trigger Event | `select` | Y |  |  |
+| Autosend Rules | Trigger Criteria | `visitTypeFilter` | Visit Type Filter (optional) | `text` |  |  |  |
+| Autosend Rules | Trigger Criteria | `providerFilter` | Provider Filter (optional) | `typeahead` |  |  |  |
+| Autosend Rules | Trigger Criteria | `lookbackDays` | Lookback Days (for queue processing) | `number` |  |  |  |
+| Autosend Rules | Trigger Criteria | `resendRestrictionDays` | Minimum Days Between Resends | `number` |  |  |  |
+| Autosend Rules | Recipient | `recipientType` | Recipient Type | `select` | Y |  |  |
+| Autosend Rules | Recipient | `recipientId` | Recipient (if provider/internal) | `typeahead` |  |  |  |
+| Autosend Rules | Recipient | `externalFax` | External Fax Number (if fax) | `tel` |  |  |  |
+| Autosend Rules | Recipient | `transportModality` | Transport Modality | `select` |  |  |  |
+| Autosend Rules | Rule Status | `enabled` | Rule Enabled | `checkbox` |  |  |  |
+
 ### Autosend Rules — `autosend_rules`
 
 Screen: 2 page(s) · 2 section(s) · 18 field(s) · UI LIVE · DB BUILT · tables `PRACTICES`
@@ -384,24 +402,6 @@ Screen: 2 page(s) · 2 section(s) · 18 field(s) · UI LIVE · DB BUILT · table
 | Autosend Rule Details | asrEditSection | `asrEditProviderFilter` | Provider Filter | `text` |  |  |  |
 | Autosend Rule Details | asrEditSection | `asrEditLookbackDays` | Lookback Days | `text` |  |  |  |
 | Autosend Rule Details | asrEditSection | `asrEditResendRestrictionDays` | Resend Restriction Days | `text` |  |  |  |
-
-### Autosend Rules — `autosend_rules_cf`
-
-Screen: 1 page(s) · 4 section(s) · 11 field(s) · UI LIVE · DB BUILT · tables `PRACTICES`, `PROVIDERS`, `REFERRING_PROVIDERS`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Autosend Rules | Rule Context | `name` | Rule Name | `text` | Y |  |  |
-| Autosend Rules | Trigger Criteria | `triggerEvent` | Trigger Event | `select` | Y |  |  |
-| Autosend Rules | Trigger Criteria | `visitTypeFilter` | Visit Type Filter (optional) | `text` |  |  |  |
-| Autosend Rules | Trigger Criteria | `providerFilter` | Provider Filter (optional) | `typeahead` |  |  |  |
-| Autosend Rules | Trigger Criteria | `lookbackDays` | Lookback Days (for queue processing) | `number` |  |  |  |
-| Autosend Rules | Trigger Criteria | `resendRestrictionDays` | Minimum Days Between Resends | `number` |  |  |  |
-| Autosend Rules | Recipient | `recipientType` | Recipient Type | `select` | Y |  |  |
-| Autosend Rules | Recipient | `recipientId` | Recipient (if provider/internal) | `typeahead` |  |  |  |
-| Autosend Rules | Recipient | `externalFax` | External Fax Number (if fax) | `tel` |  |  |  |
-| Autosend Rules | Recipient | `transportModality` | Transport Modality | `select` |  |  |  |
-| Autosend Rules | Rule Status | `enabled` | Rule Enabled | `checkbox` |  |  |  |
 
 ### Backups — `backups_cf`
 
@@ -505,6 +505,21 @@ Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables
 | Care Team | Care Team | `description` | Description | `textarea` |  |  |  |
 | Care Team | Care Team | `isActive` | Active | `text` |  | is_active |  |
 
+### Clearinghouse — `admin_clearinghouse_cf`
+
+Screen: 1 page(s) · 2 section(s) · 8 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Clearinghouse Connection | Connection | `name` | Connection Name | `text` | Y |  |  |
+| Clearinghouse Connection | Connection | `type` | Connection Type | `select` | Y |  |  |
+| Clearinghouse Connection | Connection | `host` | Host / Endpoint URL | `text` |  |  |  |
+| Clearinghouse Connection | Connection | `is_primary` | Primary Clearinghouse | `checkbox` |  |  |  |
+| Clearinghouse Connection | Connection | `status` | Status | `select` |  |  |  |
+| Clearinghouse Connection | Transaction Stats | `connection_status` | Connection Status | `text` |  |  |  |
+| Clearinghouse Connection | Transaction Stats | `success_count` | Success Count | `number` |  |  |  |
+| Clearinghouse Connection | Transaction Stats | `failure_count` | Failure Count | `number` |  |  |  |
+
 ### Clearinghouse — `admin_clearinghouse`
 
 Screen: 1 page(s) · 1 section(s) · 6 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`
@@ -535,21 +550,6 @@ Screen: 1 page(s) · 1 section(s) · 11 field(s) · UI LIVE · DB BUILT · table
 | Clearinghouse Connection | EDI Clearinghouse Connection (ORG_SETTINGS for create/update/delete) | `chUsername` | Username / Login | `text` |  |  |  |
 | Clearinghouse Connection | EDI Clearinghouse Connection (ORG_SETTINGS for create/update/delete) | `chSuccessCount` | Successful Submissions (read-only) | `text` |  |  |  |
 | Clearinghouse Connection | EDI Clearinghouse Connection (ORG_SETTINGS for create/update/delete) | `chFailureCount` | Failed Submissions (read-only) | `text` |  |  |  |
-
-### Clearinghouse — `admin_clearinghouse_cf`
-
-Screen: 1 page(s) · 2 section(s) · 8 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Clearinghouse Connection | Connection | `name` | Connection Name | `text` | Y |  |  |
-| Clearinghouse Connection | Connection | `type` | Connection Type | `select` | Y |  |  |
-| Clearinghouse Connection | Connection | `host` | Host / Endpoint URL | `text` |  |  |  |
-| Clearinghouse Connection | Connection | `is_primary` | Primary Clearinghouse | `checkbox` |  |  |  |
-| Clearinghouse Connection | Connection | `status` | Status | `select` |  |  |  |
-| Clearinghouse Connection | Transaction Stats | `connection_status` | Connection Status | `text` |  |  |  |
-| Clearinghouse Connection | Transaction Stats | `success_count` | Success Count | `number` |  |  |  |
-| Clearinghouse Connection | Transaction Stats | `failure_count` | Failure Count | `number` |  |  |  |
 
 ### Clinical Dictionary — `clinical_dictionary_cf`
 
@@ -722,6 +722,19 @@ Screen: 1 page(s) · 3 section(s) · 13 field(s) · UI LIVE · DB BUILT · table
 | Patient Document Filing | Document Details | `tags` | Tags (comma-separated) | `textarea` |  |  |  |
 | Patient Document Filing | Review Status | `reviewStatus` | Status | `select` | Y |  |  |
 | Patient Document Filing | Review Status | `reviewNotes` | Review Notes | `textarea` |  |  |  |
+
+### Documentation Rules — `cdie_rules_cf`
+
+Screen: 1 page(s) · 3 section(s) · 6 field(s) · UI LIVE · DB BUILT
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Documentation Rule | Rule | `key` | Rule ID | `text` | Y | key |  |
+| Documentation Rule | Rule | `value.salience` | Priority (higher fires first) | `number` |  | value.salience |  |
+| Documentation Rule | Rule | `value.description` | What this rule detects | `textarea` |  | value.description |  |
+| Documentation Rule | Rule | `value.enabled` | Enabled | `checkbox` |  | value.enabled |  |
+| Documentation Rule | WHEN — conditions evaluated against encounter evidence | `value.when` | Condition (all / any / not, with exists · missing · matches · includesMatch · countAtLeast · between · comparisons) | `textarea` |  | value.when |  |
+| Documentation Rule | THEN — documentation the engine requires or triggers | `value.then` | Outputs (requireDocument · requireSection · requireConsent · requireSignature · requirePhotograph · requireBodyMap · requireInventory · requireCodingReview · triggerEducation · triggerFollowUp · triggerScheduling · triggerQualityReporting · triggerFhirMapping · launchWorkflow) | `textarea` |  | value.then |  |
 
 ### Dot Phrases — `dot_phrases_cf`
 
@@ -936,32 +949,3 @@ Screen: 1 page(s) · 4 section(s) · 20 field(s) · UI LIVE · DB BUILT · table
 | HIPAA Authorization for Release of Medical Records | Processing Status | `processedBy` | Processed By | `typeahead` |  |  |  |
 | HIPAA Authorization for Release of Medical Records | Processing Status | `processedDate` | Records Released Date | `date` |  |  |  |
 | HIPAA Authorization for Release of Medical Records | Processing Status | `status` | Request Status | `select` | Y |  |  |
-
-### Letter Admin — `letter_admin_cf`
-
-Screen: 4 page(s) · 4 section(s) · 22 field(s) · UI LIVE · DB BUILT · tables `PRACTICES`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Letter Template (ECW-LT-1) | Template Definition (ECW-LT-1) | `templateName` | Template Name | `text` | Y |  |  |
-| Letter Template (ECW-LT-1) | Template Definition (ECW-LT-1) | `templateType` | Template Type | `select` |  |  |  |
-| Letter Template (ECW-LT-1) | Template Definition (ECW-LT-1) | `specialty` | Specialty Scope | `text` |  |  |  |
-| Letter Template (ECW-LT-1) | Template Definition (ECW-LT-1) | `letterBody` | Letter Body | `textarea` |  |  |  |
-| Patient Letter Execution & Log (ECW-LT-2) | Letter Execution Record (ECW-LT-2) | `letterTemplateName` | Template Used | `text` |  |  |  |
-| Patient Letter Execution & Log (ECW-LT-2) | Letter Execution Record (ECW-LT-2) | `recipientName` | Recipient Name | `text` |  |  |  |
-| Patient Letter Execution & Log (ECW-LT-2) | Letter Execution Record (ECW-LT-2) | `recipientAddress` | Recipient Address | `text` |  |  |  |
-| Patient Letter Execution & Log (ECW-LT-2) | Letter Execution Record (ECW-LT-2) | `sentDate` | Sent Date | `date` |  |  |  |
-| Patient Letter Execution & Log (ECW-LT-2) | Letter Execution Record (ECW-LT-2) | `deliveryMethod` | Delivery Method | `select` |  |  |  |
-| Patient Letter Execution & Log (ECW-LT-2) | Letter Execution Record (ECW-LT-2) | `deliveryStatus` | Delivery Status | `select` |  |  |  |
-| Patient Letter Execution & Log (ECW-LT-2) | Letter Execution Record (ECW-LT-2) | `dunningSeriesStep` | Dunning Series Step | `select` |  |  |  |
-| Patient Letter Execution & Log (ECW-LT-2) | Letter Execution Record (ECW-LT-2) | `communicationLogNote` | Communication Log Note | `textarea` |  |  |  |
-| Letter Draft → Assign → Finalize (ECW-LT-3) | Letter Workflow (ECW-LT-3) | `draftStatus` | Draft Status | `select` |  |  |  |
-| Letter Draft → Assign → Finalize (ECW-LT-3) | Letter Workflow (ECW-LT-3) | `assignedTo` | Assigned To | `text` |  |  |  |
-| Letter Draft → Assign → Finalize (ECW-LT-3) | Letter Workflow (ECW-LT-3) | `assignedDate` | Assigned Date | `date` |  |  |  |
-| Letter Draft → Assign → Finalize (ECW-LT-3) | Letter Workflow (ECW-LT-3) | `reviewedBy` | Reviewed / Approved By | `text` |  |  |  |
-| Letter Draft → Assign → Finalize (ECW-LT-3) | Letter Workflow (ECW-LT-3) | `reviewDate` | Review Date | `date` |  |  |  |
-| Letter Draft → Assign → Finalize (ECW-LT-3) | Letter Workflow (ECW-LT-3) | `chartFiled` | Filed to Chart | `checkbox` |  |  |  |
-| Letter Draft → Assign → Finalize (ECW-LT-3) | Letter Workflow (ECW-LT-3) | `chartFileDate` | Chart File Date | `date` |  |  |  |
-| Letter Draft → Assign → Finalize (ECW-LT-3) | Letter Workflow (ECW-LT-3) | `auditNote` | Audit / Revision Note | `textarea` |  |  |  |
-| Merge Field Mapping & PDF Forms (ECW-AD-16) | Merge Field Definitions (ECW-AD-16) | `mergeFieldRegistry` | Merge Field Registry | `textarea` |  |  |  |
-| Merge Field Mapping & PDF Forms (ECW-AD-16) | Merge Field Definitions (ECW-AD-16) | `pdfFormMapping` | PDF Form Field Mapping | `textarea` |  |  |  |

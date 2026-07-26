@@ -1,10 +1,401 @@
 # CF Tracking — Field-Level Detail (part 28 of 41)
 
-Companion to [PracticeForceOneCFTracking](PracticeForceOneCFTracking). Domains in this part: **RCM**, **Allergy and Immunology**, **Urology**, **Geriatrics**.
+Companion to [PracticeForceOneCFTracking](PracticeForceOneCFTracking). Domains in this part: **RCM**, **Allergy and Immunology**, **Urology**.
 
 Every field of every published CF definition in these domains, exactly as the runtime renders it (read live from `/api/form-configurations`). `bind` is the write target when the definition overrides the field id.
 
 ## RCM
+
+### Dashboard — `dashboard`
+
+Screen: 1 page(s) · 3 section(s) · 11 field(s) · UI LIVE · DB BUILT · tables `CLAIMS`, `DENIALS`, `PAYMENTS`, `PRACTICES`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Dashboard Summary | Claims | `totalClaims` | Total Claims | `text` |  |  |  |
+| Dashboard Summary | Claims | `totalCharges` | Total Charges | `text` |  |  |  |
+| Dashboard Summary | Claims | `totalBalance` | Total Balance | `text` |  |  |  |
+| Dashboard Summary | Claims | `draftCount` | Draft | `text` |  |  |  |
+| Dashboard Summary | Claims | `submittedCount` | Submitted | `text` |  |  |  |
+| Dashboard Summary | Claims | `paidCount` | Paid | `text` |  |  |  |
+| Dashboard Summary | Claims | `deniedCount` | Denied | `text` |  |  |  |
+| Dashboard Summary | Payments | `totalPaid` | Total Paid | `text` |  |  |  |
+| Dashboard Summary | Payments | `paymentsCount` | Payments Count | `text` |  |  |  |
+| Dashboard Summary | Denials | `openDenials` | Open Denials | `text` |  |  |  |
+| Dashboard Summary | Denials | `deniedAmount` | Denied Amount | `text` |  |  |  |
+
+### Denials — `DENIALS`
+
+Screen: 1 page(s) · 1 section(s) · 9 field(s) · UI LIVE · DB BUILT · tables `APPEALS`, `AUDIT_LOG`, `CLAIMS`, `DENIALS`, `DENIAL_REASONINGS`, `PRACTICES`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Denial | Denial Details | `denClaimId` | Claim ID | `text` |  |  |  |
+| Denial | Denial Details | `denDenialCode` | Denial Code | `text` |  |  |  |
+| Denial | Denial Details | `denDenialReason` | Denial Reason | `text` |  |  |  |
+| Denial | Denial Details | `denDenialCategory` | Category | `text` |  |  |  |
+| Denial | Denial Details | `denStatus` | Status | `text` |  |  |  |
+| Denial | Denial Details | `denAmount` | Denied Amount | `text` |  |  |  |
+| Denial | Denial Details | `denDenialDate` | Denial Date | `date` |  |  |  |
+| Denial | Denial Details | `denActionDeadline` | Action Deadline | `date` |  |  |  |
+| Denial | Denial Details | `denNotes` | Notes | `text` |  |  |  |
+
+### Dunning Series — `LETTER_DUNNING_SERIES`
+
+Screen: 1 page(s) · 1 section(s) · 5 field(s) · UI LIVE · DB BUILT · tables `PRACTICES`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Letter Dunning Series | Dunning Series (ECW-LT-2; letter_dunning_series table; automated multi-step letter sequences for AR follow-up; steps=JSON array of {dayOffset, templateId, action}) | `ldsId` | Series ID (read-only UUID) | `text` |  |  |  |
+| Letter Dunning Series | Dunning Series (ECW-LT-2; letter_dunning_series table; automated multi-step letter sequences for AR follow-up; steps=JSON array of {dayOffset, templateId, action}) | `ldsName` | Series Name (required; max 120 chars) | `text` | Y |  |  |
+| Letter Dunning Series | Dunning Series (ECW-LT-2; letter_dunning_series table; automated multi-step letter sequences for AR follow-up; steps=JSON array of {dayOffset, templateId, action}) | `ldsDescription` | Description (optional) | `textarea` |  |  |  |
+| Letter Dunning Series | Dunning Series (ECW-LT-2; letter_dunning_series table; automated multi-step letter sequences for AR follow-up; steps=JSON array of {dayOffset, templateId, action}) | `ldsSteps` | Steps (JSON array; [{dayOffset, templateId, action}]; required) | `textarea` | Y |  |  |
+| Letter Dunning Series | Dunning Series (ECW-LT-2; letter_dunning_series table; automated multi-step letter sequences for AR follow-up; steps=JSON array of {dayOffset, templateId, action}) | `ldsActive` | Active (true/false; default true) | `checkbox` |  |  |  |
+
+### EDI — `EDI`
+
+Screen: 1 page(s) · 1 section(s) · 11 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `AUTHORIZATIONS`, `CLAIMS`, `CLAIM_EXCEPTIONS`, `PATIENTS`, `PAYERS_MASTER`, `REMITTANCE_BATCHES`, `USERS`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| EDI Transaction | EDI Transaction (X12 837/835/277/278/999/TA1) | `ediId` | Transaction ID (read-only) | `text` |  |  |  |
+| EDI Transaction | EDI Transaction (X12 837/835/277/278/999/TA1) | `ediClaimId` | Claim ID | `text` |  |  |  |
+| EDI Transaction | EDI Transaction (X12 837/835/277/278/999/TA1) | `ediTransactionType` | Transaction Set (837P/835/277/278/999/TA1) | `text` |  |  |  |
+| EDI Transaction | EDI Transaction (X12 837/835/277/278/999/TA1) | `ediInterchangeId` | Interchange Control Number (ISA13) | `text` |  |  |  |
+| EDI Transaction | EDI Transaction (X12 837/835/277/278/999/TA1) | `ediFunctionalGroupId` | Functional Group Control Number (GS06) | `text` |  |  |  |
+| EDI Transaction | EDI Transaction (X12 837/835/277/278/999/TA1) | `ediTransactionSetId` | Transaction Set Control Number (ST02) | `text` |  |  |  |
+| EDI Transaction | EDI Transaction (X12 837/835/277/278/999/TA1) | `ediPayerId` | Payer ID (EDI trading partner) | `text` |  |  |  |
+| EDI Transaction | EDI Transaction (X12 837/835/277/278/999/TA1) | `ediStatus` | EDI Status (pending/submitted/accepted/rejected/error) | `text` |  |  |  |
+| EDI Transaction | EDI Transaction (X12 837/835/277/278/999/TA1) | `ediErrorCode` | Error Code (999 AAA segment) | `text` |  |  |  |
+| EDI Transaction | EDI Transaction (X12 837/835/277/278/999/TA1) | `ediCreatedAt` | Created At (ISO 8601) | `text` |  |  |  |
+| EDI Transaction | EDI Transaction (X12 837/835/277/278/999/TA1) | `ediRawSegment` | Raw Segment Excerpt (EDI element) | `textarea` |  |  |  |
+
+### EDI Queue — `workflow_edi_queue_cf`
+
+Screen: 2 page(s) · 2 section(s) · 15 field(s) · UI LIVE · DB BUILT · tables `CLAIMS`, `PRACTICES`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| EDI Queue | Filter | `weqPracticeId` | Practice ID (optional, all authorized if blank) | `text` |  |  |  |
+| EDI Claim Detail | Claim / EDI Information | `weqId` | Claim ID | `text` |  |  |  |
+| EDI Claim Detail | Claim / EDI Information | `weqClaimNumber` | Claim Number | `text` |  |  |  |
+| EDI Claim Detail | Claim / EDI Information | `weqPatientId` | Patient ID | `text` |  |  |  |
+| EDI Claim Detail | Claim / EDI Information | `weqPayerId` | Payer ID | `text` |  |  |  |
+| EDI Claim Detail | Claim / EDI Information | `weqTotalCharge` | Total Charge | `text` |  |  |  |
+| EDI Claim Detail | Claim / EDI Information | `weqStatus` | Claim Status | `text` |  |  |  |
+| EDI Claim Detail | Claim / EDI Information | `weqEdiStatus` | EDI Status | `text` |  |  |  |
+| EDI Claim Detail | Claim / EDI Information | `weqEdiBatchId` | EDI Batch ID | `text` |  |  |  |
+| EDI Claim Detail | Claim / EDI Information | `weqEdiControlNumber` | EDI Control Number | `text` |  |  |  |
+| EDI Claim Detail | Claim / EDI Information | `weqSubmittedAt` | Submitted At | `text` |  |  |  |
+| EDI Claim Detail | Claim / EDI Information | `weqSubmittedBy` | Submitted By | `text` |  |  |  |
+| EDI Claim Detail | Claim / EDI Information | `weqSubmissionCount` | Submission Count | `number` |  |  |  |
+| EDI Claim Detail | Claim / EDI Information | `weqAcknowledgedAt` | Acknowledged At | `text` |  |  |  |
+| EDI Claim Detail | Claim / EDI Information | `weqDaysSinceSubmit` | Days Since Submit | `number` |  |  |  |
+
+### Eligibility Queue — `workflow_eligibility_queue_cf`
+
+Screen: 2 page(s) · 2 section(s) · 23 field(s) · UI LIVE · DB BUILT · tables `PRACTICES`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Eligibility Queue | Filter | `welqPracticeId` | Practice ID (optional, all authorized if blank) | `text` |  |  |  |
+| Eligibility Check Detail | Eligibility Check | `welqId` | Check ID | `text` |  |  |  |
+| Eligibility Check Detail | Eligibility Check | `welqPatientName` | Patient | `text` |  |  |  |
+| Eligibility Check Detail | Eligibility Check | `welqPatientId` | Patient ID | `text` |  |  |  |
+| Eligibility Check Detail | Eligibility Check | `welqPatientInsuranceId` | Insurance ID | `text` |  |  |  |
+| Eligibility Check Detail | Eligibility Check | `welqServiceDate` | Service Date | `date` |  |  |  |
+| Eligibility Check Detail | Eligibility Check | `welqServiceType` | Service Type | `text` |  |  |  |
+| Eligibility Check Detail | Eligibility Check | `welqStatus` | Status | `text` |  |  |  |
+| Eligibility Check Detail | Eligibility Check | `welqResponseCode` | Response Code | `text` |  |  |  |
+| Eligibility Check Detail | Eligibility Check | `welqResponseMessage` | Response Message | `textarea` |  |  |  |
+| Eligibility Check Detail | Eligibility Check | `welqCoverageActive` | Coverage Active | `text` |  |  |  |
+| Eligibility Check Detail | Eligibility Check | `welqCopay` | Copay | `text` |  |  |  |
+| Eligibility Check Detail | Eligibility Check | `welqDeductible` | Deductible | `text` |  |  |  |
+| Eligibility Check Detail | Eligibility Check | `welqDeductibleRemaining` | Deductible Remaining | `text` |  |  |  |
+| Eligibility Check Detail | Eligibility Check | `welqCoinsurancePercent` | Coinsurance % | `number` |  |  |  |
+| Eligibility Check Detail | Eligibility Check | `welqCheckedAt` | Checked At | `text` |  |  |  |
+| Eligibility Check Detail | Eligibility Check | `welqCheckedBy` | Checked By | `text` |  |  |  |
+| Eligibility Check Detail | Eligibility Check | `welqClearinghouse` | Clearinghouse | `text` |  |  |  |
+| Eligibility Check Detail | Eligibility Check | `welqDaysSinceCheck` | Days Since Check | `number` |  |  |  |
+| Eligibility Check Detail | Eligibility Check | `welqQueueCategory` | Queue Category | `text` |  |  |  |
+| Eligibility Check Detail | Eligibility Check | `welqRefreshPriority` | Refresh Priority | `text` |  |  |  |
+| Eligibility Check Detail | Eligibility Check | `welqRecommendedAction` | Recommended Action | `text` |  |  |  |
+| Eligibility Check Detail | Eligibility Check | `welqNextRefreshDueAt` | Next Refresh Due | `text` |  |  |  |
+
+### Export — `EXPORT`
+
+Screen: 1 page(s) · 1 section(s) · 2 field(s) · UI LIVE · DB PARTIAL · tables `CLAIMS`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Data Export | Export (REPORTS_EXPORT RBAC; org-scoped CSV download) | `expType` | Export Type (claims/payments/denials) | `text` |  |  |  |
+| Data Export | Export (REPORTS_EXPORT RBAC; org-scoped CSV download) | `expFormat` | Format (csv) | `text` |  |  |  |
+
+### Group NPI Rules — `GROUP_NPI_RULES`
+
+Screen: 1 page(s) · 1 section(s) · 9 field(s) · UI LIVE · DB BUILT · tables `APPOINTMENTS`, `PROVIDERS`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Group NPI Rule | Group NPI Rule (ECW-BI-11; group_npi_rules table; maps group NPI to provider/facility/payer for HCFA box 33 routing; effective date range) | `gnrId` | Rule ID (read-only UUID) | `text` |  |  |  |
+| Group NPI Rule | Group NPI Rule (ECW-BI-11; group_npi_rules table; maps group NPI to provider/facility/payer for HCFA box 33 routing; effective date range) | `gnrGroupNpi` | Group NPI (required; 15 chars max) | `text` | Y |  |  |
+| Group NPI Rule | Group NPI Rule (ECW-BI-11; group_npi_rules table; maps group NPI to provider/facility/payer for HCFA box 33 routing; effective date range) | `gnrProviderId` | Provider ID (optional; scope to specific provider) | `text` |  |  |  |
+| Group NPI Rule | Group NPI Rule (ECW-BI-11; group_npi_rules table; maps group NPI to provider/facility/payer for HCFA box 33 routing; effective date range) | `gnrFacilityId` | Facility ID (optional; scope to specific facility) | `text` |  |  |  |
+| Group NPI Rule | Group NPI Rule (ECW-BI-11; group_npi_rules table; maps group NPI to provider/facility/payer for HCFA box 33 routing; effective date range) | `gnrPayerId` | Payer ID (optional; scope to specific payer) | `text` |  |  |  |
+| Group NPI Rule | Group NPI Rule (ECW-BI-11; group_npi_rules table; maps group NPI to provider/facility/payer for HCFA box 33 routing; effective date range) | `gnrEffectiveDateFrom` | Effective From (YYYY-MM-DD; optional) | `text` |  |  |  |
+| Group NPI Rule | Group NPI Rule (ECW-BI-11; group_npi_rules table; maps group NPI to provider/facility/payer for HCFA box 33 routing; effective date range) | `gnrEffectiveDateTo` | Effective To (YYYY-MM-DD; optional) | `text` |  |  |  |
+| Group NPI Rule | Group NPI Rule (ECW-BI-11; group_npi_rules table; maps group NPI to provider/facility/payer for HCFA box 33 routing; effective date range) | `gnrDescription` | Description (optional; max 200 chars) | `text` |  |  |  |
+| Group NPI Rule | Group NPI Rule (ECW-BI-11; group_npi_rules table; maps group NPI to provider/facility/payer for HCFA box 33 routing; effective date range) | `gnrActive` | Active (true/false; default true) | `checkbox` |  |  |  |
+
+### ICD-CPT Rules — `icd_cpt_rules`
+
+Screen: 2 page(s) · 2 section(s) · 12 field(s) · UI LIVE · DB BUILT
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| ICD to CPT Rules | icrListSection | `icrId` | ID | `text` |  |  |  |
+| ICD to CPT Rules | icrListSection | `icrIcd10Code` | ICD-10 Code | `text` |  |  |  |
+| ICD to CPT Rules | icrListSection | `icrCptCode` | CPT Code | `text` |  |  |  |
+| ICD to CPT Rules | icrListSection | `icrModifier` | Modifier | `text` |  |  |  |
+| ICD to CPT Rules | icrListSection | `icrAutoSuggest` | Auto-Suggest | `text` |  |  |  |
+| ICD to CPT Rules | icrListSection | `icrActive` | Active | `text` |  |  |  |
+| ICD to CPT Rules | icrListSection | `icrCreatedAt` | Created At | `text` |  |  |  |
+| ICD-CPT Rule Details | icrEditSection | `icrEditPracticeId` | Practice ID (optional) | `text` |  |  |  |
+| ICD-CPT Rule Details | icrEditSection | `icrEditIcd10Code` | ICD-10 Code | `text` | Y |  |  |
+| ICD-CPT Rule Details | icrEditSection | `icrEditCptCode` | CPT Code | `text` | Y |  |  |
+| ICD-CPT Rule Details | icrEditSection | `icrEditModifier` | Modifier | `text` |  |  |  |
+| ICD-CPT Rule Details | icrEditSection | `icrEditAutoSuggest` | Auto-Suggest | `select` |  |  |  |
+
+### Payments — `payments_cf`
+
+Screen: 1 page(s) · 3 section(s) · 27 field(s) · UI LIVE · DB BUILT · tables `PAYMENTS`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Payment Detail | Payment | `id` | Payment ID | `text` |  |  |  |
+| Payment Detail | Payment | `paymentNumber` | Payment Number | `text` |  |  |  |
+| Payment Detail | Payment | `payerClaimNumber` | Payer Claim Number | `text` |  |  |  |
+| Payment Detail | Payment | `paymentDate` | Payment Date | `text` |  |  |  |
+| Payment Detail | Payment | `postedDate` | Posted Date | `text` |  |  |  |
+| Payment Detail | Payment | `paymentType` | Payment Type | `text` |  |  |  |
+| Payment Detail | Payment | `status` | Status | `text` |  |  |  |
+| Payment Detail | Payment | `isManual` | Manual Payment | `checkbox` |  |  |  |
+| Payment Detail | Payment | `manualReason` | Manual Reason | `text` |  |  |  |
+| Payment Detail | Amounts | `totalCharge` | Total Charge | `number` |  |  |  |
+| Payment Detail | Amounts | `allowedAmount` | Allowed Amount | `number` |  |  |  |
+| Payment Detail | Amounts | `paidAmount` | Paid Amount | `number` |  |  |  |
+| Payment Detail | Amounts | `adjustedAmount` | Adjusted Amount | `number` |  |  |  |
+| Payment Detail | Amounts | `patientResponsibility` | Patient Responsibility | `number` |  |  |  |
+| Payment Detail | References | `claimId` | Claim ID | `text` |  |  |  |
+| Payment Detail | References | `claimNumber` | Claim Number | `text` |  |  |  |
+| Payment Detail | References | `remittanceBatchId` | Remittance Batch ID | `text` |  |  |  |
+| Payment Detail | References | `batchNumber` | Batch Number | `text` |  |  |  |
+| Payment Detail | References | `eftTraceNumber` | EFT Trace Number | `text` |  |  |  |
+| Payment Detail | References | `checkNumber` | Check Number | `text` |  |  |  |
+| Payment Detail | References | `patientName` | Patient Name | `text` |  |  |  |
+| Payment Detail | References | `payerName` | Payer Name | `text` |  |  |  |
+| Payment Detail | References | `serviceDate` | Service Date | `text` |  |  |  |
+| Payment Detail | References | `createdAt` | Created At | `text` |  |  |  |
+| Payment Detail | References | `practiceId` | Practice ID | `text` |  |  |  |
+| Payment Detail | References | `isRecoupment` | Recoupment | `checkbox` |  |  |  |
+| Payment Detail | References | `recoupmentReason` | Recoupment Reason | `text` |  |  |  |
+
+### Payments — `PAYMENTS`
+
+Screen: 1 page(s) · 1 section(s) · 10 field(s) · UI LIVE · DB BUILT · tables `PAYMENTS`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Payment | Payment (ERA 835 / manual posting) | `pymId` | Payment ID (read-only) | `text` |  |  |  |
+| Payment | Payment (ERA 835 / manual posting) | `pymClaimId` | Claim ID | `text` |  |  |  |
+| Payment | Payment (ERA 835 / manual posting) | `pymPaymentNumber` | Payment / Check Number | `text` |  |  |  |
+| Payment | Payment (ERA 835 / manual posting) | `pymPayerClaimNumber` | Payer Claim Control Number | `text` |  |  |  |
+| Payment | Payment (ERA 835 / manual posting) | `pymPaymentDate` | Payment Date (YYYY-MM-DD) | `text` |  |  |  |
+| Payment | Payment (ERA 835 / manual posting) | `pymPaidAmount` | Paid Amount ($) | `text` |  |  |  |
+| Payment | Payment (ERA 835 / manual posting) | `pymPaymentType` | Payment Type (check/eft/credit_card/patient) | `text` |  |  |  |
+| Payment | Payment (ERA 835 / manual posting) | `pymAdjustmentAmount` | Adjustment Amount ($) | `text` |  |  |  |
+| Payment | Payment (ERA 835 / manual posting) | `pymAdjustmentReason` | Adjustment Reason Code (CO/PR/OA/PI) | `text` |  |  |  |
+| Payment | Payment (ERA 835 / manual posting) | `pymStatus` | Status (posted/pending/reversed) | `text` |  |  |  |
+
+### Prior Auth Request — `prior_authorization_request_cf`
+
+Screen: 1 page(s) · 3 section(s) · 14 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Prior Authorization Request | Request Details | `auth_type` | Authorization Type | `select` |  |  |  |
+| Prior Authorization Request | Request Details | `urgency` | Urgency | `select` |  |  |  |
+| Prior Authorization Request | Request Details | `item_requested` | Medication / Procedure / Service Requested | `text` |  |  |  |
+| Prior Authorization Request | Request Details | `icd10_code` | ICD-10 Diagnosis Code(s) | `text` |  |  |  |
+| Prior Authorization Request | Request Details | `cpt_hcpcs_code` | CPT / HCPCS Code(s) | `text` |  |  |  |
+| Prior Authorization Request | Request Details | `quantity_requested` | Quantity / Duration Requested | `text` |  |  |  |
+| Prior Authorization Request | Clinical Justification | `clinical_indication` | Clinical Indication | `textarea` |  |  |  |
+| Prior Authorization Request | Clinical Justification | `step_therapy_failed` | Step Therapy / First-Line Alternatives Tried and Failed | `textarea` |  |  |  |
+| Prior Authorization Request | Clinical Justification | `supporting_evidence` | Supporting Clinical Evidence / Guidelines | `textarea` |  |  |  |
+| Prior Authorization Request | Status Tracking | `submission_date` | Submission Date | `date` |  |  |  |
+| Prior Authorization Request | Status Tracking | `status` | Authorization Status | `select` |  |  |  |
+| Prior Authorization Request | Status Tracking | `auth_number` | Authorization Number (if approved) | `text` |  |  |  |
+| Prior Authorization Request | Status Tracking | `valid_from` | Valid From | `date` |  |  |  |
+| Prior Authorization Request | Status Tracking | `valid_through` | Valid Through | `date` |  |  |  |
+
+### Prior Authorizations — `AUTHORIZATIONS`
+
+Screen: 1 page(s) · 1 section(s) · 14 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `AUTHORIZATIONS`, `AUTH_REQUIRED_RULES`, `PRACTICES`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Prior Authorization | Authorization (ECW-BI-18) | `azId` | Auth ID (read-only) | `text` |  |  |  |
+| Prior Authorization | Authorization (ECW-BI-18) | `azPracticeId` | Practice ID (required) | `text` | Y |  |  |
+| Prior Authorization | Authorization (ECW-BI-18) | `azPatientId` | Patient ID (required) | `text` | Y |  |  |
+| Prior Authorization | Authorization (ECW-BI-18) | `azPayerId` | Payer ID (required) | `text` | Y |  |  |
+| Prior Authorization | Authorization (ECW-BI-18) | `azProviderId` | Provider ID (optional) | `text` |  |  |  |
+| Prior Authorization | Authorization (ECW-BI-18) | `azCptCode` | CPT Code (procedure requiring auth) | `text` |  |  |  |
+| Prior Authorization | Authorization (ECW-BI-18) | `azIcd10Code` | ICD-10 Diagnosis Code | `text` |  |  |  |
+| Prior Authorization | Authorization (ECW-BI-18) | `azAuthNumber` | Authorization Number (from payer) | `text` |  |  |  |
+| Prior Authorization | Authorization (ECW-BI-18) | `azStatus` | Status (pending/approved/denied/expired/cancelled) | `text` |  |  |  |
+| Prior Authorization | Authorization (ECW-BI-18) | `azEffectiveDate` | Effective Date (YYYY-MM-DD) | `text` |  |  |  |
+| Prior Authorization | Authorization (ECW-BI-18) | `azExpirationDate` | Expiration Date (YYYY-MM-DD) | `text` |  |  |  |
+| Prior Authorization | Authorization (ECW-BI-18) | `azUnitsApproved` | Units Approved (integer) | `text` |  |  |  |
+| Prior Authorization | Authorization (ECW-BI-18) | `azUnitsUsed` | Units Used (integer) | `text` |  |  |  |
+| Prior Authorization | Authorization (ECW-BI-18) | `azNotes` | Notes | `textarea` |  |  |  |
+
+### Quality Measures — `QUALITY_MEASURES`
+
+Screen: 1 page(s) · 1 section(s) · 7 field(s) · UI LIVE · DB BUILT
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Quality Measure | Quality Measure (ECW-BI-30; QualityMeasuresRoutes; PQRS/MIPS HEDIS measures; seeded standard CMS measures (CMS110/128/130/147/165/182/226/236/317/349/50/69/68/2 + DSRIP-LSM01); custom measures addable via POST; GET /suggest for per-visit applicable measures; attestations tracked separately via quality_measures_attestations) | `qmId` | Measure ID (read-only UUID) | `text` |  |  |  |
+| Quality Measure | Quality Measure (ECW-BI-30; QualityMeasuresRoutes; PQRS/MIPS HEDIS measures; seeded standard CMS measures (CMS110/128/130/147/165/182/226/236/317/349/50/69/68/2 + DSRIP-LSM01); custom measures addable via POST; GET /suggest for per-visit applicable measures; attestations tracked separately via quality_measures_attestations) | `qmMeasureNumber` | Measure Number (required; e.g. CMS110/CMS128; max 40) | `text` | Y |  |  |
+| Quality Measure | Quality Measure (ECW-BI-30; QualityMeasuresRoutes; PQRS/MIPS HEDIS measures; seeded standard CMS measures (CMS110/128/130/147/165/182/226/236/317/349/50/69/68/2 + DSRIP-LSM01); custom measures addable via POST; GET /suggest for per-visit applicable measures; attestations tracked separately via quality_measures_attestations) | `qmName` | Measure Name (required; max 200 chars) | `text` | Y |  |  |
+| Quality Measure | Quality Measure (ECW-BI-30; QualityMeasuresRoutes; PQRS/MIPS HEDIS measures; seeded standard CMS measures (CMS110/128/130/147/165/182/226/236/317/349/50/69/68/2 + DSRIP-LSM01); custom measures addable via POST; GET /suggest for per-visit applicable measures; attestations tracked separately via quality_measures_attestations) | `qmDescription` | Description (required; full measure text) | `textarea` | Y |  |  |
+| Quality Measure | Quality Measure (ECW-BI-30; QualityMeasuresRoutes; PQRS/MIPS HEDIS measures; seeded standard CMS measures (CMS110/128/130/147/165/182/226/236/317/349/50/69/68/2 + DSRIP-LSM01); custom measures addable via POST; GET /suggest for per-visit applicable measures; attestations tracked separately via quality_measures_attestations) | `qmCptTriggers` | CPT Triggers (optional; comma-separated CPT codes that trigger this measure) | `text` |  |  |  |
+| Quality Measure | Quality Measure (ECW-BI-30; QualityMeasuresRoutes; PQRS/MIPS HEDIS measures; seeded standard CMS measures (CMS110/128/130/147/165/182/226/236/317/349/50/69/68/2 + DSRIP-LSM01); custom measures addable via POST; GET /suggest for per-visit applicable measures; attestations tracked separately via quality_measures_attestations) | `qmIcdTriggers` | ICD-10 Triggers (optional; comma-separated ICD codes) | `text` |  |  |  |
+| Quality Measure | Quality Measure (ECW-BI-30; QualityMeasuresRoutes; PQRS/MIPS HEDIS measures; seeded standard CMS measures (CMS110/128/130/147/165/182/226/236/317/349/50/69/68/2 + DSRIP-LSM01); custom measures addable via POST; GET /suggest for per-visit applicable measures; attestations tracked separately via quality_measures_attestations) | `qmActive` | Active (true/false; default true) | `checkbox` |  |  |  |
+
+### Reconciliation — `RECONCILIATION`
+
+Screen: 1 page(s) · 1 section(s) · 10 field(s) · UI LIVE · DB BUILT · tables `CLAIMS`, `PATIENTS`, `PAYMENTS`, `PRACTICES`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Reconciliation | Payment-to-Claim Reconciliation (read-only) | `recId` | Payment ID | `text` |  |  |  |
+| Reconciliation | Payment-to-Claim Reconciliation (read-only) | `recPaymentNumber` | Payment Number | `text` |  |  |  |
+| Reconciliation | Payment-to-Claim Reconciliation (read-only) | `recPayerClaimNumber` | Payer Claim Number | `text` |  |  |  |
+| Reconciliation | Payment-to-Claim Reconciliation (read-only) | `recPaymentDate` | Payment Date | `text` |  |  |  |
+| Reconciliation | Payment-to-Claim Reconciliation (read-only) | `recPaidAmount` | Paid Amount ($) | `text` |  |  |  |
+| Reconciliation | Payment-to-Claim Reconciliation (read-only) | `recPaymentType` | Payment Type (check/eft/credit_card/patient) | `text` |  |  |  |
+| Reconciliation | Payment-to-Claim Reconciliation (read-only) | `recStatus` | Status (matched/unmatched/partial) | `text` |  |  |  |
+| Reconciliation | Payment-to-Claim Reconciliation (read-only) | `recClaimId` | Matched Claim ID | `text` |  |  |  |
+| Reconciliation | Payment-to-Claim Reconciliation (read-only) | `recClaimNumber` | Matched Claim Number | `text` |  |  |  |
+| Reconciliation | Payment-to-Claim Reconciliation (read-only) | `recPatientName` | Patient Name | `text` |  |  |  |
+
+### Reconciliation — `reconciliation_cf`
+
+Screen: 2 page(s) · 2 section(s) · 21 field(s) · UI LIVE · DB BUILT · tables `CLAIMS`, `PATIENTS`, `PAYMENTS`, `PRACTICES`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Reconciliation Summary | Payment Statistics | `recTotalPayments` | Total Payments | `number` |  |  |  |
+| Reconciliation Summary | Payment Statistics | `recMatchedPayments` | Matched Payments | `number` |  |  |  |
+| Reconciliation Summary | Payment Statistics | `recUnmatchedPayments` | Unmatched Payments | `number` |  |  |  |
+| Reconciliation Summary | Payment Statistics | `recTotalPaid` | Total Paid | `text` |  |  |  |
+| Reconciliation Summary | Payment Statistics | `recMatchedAmount` | Matched Amount | `text` |  |  |  |
+| Reconciliation Summary | Payment Statistics | `recUnmatchedAmount` | Unmatched Amount | `text` |  |  |  |
+| Reconciliation Summary | Payment Statistics | `recReconciliationRate` | Reconciliation Rate (%) | `text` |  |  |  |
+| Reconciliation Summary | Payment Statistics | `recReconciliationStatus` | Reconciliation Status | `select` |  |  |  |
+| Reconciliation Summary | Payment Statistics | `recRecommendedAction` | Recommended Action | `text` |  |  |  |
+| Unmatched Payments | Payment Detail | `recUnmId` | Payment ID | `text` |  |  |  |
+| Unmatched Payments | Payment Detail | `recUnmPaymentNumber` | Payment Number | `text` |  |  |  |
+| Unmatched Payments | Payment Detail | `recUnmPayerClaimNumber` | Payer Claim Number | `text` |  |  |  |
+| Unmatched Payments | Payment Detail | `recUnmPaymentDate` | Payment Date | `date` |  |  |  |
+| Unmatched Payments | Payment Detail | `recUnmPaidAmount` | Paid Amount | `text` |  |  |  |
+| Unmatched Payments | Payment Detail | `recUnmPaymentType` | Payment Type | `text` |  |  |  |
+| Unmatched Payments | Payment Detail | `recUnmStatus` | Status | `text` |  |  |  |
+| Unmatched Payments | Payment Detail | `recUnmClaimId` | Claim ID | `text` |  |  |  |
+| Unmatched Payments | Payment Detail | `recUnmClaimNumber` | Claim Number | `text` |  |  |  |
+| Unmatched Payments | Payment Detail | `recUnmPatientName` | Patient | `text` |  |  |  |
+| Unmatched Payments | Payment Detail | `recUnmMatchStatus` | Match Status | `text` |  |  |  |
+| Unmatched Payments | Payment Detail | `recUnmRecommendedAction` | Recommended Action | `text` |  |  |  |
+
+### Remittance (ERA) — `REMITTANCE`
+
+Screen: 1 page(s) · 1 section(s) · 14 field(s) · UI LIVE · DB BUILT · tables `PRACTICES`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Remittance Batch | Remittance Batch (ERA 835) | `remId` | Batch ID (read-only) | `text` |  |  |  |
+| Remittance Batch | Remittance Batch (ERA 835) | `remPracticeId` | Practice ID (required) | `text` | Y |  |  |
+| Remittance Batch | Remittance Batch (ERA 835) | `remPayerId` | Payer ID | `text` |  |  |  |
+| Remittance Batch | Remittance Batch (ERA 835) | `remBatchNumber` | Batch Number | `text` |  |  |  |
+| Remittance Batch | Remittance Batch (ERA 835) | `remCheckNumber` | Check / EFT Check Number | `text` |  |  |  |
+| Remittance Batch | Remittance Batch (ERA 835) | `remEftTraceNumber` | EFT Trace Number | `text` |  |  |  |
+| Remittance Batch | Remittance Batch (ERA 835) | `remBatchDate` | Batch Date (YYYY-MM-DD) | `text` |  |  |  |
+| Remittance Batch | Remittance Batch (ERA 835) | `remPaymentMethod` | Payment Method (check/eft/virtual_card) | `text` |  |  |  |
+| Remittance Batch | Remittance Batch (ERA 835) | `remTotalAmount` | Total Amount ($) | `text` |  |  |  |
+| Remittance Batch | Remittance Batch (ERA 835) | `remAppliedAmount` | Applied Amount ($) | `text` |  |  |  |
+| Remittance Batch | Remittance Batch (ERA 835) | `remUnappliedAmount` | Unapplied Amount ($) | `text` |  |  |  |
+| Remittance Batch | Remittance Batch (ERA 835) | `remTotalClaims` | Total Claims in Batch | `text` |  |  |  |
+| Remittance Batch | Remittance Batch (ERA 835) | `remStatus` | Status (pending/posted/partial/error) | `text` |  |  |  |
+| Remittance Batch | Remittance Batch (ERA 835) | `remEdiFileName` | EDI 835 File Name | `text` |  |  |  |
+
+### Reports — `REPORTS`
+
+Screen: 1 page(s) · 1 section(s) · 6 field(s) · UI LIVE · DB MISSING · tables `APPOINTMENTS`, `AUTHORIZATIONS`, `CLAIMS`, `DENIALS`, `ELIGIBILITY_CHECKS`, `ENCOUNTERS`, `PAYERS_MASTER`, `PAYMENTS`, `PROVIDERS`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Report | Analytics Report (REPORTS_VIEW RBAC; ECW-BI-* report family) | `rptType` | Report Type | `text` |  |  |  |
+| Report | Analytics Report (REPORTS_VIEW RBAC; ECW-BI-* report family) | `rptPracticeId` | Practice ID | `text` |  |  |  |
+| Report | Analytics Report (REPORTS_VIEW RBAC; ECW-BI-* report family) | `rptDateFrom` | Date From | `text` |  |  |  |
+| Report | Analytics Report (REPORTS_VIEW RBAC; ECW-BI-* report family) | `rptDateTo` | Date To | `text` |  |  |  |
+| Report | Analytics Report (REPORTS_VIEW RBAC; ECW-BI-* report family) | `rptGeneratedAt` | Generated At | `text` |  |  |  |
+| Report | Analytics Report (REPORTS_VIEW RBAC; ECW-BI-* report family) | `rptSummary` | Summary Data (JSON / table rows) | `textarea` |  |  |  |
+
+### Reports — `reports`
+
+Screen: 1 page(s) · 1 section(s) · 3 field(s) · UI LIVE · DB MISSING · tables `APPOINTMENTS`, `AUTHORIZATIONS`, `CLAIMS`, `DENIALS`, `ELIGIBILITY_CHECKS`, `ENCOUNTERS`, `PAYERS_MASTER`, `PAYMENTS`, `PROVIDERS`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Report | Report Parameters | `practiceId` | Practice | `text` |  |  |  |
+| Report | Report Parameters | `fromDate` | From Date | `text` |  |  |  |
+| Report | Report Parameters | `toDate` | To Date | `text` |  |  |  |
+
+### Result Charge Rules — `result_charge_rules`
+
+Screen: 2 page(s) · 2 section(s) · 15 field(s) · UI LIVE · DB BUILT
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Result-Based Charge Rules | rcrListSection | `rcrId` | ID | `text` |  |  |  |
+| Result-Based Charge Rules | rcrListSection | `rcrResultType` | Result Type | `text` |  |  |  |
+| Result-Based Charge Rules | rcrListSection | `rcrTriggerCode` | Trigger Code | `text` |  |  |  |
+| Result-Based Charge Rules | rcrListSection | `rcrCptCode` | CPT Code | `text` |  |  |  |
+| Result-Based Charge Rules | rcrListSection | `rcrIcd10Default` | ICD-10 Default | `text` |  |  |  |
+| Result-Based Charge Rules | rcrListSection | `rcrDescription` | Description | `text` |  |  |  |
+| Result-Based Charge Rules | rcrListSection | `rcrUnits` | Units | `text` |  |  |  |
+| Result-Based Charge Rules | rcrListSection | `rcrActive` | Active | `text` |  |  |  |
+| Add Charge Rule | rcrCreateSection | `rcrCreatePracticeId` | Practice ID (optional) | `text` |  |  |  |
+| Add Charge Rule | rcrCreateSection | `rcrCreateResultType` | Result Type | `select` |  |  |  |
+| Add Charge Rule | rcrCreateSection | `rcrCreateTriggerCode` | Trigger Code (LOINC/CPT) | `text` |  |  |  |
+| Add Charge Rule | rcrCreateSection | `rcrCreateCptCode` | CPT Code to Charge | `text` | Y |  |  |
+| Add Charge Rule | rcrCreateSection | `rcrCreateIcd10Default` | ICD-10 Default | `text` |  |  |  |
+| Add Charge Rule | rcrCreateSection | `rcrCreateDescription` | Description | `textarea` |  |  |  |
+| Add Charge Rule | rcrCreateSection | `rcrCreateUnits` | Default Units | `text` |  |  |  |
+
+### Rule Grammar — `RULE_GRAMMAR`
+
+Screen: 1 page(s) · 1 section(s) · 6 field(s) · UI LIVE · DB BUILT
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Rule Grammar Schema (read-only) | Rule Grammar (fields, operators, limits for RuleGrammarValidator) | `rgGrammarVersion` | Grammar Version (read-only) | `text` |  |  |  |
+| Rule Grammar Schema (read-only) | Rule Grammar (fields, operators, limits for RuleGrammarValidator) | `rgFields` | Available Fields (JSON array; read-only) | `textarea` |  |  |  |
+| Rule Grammar Schema (read-only) | Rule Grammar (fields, operators, limits for RuleGrammarValidator) | `rgOps` | Available Operators (JSON array; read-only) | `textarea` |  |  |  |
+| Rule Grammar Schema (read-only) | Rule Grammar (fields, operators, limits for RuleGrammarValidator) | `rgMaxDepth` | Max Nesting Depth (read-only) | `text` |  |  |  |
+| Rule Grammar Schema (read-only) | Rule Grammar (fields, operators, limits for RuleGrammarValidator) | `rgMaxInValues` | Max IN() Array Values (read-only) | `text` |  |  |  |
+| Rule Grammar Schema (read-only) | Rule Grammar (fields, operators, limits for RuleGrammarValidator) | `rgSchemaUrl` | JSON Schema URL (read-only) | `text` |  |  |  |
 
 ### Rules Catalog — `RULES`
 
@@ -476,15 +867,6 @@ Screen: 1 page(s) · 3 section(s) · 11 field(s) · UI LIVE · DB UNBOUND
 | BPH / LUTS Evaluation | Treatment Plan | `treatment` | Treatment Selection | `select` |  |  |  |
 | BPH / LUTS Evaluation | Treatment Plan | `notes` | Assessment and Plan | `textarea` |  |  |  |
 
-### BPH / LUTS — `urology_bph_luts_cf`
-
-Screen: 1 page(s) · 1 section(s) · 2 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| BPH and LUTS — Assessment and Management | Diagnosis, Symptom Assessment, and Treatment | `bph_f1` | BPH LUTS Evaluation: EPIDEMIOLOGY (50 pct MEN Over 50Y Histologic BPH; 80 pct Over 80Y; LOWER URINARY TRACT SYMPTOMS LUTS = Storage Voiding Post-Micturition; STORAGE LUTS: Urgency Frequency Nocturia Urgency Incontinence; VOIDING LUTS: Weak Stream Intermittency Hesitancy Straining Incomplete Emptying; POST-MICTURITION Dribbling Incomplete; PATHOPHYSIOLOGY STATIC COMPONENT: Prostate Enlargement Mechanical Obstruction; DYNAMIC COMPONENT: Smooth Muscle Alpha-1 Adrenergic Tone Bladder Neck Internal Sphincter; OVERACTIVE BLADDER OAB Detrusor Overactivity Storage; BLADDER OUTFLOW OBSTRUCTION BOO Detrusor Hypocontractility Or Obstruction Voiding; DIFFERENTIAL DIAGNOSIS (URINARY TRACT INFECTION UTI Urinalysis Culture; PROSTATE CANCER PSA; BLADDER CANCER Hematuria Cystoscopy; URETHRAL STRICTURE Young Men; NEUROGENIC BLADDER DM Parkinson Spinal Cord; MEDICATIONS Diuretics Anticholinergics; INITIAL WORKUP: DIGITAL RECTAL EXAM DRE Prostate Size Consistency; URINALYSIS Infection Hematuria Glucose; SERUM PSA If Concern Cancer; POST-VOID RESIDUAL PVR By Bladder Scan Or Catheterization Under 150 mL Normal; AUA IPSS INTERNATIONAL PROSTATE SYMPTOM SCORE 0-35 Questions (7 Symptom Items Incomplete Emptying Frequency Intermittency Urgency Stream Straining Nocturia; 0-7 Mild 8-19 Moderate 20-35 Severe; QOL Quality Of Life Single Question 0-6); UROFLOWMETRY Qmax Under 10 mL/s Obstruction Likely; 10-15 Equivocal; Pressure-Flow Studies Urodynamics Gold Standard Invasive; RENAL FUNCTION BMP If Obstructive Uropathy Suspected; ULTRASOUND Renal Bilateral Hydronephrosis) | `text` |  |  |  |
-| BPH and LUTS — Assessment and Management | Diagnosis, Symptom Assessment, and Treatment | `bph_f2` | Medical and Surgical Treatment for BPH | `select` |  |  |  |
-
 ### BPH / LUTS — `urology_bph_cf`
 
 Screen: 1 page(s) · 3 section(s) · 5 field(s) · UI LIVE · DB UNBOUND
@@ -496,6 +878,15 @@ Screen: 1 page(s) · 3 section(s) · 5 field(s) · UI LIVE · DB UNBOUND
 | Benign Prostatic Hyperplasia: IPSS Assessment, Medical Therapy, and Procedural Options | BPH Medical and Procedural Treatment: Alpha Blockers, 5-ARIs, and Minimally Invasive | `bph_treatment` | BPH Medical Treatment: Alpha-1 Blockers Monotherapy First-Line: Tamsulosin 0.4mg QD After Meal Most Prescribed; Silodosin 8mg QD Uroselective Alpha1A Most Selective; Alfuzosin 10mg QR; Doxazosin Terazosin Titrate BP Effect; 5-Alpha Reductase Inhibitors 5-ARI Prostate Volume Above 30g: Finasteride Proscar 5mg QD Type 2 Only; Dutasteride Avodart 0.5mg QD Type 1+2 Superior Finasteride; 12 Month Onset Symptom Reduction 25% PSA Reduction; Combination Alpha+5ARI Superior Mono: CombAT Dutasteride+Tamsulosin; Medical Therapy of Prostatic Symptoms MTOPS Finasteride+Doxazosin; PDE5 Inhibitor Tadalafil 5mg QD FDA Approved BPH Erectile Dysfunction; Anticholinergic Antimuscarinic OAB Overlap Caution PVR; Beta-3 Mirabegron Vibegron OAB Storage Symptoms; Minimally Invasive: UroLift Prostatic Urethral Lift; Rezum Water Vapor Thermal Therapy; Aquablation Aquabeam Robotic; TUMT; TUNA; Surgical: TURP Gold Standard Monopolar Bipolar; HoLEP Holmium Laser Large Prostate Above 100g; TURP Band Retrograde Ejaculation 65-90%; Open Simple Prostatectomy Very Large Above 100g | `select` |  |  |  |
 | Benign Prostatic Hyperplasia: IPSS Assessment, Medical Therapy, and Procedural Options | BPH Medical and Procedural Treatment: Alpha Blockers, 5-ARIs, and Minimally Invasive | `bph_notes_detail` | BPH Management Plan and Notes: IPSS Score Total and QOL, Prostate Volume Estimate, PSA Level and Density, Post-Void Residual, Qmax Uroflowmetry, Current Medical Therapy and Duration, Sexual Function Impact, Prior Procedures, AUR History, Surgical Candidacy, Ophthalmology IFIS Alert if Tamsulosin, Referral Decision, Next Assessment Date, Coordination Notes | `textarea` |  |  |  |
 | Benign Prostatic Hyperplasia: IPSS Assessment, Medical Therapy, and Procedural Options | BPH Management Notes | `bph_mgmt_notes` | BPH Management Notes and Urology Specialty/Primary Care LUTS Management/Pharmacy Tamsulosin Dutasteride/Radiology TRUS/Pathology PSA Interpretation/Anesthesia Surgical Risk/Ophthalmology IFIS Alert/PT Pelvic Floor/Nursing Catheter Care/Social Work/Coordination Notes | `textarea` |  |  |  |
+
+### BPH / LUTS — `urology_bph_luts_cf`
+
+Screen: 1 page(s) · 1 section(s) · 2 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| BPH and LUTS — Assessment and Management | Diagnosis, Symptom Assessment, and Treatment | `bph_f1` | BPH LUTS Evaluation: EPIDEMIOLOGY (50 pct MEN Over 50Y Histologic BPH; 80 pct Over 80Y; LOWER URINARY TRACT SYMPTOMS LUTS = Storage Voiding Post-Micturition; STORAGE LUTS: Urgency Frequency Nocturia Urgency Incontinence; VOIDING LUTS: Weak Stream Intermittency Hesitancy Straining Incomplete Emptying; POST-MICTURITION Dribbling Incomplete; PATHOPHYSIOLOGY STATIC COMPONENT: Prostate Enlargement Mechanical Obstruction; DYNAMIC COMPONENT: Smooth Muscle Alpha-1 Adrenergic Tone Bladder Neck Internal Sphincter; OVERACTIVE BLADDER OAB Detrusor Overactivity Storage; BLADDER OUTFLOW OBSTRUCTION BOO Detrusor Hypocontractility Or Obstruction Voiding; DIFFERENTIAL DIAGNOSIS (URINARY TRACT INFECTION UTI Urinalysis Culture; PROSTATE CANCER PSA; BLADDER CANCER Hematuria Cystoscopy; URETHRAL STRICTURE Young Men; NEUROGENIC BLADDER DM Parkinson Spinal Cord; MEDICATIONS Diuretics Anticholinergics; INITIAL WORKUP: DIGITAL RECTAL EXAM DRE Prostate Size Consistency; URINALYSIS Infection Hematuria Glucose; SERUM PSA If Concern Cancer; POST-VOID RESIDUAL PVR By Bladder Scan Or Catheterization Under 150 mL Normal; AUA IPSS INTERNATIONAL PROSTATE SYMPTOM SCORE 0-35 Questions (7 Symptom Items Incomplete Emptying Frequency Intermittency Urgency Stream Straining Nocturia; 0-7 Mild 8-19 Moderate 20-35 Severe; QOL Quality Of Life Single Question 0-6); UROFLOWMETRY Qmax Under 10 mL/s Obstruction Likely; 10-15 Equivocal; Pressure-Flow Studies Urodynamics Gold Standard Invasive; RENAL FUNCTION BMP If Obstructive Uropathy Suspected; ULTRASOUND Renal Bilateral Hydronephrosis) | `text` |  |  |  |
+| BPH and LUTS — Assessment and Management | Diagnosis, Symptom Assessment, and Treatment | `bph_f2` | Medical and Surgical Treatment for BPH | `select` |  |  |  |
 
 ### BPH Comprehensive — `urology_benign_prostatic_hyperplasia_depth_cf`
 
@@ -623,411 +1014,3 @@ Screen: 1 page(s) · 1 section(s) · 2 field(s) · UI LIVE · DB UNBOUND
 |---|---|---|---|---|---|---|---|
 | Nephrolithiasis — Evaluation and Management | Diagnosis and Stone Type | `stone_f1` | Kidney Stone Evaluation: PRESENTATION: Acute Unilateral Flank Pain Colicky Radiating Groin Labia or Testicle; Hematuria 90 pct (Can Be Absent); Nausea Vomiting; URGENCY: Obstructing Stone + Fever = EMERGENCY (Sepsis Source; Drain Immediately); AKI Solitary Kidney; Intractable Pain or Vomiting; IMAGING: CT KUB Non-Contrast GOLD STANDARD (99 pct Sensitivity; Identify Size Location Density HU); US (Preferred Pregnancy Children; Lower Sensitivity; Detect Hydronephrosis); KUB Plain Film (Miss Radiolucent Uric Acid Stones); STONE TYPES: CALCIUM OXALATE 75-80 pct (Radiopaque; Oxalate Food: Spinach Nuts Chocolate; Low Urinary Citrate; Low Fluid; Hypercalciuria); CALCIUM PHOSPHATE (RTA; Hyperparathyroid; High Urine pH); URIC ACID 10 pct (Radiolucent CT; Low Urine pH; Gout; DM; Metabolic Sy; Alkalinize Urine); STRUVITE STAGHORN (Urease Bacteria Proteus Klebsiella; Infected; Large Branching; Women UTI); CYSTINE (Rare; Genetic; Low Urine pH; Hexagonal Crystals; Alkalinize; D-Pen); 24H URINE METABOLIC WORKUP: Indicated Recurrent or High-Risk (Volume; Calcium; Oxalate; Citrate; Uric Acid; pH; Sodium; Creatinine) | `text` |  |  |  |
 | Nephrolithiasis — Evaluation and Management | Diagnosis and Stone Type | `stone_f2` | Acute Management and Surgical Intervention | `select` |  |  |  |
-
-### Kidney Stones — `urology_nephrolithiasis_cf`
-
-Screen: 1 page(s) · 4 section(s) · 31 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Nephrolithiasis Management | Presentation and Imaging | `stone_symptom_onset` | Symptom Onset Date | `date` |  |  |  |
-| Nephrolithiasis Management | Presentation and Imaging | `stone_pain_location` | Pain Location | `select` |  |  |  |
-| Nephrolithiasis Management | Presentation and Imaging | `stone_hematuria` | Hematuria | `select` |  |  |  |
-| Nephrolithiasis Management | Presentation and Imaging | `stone_imaging_type` | Imaging Obtained | `select` |  |  |  |
-| Nephrolithiasis Management | Presentation and Imaging | `stone_size_mm` | Stone Size (mm) | `number` |  |  |  |
-| Nephrolithiasis Management | Presentation and Imaging | `stone_location` | Stone Location | `select` |  |  |  |
-| Nephrolithiasis Management | Presentation and Imaging | `stone_obstruction` | Hydronephrosis / Obstruction | `select` |  |  |  |
-| Nephrolithiasis Management | Presentation and Imaging | `stone_huo` | Infection / Urosepsis Signs | `select` |  |  |  |
-| Nephrolithiasis Management | Management Strategy | `stone_mec` | Management Plan | `select` |  |  |  |
-| Nephrolithiasis Management | Management Strategy | `stone_stent_placed` | Ureteral Stent Placed | `select` |  |  |  |
-| Nephrolithiasis Management | Management Strategy | `stone_stent_removal_date` | Stent Removal Date (planned) | `date` |  |  |  |
-| Nephrolithiasis Management | Management Strategy | `stone_alpha_blocker` | Alpha-Blocker (MET) Prescribed | `select` |  |  |  |
-| Nephrolithiasis Management | Management Strategy | `stone_analgesia` | Analgesia Plan | `textarea` |  |  |  |
-| Nephrolithiasis Management | Management Strategy | `stone_strain_urine` | Urine Straining for Stone Analysis | `select` |  |  |  |
-| Nephrolithiasis Management | Management Strategy | `stone_composition` | Stone Composition (if analyzed) | `select` |  |  |  |
-| Nephrolithiasis Management | Management Strategy | `stone_procedure_date` | Procedure Date (if applicable) | `date` |  |  |  |
-| Nephrolithiasis Management | Metabolic Evaluation | `stone_24hr_urine` | 24-Hour Urine Collection | `select` |  |  |  |
-| Nephrolithiasis Management | Metabolic Evaluation | `stone_serum_calcium` | Serum Calcium (mg/dL) | `number` |  |  |  |
-| Nephrolithiasis Management | Metabolic Evaluation | `stone_serum_uric_acid` | Serum Uric Acid (mg/dL) | `number` |  |  |  |
-| Nephrolithiasis Management | Metabolic Evaluation | `stone_pth` | PTH (pg/mL) | `number` |  |  |  |
-| Nephrolithiasis Management | Metabolic Evaluation | `stone_metabolic_abnormality` | Metabolic Abnormality Found | `select` |  |  |  |
-| Nephrolithiasis Management | Metabolic Evaluation | `stone_urine_ph` | Urine pH | `number` |  |  |  |
-| Nephrolithiasis Management | Prevention Strategy | `stone_fluid_goal` | Daily Fluid Intake Goal (L/day) | `text` |  |  |  |
-| Nephrolithiasis Management | Prevention Strategy | `stone_diet_modification` | Dietary Modifications Recommended | `textarea` |  |  |  |
-| Nephrolithiasis Management | Prevention Strategy | `stone_thiazide` | Thiazide Diuretic (hypercalciuria) | `select` |  |  |  |
-| Nephrolithiasis Management | Prevention Strategy | `stone_potassium_citrate` | Potassium Citrate (hypocitraturia/uric acid) | `select` |  |  |  |
-| Nephrolithiasis Management | Prevention Strategy | `stone_allopurinol` | Allopurinol (hyperuricosuria) | `select` |  |  |  |
-| Nephrolithiasis Management | Prevention Strategy | `stone_prior_episodes` | Prior Stone Episodes (count) | `number` |  |  |  |
-| Nephrolithiasis Management | Prevention Strategy | `stone_family_history` | Family History of Stones | `select` |  |  |  |
-| Nephrolithiasis Management | Prevention Strategy | `stone_followup` | Follow-up Plan and Repeat Imaging | `text` |  |  |  |
-| Nephrolithiasis Management | Prevention Strategy | `stone_notes` | Additional Notes | `textarea` |  |  |  |
-
-### Kidney Stones / Urolithiasis — `urology_urolithiasis_cf`
-
-Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Urolithiasis — Acute Management, MET, and Stone Prevention | Acute Presentation and Imaging | `imaging` | Imaging Modality | `select` |  |  |  |
-| Urolithiasis — Acute Management, MET, and Stone Prevention | Acute Presentation and Imaging | `stone_size` | Stone Size (mm; <5 mm: 98% spontaneous passage; 5-10 mm: 50% passage; >10 mm: surgical intervention usually required; MET (medical expulsive therapy): tamsulosin 0.4 mg QD; SUSPEND trial (2015): no benefit over placebo for <9 mm stones at 4 weeks; STONE trial (2016): some benefit for >5 mm; meta-analysis: alpha-blocker benefit in distal ureter stones >5 mm; use tamsulosin while awaiting passage; ketorolac for acute pain; oral hydration) | `number` |  |  |  |
-| Urolithiasis — Acute Management, MET, and Stone Prevention | Stone Composition and Prevention | `stone_type` | Stone Composition and Metabolic Workup | `select` |  |  |  |
-| Urolithiasis — Acute Management, MET, and Stone Prevention | Stone Composition and Prevention | `surgical` | Surgical Options (ESWL: extracorporeal shockwave lithotripsy; <2 cm, non-lower pole stones; 50-80% stone-free at 3 months; avoid: coagulopathy, pregnancy, aortic aneurysm, pacemaker, obstructing distal stone; URS: ureteroscopy + laser lithotripsy (Holmium:YAG or MOSES pulsed Holmium); distal/ureteral stones or ESWL failures; flexible URS for upper tract stones; intrarenal stones; stone-free rate 90%+; PCNL: >=2 cm or staghorn; general anesthesia; prone or supine; nephroscope + ultrasonic or pneumatic lithotripter; best stone-free rate; risk: bleeding (interventional radiology embolization), sepsis (urosepsis after procedures), extravasation) | `text` |  |  |  |
-
-### Male Hypogonadism / Low T — `male_hypogonadism_cf`
-
-Screen: 1 page(s) · 3 section(s) · 16 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Male Hypogonadism / Testosterone Therapy Visit | Patient & Diagnosis | `patientId` | Patient | `typeahead` | Y |  |  |
-| Male Hypogonadism / Testosterone Therapy Visit | Patient & Diagnosis | `visitDate` | Visit Date | `date` | Y |  |  |
-| Male Hypogonadism / Testosterone Therapy Visit | Patient & Diagnosis | `provider` | Provider (Urologist / Endocrinologist) | `typeahead` | Y |  |  |
-| Male Hypogonadism / Testosterone Therapy Visit | Patient & Diagnosis | `hypogonadismType` | Hypogonadism Type | `select` | Y |  |  |
-| Male Hypogonadism / Testosterone Therapy Visit | Labs & Symptom Assessment | `totalT` | Total Testosterone (ng/dL) — AM draw | `number` | Y |  |  |
-| Male Hypogonadism / Testosterone Therapy Visit | Labs & Symptom Assessment | `freeT` | Free Testosterone (pg/mL) | `number` |  |  |  |
-| Male Hypogonadism / Testosterone Therapy Visit | Labs & Symptom Assessment | `lh` | LH (mIU/mL) | `number` |  |  |  |
-| Male Hypogonadism / Testosterone Therapy Visit | Labs & Symptom Assessment | `fsh` | FSH (mIU/mL) | `number` |  |  |  |
-| Male Hypogonadism / Testosterone Therapy Visit | Labs & Symptom Assessment | `prolactin` | Prolactin (ng/mL) | `number` |  |  |  |
-| Male Hypogonadism / Testosterone Therapy Visit | Labs & Symptom Assessment | `shbg` | SHBG (nmol/L) | `number` |  |  |  |
-| Male Hypogonadism / Testosterone Therapy Visit | Labs & Symptom Assessment | `hematocrit` | Hematocrit (%) — prior to TRT | `number` |  |  |  |
-| Male Hypogonadism / Testosterone Therapy Visit | Labs & Symptom Assessment | `psa` | PSA (ng/mL) — prior to TRT | `number` |  |  |  |
-| Male Hypogonadism / Testosterone Therapy Visit | Labs & Symptom Assessment | `symptoms` | Hypogonadism Symptom Score (AMS) | `textarea` | Y |  |  |
-| Male Hypogonadism / Testosterone Therapy Visit | Treatment Plan | `fertilityCounseling` | Fertility Discussion | `textarea` | Y |  |  |
-| Male Hypogonadism / Testosterone Therapy Visit | Treatment Plan | `trtPlan` | Testosterone Replacement Therapy Plan | `textarea` | Y |  |  |
-| Male Hypogonadism / Testosterone Therapy Visit | Treatment Plan | `plan` | Assessment & Plan | `textarea` | Y |  |  |
-
-### Male Infertility — `urology_male_infertility_cf`
-
-Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Male Infertility — Semen Analysis, Azoospermia, Varicocele, ART | Male Infertility Evaluation | `semen_analysis` | WHO 2021 Fifth Edition Reference Values, Semen Analysis Interpretation, and Initial Workup (MALE INFERTILITY EVALUATION: DEFINITION: failure to achieve pregnancy after 12 months unprotected intercourse (6 months if female >35); MALE FACTOR: contributes to 40-50% of couples infertility; EVALUATION INITIATION: concurrent with female evaluation; HISTORY: fertility history (prior conceptions); sexual history (frequency; dysfunction); medical (cryptorchidism; testicular trauma; orchitis; chemotherapy; radiation); SURGICAL: hernia repair; vasectomy; retroperitoneal; scrotal; MEDICATIONS: testosterone exogenous (suppresses spermatogenesis); alkylating agents; sulfasalazine; OCCUPATIONAL/EXPOSURE: heat; heavy metals; pesticides; LIFESTYLE: smoking; alcohol; marijuana (reduces sperm motility); anabolic steroids; PHYSICAL EXAM: genital exam; testicular volume (Prader orchidometer; normal 15-25 mL each); varicocele (dilated pampiniform plexus); vas deferens palpation; epididymis; SEMEN ANALYSIS (WHO 2021 5th EDITION CRITERIA): SAMPLE COLLECTION: 2-7 days abstinence; VOLUME: >=1.4 mL (2021 lowered from 1.5 mL); LOW VOLUME: ejaculatory duct obstruction; retrograde ejaculation; CONCENTRATION: >=16 million/mL (2021); total sperm count >=39 million per ejaculate; MOTILITY: TOTAL MOTILITY >=42%; PROGRESSIVE MOTILITY >=30%; MORPHOLOGY: >=4% normal forms (Kruger strict criteria; Tygerberg); VITALITY: >=54% live spermatozoa; LEUKOCYTES: <1 million WBC/mL; >1 million = leukocytospermia (infection; inflammatory); DNA FRAGMENTATION INDEX (DFI): SCSA or TUNEL; DFI >25-30% = poor IVF/IUI outcomes; SPERM CHROMATIN STRUCTURE ASSAY (SCSA); INITIAL LABS: FSH; LH; TOTAL TESTOSTERONE (morning); PROLACTIN; TSH; if severe oligo/azoospermia: KARYOTYPE + Y-CHROMOSOME MICRODELETION | `text` |  |  |  |
-| Male Infertility — Semen Analysis, Azoospermia, Varicocele, ART | Male Infertility Evaluation | `azoospermia_dx` | Obstructive vs. Non-Obstructive Azoospermia Differential and Hormone Profile | `select` |  |  |  |
-| Male Infertility — Semen Analysis, Azoospermia, Varicocele, ART | Varicocele Treatment and Sperm Retrieval for ART | `varicocele` | Varicocele Grade and Surgical Repair, Subinguinal Microsurgery, and Impact on Fertility (VARICOCELE: DEFINITION: dilated pampiniform plexus veins in scrotum; PREVALENCE: 15% general male population; 35-40% of infertile males; 80% of secondary infertility; PATHOPHYSIOLOGY: increased testicular temperature; oxidative stress; elevated reactive oxygen species (ROS); hypoxia; reflux of adrenal metabolites; CLASSIFICATION: GRADE I: palpable only with Valsalva; GRADE II: palpable without Valsalva; GRADE III: visible through skin; 90% LEFT-SIDED: left gonadal vein drains to left renal vein (90 degree angle); right gonadal vein to IVC (acute angle); BILATERAL: 10%; RIGHT ISOLATED: EVALUATE for retroperitoneal mass compressing IVC; DIAGNOSIS: SCROTAL ULTRASOUND WITH DOPPLER: varix diameter >2.5 mm (grade 3); dilation with Valsalva; reversal of flow; CLINICAL EXAMINATION: primary diagnostic tool; VARICOCELE REPAIR INDICATIONS (AUA 2021 GUIDELINES): 1) PALPABLE varicocele + ABNORMAL SEMEN ANALYSIS + COUPLE WITH OTHERWISE UNEXPLAINED INFERTILITY (or female with treatable cause); 2) ADOLESCENT with IPSILATERAL TESTICULAR ATROPHY >20% volume discrepancy; 3) HYPOGONADISM from varicocele; SURGICAL APPROACHES: SUBINGUINAL MICROSURGICAL VARICOCELECTOMY: GOLD STANDARD; magnification; internal spermatic artery + lymphatics spared; LOWEST RECURRENCE (1-2%); lowest hydrocele rate (0-1%); INGUINAL: slightly higher recurrence; LAPAROSCOPIC: higher recurrence (5-10%); higher hydrocele; PERCUTANEOUS EMBOLIZATION: radiological; no skin incision; higher failure; OUTCOMES OF REPAIR: SEMEN PARAMETER IMPROVEMENT: 60-70% improve motility; 45% improve sperm concentration; SPONTANEOUS PREGNANCY RATE: 40-50% within 1-2 years post-repair; TESTOSTERONE: modest improvement (100-150 ng/dL increase); ADOLESCENT REPAIR: prevents further volume loss + may allow catch-up growth | `text` |  |  |  |
-| Male Infertility — Semen Analysis, Azoospermia, Varicocele, ART | Varicocele Treatment and Sperm Retrieval for ART | `mtese_icsi` | Microsurgical TESE for NOA, ICSI Success Rates, and Sperm Banking Before Cancer Treatment | `select` |  |  |  |
-
-### Overactive Bladder — `urology_overactive_bladder_cf`
-
-Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| OAB and LUTS — Antimuscarinics, Mirabegron, Botox, Neuromodulation | OAB Diagnosis and Assessment | `oab_dx` | OAB Definition, LUTS Evaluation, and Urodynamics (OVERACTIVE BLADDER (OAB): SYMPTOM SYNDROME: urgency (key) +/- urgency incontinence + frequency (>=8 voids/24h) + nocturia (>=2 voids/night); WITHOUT URINARY TRACT INFECTION or OBVIOUS PATHOLOGY; OAB WET: urgency + urgency urinary incontinence (UUI); OAB DRY: urgency without incontinence; PREVALENCE: 16% adults; increases with age; ETIOLOGY: DETRUSOR OVERACTIVITY (involuntary detrusor contractions); idiopathic vs. neurogenic (MS, PD, spinal cord injury, stroke); STRESS URINARY INCONTINENCE (SUI): different; leakage on effort (cough, sneeze, exercise); MIXED INCONTINENCE: both OAB + SUI components; EVALUATION: HISTORY: voiding diary (3 days): frequency, urgency episodes, incontinence events, fluid intake, nocturia; PHYSICAL EXAM: pelvic organ prolapse; atrophic vaginitis; prostate (men); URINALYSIS + CULTURE: exclude UTI; POSTVOID RESIDUAL (PVR): bladder scan or catheter; >150 mL = urinary retention concern; avoid antimuscarinics if high PVR; QUESTIONNAIRES: OAB-q; ICIQ-UI Short Form; OABSS; URODYNAMICS (NOT ROUTINE): for complex/refractory cases; multi-channel urodynamics: fill cystometry (detrusor overactivity confirmed); pressure-flow (BOO vs. detrusor underactivity); CYSTOSCOPY: hematuria; pain; high suspicion bladder pathology; IMAGING: upper tract US if hematuria; RED FLAGS: hematuria; pain; recurrent UTI; neurological symptoms; NOCTURIA: separately assess: nocturnal polyuria (NP): >33% urine at night; primary vs. 24h polyuria; cardiac/renal/medical causes; sleep disorders | `text` |  |  |  |
-| OAB and LUTS — Antimuscarinics, Mirabegron, Botox, Neuromodulation | OAB Diagnosis and Assessment | `lifestyle` | Behavioral Therapy and First-Line OAB Management | `select` |  |  |  |
-| OAB and LUTS — Antimuscarinics, Mirabegron, Botox, Neuromodulation | Pharmacologic and Procedural Treatment | `antimusc_mira` | Antimuscarinics, Mirabegron, and Combination Therapy (ANTIMUSCARINICS (SECOND-LINE after behavioral failure): MECHANISM: block M2/M3 muscarinic receptors in detrusor → reduce involuntary contractions; OXYBUTYNIN: IR 5 mg TID; ER 5-30 mg QD; patch 3.9 mg/day; gel 3%; HIGH CNS SIDE EFFECTS (lipophilic; crosses BBB); dry mouth, constipation; cognitive effects (AVOID in elderly with cognitive impairment); TOLTERODINE: IR 2 mg BID; ER 4 mg QD; less CNS than oxybutynin; SOLIFENACIN: 5-10 mg QD; M3 selective; DARIFENACIN: 7.5-15 mg QD; M3 selective; less CNS; TROSPIUM: 20 mg BID or ER 60 mg QD; quaternary amine (does NOT cross BBB); safest for cognition; FESOTERODINE: 4-8 mg QD; prodrug of tolterodine; BEERS CRITERIA: all antimuscarinics on AGS Beers list for elderly (avoid or use caution); MIRABEGRON (MYRBETRIQ): BETA-3 ADRENERGIC AGONIST; increases bladder capacity; NO anticholinergic side effects; 25-50 mg QD; eGFR-adjusted; BLOOD PRESSURE INCREASE (mild; contraindicated in severe HTN); no cognitive effects; COMBINATION (SYNERGY TRIAL): solifenacin 5 mg + mirabegron 25/50 mg: superior to monotherapy; FDA-approved combination pill (Vibegron + solifenacin not yet); VIBEGRON (Vibegron, Gemtesa): newer beta-3; 75 mg QD; less drug interactions; no BP effect; FDA 2020; MONITORING: PVR (antimuscarinics contraindicated if elevated); dry mouth management; dose reduction if intolerant; constipation: stool softeners | `text` |  |  |  |
-| OAB and LUTS — Antimuscarinics, Mirabegron, Botox, Neuromodulation | Pharmacologic and Procedural Treatment | `botox_sn` | OnabotulinumtoxinA and Sacral Neuromodulation | `select` |  |  |  |
-
-### Pelvic Floor Dysfunction — `pelvic_floor_cf`
-
-Screen: 1 page(s) · 3 section(s) · 10 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Pelvic Floor Dysfunction Evaluation | Patient & Complaint | `patientId` | Patient | `typeahead` | Y |  |  |
-| Pelvic Floor Dysfunction Evaluation | Patient & Complaint | `visitDate` | Visit Date | `date` | Y |  |  |
-| Pelvic Floor Dysfunction Evaluation | Patient & Complaint | `provider` | Provider (Urogynecologist / Urology / OB-GYN) | `typeahead` | Y |  |  |
-| Pelvic Floor Dysfunction Evaluation | Patient & Complaint | `primaryComplaint` | Primary Complaint | `select` | Y |  |  |
-| Pelvic Floor Dysfunction Evaluation | Patient & Complaint | `obstetricHistory` | Relevant Obstetric / Surgical History | `textarea` |  |  |  |
-| Pelvic Floor Dysfunction Evaluation | Symptom Quantification | `iciq` | ICIQ-SF Score (0-21; > 5 = significant UI) | `number` |  |  |  |
-| Pelvic Floor Dysfunction Evaluation | Symptom Quantification | `popq` | Prolapse Stage (POP-Q) | `select` | Y |  |  |
-| Pelvic Floor Dysfunction Evaluation | Symptom Quantification | `symptoms` | Bladder Diary / Symptom Assessment | `textarea` | Y |  |  |
-| Pelvic Floor Dysfunction Evaluation | Symptom Quantification | `urinalysis` | Urinalysis / PVR | `textarea` | Y |  |  |
-| Pelvic Floor Dysfunction Evaluation | Treatment Plan | `plan` | Assessment & Treatment Plan | `textarea` | Y |  |  |
-
-### Prostate Cancer — `prostate_cancer_cf`
-
-Screen: 1 page(s) · 2 section(s) · 8 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Prostate Cancer Management | Staging and Risk | `psa_at_dx` | PSA at Diagnosis (ng/mL) | `number` |  |  |  |
-| Prostate Cancer Management | Staging and Risk | `gleason_score` | Gleason Score (or Grade Group) | `select` |  |  |  |
-| Prostate Cancer Management | Staging and Risk | `clinical_stage` | Clinical T Stage | `select` |  |  |  |
-| Prostate Cancer Management | Staging and Risk | `risk_group` | NCCN Risk Group | `select` |  |  |  |
-| Prostate Cancer Management | Staging and Risk | `current_psa` | Current PSA (ng/mL) | `number` |  |  |  |
-| Prostate Cancer Management | Treatment and Surveillance | `treatment_status` | Current Treatment / Surveillance | `select` |  |  |  |
-| Prostate Cancer Management | Treatment and Surveillance | `psa_nadir` | PSA Nadir Achieved | `number` |  |  |  |
-| Prostate Cancer Management | Treatment and Surveillance | `notes` | Assessment and Plan | `textarea` |  |  |  |
-
-### Prostate Cancer — `urology_prostate_cancer_cf`
-
-Screen: 1 page(s) · 2 section(s) · 9 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Prostate Cancer: Active Surveillance, Definitive Treatment, and Advanced Disease | Staging and Risk Stratification | `pca_risk_group` | NCCN Risk Group (Localized Disease) | `select` |  |  |  |
-| Prostate Cancer: Active Surveillance, Definitive Treatment, and Advanced Disease | Staging and Risk Stratification | `pca_staging` | Staging Workup | `select` |  |  |  |
-| Prostate Cancer: Active Surveillance, Definitive Treatment, and Advanced Disease | Staging and Risk Stratification | `pca_as_protocol` | Active Surveillance Protocol | `select` |  |  |  |
-| Prostate Cancer: Active Surveillance, Definitive Treatment, and Advanced Disease | Staging and Risk Stratification | `pca_biomarkers` | Tissue and Serum Biomarkers — Decipher (GRID) genomic classifier: post-surgical risk of metastases (0-1 score; above 0.45 = high; drives adjuvant treatment decision); Oncotype DX Genomic Prostate Score (0-100; above 40 = unfavorable intermediate risk despite biopsy Grade Group); Prolaris cell cycle progression score; Select MDx urine test (pre-biopsy risk calculator); PSA density; PSA kinetics (doubling time and velocity); phi (Prostate Health Index: PSA + proPSA + free PSA); 4Kscore; AR-V7 splice variant (resistance to enzalutamide and abiraterone; detected in circulating tumor cells) | `text` |  |  |  |
-| Prostate Cancer: Active Surveillance, Definitive Treatment, and Advanced Disease | ADT and Systemic Therapy for Advanced Disease | `pca_adt` | Androgen Deprivation Therapy (ADT) | `select` |  |  |  |
-| Prostate Cancer: Active Surveillance, Definitive Treatment, and Advanced Disease | ADT and Systemic Therapy for Advanced Disease | `pca_mcspc` | Metastatic Castration-Sensitive Prostate Cancer (mCSPC) | `select` |  |  |  |
-| Prostate Cancer: Active Surveillance, Definitive Treatment, and Advanced Disease | ADT and Systemic Therapy for Advanced Disease | `pca_crpc` | Castration-Resistant Prostate Cancer (CRPC) | `select` |  |  |  |
-| Prostate Cancer: Active Surveillance, Definitive Treatment, and Advanced Disease | ADT and Systemic Therapy for Advanced Disease | `pca_adt_toxicity` | ADT Toxicity Management | `select` |  |  |  |
-| Prostate Cancer: Active Surveillance, Definitive Treatment, and Advanced Disease | ADT and Systemic Therapy for Advanced Disease | `pca_notes` | Prostate Cancer Management Notes and Urology/Radiation Oncology/Medical Oncology/Genetics Coordination | `textarea` |  |  |  |
-
-### Testicular Cancer — `urology_testicular_cancer_cf`
-
-Screen: 1 page(s) · 4 section(s) · 26 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Testicular Cancer Management | Diagnosis and Staging | `tc_histology` | Histology | `select` |  |  |  |
-| Testicular Cancer Management | Diagnosis and Staging | `tc_affected_side` | Affected Side | `select` |  |  |  |
-| Testicular Cancer Management | Diagnosis and Staging | `tc_stage` | Clinical Stage (TNM) | `select` |  |  |  |
-| Testicular Cancer Management | Diagnosis and Staging | `tc_igcccg_group` | IGCCCG Risk Group | `select` |  |  |  |
-| Testicular Cancer Management | Diagnosis and Staging | `tc_lymphovascular_invasion` | Lymphovascular Invasion | `select` |  |  |  |
-| Testicular Cancer Management | Diagnosis and Staging | `tc_retroperitoneal_nodes` | Largest Retroperitoneal Node (mm) | `text` |  |  |  |
-| Testicular Cancer Management | Tumor Markers | `tc_afp_pre` | AFP Pre-orchiectomy (ng/mL) | `number` |  |  |  |
-| Testicular Cancer Management | Tumor Markers | `tc_afp_post` | AFP Post-orchiectomy (ng/mL) | `number` |  |  |  |
-| Testicular Cancer Management | Tumor Markers | `tc_hcg_pre` | Beta-hCG Pre-orchiectomy (mIU/mL) | `number` |  |  |  |
-| Testicular Cancer Management | Tumor Markers | `tc_hcg_post` | Beta-hCG Post-orchiectomy (mIU/mL) | `number` |  |  |  |
-| Testicular Cancer Management | Tumor Markers | `tc_ldh_pre` | LDH Pre-orchiectomy (U/L) | `number` |  |  |  |
-| Testicular Cancer Management | Tumor Markers | `tc_ldh_post` | LDH Post-orchiectomy (U/L) | `number` |  |  |  |
-| Testicular Cancer Management | Tumor Markers | `tc_markers_normalized` | Markers Normalized Post-surgery | `select` |  |  |  |
-| Testicular Cancer Management | Treatment Plan | `tc_orchiectomy_date` | Radical Orchiectomy Date | `date` |  |  |  |
-| Testicular Cancer Management | Treatment Plan | `tc_treatment_plan` | Post-orchiectomy Treatment | `select` |  |  |  |
-| Testicular Cancer Management | Treatment Plan | `tc_chemo_cycles_given` | Chemotherapy Cycles Given | `number` |  |  |  |
-| Testicular Cancer Management | Treatment Plan | `tc_residual_mass` | Residual Mass Post-chemotherapy | `select` |  |  |  |
-| Testicular Cancer Management | Treatment Plan | `tc_sperm_banking` | Sperm Banking | `select` |  |  |  |
-| Testicular Cancer Management | Treatment Plan | `tc_testosterone` | Testosterone Replacement | `select` |  |  |  |
-| Testicular Cancer Management | Surveillance Schedule | `tc_surveillance_ct_schedule` | CT Surveillance Schedule | `text` |  |  |  |
-| Testicular Cancer Management | Surveillance Schedule | `tc_current_markers` | Most Recent Tumor Markers + Date | `text` |  |  |  |
-| Testicular Cancer Management | Surveillance Schedule | `tc_relapse_status` | Relapse Status | `select` |  |  |  |
-| Testicular Cancer Management | Surveillance Schedule | `tc_contralateral_orch` | Contralateral Testicle Exam | `select` |  |  |  |
-| Testicular Cancer Management | Surveillance Schedule | `tc_oncology_followup` | Next Oncology Follow-up Date | `text` |  |  |  |
-| Testicular Cancer Management | Surveillance Schedule | `tc_late_effects` | Long-Term Effects Monitoring (cisplatin neuropathy, hearing, cardiac) | `textarea` |  |  |  |
-| Testicular Cancer Management | Surveillance Schedule | `tc_notes` | Additional Notes | `textarea` |  |  |  |
-
-### Urinary Incontinence — `urinary_incontinence_cf`
-
-Screen: 1 page(s) · 3 section(s) · 9 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Urinary Incontinence Evaluation | Patient & Symptom Profile | `patientId` | Patient | `typeahead` | Y |  |  |
-| Urinary Incontinence Evaluation | Patient & Symptom Profile | `visitDate` | Visit Date | `date` | Y |  |  |
-| Urinary Incontinence Evaluation | Patient & Symptom Profile | `provider` | Provider (Urology / OB-GYN / PCP) | `typeahead` | Y |  |  |
-| Urinary Incontinence Evaluation | Patient & Symptom Profile | `incontinenceType` | Type of Incontinence | `select` | Y |  |  |
-| Urinary Incontinence Evaluation | Patient & Symptom Profile | `severity` | Severity | `select` | Y |  |  |
-| Urinary Incontinence Evaluation | Bladder History | `bladderDiary` | Bladder Diary Review (3-Day Diary) | `textarea` | Y |  |  |
-| Urinary Incontinence Evaluation | Bladder History | `riskFactors` | Risk Factors | `textarea` | Y |  |  |
-| Urinary Incontinence Evaluation | Bladder History | `examination` | Physical Examination | `textarea` | Y |  |  |
-| Urinary Incontinence Evaluation | Management Plan | `plan` | Assessment & Plan | `textarea` | Y |  |  |
-
-### Urinary Incontinence — `urology_urinary_incontinence_cf`
-
-Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Urinary Incontinence — Classification and Management | Classification and Workup | `ui_type` | Incontinence Type | `select` |  |  |  |
-| Urinary Incontinence — Classification and Management | Classification and Workup | `evaluation` | Initial Evaluation (history: symptom type, duration, fluid intake, medications; ICIQ-UI for severity; bladder diary 3 days; physical exam: pelvic organ prolapse (POP-Q staging), rectal tone, neurologic; UA + culture; PVR; multichannel urodynamics for: surgical planning, mixed incontinence, prior failed surgery, suspected neurogenic; renal US if PVR >300 or recurrent UTI) | `text` |  |  |  |
-| Urinary Incontinence — Classification and Management | Treatment Ladder and Surgery | `conservative` | Conservative Measures (pelvic floor PT: 12-week supervised Kegel program; 65% improvement in SUI; bladder training: progressive voiding intervals for OAB (2h target); fluid management: 1.5-2L/day, avoid caffeine/alcohol; weight loss: 5-10% body weight reduction significantly reduces SUI; topical estrogen for postmenopausal atrophy (Vagifem, Premarin cream); pessary: ring or Gelhorn for SUI with prolapse; absorbent products for quality of life while pursuing definitive treatment) | `text` |  |  |  |
-| Urinary Incontinence — Classification and Management | Treatment Ladder and Surgery | `surgical` | Surgical Options | `select` |  |  |  |
-
-### Urinary Incontinence — `urology_incontinence_cf`
-
-Screen: 1 page(s) · 3 section(s) · 12 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Urinary Incontinence Evaluation | Incontinence Type | `incontinence_type` | Incontinence Type | `select` |  |  |  |
-| Urinary Incontinence Evaluation | Incontinence Type | `leakage_frequency` | Leakage Frequency | `select` |  |  |  |
-| Urinary Incontinence Evaluation | Incontinence Type | `iciq_score` | ICIQ-SF Score (0-21 — impact on QoL; mild ≤5, moderate 6-12, severe ≥13) | `number` |  |  |  |
-| Urinary Incontinence Evaluation | Incontinence Type | `pvr` | Post-Void Residual (mL — >300 = overflow; measure with bladder scan) | `number` |  |  |  |
-| Urinary Incontinence Evaluation | Objective Testing | `cough_stress_test` | Cough stress test positive (visible leakage on full bladder cough — confirms SUI) | `checkbox` |  |  |  |
-| Urinary Incontinence Evaluation | Objective Testing | `q_tip_test` | Q-Tip Test (degrees of deflection — >30° = urethral hypermobility; complements SUI eval) | `number` |  |  |  |
-| Urinary Incontinence Evaluation | Objective Testing | `urodynamics` | Urodynamics performed (if complex / prior failed surgery / OAB symptoms with possible obstruction) | `checkbox` |  |  |  |
-| Urinary Incontinence Evaluation | Treatment Plan | `conservative` | Conservative (first-line: pelvic floor physical therapy × 8-12 weeks; bladder training; fluid optimization; timed voiding) | `textarea` |  |  |  |
-| Urinary Incontinence Evaluation | Treatment Plan | `oab_medications` | OAB Pharmacotherapy (UUI / mixed) | `select` |  |  |  |
-| Urinary Incontinence Evaluation | Treatment Plan | `surgical_sui` | Surgical Options (SUI) | `select` |  |  |  |
-| Urinary Incontinence Evaluation | Treatment Plan | `sacral_neuromod` | Sacral neuromodulation (InterStim — refractory OAB / UUI / non-obstructive urinary retention) | `checkbox` |  |  |  |
-| Urinary Incontinence Evaluation | Treatment Plan | `botox_bladder` | Onabotulinumtoxin A (OnabotulinumtoxinA 100U — refractory OAB/UUI; repeat q6-12 months; risk of PVR elevation) | `checkbox` |  |  |  |
-
-## Geriatrics
-
-### Comprehensive Geriatric Assessment — `geriatrics_comprehensive_assessment_cf`
-
-Screen: 1 page(s) · 3 section(s) · 6 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Comprehensive Geriatric Assessment (CGA) | Functional Status Assessment | `adl_iadl` | Functional Independence Level | `select` |  |  |  |
-| Comprehensive Geriatric Assessment (CGA) | Functional Status Assessment | `gait_balance` | Gait and Fall Risk Assessment (Timed Up and Go (TUG): >12 sec = high fall risk; 4-meter gait speed: <0.8 m/sec = high risk, <0.6 m/sec = severely impaired; Tinetti POMA gait/balance; STEADI fall risk tool; orthostatic vital signs — defined as SBP drop ≥20 mmHg or DBP drop ≥10 mmHg 1 minute after standing; medication review for fall risk drugs) | `text` |  |  |  |
-| Comprehensive Geriatric Assessment (CGA) | Cognitive and Psychological Assessment | `cognitive_screen` | Cognitive Screening Result | `select` |  |  |  |
-| Comprehensive Geriatric Assessment (CGA) | Cognitive and Psychological Assessment | `depression` | Depression Screening (GDS) | `select` |  |  |  |
-| Comprehensive Geriatric Assessment (CGA) | Polypharmacy and Frailty | `beers_criteria` | Beers Criteria Review (AGS Beers Criteria 2023; high-risk medications to avoid/use-cautiously: benzodiazepines (falls, delirium), first-generation antihistamines (anticholinergic), NSAIDs (GI bleed, renal), sulfonylureas long-acting (hypoglycemia), TCAs (cardiac, anticholinergic), muscle relaxants (excessive sedation); STOPP/START criteria in Europe; document medications reviewed and deprescribed) | `text` |  |  |  |
-| Comprehensive Geriatric Assessment (CGA) | Polypharmacy and Frailty | `frailty_score` | Frailty Assessment | `select` |  |  |  |
-
-### Delirium — `delirium_assessment_cf`
-
-Screen: 1 page(s) · 3 section(s) · 20 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Delirium Assessment | CAM Criteria | `acute_onset` | Feature 1: Acute onset or fluctuating course | `checkbox` |  |  |  |
-| Delirium Assessment | CAM Criteria | `inattention` | Feature 2: Inattention | `checkbox` |  |  |  |
-| Delirium Assessment | CAM Criteria | `disorganized_thinking` | Feature 3: Disorganized thinking | `checkbox` |  |  |  |
-| Delirium Assessment | CAM Criteria | `altered_loc` | Feature 4: Altered level of consciousness | `checkbox` |  |  |  |
-| Delirium Assessment | CAM Criteria | `cam_positive` | CAM Positive (Features 1+2 AND 3 or 4) | `checkbox` |  |  |  |
-| Delirium Assessment | CAM Criteria | `delirium_subtype` | Delirium Subtype | `select` |  |  |  |
-| Delirium Assessment | Contributing Factors (DELIRIUM Mnemonic) | `drugs` | Drugs (anticholinergics, opioids, benzos, steroids) | `checkbox` |  |  |  |
-| Delirium Assessment | Contributing Factors (DELIRIUM Mnemonic) | `electrolytes` | Electrolyte / metabolic disturbance | `checkbox` |  |  |  |
-| Delirium Assessment | Contributing Factors (DELIRIUM Mnemonic) | `lack_of_drugs` | Withdrawal (alcohol, benzodiazepines) | `checkbox` |  |  |  |
-| Delirium Assessment | Contributing Factors (DELIRIUM Mnemonic) | `infection` | Infection (UTI, pneumonia, sepsis) | `checkbox` |  |  |  |
-| Delirium Assessment | Contributing Factors (DELIRIUM Mnemonic) | `reduced_sensory` | Sensory impairment (vision/hearing) | `checkbox` |  |  |  |
-| Delirium Assessment | Contributing Factors (DELIRIUM Mnemonic) | `urinary_retention` | Urinary retention / constipation / pain | `checkbox` |  |  |  |
-| Delirium Assessment | Contributing Factors (DELIRIUM Mnemonic) | `myocardial` | Cardiopulmonary event (MI, PE, hypoxia) | `checkbox` |  |  |  |
-| Delirium Assessment | Non-Pharmacologic Interventions | `reorientation` | Reorientation (clock, calendar, familiar faces) | `checkbox` |  |  |  |
-| Delirium Assessment | Non-Pharmacologic Interventions | `sleep_protocol` | Sleep-wake cycle normalized (minimize nighttime interruptions) | `checkbox` |  |  |  |
-| Delirium Assessment | Non-Pharmacologic Interventions | `early_mobility` | Early mobility initiated | `checkbox` |  |  |  |
-| Delirium Assessment | Non-Pharmacologic Interventions | `hearing_vision_aids` | Hearing aids / glasses in use | `checkbox` |  |  |  |
-| Delirium Assessment | Non-Pharmacologic Interventions | `avoid_restraints` | Physical restraints avoided | `checkbox` |  |  |  |
-| Delirium Assessment | Non-Pharmacologic Interventions | `antipsychotic_used` | Low-dose antipsychotic used (haloperidol/quetiapine) for severe agitation only | `checkbox` |  |  |  |
-| Delirium Assessment | Non-Pharmacologic Interventions | `notes` | Assessment and Plan | `textarea` |  |  |  |
-
-### Delirium — `geriatrics_delirium_cf`
-
-Screen: 1 page(s) · 1 section(s) · 2 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Delirium — Diagnosis, Prevention, Nonpharmacologic and Pharmacologic Management | Delirium Definition, Epidemiology, and Risk Factors | `del_f1` | Delirium Evaluation: DEFINITION DSM-5 (DISTURBANCE ATTENTION AND AWARENESS; ADDITIONAL COGNITION DISTURBANCE; DEVELOPS OVER SHORT PERIOD HOURS DAYS; FLUCTUATES OVER COURSE OF DAY; DIRECT CONSEQUENCE MEDICAL CONDITION; EPIDEMIOLOGY (14-24 pct HOSPITALIZED MEDICAL PATIENTS; 37-46 pct POST-OPERATIVE; 80 pct ICU PATIENTS MECHANICALLY VENTILATED; COMPLICATION 20-30 pct HOSPITALIZED OLDER ADULTS; OUTCOMES (INCREASED MORTALITY 6-12 MONTHS; PROLONGED HOSPITALIZATION; FUNCTIONAL DECLINE; COGNITIVE DECLINE DEMENTIA ACCELERATION; INCREASED NURSING HOME PLACEMENT; INCREASED COSTS; SUBTYPES (HYPERACTIVE: AGITATION CONFUSION HALLUCINATIONS; HYPOACTIVE 50 pct: WITHDRAWN SOMNOLENT EASILY MISSED; MIXED: FLUCTUATING BOTH; HYPOACTIVE WORSE PROGNOSIS OFTEN UNDIAGNOSED; PREDISPOSING RISK FACTORS (AGE OVER 65; DEMENTIA STRONGEST BASELINE COGNITIVE IMPAIRMENT; PRIOR DELIRIUM; FUNCTIONAL IMPAIRMENT; DEHYDRATION; SEVERITY ILLNESS COMORBIDITIES; SENSORY IMPAIRMENT VISION HEARING; ALCOHOL DEPENDENCE; PRECIPITATING FACTORS I WATCH DEATH MNEMONIC (INFECTION WITHDRAWAL ACUTE METABOLIC TRAUMA CNS PATHOLOGY HYPOXIA DEFICIENCIES ENDOCRINOPATHIES ACUTE VASCULAR TOXINS HEAVY METALS; MEDICATIONS: OPIOIDS BENZODIAZEPINES ANTICHOLINERGICS ANTIHISTAMINES STEROIDS; URINARY CATHETERIZATION PHYSICAL RESTRAINTS; IMMOBILITY; PAIN POORLY CONTROLLED; SLEEP DEPRIVATION; ENVIRONMENTAL DISORIENTATION) | `text` |  |  |  |
-| Delirium — Diagnosis, Prevention, Nonpharmacologic and Pharmacologic Management | Delirium Definition, Epidemiology, and Risk Factors | `del_f2` | CAM Diagnosis Prevention and Management | `select` |  |  |  |
-
-### Delirium Management — `geriatrics_delirium_management_cf`
-
-Screen: 1 page(s) · 3 section(s) · 13 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Delirium Assessment and Management | CAM Delirium Diagnosis | `cam_result` | CAM (Confusion Assessment Method) Result | `select` |  |  |  |
-| Delirium Assessment and Management | CAM Delirium Diagnosis | `cam_feature1` | Feature 1: Acute onset and fluctuating course (change from baseline; waxes and wanes) | `checkbox` |  |  |  |
-| Delirium Assessment and Management | CAM Delirium Diagnosis | `cam_feature2` | Feature 2: Inattention (difficulty focusing; easily distracted; cannot follow commands) | `checkbox` |  |  |  |
-| Delirium Assessment and Management | CAM Delirium Diagnosis | `cam_feature3` | Feature 3: Disorganized thinking (incoherent speech; rambling; irrelevant conversation) | `checkbox` |  |  |  |
-| Delirium Assessment and Management | CAM Delirium Diagnosis | `cam_feature4` | Feature 4: Altered level of consciousness (other than alert: vigilant, lethargic, stupor, coma) | `checkbox` |  |  |  |
-| Delirium Assessment and Management | CAM Delirium Diagnosis | `delirium_subtype` | Delirium Subtype | `select` |  |  |  |
-| Delirium Assessment and Management | Precipitating Factors (DELIRIUM Mnemonic) | `precipitants` | Identified Precipitants (Drugs/alcohol, Emotional/pain, Low O2, Infection, Retention urinary/fecal, Ictal/neurological, Underhydration/nutrition, Metabolic/endocrine) | `textarea` |  |  |  |
-| Delirium Assessment and Management | Precipitating Factors (DELIRIUM Mnemonic) | `contributing_meds` | Potentially Contributing Medications (benzodiazepines, opioids, anticholinergics, steroids, H2-blockers, antihistamines, antiepileptics) | `textarea` |  |  |  |
-| Delirium Assessment and Management | Non-Pharmacological Management (HELP Protocol) | `reorientation` | Reorientation: clock, calendar, familiar objects; family presence encouraged; consistent staff | `checkbox` |  |  |  |
-| Delirium Assessment and Management | Non-Pharmacological Management (HELP Protocol) | `sensory` | Sensory optimization: glasses and hearing aids in place; adequate lighting (avoid bright lights at night) | `checkbox` |  |  |  |
-| Delirium Assessment and Management | Non-Pharmacological Management (HELP Protocol) | `mobility` | Early mobilization: OOB to chair; ambulation TID if safe; avoid restraints (worsen delirium) | `checkbox` |  |  |  |
-| Delirium Assessment and Management | Non-Pharmacological Management (HELP Protocol) | `sleep_protocol` | Sleep protocol: limit night interruptions; earplugs/eye masks; no late medications if deferrable | `checkbox` |  |  |  |
-| Delirium Assessment and Management | Non-Pharmacological Management (HELP Protocol) | `pharmacological` | Pharmacological Treatment (only if safety risk; low-dose haloperidol 0.5-1mg; avoid in DLB/PD; quetiapine if Parkinsonism) | `textarea` |  |  |  |
-
-### Dementia — `geriatrics_dementia_cf`
-
-Screen: 1 page(s) · 1 section(s) · 2 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Dementia — Types, Diagnosis, Pharmacotherapy, and Caregiver Support | Dementia Classification, Diagnostic Criteria, and Workup | `dem_f1` | Dementia Evaluation: EPIDEMIOLOGY (6.5 MILLION US WITH DEMENTIA; DOUBLES EVERY 5 YEARS OVER 65; 2050 PROJECTED 13 MILLION; LEADING CAUSE DISABILITY; TYPES (ALZHEIMER DISEASE AD 60-80 pct: AMYLOID PLAQUES TAU TANGLES; EPISODIC MEMORY EARLY; GRADUAL PROGRESSIVE; VASCULAR DEMENTIA 10-20 pct: STEPWISE COGNITIVE DECLINE; STROKE DISEASE; EXECUTIVE FUNCTION PROMINENT; LEWY BODY DEMENTIA LBD 10-25 pct (FLUCTUATING COGNITION; VISUAL HALLUCINATIONS; PARKINSONISM; REM SLEEP BEHAVIOR DISORDER; FALLS; NEUROLEPTIC SENSITIVITY; ALPHA-SYNUCLEIN; FRONTOTEMPORAL DEMENTIA FTD 5-10 pct (BEHAVIORAL VARIANT: PERSONALITY DISINHIBITION; PRIMARY PROGRESSIVE APHASIA LANGUAGE; YOUNG ONSET; TAU TDP-43; MIXED DEMENTIA: MULTIPLE PATHOLOGIES COMMON ELDERLY; DIAGNOSIS (CRITERIA: COGNITIVE DECLINE 2 OR MORE DOMAINS; IMPAIRS DAILY FUNCTION; NOT DELIRIUM NOT PSYCHIATRIC; NIA-AA CRITERIA AD; NEUROPSYCHOLOGICAL TESTING; COGNITIVE SCREENING (MoCA: 30 POINTS UNDER 26 CONCERN; MMSE: 30 POINTS; CDR CLINICAL DEMENTIA RATING: 0-3 SEVERITY; MONTREAL COG TEST; CLOCK DRAW; MINI-COG; WORKUP (CBC CMP TSH VIT B12 FOLATE; EXCLUDE REVERSIBLE CAUSES; RPR SYPHILIS HIV SELECTED; STRUCTURAL MRI: HIPPOCAMPAL ATROPHY AD; MULTIPLE INFARCTS VASCULAR; ASYMMETRIC FRONTAL FTD; PET AMYLOID: POSITIVE HIGHLY SPECIFIC AD; CSF AMYLOID TAU: LOW AMYLOID 42 HIGH TAU P-TAU; BIOFLUID BIOMARKERS PLASMA AMYLOID TAU GFAP NfL EMERGING; BLOOD BIOMARKERS FDA CLEARED SOME; GENETIC TESTING SELECTED YOUNG APOE4 RISK FACTOR NOT DIAGNOSTIC) | `text` |  |  |  |
-| Dementia — Types, Diagnosis, Pharmacotherapy, and Caregiver Support | Dementia Classification, Diagnostic Criteria, and Workup | `dem_f2` | Pharmacotherapy BPSD and Caregiver Management | `select` |  |  |  |
-
-### Dementia BPSD Management — `geriatrics_dementia_bpsd_cf`
-
-Screen: 1 page(s) · 3 section(s) · 11 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Dementia: Behavioral and Psychological Symptoms (BPSD) Management | Dementia Stage and BPSD Profile | `bpsd_dementia_type` | Underlying Dementia Type | `select` |  |  |  |
-| Dementia: Behavioral and Psychological Symptoms (BPSD) Management | Dementia Stage and BPSD Profile | `bpsd_cdr` | Dementia Severity (CDR or FAST Stage) | `select` |  |  |  |
-| Dementia: Behavioral and Psychological Symptoms (BPSD) Management | Dementia Stage and BPSD Profile | `bpsd_symptoms` | Predominant BPSD Type | `select` |  |  |  |
-| Dementia: Behavioral and Psychological Symptoms (BPSD) Management | Dementia Stage and BPSD Profile | `bpsd_triggers` | Identified Precipitating Factors | `select` |  |  |  |
-| Dementia: Behavioral and Psychological Symptoms (BPSD) Management | Nonpharmacologic Management (FIRST-LINE) | `bpsd_nonpharm_approaches` | Nonpharmacologic Interventions (Always Try First) | `select` |  |  |  |
-| Dementia: Behavioral and Psychological Symptoms (BPSD) Management | Nonpharmacologic Management (FIRST-LINE) | `bpsd_caregiver_assessment` | Caregiver Burden Assessment | `select` |  |  |  |
-| Dementia: Behavioral and Psychological Symptoms (BPSD) Management | Pharmacologic Management | `bpsd_antipsychotic_use` | Antipsychotic Therapy (Black Box Warning in Dementia — increased mortality) | `select` |  |  |  |
-| Dementia: Behavioral and Psychological Symptoms (BPSD) Management | Pharmacologic Management | `bpsd_ssri` | SSRI for Depression or Anxiety in Dementia | `select` |  |  |  |
-| Dementia: Behavioral and Psychological Symptoms (BPSD) Management | Pharmacologic Management | `bpsd_cholinesterase` | Cholinesterase Inhibitor/Memantine (Cognitive Therapy Effect on BPSD) | `select` |  |  |  |
-| Dementia: Behavioral and Psychological Symptoms (BPSD) Management | Pharmacologic Management | `bpsd_antipsychotic_review` | Antipsychotic Deprescribing Review | `select` |  |  |  |
-| Dementia: Behavioral and Psychological Symptoms (BPSD) Management | Pharmacologic Management | `bpsd_notes` | BPSD Management Notes and Care Team Coordination | `textarea` |  |  |  |
-
-### Dementia Care Planning — `geriatrics_dementia_care_planning_cf`
-
-Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Dementia ACP, BPSD, Safety, Caregiver Support, and End-of-Life Planning | Advance Care Planning in Dementia | `dementia_acp_overview` | Early Advance Directive Discussion While Capacity Retained, POLST/MOLST Components, Health Care Proxy Designation, and Prognostication in Dementia (ADVANCE CARE PLANNING (ACP) IN DEMENTIA: OPTIMAL TIMING: EARLY IN DISEASE COURSE while patient retains decision-making capacity; diagnosis is a trigger for ACP conversation; COMPONENTS: HEALTH CARE PROXY (HCP)/HEALTHCARE AGENT: designated decision-maker when patient loses capacity; durable power of attorney for healthcare (DPAHS); WRITTEN ADVANCE DIRECTIVE: living will; specific preferences for: CPR; mechanical ventilation; artificial nutrition/hydration; hospitalization; POLST (PHYSICIAN ORDERS FOR LIFE-SUSTAINING TREATMENT): ACTIONABLE MEDICAL ORDERS (not just directives); SECTION A (CPR): YES CPR or DNR; SECTION B (MEDICAL INTERVENTIONS): Full treatment vs. Selective treatment vs. Comfort only; SECTION C (ARTIFICIAL NUTRITION): long-term; short-term; no artificial nutrition; MOLST (MEDICAL ORDERS FOR LIFE-SUSTAINING TREATMENT): similar; state-specific terminology; FOLLOWS PATIENT ACROSS SETTINGS; POLST replaces previous verbal orders; DECISION-MAKING CAPACITY ASSESSMENT: FOUR ELEMENTS (APPELBAUM): 1) UNDERSTAND information provided (can patient repeat diagnosis + options in own words?); 2) APPRECIATE how information applies to own situation; 3) REASON logically (weigh pros/cons; communicate reasoning); 4) EXPRESS CONSISTENT CHOICE (maintain and communicate decision); CAPACITY IS DECISION-SPECIFIC: may have capacity for simple decisions but not complex; FLUCTUATING CAPACITY in dementia: assess at time of decision; INCAPACITATED PATIENT: surrogate decision-making hierarchy; HEALTHCARE AGENT first; NEXT-OF-KIN (state hierarchy: spouse; adult children; parents; siblings; etc.); DECISION STANDARDS: SUBSTITUTED JUDGMENT (what would patient have wanted?); BEST INTEREST (when wishes unknown); PROGNOSTICATION: FAST SCALE (Functional Assessment Staging Test): stage 7c+ (loss of all intelligible speech; non-ambulatory; incontinent; <6 words; cannot sit independently); BIMS (Brief Interview for Mental Status); HOSPICE ELIGIBILITY: Medicare Hospice Benefit requires prognosis <=6 months + FAST 7c+; PROGNOSIS TABLES: Alzheimer Association; clinicians often overestimate prognosis in dementia | `text` |  |  |  |
-| Dementia ACP, BPSD, Safety, Caregiver Support, and End-of-Life Planning | Advance Care Planning in Dementia | `capacity_assessment` | Surrogate Decision-Making Hierarchy, Guardianship vs. Conservatorship, Dementia Crises (APS Referral for Suspected Elder Abuse), and Safety at Home Assessment | `select` |  |  |  |
-| Dementia ACP, BPSD, Safety, Caregiver Support, and End-of-Life Planning | Behavioral and Psychological Symptoms of Dementia (BPSD) and End-of-Life Care | `bpsd_overview` | BPSD Prevalence (>80% of Dementia), DICE Approach (Describe-Investigate-Create-Evaluate), Nonpharmacologic First, and TEEPA SNOW Dementia Communication Approach (BEHAVIORAL AND PSYCHOLOGICAL SYMPTOMS OF DEMENTIA (BPSD): PREVALENCE: >80% of people with dementia experience BPSD; TYPES: AGITATION/AGGRESSION; DEPRESSION; ANXIETY; APATHY; PSYCHOSIS (HALLUCINATIONS; DELUSIONS; PARANOIA); WANDERING; SLEEP DISTURBANCE; SEXUAL DISINHIBITION; SUNDOWNING (late afternoon/evening worsening); IMPACT: major cause of caregiver burden + nursing home placement; ASSESSMENT: rule out DELIRIUM first (acute change = infection; medication; pain; urinary retention; constipation); PAIN ASSESSMENT (nonverbal; PAINAD scale; FLACC scale); AIDES MNEMOIRES: DICE APPROACH (KALES et al.): DESCRIBE: what specifically is the behavior; when; where; who is present; INVESTIGATE: health causes (pain; constipation; UTI; medication side effect); unmet needs (hunger; cold; lonely; bored); environmental (noise; overstimulation); CAREGIVER FACTORS (approach; communication); CREATE: individualized plan; EVALUATE: monitor response; NONPHARMACOLOGIC APPROACHES (FIRST-LINE): PERSON-CENTERED CARE: individualized; maintain dignity; autonomy; TEEPA SNOW APPROACH: communication techniques for dementia; SENSORY STIMULATION: music therapy; aromatherapy; art therapy; pet therapy; STRUCTURED ACTIVITY: meaningful occupation; reminiscence; ENVIRONMENT: reducing noise; familiar objects; adequate lighting; safe wandering spaces; CAREGIVER TRAINING: education + communication techniques; AGITATION SPECIFIC: physical activity; massage; WHITE NOISE; VALIDATION THERAPY (Naomi Feil): enter patient reality; do not correct; BEHAVIORAL CHAIN ANALYSIS: antecedent-behavior-consequence (ABC) model; SLEEP HYGIENE: routine; light exposure; limited daytime sleeping; CAREGIVER SUPPORT: self-care; respite; support groups; dementia care consultant (ECHO-Dementia; Savvy Caregiver) | `text` |  |  |  |
-| Dementia ACP, BPSD, Safety, Caregiver Support, and End-of-Life Planning | Behavioral and Psychological Symptoms of Dementia (BPSD) and End-of-Life Care | `bpsd_pharmacotherapy` | Antipsychotic Black Box Warning (1.7x Death Risk Elderly Dementia), When to Use Antipsychotics (Severe Distress Threatening Self or Others), SSRIs for Depression/Agitation Citalopram CitAD Trial, and Tube Feeding Late-Stage Dementia Evidence of Harm | `select` |  |  |  |
-
-### Dementia Visit — `geriatrics_dementia_management_cf`
-
-Screen: 1 page(s) · 4 section(s) · 13 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Dementia Management Visit | Dementia Type and Stage | `dementia_type` | Dementia Subtype | `select` |  |  |  |
-| Dementia Management Visit | Dementia Type and Stage | `fastag_stage` | FAST Stage (Functional Assessment Staging for Alzheimer) | `select` |  |  |  |
-| Dementia Management Visit | Behavioral and Psychiatric Symptoms (BPSD) | `agitation` | Agitation / aggression (non-pharmacological first: redirection, sensory modulation, structured activities) | `checkbox` |  |  |  |
-| Dementia Management Visit | Behavioral and Psychiatric Symptoms (BPSD) | `psychosis` | Psychosis (hallucinations, delusions) — if DLB, AVOID typical antipsychotics (high mortality risk) | `checkbox` |  |  |  |
-| Dementia Management Visit | Behavioral and Psychiatric Symptoms (BPSD) | `sleep_disturbance` | Sleep disturbance / sundowning (structured sleep hygiene; melatonin low-dose; bright light therapy) | `checkbox` |  |  |  |
-| Dementia Management Visit | Behavioral and Psychiatric Symptoms (BPSD) | `wandering` | Wandering / elopement risk (ID bracelet, door alarms, Safe Return program, home locks) | `checkbox` |  |  |  |
-| Dementia Management Visit | Behavioral and Psychiatric Symptoms (BPSD) | `bpsd_management` | BPSD Management Plan (non-pharmacological tried first; pharmacological only if severe/refractory) | `textarea` |  |  |  |
-| Dementia Management Visit | Dementia-Specific Medications | `cholinesterase_inhibitor` | Cholinesterase Inhibitor (mild-moderate AD) | `select` |  |  |  |
-| Dementia Management Visit | Dementia-Specific Medications | `memantine` | Memantine (Namenda) prescribed (moderate-severe AD; NMDA receptor antagonist; can combine with ChEI) | `checkbox` |  |  |  |
-| Dementia Management Visit | Dementia-Specific Medications | `lecanemab` | Anti-amyloid therapy considered (lecanemab/donanemab) — requires amyloid confirmation + ARIA monitoring MRI | `checkbox` |  |  |  |
-| Dementia Management Visit | Dementia-Specific Medications | `safety_concern_driving` | Driving safety addressed (recommend driving evaluation or cessation; reported to DMV per state law if unsafe) | `checkbox` |  |  |  |
-| Dementia Management Visit | Caregiver Support | `caregiver_burden` | Caregiver Burden (Zarit Caregiver Burden Scale) | `select` |  |  |  |
-| Dementia Management Visit | Caregiver Support | `resources` | Caregiver Resources Connected (Alzheimer Association, adult day program, respite care, support group, legal/financial planning) | `textarea` |  |  |  |
-
-### Elder Abuse Screen — `elder_abuse_screening_cf`
-
-Screen: 1 page(s) · 3 section(s) · 14 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Elder Abuse and Neglect Screening | Clinical Indicators | `unexplained_injuries` | Unexplained injuries (bruises, burns, fractures) | `checkbox` |  |  |  |
-| Elder Abuse and Neglect Screening | Clinical Indicators | `inconsistent_history` | Inconsistent or implausible injury history | `checkbox` |  |  |  |
-| Elder Abuse and Neglect Screening | Clinical Indicators | `poor_hygiene` | Poor hygiene / malnutrition despite adequate resources | `checkbox` |  |  |  |
-| Elder Abuse and Neglect Screening | Clinical Indicators | `financial_exploitation` | Signs of financial exploitation (unpaid bills, sudden poverty) | `checkbox` |  |  |  |
-| Elder Abuse and Neglect Screening | Clinical Indicators | `isolation` | Caregiver prevents private conversation with patient | `checkbox` |  |  |  |
-| Elder Abuse and Neglect Screening | Clinical Indicators | `patient_fearful` | Patient appears fearful of caregiver | `checkbox` |  |  |  |
-| Elder Abuse and Neglect Screening | Clinical Indicators | `inappropriate_medication` | Inappropriate medication management (over/under-dosed) | `checkbox` |  |  |  |
-| Elder Abuse and Neglect Screening | Validated Screening Tool | `easi_score` | EASI Score (0-6; ≥2 = positive screen) | `number` |  |  |  |
-| Elder Abuse and Neglect Screening | Validated Screening Tool | `screen_positive` | Screen positive (EASI ≥2 or clinical concern) | `checkbox` |  |  |  |
-| Elder Abuse and Neglect Screening | Actions Taken | `private_interview_done` | Private interview with patient conducted (without caregiver) | `checkbox` |  |  |  |
-| Elder Abuse and Neglect Screening | Actions Taken | `social_work_consult` | Social work consulted | `checkbox` |  |  |  |
-| Elder Abuse and Neglect Screening | Actions Taken | `aps_reported` | Adult Protective Services (APS) report filed | `checkbox` |  |  |  |
-| Elder Abuse and Neglect Screening | Actions Taken | `mandatory_reporter_obligations_met` | Mandatory reporting obligations met (per state law) | `checkbox` |  |  |  |
-| Elder Abuse and Neglect Screening | Actions Taken | `safety_plan` | Safety Plan / Notes | `textarea` |  |  |  |
-
-### Falls Prevention — `geriatrics_falls_prevention_cf`
-
-Screen: 1 page(s) · 2 section(s) · 3 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Falls Prevention: Multifactorial Risk Assessment, Medication Review, Exercise, and Environmental Modification | Falls Risk Assessment, History, and Clinical Evaluation | `falls_class` | Falls Epidemiology: 30% Adults Above 65 Fall Annually; 50% Above 80; Most Common Cause Injury Death Elderly; History: Number Falls Past Year; Circumstances Fall; Injury; Fear of Falling; Gait Balance Assessment: Timed Up and Go TUG Above 12s High Risk; Berg Balance Scale 0-56 Below 45 Fall Risk; Gait Speed Below 0.8m/s Poor Prognosis; 30-Second Chair Stand; 4-Stage Balance Test; Orthostatic Hypotension 20/10 Drop Within 3M Standing; POMA Tinetti 0-28; Medications Contributing: Benzodiazepines Opioids Antipsychotics Antihypertensives Antiepileptics Alpha-Blockers; Polypharmacy Above 4; FRAX 10-Year Hip Fracture Probability; Vision Cataracts Glaucoma; Foot Care | `select` |  |  |  |
-| Falls Prevention: Multifactorial Risk Assessment, Medication Review, Exercise, and Environmental Modification | Falls Risk Assessment, History, and Clinical Evaluation | `falls_treatment` | Falls Prevention Interventions: Medication Review Deprescribe Benzodiazepines Opioids Antipsychotics; Beers Criteria High-Risk Medications PIMs; STOPP START Tool; Vitamin D Supplementation 800-1000 IU QD; Calcium 1200mg/day Diet Plus Supplement; Exercise Tai Chi 3x/Week 60min Otago Home Exercise Program; Balance Training Progressive Resistance; Physical Therapy; Bisphosphonate Alendronate 70mg QW Risedronate Zoledronic Acid FRAX-Guided; FRAX Calculation WHO 10-Year Hip Major Fracture Risk; Home Modification Grab Bars Bath Night Lights Remove Rugs Non-Slip; Vision Correction Cataracts Surgery; Podiatry Foot Care; Hearing Aid Cochlear; Hip Protectors; Orthostatic Hypotension Hydration Compression Stockings Midodrine Fludrocortisone -- FALLS PREVENTION INTERVENTIONS: MEDICATION REVIEW [HIGH-IMPACT; REVIEW ALL MEDICATIONS]: BEERS CRITERIA 2023 [AMERICAN GERIATRICS SOCIETY; PIMS [POTENTIALLY INAPPROPRIATE MEDICATIONS] IN ELDERLY]: HIGH-RISK FOR FALLS: BENZODIAZEPINES [ALL: DIAZEPAM; LORAZEPAM; TEMAZEPAM; CLONAZEPAM; Z-DRUGS [ZOLPIDEM; ZALEPLON; ESZOPICLONE]; STRONG AVOID REGARDLESS DOSE]; OPIOIDS [ALL OLDER ADULTS HIGH FALL RISK; DOSE-DEPENDENT]; ANTIPSYCHOTICS [TYPICAL+ATYPICAL; ORTHOSTASIS SEDATION]; FIRST-GEN ANTIHISTAMINES [DIPHENHYDRAMINE BENADRYL; SEDATING ANTICHOLINERGIC]; ALPHA-1 BLOCKERS [TAMSULOSIN TERAZOSIN; ORTHOSTASIS]; TRICYCLICS [AMITRIPTYLINE NORTRIPTYLINE; ANTICHOLINERGIC ORTHOSTASIS]; ANTIEPILEPTICS [GABAPENTIN PREGABALIN; SEDATION DIZZINESS]; STOPP/START TOOL [EUROPEAN VALIDATED ALTERNATIVE BEERS; STOPP = INAPPROPRIATE; START = MISSING BENEFICIAL]; DEPRESCRIBING [SLOW TAPER BENZO; BENZO WITHDRAWAL SEIZURES; OPIOID TAPER SCHEDULE; CONSULT PHARMACIST]; VITAMIN D AND CALCIUM: VITAMIN D [800-1000 IU/DAY; REDUCE FALLS 19% TRIALS; REDUCE FRACTURE; TARGET 25-OH-D ABOVE 20-30 ng/mL; DEFICIENCY EXTREMELY COMMON ELDERLY]; CALCIUM [1200 mg/DAY TOTAL; DIET PREFERRED [DAIRY; FORTIFIED]; SUPPLEMENT IF INSUFFICIENT; CARBONATE WITH FOOD; CITRATE WITHOUT FOOD]; EXERCISE [MOST EFFECTIVE SINGLE INTERVENTION]: TAI CHI [3X/WEEK SESSIONS; BALANCE IMPROVEMENT; RCT EVIDENCE FALL REDUCTION 48%; MOST STUDIED; GROUP CLASS OR HOME VIDEO; SUSTAINED MOTIVATION]; OTAGO EXERCISE PROGRAM [HOME-BASED; PHYSIOTHERAPIST-PRESCRIBED; STRENGTHENING+BALANCE; 4-6 INITIAL VISITS+HOME; REDUCES FALLS 35%]; PROGRESSIVE RESISTANCE TRAINING [LOWER EXTREMITY STRENGTHENING; ANKLE KNEE HIP]; BALANCE TRAINING [ROMBERG; TANDEM; SINGLE LEG; UNSTABLE SURFACE]; PHYSICAL THERAPY [INDIVIDUALIZED ASSESSMENT+PROGRAM; WALKING AIDS CANE WALKER; PROPER FIT]; OSTEOPOROSIS MANAGEMENT [FRAX CALCULATOR WHO; 10-YEAR PROBABILITY HIP+MAJOR FRACTURE; PHARMACOTHERAPY THRESHOLD VARIES]; BISPHOSPHONATES [MOST COMMON FIRST-LINE]: ALENDRONATE [FOSAMAX; 70 mg PO QW; TAKE FASTING 30 MIN BEFORE FOOD+WATER ONLY; STAY UPRIGHT 30 MIN; ESOPHAGEAL ULCER RISK]; RISEDRONATE [ACTONEL; 35 mg QW OR 150 mg QM]; ZOLEDRONIC ACID [RECLAST; 5 mg IV ANNUAL; CONVENIENT ADHERENCE; ACUTE PHASE REACTION FIRST DOSE]; DENOSUMAB [PROLIA; RANK-L INHIBITOR; 60 mg SQ Q6M; REBOUND FRACTURE RISK ON DISCONTINUATION; PREFER NOT TO STOP]; ROMOSOZUMAB [EVENITY; ANABOLIC+ANTI-RESORPTIVE; 210 mg SQ QM x12; CARDIOVASCULAR RISK CAUTION]; TERIPARATIDE [FORTEO; PTH ANALOG; ANABOLIC; SEVERE OSTEOPOROSIS; 20 mcg SQ QD; 2Y LIMIT]; HOME SAFETY MODIFICATION [OCCUPATIONAL THERAPY HOME VISIT]: INSTALL GRAB BARS [TOILET; SHOWER; BATHTUB]; ADEQUATE LIGHTING [NIGHTLIGHTS BEDROOM BATHROOM HALLWAY]; REMOVE HAZARDS [THROW RUGS CLUTTER CORDS]; NON-SLIP MATS SHOWER STRIPS; RAISE TOILET SEAT; HAND RAILS STAIRWAYS BOTH SIDES; VISION [CATARACTS SURGERY REDUCES FALLS; BIFOCAL AVOID OUTSIDE STAIRS; SINGLE VISION DISTANCE GLASSES OUTDOOR]; HEARING [AID IF DEFICIT]; FOOTWEAR [FIRM RUBBER SOLES; SECURE HEEL; LOW FLAT; AVOID SLIPPERS]; HIP PROTECTORS [REDUCES HIP FRACTURE 60% IF WORN; COMPLIANCE POOR; NURSING HOME POPULATIONS] | `text` |  |  |  |
-| Falls Prevention: Multifactorial Risk Assessment, Medication Review, Exercise, and Environmental Modification | Falls Prevention Management Notes | `falls_mgmt_notes` | Falls Prevention Notes and Geriatrics/Physical Therapy/Occupational Therapy Home Assessment/Pharmacy Medication Review/Endocrinology Osteoporosis/Ophthalmology/Audiology/Podiatry/Neurology/Primary Care/Social Work Coordination | `textarea` |  |  |  |
-
-### Falls Risk — `falls_risk_cf`
-
-Screen: 1 page(s) · 4 section(s) · 20 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Falls Risk Assessment | Fall History | `falls_12m` | Falls in Past 12 Months | `number` |  |  |  |
-| Falls Risk Assessment | Fall History | `injurious_fall` | Injurious fall (fracture, laceration, head injury) | `checkbox` |  |  |  |
-| Falls Risk Assessment | Fall History | `circumstances` | Circumstances of Most Recent Fall | `textarea` |  |  |  |
-| Falls Risk Assessment | Risk Factors | `orthostatic_hypotension` | Orthostatic hypotension confirmed (≥20 mmHg SBP drop) | `checkbox` |  |  |  |
-| Falls Risk Assessment | Risk Factors | `vision_impairment` | Vision impairment | `checkbox` |  |  |  |
-| Falls Risk Assessment | Risk Factors | `lower_extremity_weakness` | Lower extremity weakness | `checkbox` |  |  |  |
-| Falls Risk Assessment | Risk Factors | `neuropathy` | Peripheral neuropathy | `checkbox` |  |  |  |
-| Falls Risk Assessment | Risk Factors | `cognitive_impairment` | Cognitive impairment | `checkbox` |  |  |  |
-| Falls Risk Assessment | Risk Factors | `psychotropic_meds` | Psychotropic medications (benzodiazepines, antipsychotics, opioids) | `checkbox` |  |  |  |
-| Falls Risk Assessment | Risk Factors | `antihypertensives` | Antihypertensives contributing | `checkbox` |  |  |  |
-| Falls Risk Assessment | Risk Factors | `home_hazards` | Home environment hazards identified | `checkbox` |  |  |  |
-| Falls Risk Assessment | Functional Assessments | `tug` | TUG Test (seconds; >12 = high risk) | `number` |  |  |  |
-| Falls Risk Assessment | Functional Assessments | `30s_cst` | 30-Second Chair Stand Test (reps) | `number` |  |  |  |
-| Falls Risk Assessment | Functional Assessments | `sppb` | Short Physical Performance Battery (SPPB, 0-12) | `number` |  |  |  |
-| Falls Risk Assessment | Fall Prevention Interventions | `pt_balance` | PT for balance and strength training ordered | `checkbox` |  |  |  |
-| Falls Risk Assessment | Fall Prevention Interventions | `med_review` | Medication reconciliation / deprescribing done | `checkbox` |  |  |  |
-| Falls Risk Assessment | Fall Prevention Interventions | `vitamin_d` | Vitamin D supplementation (≥800 IU/day) | `checkbox` |  |  |  |
-| Falls Risk Assessment | Fall Prevention Interventions | `home_safety_eval` | Home safety evaluation ordered (OT) | `checkbox` |  |  |  |
-| Falls Risk Assessment | Fall Prevention Interventions | `hip_protectors` | Hip protectors offered | `checkbox` |  |  |  |
-| Falls Risk Assessment | Fall Prevention Interventions | `notes` | Assessment and Plan | `textarea` |  |  |  |

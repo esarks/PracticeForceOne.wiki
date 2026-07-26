@@ -1,8 +1,665 @@
 # CF Tracking — Field-Level Detail (part 33 of 41)
 
-Companion to [PracticeForceOneCFTracking](PracticeForceOneCFTracking). Domains in this part: **Scheduling**, **Orthopedics**, **Transplant Medicine**, **Vascular Surgery**, **Care Coordination**.
+Companion to [PracticeForceOneCFTracking](PracticeForceOneCFTracking). Domains in this part: **Neonatology**, **Hepatology**, **Palliative Care**, **Hematology/Oncology**, **Scheduling**, **Orthopedics**.
 
 Every field of every published CF definition in these domains, exactly as the runtime renders it (read live from `/api/form-configurations`). `bind` is the write target when the definition overrides the field id.
+
+## Neonatology
+
+### NICU Prematurity Management — `neonatology_prematurity_management_cf`
+
+Screen: 1 page(s) · 3 section(s) · 5 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Premature Infant — NICU Management and Developmental Follow-up | Gestational Age and Risk Stratification | `gestational_age` | Gestational Age at Birth | `select` |  |  |  |
+| Premature Infant — NICU Management and Developmental Follow-up | Gestational Age and Risk Stratification | `birth_weight` | Birth Weight (grams; VLBW <1500g; ELBW <1000g; ELBW 50% BPD; <750g = highest neurodevelopmental risk; plot on Fenton growth chart; SGA = below 10th percentile; IUGR evaluation; head circumference at birth) | `number` |  |  |  |
+| Premature Infant — NICU Management and Developmental Follow-up | Common Complications Monitoring | `respiratory` | Respiratory Support (RDS: surfactant (LISA or INSURE preferred over intubation if CPAP failure); CPAP 5-8 cmH2O; high-flow nasal cannula; caffeine citrate 20 mg/kg load then 5-10 mg/kg/day for apnea; methylxanthine until 34-35 weeks PMA; BPD: defined as O2 need at 36 weeks PMA; HFOV; inhaled corticosteroids; diuretics (furosemide/chlorothiazide); RSV prophylaxis (palivizumab) for <32 weeks or BPD) | `text` |  |  |  |
+| Premature Infant — NICU Management and Developmental Follow-up | Common Complications Monitoring | `nec` | NEC Prevention and Management | `select` |  |  |  |
+| Premature Infant — NICU Management and Developmental Follow-up | Developmental Follow-up Plan | `followup_plan` | NICU Follow-up Program (high-risk infant follow-up clinic; corrected age for all developmental milestones until 2 years for EPT; neurodevelopmental assessment at 18-24 months corrected age (Bayley-IV); early intervention services (IDEA Part C); ophthalmology for ROP; audiology hearing screen BEFORE discharge; ABR if failed OAE; head ultrasound for IVH grade 3 or above to MRI at term equivalent age; DQ/IQ testing at 5-6 years; occupational and physical therapy; social work support for NICU families) | `textarea` |  |  |  |
+
+### NICU: RDS / Surfactant — `nicu_rds_surfactant_cf`
+
+Screen: 1 page(s) · 2 section(s) · 10 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| RDS and Surfactant Therapy | RDS Assessment | `ga_at_treatment` | GA at Time of Treatment | `text` |  |  |  |
+| RDS and Surfactant Therapy | RDS Assessment | `weight` | Current Weight (g — surfactant dose based on weight) | `number` |  |  |  |
+| RDS and Surfactant Therapy | RDS Assessment | `rds_severity` | RDS Severity (by CXR and FiO2 requirement) | `select` |  |  |  |
+| RDS and Surfactant Therapy | RDS Assessment | `cxr_finding` | CXR Finding (ground-glass, air bronchograms, bell-shaped thorax) | `text` |  |  |  |
+| RDS and Surfactant Therapy | RDS Assessment | `fio2_pre` | FiO2 Prior to Surfactant (%) | `number` |  |  |  |
+| RDS and Surfactant Therapy | Surfactant Administration | `surfactant_agent` | Surfactant Agent | `select` |  |  |  |
+| RDS and Surfactant Therapy | Surfactant Administration | `dose_administered` | Dose Administered (mL/kg and total mL) | `text` |  |  |  |
+| RDS and Surfactant Therapy | Surfactant Administration | `route` | Administration Technique | `select` |  |  |  |
+| RDS and Surfactant Therapy | Surfactant Administration | `fio2_post` | FiO2 After Surfactant (% — >50% reduction = good response) | `number` |  |  |  |
+| RDS and Surfactant Therapy | Surfactant Administration | `repeat_dose` | Repeat dose given (within 6-12 hrs if still requiring FiO2 >0.30 on CPAP) | `checkbox` |  |  |  |
+
+### Neonatal Jaundice — `nicu_neonatal_jaundice_cf`
+
+Screen: 1 page(s) · 3 section(s) · 12 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Neonatal Hyperbilirubinemia Management | Risk Assessment | `gestational_age_weeks` | Gestational Age (weeks) | `number` |  |  |  |
+| Neonatal Hyperbilirubinemia Management | Risk Assessment | `postnatal_hours` | Age in Hours at Time of Bilirubin Measurement | `number` |  |  |  |
+| Neonatal Hyperbilirubinemia Management | Risk Assessment | `total_bilirubin` | Total Serum Bilirubin (TSB) in mg/dL | `number` |  |  |  |
+| Neonatal Hyperbilirubinemia Management | Risk Assessment | `direct_bilirubin` | Direct (Conjugated) Bilirubin in mg/dL (>1 mg/dL = cholestasis; evaluate for biliary atresia) | `number` |  |  |  |
+| Neonatal Hyperbilirubinemia Management | Risk Assessment | `bhutani_zone` | Bhutani Nomogram Zone (TSB plotted against age in hours) | `select` |  |  |  |
+| Neonatal Hyperbilirubinemia Management | Etiology Workup | `blood_type` | Blood Type and Coombs (maternal and infant — ABO incompatibility; Rh disease; DAT positive) | `text` |  |  |  |
+| Neonatal Hyperbilirubinemia Management | Etiology Workup | `hemolysis_screen` | Hemolysis screen sent (CBC, reticulocyte count, peripheral smear for spherocytes, LDH, G6PD if applicable) | `checkbox` |  |  |  |
+| Neonatal Hyperbilirubinemia Management | Etiology Workup | `etiology` | Identified Etiology | `select` |  |  |  |
+| Neonatal Hyperbilirubinemia Management | Treatment | `phototherapy` | Phototherapy initiated (intensive: >30 uW/cm2/nm; skin exposure maximized; eye protection; hydration) | `checkbox` |  |  |  |
+| Neonatal Hyperbilirubinemia Management | Treatment | `ivig` | IVIG given (isoimmune hemolytic disease: 0.5-1 g/kg over 2h; repeat in 12h if TSB continues rising) | `checkbox` |  |  |  |
+| Neonatal Hyperbilirubinemia Management | Treatment | `exchange_transfusion` | Double-volume exchange transfusion indicated / performed (TSB at exchange threshold on AAP nomogram; OR acute bilirubin encephalopathy signs) | `checkbox` |  |  |  |
+| Neonatal Hyperbilirubinemia Management | Treatment | `discharge_plan` | Discharge Follow-Up Plan (repeat TSB or TcB within 24-48h of discharge; lactation support if breastfeeding concerns) | `text` |  |  |  |
+
+### Neonatal Jaundice — `neonatology_jaundice_cf`
+
+Screen: 1 page(s) · 1 section(s) · 2 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Neonatal Jaundice — Evaluation and Phototherapy | Risk Stratification and Treatment | `nbj_f1` | Neonatal Hyperbilirubinemia: BILIRUBIN METABOLISM: Heme Catabolism Unconjugated Indirect (Lipid-Soluble; Crosses BBB; Neurotoxic) -> Conjugated by UDP-Glucuronosyltransferase -> Direct Bilirubin Water Soluble Excreted; PHYSIOLOGIC JAUNDICE (Visible Day 2-3; Peak Day 3-5; Under 12 mg/dL Term; Resolves By Day 7-14; Due Neonatal Polycythemia Shorter RBC Lifespan Immature Liver Conjugation; Safe; Normal); PATHOLOGIC (ANY of: Jaundice First 24H; TSB Rise Over 5 mg/dL/D; TSB Over Phototherapy Threshold; Direct Bilirubin Over 1 mg/dL or Over 20 pct Total; Persistent Over 2W Term or 3W Preterm); ETIOLOGY UNCONJUGATED: ABO INCOMPATIBILITY (Most Common Hemolytic; O Mother A or B Baby; Less Severe Than Rh; DAT May Be Weakly Positive; Spherocytes Smear); Rh INCOMPATIBILITY (D Antigen; Previously Sensitized Mother; SEVERE HYDROPS FETALIS; Anti-D Prophylaxis RhoGAM 28W + Within 72H Delivery); G6PD DEFICIENCY (X-Linked; Mediterranean African; Triggered Oxidant Stress Naphthalene Henna; Severe Jaundice Common Southeast Asian Mediterranean); CRIGGLER-NAJJAR (Very Rare; UGT1A1 Mutation; Severe; Exchange Transfusion Phototherapy); BREAST MILK JAUNDICE (Week 2-3; Factor Inhibits Glucuronidation; Benign; Continue Breastfeeding; Resolves 2-3W; Distinguished Breastfeeding Failure Jaundice Which Is Inadequate Intake Early); AAP 2022 GUIDELINES: UNIVERSAL SCREENING TSB Before Discharge; BHUTANI NOMOGRAM Hour-Specific (Plot TSB vs Age Hours; High Intermediate Low Zone; High = Action Required); TCBILI Transcutaneous Bilirubin Screening (Noninvasive; Confirm With TSB If Over Threshold or Near Treatment Level; Unreliable After Phototherapy) | `text` |  |  |  |
+| Neonatal Jaundice — Evaluation and Phototherapy | Risk Stratification and Treatment | `nbj_f2` | Phototherapy Thresholds and Exchange Transfusion | `select` |  |  |  |
+
+### Neonatal Jaundice (Phototherapy) — `neonatology_neonatal_jaundice_cf`
+
+Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Neonatal Jaundice — Bhutani Nomogram, Phototherapy, and Exchange | Assessment and Risk Stratification | `nomogram` | Bhutani Nomogram and Hour-Specific Assessment (serum bilirubin plotted against hour of life (6h-120h); low risk (<40th percentile), low-intermediate (40-75th), high-intermediate (75-95th), high risk (>95th percentile); measurement: TcB (transcutaneous bilirubin) screening then confirm with TSB; every-4-6h measurement for rising bilirubin; AAP 2022 guideline: UNIVERSAL bilirubin screening at 24-48h; phototherapy threshold tables based on age in hours + neurotoxicity risk factors; <=35 weeks gestational age: use gestational-age-specific tables; RISK FACTORS for neurotoxicity: isoimmune hemolytic disease (DAT+), G6PD deficiency, asphyxia, significant lethargy, temperature instability, sepsis, albumin <3 g/dL) | `text` |  |  |  |
+| Neonatal Jaundice — Bhutani Nomogram, Phototherapy, and Exchange | Assessment and Risk Stratification | `cause_workup` | Etiology Workup | `select` |  |  |  |
+| Neonatal Jaundice — Bhutani Nomogram, Phototherapy, and Exchange | Phototherapy and Exchange Transfusion | `phototherapy` | Phototherapy Protocol (AAP 2022; intensive phototherapy: irradiance >=30 microW/cm2/nm at 430-490 nm (blue-green spectrum); LED > fluorescent; BILI blanket (fiberoptic) for supplemental; maximize skin exposure: undress except diaper; eye protection; continuous monitoring; repeat TSB in 4-6h; discontinue when TSB 2-3 mg/dL below treatment threshold for age; rebound: recheck TSB 24h after discontinuation (especially if <38 weeks or hemolytic); AAP 2022 table: lower thresholds than 2004 guidelines for >=35 weeks; failure of phototherapy: TSB still rising or at exchange threshold despite 4-6h intense phototherapy; IVIG for isoimmune hemolytic disease: 0.5-1 g/kg (reduces need for exchange 2.7% to 1.5%)) | `text` |  |  |  |
+| Neonatal Jaundice — Bhutani Nomogram, Phototherapy, and Exchange | Phototherapy and Exchange Transfusion | `exchange_transfusion` | Exchange Transfusion | `select` |  |  |  |
+
+### Neonatal RDS — `neonatology_rds_surfactant_cf`
+
+Screen: 1 page(s) · 1 section(s) · 2 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Neonatal RDS — Surfactant Therapy and Ventilation | Pathophysiology, Prevention, and Treatment | `rds_f1` | Neonatal RDS Evaluation: PATHOPHYSIOLOGY (SURFACTANT DEFICIENCY Primary; Type II Pneumocytes Produce Surfactant; Mature By 34-36W Gestation; Surfactant Reduces Alveolar Surface Tension Prevents Collapse; IMMATURE LUNGS = Less Surfactant = Alveolar Atelectasis = V/Q Mismatch = Hypoxemia Hypercarbia = Increased Work Breathing; PROGRESSIVE RESPIRATORY FAILURE If Not Treated; EPIDEMIOLOGY: GA 28W = 80 pct RDS; GA 32W = 40 pct; GA 34W = 15 pct; GA 36W = 5 pct; Male > Female; Twin Second Born; Caesarean Without Labor; Maternal Diabetes; White Race; PRESENTATION: Onset Shortly After Birth Typically Worsens 24-48H; SIGNS: Tachypnea Over 60/Min; Grunting Expiratory Auto-PEEP; Nasal Flaring; Subcostal Intercostal Retractions; Cyanosis; CXR CLASSIC FINDINGS: Ground-Glass Opacification Diffuse; Air Bronchograms; Low Lung Volumes Atelectasis; Bell-Shaped Chest; SILVERMAN SCORE Severity (Upper Chest Retraction; Lower Chest Retraction; Xiphoid Retraction; Nares Dilation; Expiratory Grunt; 0-2 Mild; 3-6 Moderate; 7-10 Severe); DIFFERENTIAL (Transient Tachypnea Newborn TTN = Wet Lung Delayed Fluid Clearance; Self-Limited 24-48H; Prominent Perihilar Streaking CXR; Milder Course; PNEUMONIA Congenital GBS Beta-Hemolytic Strep Early Sepsis; Blood Culture Ampicillin Gentamicin; PNEUMOTHORAX Spontaneous Or Iatrogenic; DIAPHRAGMATIC HERNIA CDH Absent Bowel CXR; CHOANAL ATRESIA Bilateral Cannot Pass NG Tube); LABS: ABG Hypoxemia Hypercarbia Acidosis; CBC Blood Culture Sepsis Rule Out; Surfactant/Albumin Ratio Mature Over 55 mg/g; ECHO Echocardiogram Rule Congenital Heart PDA | `text` |  |  |  |
+| Neonatal RDS — Surfactant Therapy and Ventilation | Pathophysiology, Prevention, and Treatment | `rds_f2` | Surfactant Therapy, CPAP, Ventilation, and BPD | `select` |  |  |  |
+
+### Neonatal Sepsis — `nicu_sepsis_evaluation_cf`
+
+Screen: 1 page(s) · 3 section(s) · 8 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Neonatal Sepsis Evaluation and Management | Sepsis Risk Factors (EOS vs. LOS) | `sepsis_onset` | Onset Type | `select` |  |  |  |
+| Neonatal Sepsis Evaluation and Management | Sepsis Risk Factors (EOS vs. LOS) | `eos_risk_factors` | EOS Risk Factors (GBS+, ROM >18h, chorioamnionitis, maternal fever >38 deg C, GBS prophylaxis administered) | `textarea` |  |  |  |
+| Neonatal Sepsis Evaluation and Management | Sepsis Risk Factors (EOS vs. LOS) | `neonatal_sepsis_calculator` | Kaiser EOS Calculator Score (online tool; uses GA, ROM duration, maternal GBS status, intrapartum antibiotics, clinical illness — categorizes clinical management) | `text` |  |  |  |
+| Neonatal Sepsis Evaluation and Management | Clinical Presentation | `clinical_signs` | Clinical Signs (temperature instability, apnea/bradycardia, tachycardia, hypotension, poor perfusion, hypoglycemia, lethargy, seizure) | `textarea` |  |  |  |
+| Neonatal Sepsis Evaluation and Management | Clinical Presentation | `clinical_score` | Clinical Appearance | `select` |  |  |  |
+| Neonatal Sepsis Evaluation and Management | Workup and Treatment | `blood_culture` | Blood culture drawn (minimum 1 mL; BEFORE antibiotics; note: LP if clinically stable and full workup) | `checkbox` |  |  |  |
+| Neonatal Sepsis Evaluation and Management | Workup and Treatment | `empiric_antibiotics` | Empiric Antibiotic Regimen | `select` |  |  |  |
+| Neonatal Sepsis Evaluation and Management | Workup and Treatment | `antibiotic_duration` | Planned Antibiotic Duration | `select` |  |  |  |
+
+### Neonatal Sepsis (EOS/LOS) — `neonatology_neonatal_sepsis_cf`
+
+Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Neonatal Sepsis — EOS Calculator, Antibiotics, and CSF | Early Onset Sepsis Risk Assessment | `eos_calc` | Early Onset Sepsis (EOS) Risk Stratification (EOS: <72 hours of life; primarily GBS + E. coli (preterm); SAFEEST CALCULATOR (Kaiser Neonatal EOS Calculator): INPUTS: gestational age; highest maternal intrapartum temperature; GBS status (positive, negative, unknown); ROM duration; intrapartum antibiotics (GBS-adequate: penicillin/ampicillin >=4 hours before delivery); OUTPUT: probability of sepsis per 1000 live births; CLINICAL CONDITION OVERLAY: well-appearing: observe; equivocal: observe with labs; clinical illness: empiric antibiotics; THRESHOLD FOR EMPIRIC TX: AAP 2022: illness status drives decision more than calculator probability; GBS PROPHYLAXIS: penicillin G (preferred) or ampicillin; IF PENICILLIN ALLERGIC: low-risk allergy: cefazolin; high-risk allergy (anaphylaxis): clindamycin (if GBS susceptible, tested at 35-37 weeks) or vancomycin; CHORIOAMNIONITIS/IAI: broadens antibiotic recommendation for neonate; RISK FACTORS: GBS+ untreated; ROM >18h; prematurity <37 weeks; intrapartum temperature >100.4F; FULL TERM WELL-APPEARING with NO risk factors: no labs or antibiotics required (ACOG 2020) | `text` |  |  |  |
+| Neonatal Sepsis — EOS Calculator, Antibiotics, and CSF | Early Onset Sepsis Risk Assessment | `los` | Late Onset Sepsis (LOS) and Risk Factors | `select` |  |  |  |
+| Neonatal Sepsis — EOS Calculator, Antibiotics, and CSF | Empiric Antibiotics and CSF Interpretation | `antibiotics` | Empiric Antibiotic Regimens (EOS EMPIRIC: ampicillin 50 mg/kg Q12h (q8h if >7 days GA-based) + gentamicin 4 mg/kg Q24-36h (extended interval dosing; once daily dosing; monitor troughs); COVERS: GBS, E. coli, Listeria; GBS is universally ampicillin-susceptible; TRANSITION: narrow if blood culture + within 36-48h; LOS EMPIRIC IN NICU: vancomycin + gentamicin (or cefotaxime); VANCOMYCIN: covers MRSA + CoNS (most CoNS resist oxacillin); TARGET AUC 400-600 (AUC-guided dosing; ASHP 2020 guidance); avoid trough-only monitoring; gentamicin covers gram negatives; CANDIDA IN NICU: amphotericin B deoxycholate (0.5-1 mg/kg QD) OR micafungin (4-10 mg/kg QD; preferred for Candida); fluconazole prophylaxis in VLBW (<1500g) in high-incidence units; DURATION: EOS blood culture negative + well-appearing: 36-48h then discontinue; EOS GBS bacteremia without meningitis: 10 days; EOS GBS meningitis: 14-21 days; LOS CoNS line-associated: 7-10 days (remove line); LOS MRSA bacteremia: 14 days from first negative culture) | `text` |  |  |  |
+| Neonatal Sepsis — EOS Calculator, Antibiotics, and CSF | Empiric Antibiotics and CSF Interpretation | `csf` | CSF Interpretation in Neonates | `select` |  |  |  |
+
+## Hepatology
+
+### Acute Liver Failure — `hepatology_acute_liver_failure_cf`
+
+Screen: 1 page(s) · 2 section(s) · 8 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Acute Liver Failure (ALF) Management | ALF Diagnosis | `alf_criteria` | ALF criteria met: INR >=1.5 + hepatic encephalopathy in patient WITHOUT pre-existing liver disease within 26 weeks of jaundice onset | `checkbox` |  |  |  |
+| Acute Liver Failure (ALF) Management | ALF Diagnosis | `etiology` | Etiology | `select` |  |  |  |
+| Acute Liver Failure (ALF) Management | ALF Diagnosis | `kings_college_criteria` | Kings College Criteria (poor prognosis without transplant) | `select` |  |  |  |
+| Acute Liver Failure (ALF) Management | ICU Management | `nac` | N-acetylcysteine (NAC) initiated (APAP overdose: standard 21h IV protocol; non-APAP ALF: IV NAC improves transplant-free survival) | `checkbox` |  |  |  |
+| Acute Liver Failure (ALF) Management | ICU Management | `cerebral_edema` | Cerebral Edema Management (Grade III-IV HE: ICP monitoring consideration; mannitol 20% 1g/kg; head-of-bed 30 degrees; Na target 145-155; hypothermia if refractory; lactulose avoided in ALF) | `textarea` |  |  |  |
+| Acute Liver Failure (ALF) Management | ICU Management | `coagulopathy` | Coagulopathy Management (avoid FFP unless invasive procedure — worsens ICP/volume; Vitamin K 10 mg IV x 3 days; VHA-guided transfusion if bleeding) | `text` |  |  |  |
+| Acute Liver Failure (ALF) Management | ICU Management | `renal_support` | Continuous renal replacement therapy (CRRT) if HRS-AKI or hyperammonemia not clearing — avoid large fluid shifts | `checkbox` |  |  |  |
+| Acute Liver Failure (ALF) Management | ICU Management | `transplant_contact` | Liver transplant center contacted (KCC criteria or rapidly worsening — transfer if meets Status 1A criteria; do not delay) | `checkbox` |  |  |  |
+
+### Cirrhosis Complications — `hepatology_cirrhosis_complications_cf`
+
+Screen: 1 page(s) · 1 section(s) · 2 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Cirrhosis — Complications and Management | Ascites, SBP, and Encephalopathy | `cirrh_f1` | Cirrhosis Complications: MELD SCORE (Model End-Stage Liver Disease; 6-40; Under 15 Surgery Low Risk; 15-20 Moderate; Over 25 High Perioperative Mortality; MELD-Na Score; MELD 3.0 Newer; Transplant Listing Over 15 UNOS; MELDNa Preferred If Na Under 125); ASCITES: SAAG SERUM-ASCITES ALBUMIN GRADIENT (Over 1.1 = Portal Hypertension Etiology; Under 1.1 = TB Malignancy Pancreatitis Cardiac If BNP High); SODIUM RESTRICT Under 2g QD; SPIRONOLACTONE 100 mg QD + Furosemide 40 mg QD (Titrate 100:40 Ratio; Max 400/160 mg; Monitor Creatinine K+; Spiro Gynecomastia); PARACENTESIS THERAPEUTIC (Large Volume Paracentesis LVP; Refractory; Drain All; Albumin 6-8g Per Liter Over 5L Prevent PICD Post-Infusion Circulatory Dysfunction); REFRACTORY ASCITES = TIPS or Transplant; SPONTANEOUS BACTERIAL PERITONITIS (SBP): PMN Over 250 Cells Ascitic Fluid (Treat Even Without Culture; E. Coli Klebsiella Pneumo Most Common); Treat: Cefotaxime 2g IV Q8H x 5D (Standard); Ceftriaxone 1g IV QD Equivalent; Albumin 1.5g/kg Day 1 + 1g/kg Day 3 (Prevent HRS; SORT Trial); PROPHYLAXIS: Norfloxacin 400 mg QD (Prior SBP; Protein Under 1.5 g/dL; Child Pugh C; Creatinine Over 1.2; TMP-SMX DS Alternative; Rifaximin Secondary); HEPATIC ENCEPHALOPATHY (HE): PRECIPITANTS: Infection; GI Bleed; Constipation; Sedatives; Renal Failure; Hyponatremia; TREAT PRECIPITANT; Lactulose 30 mL BID-QID (2-3 Stools/D; HE Episodes Reduce; Adjust Dose); Rifaximin 550 mg BID (Secondary Prophylaxis After 1 Episode; Superior Lactulose Recurrence) | `text` |  |  |  |
+| Cirrhosis — Complications and Management | Ascites, SBP, and Encephalopathy | `cirrh_f2` | Varices, HRS, HCC, and Transplant | `select` |  |  |  |
+
+### Cirrhosis Management — `hepatology_cirrhosis_management_cf`
+
+Screen: 1 page(s) · 3 section(s) · 9 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Cirrhosis Complications Management | Cirrhosis Severity Assessment | `child_pugh` | Child-Pugh Score (A/B/C) | `select` |  |  |  |
+| Cirrhosis Complications Management | Cirrhosis Severity Assessment | `meld_score` | MELD-Na Score (organ allocation priority; MELD-Na >15 = transplant evaluation; >25 = high waitlist priority) | `number` |  |  |  |
+| Cirrhosis Complications Management | Cirrhosis Severity Assessment | `etiology` | Cirrhosis Etiology | `select` |  |  |  |
+| Cirrhosis Complications Management | Complication Management | `ascites` | Ascites Management | `select` |  |  |  |
+| Cirrhosis Complications Management | Complication Management | `varices` | Esophageal Variceal Status | `select` |  |  |  |
+| Cirrhosis Complications Management | Complication Management | `hepatic_encephalopathy` | Hepatic Encephalopathy (West Haven Grade) | `select` |  |  |  |
+| Cirrhosis Complications Management | Complication Management | `he_treatment` | HE Treatment (lactulose 30-60 mL TID: 2-3 soft stools per day; rifaximin 550 mg BID secondary prophylaxis; identify precipitant: GI bleed, infection, constipation, renal failure) | `text` |  |  |  |
+| Cirrhosis Complications Management | HCC Surveillance | `surveillance_on_schedule` | HCC surveillance on schedule (liver ultrasound + AFP q6 months — all cirrhosis patients regardless of etiology) | `checkbox` |  |  |  |
+| Cirrhosis Complications Management | HCC Surveillance | `hcc_detected` | HCC detected — BCLC staging, multidisciplinary tumor board, curative vs. palliative options (ablation, TACE, TARE, transplant, sorafenib/lenvatinib) | `checkbox` |  |  |  |
+
+### Hepatitis B — `hepatology_viral_hepatitis_b_cf`
+
+Screen: 1 page(s) · 1 section(s) · 2 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Chronic Hepatitis B — Serologies and Treatment | Serologic Interpretation and Treatment | `hbv_f1` | HBV Serology and Natural History: SEROLOGY INTERPRETATION: HBsAg POSITIVE = Currently Infected (Acute or Chronic); Anti-HBs POSITIVE = Immune (Vaccination or Prior Infection); Anti-HBc POSITIVE = Exposed (Core Antibody Never Goes Away; IgM = Acute; IgG = Old Exposure); HBeAg POSITIVE = High Replication E Antigen; Anti-HBe = Seroconversion Lower Replication; HBV DNA PCR = Quantitative Viral Load (Definitive Replication); PHASES OF CHRONIC INFECTION: IMMUNE TOLERANT (HBeAg+; High DNA; Normal ALT; Young; No Treatment; Asia Perinatal); IMMUNE ACTIVE HBeAg+ HEPATITIS (High DNA Over 20K; Elevated ALT; Inflammation Fibrosis; TREAT); INACTIVE CARRIER (Anti-HBe+; DNA Under 2000; Normal ALT; Low Risk; Monitor Q6-12M); IMMUNE ACTIVE HBeAg- HEPATITIS (Anti-HBe+; DNA Over 2000; Elevated ALT; Treat; HBV Precore Mutant); HBsAg CLEARANCE (Functional Cure; Seroconvert Anti-HBs; Under 1 pct Per Year; Near Cure State); OCCULT HBV (HBsAg Neg; DNA Low Positive; Anti-HBc+; Reactivation Risk Immunosuppression); REACTIVATION RISK (Rituximab Anti-CD20 Highest Risk; Steroids 40 mg Over 4W; TNF-i; Stem Cell; All Anti-CD20 = HBV Prophylaxis Regardless); SCREENING: USPSTF Grade B (All Adults Screen Once; Pregnant Women Each Pregnancy; Vaccinate Non-Immune); HBV PREVALENCE: Asia Sub-Saharan Africa (8-12 pct); USA 0.3 pct; DELTA VIRUS (HDV Superinfection CHB; Worse Outcome; Prevent With HBV Vaccine; Bulevirtide FDA 2020 Europe) | `text` |  |  |  |
+| Chronic Hepatitis B — Serologies and Treatment | Serologic Interpretation and Treatment | `hbv_f2` | Antiviral Therapy and HCC Surveillance | `select` |  |  |  |
+
+### Hepatitis B (Antiviral + HCC) — `hepatology_hepatitis_b_cf`
+
+Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Hepatitis B — Phase Classification, Treatment, and HCC Surveillance | CHB Phase Classification | `hbv_phases` | Chronic HBV Phase (AASLD/EASL 2023) | `select` |  |  |  |
+| Hepatitis B — Phase Classification, Treatment, and HCC Surveillance | CHB Phase Classification | `screening_treatment` | HBsAg Screening and Universal Vaccination (USPSTF 2020: screen all adults 18-79 years for HBV; CDC 2023: one-time HBsAg testing for all adults; hepatitis B vaccine: 3-dose series (0, 1, 6 months) or 2-dose Heplisav-B (0, 1 month); Heplisav-B: higher seroprotection rate 90% vs. Engerix-B 71% in adults >60; universal vaccination for all infants (birth, 2, 6 months); HBV-HIV co-infection: use TDF-containing ART (TDF + FTC = Truvada); entecavir: less preferred in HIV (low-level activity against HIV); HBV reactivation: screen all patients starting immunosuppression (rituximab, TNF inhibitors, steroids); prophylaxis with ETV or TAF if HBsAg+ or anti-HBc+) | `text` |  |  |  |
+| Hepatitis B — Phase Classification, Treatment, and HCC Surveillance | HCC Surveillance and Antiviral Goals | `hcc_surveillance` | HCC Surveillance and Treatment Goals | `select` |  |  |  |
+| Hepatitis B — Phase Classification, Treatment, and HCC Surveillance | HCC Surveillance and Antiviral Goals | `antiviral_goals` | Antiviral Treatment Goals (primary: suppress HBV DNA to undetectable; secondary: normalize ALT; prevent fibrosis progression; reduce HCC risk (CHB antivirals: 50-80% HCC risk reduction in cirrhosis); HBsAg loss/seroconversion: most durable endpoint; rare on oral antivirals; PEG-IFN: 3-7% HBsAg loss at 48 weeks; novel agents in trials: TLR7 agonists, capsid assembly modulators (CAMs), siRNA (JNJ-3989; ARC-520), antisense oligonucleotides targeting HBsAg; functional cure HBsAg loss target for novel combinations; resistance: ETV resistance in LAM-experienced patients; TDF/TAF: no resistance reported; barriers to resistance monitoring: viral load + genotyping if VL blips) | `text` |  |  |  |
+
+### Hepatitis B Management — `hepatology_hepatitis_b_management_cf`
+
+Screen: 1 page(s) · 3 section(s) · 15 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Hepatitis B Virus (HBV) Management | Serology and Phase Classification | `hbv_surface_ag` | HBsAg (Hepatitis B Surface Antigen) | `select` |  |  |  |
+| Hepatitis B Virus (HBV) Management | Serology and Phase Classification | `hbv_eag` | HBeAg Status | `select` |  |  |  |
+| Hepatitis B Virus (HBV) Management | Serology and Phase Classification | `hbv_dna` | HBV DNA (IU/mL and log10) — viremia level drives treatment decisions; undetectable on therapy = virologic response | `text` |  |  |  |
+| Hepatitis B Virus (HBV) Management | Serology and Phase Classification | `hbv_phase` | HBV Infection Phase (EASL/AASLD Classification) | `select` |  |  |  |
+| Hepatitis B Virus (HBV) Management | Serology and Phase Classification | `hbv_genotype` | HBV Genotype (A-J) — impacts treatment response; genotype A/B respond better to PEG-IFN; clinical significance mainly when considering interferon | `text` |  |  |  |
+| Hepatitis B Virus (HBV) Management | Laboratory Evaluation | `hbv_alt` | ALT and AST (U/L) — upper limit of normal (ULN) definition: AASLD 2023: ALT ULN 35 U/L males, 25 U/L females; most labs use 40-55 U/L — document local ULN | `text` |  |  |  |
+| Hepatitis B Virus (HBV) Management | Laboratory Evaluation | `hbv_fibrosis` | Fibrosis Assessment | `select` |  |  |  |
+| Hepatitis B Virus (HBV) Management | Laboratory Evaluation | `hbv_cbc_plt` | Platelet Count and INR — thrombocytopenia or INR prolongation suggests cirrhosis | `text` |  |  |  |
+| Hepatitis B Virus (HBV) Management | Laboratory Evaluation | `hbv_hiv_cotest` | HIV Co-infection | `select` |  |  |  |
+| Hepatitis B Virus (HBV) Management | Antiviral Treatment and Surveillance | `hbv_treatment_indication` | Treatment Indication | `select` |  |  |  |
+| Hepatitis B Virus (HBV) Management | Antiviral Treatment and Surveillance | `hbv_antiviral` | Antiviral Agent | `select` |  |  |  |
+| Hepatitis B Virus (HBV) Management | Antiviral Treatment and Surveillance | `hbv_treatment_response` | Treatment Response | `select` |  |  |  |
+| Hepatitis B Virus (HBV) Management | Antiviral Treatment and Surveillance | `hbv_hcc_surveillance` | HCC Surveillance Protocol | `select` |  |  |  |
+| Hepatitis B Virus (HBV) Management | Antiviral Treatment and Surveillance | `hbv_vaccination_household` | Household Contact Vaccination | `select` |  |  |  |
+| Hepatitis B Virus (HBV) Management | Antiviral Treatment and Surveillance | `hbv_notes` | HBV Management Notes and Specialist Coordination | `textarea` |  |  |  |
+
+### Hepatitis C — `hepatology_viral_hepatitis_c_cf`
+
+Screen: 1 page(s) · 1 section(s) · 2 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Chronic Hepatitis C — DAA Treatment | Diagnosis and Pangenotypic DAA Regimens | `hcv_f1` | HCV Evaluation: DIAGNOSIS: ELISA Anti-HCV Screen (Reactive = Confirm); HCV RNA PCR CONFIRM (Distinguish Resolved vs Active; 4-6W After Exposure NAAT Window); HCV RNA QUANTITATIVE (Baseline Viral Load; Monitor Treatment); HCV GENOTYPE (1-6; Genotype 1 Most Common USA 70 pct; Genotype 1a Higher Resistance Barrier NS5A; Genotype 3 Fatty Liver; Genotype 2 Pangenotypic Easier; PANGENOTYPIC DAAs Now Available GT1-6); AASLD IDSA HCV GUIDANCE: TEST TREAT CURE PARADIGM; SCREENING USPSTF GRADE B: All Adults 18-79 Once; Repeat Annually PWID; Annual Transgender Women; Pregnant Each Pregnancy; FIBROSIS STAGING: FIB-4 INDEX (Age x AST / PLT x sqrt-ALT; Under 1.30 F0-F1 Low Fibrosis; Over 3.25 Advanced F3-F4; 1.30-3.25 Indeterminate = Elastography FibroScan kPa or APRI); LIVER BIOPSY Not Required Treatment Decision Modern Era; DECOMPENSATED CIRRHOSIS (Jaundice Ascites Varices Encephalopathy = HIGH-RISK REGIMENS; Avoid NS3/4A PI; Use SOF-VEL +/- RBV; Refer Transplant); CONTRAINDICATIONS: Pregnancy (Ribavirin Teratogenic B Category; Sofosbuvir Ledipasvir Safe But Not Studied; Defer Until After If Possible; Emergency Individualize); eGFR Under 30 (Sofosbuvir Renal Dose Accumulation; MAVYRET GLE/PIB Preferred) | `text` |  |  |  |
+| Chronic Hepatitis C — DAA Treatment | Diagnosis and Pangenotypic DAA Regimens | `hcv_f2` | DAA Regimen Selection and Post-SVR Care | `select` |  |  |  |
+
+### Liver Transplant Eval — `hepatology_liver_transplant_eval_cf`
+
+Screen: 1 page(s) · 3 section(s) · 11 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Liver Transplant Evaluation | Transplant Indication and Eligibility | `indication` | Primary Indication | `select` |  |  |  |
+| Liver Transplant Evaluation | Transplant Indication and Eligibility | `contraindications` | Absolute Contraindications Evaluated (uncontrolled extrahepatic malignancy, uncontrolled infection/sepsis, advanced cardiopulmonary disease, active SUD, non-adherence pattern) | `textarea` |  |  |  |
+| Liver Transplant Evaluation | Pre-Transplant Evaluation Checklist | `cardiac_eval` | Cardiac evaluation (DOBUTAMINE STRESS ECHO or coronary CTA; portopulmonary HTN screen: ECHO PA pressure; hepatopulmonary syndrome: shunt fraction) | `checkbox` |  |  |  |
+| Liver Transplant Evaluation | Pre-Transplant Evaluation Checklist | `pulmonary_eval` | Pulmonary evaluation (PFTs; hepatopulmonary syndrome: PaO2 <60 on RA with + shunt fraction = MELD exception points) | `checkbox` |  |  |  |
+| Liver Transplant Evaluation | Pre-Transplant Evaluation Checklist | `renal_eval` | Renal evaluation (GFR; HRS vs. CKD — consider SLKT if CKD stage 4+ or on dialysis >8 weeks) | `checkbox` |  |  |  |
+| Liver Transplant Evaluation | Pre-Transplant Evaluation Checklist | `social_eval` | Psychosocial evaluation (compliance history, social support, AUD evaluation, financial resources, understanding of transplant commitment) | `checkbox` |  |  |  |
+| Liver Transplant Evaluation | Pre-Transplant Evaluation Checklist | `infectious_screening` | Infectious screening (HIV, HBV, HCV, CMV, EBV, VZV, TB quantiferon; vaccinations updated) | `checkbox` |  |  |  |
+| Liver Transplant Evaluation | Pre-Transplant Evaluation Checklist | `malignancy_screening` | Cancer screening (colonoscopy, pap/mammogram, PSA, chest CT — exclude occult malignancy) | `checkbox` |  |  |  |
+| Liver Transplant Evaluation | UNOS Listing Details | `listing_status` | UNOS Listing Status | `select` |  |  |  |
+| Liver Transplant Evaluation | UNOS Listing Details | `blood_type` | Blood Type (ABO compatibility and cross-match for donor matching) | `text` |  |  |  |
+| Liver Transplant Evaluation | UNOS Listing Details | `weight_height` | Weight and Height (graft size matching — adult vs. split/living donor) | `text` |  |  |  |
+
+### MASLD/NASH — `hepatology_masld_cf`
+
+Screen: 1 page(s) · 1 section(s) · 2 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| MASLD — Metabolic Dysfunction-Associated Steatotic Liver Disease | Staging and Management | `masld_f1` | MASLD Diagnosis (2023 Nomenclature Replaces NAFLD): CRITERIA: Hepatic Steatosis Over 5 pct + At Least 1 Metabolic Risk (BMI Over 25; DM2; Dyslipidemia; Hypertension; Waist Circumference Over 94M 80F); WORKUP: LFTs (AST/ALT Often Under 3x; May Be Normal); Ultrasound Screening (Low Cost; Moderate Sensitivity); FibroScan CAP (Controlled Attenuation Parameter Steatosis; kPa Fibrosis); FIB-4 SCORE (Age x AST / PLT x sqrt ALT; Under 1.3 Low Risk F0-F1; Over 2.67 High Risk F3-F4; Intermediate 1.3-2.67 Consider MRE or Liver Biopsy); MR ELASTOGRAPHY Gold Standard Non-Invasive Fibrosis; LIVER BIOPSY: Staging NAS Score (Steatosis+Lobular Inflammation+Ballooning); F0-F4 Fibrosis; MASH = NASH = Steatohepatitis; COMPLICATIONS: Cirrhosis (F4); Portal HTN; Varices; HCC Risk Even Pre-Cirrhosis MASH | `text` |  |  |  |
+| MASLD — Metabolic Dysfunction-Associated Steatotic Liver Disease | Staging and Management | `masld_f2` | MASLD Pharmacotherapy | `select` |  |  |  |
+
+### Metabolic Liver — `hepatology_metabolic_liver_cf`
+
+Screen: 1 page(s) · 1 section(s) · 2 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Metabolic Liver Disease — Wilson Disease and Hemochromatosis | Wilson Disease, Hemochromatosis, and Other Inherited | `met_f1` | Wilson Disease and Hemochromatosis: WILSON DISEASE (ATP7B Mutation Autosomal Recessive; Copper Accumulation Liver Brain Eye; Prevalence 1/30K; PRESENT 5-35Y; LIVER Hepatitis Cirrhosis Fulminant ALF; NEUROPSYCHIATRIC Dysarthria Tremor Ataxia Choreoathetosis Psychiatric; KAYSER-FLEISCHER KF RINGS (Copper Descemet Membrane; Slit-Lamp REQUIRED; Absent Hepatic Only KF; Present 95 pct Neurologic; SUNFLOWER CATARACT; LABS: CERULOPLASMIN UNDER 20 mg/dL Most Under 10; Normal Does Not Exclude; 24H URINE COPPER Over 100 mcg/Day Diagnostic; Elevated Over 200 Penicillamine Challenge; LIVER BIOPSY Copper Quantification Gold Standard Over 250 mcg/g; ALT Normal Or Elevated; Hemolytic Anemia Non-Immune; COMBS Negative; ALP LOW In ALF Wilson Unusual; BRAIN MRI T2 Putamen Thalamus; DIAGNOSIS: 2 Of 3 (KF Rings + Ceruloplasmin Under 20 + Urine Copper Over 100; Or Liver Biopsy Copper Over 250; Or GENETIC ATP7B MUTATION; SCORING SYSTEMS LEIPZIG SCORE; TREATMENT WILSON DISEASE: PENICILLAMINE D-Pen 500-1500 mg BID-TID Cu Chelation; NEUROLOGIC PARADOXICAL WORSENING 10-20 pct First 6M; Rash Nephrotic Syndrome Bone Marrow Suppression; TRIENTINE TRIEN 500-750 mg BID TID PREFERRED Less Toxic Than Penicillamine; ZINC 25-50 mg TID ELEMENTAL Blocks Intestinal Absorption Maintenance; TETRATHIOMOLYBDATE Experimental; ALF WILSON LIVER TRANSPLANT Urgent; MAINTAIN LIFELONG TREATMENT; HEREDITARY HEMOCHROMATOSIS HH (HFE Gene; C282Y Most Common Caucasian 1/300; Autosomal Recessive; Iron Overload Liver Heart Pancreas Joints Pituitary) | `text` |  |  |  |
+| Metabolic Liver Disease — Wilson Disease and Hemochromatosis | Wilson Disease, Hemochromatosis, and Other Inherited | `met_f2` | Hemochromatosis Treatment and Other Metabolic Liver | `select` |  |  |  |
+
+### NAFLD / MASLD — `hepatology_nafld_nash_cf`
+
+Screen: 1 page(s) · 3 section(s) · 11 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| NAFLD / MASLD / NASH Evaluation and Management | Diagnosis and Staging | `diagnosis_type` | Diagnosis Type | `select` |  |  |  |
+| NAFLD / MASLD / NASH Evaluation and Management | Diagnosis and Staging | `fib4` | FIB-4 Score (age x AST) / (platelets x sqrt ALT); <1.30 = low risk F0-F1; >2.67 = high risk F3-F4) | `number` |  |  |  |
+| NAFLD / MASLD / NASH Evaluation and Management | Diagnosis and Staging | `elastography` | Liver Elastography (FibroScan kPa; <8 = F0-F2; 8-13 = F3; >13 = F4 cirrhosis; CAP score for steatosis grade) | `text` |  |  |  |
+| NAFLD / MASLD / NASH Evaluation and Management | Diagnosis and Staging | `biopsy_performed` | Liver biopsy performed (NAS score: steatosis + inflammation + ballooning; NASH = NAS >=5; evaluate for clinical trials) | `checkbox` |  |  |  |
+| NAFLD / MASLD / NASH Evaluation and Management | Cardiometabolic Risk Factor Management | `weight_loss_goal` | Weight Loss Goal (5% = steatosis improvement; 7-10% = MASH improvement; >10% = fibrosis regression; lifestyle cornerstone) | `text` |  |  |  |
+| NAFLD / MASLD / NASH Evaluation and Management | Cardiometabolic Risk Factor Management | `exercise` | Exercise Prescription (150-300 min/week moderate aerobic + resistance training; reduces liver fat independent of weight loss) | `text` |  |  |  |
+| NAFLD / MASLD / NASH Evaluation and Management | Cardiometabolic Risk Factor Management | `diabetes_management` | Diabetes management optimized (GLP-1 RA preferred — semaglutide shows 59% NASH resolution in NASH-CKD trials; SGLT2i also beneficial) | `checkbox` |  |  |  |
+| NAFLD / MASLD / NASH Evaluation and Management | Cardiometabolic Risk Factor Management | `lipids` | Dyslipidemia treated (statins safe in NAFLD/MASH even with elevated baseline AST/ALT; statin hepatotoxicity is rare) | `checkbox` |  |  |  |
+| NAFLD / MASLD / NASH Evaluation and Management | Pharmacotherapy (MASH-Specific) | `approved_treatments` | FDA-Approved MASH Treatment | `select` |  |  |  |
+| NAFLD / MASLD / NASH Evaluation and Management | Pharmacotherapy (MASH-Specific) | `pioglitazone` | Pioglitazone considered (off-label; improves MASH histology in patients with T2DM or prediabetes; watch for weight gain, fluid retention, fractures) | `checkbox` |  |  |  |
+| NAFLD / MASLD / NASH Evaluation and Management | Pharmacotherapy (MASH-Specific) | `vitamin_e` | Vitamin E 800 IU/day (off-label; non-diabetic MASH; PIVENS trial; avoid in men >50 with prostate cancer risk) | `checkbox` |  |  |  |
+
+### Portal Hypertension (Varices/SBP) — `hepatology_portal_hypertension_cf`
+
+Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Portal HTN — Variceal Bleeding, TIPS, SBP, HRS-AKI | Variceal Bleeding Management | `variceal_prevention` | Variceal Bleeding Prevention (PRIMARY PROPHYLAXIS: BAVENO VII 2022 guidelines; NON-SELECTIVE BETA-BLOCKERS (NSBBs): propranolol 20-40 mg BID (titrate to HR 55-60 or max dose tolerated); nadolol 20-40 mg QD; carvedilol 6.25 mg QD (preferred: alpha1-blocker effect reduces HVPG more than propranolol; CARVEDILOL-PREDESOL trial; START with carvedilol if no contraindications); RESPONSE: HVPG <12 mmHg or reduction >20% from baseline = adequate response; EGD SCREENING: all cirrhosis at diagnosis; if no varices + compensated: repeat EGD in 2-3 years; small varices: NSBB or surveillance; medium/large: NSBB or EVL (endoscopic variceal ligation); SECONDARY PROPHYLAXIS: EVL + NSBB combination (superior to either alone); ligation every 2-4 weeks until eradication; NSBB with bleeding history: propranolol or carvedilol ongoing; HVPG MONITORING: HVPG >=20 mmHg: high-risk for treatment failure; preemptive TIPS (within 72h of first variceal bleed) for HVPG >=20 + Child-Pugh B/C or Child B with active bleeding) | `text` |  |  |  |
+| Portal HTN — Variceal Bleeding, TIPS, SBP, HRS-AKI | Variceal Bleeding Management | `acute_bleed` | Acute Variceal Hemorrhage Protocol | `select` |  |  |  |
+| Portal HTN — Variceal Bleeding, TIPS, SBP, HRS-AKI | SBP Prophylaxis and HRS-AKI | `sbp` | SBP Diagnosis, Treatment, and Prophylaxis (SPONTANEOUS BACTERIAL PERITONITIS (SBP): infection of ascitic fluid without surgically correctable source; DIAGNOSIS: ascitic PMN >=250 cells/mm3 (neutrophil count in diagnostic paracentesis); DO NOT wait for culture; TREATMENT: CEFOTAXIME 2g IV Q8h x5 days (or ceftriaxone); IV ALBUMIN 1.5 g/kg at diagnosis + 1 g/kg on day 3 (SORT trial: reduces HRS + mortality); albumin reduces HRS-AKI risk in SBP; SECONDARY PROPHYLAXIS: norfloxacin 400 mg QD long-term (indefinite); after first SBP episode; ciprofloxacin 500 mg QD alternative; PRIMARY PROPHYLAXIS: (1) ascitic total protein <1.5 g/dL + Child-Pugh >=9 or bilirubin >=3; (2) GI bleeding (ceftriaxone 1g QD x7 days); norfloxacin 400 mg BID x7 days for bleed if no IV access; SBP VARIANTS: culture-negative neutrocytic ascites (CNNA): treat like SBP; bacterascites: PMN <250 + positive culture; treat if symptomatic; RIFAXIMIN: reduces hepatic encephalopathy episodes; unclear benefit for SBP primary prophylaxis (limited data) | `text` |  |  |  |
+| Portal HTN — Variceal Bleeding, TIPS, SBP, HRS-AKI | SBP Prophylaxis and HRS-AKI | `hrs` | HRS-AKI Diagnosis and Terlipressin | `select` |  |  |  |
+
+### Viral Hepatitis — `hepatology_viral_hepatitis_cf`
+
+Screen: 1 page(s) · 2 section(s) · 9 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Viral Hepatitis Management | HBV Assessment | `hbsag` | HBsAg Status | `select` |  |  |  |
+| Viral Hepatitis Management | HBV Assessment | `hbv_phase` | HBV Phase | `select` |  |  |  |
+| Viral Hepatitis Management | HBV Assessment | `hbv_dna` | HBV DNA Level (IU/mL; treatment threshold: any detectable level with elevated ALT or advanced fibrosis) | `text` |  |  |  |
+| Viral Hepatitis Management | HBV Assessment | `hbv_treatment` | HBV Treatment | `select` |  |  |  |
+| Viral Hepatitis Management | HCV Assessment | `hcv_genotype` | HCV Genotype | `select` |  |  |  |
+| Viral Hepatitis Management | HCV Assessment | `hcv_viral_load` | HCV RNA (IU/mL) — baseline; target undetectable (SVR12 = cure) | `text` |  |  |  |
+| Viral Hepatitis Management | HCV Assessment | `fibrosis_stage` | Fibrosis Stage (FIB-4 or elastography) | `select` |  |  |  |
+| Viral Hepatitis Management | HCV Assessment | `daa_regimen` | DAA Regimen | `select` |  |  |  |
+| Viral Hepatitis Management | HCV Assessment | `svr_status` | SVR Status | `select` |  |  |  |
+
+## Palliative Care
+
+### GOC Family Meeting — `goals_of_care_family_meeting_cf`
+
+Screen: 1 page(s) · 4 section(s) · 15 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Goals of Care / Family Meeting Documentation | Meeting Participants | `meeting_date` | Meeting Date | `date` |  |  |  |
+| Goals of Care / Family Meeting Documentation | Meeting Participants | `participants` | Attendees (names and relationship to patient) | `textarea` |  |  |  |
+| Goals of Care / Family Meeting Documentation | Meeting Participants | `patient_present` | Patient present and participated in discussion | `checkbox` |  |  |  |
+| Goals of Care / Family Meeting Documentation | Meeting Participants | `interpreter_used` | Professional interpreter used | `checkbox` |  |  |  |
+| Goals of Care / Family Meeting Documentation | Prognosis Communication | `prognosis_shared` | Prognosis discussed with patient/family | `checkbox` |  |  |  |
+| Goals of Care / Family Meeting Documentation | Prognosis Communication | `understanding_assessed` | Family / Surrogate Understanding of Prognosis | `select` |  |  |  |
+| Goals of Care / Family Meeting Documentation | Prognosis Communication | `ask_tell_ask` | Ask-Tell-Ask communication framework used | `checkbox` |  |  |  |
+| Goals of Care / Family Meeting Documentation | Decision-Making and Advance Directives | `patient_capacity` | Patient Decision-Making Capacity | `select` |  |  |  |
+| Goals of Care / Family Meeting Documentation | Decision-Making and Advance Directives | `surrogate_name` | Surrogate / Healthcare Proxy Name (if applicable) | `text` |  |  |  |
+| Goals of Care / Family Meeting Documentation | Decision-Making and Advance Directives | `new_code_status` | Code Status After Meeting | `select` |  |  |  |
+| Goals of Care / Family Meeting Documentation | Decision-Making and Advance Directives | `polst_signed` | POLST / MOLST signed during meeting | `checkbox` |  |  |  |
+| Goals of Care / Family Meeting Documentation | Outcomes and Next Steps | `key_decisions` | Key Decisions Made / Plan Going Forward | `textarea` |  |  |  |
+| Goals of Care / Family Meeting Documentation | Outcomes and Next Steps | `hospice_discussed` | Hospice discussed as an option | `checkbox` |  |  |  |
+| Goals of Care / Family Meeting Documentation | Outcomes and Next Steps | `social_work_involved` | Social work / chaplaincy / bereavement support engaged | `checkbox` |  |  |  |
+| Goals of Care / Family Meeting Documentation | Outcomes and Next Steps | `followup_meeting` | Follow-Up Meeting Scheduled (if needed) | `date` |  |  |  |
+
+### Goals of Care — `palliative_care_goals_cf`
+
+Screen: 1 page(s) · 3 section(s) · 7 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Goals of Care — Serious Illness Conversation | Prognosis and Disease Understanding | `disease_understanding` | Patient/Family Understanding of Illness | `select` |  |  |  |
+| Goals of Care — Serious Illness Conversation | Prognosis and Disease Understanding | `prognosis_months` | Estimated Prognosis | `select` |  |  |  |
+| Goals of Care — Serious Illness Conversation | Goals, Values, and Priorities | `primary_goal` | Primary Goal of Care | `select` |  |  |  |
+| Goals of Care — Serious Illness Conversation | Goals, Values, and Priorities | `fears_worries` | Patient/Family Fears and Worries (loss of independence, being a burden, pain, dying alone, family conflict, financial concerns — address each explicitly; document verbatim if possible) | `textarea` |  |  |  |
+| Goals of Care — Serious Illness Conversation | Goals, Values, and Priorities | `most_important` | Most Important to Patient (what matters most; what they are living for; specific goals — time, function, events; use REMAP framework: Reframe, Expect emotion, Map prognosis, Align with values, Plan treatment) | `text` |  |  |  |
+| Goals of Care — Serious Illness Conversation | Advance Directives | `polst_status` | POLST / MOLST / DNR Status | `select` |  |  |  |
+| Goals of Care — Serious Illness Conversation | Advance Directives | `hospice_referral` | Hospice Referral | `select` |  |  |  |
+
+### Goals of Care / ACP — `palliative_care_goals_of_care_cf`
+
+Screen: 1 page(s) · 3 section(s) · 6 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Goals of Care and Advance Care Planning | Prognosis Communication | `illness_trajectory` | Illness Trajectory Pattern | `select` |  |  |  |
+| Goals of Care and Advance Care Planning | Prognosis Communication | `prognosis_tool` | Prognostic Tool Applied (Palliative Performance Scale PPS 0-100%; ECOG 0-5; PaP score for cancer; SUPPORT study criteria; "surprise question" — Would I be surprised if this patient died in 12 months?; ePrognosis online tool for older adults; document communicated to patient and family on this date) | `text` |  |  |  |
+| Goals of Care and Advance Care Planning | Goals of Care Conversation | `goals_summary` | Goals of Care Summary (document using REMAP or SPIKES framework: Reframe for serious illness, Expect emotion, Map values, Align recommendations, Plan and document; patient stated goals verbatim; what matters most; quality vs. quantity of life; tolerance for burdensome treatment; home vs. hospital death; cultural and spiritual values; who to involve in decisions) | `textarea` |  |  |  |
+| Goals of Care and Advance Care Planning | Goals of Care Conversation | `code_status` | Current Code Status | `select` |  |  |  |
+| Goals of Care and Advance Care Planning | Advance Directives and Legal Documents | `ad_status` | Advance Directive Status | `select` |  |  |  |
+| Goals of Care and Advance Care Planning | Advance Directives and Legal Documents | `hospice_referral` | Hospice Eligibility and Referral | `select` |  |  |  |
+
+### Goals of Care Conversation — `palliative_goals_of_care_cf`
+
+Screen: 1 page(s) · 4 section(s) · 20 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Goals of Care Conversation Documentation | Clinical Context | `goc_diagnosis` | Serious Illness Diagnosis | `text` |  |  |  |
+| Goals of Care Conversation Documentation | Clinical Context | `goc_prognosis` | Clinician Prognosis Estimate | `select` |  |  |  |
+| Goals of Care Conversation Documentation | Clinical Context | `goc_surprise_question` | Clinician Surprise Question | `select` |  |  |  |
+| Goals of Care Conversation Documentation | Clinical Context | `goc_participants` | Participants in Conversation (patient, family members, HCP, social work, chaplain) | `textarea` |  |  |  |
+| Goals of Care Conversation Documentation | Clinical Context | `goc_patient_awareness` | Patient Understanding of Illness | `select` |  |  |  |
+| Goals of Care Conversation Documentation | Patient Values and Life Goals | `goc_what_matters` | What Matters Most to You? (patient words — quality of life, relationships, activities, independence) | `textarea` |  |  |  |
+| Goals of Care Conversation Documentation | Patient Values and Life Goals | `goc_fears` | Fears or Worries About This Illness (pain, being a burden, dying alone, loss of dignity) | `textarea` |  |  |  |
+| Goals of Care Conversation Documentation | Patient Values and Life Goals | `goc_functional_priorities` | Most Important Function to Maintain | `select` |  |  |  |
+| Goals of Care Conversation Documentation | Patient Values and Life Goals | `goc_unfinished_business` | Unfinished Business or Goals (trips, events, reconciliations, milestones the patient wants to achieve) | `textarea` |  |  |  |
+| Goals of Care Conversation Documentation | Code Status and Treatment Preferences | `goc_current_code` | Current Code Status | `select` |  |  |  |
+| Goals of Care Conversation Documentation | Code Status and Treatment Preferences | `goc_code_change` | Code Status Change This Visit | `select` |  |  |  |
+| Goals of Care Conversation Documentation | Code Status and Treatment Preferences | `goc_hospitalization` | Hospital Admission Preference for Future Deterioration | `select` |  |  |  |
+| Goals of Care Conversation Documentation | Code Status and Treatment Preferences | `goc_icu` | Intensive Care / ICU Preference | `select` |  |  |  |
+| Goals of Care Conversation Documentation | Code Status and Treatment Preferences | `goc_artificial_nutrition` | Artificial Nutrition and Hydration Preference | `select` |  |  |  |
+| Goals of Care Conversation Documentation | Code Status and Treatment Preferences | `goc_place_of_death` | Preferred Place of Death | `select` |  |  |  |
+| Goals of Care Conversation Documentation | Advance Care Planning Documents | `goc_advance_directive` | Advance Directive (Living Will) | `select` |  |  |  |
+| Goals of Care Conversation Documentation | Advance Care Planning Documents | `goc_polst` | POLST / MOLST Form (Provider Orders for Life-Sustaining Treatment) | `select` |  |  |  |
+| Goals of Care Conversation Documentation | Advance Care Planning Documents | `goc_healthcare_proxy` | Healthcare Proxy / Durable Power of Attorney for Healthcare (name and relationship) | `text` |  |  |  |
+| Goals of Care Conversation Documentation | Advance Care Planning Documents | `goc_hospice_discussed` | Hospice Discussed | `select` |  |  |  |
+| Goals of Care Conversation Documentation | Advance Care Planning Documents | `goc_notes` | Conversation Notes (patient or family quotes, emotional tone, family dynamics, follow-up needed) | `textarea` |  |  |  |
+
+### Hospice Admission — `hospice_admission_cf`
+
+Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Hospice Admission Assessment | Hospice Eligibility | `level_of_care` | Hospice Level of Care | `select` |  |  |  |
+| Hospice Admission Assessment | Hospice Eligibility | `six_month_prognosis` | Prognosis Basis for ≤6 Month Certification | `select` |  |  |  |
+| Hospice Admission Assessment | Comfort Medication Kit | `comfort_kit` | Home Comfort Medication Kit (standing order at bedside — typically: morphine 2-4 mg PO/SL q1h PRN pain/dyspnea; lorazepam 0.5-1 mg SL q2h PRN anxiety; glycopyrrolate 0.2 mg SL q4h PRN secretions; haloperidol 1-2 mg SL/SC q4h PRN delirium; scopolamine patch 1.5 mg q72h for secretions) | `textarea` |  |  |  |
+| Hospice Admission Assessment | Comfort Medication Kit | `medications_discontinued` | Medications Discontinued at Hospice Enrollment (statin, antihypertensive, SSRI, anticoagulation if not comfort-directed; document rationale; communicate to pharmacy and caregiver) | `textarea` |  |  |  |
+
+### Hospice Eligibility — `hospice_eligibility_cf`
+
+Screen: 1 page(s) · 3 section(s) · 13 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Hospice Eligibility Documentation | Terminal Diagnosis and Prognosis | `primary_diagnosis` | Primary Life-Limiting Diagnosis (ICD-10 required for claim) | `text` |  |  |  |
+| Hospice Eligibility Documentation | Terminal Diagnosis and Prognosis | `prognosis_basis` | Clinical Basis for ≤6 Month Prognosis | `select` |  |  |  |
+| Hospice Eligibility Documentation | Terminal Diagnosis and Prognosis | `kps_score` | Karnofsky Performance Score (KPS, 0-100; ≤40% = very dependent) | `number` |  |  |  |
+| Hospice Eligibility Documentation | Terminal Diagnosis and Prognosis | `pps_score` | Palliative Performance Scale (PPS, 0-100) | `number` |  |  |  |
+| Hospice Eligibility Documentation | Functional and Nutritional Decline | `weight_loss_6mo` | Weight Loss in Last 6 Months (lbs) | `number` |  |  |  |
+| Hospice Eligibility Documentation | Functional and Nutritional Decline | `albumin` | Serum Albumin (g/dL — <2.5 supports poor prognosis) | `number` |  |  |  |
+| Hospice Eligibility Documentation | Functional and Nutritional Decline | `decline_trajectory` | Functional Decline Trajectory | `select` |  |  |  |
+| Hospice Eligibility Documentation | Functional and Nutritional Decline | `oral_intake_decline` | Markedly decreased oral intake (unable to maintain adequate nutrition) | `checkbox` |  |  |  |
+| Hospice Eligibility Documentation | Hospice Election | `patient_family_agrees` | Patient / family informed of hospice benefits and elected hospice | `checkbox` |  |  |  |
+| Hospice Eligibility Documentation | Hospice Election | `curative_treatment_waived` | Curative / life-prolonging treatment waived for primary diagnosis (as required by Medicare Hospice Benefit) | `checkbox` |  |  |  |
+| Hospice Eligibility Documentation | Hospice Election | `hospice_agency` | Hospice Agency | `text` |  |  |  |
+| Hospice Eligibility Documentation | Hospice Election | `hospice_level` | Hospice Level of Care | `select` |  |  |  |
+| Hospice Eligibility Documentation | Hospice Election | `physician_attestation` | Physician attestation: patient has terminal illness with prognosis ≤6 months if disease runs its normal course | `checkbox` |  |  |  |
+
+### Palliative Care — `palliative_care_pain_goals_cf`
+
+Screen: 1 page(s) · 1 section(s) · 2 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Palliative Care — Symptom Management, Goals of Care, and Hospice | Pain Management, Symptom Control, and Opioid Titration | `pal_f1` | Palliative Care Evaluation: PALLIATIVE CARE PHILOSOPHY (IMPROVE QUALITY OF LIFE PATIENTS AND FAMILIES; RELIEVE SUFFERING PHYSICAL PSYCHOLOGICAL SOCIAL SPIRITUAL; APPROPRIATE ANY STAGE ILLNESS NOT JUST END STAGE; ALONGSIDE CURATIVE TREATMENT; EVIDENCE: EARLY PALLIATIVE CARE EXTENDS SURVIVAL NSCLC; PAIN MANAGEMENT WHO ANALGESIC LADDER (STEP 1 MILD PAIN: NON-OPIOIDS ACETAMINOPHEN NSAIDS; STEP 2 MODERATE: WEAK OPIOIDS TRAMADOL LOW DOSE OPIOID; STEP 3 SEVERE: STRONG OPIOIDS TITRATE; PAIN ASSESSMENT (PAIN SCALE 0-10; LOCATION CHARACTER RADIATION; QUALITY ACHING BURNING STABBING SHOOTING; TEMPORAL PATTERN CONSTANT Or INTERMITTENT; AGGRAVATING ALLEVIATING FACTORS; FUNCTIONAL IMPACT SLEEP MOOD ACTIVITY; OPIOID TITRATION PRINCIPLES (START LOW TITRATE TO EFFECT; MORPHINE FIRST LINE MOST STUDIED; 5-15 mg ORAL Q4H OPIOID NAIVE; IV EQUIVALENT 1/3 ORAL DOSE; IMMEDIATE RELEASE FOR BREAKTHROUGH; BREAKTHROUGH DOSE 10-15 pct TOTAL DAILY DOSE; INCREASE TOTAL DAILY DOSE 25-50 pct IF USING 3+ BREAKTHROUGH PER DAY; EQUIANALGESIC CONVERSION (MORPHINE 30 mg ORAL = 10 mg IV = OXYCODONE 20 mg = HYDROMORPHONE 7.5 mg ORAL; INCOMPLETE CROSS TOLERANCE REDUCE NEW OPIOID 25-50 pct; OPIOID SIDE EFFECTS (CONSTIPATION UNIVERSAL: START BOWEL REGIMEN DAY 1 SENNA MIRALAX; PROPHYLACTIC; NAUSEA: FIRST FEW DAYS OFTEN RESOLVES; PROCHLORPERAZINE ONDANSETRON; SEDATION: OFTEN RESOLVES; RESPIRATORY DEPRESSION: LESS COMMON APPROPRIATE DOSING TITRATE; NALOXONE 0.04 mg IV TITRATE AVOID PRECIPITATING ACUTE WITHDRAWAL) | `text` |  |  |  |
+| Palliative Care — Symptom Management, Goals of Care, and Hospice | Pain Management, Symptom Control, and Opioid Titration | `pal_f2` | Dyspnea Nausea Goals of Care and Hospice | `select` |  |  |  |
+
+### Palliative Care Consult — `palliative_care_consult_cf`
+
+Screen: 1 page(s) · 4 section(s) · 19 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Palliative Care Consultation | Reason for Consultation | `primary_diagnosis` | Primary Life-Limiting Diagnosis | `text` |  |  |  |
+| Palliative Care Consultation | Reason for Consultation | `prognosis_estimate` | Estimated Prognosis | `select` |  |  |  |
+| Palliative Care Consultation | Reason for Consultation | `consult_focus` | Primary Consultation Focus | `select` |  |  |  |
+| Palliative Care Consultation | Symptom Burden (ESAS-r) | `pain_score` | Pain (0-10 NRS) | `number` |  |  |  |
+| Palliative Care Consultation | Symptom Burden (ESAS-r) | `dyspnea_score` | Shortness of Breath (0-10) | `number` |  |  |  |
+| Palliative Care Consultation | Symptom Burden (ESAS-r) | `nausea_score` | Nausea (0-10) | `number` |  |  |  |
+| Palliative Care Consultation | Symptom Burden (ESAS-r) | `fatigue_score` | Tiredness / Fatigue (0-10) | `number` |  |  |  |
+| Palliative Care Consultation | Symptom Burden (ESAS-r) | `depression_score` | Depression (0-10) | `number` |  |  |  |
+| Palliative Care Consultation | Symptom Burden (ESAS-r) | `anxiety_score` | Anxiety (0-10) | `number` |  |  |  |
+| Palliative Care Consultation | Symptom Burden (ESAS-r) | `appetite_score` | Appetite (0-10, 0=best appetite) | `number` |  |  |  |
+| Palliative Care Consultation | Symptom Burden (ESAS-r) | `wellbeing_score` | Overall Wellbeing (0-10, 0=best) | `number` |  |  |  |
+| Palliative Care Consultation | Goals of Care | `patient_goals` | Patient's Stated Goals and Values | `textarea` |  |  |  |
+| Palliative Care Consultation | Goals of Care | `goals_discussed` | Goals of care discussion held (patient + family/surrogate) | `checkbox` |  |  |  |
+| Palliative Care Consultation | Goals of Care | `code_status` | Code Status (current) | `select` |  |  |  |
+| Palliative Care Consultation | Goals of Care | `polst_completed` | POLST / MOLST form completed and signed | `checkbox` |  |  |  |
+| Palliative Care Consultation | Goals of Care | `advance_directive` | Advance directive / healthcare proxy on file | `checkbox` |  |  |  |
+| Palliative Care Consultation | Plan | `symptom_plan` | Symptom Management Plan | `textarea` |  |  |  |
+| Palliative Care Consultation | Plan | `hospice_referral` | Hospice referral placed | `checkbox` |  |  |  |
+| Palliative Care Consultation | Plan | `followup` | Follow-Up Plan | `text` |  |  |  |
+
+### Palliative Dyspnea — `dyspnea_palliative_cf`
+
+Screen: 1 page(s) · 2 section(s) · 9 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Palliative Dyspnea Management | Dyspnea Assessment | `dyspnea_score` | Dyspnea Score (0-10 NRS — patient-reported) | `number` |  |  |  |
+| Palliative Dyspnea Management | Dyspnea Assessment | `primary_cause` | Primary Cause | `select` |  |  |  |
+| Palliative Dyspnea Management | Dyspnea Assessment | `spo2` | SpO2 at Rest (%) | `number` |  |  |  |
+| Palliative Dyspnea Management | Management | `opioids_dyspnea` | Low-dose opioids prescribed (morphine 2-4 mg PO q4h — reduces breathlessness sensation; NOT oxygen by itself) | `checkbox` |  |  |  |
+| Palliative Dyspnea Management | Management | `supplemental_o2` | Supplemental O2 (only for hypoxic patients — SpO2 <88%; fan to face equally effective for non-hypoxic) | `checkbox` |  |  |  |
+| Palliative Dyspnea Management | Management | `fan_to_face` | Fan to face (stimulates trigeminal receptors — reduces dyspnea sensation) | `checkbox` |  |  |  |
+| Palliative Dyspnea Management | Management | `anxiolytic` | Anxiolytic (lorazepam / clonazepam — treat anxiety component) | `checkbox` |  |  |  |
+| Palliative Dyspnea Management | Management | `pleural_drainage` | Thoracentesis / tunneled pleural catheter (if malignant pleural effusion) | `checkbox` |  |  |  |
+| Palliative Dyspnea Management | Management | `notes` | Assessment and Plan | `textarea` |  |  |  |
+
+### Palliative Pain Mgmt — `pain_management_palliative_cf`
+
+Screen: 1 page(s) · 5 section(s) · 18 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Palliative Pain Management | Pain Assessment | `pain_score` | Current Pain Score (0-10 NRS) | `number` |  |  |  |
+| Palliative Pain Management | Pain Assessment | `pain_type` | Pain Type | `select` |  |  |  |
+| Palliative Pain Management | Pain Assessment | `breakthrough_pain` | Breakthrough / incident pain episodes | `checkbox` |  |  |  |
+| Palliative Pain Management | Pain Assessment | `pain_location` | Pain Location(s) | `text` |  |  |  |
+| Palliative Pain Management | Current Opioid Regimen | `long_acting` | Long-Acting Opioid (name, dose, frequency) | `text` |  |  |  |
+| Palliative Pain Management | Current Opioid Regimen | `short_acting` | Short-Acting / Breakthrough Opioid (dose, frequency — goal 10-15% of total daily dose) | `text` |  |  |  |
+| Palliative Pain Management | Current Opioid Regimen | `oral_morphine_equivalents` | Total Daily OME (mg/day) | `number` |  |  |  |
+| Palliative Pain Management | Current Opioid Regimen | `opioid_side_effects` | Opioid Side Effects (constipation, sedation, nausea) | `textarea` |  |  |  |
+| Palliative Pain Management | Adjuvant / Co-Analgesics | `dexamethasone` | Dexamethasone (bone / neural compression pain) | `checkbox` |  |  |  |
+| Palliative Pain Management | Adjuvant / Co-Analgesics | `nsaid` | NSAID (if renal/GI risks acceptable) | `checkbox` |  |  |  |
+| Palliative Pain Management | Adjuvant / Co-Analgesics | `gabapentin_pregabalin` | Gabapentin / pregabalin (neuropathic component) | `checkbox` |  |  |  |
+| Palliative Pain Management | Adjuvant / Co-Analgesics | `tca` | TCA (low-dose amitriptyline / nortriptyline — neuropathic) | `checkbox` |  |  |  |
+| Palliative Pain Management | Adjuvant / Co-Analgesics | `bisphosphonate` | Bisphosphonate / denosumab (osteolytic bone mets) | `checkbox` |  |  |  |
+| Palliative Pain Management | Adjuvant / Co-Analgesics | `ketamine_low_dose` | Ketamine infusion (refractory / opioid-induced hyperalgesia) | `checkbox` |  |  |  |
+| Palliative Pain Management | Adjuvant / Co-Analgesics | `palliative_radiation` | Palliative radiation referral (bone mets / cord compression) | `checkbox` |  |  |  |
+| Palliative Pain Management | Opioid-Induced Constipation (OIC) | `bowel_regimen` | Bowel regimen prescribed (stimulant laxative — senna; NOT bulking agents) | `checkbox` |  |  |  |
+| Palliative Pain Management | Opioid-Induced Constipation (OIC) | `pamora` | PAMORA prescribed if unresponsive (methylnaltrexone / naloxegol) | `checkbox` |  |  |  |
+| Palliative Pain Management | Plan | `notes` | Assessment and Plan | `textarea` |  |  |  |
+
+### Palliative Symptom Management — `palliative_symptom_management_cf`
+
+Screen: 1 page(s) · 3 section(s) · 16 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Palliative Care — Advanced Illness Symptom Management | Patient Overview and Prognosis | `pc_primary_diagnosis` | Primary Diagnosis (underlying illness driving palliative needs) | `text` |  |  |  |
+| Palliative Care — Advanced Illness Symptom Management | Patient Overview and Prognosis | `pc_prognosis` | Estimated Prognosis | `select` |  |  |  |
+| Palliative Care — Advanced Illness Symptom Management | Patient Overview and Prognosis | `pc_pps` | Palliative Performance Scale (PPS) | `select` |  |  |  |
+| Palliative Care — Advanced Illness Symptom Management | Patient Overview and Prognosis | `pc_code_status` | Code Status | `select` |  |  |  |
+| Palliative Care — Advanced Illness Symptom Management | Patient Overview and Prognosis | `pc_hospice_status` | Hospice Status | `select` |  |  |  |
+| Palliative Care — Advanced Illness Symptom Management | Pain Management | `pc_pain_score` | Current Pain Score (NRS 0-10) | `select` |  |  |  |
+| Palliative Care — Advanced Illness Symptom Management | Pain Management | `pc_pain_type` | Pain Etiology | `select` |  |  |  |
+| Palliative Care — Advanced Illness Symptom Management | Pain Management | `pc_current_opioid` | Current Opioid Regimen | `select` |  |  |  |
+| Palliative Care — Advanced Illness Symptom Management | Pain Management | `pc_opioid_dose` | Current Opioid Total Daily Dose (mg oral morphine equivalent) and Breakthrough Dose (10-15% of 24h oral MME every 1-4h PRN) | `text` |  |  |  |
+| Palliative Care — Advanced Illness Symptom Management | Pain Management | `pc_opioid_side_effects` | Opioid Side Effect Management | `select` |  |  |  |
+| Palliative Care — Advanced Illness Symptom Management | Other Symptom Management | `pc_dyspnea` | Dyspnea (Breathlessness) Management | `select` |  |  |  |
+| Palliative Care — Advanced Illness Symptom Management | Other Symptom Management | `pc_nausea` | Nausea and Vomiting | `select` |  |  |  |
+| Palliative Care — Advanced Illness Symptom Management | Other Symptom Management | `pc_delirium` | Delirium Management | `select` |  |  |  |
+| Palliative Care — Advanced Illness Symptom Management | Other Symptom Management | `pc_depression_anxiety` | Depression and Anxiety | `select` |  |  |  |
+| Palliative Care — Advanced Illness Symptom Management | Other Symptom Management | `pc_family_communication` | Family and Caregiver Communication | `select` |  |  |  |
+| Palliative Care — Advanced Illness Symptom Management | Other Symptom Management | `pc_notes` | Palliative Care Notes — Symptom Burden Summary, Goals, and Next Priorities | `textarea` |  |  |  |
+
+### Palliative Symptom Management — `palliative_care_symptom_cf`
+
+Screen: 1 page(s) · 3 section(s) · 8 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Palliative Symptom Assessment and Management | Pain Assessment and Opioid Management | `pain_score` | Current Pain Score (NRS 0-10) | `number` |  |  |  |
+| Palliative Symptom Assessment and Management | Pain Assessment and Opioid Management | `pain_type` | Pain Type | `select` |  |  |  |
+| Palliative Symptom Assessment and Management | Pain Assessment and Opioid Management | `opioid_regimen` | Current Opioid Regimen (long-acting + short-acting: drug, dose, frequency; MEDD calculation; PRN breakthrough = 10-15% of 24h MEDD; add laxative — senna; avoid codeine in renal failure) | `text` |  |  |  |
+| Palliative Symptom Assessment and Management | Pain Assessment and Opioid Management | `opioid_rotation` | Opioid Rotation If Needed (indication: intolerable SE, tolerance, route change; calculate MEDD → reduce new opioid 25-50% for incomplete cross-tolerance; equianalgesic table reference) | `text` |  |  |  |
+| Palliative Symptom Assessment and Management | Dyspnea Management | `dyspnea_score` | Dyspnea Score (Modified Borg 0-10; NRS 0-10; document at rest and with activity) | `number` |  |  |  |
+| Palliative Symptom Assessment and Management | Dyspnea Management | `dyspnea_treatment` | Dyspnea Management Strategy | `select` |  |  |  |
+| Palliative Symptom Assessment and Management | Nausea / Vomiting | `nausea_cause` | Nausea Etiology | `select` |  |  |  |
+| Palliative Symptom Assessment and Management | Nausea / Vomiting | `antiemetic` | Antiemetic Regimen (agent, dose, route — rectal/SC if unable to take PO; combine agents targeting different receptors for refractory nausea) | `text` |  |  |  |
+
+### Palliative Symptom Management — `palliative_care_symptom_management_cf`
+
+Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Palliative Care — Symptom Management and End-of-Life Care | Pain and Dyspnea Management | `opioid_eol` | Opioid Titration and Conversion at End of Life (EQUIANALGESIC TABLE: morphine 30 mg PO = 10 mg IV/SC = 7.5 mg hydromorphone PO = 1.5 mg hydromorphone IV; oxycodone 20 mg PO = morphine 30 mg PO; fentanyl patch mcg/hr = 24h IV morphine mg / 2 (approximate); CONVERSION STEPS: (1) calculate total 24h dose current opioid; (2) convert to oral morphine equivalents; (3) reduce by 25-50% for incomplete cross-tolerance; (4) divide into dosing schedule; SCHEDULED + PRN: continuous SC/IV infusion + BREAKTHROUGH doses; breakthrough = 10-15% of daily dose Q1-2h PRN; ROUTES when PO not tolerated: SC (preferred at home; small volume); SC/IV infusion; transdermal; sublingual buprenorphine; oral transmucosal fentanyl for breakthrough; HOSPICE: comfort kit (oxycodone, lorazepam, haloperidol, glycopyrrolate, docusate); titrate until comfort) | `text` |  |  |  |
+| Palliative Care — Symptom Management and End-of-Life Care | Pain and Dyspnea Management | `dyspnea` | Dyspnea and Refractory Symptoms | `select` |  |  |  |
+| Palliative Care — Symptom Management and End-of-Life Care | Nausea, Secretions, and Existential Distress | `nausea_mgmt` | Nausea and GI Symptoms (NAUSEA: identify cause: opioid-induced (initiate antiemetic; switch opioid); bowel obstruction (bowel rest + NG; octreotide 300-600 mcg/day SC; dexamethasone 4-8 mg BID to reduce peritumoral edema; venting G-tube for persistent); brain mets (dexamethasone); constipation (polyethylene glycol; methylnaltrexone (Relistor) for opioid-induced constipation 8-12 mg SC QOD; naloxegol PO; ANTI-EMETICS: haloperidol 0.5-1 mg SC Q8h (best for opioid-nausea + broad use at EOL); prochlorperazine 10 mg SC Q6h; ondansetron 4-8 mg Q8h (serotonin-related); metoclopramide 10-20 mg Q4-6h (gastroparesis, partial bowel obstruction — avoid complete SBO); dexamethasone 4-8 mg QD (multiple mechanisms); DEATH RATTLE (pharyngeal secretions): glycopyrrolate 0.2-0.4 mg SC Q4-6h; scopolamine patch 1.5 mg Q72h; repositioning; reassure family) | `text` |  |  |  |
+| Palliative Care — Symptom Management and End-of-Life Care | Nausea, Secretions, and Existential Distress | `existential` | Existential Distress and Dignity Therapy | `select` |  |  |  |
+
+## Hematology/Oncology
+
+### ALL Leukemia — `hematology_acute_lymphoblastic_leukemia_cf`
+
+Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Acute Lymphoblastic Leukemia: Diagnosis, Risk Stratification, Immunotherapy, and Transplant | ALL Diagnosis, Classification, Cytogenetics, and Risk Stratification | `all_class` | ALL WHO 2022: B-ALL vs T-ALL; Ph+ BCR-ABL1 t(9;22) 25% Adult ALL Worst Prognosis Pre-TKI; Ph-Like ABL-Class Fusions CRLF2; KMT2A KMT2A-r t(4;11); ETP-ALL; Hyper-Diploid Good; Hypo-Diploid Poor; MRD Flow Cytometry PCR Day 14-29 CR | `select` |  |  |  |
+| Acute Lymphoblastic Leukemia: Diagnosis, Risk Stratification, Immunotherapy, and Transplant | ALL Diagnosis, Classification, Cytogenetics, and Risk Stratification | `all_treatment` | ALL Treatment: Pediatric CALGB 10403 BFM Protocol Adults; Hyper-CVAD MD Anderson; Ph+ Dasatinib Ponatinib APOLLO; CNS Prophylaxis IT-MTX IT-AraC; Induction Vincristine Dexamethasone Asparaginase Daunorubicin; Asparaginase Toxicity; AlloSCT High Risk MRD+ -- ALL TREATMENT: PEDIATRIC-INSPIRED REGIMENS [ADULTS BELOW 40; SUPERIOR TO ADULT REGIMENS]: CALGB 10403 [PEDIATRIC BFM-BASED PROTOCOL FOR ADULTS 17-39y; MEDIAN EFS IMPROVED VS HISTORICAL ADULT; HIGH-DOSE ASPARAGINASE BACKBONE; VINCRISTINE; STEROIDS; ANTHRACYCLINE]; HYPER-CVAD [MD ANDERSON; ADULT ALL; HYPERFRACTIONATED CYCLOPHOSPHAMIDE+VINCRISTINE+ADRIAMYCIN+DEXAMETHASONE [HYPER-CVAD] ALTERNATING WITH HIGH-DOSE METHOTREXATE+CYTARABINE x8 CYCLES; NO ASPARAGINASE; SUITABLE OLDER ADULTS]; STANDARD INDUCTION COMPONENTS [ALL REGIMENS]: VINCRISTINE [1.5 mg/m2 IV QW; MAX 2 mg; NEUROTOXICITY; CONSTIPATION]; DEXAMETHASONE [SUPERIOR VINCRISTINE-DEXAMETHASONE VS PREDNISONE FOR CNS PENETRATION+ANTILEUKEMIC BUT MORE MUSCLE WASTING OSTEONECROSIS]; ASPARAGINASE [PEG-ASPARAGINASE [ONCASPAR; PREFERRED; LONGER HALF-LIFE; LESS FREQUENT DOSING; 2500 IU/m2 IM Q2W]; CALASPARGASE PEGOL [ASPARLAS; EVEN LONGER]; TOXICITIES: PANCREATITIS [MOST SERIOUS; CHECK LIPASE]; HYPERSENSITIVITY [SWITCH FORMULATION]; COAGULOPATHY [DECREASE ANTITHROMBIN/FIBRINOGEN; VTE + BLEEDING]; HEPATOTOXICITY; HYPERGLYCEMIA]; ANTHRACYCLINE [DAUNORUBICIN; DOXORUBICIN; LIPOSOMAL FOR CARDIAC RISK]; CNS PROPHYLAXIS [ALL PATIENTS; INTRATHECAL [IT] METHOTREXATE [12 mg] OR TRIPLE IT [MTX+CYTARABINE+HYDROCORTISONE]; DIAGNOSTIC LP AT DIAGNOSIS; TREAT CNS+ DISEASE; CRANIAL RADIATION NO LONGER STANDARD [CNS TOXICITY]; HIGH-DOSE SYSTEMIC MTX ALSO PENETRATES CNS [HYPER-CVAD]]; Ph+ ALL TREATMENT: IMATINIB [GLEEVEC; 400-600 mg QD; FIRST TKI; COMBINED INDUCTION; SYNERGISTIC]; DASATINIB [SPRYCEL; 140 mg QD; CNS PENETRANT [IMPORTANT ALL]; PREFERRED FIRST-LINE Ph+ ALL; PONATINIB [ICLUSIG; 30-45 mg QD; MOST POTENT BCR-ABL1 TKI; T315I MUTATION COVERED; APOLLO TRIAL NEJM 2022: PONATINIB+BLINATUMOMAB CHEMOTHERAPY-FREE INDUCTION: MRD NEGATIVITY 87%; ALLOSCIT IN 84%; FAVORABLE OUTCOMES; FDA 2022 Ph+ ALL]; T315I MUTATION [MOST RESISTANT; ONLY PONATINIB OR ASCIMINIB COVER; TEST AT RELAPSE] | `text` |  |  |  |
+| Acute Lymphoblastic Leukemia: Diagnosis, Risk Stratification, Immunotherapy, and Transplant | Immunotherapy: Blinatumomab, Inotuzumab, and CAR-T for R/R ALL | `all_immuno_drugs` | Blinatumomab CD3xCD19 BiTE TOWER JCO 2017; Inotuzumab Anti-CD22 ADC INO-VATE NEJM 2016 80.7% CR; CAR-T Brexucabtagene Autoleucel CD19 ZUMA-3 NEJM 2021 71% CR Adults Relapsed; AlloSCT Consolidation High-Risk MRD-Negative; Nelarabine T-ALL; Tisagenlecleucel Pediatric Kymriah | `select` |  |  |  |
+| Acute Lymphoblastic Leukemia: Diagnosis, Risk Stratification, Immunotherapy, and Transplant | Immunotherapy: Blinatumomab, Inotuzumab, and CAR-T for R/R ALL | `all_notes` | ALL Management Notes and Hematology/Oncology/Pediatrics/CAR-T Program/BMT/Pharmacy/Nursing/Palliative Care/Social Work/Genetic Counseling Coordination | `textarea` |  |  |  |
+
+### APL Leukemia — `hematology_apl_cf`
+
+Screen: 1 page(s) · 1 section(s) · 2 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Acute Promyelocytic Leukemia APL — Diagnosis, DIC Management, and Targeted Therapy | Diagnosis and Emergency Management | `apl_f1` | APL Evaluation: EPIDEMIOLOGY AND BIOLOGY (5-8 pct OF ADULT AML; 600-800 CASES US ANNUALLY; UNIQUE BECAUSE HIGHLY CURABLE AND MEDICALLY EMERGENT; CHARACTERISTIC t(15;17) TRANSLOCATION; PML-RARA FUSION GENE; RARA RETINOIC ACID RECEPTOR ALPHA; DIFFERENTIATION BLOCK AT PROMYELOCYTE STAGE; ATRA AND ATO OVERCOME DIFFERENTIATION BLOCK; MOLECULAR TESTING CRITICAL: FISH Or PCR For PML-RARA CONFIRMATION; RARE VARIANT TRANSLOCATIONS t(11;17) t(5;17) RARE ATRA-RESISTANT; CLINICAL PRESENTATION APL EMERGENCY (PRESENTS BLEEDING COAGULOPATHY DIC; YOUNG ADULTS MEDIAN AGE 40Y; DISSEMINATED INTRAVASCULAR COAGULOPATHY DIC HALLMARK (RELEASE OF PROCOAGULANTS TISSUE FACTOR FROM AZUROPHILIC GRANULES; FIBRINOLYSIS ACTIVATION; CONSUMPTIVE COAGULOPATHY; THROMBOCYTOPENIA FIBRINOGEN LOW; PROLONGED PT PTT; BLEEDING SKIN MUCOUS MEMBRANES GI INTRACRANIAL; FATAL INTRACRANIAL HEMORRHAGE ICH BEFORE DIAGNOSIS OR EARLY TREATMENT; HYPERLEUKOCYTOSIS WBC OVER 10000 HIGHER RISK; TREATMENT MUST START IMMEDIATELY EVEN MORPHOLOGY ONLY; MORPHOLOGY: HYPERGRANULAR PROMYELOCYTES AUER RODS BUNDLES FAGGOT CELLS; MICROGRANULAR VARIANT BILOBED NUCLEUS WBC ELEVATION; DIAGNOSIS TIMING: START ATRA IMMEDIATELY; DO NOT WAIT CYTOGENETICS OR MOLECULAR RESULTS; EMERGENCY LABS (CBC WITH DIFFERENTIAL MORPHOLOGY; COAGULATION PT PTT INR FIBRINOGEN D-DIMER; DIC MANAGEMENT LABS; BMP CHEMISTRY; LDH URIC ACID; LFT; BLOOD CULTURE INFECTION RULE OUT; LDH BLAST COUNT RISK STRATIFICATION; EKG QTc BEFORE ATO) | `text` |  |  |  |
+| Acute Promyelocytic Leukemia APL — Diagnosis, DIC Management, and Targeted Therapy | Diagnosis and Emergency Management | `apl_f2` | ATRA-ATO Induction and Consolidation | `select` |  |  |  |
+
+### Acute Leukemia — `hematology_leukemia_cf`
+
+Screen: 1 page(s) · 2 section(s) · 5 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Acute Leukemia Assessment | Classification and Cytogenetics | `leukemia_type` | Leukemia Type | `select` |  |  |  |
+| Acute Leukemia Assessment | Classification and Cytogenetics | `cytogenetics` | Cytogenetic/Molecular Risk | `select` |  |  |  |
+| Acute Leukemia Assessment | Classification and Cytogenetics | `flt3` | FLT3 Status | `select` |  |  |  |
+| Acute Leukemia Assessment | Induction and Consolidation | `induction` | Induction Regimen (7+3: cytarabine 100-200 mg/m²/day × 7d + anthracycline × 3d; add midostaurin if FLT3+; ivosidenib if IDH1; enasidenib if IDH2; repeat BM biopsy at day 14 and count recovery) | `text` |  |  |  |
+| Acute Leukemia Assessment | Induction and Consolidation | `transplant_plan` | Allogeneic SCT Plan | `select` |  |  |  |
+
+### Cervical Cancer Staging — `oncology_cervical_cancer_staging_cf`
+
+Screen: 1 page(s) · 2 section(s) · 3 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Cervical Cancer — Staging and Treatment | FIGO 2018 Staging and Pathology | `figo_stage` | FIGO 2018 Stage | `select` |  |  |  |
+| Cervical Cancer — Staging and Treatment | FIGO 2018 Staging and Pathology | `hpv_pathogenesis` | HPV Pathogenesis and Prevention (HPV 16/18: 70% of cervical cancers; HPV 16 = squamous (SCC), HPV 18 = adenocarcinoma (AC); E6 protein degrades p53; E7 inactivates pRb; high-grade SIL (CIN2/3) = immediate precursor; cervical adenocarcinoma: ECC sampling important; Gardasil 9 (9-valent) prevents HPV 6/11/16/18/31/33/45/52/58; recommended ages 9-45 (FDA); 2 doses if started <15 years; 3 doses if >=15 or immunocompromised; screen: Pap +/- HPV co-test Q5 years age 25-65 (preferred) or Pap alone Q3 years; primary HPV test FDA approved 2023 Q5 years age 25-65) | `text` |  |  |  |
+| Cervical Cancer — Staging and Treatment | Fertility Preservation and Advanced | `fertility_options` | Fertility-Preserving Surgery | `select` |  |  |  |
+
+### Coagulation / Bleeding — `hematology_coagulation_cf`
+
+Screen: 1 page(s) · 2 section(s) · 3 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Coagulation Disorder and Bleeding Workup | Bleeding History (ISTH-BAT) | `bleeding_score` | ISTH Bleeding Assessment Tool (BAT) Score (>3 in males, >5 in females = abnormal; quantifies severity of bleeding history; scores: epistaxis, cutaneous bruising, oral mucosa, GI, hemarthrosis, muscle hematoma, post-procedure, post-dental, post-surgical, menorrhagia, postpartum, CNS) | `number` |  |  |  |
+| Coagulation Disorder and Bleeding Workup | Bleeding History (ISTH-BAT) | `pattern` | Bleeding Pattern | `select` |  |  |  |
+| Coagulation Disorder and Bleeding Workup | Specific Coagulation Disorders | `disorder` | Diagnosis | `select` |  |  |  |
+
+### DLBCL Lymphoma — `hematology_dlbcl_lymphoma_cf`
+
+Screen: 1 page(s) · 2 section(s) · 3 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| DLBCL: Diagnosis, Risk Stratification, First-Line Therapy, and Relapse Management | DLBCL Diagnosis, Molecular Classification, and IPI Risk | `dlbcl_class` | WHO 2022 DLBCL: Hans GCB vs ABC COO; CD10 BCL6 MUM1 IHC Algorithm; Double-Expressor BCL2+ MYC+ IHC; Double-Hit DHL MYC rearrangement t(8;14) plus BCL2 t(14;18) FISH; IPI 0-5 Score Age LDH Stage PS Extranodal; IPI Low 0-1 vs High 3-5; Bulky Above 10cm; BM Biopsy; PET-CT Staging Deauville | `select` |  |  |  |
+| DLBCL: Diagnosis, Risk Stratification, First-Line Therapy, and Relapse Management | DLBCL Diagnosis, Molecular Classification, and IPI Risk | `dlbcl_treatment` | DLBCL First-Line: R-CHOP 6 Cycles Standard; Polatuzumab Vedotin R-POLA-CHP POLARIX NEJM 2021 HR 0.73 PFS Low Risk; CNS Prophylaxis High-CNS-IPI; R-CHOP-14 Not Superior; DA-EPOCH-R Double-Hit; Relapsed: AutoSCT PARMA; CAR-T Axicabtagene ZUMA-7 TRANSFORM Liso-cel TRANSFORM Primary Refractory -- DLBCL TREATMENT: FIRST-LINE [CURATIVE INTENT]: R-CHOP [RITUXIMAB 375 mg/m2 + CYCLOPHOSPHAMIDE + DOXORUBICIN + VINCRISTINE + PREDNISONE; Q21 DAYS [R-CHOP-21]; 6 CYCLES STANDARD; CORNERSTONE SINCE GELA NEJM 2002: R-CHOP vs CHOP: 5Y EFS 47% vs 29%; CURATIVE 60-70% LIMITED STAGE; 40-50% ADVANCED]; DOSE-DENSE R-CHOP-14 [Q14 DAYS; GELA/DSHNHL TRIALS; NOT SUPERIOR R-CHOP-21; NOT RECOMMENDED ROUTINE]; POLATUZUMAB VEDOTIN-PIIQ [POLIVY; ANTI-CD79b ADC [MONOMETHYL AURISTATIN E]; POLARIX NEJM 2021: POLA-R-CHP [POLATUZUMAB+RITUXIMAB+CHP WITHOUT VINCRISTINE; VINCRISTINE REPLACED] vs R-CHOP: PFS 76.7% vs 70.2% AT 2Y [HR 0.73]; FDA 2023; DOSE 1.8 mg/kg Q21D x6; PERIPHERAL NEUROPATHY; PREFERRED HIGH-RISK OR IPI ABOVE 2; MYELOSUPPRESSION; PFS BENEFIT BUT OS NOT YET MATURE; CONSIDERED STANDARD HIGH-RISK DLBCL]; DA-EPOCH-R [DOSE-ADJUSTED ETOPOSIDE+PREDNISONE+VINCRISTINE+CYC+DOXORUBICIN+R; CONTINUOUS INFUSION; ADJUST DOSES BASED NADIR WBC; PREFERRED DHL/THL; HIGH-GRADE B-CELL LYMPHOMA; BURKITT LYMPHOMA; CENTRAL NERVOUS SYSTEM [CNS] PROPHYLAXIS: CNS-IPI [HIGH-RISK: CNS-IPI 4-6 OR INVOLVEMENT SPECIFIC SITES [ADRENAL; KIDNEY; BREAST; VITREORETINAL; TESTICULAR; BONE MARROW; EPIDURAL]]; INTRATHECAL METHOTREXATE [PREFERRED; 12 mg x4-8 CYCLES]; HIGH-DOSE SYSTEMIC METHOTREXATE [3.5 g/m2; PENETRATES CNS; MORE EFFECTIVE BUT COMPLEX; LEUCOVORIN RESCUE]; RELAPSED/REFRACTORY DLBCL: SALVAGE CHEMO [R-ICE [IFOS+CARBO+ETOPOSIDE+R]; R-DHAP [DEXAMETHASONE+CYTARABINE+CISPLATIN+R]; R-GEMOX; GOAL [ACHIEVE CR THEN AUTOSCT]]; AUTO-SCT [AUTOLOGOUS STEM CELL TRANSPLANT; PARMA TRIAL; STANDARD CHEMO-SENSITIVE RELAPSE; 50% LONG-TERM EFS IF CR2]; CAR-T [CD19 CAR-T; SECOND-LINE PRIMARY REFRACTORY OR EARLY RELAPSE [WITHIN 12 MONTHS]]: AXICABTAGENE CILOLEUCEL [YESCARTA; ZUMA-7 NEJM 2022: EARLY RELAPSE DLBCL: AXIT-CEL vs SoC SALVAGE+AUTOSCT: EFS 8.3 vs 2.0 MONTHS [HR 0.40]; CR RATE 65% vs 32%; FDA 2022 2nd-LINE]; LISOCABTAGENE MARALEUCEL [BREYANZI; TRANSFORM NEJM 2022: EFS 10.1 vs 2.3 MONTHS; CR 66% vs 39%; FDA 2022 2nd-LINE]; TISA-CEL [KYMRIAH; BELINDA TRIAL NEGATIVE FOR 2nd-LINE]; THIRD-LINE [ANY RELAPSE]: LONCASTUXIMAB TESIRINE [ADC]; SELINEXOR [XPO1]; GLOFITAMAB [CD20xCD3 BISPECIFIC]; MOSUNETUZUMAB; ODRONEXTAMAB; EPCORITAMAB; CLINICAL TRIALS | `text` |  |  |  |
+| DLBCL: Diagnosis, Risk Stratification, First-Line Therapy, and Relapse Management | DLBCL Management Notes | `dlbcl_mgmt_notes` | DLBCL Management Notes and Hematology/Oncology/Pathology/Radiology/BMT/CAR-T Program/Pharmacy/Nursing/Social Work/Palliative Care Coordination | `textarea` |  |  |  |
+
+### DLBCL Treatment — `oncology_lymphoma_diffuse_large_bcell_cf`
+
+Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| DLBCL — Staging, Treatment, and Relapse Management | Staging and Prognostic Workup | `ipi_score` | IPI Score (International Prognostic Index; 1 point each: age >60, LDH > ULN, ECOG PS >=2, Ann Arbor stage III-IV, extranodal sites >=2; 0-1 = low (5yr OS 73%); 2 = low-intermediate (51%); 3 = high-intermediate (43%); 4-5 = high (26%); R-IPI (revised): 0 = very good 94%; 1-2 = good 79%; 3-5 = poor 55%) | `number` |  |  |  |
+| DLBCL — Staging, Treatment, and Relapse Management | Staging and Prognostic Workup | `molecular` | Molecular Subtype | `select` |  |  |  |
+| DLBCL — Staging, Treatment, and Relapse Management | First-Line and Relapse Treatment | `first_line` | First-Line Treatment | `select` |  |  |  |
+| DLBCL — Staging, Treatment, and Relapse Management | First-Line and Relapse Treatment | `salvage` | Salvage and Beyond (R-ICE or R-DHAP for consolidation before autoSCT if CAR-T ineligible or relapse >12 months after first-line; consolidative autoSCT for chemosensitive relapse if CAR-T not yet given; loncastuximab tesirine (Zynlonta) for 3rd+ line; tafasitamab (Monjuvi) + lenalidomide for relapsed/refractory non-transplant eligible; bispecifics: epcoritamab (Epkinly) and glofitamab (Columvi) FDA approved 2023 for 3rd+ line; blinatumomab off-label) | `text` |  |  |  |
+
+### Hodgkin Lymphoma — `hematology_hodgkin_lymphoma_cf`
+
+Screen: 1 page(s) · 2 section(s) · 3 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Hodgkin Lymphoma: Staging, PET-Adapted Therapy, and Relapsed/Refractory Management | Hodgkin Lymphoma Diagnosis, Staging, and PET-CT | `hl_class` | Classical HL 95%: Nodular Sclerosis 65% NLPHL 5%; Reed-Sternberg CD30+ CD15+ EBV PAX5 dim; Mediastinal Bulky; Lugano 2014 PET Staging; Ann Arbor I-IV; B Symptoms Fever Night Sweats Weight Loss; Interim PET Deauville 1-3 vs 4-5; ABVD RATHL Bleomycin Omit; brentuximab vedotin ECHELON-1 | `select` |  |  |  |
+| Hodgkin Lymphoma: Staging, PET-Adapted Therapy, and Relapsed/Refractory Management | Hodgkin Lymphoma Diagnosis, Staging, and PET-CT | `hl_treatment` | HL First-Line: ABVD Adriamycin Bleomycin Vinblastine Dacarbazine; ECHELON-1 NEJM 2018 Brentuximab+AVD vs ABVD Stage III-IV: PFS 82.1% vs 77.2% 6yr; Escalated BEACOPP Stage III-IV Young Patients; RATHL PET2-Negative Drop Bleomycin; Limited Stage: 2xABVD+IFRT vs 4-6xABVD; NLPHL Rituximab R-ABVD; Risk-Adapted -- HL TREATMENT: LIMITED STAGE [I-II FAVORABLE; NO BULKY NO B]: PREFERRED [COMBINED MODALITY; 2 CYCLES ABVD + 20-30 Gy IFRT [INVOLVED-FIELD RADIOTHERAPY]]; CHEMOTHERAPY ALONE [6 CYCLES ABVD; AVOIDANCE RT LONG-TERM TOXICITY; SECOND CANCERS+CV; PREFERRED YOUNG WOMEN BREAST FIELD]; ABVD REGIMEN [DOXORUBICIN [ADRIAMYCIN] 25 mg/m2 + BLEOMYCIN 10 U/m2 + VINBLASTINE 6 mg/m2 + DACARBAZINE 375 mg/m2 IV; DAYS 1+15; Q28 DAYS; PULMONARY TOXICITY BLEOMYCIN [MONITOR PFTs; AVOID AFTER HIGH-DOSE O2]; PERIPHERAL NEUROPATHY VINBLASTINE; NAUSEA DACARBAZINE; ANTHRACYCLINE]; LIMITED STAGE UNFAVORABLE [I-II BULKY OR B SYMPTOMS]: 4 CYCLES ABVD + IFRT OR 6 CYCLES ABVD; RATHL APPROACH [PET ADAPTED; DROP BLEOMYCIN IF PET2 NEGATIVE; RATHL TRIAL NEJM 2015: PET2-NEG [DEAUVILLE 1-3] ABVD CYCLE 2: OMIT BLEOMYCIN CYCLES 3-6 [AVD]: PFS 85.4% NON-INFERIOR CONTINUED ABVD WITH LESS BLEOMYCIN TOXICITY]; ADVANCED STAGE [III-IV; 6 CYCLES ABVD STANDARD US]: ECHELON-1 NEJM 2018 [BRENTUXIMAB VEDOTIN [BV; ANTI-CD30 ADC]+AVD vs ABVD STAGE III-IV]: BV+AVD: 2-YEAR MODIFIED PFS 82.1% vs 77.2% [HR 0.77]; 6-YEAR PFS 82.3% vs 75.3% [UPDATED]; PERIPHERAL NEUROPATHY 67% [MOST REVERSIBLE]; NO BLEOMYCIN [PULMONARY TOXICITY AVOIDANCE]; G-CSF MANDATORY; FDA 2018 FRONTLINE; ESCALATED BEACOPP [BLEOMYCIN+ETOPOSIDE+DOXORUBICIN+CYCLOPHOSPHAMIDE+VINCRISTINE+PROCARBAZINE+PREDNISONE; EUROPEAN PREFERRED; SUPERIOR PFS ABVD ADVANCED STAGE [HD2000; HD14; GHSG]; HIGHER TOXICITY [SECONDARY MALIGNANCY; INFERTILITY; MDS/AML; G-CSF MANDATORY]; NOT US STANDARD; CONSIDER FIT PATIENTS HIGH IPS SCORE HIGH RISK; RELAPSED/REFRACTORY HL [SALVAGE+AUTOSCT; CURATIVE INTENT]: FIRST SALVAGE [ICE [IFOS+CARBO+ETOPOSIDE]; DHAP; GEMOX; GDVP; IGEV; GOAL CR THEN AUTOSCT]; AUTO-SCT [STANDARD CURATIVE RELAPSED/REFRACTORY; CONSOLIDATION BRENTUXIMAB VEDOTIN POST-AUTOSCT [AETHERA NEJM 2015: BV VS PLACEBO POST-AUTOSCT HIGH-RISK: PFS 42.9 VS 24.1 MONTHS [HR 0.57]; FDA 2015]; PD-1 BLOCKADE RL]: NIVOLUMAB [OPDIVO; CHECKMATE 205 PHASE 2: ORR 87% LINES 1-3 RL; ORR 69% POST-AUTOSCT POST-BV; mDOR 16.6M; FDA 2016 BRENTUXIMAB-REFRACTORY POST-AUTOSCT]; PEMBROLIZUMAB [KEYTRUDA; KEYNOTE-087 ORR 72% POST-AUTOSCT POST-BV; KEYNOTE-204 NEJM 2021: PEMBROLIZUMAB vs BV SECOND-LINE: PFS 13.2 vs 8.3M [HR 0.65]; FDA 2017; USE SECOND-LINE BEFORE AUTOSCT IF BV-NAIVE; USE CONSOLIDATION-BRIDGE]; ALLOGENEIC SCT [AFTER AUTOSCT FAILURE; POTENTIAL GRAFT-VS-LYMPHOMA; MYELOABLATIVE OR RIC; DONOR AVAILABILITY] | `text` |  |  |  |
+| Hodgkin Lymphoma: Staging, PET-Adapted Therapy, and Relapsed/Refractory Management | Hodgkin Lymphoma Management Notes | `hl_mgmt_notes` | Hodgkin Lymphoma Management Notes and Hematology/Oncology/Radiation Oncology/Radiology/BMT/Pharmacy/Nursing/Fertility/Survivorship/Cardiology Late-Effects/Palliative Care Coordination | `textarea` |  |  |  |
+
+### Lymphoma Hodgkin NHL — `hematology_lymphoma_cf`
+
+Screen: 1 page(s) · 1 section(s) · 2 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Lymphoma — Hodgkin and Non-Hodgkin Classification and Treatment | Hodgkin and Non-Hodgkin Classification | `lymph_f1` | Lymphoma Evaluation: HODGKIN LYMPHOMA HL (BIMODAL AGE 15-35Y AND OVER 55Y; MALE PREDOMINANCE; EBV ASSOCIATION 40 pct; HIV PATIENTS HIGHER RISK; PATHOLOGY REED-STERNBERG CELLS CD30+ CD15+ OWL EYE NUCLEI; LACUNAR VARIANTS; CLASSIC HODGKIN CHL SUBTYPES (NODULAR SCLEROSIS NSHL MOST COMMON 70 pct (YOUNG ADULTS WOMEN MEDIASTINAL MASS; MIXED CELLULARITY MCHL 25 pct OLDER ADULTS EBV MORE; LYMPHOCYTE-RICH BEST PROGNOSIS; LYMPHOCYTE DEPLETED RAREST WORST; NODULAR LYMPHOCYTE PREDOMINANT NLPHL (LP CELLS POPCORN CELLS CD20+ CD30 NEGATIVE; BETTER PROGNOSIS THAN CLASSIC; RELAPSE MORE COMMON; CLINICAL HL (B SYMPTOMS: FEVER OVER 38.5C NIGHT SWEATS WEIGHT LOSS 10 pct 6M UNFAVORABLE; PRURITUS GENERALIZED; PAINLESS CERVICAL LYMPHADENOPATHY MOST COMMON; MEDIASTINAL MASS COUGH DYSPNEA; PEL-EBSTEIN FEVER CYCLICAL CLASSIC RARE; ALCOHOL-INDUCED PAIN LYMPH NODES CLASSIC; NON-HODGKIN LYMPHOMA NHL CATEGORIES (B-CELL NHL MOST COMMON 85 pct: DLBCL DIFFUSE LARGE B-CELL LYMPHOMA MOST COMMON AGGRESSIVE; FOLLICULAR LYMPHOMA FL MOST COMMON INDOLENT; CLL-SLL CHRONIC LYMPHOCYTIC LEUKEMIA; MANTLE CELL MCL BLASTOID AGGRESSIVE; MARGINAL ZONE SPLENIC NODAL MALT; BURKITT LYMPHOMA HIGHLY AGGRESSIVE c-MYC; TRANSFORMATION RICHTER SYNDROME CLL TO DLBCL; T-CELL NHL 15 pct: PERIPHERAL T-CELL PTCL; ANAPLASTIC LARGE CELL ALK POSITIVE OR NEGATIVE; CUTANEOUS MYCOSIS FUNGOIDES SEZARY; ANGIOIMMUNOBLASTIC; DIAGNOSIS LYMPHOMA (EXCISIONAL BIOPSY GOLD STANDARD Preserve Architecture; CORE NEEDLE BIOPSY Acceptable If Excisional Not Safe; FLOW CYTOMETRY CD MARKERS; IMMUNOHISTOCHEMISTRY IHC; FISH CYTOGENETICS TRANSLOCATIONS; MOLECULAR PROFILING BCL2 BCL6 MYC Gene Expression GEP; PET-CT STAGING ALL LYMPHOMA; CT CHEST ABDOMEN PELVIS NECK; BONE MARROW BIOPSY If Affects Management; STAGING ANN ARBOR MODIFIED LUGANO (I SINGLE REGION; II 2+ REGIONS SAME DIAPHRAGM SIDE; III BOTH SIDES DIAPHRAGM; IV EXTRANODAL ORGAN BONE MARROW LIVER; A WITHOUT B; B WITH B SYMPTOMS; BULKY OVER 10 cm Or MEDIASTINAL MASS) | `text` |  |  |  |
+| Lymphoma — Hodgkin and Non-Hodgkin Classification and Treatment | Hodgkin and Non-Hodgkin Classification | `lymph_f2` | Treatment by Type and Salvage Therapy | `select` |  |  |  |
+
+### Lymphoma Management — `lymphoma_management_cf`
+
+Screen: 1 page(s) · 3 section(s) · 10 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Lymphoma Management / Surveillance Visit | Patient & Diagnosis | `patientId` | Patient | `typeahead` | Y |  |  |
+| Lymphoma Management / Surveillance Visit | Patient & Diagnosis | `visitDate` | Visit Date | `date` | Y |  |  |
+| Lymphoma Management / Surveillance Visit | Patient & Diagnosis | `provider` | Hematologist / Medical Oncologist | `typeahead` | Y |  |  |
+| Lymphoma Management / Surveillance Visit | Patient & Diagnosis | `lymphomaType` | Lymphoma Type | `select` | Y |  |  |
+| Lymphoma Management / Surveillance Visit | Patient & Diagnosis | `stage` | Ann Arbor / Lugano Stage | `select` | Y |  |  |
+| Lymphoma Management / Surveillance Visit | Patient & Diagnosis | `visitPurpose` | Visit Purpose | `select` | Y |  |  |
+| Lymphoma Management / Surveillance Visit | Treatment Response Assessment | `treatmentHistory` | Treatment History | `textarea` | Y |  |  |
+| Lymphoma Management / Surveillance Visit | Treatment Response Assessment | `surveillanceLabs` | Surveillance Labs & Imaging | `textarea` | Y |  |  |
+| Lymphoma Management / Surveillance Visit | Plan & Late Effects | `relapseSigns` | Relapse Signs Review | `textarea` | Y |  |  |
+| Lymphoma Management / Surveillance Visit | Plan & Late Effects | `plan` | Assessment & Plan | `textarea` | Y |  |  |
+
+### Lymphoma Surveillance — `hematology_lymphoma_surveillance_cf`
+
+Screen: 1 page(s) · 3 section(s) · 15 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Lymphoma Surveillance — Post-Treatment Survivorship | Lymphoma Diagnosis and Treatment History | `lymph_type` | Lymphoma Type | `select` |  |  |  |
+| Lymphoma Surveillance — Post-Treatment Survivorship | Lymphoma Diagnosis and Treatment History | `lymph_stage` | Stage at Diagnosis (Ann Arbor / Lugano) | `select` |  |  |  |
+| Lymphoma Surveillance — Post-Treatment Survivorship | Lymphoma Diagnosis and Treatment History | `lymph_treatment` | Primary Treatment Completed | `select` |  |  |  |
+| Lymphoma Surveillance — Post-Treatment Survivorship | Lymphoma Diagnosis and Treatment History | `lymph_months_post_tx` | Months Since Completion of Primary Treatment | `text` |  |  |  |
+| Lymphoma Surveillance — Post-Treatment Survivorship | Lymphoma Diagnosis and Treatment History | `lymph_response` | Response to Treatment | `select` |  |  |  |
+| Lymphoma Surveillance — Post-Treatment Survivorship | Surveillance and Relapse Monitoring | `lymph_symptoms` | B Symptoms or Relapse Symptoms | `select` |  |  |  |
+| Lymphoma Surveillance — Post-Treatment Survivorship | Surveillance and Relapse Monitoring | `lymph_lm_petct` | Surveillance Imaging (PET-CT or CT) | `select` |  |  |  |
+| Lymphoma Surveillance — Post-Treatment Survivorship | Surveillance and Relapse Monitoring | `lymph_ldh` | LDH (U/L) — elevated with active lymphoma; non-specific but useful trend marker | `text` |  |  |  |
+| Lymphoma Surveillance — Post-Treatment Survivorship | Surveillance and Relapse Monitoring | `lymph_cbc` | CBC Status | `select` |  |  |  |
+| Lymphoma Surveillance — Post-Treatment Survivorship | Surveillance and Relapse Monitoring | `lymph_surveillance_schedule` | Recommended Surveillance Frequency | `select` |  |  |  |
+| Lymphoma Surveillance — Post-Treatment Survivorship | Late Treatment Effects and Survivorship | `lymph_cardiac` | Cardiotoxicity Monitoring (anthracycline and radiation exposure) | `select` |  |  |  |
+| Lymphoma Surveillance — Post-Treatment Survivorship | Late Treatment Effects and Survivorship | `lymph_secondary_cancer` | Secondary Malignancy Surveillance | `select` |  |  |  |
+| Lymphoma Surveillance — Post-Treatment Survivorship | Late Treatment Effects and Survivorship | `lymph_bleomycin_lung` | Bleomycin Pulmonary Toxicity (ABVD recipients) | `select` |  |  |  |
+| Lymphoma Surveillance — Post-Treatment Survivorship | Late Treatment Effects and Survivorship | `lymph_fertility` | Fertility and Gonadal Concerns | `select` |  |  |  |
+| Lymphoma Surveillance — Post-Treatment Survivorship | Late Treatment Effects and Survivorship | `lymph_survivorship_notes` | Survivorship Notes — Fatigue, Neuropathy, Cognitive Changes, Psychological Impact, Return to Work | `textarea` |  |  |  |
+
+### Pediatric ALL Treatment — `pediatrics_leukemia_induction_cf`
+
+Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Pediatric ALL — Risk Stratification, Induction, and MRD | NCI and COG Risk Stratification | `risk_group` | COG Risk Classification | `select` |  |  |  |
+| Pediatric ALL — Risk Stratification, Induction, and MRD | NCI and COG Risk Stratification | `cytogenetics` | Cytogenetics and Molecular Profiling (FISH: ETV6::RUNX1 (t(12;21)) most common translocation in B-ALL (25%); TCF3::PBX1 (t(1;19)) 5%; BCR::ABL1 (t(9;22)) 3-5% pediatric ALL (Ph+); BCR::ABL1-like (Ph-like): 10-15% high-risk; JAK2 rearrangement or CRLF2; hyperdiploid >50: excellent prognosis; hypodiploidy <44: poor; CDKN2A/B deletion; IKZF1 deletion: poor response; NGS panel + RNA sequencing now standard; MRD by flow cytometry (<0.01% = MRD negative) or PCR or NGS; MRD day 29 and end consolidation drive risk assignment) | `text` |  |  |  |
+| Pediatric ALL — Risk Stratification, Induction, and MRD | Induction, CNS Prophylaxis, and Maintenance | `induction` | Induction Therapy (VXLD induction: vincristine 1.5 mg/m2 (max 2 mg) IV weekly x4; dexamethasone 6 mg/m2/day x21 days (preferred over prednisone — superior CNS penetration, lower relapse rate); PEG-asparaginase 2500 IU/m2 IM x2 (Oncaspar; hypersensitivity 10%; grade 3 pancreatitis, coagulopathy, hypertriglyceridemia); daunorubicin (high-risk: 4 doses 25 mg/m2); IT (intrathecal) chemotherapy: methotrexate +/- hydrocortisone +/- ara-C; Day 8 steroid response: <1000 blasts/mm3 = good response; Day 29 BM evaluation) | `text` |  |  |  |
+| Pediatric ALL — Risk Stratification, Induction, and MRD | Induction, CNS Prophylaxis, and Maintenance | `cns_maintenance` | CNS Prophylaxis and Maintenance | `select` |  |  |  |
 
 ## Scheduling
 
@@ -402,544 +1059,3 @@ Screen: 1 page(s) · 3 section(s) · 12 field(s) · UI LIVE · DB UNBOUND
 | Knee Arthroscopy Pre-Op | Pre-Op Checklist | `hb_a1c_ok` | HbA1c <8% if diabetic (or N/A) | `checkbox` |  |  |  |
 | Knee Arthroscopy Pre-Op | Pre-Op Checklist | `anticoag_plan` | Anticoagulation Plan | `select` |  |  |  |
 | Knee Arthroscopy Pre-Op | Pre-Op Checklist | `notes` | Pre-Op Notes | `textarea` |  |  |  |
-
-### Osteoarthritis — `orthopedics_osteoarthritis_cf`
-
-Screen: 1 page(s) · 3 section(s) · 5 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Osteoarthritis of Hip and Knee: Diagnosis, Conservative Management, and Surgical Planning | OA Diagnosis: ACR Criteria, Kellgren-Lawrence Staging, and Functional Assessment | `oa_class` | OA Diagnosis ACR Criteria Knee: Age Above 50; Morning Stiffness Below 30 Min; Crepitus; Bony Tenderness; Bony Enlargement; No Palpable Warmth; Plus Radiographic Osteophytes; ACR Hip OA: Hip Pain Plus Femoral or Acetabular Osteophytes; ESR Below 20; Hip Internal Rotation Below 15 Degrees; Morning Stiffness Below 60 Min; Kellgren-Lawrence KL Radiographic Grade 0-4: 0 None; 1 Doubtful Osteophyte; 2 Definite Osteophyte Possible JSN; 3 Moderate Multiple Osteophytes Definite JSN Sclerosis; 4 Large Osteophytes Marked JSN Severe Sclerosis Deformity; OARSI Appropriate Criteria Pain Plus KL 2-3 Conservative Exhausted 6 Months; Patient Reported Outcomes: WOMAC Western Ontario McMaster; KOOS Knee Injury OA Outcome Score; HOOS Hip Disability; VAS NRS Pain; KSS Knee Society Score; 6 Minute Walk; TUG Timed Up and Go; Oxford Hip Knee Score; BASFI Axial; SAS Activity Level | `select` |  |  |  |
-| Osteoarthritis of Hip and Knee: Diagnosis, Conservative Management, and Surgical Planning | OA Diagnosis: ACR Criteria, Kellgren-Lawrence Staging, and Functional Assessment | `oa_risk` | OA Risk Factors and Comorbidities: Age Primary Risk; Obesity BMI Knee OA 4-5x Mechanical Load; Prior Joint Injury ACL Meniscal Damage Post-Traumatic OA; Occupational Kneeling Squatting Heavy Lifting; Genetics Familial Nodal; Female Sex Especially Knee; Malalignment Varus Genu Varum Knee Medial OA; Valgus Lateral; Hip Dysplasia Developmental DDH; Muscle Weakness Quadriceps; Meniscal Pathology; BMI Target Weight Loss 10% Significant Symptom Reduction; Comorbidities: Depression Anxiety Amplify Pain Centralization; DM CV Risk Perioperative; CKD NSAID Risk GI; Warfarin Antiplatelet Bridging Surgical; Opioid Risk Chronic Musculoskeletal Pain; Physical Function Impact ADLs; Fall Risk Elderly; FITT Exercise Prescription Frequency Intensity Time Type -- OA RISK FACTORS AND COMORBIDITY MANAGEMENT: PRIMARY RISK FACTORS: AGE [STRONGEST; OA RARE BELOW 40; PREVALENCE EXPONENTIAL INCREASE EACH DECADE; CARTILAGE DEGENERATION ACCUMULATES]; OBESITY [KNEE OA: EACH BMI UNIT = 15% INCREASED RISK; MECHANICAL LOAD 3-6X BODY WEIGHT KNEE; INFLAMMATORY ADIPOKINES; WEIGHT LOSS 10% = CLINICALLY SIGNIFICANT PAIN IMPROVEMENT]; PRIOR JOINT INJURY [POST-TRAUMATIC OA; ACL INJURY 30-50% OA AT 10 YEARS; MENISCECTOMY 50% OA 20-30 YEARS; INTRAARTICULAR FRACTURE; DISLOCATIONS; HIGHEST MORBIDITY YOUNG ATHLETES]; OCCUPATIONAL [KNEELING SQUATTING HEAVY LIFTING; MINERS FARMERS FLOOR LAYERS; CUMULATIVE STRESS]; GENETIC [HERITABILITY 40-70%; NODAL OA DISTAL INTERPHALANGEAL; FAMILY HISTORY; GDF5 FRZB SUSCEPTIBILITY GENES]; FEMALE SEX [ESPECIALLY POST-MENOPAUSE; KNEE MORE THAN HIP; ESTROGEN POSSIBLE PROTECTIVE]; HIP DEVELOPMENTAL DYSPLASIA [DDH; ACETABULAR UNDER-COVERAGE; EARLY HIP OA; PERIACETABULAR OSTEOTOMY YOUNG]; MALALIGNMENT [VARUS KNEE = MEDIAL COMPARTMENT OVERLOAD; VALGUS = LATERAL; HIGH TIBIAL OSTEOTOMY HTO YOUNGER PATIENTS]; PERIOPERATIVE RISK ASSESSMENT [FOR ARTHROPLASTY]: BMI ABOVE 40 [SIGNIFICANTLY INCREASED RISK; WOUND COMPLICATIONS; DVT PE; IMPLANT FAILURE; WEIGHT OPTIMIZATION ENCOURAGED; NOT ABSOLUTE CONTRAINDICATION]; DIABETES [HbA1c BELOW 8% TARGET PREOPERATIVE; INFECTION RISK; POOR WOUND HEALING]; CARDIOVASCULAR [PREOPERATIVE CARDIAC CLEARANCE; ECHO IF POOR FUNCTIONAL STATUS]; ANEMIA [Hgb ABOVE 11-12 g/dL PREFERRED; IRON TRANSFUSION IF DEFICIENT]; ANTICOAGULATION [DISCONTINUE WARFARIN 5 DAYS; DOAC 2-5 DAYS; BRIDGING RARELY NEEDED; DISCUSS HEMATOLOGY]; VTE PROPHYLAXIS PLANNED [ASPIRIN RIVAROXABAN ENOXAPARIN; THA HIGHER VTE THAN TKA] | `text` |  |  |  |
-| Osteoarthritis of Hip and Knee: Diagnosis, Conservative Management, and Surgical Planning | OA Conservative Treatment and Surgical Planning | `oa_treatment` | OA Conservative Treatment OARSI Guidelines: Core Non-Pharmacologic: Aerobic Exercise Walking Swimming Cycling 150 Min Moderate Weekly; Resistance Quadriceps Strengthening; Aquatic Therapy Pool; Weight Loss 10% If Overweight BMI Above 25; Patient Education Self-Management; PT Occupational; Orthoses Knee Brace Medial Unloader Varus; Lateral Wedge Insole Valgus; Cane Contralateral; Assistive Devices; Pharmacologic First-Line: Topical Diclofenac Voltaren Gel 1% 2% QID Knee; Topical Capsaicin 0.025-0.1%; Acetaminophen 1g TID Less Effective But Safer; Oral NSAIDs Ibuprofen Naproxen Meloxicam Celecoxib 200mg PPI GI Protection; Duloxetine Cymbalta 60-120mg Central Pain; Intraarticular Injections: Corticosteroid Triamcinolone 40mg or Methylprednisolone Max Q3 Months No More Than 4 Per Year; Hyaluronic Acid Viscosupplementation 3-5 Series Weekly Moderate Evidence; PRP Platelet-Rich Plasma Emerging Limited Evidence; Avoid Opioids Chronic OA Modest Benefit High Risk; Surgical: TKA Total Knee Arthroplasty K-L 3-4 Failed Conservative; THA Total Hip Arthroplasty; UKA Unicompartmental Knee Young Active; HTO High Tibial Osteotomy Young Varus Malalignment | `select` |  |  |  |
-| Osteoarthritis of Hip and Knee: Diagnosis, Conservative Management, and Surgical Planning | OA Conservative Treatment and Surgical Planning | `oa_notes_detail` | OA Management Plan and Notes: K-L Grade and Joint, Pain Score WOMAC or KOOS, BMI and Weight Loss Goal, Exercise Program Status, Injection History and Date, NSAID Current Dose and GI Protection, Duloxetine If Centralized Pain, Surgical Candidacy Checklist, Preoperative Medical Optimization, Comorbidity Clearance, Coordination Notes | `textarea` |  |  |  |
-| Osteoarthritis of Hip and Knee: Diagnosis, Conservative Management, and Surgical Planning | OA Management Notes | `oa_mgmt_notes` | OA Management Notes and Orthopedics Surgery/Rheumatology Conservative/Physical Therapy Exercise Aquatic/Occupational Therapy ADL/Radiology Imaging KL Grade/Anesthesia Preop/Pharmacy NSAID GI/Pain Management/Dietitian Weight/Social Work/Cardiac Preoperative Clearance/Hematology Anticoagulation/Nursing/Coordination Notes | `textarea` |  |  |  |
-
-### Rotator Cuff — `orthopedics_rotator_cuff_cf`
-
-Screen: 1 page(s) · 2 section(s) · 9 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Rotator Cuff Tear and Shoulder Pathology Management | Presentation and Clinical Assessment | `rc_symptoms` | Primary Symptom Presentation | `select` |  |  |  |
-| Rotator Cuff Tear and Shoulder Pathology Management | Presentation and Clinical Assessment | `rc_tear_size` | Tear Classification on MRI/Ultrasound | `select` |  |  |  |
-| Rotator Cuff Tear and Shoulder Pathology Management | Presentation and Clinical Assessment | `rc_acuity` | Tear Acuity and Chronicity | `select` |  |  |  |
-| Rotator Cuff Tear and Shoulder Pathology Management | Presentation and Clinical Assessment | `rc_shoulder_tests` | Physical Examination Findings | `select` |  |  |  |
-| Rotator Cuff Tear and Shoulder Pathology Management | Treatment Plan and Rehabilitation | `rc_conservative` | Conservative Treatment Protocol | `select` |  |  |  |
-| Rotator Cuff Tear and Shoulder Pathology Management | Treatment Plan and Rehabilitation | `rc_surgical` | Surgical Intervention | `select` |  |  |  |
-| Rotator Cuff Tear and Shoulder Pathology Management | Treatment Plan and Rehabilitation | `rc_rehabilitation` | Post-Op Rehabilitation Milestones | `select` |  |  |  |
-| Rotator Cuff Tear and Shoulder Pathology Management | Treatment Plan and Rehabilitation | `rc_other_pathology` | Concomitant Shoulder Pathology | `select` |  |  |  |
-| Rotator Cuff Tear and Shoulder Pathology Management | Treatment Plan and Rehabilitation | `rc_notes` | Rotator Cuff Management Notes and Orthopedic/PT Care Plan | `textarea` |  |  |  |
-
-### Scoliosis Management — `scoliosis_management_cf`
-
-Screen: 1 page(s) · 3 section(s) · 11 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Scoliosis Management Visit | Patient & Curvature Assessment | `patientId` | Patient | `typeahead` | Y |  |  |
-| Scoliosis Management Visit | Patient & Curvature Assessment | `visitDate` | Visit Date | `date` | Y |  |  |
-| Scoliosis Management Visit | Patient & Curvature Assessment | `provider` | Orthopedic Spine Surgeon / Pediatrician | `typeahead` | Y |  |  |
-| Scoliosis Management Visit | Patient & Curvature Assessment | `scoliosisType` | Scoliosis Type | `select` | Y |  |  |
-| Scoliosis Management Visit | Patient & Curvature Assessment | `primaryCobb` | Primary Curve Cobb Angle (degrees) | `number` | Y |  |  |
-| Scoliosis Management Visit | Patient & Curvature Assessment | `secondaryCobb` | Secondary / Compensatory Curve Cobb Angle (degrees) | `number` |  |  |  |
-| Scoliosis Management Visit | Patient & Curvature Assessment | `curveLocation` | Primary Curve Location (King-Moe) | `select` | Y |  |  |
-| Scoliosis Management Visit | Growth Potential Assessment | `risserGrade` | Risser Grade (Skeletal Maturity) | `select` | Y |  |  |
-| Scoliosis Management Visit | Growth Potential Assessment | `menarche` | Menstrual Status (if applicable) | `select` | Y |  |  |
-| Scoliosis Management Visit | Growth Potential Assessment | `clinicalAssessment` | Clinical Assessment | `textarea` | Y |  |  |
-| Scoliosis Management Visit | Treatment Plan | `plan` | Assessment & Treatment Plan | `textarea` | Y |  |  |
-
-### Spine Surgery Pre-Op — `spine_surgery_preop_cf`
-
-Screen: 1 page(s) · 3 section(s) · 13 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Spine Surgery Pre-Op | Diagnosis and Indication | `spinal_level` | Spinal Level | `select` |  |  |  |
-| Spine Surgery Pre-Op | Diagnosis and Indication | `primary_diagnosis` | Primary Diagnosis | `select` |  |  |  |
-| Spine Surgery Pre-Op | Diagnosis and Indication | `neurological_deficit` | Neurological deficit present | `checkbox` |  |  |  |
-| Spine Surgery Pre-Op | Diagnosis and Indication | `cauda_equina` | Cauda equina syndrome (emergency) | `checkbox` |  |  |  |
-| Spine Surgery Pre-Op | Procedure Plan | `procedure` | Planned Procedure | `select` |  |  |  |
-| Spine Surgery Pre-Op | Procedure Plan | `approach` | Approach | `select` |  |  |  |
-| Spine Surgery Pre-Op | Procedure Plan | `instrumentation` | Instrumentation/hardware planned | `checkbox` |  |  |  |
-| Spine Surgery Pre-Op | Procedure Plan | `bone_graft` | Bone Graft Type (if fusion) | `select` |  |  |  |
-| Spine Surgery Pre-Op | Pre-Op Checklist | `mri_reviewed` | MRI reviewed and correlates with clinical exam | `checkbox` |  |  |  |
-| Spine Surgery Pre-Op | Pre-Op Checklist | `smoking_cessation` | Smoking cessation counseled (if applicable) | `checkbox` |  |  |  |
-| Spine Surgery Pre-Op | Pre-Op Checklist | `bone_density_ok` | Bone density adequate for instrumentation (or N/A) | `checkbox` |  |  |  |
-| Spine Surgery Pre-Op | Pre-Op Checklist | `consent_signed` | Informed consent obtained | `checkbox` |  |  |  |
-| Spine Surgery Pre-Op | Pre-Op Checklist | `notes` | Notes | `textarea` |  |  |  |
-
-### Total Knee Arthroplasty (TKA) — `orthopedics_total_knee_arthroplasty_cf`
-
-Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| TKA — Preoperative Optimization, Technique, and Rehabilitation | Preoperative Assessment and Optimization | `preop_eval` | Preoperative Optimization for TKA (INDICATIONS: end-stage knee OA with pain refractory to conservative therapy (weight loss, PT, NSAIDs, corticosteroid or hyaluronic acid injections, bracing); radiographic evidence (severe joint space narrowing, varus/valgus deformity); RELATIVE CONTRAINDICATIONS: active infection (any site), neuropathic joint, BMI >40 (relative; functional limitation + increased complications), severe CV disease (risk:benefit), peripheral vascular disease (wound healing); PREOP OPTIMIZATION: BMI: target <40 (ideally <35); weight loss reduces complications; HbA1c <7.5-8.0% (infection risk; DM patients); hemoglobin >=12 g/dL: iron supplementation; treat pre-op anemia; blood pressure control; smoking cessation >=4-6 weeks pre-op; dental clearance (infection source); PREOP EDUCATION: patient expectations; realistic outcomes; recovery timeline; ENHANCED RECOVERY AFTER SURGERY (ERAS): multimodal protocol; carbohydrate loading pre-op; minimizing nil-by-mouth; accelerated mobility; nurse navigator) | `text` |  |  |  |
-| TKA — Preoperative Optimization, Technique, and Rehabilitation | Preoperative Assessment and Optimization | `surgical_technique` | Surgical Technique and Implant Selection | `select` |  |  |  |
-| TKA — Preoperative Optimization, Technique, and Rehabilitation | Perioperative Pain and Rehabilitation | `multimodal_pain` | Multimodal Pain Management Protocol (SPINAL vs. GENERAL: spinal anesthesia preferred for TKA (reduced blood loss, DVT, nausea, mortality (REGAIN data)); REGIONAL: adductor canal block (ACB): replaces femoral nerve block; preserves quadriceps (fall risk); ACB + IPACK (interspace between popliteal artery and posterior capsule of knee): posterior coverage; MEDICATIONS: celecoxib 400 mg preoperative; acetaminophen 1 g Q6h (scheduled); ketorolac 15-30 mg Q6h x24-48h; opioids: PRN only; tramadol avoided (elderly, seizure risk); gabapentin (300 mg TID): reduces opioid requirements; dexamethasone 8-10 mg intraoperative (anti-inflammatory + antiemetic + extends nerve block); WOUND INFILTRATION: local infiltrate analgesia (LIA): bupivacaine + epinephrine + ketorolac + morphine into capsule + soft tissue; TRANEXAMIC ACID: 1 g IV preoperative + 1 g IV at wound closure; reduces blood loss 40%; now topical option; anti-fibrinolytic; VTE PROPHYLAXIS: aspirin 325 mg BID x4 weeks (RCAT); or rivaroxaban 10 mg QD x5 weeks; no superiority of anticoagulants over aspirin in low-risk (PEPPER trial) | `text` |  |  |  |
-| TKA — Preoperative Optimization, Technique, and Rehabilitation | Perioperative Pain and Rehabilitation | `rehabilitation` | TKA Rehabilitation and Outcomes | `select` |  |  |  |
-
-## Transplant Medicine
-
-### Immunosuppression Mgmt — `transplant_medication_management_cf`
-
-Screen: 1 page(s) · 3 section(s) · 11 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Transplant Immunosuppression Management | Current Immunosuppression Regimen | `calcineurin_inhibitor` | Calcineurin Inhibitor (CNI) | `select` |  |  |  |
-| Transplant Immunosuppression Management | Current Immunosuppression Regimen | `cni_dose` | CNI Dose and Target Trough (ng/mL) | `text` |  |  |  |
-| Transplant Immunosuppression Management | Current Immunosuppression Regimen | `antimetabolite` | Antimetabolite | `select` |  |  |  |
-| Transplant Immunosuppression Management | Current Immunosuppression Regimen | `steroid` | Steroid | `select` |  |  |  |
-| Transplant Immunosuppression Management | Current Immunosuppression Regimen | `mtor_inhibitor` | mTOR Inhibitor (if applicable) | `select` |  |  |  |
-| Transplant Immunosuppression Management | Toxicity and Monitoring | `cni_nephrotoxicity` | CNI nephrotoxicity suspected (rising Cr with adequate trough) | `checkbox` |  |  |  |
-| Transplant Immunosuppression Management | Toxicity and Monitoring | `new_onset_diabetes` | New-onset diabetes after transplant (NODAT) | `checkbox` |  |  |  |
-| Transplant Immunosuppression Management | Toxicity and Monitoring | `hypertension` | Post-transplant hypertension requiring treatment | `checkbox` |  |  |  |
-| Transplant Immunosuppression Management | Toxicity and Monitoring | `hyperlipidemia` | Statin prescribed for post-transplant dyslipidemia | `checkbox` |  |  |  |
-| Transplant Immunosuppression Management | Toxicity and Monitoring | `infection_prophylaxis` | Active Infection Prophylaxis (TMP-SMX, antifungal, antiviral) | `textarea` |  |  |  |
-| Transplant Immunosuppression Management | Dose Adjustment Plan | `notes` | Assessment and Plan | `textarea` |  |  |  |
-
-### Kidney Transplant — `transplant_kidney_cf`
-
-Screen: 1 page(s) · 5 section(s) · 30 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Kidney Transplant Follow-Up | Transplant Overview | `ktx_transplant_date` | Kidney Transplant Date | `date` |  |  |  |
-| Kidney Transplant Follow-Up | Transplant Overview | `ktx_time_post_transplant` | Time Post-Transplant | `select` |  |  |  |
-| Kidney Transplant Follow-Up | Transplant Overview | `ktx_donor_type` | Donor Type | `select` |  |  |  |
-| Kidney Transplant Follow-Up | Transplant Overview | `ktx_original_disease` | Original Kidney Disease (reason for transplant) | `text` |  |  |  |
-| Kidney Transplant Follow-Up | Transplant Overview | `ktx_prior_transplants` | Number of Prior Kidney Transplants | `number` |  |  |  |
-| Kidney Transplant Follow-Up | Allograft Function | `ktx_egfr` | Current eGFR (mL/min/1.73m2) | `number` |  |  |  |
-| Kidney Transplant Follow-Up | Allograft Function | `ktx_creatinine` | Serum Creatinine (mg/dL) | `number` |  |  |  |
-| Kidney Transplant Follow-Up | Allograft Function | `ktx_upcr` | UPCR (g/g) - proteinuria assessment | `number` |  |  |  |
-| Kidney Transplant Follow-Up | Allograft Function | `ktx_function_trend` | Allograft Function Trend | `select` |  |  |  |
-| Kidney Transplant Follow-Up | Allograft Function | `ktx_biopsy` | Most Recent Allograft Biopsy | `select` |  |  |  |
-| Kidney Transplant Follow-Up | Allograft Function | `ktx_dsa` | Donor-Specific Antibodies (DSA) | `select` |  |  |  |
-| Kidney Transplant Follow-Up | Immunosuppression Regimen | `ktx_tacrolimus_dose` | Tacrolimus Daily Dose (mg) | `number` |  |  |  |
-| Kidney Transplant Follow-Up | Immunosuppression Regimen | `ktx_tacrolimus_trough` | Tacrolimus Trough Level (ng/mL) | `number` |  |  |  |
-| Kidney Transplant Follow-Up | Immunosuppression Regimen | `ktx_tacrolimus_target` | Tacrolimus Target Range | `select` |  |  |  |
-| Kidney Transplant Follow-Up | Immunosuppression Regimen | `ktx_mycophenolate_dose` | Mycophenolate Dose (mg/day) - MMF or EC-MPS | `number` |  |  |  |
-| Kidney Transplant Follow-Up | Immunosuppression Regimen | `ktx_prednisone_dose` | Prednisone Dose (mg/day) | `number` |  |  |  |
-| Kidney Transplant Follow-Up | Immunosuppression Regimen | `ktx_steroid_free` | Steroid-Free Protocol | `select` |  |  |  |
-| Kidney Transplant Follow-Up | Immunosuppression Regimen | `ktx_belatacept` | Belatacept (Nulojix - costimulation blocker) | `select` |  |  |  |
-| Kidney Transplant Follow-Up | Immunosuppression Regimen | `ktx_cnsi_toxicity` | CNI Toxicity Monitoring (nephrotoxicity, neurotoxicity, diabetes, hypertension, dyslipidemia) | `textarea` |  |  |  |
-| Kidney Transplant Follow-Up | Infection Surveillance | `ktx_cmv_status` | CMV Serostatus (D/R) | `select` |  |  |  |
-| Kidney Transplant Follow-Up | Infection Surveillance | `ktx_cmv_surveillance` | CMV Surveillance / Prophylaxis | `select` |  |  |  |
-| Kidney Transplant Follow-Up | Infection Surveillance | `ktx_cmv_pcr` | CMV PCR (IU/mL) - viremia level | `number` |  |  |  |
-| Kidney Transplant Follow-Up | Infection Surveillance | `ktx_bk_pcr` | BK Polyomavirus PCR (copies/mL) | `number` |  |  |  |
-| Kidney Transplant Follow-Up | Infection Surveillance | `ktx_bk_management` | BK Viremia Management | `select` |  |  |  |
-| Kidney Transplant Follow-Up | Infection Surveillance | `ktx_pcp_prophylaxis` | PCP Prophylaxis | `select` |  |  |  |
-| Kidney Transplant Follow-Up | Infection Surveillance | `ktx_post_transplant_cancer` | Post-Transplant Cancer Surveillance (PTLD, skin cancer - annual derm, NMSC, Kaposi) | `textarea` |  |  |  |
-| Kidney Transplant Follow-Up | Metabolic and Cardiovascular Complications | `ktx_nodat` | New-Onset Diabetes After Transplant (NODAT) | `select` |  |  |  |
-| Kidney Transplant Follow-Up | Metabolic and Cardiovascular Complications | `ktx_hypertension` | Post-Transplant Hypertension | `select` |  |  |  |
-| Kidney Transplant Follow-Up | Metabolic and Cardiovascular Complications | `ktx_dyslipidemia` | Dyslipidemia (CNI and steroid effect) | `select` |  |  |  |
-| Kidney Transplant Follow-Up | Metabolic and Cardiovascular Complications | `ktx_notes` | Additional Notes | `textarea` |  |  |  |
-
-### Kidney Transplant F/U — `kidney_transplant_visit_cf`
-
-Screen: 1 page(s) · 4 section(s) · 16 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Kidney Transplant Follow-Up | Allograft Function | `post_tx_years` | Years Post-Transplant | `number` |  |  |  |
-| Kidney Transplant Follow-Up | Allograft Function | `creatinine` | Serum Creatinine (mg/dL) | `number` |  |  |  |
-| Kidney Transplant Follow-Up | Allograft Function | `egfr` | eGFR (mL/min/1.73m²) | `number` |  |  |  |
-| Kidney Transplant Follow-Up | Allograft Function | `bun` | BUN (mg/dL) | `number` |  |  |  |
-| Kidney Transplant Follow-Up | Allograft Function | `proteinuria` | Urine Protein:Creatinine Ratio | `number` |  |  |  |
-| Kidney Transplant Follow-Up | Allograft Function | `tacrolimus_level` | Tacrolimus Trough Level (ng/mL) | `number` |  |  |  |
-| Kidney Transplant Follow-Up | Allograft Function | `mycophenolate_dose` | Mycophenolate Dose (mg twice daily) | `text` |  |  |  |
-| Kidney Transplant Follow-Up | Rejection / Complication Surveillance | `dsa_detected` | Donor-Specific Antibodies (DSA) detected | `checkbox` |  |  |  |
-| Kidney Transplant Follow-Up | Rejection / Complication Surveillance | `dsa_mfi` | Peak DSA MFI (if detected) | `number` |  |  |  |
-| Kidney Transplant Follow-Up | Rejection / Complication Surveillance | `biopsy_ordered` | Protocol or for-cause biopsy ordered | `checkbox` |  |  |  |
-| Kidney Transplant Follow-Up | Rejection / Complication Surveillance | `rejection_type` | Rejection Episode (if applicable) | `select` |  |  |  |
-| Kidney Transplant Follow-Up | Rejection / Complication Surveillance | `ckd_stage` | Transplant CKD Stage | `select` |  |  |  |
-| Kidney Transplant Follow-Up | Infection and Cancer Surveillance | `cmv_status` | CMV Status | `select` |  |  |  |
-| Kidney Transplant Follow-Up | Infection and Cancer Surveillance | `bk_virus` | BK Virus Status | `select` |  |  |  |
-| Kidney Transplant Follow-Up | Infection and Cancer Surveillance | `skin_cancer_screen` | Annual dermatology skin cancer screen (SCC risk × 65–250× baseline) | `checkbox` |  |  |  |
-| Kidney Transplant Follow-Up | Plan | `notes` | Assessment and Plan | `textarea` |  |  |  |
-
-### Kidney Transplant Rejection / BK — `transplant_medicine_kidney_rejection_cf`
-
-Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Kidney Transplant — Rejection, DSA, Immunosuppression, and BK Virus | Rejection Classification and Diagnosis | `rejection_types` | Rejection Types and Banff Classification (BANFF CLASSIFICATION 2022: biopsy-based rejection diagnosis; HYPERACUTE: within hours; preformed antibodies; rare with modern crossmatch; ACUTE CELLULAR REJECTION (ACR): lymphocyte-mediated; T-cell driven; BANFF GRADES: Grade IA (mild: tubulitis + interstitial infiltrate); Grade IB (moderate: more severe tubulitis); Grade IIA (arteritis mild); Grade IIB (arteritis severe); Grade III (transmural arteritis); ANTIBODY-MEDIATED REJECTION (AMR): DSA (donor-specific antibodies); C4d deposition on peritubular capillaries (microvascular inflammation); ACUTE AMR (aAMR): <3 months post-transplant; graft loss risk; CHRONIC AMR (cAMR): >3 months; transplant glomerulopathy; GFR decline; SUBCLINICAL: biopsy proven without Cr change; affects long-term outcomes; BORDERLINE: tubulitis without sufficient interstitial infiltrate; treat as borderline/mild ACR; DIAGNOSIS: biopsy (WHEN: unexplained creatinine rise >=25% or proteinuria); DSA (HLA antibodies by single antigen bead Luminex); C4d; dd-cfDNA (donor-derived cell-free DNA): rising = rejection + injury; non-invasive biomarker emerging; SURVEILLANCE BIOPSIES: 1-month, 6-month, and 1-year protocol biopsies (center-specific) | `text` |  |  |  |
-| Kidney Transplant — Rejection, DSA, Immunosuppression, and BK Virus | Rejection Classification and Diagnosis | `rejection_treatment` | Rejection Treatment Protocol | `select` |  |  |  |
-| Kidney Transplant — Rejection, DSA, Immunosuppression, and BK Virus | Immunosuppression Management and BK Virus | `maintenance_is` | Maintenance Immunosuppression Protocol (TRIPLE THERAPY STANDARD: CALCINEURIN INHIBITOR (CNI): tacrolimus (FK506): preferred (superior to cyclosporine; SYMPHONY trial); target troughs: 8-12 ng/mL (0-6 months); 6-10 ng/mL (6-12 months); 4-8 ng/mL (>12 months); ANTI-METABOLITE: mycophenolate mofetil (MMF): 1-1.5g BID (standard); converts to mycophenolic acid; inhibits inosine monophosphate dehydrogenase → T/B cell inhibition; CORTICOSTEROIDS: prednisone 5-10 mg QD maintenance; steroid-withdrawal trials: mixed results; CALCINEURIN INHIBITOR TOXICITIES: nephrotoxicity (tubular toxicity, TMA); hypertension; metabolic syndrome; diabetes (PTDM - post-transplant diabetes); neurotoxicity (tremor, headache, PRES); drug interactions (CYP3A4: azoles, macrolides, CCBs, PPIs increase levels; rifampin, AEDs decrease levels); CNI MINIMIZATION: switching to belatacept (BENEFIT trial); improved eGFR; higher rejection rate; limit to low-immunological risk patients; mTOR INHIBITORS (sirolimus, everolimus): reduced nephrotoxicity; used as CNI-sparing; delayed wound healing; hyperlipidemia; pneumonitis; poor tolerance; BELATACEPT (Nulojix): CTLA4-Ig; blocks T-cell costimulation; IV monthly; preserves renal function; monitoring for PTLD (post-transplant lymphoproliferative disease) | `text` |  |  |  |
-| Kidney Transplant — Rejection, DSA, Immunosuppression, and BK Virus | Immunosuppression Management and BK Virus | `bk_virus` | BK Virus Nephropathy Management | `select` |  |  |  |
-
-### Liver Transplant — `transplant_liver_cf`
-
-Screen: 1 page(s) · 4 section(s) · 25 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Liver Transplant Follow-Up | Transplant Overview | `ltx_transplant_date` | Liver Transplant Date | `date` |  |  |  |
-| Liver Transplant Follow-Up | Transplant Overview | `ltx_indication` | Transplant Indication | `select` |  |  |  |
-| Liver Transplant Follow-Up | Transplant Overview | `ltx_donor_type` | Donor Type | `select` |  |  |  |
-| Liver Transplant Follow-Up | Transplant Overview | `ltx_meld_at_listing` | MELD Score at Listing | `number` |  |  |  |
-| Liver Transplant Follow-Up | Transplant Overview | `ltx_meld_na_at_transplant` | MELD-Na Score at Transplant | `number` |  |  |  |
-| Liver Transplant Follow-Up | Allograft Function | `ltx_ast` | AST (IU/L) | `number` |  |  |  |
-| Liver Transplant Follow-Up | Allograft Function | `ltx_alt` | ALT (IU/L) | `number` |  |  |  |
-| Liver Transplant Follow-Up | Allograft Function | `ltx_alkphos` | Alkaline Phosphatase (IU/L) | `number` |  |  |  |
-| Liver Transplant Follow-Up | Allograft Function | `ltx_bilirubin` | Total Bilirubin (mg/dL) | `number` |  |  |  |
-| Liver Transplant Follow-Up | Allograft Function | `ltx_inr` | INR | `number` |  |  |  |
-| Liver Transplant Follow-Up | Allograft Function | `ltx_function_status` | Graft Function Status | `select` |  |  |  |
-| Liver Transplant Follow-Up | Allograft Function | `ltx_biopsy_result` | Allograft Biopsy Result | `select` |  |  |  |
-| Liver Transplant Follow-Up | Allograft Function | `ltx_rejection_treatment` | Rejection Treatment | `select` |  |  |  |
-| Liver Transplant Follow-Up | Immunosuppression | `ltx_tacrolimus_dose` | Tacrolimus Daily Dose (mg) | `number` |  |  |  |
-| Liver Transplant Follow-Up | Immunosuppression | `ltx_tacrolimus_trough` | Tacrolimus Trough Level (ng/mL) | `number` |  |  |  |
-| Liver Transplant Follow-Up | Immunosuppression | `ltx_tacrolimus_target` | Tacrolimus Target Range (liver) | `select` |  |  |  |
-| Liver Transplant Follow-Up | Immunosuppression | `ltx_mycophenolate` | Mycophenolate | `select` |  |  |  |
-| Liver Transplant Follow-Up | Immunosuppression | `ltx_prednisone` | Prednisone | `select` |  |  |  |
-| Liver Transplant Follow-Up | Immunosuppression | `ltx_hbv_prophylaxis` | HBV Prophylaxis (HBsAg+ donor or recipient) | `select` |  |  |  |
-| Liver Transplant Follow-Up | Complications and Surveillance | `ltx_hcc_surveillance` | HCC Recurrence Surveillance | `select` |  |  |  |
-| Liver Transplant Follow-Up | Complications and Surveillance | `ltx_biliary_complication` | Biliary Complications | `select` |  |  |  |
-| Liver Transplant Follow-Up | Complications and Surveillance | `ltx_vascular` | Vascular Complications | `select` |  |  |  |
-| Liver Transplant Follow-Up | Complications and Surveillance | `ltx_alcohol_surveillance` | Alcohol Relapse Surveillance (if prior ALD) | `select` |  |  |  |
-| Liver Transplant Follow-Up | Complications and Surveillance | `ltx_metabolic_syndrome` | Post-Transplant Metabolic Syndrome (PTMS) - new-onset diabetes, hypertension, dyslipidemia, obesity (calcineurin inhibitors) | `textarea` |  |  |  |
-| Liver Transplant Follow-Up | Complications and Surveillance | `ltx_notes` | Additional Notes | `textarea` |  |  |  |
-
-### Liver Transplant F/U — `liver_transplant_visit_cf`
-
-Screen: 1 page(s) · 3 section(s) · 11 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Liver Transplant Follow-Up | Liver Allograft Function | `post_tx_years` | Years Post-Transplant | `number` |  |  |  |
-| Liver Transplant Follow-Up | Liver Allograft Function | `ast` | AST (U/L) | `number` |  |  |  |
-| Liver Transplant Follow-Up | Liver Allograft Function | `alt` | ALT (U/L) | `number` |  |  |  |
-| Liver Transplant Follow-Up | Liver Allograft Function | `alkphos` | Alk Phos (U/L) | `number` |  |  |  |
-| Liver Transplant Follow-Up | Liver Allograft Function | `tbili` | Total Bilirubin (mg/dL) | `number` |  |  |  |
-| Liver Transplant Follow-Up | Liver Allograft Function | `inr` | INR (synthetic function) | `number` |  |  |  |
-| Liver Transplant Follow-Up | Liver Allograft Function | `tacrolimus` | Tacrolimus Trough (ng/mL) | `number` |  |  |  |
-| Liver Transplant Follow-Up | Rejection and Complications | `rejection_type` | Rejection Episode (if applicable) | `select` |  |  |  |
-| Liver Transplant Follow-Up | Rejection and Complications | `recurrent_disease` | Recurrent Primary Disease | `select` |  |  |  |
-| Liver Transplant Follow-Up | Rejection and Complications | `biliary_stricture` | Biliary stricture suspected (elevated Alk Phos / bili) | `checkbox` |  |  |  |
-| Liver Transplant Follow-Up | Plan | `notes` | Assessment and Plan | `textarea` |  |  |  |
-
-### Solid Organ Transplant (Rejection) — `transplant_medicine_solid_organ_cf`
-
-Screen: 1 page(s) · 2 section(s) · 3 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Solid Organ Transplant — Rejection, Immunosuppression, and Infection | Rejection Classification and Treatment | `rejection_types` | Rejection Classification | `select` |  |  |  |
-| Solid Organ Transplant — Rejection, Immunosuppression, and Infection | Rejection Classification and Treatment | `maintenance_is` | Maintenance Immunosuppression (triple therapy: calcineurin inhibitor (CNI) + antimetabolite + steroid; tacrolimus (FK506): target trough 5-8 ng/mL (late); nephrotoxic (chronic); neurotoxic; DM (NODAT); hair loss; cyclosporine: less common now; mycophenolate mofetil (MMF) 1-1.5g BID: antiproliferative, GI side effects (switch to EC-MPS); azathioprine: less common, risk of SCC; prednisone 5 mg/day maintenance (steroid-sparing protocols: steroid withdrawal at 3-6 months); mTOR inhibitors (sirolimus, everolimus): antiproliferative, less nephrotoxic but wound healing issues, dyslipidemia, thrombocytopenia; used in CNI reduction) | `text` |  |  |  |
-| Solid Organ Transplant — Rejection, Immunosuppression, and Infection | Post-Transplant Infection Prophylaxis | `cmv` | CMV Prophylaxis and Treatment | `select` |  |  |  |
-
-### Transplant ID Visit — `transplant_infectious_disease_cf`
-
-Screen: 1 page(s) · 4 section(s) · 12 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Post-Transplant Infectious Disease Visit | Infection Timeline | `months_post_tx` | Months Post-Transplant | `number` |  |  |  |
-| Post-Transplant Infectious Disease Visit | Infection Timeline | `infection_timeline_category` | Infection Risk Period | `select` |  |  |  |
-| Post-Transplant Infectious Disease Visit | Specific Infections Under Evaluation | `cmv_dna` | CMV Quantitative PCR (copies/mL or IU/mL) | `text` |  |  |  |
-| Post-Transplant Infectious Disease Visit | Specific Infections Under Evaluation | `ebv_dna` | EBV Quantitative PCR (risk for PTLD) | `text` |  |  |  |
-| Post-Transplant Infectious Disease Visit | Specific Infections Under Evaluation | `pjp_prophylaxis` | PJP prophylaxis (TMP-SMX / atovaquone) current | `checkbox` |  |  |  |
-| Post-Transplant Infectious Disease Visit | Specific Infections Under Evaluation | `fungal_prophylaxis` | Antifungal prophylaxis current (fluconazole / micafungin) | `checkbox` |  |  |  |
-| Post-Transplant Infectious Disease Visit | Specific Infections Under Evaluation | `active_infection` | Active Infection Under Treatment (organism, drug, duration) | `textarea` |  |  |  |
-| Post-Transplant Infectious Disease Visit | Vaccine Review | `influenza_current` | Annual inactivated influenza vaccine administered | `checkbox` |  |  |  |
-| Post-Transplant Infectious Disease Visit | Vaccine Review | `covid_booster` | COVID-19 booster(s) up to date | `checkbox` |  |  |  |
-| Post-Transplant Infectious Disease Visit | Vaccine Review | `pneumovax_ppsv23` | PPSV23 (pneumonia) given (no live vaccines ≥2 mos post-tx) | `checkbox` |  |  |  |
-| Post-Transplant Infectious Disease Visit | Vaccine Review | `live_vaccines_contraindicated` | Live vaccines CONTRAINDICATED — documented and communicated | `checkbox` |  |  |  |
-| Post-Transplant Infectious Disease Visit | Plan | `notes` | Assessment and Plan | `textarea` |  |  |  |
-
-### Transplant Immunosuppression — `transplant_solid_organ_immunosuppression_cf`
-
-Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Solid Organ Transplant — Immunosuppression Management | Maintenance Immunosuppression | `is_regimen` | Maintenance IS Regimen | `select` |  |  |  |
-| Solid Organ Transplant — Immunosuppression Management | Maintenance Immunosuppression | `rejection_episode` | Rejection Episode Management | `select` |  |  |  |
-| Solid Organ Transplant — Immunosuppression Management | Common Post-Transplant Complications | `infection_prophylaxis` | Infection Prophylaxis Protocol (TMP-SMX for PCP (6-12 months); valganciclovir for CMV D+/R- (6 months); CMV D+/R+ or R-/R- (3 months or D/PCR-guided); fluconazole or micafungin for Candida; isoniazid if LTBI positive; avoid live vaccines; VZV immune → vaccinate pretransplant if time allows; influenza yearly) | `text` |  |  |  |
-| Solid Organ Transplant — Immunosuppression Management | Common Post-Transplant Complications | `malignancy_screening` | Post-Transplant Malignancy Screening (NMSC most common — annual derm exam; reduce CNI + switch to mTOR (sirolimus) for high NMSC risk; PTLD: EBV surveillance by PCR; annual colonoscopy after 10 years immunosuppression; PSA, mammogram, pap per standard guidelines; uterine/cervical cancer elevated risk — more frequent gynecologic surveillance) | `text` |  |  |  |
-
-### Waitlist Evaluation — `transplant_waitlist_evaluation_cf`
-
-Screen: 1 page(s) · 3 section(s) · 14 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Transplant Waitlist Evaluation | Transplant Candidacy Assessment | `organ` | Organ Requested | `select` |  |  |  |
-| Transplant Waitlist Evaluation | Transplant Candidacy Assessment | `primary_disease` | Primary Disease / Indication for Transplant | `text` |  |  |  |
-| Transplant Waitlist Evaluation | Transplant Candidacy Assessment | `meld_score` | MELD-Na Score (liver, 6-40) | `number` |  |  |  |
-| Transplant Waitlist Evaluation | Transplant Candidacy Assessment | `egfr_current` | Current eGFR (kidney) | `number` |  |  |  |
-| Transplant Waitlist Evaluation | Transplant Candidacy Assessment | `pra_level` | Panel Reactive Antibody % (PRA / cPRA) | `number` |  |  |  |
-| Transplant Waitlist Evaluation | Pre-Transplant Workup Status | `cardiac_clearance` | Cardiac clearance obtained (stress test / cath) | `checkbox` |  |  |  |
-| Transplant Waitlist Evaluation | Pre-Transplant Workup Status | `cancer_screening` | Cancer screening complete (colon / breast / cervical / skin) | `checkbox` |  |  |  |
-| Transplant Waitlist Evaluation | Pre-Transplant Workup Status | `infectious_clearance` | Infectious disease clearance (HIV / HBV / HCV / CMV / EBV) | `checkbox` |  |  |  |
-| Transplant Waitlist Evaluation | Pre-Transplant Workup Status | `social_work_cleared` | Social work / adherence evaluation cleared | `checkbox` |  |  |  |
-| Transplant Waitlist Evaluation | Pre-Transplant Workup Status | `psychiatric_clearance` | Psychiatric evaluation cleared (if required) | `checkbox` |  |  |  |
-| Transplant Waitlist Evaluation | Pre-Transplant Workup Status | `financial_clearance` | Financial / insurance clearance completed | `checkbox` |  |  |  |
-| Transplant Waitlist Evaluation | Listing Decision | `listing_status` | Listing Decision | `select` |  |  |  |
-| Transplant Waitlist Evaluation | Listing Decision | `contraindications` | Contraindications Identified / Concerns | `textarea` |  |  |  |
-| Transplant Waitlist Evaluation | Listing Decision | `notes` | Assessment and Plan | `textarea` |  |  |  |
-
-## Vascular Surgery
-
-### AAA (Aortic Aneurysm) — `vascular_surgery_aaa_cf`
-
-Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Abdominal Aortic Aneurysm — Screening, Repair, and Surveillance | AAA Screening and Risk Stratification | `screening_criteria` | USPSTF AAA Screening Guidelines (2019 USPSTF: one-time ultrasound screening for men aged 65-75 years who have EVER smoked (>=100 cigarettes lifetime); B recommendation; women: USPSTF: insufficient evidence for screening; SVS 2018: consider screening for: women 65-75 with smoking history, family history 1st-degree relative with AAA, men/women 55+ with 1st-degree relative with AAA; CT angiography for sizing + planning if AAA found on US; abdominal aorta: diameter >=3 cm = AAA; 3.0-3.9 cm = small; 4.0-5.4 cm = medium; >=5.5 cm = large (surgical threshold); rupture risk: 5 cm = 25% 5-year; 7 cm = 50% annual; rapid expansion >0.5 cm in 6 months = repair regardless of size) | `text` |  |  |  |
-| Abdominal Aortic Aneurysm — Screening, Repair, and Surveillance | AAA Screening and Risk Stratification | `surveillance` | Surveillance Protocol and Medical Management | `select` |  |  |  |
-| Abdominal Aortic Aneurysm — Screening, Repair, and Surveillance | Surgical Repair — EVAR vs. Open | `evar_criteria` | EVAR vs. Open Repair Selection (EVAR indications: >=5.5 cm + suitable anatomy; anatomy: adequate landing zones (infrarenal neck length >=15 mm, diameter 18-32 mm, angulation <60 degrees), access vessels (minimum 6-7 mm iliac arteries); DREAM + EVAR1 trials: 30-day mortality lower with EVAR (1.2% vs. 4.6% open); long-term 6-year: similar overall survival; EVAR reinterventions higher (12-15% at 5 years vs. 3%); TYPE II endoleak: from IMA or lumbar arteries; most benign; TYPE I/III endoleak: high pressure — require reintervention; open repair: better long-term durability; preferred if: hostile iliac anatomy, young patient (<65), connective tissue disease, inflammatory AAA, renal failure) | `text` |  |  |  |
-| Abdominal Aortic Aneurysm — Screening, Repair, and Surveillance | Surgical Repair — EVAR vs. Open | `ruptured_aaa` | Ruptured AAA Management | `select` |  |  |  |
-
-### Aortic Aneurysm and Dissection — `vascular_surgery_aortic_aneurysm_cf`
-
-Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| AAA, TAA, Aortic Dissection — Screening, Sizing Thresholds, EVAR/Open, and Emergency Management | Abdominal Aortic Aneurysm: Screening, Surveillance, and Repair | `aaa_overview` | AAA Definition (>3 cm Infrarenal Aorta), USPSTF One-Time Ultrasound Screening (Men 65-75 Ever-Smokers), and Surveillance Intervals by Size (AAA: DEFINITION: INFRARENAL AORTA DIAMETER >3 cm (or >1.5x normal diameter of suprarenal aorta); most AAA are infrarenal (70%); JUXTARENAL: involves visceral vessels; SUPRARENAL: above renals; EPIDEMIOLOGY: 1-3% men >60; 4:1 male predominance; RISK FACTORS: SMOKING (strongest; RR 5); AGE; MALE; FAMILY HISTORY (first-degree relative RR 2-5); HYPERTENSION; ATHEROSCLEROSIS; COPD; MARFAN/EHLERS-DANLOS (genetic); PROTECTIVE: FEMALE GENDER; DIABETES (paradoxical; less aneurysm formation); PATHOGENESIS: PROTEOLYTIC DEGRADATION of aortic wall (MMP-1; MMP-9); INFLAMMATION; elastin degradation; medial degeneration; RUPTURE RISK: ANNUAL RUPTURE RISK: <5 cm: <1% per year; 5-6 cm: 3-15%; >6 cm: 10-20%; RUPTURE MORTALITY: IN-HOSPITAL 80-90%; EMERGENT REPAIR MORTALITY 50%; SCREENING: USPSTF RECOMMENDATION (2014): ONE-TIME ABDOMINAL ULTRASOUND; MEN 65-75 YEARS who have EVER SMOKED (>=100 cigarettes lifetime); GRADE B RECOMMENDATION; NOT routinely recommended for WOMEN (benefit less clear; prevalence lower); FAMILY HISTORY: screen male first-degree relatives 55+ years (guidelines vary); SURVEILLANCE INTERVALS (ACC/AHA 2022): 2.5-2.9 cm: every 10 years; 3.0-3.4 cm: every 3 years; 3.5-4.4 cm: every 12 months; 4.5-5.4 cm: every 6 months; >=5.5 cm OR expanding >0.5 cm in 6 months: REPAIR THRESHOLD; MEDICAL MANAGEMENT: SMOKING CESSATION (most important to slow expansion); BLOOD PRESSURE CONTROL (target <130/80); STATIN THERAPY (reduces inflammation; pleiotropic); BETA BLOCKERS: no proven benefit in expansion; DOXYCYCLINE: MMP inhibitor; trials inconclusive; ASPIRIN: antiplatelet | `text` |  |  |  |
-| AAA, TAA, Aortic Dissection — Screening, Sizing Thresholds, EVAR/Open, and Emergency Management | Abdominal Aortic Aneurysm: Screening, Surveillance, and Repair | `aaa_repair` | EVAR vs. Open Surgical Repair: Size Thresholds (5.5 cm Men, 5.0-5.2 cm Women), DREAM/OVER/ACE Trials Long-Term Outcomes, and EVAR Anatomical Requirements | `select` |  |  |  |
-| AAA, TAA, Aortic Dissection — Screening, Sizing Thresholds, EVAR/Open, and Emergency Management | Thoracic Aortic Aneurysm and Aortic Dissection | `taa_overview` | Thoracic Aortic Aneurysm Size Thresholds for Repair (Ascending 5.5 cm, Descending 6.0 cm, Bicuspid Aortic Valve 5.0-5.5 cm, Marfan 5.0 cm), and Loeys-Dietz/Ehlers-Danlos Genetic Aortopathies (THORACIC AORTIC ANEURYSM (TAA): CLASSIFICATION: ASCENDING AORTA (most common; 60%); AORTIC ARCH; DESCENDING THORACIC; THORACOABDOMINAL; RISK FACTORS: BICUSPID AORTIC VALVE (BAV): most common associated cardiac defect; TAA in 30-70% BAV; coexisting CoA; GENETICS: MARFAN SYNDROME (FBN1 mutation; tall; lens subluxation; dural ectasia; arachnodactyly); LOEYS-DIETZ SYNDROME (TGFBR1/2; AGGRESSIVE expansion; early surgery lower threshold); EHLERS-DANLOS SYNDROME TYPE IV (COL3A1; intestinal + uterine rupture; poor tissue healing; surgical risk HIGH); VASCULAR EDS: AVOID AGGRESSIVE REPAIR if possible; FAMILIAL THORACIC AORTIC ANEURYSM AND DISSECTION (FTAAD); INFLAMMATORY: GIANT CELL ARTERITIS; TAKAYASU; SYPHILIS (old); HTLV-1; INFECTION (MYCOTIC ANEURYSM); DIAGNOSIS: CT ANGIOGRAPHY: gold standard for planning; MRI/MRA: no radiation; good soft tissue; ECHOCARDIOGRAPHY: ascending aorta surveillance (TTE for sinus of Valsalva); REPAIR THRESHOLDS (ACC/AHA): ASCENDING AORTA: >=5.5 cm (general); >=5.0 cm (Marfan; BAV with additional risk); >=4.5 cm (Marfan with rapid growth or family history of dissection); DESCENDING THORACIC: >=6.0 cm (open surgery); >=5.5 cm (TEVAR); LOEYS-DIETZ: >=4.2 cm internal diameter at sinuses; lower thresholds; SURGERY: ASCENDING + ARCH: OPEN SURGERY (require cardiopulmonary bypass; deep hypothermic circulatory arrest for arch); DESCENDING: TEVAR (thoracic endovascular repair) preferred if anatomy suitable; SPINAL CORD PROTECTION: CSF DRAINAGE (reduces paraplegia risk); staged repair; left heart bypass; SURVEILLANCE: TTE annually for ascending; CT/MRA annually for descending; RATE OF EXPANSION: >5 mm/year = accelerated; consider earlier repair | `text` |  |  |  |
-| AAA, TAA, Aortic Dissection — Screening, Sizing Thresholds, EVAR/Open, and Emergency Management | Thoracic Aortic Aneurysm and Aortic Dissection | `aortic_dissection_management` | Aortic Dissection Stanford A (Involves Ascending - URGENT SURGERY) vs. Type B (Descending Only - Medical First), DeBakey Classification, and Complicated Type B TEVAR Indications | `select` |  |  |  |
-
-### CLTI / PAD Wound — `vascular_pad_wound_cf`
-
-Screen: 1 page(s) · 3 section(s) · 10 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Critical Limb-Threatening Ischemia (CLTI) Assessment | CLTI Staging (WIfI System) | `wound_grade` | Wound Grade (W) | `select` |  |  |  |
-| Critical Limb-Threatening Ischemia (CLTI) Assessment | CLTI Staging (WIfI System) | `ischemia_grade` | Ischemia Grade (I — ABI) | `select` |  |  |  |
-| Critical Limb-Threatening Ischemia (CLTI) Assessment | CLTI Staging (WIfI System) | `foot_infection_grade` | Foot Infection Grade (fI — IDSA Classification) | `select` |  |  |  |
-| Critical Limb-Threatening Ischemia (CLTI) Assessment | Hemodynamic Data | `abi_right` | ABI Right (normal 0.90-1.40; PAD <0.90; CLTI <0.40) | `number` |  |  |  |
-| Critical Limb-Threatening Ischemia (CLTI) Assessment | Hemodynamic Data | `abi_left` | ABI Left | `number` |  |  |  |
-| Critical Limb-Threatening Ischemia (CLTI) Assessment | Hemodynamic Data | `toe_brachial_index` | Toe-Brachial Index (TBI; healing potential: >0.7 = good; <0.2 = very poor) | `number` |  |  |  |
-| Critical Limb-Threatening Ischemia (CLTI) Assessment | Hemodynamic Data | `tpos` | Transcutaneous O2 Pressure (TcPO2) in mmHg (>40 = healing likely; <20 = very poor prognosis) | `number` |  |  |  |
-| Critical Limb-Threatening Ischemia (CLTI) Assessment | Revascularization Plan | `anatomy` | Angiographic Anatomy (GLASS Classification) | `select` |  |  |  |
-| Critical Limb-Threatening Ischemia (CLTI) Assessment | Revascularization Plan | `revascularization_plan` | Revascularization Strategy | `select` |  |  |  |
-| Critical Limb-Threatening Ischemia (CLTI) Assessment | Revascularization Plan | `amputation_risk` | Amputation Risk Assessment | `select` |  |  |  |
-
-### Carotid / TIA — `vascular_carotid_artery_disease_cf`
-
-Screen: 1 page(s) · 1 section(s) · 2 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Carotid Artery Disease and Stroke Prevention | Diagnosis, Risk Stratification, and Medical Therapy | `car_f1` | Carotid Artery Disease Evaluation: PATHOPHYSIOLOGY (Carotid Atherosclerosis Bifurcation Internal External; Stenosis -> Thromboembolism Plaque Ulceration; Artery-to-Artery Emboli Most Common Stroke Mechanism; Low-Flow Less Common Severe Stenosis; STROKE MECHANISM: EMBOLISM From Carotid Plaque; From Cardiac SOURCE AF; PENETRATING ARTERY SMALL VESSEL LACUNAR); CAROTID DUPLEX ULTRASOUND (Initial Evaluation; Degree Stenosis PSV Peak Systolic Velocity Ratio EDV; NASCET-EQUIVALENT: Under 50 pct = Mild; 50-69 pct = Moderate; 70-99 pct = Severe; 100 pct = Occluded; CTA MRA Confirm Before Surgery; CTA Best Anatomy Plaque Calcification Arch Anatomy; MRA No Radiation Renal); TIA TRANSIENT ISCHEMIC ATTACK (Neurologic Deficit Resolving; Duration Minutes-Under 24H; MODERN DEFINITION Imaging No Infarct; HIGH EARLY STROKE RISK 10-15 pct 2D Without Treatment; ABCD2 SCORE: Age Over 60 = 1; BP Over 140/90 = 1; Clinical TIA = Unilateral Weakness 2; Speech Without Weakness 1; None = 0; Duration Over 60 Min = 2; 10-59 Min = 1; Diabetes = 1; High Risk Score Over 4; URGENT EVALUATION ABCD2 High; IMAGING MRI DWI Infarction; CTA Or MRA Vessel; Carotid Duplex; Echo Cardiac Source; Holter AF Monitoring; LAB TFTs CBC BMP; DUAL ANTIPLATELET FIRST 90D POINT CHANCE Trials = Aspirin Plus Clopidogrel Early TIA Or Minor Stroke Reduces Recurrence; Then Single Agent Long-Term); MEDICAL THERAPY ALL PATIENTS (ANTIPLATELET Aspirin 81 mg + Clopidogrel 75 mg x90D Then Single OR Aspirin Alone; Ticagrelor Alternative; STATIN HIGH INTENSITY Atorvastatin 40-80 mg EVERY Carotid Patient; ANTIHYPERTENSIVES Goal Under 140/90; LIFESTYLE Smoking Cessation Exercise; DIABETES CONTROL; AF PATIENTS = ANTICOAGULATION NOT Antiplatelet For Stroke Prevention Direct Mechanism AF) | `text` |  |  |  |
-| Carotid Artery Disease and Stroke Prevention | Diagnosis, Risk Stratification, and Medical Therapy | `car_f2` | CEA vs CAS and Revascularization Criteria | `select` |  |  |  |
-
-### Carotid Disease — `vascular_carotid_disease_cf`
-
-Screen: 1 page(s) · 3 section(s) · 8 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Carotid Artery Disease Evaluation | Presentation and Symptoms | `symptom_status` | Symptomatic vs. Asymptomatic | `select` |  |  |  |
-| Carotid Artery Disease Evaluation | Presentation and Symptoms | `time_since_event` | Time Since Neurological Event (days) — target revascularization within 2 weeks if >70% stenosis and symptomatic | `text` |  |  |  |
-| Carotid Artery Disease Evaluation | Carotid Stenosis Grading | `right_stenosis` | Right ICA Stenosis (NASCET criteria) | `select` |  |  |  |
-| Carotid Artery Disease Evaluation | Carotid Stenosis Grading | `left_stenosis` | Left ICA Stenosis (NASCET criteria) | `select` |  |  |  |
-| Carotid Artery Disease Evaluation | Carotid Stenosis Grading | `plaque_morphology` | Plaque Morphology on Imaging | `select` |  |  |  |
-| Carotid Artery Disease Evaluation | Management Decision | `intervention` | Intervention Plan | `select` |  |  |  |
-| Carotid Artery Disease Evaluation | Management Decision | `antiplatelet` | Antiplatelet Regimen (aspirin 81-325 mg; or clopidogrel; dual-antiplatelet for 30 days after CAS) | `text` |  |  |  |
-| Carotid Artery Disease Evaluation | Management Decision | `ldi_goal` | LDL Target (goal <70 mg/dL for atherosclerotic carotid disease; high-intensity statin preferred) | `text` |  |  |  |
-
-### Carotid Disease (CEA vs CAS) — `vascular_surgery_carotid_disease_cf`
-
-Screen: 1 page(s) · 2 section(s) · 3 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Carotid Artery Disease — Revascularization Assessment | Stenosis Severity and Symptom Status | `stenosis_degree` | Stenosis Degree (NASCET criteria) | `select` |  |  |  |
-| Carotid Artery Disease — Revascularization Assessment | Stenosis Severity and Symptom Status | `symptom_status` | Clinical Symptom Status | `select` |  |  |  |
-| Carotid Artery Disease — Revascularization Assessment | CEA vs CAS Decision | `procedure` | Recommended Procedure | `select` |  |  |  |
-
-### DVT — Diagnosis and Anticoagulation — `vascular_deep_vein_thrombosis_cf`
-
-Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| DVT — Wells Score, Diagnosis, and Anticoagulation | Wells Score and Diagnostic Algorithm | `wells_score` | Wells DVT Score (active cancer +1; paralysis/paresis/recent cast immobilization lower extremity +1; bedridden >3 days or major surgery within 12 weeks +1; localized tenderness along deep venous system +1; entire leg swollen +1; calf swelling >3 cm vs. asymptomatic side +1; pitting edema confined to symptomatic leg +1; collateral superficial veins (non-varicose) +1; previously documented DVT +1; alternative diagnosis as likely as or greater than DVT -2; <=1 = low probability; 2-2 = moderate; >=3 = high) | `number` |  |  |  |
-| DVT — Wells Score, Diagnosis, and Anticoagulation | Wells Score and Diagnostic Algorithm | `diagnostic_workup` | Diagnostic Algorithm | `select` |  |  |  |
-| DVT — Wells Score, Diagnosis, and Anticoagulation | DOAC Selection and Duration | `doac_choice` | Anticoagulation Selection | `select` |  |  |  |
-| DVT — Wells Score, Diagnosis, and Anticoagulation | DOAC Selection and Duration | `duration` | Duration of Anticoagulation (provoked (transient reversible risk: surgery, trauma, immobilization, oral contraceptives, travel): 3 months; unprovoked DVT: 3 months minimum then assess benefit/risk (HAS-BLED vs. Wells/DASH score for recurrence risk); extensive unprovoked: extended treatment if low-moderate bleeding risk; recurrent VTE: indefinite; cancer-associated VTE: treat indefinitely while active cancer; right-sided superficial DVT (>=5 cm, within 3 cm of SFJ): 45 days fondaparinux or rivaroxaban (CALISTO, SURPRISE) | `text` |  |  |  |
-
-### Dialysis Access — `vascular_dialysis_access_cf`
-
-Screen: 1 page(s) · 3 section(s) · 8 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Dialysis Access Planning and Surveillance | Access Type | `current_access` | Current Dialysis Access | `select` |  |  |  |
-| Dialysis Access Planning and Surveillance | Access Type | `avf_location` | AVF / AVG Location | `select` |  |  |  |
-| Dialysis Access Planning and Surveillance | Access Surveillance | `flow_measurement` | Access Flow (Qa) in mL/min (AVF <600 = at risk for thrombosis; AVG <600-1000) | `number` |  |  |  |
-| Dialysis Access Planning and Surveillance | Access Surveillance | `static_venous_pressure` | Static Venous Pressure Ratio (>0.5 = outflow stenosis likely) | `text` |  |  |  |
-| Dialysis Access Planning and Surveillance | Access Surveillance | `thrill` | Physical Exam Thrill Assessment | `select` |  |  |  |
-| Dialysis Access Planning and Surveillance | Access Surveillance | `duplex_findings` | Duplex Ultrasound Findings (stenosis location and percentage, flow volume, collaterals) | `textarea` |  |  |  |
-| Dialysis Access Planning and Surveillance | Access Intervention | `planned_intervention` | Planned Intervention | `select` |  |  |  |
-| Dialysis Access Planning and Surveillance | Access Intervention | `maturation_status` | AVF Maturation Status (if new) | `select` |  |  |  |
-
-### PAD / Peripheral Artery Disease — `vascular_surgery_peripheral_artery_cf`
-
-Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| PAD — ABI, CLTI Staging, Revascularization, and Limb Salvage | PAD Diagnosis and ABI Interpretation | `abi` | Ankle-Brachial Index and Diagnostic Workup (ABI CATEGORIES: >=1.40 = NONCOMPRESSIBLE (medial arterial calcification; DM, ESRD, Monckeberg); use toe-brachial index (TBI) instead — TBI <0.7 = PAD); 1.00-1.40 = NORMAL; 0.91-0.99 = BORDERLINE; 0.41-0.90 = MILD-MODERATE PAD (claudication); 0.00-0.40 = SEVERE PAD (rest pain, tissue loss); ABI TEST: systolic BP cuff at ankle (dorsalis pedis + posterior tibial) divided by highest brachial BP; SYMPTOMS: CLAUDICATION: exercise-induced calf pain; reproducible; relief with rest within 10 minutes; intermittent; CRITICAL LIMB-THREATENING ISCHEMIA (CLTI): rest pain + tissue loss (ulcer/gangrene) in setting of PAD; LERICHE SYNDROME: aortoiliac occlusion: buttock/hip claudication + erectile dysfunction + absent femoral pulses; RISK FACTORS: DM (10-fold increased risk), smoking (10x), hypertension, hyperlipidemia, CKD; AGE: >50 + DM or smoking OR >65 regardless; ADDITIONAL TESTING: duplex ultrasound (first-line imaging for planning); CT angiography (CTA); MR angiography (MRA); conventional angiography (pre-intervention); segmental pressures + pulse volume recordings; pulse oximetry toe pressures; TRANSCUTANEOUS OXYGEN (TcPO2): >=40 mmHg = adequate wound healing; <20 mmHg = poor prognosis) | `text` |  |  |  |
-| PAD — ABI, CLTI Staging, Revascularization, and Limb Salvage | PAD Diagnosis and ABI Interpretation | `staging` | CLTI Staging and WIfI Classification | `select` |  |  |  |
-| PAD — ABI, CLTI Staging, Revascularization, and Limb Salvage | Medical Management and Revascularization | `medical_mgmt` | Medical Management of PAD (MEDICAL THERAPY: ANTIPLATELET: aspirin 75-100 mg QD (standard); clopidogrel 75 mg QD (CAPRIE: superior to aspirin for PAD + CV outcomes); dual antiplatelet (aspirin + clopidogrel): CHARISMA: not superior for claudication; POST-REVASCULARIZATION: dual antiplatelet or antiplatelet + rivaroxaban; RIVAROXABAN (Xarelto) 2.5 mg BID + aspirin 100 mg: COMPASS trial: 28% reduction in major adverse limb events (MALE) + MACE; approved for PAD/polyvascular disease; STATIN: high-intensity; LDL <55 mg/dL (PAD = very high risk); reduces MACE + MALE; VORAPAXAR: PAR-1 inhibitor; reduces MALE (approved PAD without prior stroke); ACEi/ARB: reduces CV events + improves walking; RAMIPRIL: HOPE trial extension; GLP-1 agonists: SURPASS-CVOT: may improve PAD outcomes (limited data); SMOKING CESSATION: most important modifiable risk; EXERCISE THERAPY: SUPERVISED EXERCISE THERAPY (SET): first-line for claudication; 30-45 min 3x/week; walking until near-maximal claudication then rest; MORTALITY REDUCTION: SET superior to angioplasty for claudication (CLEVER trial); inferior only if lifestyle severely limited; CILOSTAZOL (Pletal): phosphodiesterase III inhibitor; increases walking distance ~50%; NOT in HF (reduced EF) | `text` |  |  |  |
-| PAD — ABI, CLTI Staging, Revascularization, and Limb Salvage | Medical Management and Revascularization | `revascularization` | Revascularization Strategy — Endovascular vs. Open | `select` |  |  |  |
-
-### Venous Disease — `vascular_venous_disease_cf`
-
-Screen: 1 page(s) · 2 section(s) · 6 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Chronic Venous Disease Evaluation | CEAP Classification | `ceap_clinical` | CEAP Clinical Class (C) | `select` |  |  |  |
-| Chronic Venous Disease Evaluation | CEAP Classification | `ceap_etiology` | CEAP Etiology (E) | `select` |  |  |  |
-| Chronic Venous Disease Evaluation | CEAP Classification | `reflux_anatomy` | Duplex Findings — Reflux Anatomy (GSV, SSV, tributaries, perforators; reflux >0.5s = significant) | `text` |  |  |  |
-| Chronic Venous Disease Evaluation | Treatment Plan | `compression` | Compression Therapy | `select` |  |  |  |
-| Chronic Venous Disease Evaluation | Treatment Plan | `intervention` | Venous Intervention | `select` |  |  |  |
-| Chronic Venous Disease Evaluation | Treatment Plan | `wound_plan` | Venous Ulcer Plan (wound care, compression, +/- skin grafting, infection management — Wound clinic referral) | `textarea` |  |  |  |
-
-## Care Coordination
-
-### Advance Care Planning — `advance_care_planning_cf`
-
-Screen: 1 page(s) · 2 section(s) · 10 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Advance Care Planning Discussion | Existing Advance Directives | `polst_molst` | POLST / MOLST Status | `select` |  |  |  |
-| Advance Care Planning Discussion | Existing Advance Directives | `living_will` | Living Will / Healthcare Directive | `select` |  |  |  |
-| Advance Care Planning Discussion | Existing Advance Directives | `healthcare_proxy` | Healthcare Proxy / DPOA-HC Status | `select` |  |  |  |
-| Advance Care Planning Discussion | Existing Advance Directives | `proxy_name` | Healthcare Proxy Name and Relationship | `text` |  |  |  |
-| Advance Care Planning Discussion | Goals of Care Discussion | `understanding` | Patient Understanding of Current Health Status (use teach-back; identify misperceptions) | `textarea` |  |  |  |
-| Advance Care Planning Discussion | Goals of Care Discussion | `values` | Values and Priorities (what gives life meaning; functional thresholds; fears about future care; where patient wants to spend final days) | `textarea` |  |  |  |
-| Advance Care Planning Discussion | Goals of Care Discussion | `treatment_preferences` | Resuscitation Preference | `select` |  |  |  |
-| Advance Care Planning Discussion | Goals of Care Discussion | `artificial_nutrition_preference` | Artificial Nutrition / Hydration Preference | `select` |  |  |  |
-| Advance Care Planning Discussion | Goals of Care Discussion | `preferred_death_location` | Preferred Location for End of Life | `select` |  |  |  |
-| Advance Care Planning Discussion | Goals of Care Discussion | `discussion_notes` | Discussion Summary and Patient/Family Statements | `textarea` |  |  |  |
-
-### CCM Monthly Note — `care_coordination_ccm_cf`
-
-Screen: 1 page(s) · 3 section(s) · 11 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Chronic Care Management Monthly Note (CMS CCM) | CCM Eligibility | `two_plus_chronic` | Patient has 2+ chronic conditions expected to last ≥12 months (CCM eligibility requirement) | `checkbox` |  |  |  |
-| Chronic Care Management Monthly Note (CMS CCM) | CCM Eligibility | `conditions` | Active Chronic Conditions (list — ICD-10 codes for billing) | `textarea` |  |  |  |
-| Chronic Care Management Monthly Note (CMS CCM) | CCM Eligibility | `ccm_consent_on_file` | Written CCM consent on file (required before billing 99490/99491) | `checkbox` |  |  |  |
-| Chronic Care Management Monthly Note (CMS CCM) | CCM Eligibility | `month_year` | Billing Month / Year (CCM is billed once per calendar month) | `text` |  |  |  |
-| Chronic Care Management Monthly Note (CMS CCM) | Time Tracking | `minutes_this_month` | Total CCM Minutes This Month (20 min = 99490 standard; 40 min = 99491 complex; 60 min = next tier) | `number` |  |  |  |
-| Chronic Care Management Monthly Note (CMS CCM) | Time Tracking | `activities_performed` | Activities Performed (phone calls, care coordination, referral management, care plan review, medication management) | `textarea` |  |  |  |
-| Chronic Care Management Monthly Note (CMS CCM) | Care Plan Review | `care_plan_updated` | Electronic care plan reviewed and updated (patient accessible per CMS requirement) | `checkbox` |  |  |  |
-| Chronic Care Management Monthly Note (CMS CCM) | Care Plan Review | `medication_adherence` | Medication Adherence | `select` |  |  |  |
-| Chronic Care Management Monthly Note (CMS CCM) | Care Plan Review | `goal_progress` | Progress Toward Goals (HbA1c, BP, weight, exercise, smoking cessation) | `textarea` |  |  |  |
-| Chronic Care Management Monthly Note (CMS CCM) | Care Plan Review | `upcoming_appointments` | Upcoming Appointments Confirmed / Scheduled | `textarea` |  |  |  |
-| Chronic Care Management Monthly Note (CMS CCM) | Care Plan Review | `urgent_issues` | Urgent Issues This Month (escalations, ED visits, hospitalizations — provider notified) | `textarea` |  |  |  |
-
-### Complex Care Mgmt — `case_management_complex_cf`
-
-Screen: 1 page(s) · 4 section(s) · 15 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Complex Care Management Plan | Risk Stratification | `risk_level` | Risk Level (Population Health Tier) | `select` |  |  |  |
-| Complex Care Management Plan | Risk Stratification | `hcc_count` | Number of Active Chronic Conditions / HCC codes | `number` |  |  |  |
-| Complex Care Management Plan | Risk Stratification | `hospitalizations_12mo` | Hospitalizations in Past 12 Months | `number` |  |  |  |
-| Complex Care Management Plan | Risk Stratification | `ed_visits_12mo` | ED Visits in Past 12 Months | `number` |  |  |  |
-| Complex Care Management Plan | Patient Goals and Care Plan | `patient_goals` | Patient-Identified Goals (in their words — functional, quality of life, preferences) | `textarea` |  |  |  |
-| Complex Care Management Plan | Patient Goals and Care Plan | `clinical_goals` | Clinical Goals (disease-specific: HbA1c target, BP goal, smoking cessation, weight loss, medication adherence) | `textarea` |  |  |  |
-| Complex Care Management Plan | Patient Goals and Care Plan | `social_goals` | Social Goals (housing stability, transportation access, caregiver training, food security) | `textarea` |  |  |  |
-| Complex Care Management Plan | Care Management Interventions | `care_coordinator_contact` | Contact Frequency | `select` |  |  |  |
-| Complex Care Management Plan | Care Management Interventions | `medication_reconciliation` | Medication reconciliation completed (polypharmacy review; adherence barriers; cost — generic substitution, PAP) | `checkbox` |  |  |  |
-| Complex Care Management Plan | Care Management Interventions | `care_gap_closure` | Care Gaps Addressed (overdue preventive care, referrals, labs — HEDIS measures) | `textarea` |  |  |  |
-| Complex Care Management Plan | Care Management Interventions | `specialist_coordination` | Specialist Referrals / Coordination (ensure follow-through, shared records) | `textarea` |  |  |  |
-| Complex Care Management Plan | Care Management Interventions | `care_transitions` | Care transitions support (hospital discharge: medication reconciliation, 72h follow-up call, PCP visit within 7 days — TCM billing) | `checkbox` |  |  |  |
-| Complex Care Management Plan | Outcomes Tracking | `phq9` | PHQ-9 (depression screen — tracked longitudinally) | `number` |  |  |  |
-| Complex Care Management Plan | Outcomes Tracking | `patient_activation` | Patient Activation Measure (PAM Level) | `select` |  |  |  |
-| Complex Care Management Plan | Outcomes Tracking | `next_touchpoint` | Next Scheduled Touchpoint | `date` |  |  |  |
-
-### Family Meeting Note — `family_meeting_cf`
-
-Screen: 1 page(s) · 3 section(s) · 11 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Family / Care Conference | Meeting Details | `patientId` | Patient | `typeahead` | Y |  |  |
-| Family / Care Conference | Meeting Details | `meetingDate` | Meeting Date | `date` | Y |  |  |
-| Family / Care Conference | Meeting Details | `meetingTime` | Time | `text` |  |  |  |
-| Family / Care Conference | Meeting Details | `meetingDuration` | Duration | `text` |  |  |  |
-| Family / Care Conference | Meeting Details | `provider` | Physician / Team Lead | `typeahead` | Y |  |  |
-| Family / Care Conference | Meeting Details | `location` | Meeting Location | `select` |  |  |  |
-| Family / Care Conference | Meeting Details | `attendees` | Attendees | `textarea` | Y |  |  |
-| Family / Care Conference | Clinical Summary Presented | `clinicalSummary` | Clinical Status Reviewed | `textarea` | Y |  |  |
-| Family / Care Conference | Clinical Summary Presented | `prognosticDiscussion` | Prognosis Discussion | `textarea` | Y |  |  |
-| Family / Care Conference | Goals of Care & Decisions | `goalsDecisions` | Goals of Care Discussion | `textarea` | Y |  |  |
-| Family / Care Conference | Goals of Care & Decisions | `followUpPlan` | Follow-up Plan | `textarea` | Y |  |  |
-
-### Home Health — `home_health_assessment_cf`
-
-Screen: 1 page(s) · 2 section(s) · 10 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Home Health Certification | Homebound and Skilled Need | `homebound_reason` | Homebound Status Reason | `select` |  |  |  |
-| Home Health Certification | Homebound and Skilled Need | `skilled_need` | Primary Skilled Need | `select` |  |  |  |
-| Home Health Certification | Physician Orders | `diagnosis_primary` | Primary Diagnosis for Home Health | `text` |  |  |  |
-| Home Health Certification | Physician Orders | `frequency_visits` | Visit Frequency and Duration (e.g., SN 3x/wk x 4 wks) | `text` |  |  |  |
-| Home Health Certification | Physician Orders | `medications_at_home` | Current Medications (for nurse medication management) | `textarea` |  |  |  |
-| Home Health Certification | Physician Orders | `diet_order` | Diet Order | `text` |  |  |  |
-| Home Health Certification | Physician Orders | `activity_restriction` | Activity Restrictions | `text` |  |  |  |
-| Home Health Certification | Physician Orders | `wound_care_orders` | Wound Care Orders (if applicable) | `textarea` |  |  |  |
-| Home Health Certification | Physician Orders | `goals` | Functional Goals | `textarea` |  |  |  |
-| Home Health Certification | Physician Orders | `emergency_contact` | Emergency Contact Name and Phone | `text` |  |  |  |
-
-### Post-Discharge Call — `care_transition_postdischarge_cf`
-
-Screen: 1 page(s) · 5 section(s) · 17 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Post-Discharge Transition Call (Within 72 Hours) | Call Information | `discharge_date` | Discharge Date | `date` |  |  |  |
-| Post-Discharge Transition Call (Within 72 Hours) | Call Information | `call_date` | Call Date (target: within 72h of discharge) | `date` |  |  |  |
-| Post-Discharge Transition Call (Within 72 Hours) | Call Information | `who_reached` | Who Was Reached | `select` |  |  |  |
-| Post-Discharge Transition Call (Within 72 Hours) | Call Information | `discharge_diagnosis` | Discharge Diagnosis (from hospital) | `text` |  |  |  |
-| Post-Discharge Transition Call (Within 72 Hours) | Medication Review | `medications_filled` | All discharge medications filled at pharmacy | `checkbox` |  |  |  |
-| Post-Discharge Transition Call (Within 72 Hours) | Medication Review | `medication_concerns` | Medication Questions / Concerns (new medications, side effects, cost issues — resolve or escalate) | `textarea` |  |  |  |
-| Post-Discharge Transition Call (Within 72 Hours) | Medication Review | `anticoagulation_monitoring` | Anticoagulation follow-up arranged (INR / anti-Xa monitoring if applicable) | `checkbox` |  |  |  |
-| Post-Discharge Transition Call (Within 72 Hours) | Clinical Status Check | `symptoms_worsening` | Worsening symptoms reported (escalate — same-day appointment or ED referral if urgent) | `checkbox` |  |  |  |
-| Post-Discharge Transition Call (Within 72 Hours) | Clinical Status Check | `weight_check` | Weight checked today (CHF patients: >3 lbs in 1 day or >5 lbs in 1 week = call provider) | `checkbox` |  |  |  |
-| Post-Discharge Transition Call (Within 72 Hours) | Clinical Status Check | `wound_status` | Wound / Incision Status (if applicable) | `select` |  |  |  |
-| Post-Discharge Transition Call (Within 72 Hours) | Follow-Up Appointments | `pcp_appointment` | PCP follow-up appointment confirmed (within 7 days of discharge for TCM billing) | `checkbox` |  |  |  |
-| Post-Discharge Transition Call (Within 72 Hours) | Follow-Up Appointments | `specialist_appointment` | Specialist follow-up appointment confirmed | `checkbox` |  |  |  |
-| Post-Discharge Transition Call (Within 72 Hours) | Follow-Up Appointments | `appointment_barriers` | Barriers to Attending Appointments (transportation, language, cost) | `text` |  |  |  |
-| Post-Discharge Transition Call (Within 72 Hours) | Follow-Up Appointments | `home_health_started` | Home health services initiated (first visit confirmed) | `checkbox` |  |  |  |
-| Post-Discharge Transition Call (Within 72 Hours) | Follow-Up Appointments | `dme_received` | DME / equipment delivered and patient knows how to use | `checkbox` |  |  |  |
-| Post-Discharge Transition Call (Within 72 Hours) | Call Outcome | `actions_taken` | Actions Taken (prescription assistance, appointment scheduling, referrals, provider notification, ED guidance) | `textarea` |  |  |  |
-| Post-Discharge Transition Call (Within 72 Hours) | Call Outcome | `escalation_needed` | Escalation to provider / nurse required (urgent concerns communicated) | `checkbox` |  |  |  |
-
-### SW Inpatient Assessment — `social_work_assessment_inpatient_cf`
-
-Screen: 1 page(s) · 4 section(s) · 12 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Inpatient Psychosocial Assessment | Presenting Concerns | `referral_reason` | Referral Reason | `select` |  |  |  |
-| Inpatient Psychosocial Assessment | Presenting Concerns | `patient_perspective` | Patient/Family Goals and Concerns (their words) | `textarea` |  |  |  |
-| Inpatient Psychosocial Assessment | Social History | `living_situation` | Pre-Admission Living Situation | `select` |  |  |  |
-| Inpatient Psychosocial Assessment | Social History | `support_system` | Support System (family, friends, caregivers — availability, willingness, capability) | `textarea` |  |  |  |
-| Inpatient Psychosocial Assessment | Social History | `insurance` | Insurance / Coverage (Medicare, Medicaid, private, uninsured — Part A/B/D) | `text` |  |  |  |
-| Inpatient Psychosocial Assessment | Social History | `financial_concerns` | Financial concerns / eligibility for assistance (charity care, SNAP, SSI/SSDI, Medicaid application) | `checkbox` |  |  |  |
-| Inpatient Psychosocial Assessment | Safety Screening | `ipv_screening` | IPV / Domestic Violence Screen (HITS or PVS) | `select` |  |  |  |
-| Inpatient Psychosocial Assessment | Safety Screening | `elder_abuse` | Elder Abuse Screening (patients ≥65) | `select` |  |  |  |
-| Inpatient Psychosocial Assessment | Safety Screening | `food_insecurity` | Food Security (USDA 2-question screen) | `select` |  |  |  |
-| Inpatient Psychosocial Assessment | Discharge Plan | `discharge_disposition_goal` | Discharge Disposition Goal | `select` |  |  |  |
-| Inpatient Psychosocial Assessment | Discharge Plan | `barriers` | Discharge Barriers and Interventions | `textarea` |  |  |  |
-| Inpatient Psychosocial Assessment | Discharge Plan | `community_resources` | Community Resources Connected (211, ADRC, case management, transportation, DME, pharmacy delivery) | `textarea` |  |  |  |

@@ -6,6 +6,57 @@ Every field of every published CF definition in these domains, exactly as the ru
 
 ## Admin
 
+### Provider Schedule — `provider_schedule_cf`
+
+Screen: 1 page(s) · 4 section(s) · 31 field(s) · UI LIVE · DB BUILT · tables `PRACTICES`, `PROVIDERS`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Provider Schedule Setup | Provider | `providerId` | Provider | `typeahead` | Y |  |  |
+| Provider Schedule Setup | Provider | `practiceId` | Practice | `text` |  |  |  |
+| Provider Schedule Setup | Provider | `effectiveDate` | Effective Date | `date` | Y |  |  |
+| Provider Schedule Setup | Regular Hours | `monEnabled` | Monday | `checkbox` |  |  |  |
+| Provider Schedule Setup | Regular Hours | `monStart` | Monday Start | `text` |  |  |  |
+| Provider Schedule Setup | Regular Hours | `monEnd` | Monday End | `text` |  |  |  |
+| Provider Schedule Setup | Regular Hours | `tueEnabled` | Tuesday | `checkbox` |  |  |  |
+| Provider Schedule Setup | Regular Hours | `tueStart` | Tuesday Start | `text` |  |  |  |
+| Provider Schedule Setup | Regular Hours | `tueEnd` | Tuesday End | `text` |  |  |  |
+| Provider Schedule Setup | Regular Hours | `wedEnabled` | Wednesday | `checkbox` |  |  |  |
+| Provider Schedule Setup | Regular Hours | `wedStart` | Wednesday Start | `text` |  |  |  |
+| Provider Schedule Setup | Regular Hours | `wedEnd` | Wednesday End | `text` |  |  |  |
+| Provider Schedule Setup | Regular Hours | `thuEnabled` | Thursday | `checkbox` |  |  |  |
+| Provider Schedule Setup | Regular Hours | `thuStart` | Thursday Start | `text` |  |  |  |
+| Provider Schedule Setup | Regular Hours | `thuEnd` | Thursday End | `text` |  |  |  |
+| Provider Schedule Setup | Regular Hours | `friEnabled` | Friday | `checkbox` |  |  |  |
+| Provider Schedule Setup | Regular Hours | `friStart` | Friday Start | `text` |  |  |  |
+| Provider Schedule Setup | Regular Hours | `friEnd` | Friday End | `text` |  |  |  |
+| Provider Schedule Setup | Regular Hours | `satEnabled` | Saturday | `checkbox` |  |  |  |
+| Provider Schedule Setup | Regular Hours | `satStart` | Saturday Start | `text` |  |  |  |
+| Provider Schedule Setup | Regular Hours | `satEnd` | Saturday End | `text` |  |  |  |
+| Provider Schedule Setup | Slot Defaults | `defaultSlotMinutes` | Default Slot Duration (minutes) | `number` |  |  |  |
+| Provider Schedule Setup | Slot Defaults | `lunchBreakStart` | Lunch Break Start | `text` |  |  |  |
+| Provider Schedule Setup | Slot Defaults | `lunchBreakEnd` | Lunch Break End | `text` |  |  |  |
+| Provider Schedule Setup | Slot Defaults | `maxPatientsPerDay` | Max Patients Per Day | `number` |  |  |  |
+| Provider Schedule Setup | Slot Defaults | `overbook` | Allow overbooking (above max) | `checkbox` |  |  |  |
+| Provider Schedule Setup | Block / Time Off | `blockDate` | Block Date | `date` |  |  |  |
+| Provider Schedule Setup | Block / Time Off | `blockReason` | Block Reason | `text` |  |  |  |
+| Provider Schedule Setup | Block / Time Off | `blockAllDay` | Block All Day | `checkbox` |  |  |  |
+| Provider Schedule Setup | Block / Time Off | `blockStart` | Partial Block Start (if not all day) | `text` |  |  |  |
+| Provider Schedule Setup | Block / Time Off | `blockEnd` | Partial Block End | `text` |  |  |  |
+
+### Provider Teams — `provider_teams`
+
+Screen: 1 page(s) · 1 section(s) · 6 field(s) · UI LIVE · DB BUILT · tables `PRACTICES`, `PROVIDER_TEAMS`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Provider Team | Team | `name` | Team Name | `text` | Y |  |  |
+| Provider Team | Team | `practiceId` | Practice | `text` |  |  |  |
+| Provider Team | Team | `leadProviderId` | Lead Provider | `text` |  |  |  |
+| Provider Team | Team | `memberProviderIds` | Member Providers | `text` |  |  |  |
+| Provider Team | Team | `description` | Description | `textarea` |  |  |  |
+| Provider Team | Team | `isActive` | Active | `checkbox` |  |  |  |
+
 ### Providers — `providers_cf`
 
 Screen: 1 page(s) · 1 section(s) · 7 field(s) · UI LIVE · DB BUILT · tables `PRACTICES`, `PROVIDERS`
@@ -19,25 +70,6 @@ Screen: 1 page(s) · 1 section(s) · 7 field(s) · UI LIVE · DB BUILT · tables
 | Provider | Provider | `npi` | NPI | `text` |  |  |  |
 | Provider | Provider | `email` | Email | `email` |  |  |  |
 | Provider | Provider | `phone` | Phone | `tel` |  |  |  |
-
-### Providers — `PROVIDERS`
-
-Screen: 1 page(s) · 1 section(s) · 12 field(s) · UI LIVE · DB BUILT · tables `PRACTICES`, `PROVIDERS`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Provider | Provider (PROVIDERSCrud; org-scoped via practices; PROVIDERS_MANAGE for writes) | `prvId` | Provider ID (read-only UUID) | `text` |  |  |  |
-| Provider | Provider (PROVIDERSCrud; org-scoped via practices; PROVIDERS_MANAGE for writes) | `prvFirstName` | First Name (required) | `text` | Y |  |  |
-| Provider | Provider (PROVIDERSCrud; org-scoped via practices; PROVIDERS_MANAGE for writes) | `prvLastName` | Last Name (required) | `text` | Y |  |  |
-| Provider | Provider (PROVIDERSCrud; org-scoped via practices; PROVIDERS_MANAGE for writes) | `prvNpi` | NPI (10 digits; required) | `text` | Y |  |  |
-| Provider | Provider (PROVIDERSCrud; org-scoped via practices; PROVIDERS_MANAGE for writes) | `prvSpecialty` | Specialty | `text` |  |  |  |
-| Provider | Provider (PROVIDERSCrud; org-scoped via practices; PROVIDERS_MANAGE for writes) | `prvCredentials` | Credentials (MD/DO/NP/PA/etc.) | `text` |  |  |  |
-| Provider | Provider (PROVIDERSCrud; org-scoped via practices; PROVIDERS_MANAGE for writes) | `prvEmail` | Email | `text` |  |  |  |
-| Provider | Provider (PROVIDERSCrud; org-scoped via practices; PROVIDERS_MANAGE for writes) | `prvPhone` | Phone | `text` |  |  |  |
-| Provider | Provider (PROVIDERSCrud; org-scoped via practices; PROVIDERS_MANAGE for writes) | `prvDeaNumber` | DEA Number (AES-256-GCM encrypted at rest) | `text` |  |  |  |
-| Provider | Provider (PROVIDERSCrud; org-scoped via practices; PROVIDERS_MANAGE for writes) | `prvTaxonomy` | Taxonomy Code | `text` |  |  |  |
-| Provider | Provider (PROVIDERSCrud; org-scoped via practices; PROVIDERS_MANAGE for writes) | `prvPracticeId` | Practice ID (required for create) | `text` |  |  |  |
-| Provider | Provider (PROVIDERSCrud; org-scoped via practices; PROVIDERS_MANAGE for writes) | `prvIsActive` | Is Active (true/false; default true) | `checkbox` |  |  |  |
 
 ### Providers — `provider_cf`
 
@@ -74,6 +106,25 @@ Screen: 1 page(s) · 1 section(s) · 9 field(s) · UI LIVE · DB BUILT · tables
 | Provider | Provider Details | `phone` | Phone | `text` |  |  |  |
 | Provider | Provider Details | `taxonomyCode` | Taxonomy Code | `text` |  |  |  |
 | Provider | Provider Details | `isActive` | Active | `checkbox` |  |  |  |
+
+### Providers — `PROVIDERS`
+
+Screen: 1 page(s) · 1 section(s) · 12 field(s) · UI LIVE · DB BUILT · tables `PRACTICES`, `PROVIDERS`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Provider | Provider (PROVIDERSCrud; org-scoped via practices; PROVIDERS_MANAGE for writes) | `prvId` | Provider ID (read-only UUID) | `text` |  |  |  |
+| Provider | Provider (PROVIDERSCrud; org-scoped via practices; PROVIDERS_MANAGE for writes) | `prvFirstName` | First Name (required) | `text` | Y |  |  |
+| Provider | Provider (PROVIDERSCrud; org-scoped via practices; PROVIDERS_MANAGE for writes) | `prvLastName` | Last Name (required) | `text` | Y |  |  |
+| Provider | Provider (PROVIDERSCrud; org-scoped via practices; PROVIDERS_MANAGE for writes) | `prvNpi` | NPI (10 digits; required) | `text` | Y |  |  |
+| Provider | Provider (PROVIDERSCrud; org-scoped via practices; PROVIDERS_MANAGE for writes) | `prvSpecialty` | Specialty | `text` |  |  |  |
+| Provider | Provider (PROVIDERSCrud; org-scoped via practices; PROVIDERS_MANAGE for writes) | `prvCredentials` | Credentials (MD/DO/NP/PA/etc.) | `text` |  |  |  |
+| Provider | Provider (PROVIDERSCrud; org-scoped via practices; PROVIDERS_MANAGE for writes) | `prvEmail` | Email | `text` |  |  |  |
+| Provider | Provider (PROVIDERSCrud; org-scoped via practices; PROVIDERS_MANAGE for writes) | `prvPhone` | Phone | `text` |  |  |  |
+| Provider | Provider (PROVIDERSCrud; org-scoped via practices; PROVIDERS_MANAGE for writes) | `prvDeaNumber` | DEA Number (AES-256-GCM encrypted at rest) | `text` |  |  |  |
+| Provider | Provider (PROVIDERSCrud; org-scoped via practices; PROVIDERS_MANAGE for writes) | `prvTaxonomy` | Taxonomy Code | `text` |  |  |  |
+| Provider | Provider (PROVIDERSCrud; org-scoped via practices; PROVIDERS_MANAGE for writes) | `prvPracticeId` | Practice ID (required for create) | `text` |  |  |  |
+| Provider | Provider (PROVIDERSCrud; org-scoped via practices; PROVIDERS_MANAGE for writes) | `prvIsActive` | Is Active (true/false; default true) | `checkbox` |  |  |  |
 
 ### Providers — `providers_admin_cf`
 
@@ -192,42 +243,6 @@ Screen: 1 page(s) · 2 section(s) · 18 field(s) · UI LIVE · DB UNBOUND
 | Referring Provider Directory | Add / Edit Referring Provider | `refZip` | ZIP Code | `text` |  |  |  |
 | Referring Provider Directory | Add / Edit Referring Provider | `refLanguages` | Languages Spoken | `text` |  |  |  |
 
-### Referring Providers — `REFERRING_PROVIDERS`
-
-Screen: 1 page(s) · 1 section(s) · 14 field(s) · UI LIVE · DB BUILT · tables `PRACTICES`, `REFERRING_PROVIDERS`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Referring Provider | Referring / External Provider | `rpId` | Provider ID (read-only) | `text` |  |  |  |
-| Referring Provider | Referring / External Provider | `rpPracticeId` | Practice ID (required) | `text` | Y |  |  |
-| Referring Provider | Referring / External Provider | `rpFirstName` | First Name (required) | `text` | Y |  |  |
-| Referring Provider | Referring / External Provider | `rpLastName` | Last Name (required) | `text` | Y |  |  |
-| Referring Provider | Referring / External Provider | `rpNpi` | NPI Number (10-digit) | `text` |  |  |  |
-| Referring Provider | Referring / External Provider | `rpSpecialty` | Specialty | `text` |  |  |  |
-| Referring Provider | Referring / External Provider | `rpCredentials` | Credentials (MD/DO/NP/PA) | `text` |  |  |  |
-| Referring Provider | Referring / External Provider | `rpPhone` | Phone | `text` |  |  |  |
-| Referring Provider | Referring / External Provider | `rpFax` | Fax | `text` |  |  |  |
-| Referring Provider | Referring / External Provider | `rpAddressLine1` | Address Line 1 | `text` |  |  |  |
-| Referring Provider | Referring / External Provider | `rpCity` | City | `text` |  |  |  |
-| Referring Provider | Referring / External Provider | `rpState` | State | `text` |  |  |  |
-| Referring Provider | Referring / External Provider | `rpZipCode` | ZIP Code | `text` |  |  |  |
-| Referring Provider | Referring / External Provider | `rpIsActive` | Is Active | `checkbox` |  |  |  |
-
-### Referring Providers — `referring_providers`
-
-Screen: 1 page(s) · 1 section(s) · 8 field(s) · UI LIVE · DB BUILT · tables `PRACTICES`, `REFERRING_PROVIDERS`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Referring Provider | Provider | `firstName` | First Name | `text` | Y |  |  |
-| Referring Provider | Provider | `lastName` | Last Name | `text` | Y |  |  |
-| Referring Provider | Provider | `npi` | NPI | `text` |  |  |  |
-| Referring Provider | Provider | `specialty` | Specialty | `text` |  |  |  |
-| Referring Provider | Provider | `phone` | Phone | `text` |  |  |  |
-| Referring Provider | Provider | `fax` | Fax | `text` |  |  |  |
-| Referring Provider | Provider | `address` | Address | `textarea` |  |  |  |
-| Referring Provider | Provider | `isActive` | Active | `checkbox` |  |  |  |
-
 ### Referring Providers — `referring_providers_cf`
 
 Screen: 1 page(s) · 2 section(s) · 15 field(s) · UI LIVE · DB BUILT · tables `PRACTICES`, `REFERRING_PROVIDERS`
@@ -249,6 +264,42 @@ Screen: 1 page(s) · 2 section(s) · 15 field(s) · UI LIVE · DB BUILT · table
 | Referring Provider | Contact | `zip_code` | ZIP Code | `text` |  |  |  |
 | Referring Provider | Contact | `practice_id` | Practice ID | `text` |  |  |  |
 | Referring Provider | Contact | `is_active` | Active | `checkbox` |  |  |  |
+
+### Referring Providers — `referring_providers`
+
+Screen: 1 page(s) · 1 section(s) · 8 field(s) · UI LIVE · DB BUILT · tables `PRACTICES`, `REFERRING_PROVIDERS`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Referring Provider | Provider | `firstName` | First Name | `text` | Y |  |  |
+| Referring Provider | Provider | `lastName` | Last Name | `text` | Y |  |  |
+| Referring Provider | Provider | `npi` | NPI | `text` |  |  |  |
+| Referring Provider | Provider | `specialty` | Specialty | `text` |  |  |  |
+| Referring Provider | Provider | `phone` | Phone | `text` |  |  |  |
+| Referring Provider | Provider | `fax` | Fax | `text` |  |  |  |
+| Referring Provider | Provider | `address` | Address | `textarea` |  |  |  |
+| Referring Provider | Provider | `isActive` | Active | `checkbox` |  |  |  |
+
+### Referring Providers — `REFERRING_PROVIDERS`
+
+Screen: 1 page(s) · 1 section(s) · 14 field(s) · UI LIVE · DB BUILT · tables `PRACTICES`, `REFERRING_PROVIDERS`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Referring Provider | Referring / External Provider | `rpId` | Provider ID (read-only) | `text` |  |  |  |
+| Referring Provider | Referring / External Provider | `rpPracticeId` | Practice ID (required) | `text` | Y |  |  |
+| Referring Provider | Referring / External Provider | `rpFirstName` | First Name (required) | `text` | Y |  |  |
+| Referring Provider | Referring / External Provider | `rpLastName` | Last Name (required) | `text` | Y |  |  |
+| Referring Provider | Referring / External Provider | `rpNpi` | NPI Number (10-digit) | `text` |  |  |  |
+| Referring Provider | Referring / External Provider | `rpSpecialty` | Specialty | `text` |  |  |  |
+| Referring Provider | Referring / External Provider | `rpCredentials` | Credentials (MD/DO/NP/PA) | `text` |  |  |  |
+| Referring Provider | Referring / External Provider | `rpPhone` | Phone | `text` |  |  |  |
+| Referring Provider | Referring / External Provider | `rpFax` | Fax | `text` |  |  |  |
+| Referring Provider | Referring / External Provider | `rpAddressLine1` | Address Line 1 | `text` |  |  |  |
+| Referring Provider | Referring / External Provider | `rpCity` | City | `text` |  |  |  |
+| Referring Provider | Referring / External Provider | `rpState` | State | `text` |  |  |  |
+| Referring Provider | Referring / External Provider | `rpZipCode` | ZIP Code | `text` |  |  |  |
+| Referring Provider | Referring / External Provider | `rpIsActive` | Is Active | `checkbox` |  |  |  |
 
 ### Required Fields — `required_fields_cf`
 
@@ -477,6 +528,30 @@ Screen: 1 page(s) · 2 section(s) · 12 field(s) · UI LIVE · DB BUILT
 | User Settings | Workflow Preferences | `notificationEmail` | Notification Email | `email` |  |  |  |
 | User Settings | Workflow Preferences | `outOfOfficeMessage` | Out-of-Office Message | `textarea` |  |  |  |
 
+### Users — `users_cf`
+
+Screen: 3 page(s) · 3 section(s) · 17 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `ORGANIZATIONS`, `USERS`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| User | User Profile | `usrId` | User ID | `text` |  |  |  |
+| User | User Profile | `usrEmail` | Email | `text` | Y |  |  |
+| User | User Profile | `usrFirstName` | First Name | `text` | Y |  |  |
+| User | User Profile | `usrLastName` | Last Name | `text` | Y |  |  |
+| User | User Profile | `usrRole` | Role | `select` | Y |  |  |
+| User | User Profile | `usrPhone` | Phone | `text` |  |  |  |
+| User | User Profile | `usrIsActive` | Active | `checkbox` |  |  |  |
+| User | User Profile | `usrPracticeIds` | Practice IDs (comma-separated UUIDs) | `textarea` |  |  |  |
+| Create User | New User | `usrCreateEmail` | Email (required) | `text` | Y |  |  |
+| Create User | New User | `usrCreateFirstName` | First Name (required) | `text` | Y |  |  |
+| Create User | New User | `usrCreateLastName` | Last Name (required) | `text` | Y |  |  |
+| Create User | New User | `usrCreatePassword` | Initial Password (required) | `text` | Y |  |  |
+| Create User | New User | `usrCreateRole` | Role | `select` | Y |  |  |
+| Create User | New User | `usrCreatePhone` | Phone | `text` |  |  |  |
+| Create User | New User | `usrCreatePracticeIds` | Practice IDs (comma-separated UUIDs) | `textarea` |  |  |  |
+| Change Password | Password Update | `usrCurrentPassword` | Current Password | `text` | Y |  |  |
+| Change Password | Password Update | `usrNewPassword` | New Password | `text` | Y |  |  |
+
 ### Users — `USERS`
 
 Screen: 1 page(s) · 2 section(s) · 12 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `ORGANIZATIONS`, `USERS`
@@ -509,30 +584,6 @@ Screen: 1 page(s) · 1 section(s) · 7 field(s) · UI LIVE · DB BUILT · tables
 | User | User Details | `practiceIds` | Practice IDs | `textarea` |  |  |  |
 | User | User Details | `isActive` | Active | `checkbox` |  |  |  |
 | User | User Details | `mfaEnabled` | MFA Enabled | `checkbox` |  |  |  |
-
-### Users — `users_cf`
-
-Screen: 3 page(s) · 3 section(s) · 17 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `ORGANIZATIONS`, `USERS`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| User | User Profile | `usrId` | User ID | `text` |  |  |  |
-| User | User Profile | `usrEmail` | Email | `text` | Y |  |  |
-| User | User Profile | `usrFirstName` | First Name | `text` | Y |  |  |
-| User | User Profile | `usrLastName` | Last Name | `text` | Y |  |  |
-| User | User Profile | `usrRole` | Role | `select` | Y |  |  |
-| User | User Profile | `usrPhone` | Phone | `text` |  |  |  |
-| User | User Profile | `usrIsActive` | Active | `checkbox` |  |  |  |
-| User | User Profile | `usrPracticeIds` | Practice IDs (comma-separated UUIDs) | `textarea` |  |  |  |
-| Create User | New User | `usrCreateEmail` | Email (required) | `text` | Y |  |  |
-| Create User | New User | `usrCreateFirstName` | First Name (required) | `text` | Y |  |  |
-| Create User | New User | `usrCreateLastName` | Last Name (required) | `text` | Y |  |  |
-| Create User | New User | `usrCreatePassword` | Initial Password (required) | `text` | Y |  |  |
-| Create User | New User | `usrCreateRole` | Role | `select` | Y |  |  |
-| Create User | New User | `usrCreatePhone` | Phone | `text` |  |  |  |
-| Create User | New User | `usrCreatePracticeIds` | Practice IDs (comma-separated UUIDs) | `textarea` |  |  |  |
-| Change Password | Password Update | `usrCurrentPassword` | Current Password | `text` | Y |  |  |
-| Change Password | Password Update | `usrNewPassword` | New Password | `text` | Y |  |  |
 
 ### Users & Staff — `users_admin_cf`
 
@@ -923,18 +974,6 @@ Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
 | CV Risk — Polypill, ASCVD Calculator, and Hypertension + Lipid Synergy | Polypill and Combination Approach | `polypill` | Polypill Strategy and Adherence (POLYPILL CONCEPT: single pill combining statin + antihypertensive + aspirin (where indicated); EVIDENCE: TIPS-3 trial (2020): polypill (rosuvastatin 10 mg + ramipril + hydrochlorothiazide) + aspirin: CV events 21% reduction vs. placebo in intermediate-risk population; POLICAP trial; ADHERENCE: polypill improves adherence by 20-35% vs. individual components; FIXED-DOSE COMBINATIONS AVAILABLE: statin + ACEi; statin + CCB; multiple antihypertensives; FDA-approved combinations increasing; SIMPLIFICATION: fewer daily pills; once-daily dosing; reduced prescription complexity; LIMITATIONS: dose inflexibility; difficulty adjusting individual components; not suitable for all patients; HYPERTENSION + HYPERLIPIDEMIA INTERACTION: shared metabolic syndrome substrate; metabolic syndrome: TG + waist + glucose + BP + HDL; treatment synergy; THIAZIDE + STATIN COMBINATION: thiazide modestly raises LDL (2-5%); offset by statin; acceptable combination; ALDOSTERONE ANTAGONIST (SPIRONOLACTONE): resistant hypertension; beneficial in HFpEF; GLOBAL CV RISK: treat all risk factors simultaneously; addressing multiple risk factors provides multiplicative benefit (exponential more than additive); POLYVASCULAR DISEASE (CORONARY + PAD + STROKE): COMPASS trial: rivaroxaban 2.5 mg BID + aspirin 100 mg: 28% CV event reduction; approved for ASCVD/PAD; ANTITHROMBOTIC IN CVD: aspirin 81 mg QD (secondary prevention; primary prevention benefit unclear); clopidogrel alternative; P2Y12 + aspirin: 12 months ACS; ongoing dual antiplatelet: PEGASUS trial in selected post-MI) | `text` |  |  |  |
 | CV Risk — Polypill, ASCVD Calculator, and Hypertension + Lipid Synergy | Polypill and Combination Approach | `htn_lipid` | Hypertension and Dyslipidemia Combined Management | `select` |  |  |  |
 
-### Cardiac Amyloidosis — `cardiology_cardiac_amyloidosis_cf`
-
-Screen: 1 page(s) · 3 section(s) · 5 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Cardiac Amyloidosis ATTR and AL: Diagnosis, Non-Biopsy Pathway, and Transthyretin Stabilizers | Cardiac Amyloidosis Diagnosis: Echocardiography, PYP Scan, and Typing | `amyl_class` | Cardiac Amyloidosis Types: ATTR Transthyretin Amyloidosis: ATTRwt Wild-Type Non-Hereditary Age-Related Male Above 60; ATTRv Hereditary Variant TTR Mutation V122I African American; V30M Portuguese Polyneuropathy; T60A Irish; 50+ Mutations; AL Amyloidosis: Light Chain Immunoglobulin Lambda Kappa Plasma Cell Dyscrasia; Distinguish ATTR From AL Critical Different Prognosis Treatment; Non-Biopsy Diagnosis ATTR: Technetium Pyrophosphate Tc-PYP Scan Grade 2 or 3 H:CL Ratio Above 1.5; Exclude AL Serum Free Light Chain SFLC Ratio Normal SPEP UPEP Negative; High Sensitivity 98% Specificity Grade 2-3 Without Monoclonal Protein; If SFLC Abnormal Biopsy Required; Biopsy Congo Red Apple-Green Birefringence; Abdominal Fat Pad; Bone Marrow if AL; Echo Concentric Hypertrophy Granular Sparkling; Thick Walls Low Voltage ECG; Low-Flow Low-Gradient AS Coexistence; Elevated BNP NT-proBNP; Restrictive Pattern Diastology; Paradoxical Low-Flow Heart Failure; Lean HFpEF Thin Person Thick Heart; Prognosis: AL Mean Survival 8M Untreated; ATTR Median Survival 2.5-3.5Y Untreated | `select` |  |  |  |
-| Cardiac Amyloidosis ATTR and AL: Diagnosis, Non-Biopsy Pathway, and Transthyretin Stabilizers | Cardiac Amyloidosis Diagnosis: Echocardiography, PYP Scan, and Typing | `amyl_features` | Cardiac Amyloidosis Clinical Features and Red Flags: Heart Failure Preserved Ejection Fraction Thick Walls; Disproportionate LVH; Bilateral Carpal Tunnel Precede Diagnosis; Lumbar Spinal Stenosis; Peripheral Neuropathy ATTRv; Autonomic Neuropathy Orthostatic Hypotension ATTRv; Bilateral Biceps Tendon Spontaneous Rupture; Nephrotic Syndrome AL; Macroglossia AL; Periorbital Purpura AL Shoulder Pad Sign AL; Low Voltage Despite Thick Walls; Pseudo-Infarct ECG Anterior; Defibrillator ICD Sudden Death Risk; Conduction Disease Pacemaker; AF Anticoagulate All Amyloid AF High Thromboembolic Risk Even CHADS Below 2; Digoxin Toxicity Amyloid Binds Digoxin Dangerous; Calcium Channel Blockers Extreme Hypotension Avoid; Diuretics Use Cautiously Volume Depletion Preload Dependent; AL Treatment Daratumumab Bortezomib CyBorD VCd Myeloma-Based; Stem Cell Transplant Select AL; Better Outcomes Earlier Diagnosis -- AMYLOIDOSIS RED FLAGS AND CLINICAL PEARLS: CLINICAL RED FLAGS [TRIGGER EVALUATION]: THICK HEART THIN ECG [WALL THICKNESS ABOVE 12 mm BUT LOW VOLTAGE ECG = AMYLOID UNTIL PROVEN OTHERWISE]; LEAN HFpEF [NORMAL BMI HFpEF; UNLIKE TYPICAL OBESE HFpEF]; DISPROPORTIONATE LVH [WALL THICKNESS ABOVE 12 mm WITHOUT CLEAR CAUSE]; BILATERAL CTS [90% ATTRwt; OFTEN 5-10 YEARS BEFORE HF DIAGNOSIS; REFER FOR AMYLOID EVALUATION]; SPONTANEOUS BICEPS TENDON RUPTURE [BILATERAL POPEYE DEFORMITY; HIGHLY SUSPICIOUS ATTR]; LUMBAR SPINAL STENOSIS [COMMON ATTR; EXCISED LIGAMENTUM FLAVUM FOR AMYLOID TYPING]; ORTHOSTATIC HYPOTENSION [ATTRv AUTONOMIC]; PERIPHERAL NEUROPATHY [ATTRv; SYMMETRIC LENGTH-DEPENDENT; PAINFUL SMALL FIBER EARLY]; NEPHROTIC SYNDROME [AL; 30-40% RENAL AMYLOID]; MACROGLOSSIA [NEARLY PATHOGNOMONIC AL; TONGUE ENLARGEMENT]; PERIORBITAL PURPURA [RACCOON EYES; SPONTANEOUS AL BLEEDING]; SHOULDER PAD SIGN [PERIARTICULAR AMYLOID AL]; CARDIAC SPECIFIC COMPLICATIONS: HEART BLOCK [CONDUCTION SYSTEM INFILTRATION; PACEMAKER IMPLANT]; AF/FLUTTER [ATRIAL INFILTRATION; ANTICOAGULATE ALL AMYLOID+AF REGARDLESS CHA2DS2-VASc — HIGH INTRACARDIAC THROMBUS RISK; SINUS RHYTHM DOES NOT PRECLUDE ANTICOAGULATION RECOMMENDATION SOME GUIDELINES]; SCD RISK [ICD CONTROVERSIAL; DEATH TYPICALLY ELECTROMECHANICAL DISSOCIATION NOT REFIBRILLATION]; LOW-FLOW LOW-GRADIENT AS [COEXISTENCE COMMON ELDERLY; AMYLOID CONFOUNDS EF]; MEDICATION HAZARDS [SPECIFIC TO AMYLOID]: DIGOXIN [BINDS AMYLOID FIBRILS; DRAMATICALLY INCREASED TOXICITY; AVOID IN CARDIAC AMYLOIDOSIS]; VERAPAMIL DILTIAZEM [NEGATIVE INOTROPE SEVERE; PROFOUND HYPOTENSION; AVOID]; DIURETICS [PRELOAD DEPENDENT; OVER-DIURESIS CAUSES LOW-OUTPUT; CAUTIOUS SMALL DOSE TITRATION]; NITRATES [PRELOAD SENSITIVE; AVOID]; ACEi/ARB [USE CAUTIOUSLY; CAN CAUSE HYPOTENSION] | `text` |  |  |  |
-| Cardiac Amyloidosis ATTR and AL: Diagnosis, Non-Biopsy Pathway, and Transthyretin Stabilizers | ATTR Treatment: TTR Stabilizers, Silencers, and AL Chemotherapy | `amyl_treatment` | Cardiac ATTR Treatment: TTR Stabilizers: Tafamidis 61mg QD Vyndamax Non-Ionized or 80mg QD Vyndaqel Ionized; ATTR-ACT Trial NEJM 2018 RCT Placebo 30% Mortality Reduction; All Cause Mortality Hospitalization Primary Endpoint; FDA 2019 ATTRwt ATTRv Cardiac; Wild-Type All; Hereditary Cardiac Predominant; Acoramidis Attruby 800mg BID Non-Ionized TTR Stabilizer ATTRiCM-001 FDA 2025; TTR Silencers Gene Silencing Eliminate Production: Patisiran Onpattro siRNA 0.3mg/kg IV Q3W Apollo-B NEJM 2022 Cardiac ATTR Polyneuropathy; Vutrisiran Amvuttra 25mg SQ Q3M HELIOS-B 2024; Eplontersen Wainua ASO SQ Monthly Ionis; ATTRv Polyneuropathy Indicated But Off-Label Cardiac Emerging; AL Treatment: Daratumumab+Bortezomib+Cyclophosphamide+Dexamethasone DVCd CyBorD; Dara-CyBorD Andromeda Trial FDA 2021; Autologous Stem Cell Transplant Select Eligible AL; Isatuximab Elranatamab Bispecific Emerging Refractory; Natriuretic Peptide-Guided Diuresis; ACEi ARB Caution; Loop Diuretic; Beta-Blocker Heart Rate 60-80; Spironolactone Cautious; Cardiac Rehabilitation Emerging ATTR | `select` |  |  |  |
-| Cardiac Amyloidosis ATTR and AL: Diagnosis, Non-Biopsy Pathway, and Transthyretin Stabilizers | ATTR Treatment: TTR Stabilizers, Silencers, and AL Chemotherapy | `amyl_notes_detail` | Amyloidosis Management Plan and Notes: Type ATTR or AL, ATTRwt vs ATTRv Mutation, PYP Scan Grade and Ratio, AL Workup SFLC SPEP Result, CMR Native T1 ECV, Biopsy Result if Obtained, BNP NT-proBNP, NYHA Class, TTR Stabilizer or Silencer Selected, AL Chemotherapy Regimen, Dangerous Medication Avoidance, ICD Discussion, Genetic Testing Cascade Screening, Coordination Notes | `textarea` |  |  |  |
-| Cardiac Amyloidosis ATTR and AL: Diagnosis, Non-Biopsy Pathway, and Transthyretin Stabilizers | Cardiac Amyloidosis Management Notes | `amyl_mgmt_notes` | Cardiac Amyloidosis Notes and Cardiology HF Amyloid Specialist/Hematology AL Myeloma/Cardiac Imaging Echo CMR/Nuclear Medicine PYP Scan/Neurology ATTRv Polyneuropathy/Genetic Counseling Hereditary TTR/Pharmacy Tafamidis Patisiran/Social Work High Cost Drug Assistance/Cardiac Electrophysiology ICD Pacemaker/Cardiac Surgery Transplant Evaluation/Nursing/Coordination Notes | `textarea` |  |  |  |
-
 ### Cardiac Amyloidosis — `cardiology_amyloidosis_cf`
 
 Screen: 1 page(s) · 2 section(s) · 10 field(s) · UI LIVE · DB UNBOUND
@@ -951,6 +990,18 @@ Screen: 1 page(s) · 2 section(s) · 10 field(s) · UI LIVE · DB UNBOUND
 | Cardiac Amyloidosis: Diagnosis and Treatment | Disease-Specific and Heart Failure Treatment | `amyloid_transplant` | Advanced Therapies and Transplant | `select` |  |  |  |
 | Cardiac Amyloidosis: Diagnosis and Treatment | Disease-Specific and Heart Failure Treatment | `amyloid_monitoring` | Monitoring Schedule — NT-proBNP and troponin Q3-6 months; echo Q6-12 months (wall thickness, strain, EF, valve function); 6MWT and KCCQ-12; eGFR quarterly; liver enzymes if patisiran/vutrisiran; TTR level (confirms dosing compliance with silencer agents); 24-hour Holter for syncope or palpitations; TTR concentration monitoring during siRNA therapy | `text` |  |  |  |
 | Cardiac Amyloidosis: Diagnosis and Treatment | Disease-Specific and Heart Failure Treatment | `amyloid_notes` | Cardiac Amyloidosis Management Notes and Cardiology/Hematology/Genetics/EP Coordination | `textarea` |  |  |  |
+
+### Cardiac Amyloidosis — `cardiology_cardiac_amyloidosis_cf`
+
+Screen: 1 page(s) · 3 section(s) · 5 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Cardiac Amyloidosis ATTR and AL: Diagnosis, Non-Biopsy Pathway, and Transthyretin Stabilizers | Cardiac Amyloidosis Diagnosis: Echocardiography, PYP Scan, and Typing | `amyl_class` | Cardiac Amyloidosis Types: ATTR Transthyretin Amyloidosis: ATTRwt Wild-Type Non-Hereditary Age-Related Male Above 60; ATTRv Hereditary Variant TTR Mutation V122I African American; V30M Portuguese Polyneuropathy; T60A Irish; 50+ Mutations; AL Amyloidosis: Light Chain Immunoglobulin Lambda Kappa Plasma Cell Dyscrasia; Distinguish ATTR From AL Critical Different Prognosis Treatment; Non-Biopsy Diagnosis ATTR: Technetium Pyrophosphate Tc-PYP Scan Grade 2 or 3 H:CL Ratio Above 1.5; Exclude AL Serum Free Light Chain SFLC Ratio Normal SPEP UPEP Negative; High Sensitivity 98% Specificity Grade 2-3 Without Monoclonal Protein; If SFLC Abnormal Biopsy Required; Biopsy Congo Red Apple-Green Birefringence; Abdominal Fat Pad; Bone Marrow if AL; Echo Concentric Hypertrophy Granular Sparkling; Thick Walls Low Voltage ECG; Low-Flow Low-Gradient AS Coexistence; Elevated BNP NT-proBNP; Restrictive Pattern Diastology; Paradoxical Low-Flow Heart Failure; Lean HFpEF Thin Person Thick Heart; Prognosis: AL Mean Survival 8M Untreated; ATTR Median Survival 2.5-3.5Y Untreated | `select` |  |  |  |
+| Cardiac Amyloidosis ATTR and AL: Diagnosis, Non-Biopsy Pathway, and Transthyretin Stabilizers | Cardiac Amyloidosis Diagnosis: Echocardiography, PYP Scan, and Typing | `amyl_features` | Cardiac Amyloidosis Clinical Features and Red Flags: Heart Failure Preserved Ejection Fraction Thick Walls; Disproportionate LVH; Bilateral Carpal Tunnel Precede Diagnosis; Lumbar Spinal Stenosis; Peripheral Neuropathy ATTRv; Autonomic Neuropathy Orthostatic Hypotension ATTRv; Bilateral Biceps Tendon Spontaneous Rupture; Nephrotic Syndrome AL; Macroglossia AL; Periorbital Purpura AL Shoulder Pad Sign AL; Low Voltage Despite Thick Walls; Pseudo-Infarct ECG Anterior; Defibrillator ICD Sudden Death Risk; Conduction Disease Pacemaker; AF Anticoagulate All Amyloid AF High Thromboembolic Risk Even CHADS Below 2; Digoxin Toxicity Amyloid Binds Digoxin Dangerous; Calcium Channel Blockers Extreme Hypotension Avoid; Diuretics Use Cautiously Volume Depletion Preload Dependent; AL Treatment Daratumumab Bortezomib CyBorD VCd Myeloma-Based; Stem Cell Transplant Select AL; Better Outcomes Earlier Diagnosis -- AMYLOIDOSIS RED FLAGS AND CLINICAL PEARLS: CLINICAL RED FLAGS [TRIGGER EVALUATION]: THICK HEART THIN ECG [WALL THICKNESS ABOVE 12 mm BUT LOW VOLTAGE ECG = AMYLOID UNTIL PROVEN OTHERWISE]; LEAN HFpEF [NORMAL BMI HFpEF; UNLIKE TYPICAL OBESE HFpEF]; DISPROPORTIONATE LVH [WALL THICKNESS ABOVE 12 mm WITHOUT CLEAR CAUSE]; BILATERAL CTS [90% ATTRwt; OFTEN 5-10 YEARS BEFORE HF DIAGNOSIS; REFER FOR AMYLOID EVALUATION]; SPONTANEOUS BICEPS TENDON RUPTURE [BILATERAL POPEYE DEFORMITY; HIGHLY SUSPICIOUS ATTR]; LUMBAR SPINAL STENOSIS [COMMON ATTR; EXCISED LIGAMENTUM FLAVUM FOR AMYLOID TYPING]; ORTHOSTATIC HYPOTENSION [ATTRv AUTONOMIC]; PERIPHERAL NEUROPATHY [ATTRv; SYMMETRIC LENGTH-DEPENDENT; PAINFUL SMALL FIBER EARLY]; NEPHROTIC SYNDROME [AL; 30-40% RENAL AMYLOID]; MACROGLOSSIA [NEARLY PATHOGNOMONIC AL; TONGUE ENLARGEMENT]; PERIORBITAL PURPURA [RACCOON EYES; SPONTANEOUS AL BLEEDING]; SHOULDER PAD SIGN [PERIARTICULAR AMYLOID AL]; CARDIAC SPECIFIC COMPLICATIONS: HEART BLOCK [CONDUCTION SYSTEM INFILTRATION; PACEMAKER IMPLANT]; AF/FLUTTER [ATRIAL INFILTRATION; ANTICOAGULATE ALL AMYLOID+AF REGARDLESS CHA2DS2-VASc — HIGH INTRACARDIAC THROMBUS RISK; SINUS RHYTHM DOES NOT PRECLUDE ANTICOAGULATION RECOMMENDATION SOME GUIDELINES]; SCD RISK [ICD CONTROVERSIAL; DEATH TYPICALLY ELECTROMECHANICAL DISSOCIATION NOT REFIBRILLATION]; LOW-FLOW LOW-GRADIENT AS [COEXISTENCE COMMON ELDERLY; AMYLOID CONFOUNDS EF]; MEDICATION HAZARDS [SPECIFIC TO AMYLOID]: DIGOXIN [BINDS AMYLOID FIBRILS; DRAMATICALLY INCREASED TOXICITY; AVOID IN CARDIAC AMYLOIDOSIS]; VERAPAMIL DILTIAZEM [NEGATIVE INOTROPE SEVERE; PROFOUND HYPOTENSION; AVOID]; DIURETICS [PRELOAD DEPENDENT; OVER-DIURESIS CAUSES LOW-OUTPUT; CAUTIOUS SMALL DOSE TITRATION]; NITRATES [PRELOAD SENSITIVE; AVOID]; ACEi/ARB [USE CAUTIOUSLY; CAN CAUSE HYPOTENSION] | `text` |  |  |  |
+| Cardiac Amyloidosis ATTR and AL: Diagnosis, Non-Biopsy Pathway, and Transthyretin Stabilizers | ATTR Treatment: TTR Stabilizers, Silencers, and AL Chemotherapy | `amyl_treatment` | Cardiac ATTR Treatment: TTR Stabilizers: Tafamidis 61mg QD Vyndamax Non-Ionized or 80mg QD Vyndaqel Ionized; ATTR-ACT Trial NEJM 2018 RCT Placebo 30% Mortality Reduction; All Cause Mortality Hospitalization Primary Endpoint; FDA 2019 ATTRwt ATTRv Cardiac; Wild-Type All; Hereditary Cardiac Predominant; Acoramidis Attruby 800mg BID Non-Ionized TTR Stabilizer ATTRiCM-001 FDA 2025; TTR Silencers Gene Silencing Eliminate Production: Patisiran Onpattro siRNA 0.3mg/kg IV Q3W Apollo-B NEJM 2022 Cardiac ATTR Polyneuropathy; Vutrisiran Amvuttra 25mg SQ Q3M HELIOS-B 2024; Eplontersen Wainua ASO SQ Monthly Ionis; ATTRv Polyneuropathy Indicated But Off-Label Cardiac Emerging; AL Treatment: Daratumumab+Bortezomib+Cyclophosphamide+Dexamethasone DVCd CyBorD; Dara-CyBorD Andromeda Trial FDA 2021; Autologous Stem Cell Transplant Select Eligible AL; Isatuximab Elranatamab Bispecific Emerging Refractory; Natriuretic Peptide-Guided Diuresis; ACEi ARB Caution; Loop Diuretic; Beta-Blocker Heart Rate 60-80; Spironolactone Cautious; Cardiac Rehabilitation Emerging ATTR | `select` |  |  |  |
+| Cardiac Amyloidosis ATTR and AL: Diagnosis, Non-Biopsy Pathway, and Transthyretin Stabilizers | ATTR Treatment: TTR Stabilizers, Silencers, and AL Chemotherapy | `amyl_notes_detail` | Amyloidosis Management Plan and Notes: Type ATTR or AL, ATTRwt vs ATTRv Mutation, PYP Scan Grade and Ratio, AL Workup SFLC SPEP Result, CMR Native T1 ECV, Biopsy Result if Obtained, BNP NT-proBNP, NYHA Class, TTR Stabilizer or Silencer Selected, AL Chemotherapy Regimen, Dangerous Medication Avoidance, ICD Discussion, Genetic Testing Cascade Screening, Coordination Notes | `textarea` |  |  |  |
+| Cardiac Amyloidosis ATTR and AL: Diagnosis, Non-Biopsy Pathway, and Transthyretin Stabilizers | Cardiac Amyloidosis Management Notes | `amyl_mgmt_notes` | Cardiac Amyloidosis Notes and Cardiology HF Amyloid Specialist/Hematology AL Myeloma/Cardiac Imaging Echo CMR/Nuclear Medicine PYP Scan/Neurology ATTRv Polyneuropathy/Genetic Counseling Hereditary TTR/Pharmacy Tafamidis Patisiran/Social Work High Cost Drug Assistance/Cardiac Electrophysiology ICD Pacemaker/Cardiac Surgery Transplant Evaluation/Nursing/Coordination Notes | `textarea` |  |  |  |
 
 ### Cardiac Arrhythmia — `cardiac_arrhythmia_cf`
 
@@ -992,96 +1043,3 @@ Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
 | Brugada, Long QT, CPVT, and Inherited Arrhythmia Syndromes | Brugada Syndrome | `lqts` | Long QT Syndrome and Drug-Induced QT Prolongation | `select` |  |  |  |
 | Brugada, Long QT, CPVT, and Inherited Arrhythmia Syndromes | CPVT and Short QT Syndrome | `cpvt` | Catecholaminergic Polymorphic VT — Diagnosis and Treatment (CPVT (CATECHOLAMINERGIC POLYMORPHIC VENTRICULAR TACHYCARDIA): AUTOSOMAL DOMINANT: RYR2 (ryanodine receptor 2 type 2): 65%; AUTOSOMAL RECESSIVE: CASQ2 (calsequestrin): 2%; PATHOPHYSIOLOGY: abnormal calcium release from SR during exercise → delayed afterdepolarizations → triggered VT; CLINICAL: EXERCISE OR EMOTIONAL STRESS-TRIGGERED bidirectional VT (alternating QRS axis) or polymorphic VT → syncope or SCD; STRUCTURAL HEART: NORMAL; QTc: NORMAL; DIAGNOSIS: EXERCISE STRESS TEST: bidirectional VT at heart rate 100-120 bpm = PATHOGNOMONIC; HOLTER: ambulatory bidirectional VT; EPINEPHRINE CHALLENGE: in selected cases; GENETIC TESTING: RYR2 + CASQ2; probands + family; TREATMENT: BETA-BLOCKERS: nadolol preferred (long-acting); propranolol; MAX DOSE essential; STRICT COMPLIANCE (life-threatening if missed dose during exercise); FLECAINIDE: CLASS IC; RYR2 blocker; ADJUNCT to beta-blocker; reduces arrhythmia burden (CASQ2 trial data); COMBINATION: nadolol + flecainide = current recommended combination; ICD: ABORTED SCD; syncope on beta-blocker; IMPORTANT: ICD SHOCKS → catecholamine surge → MORE VT (storm risk); ALWAYS add beta-blocker + flecainide with ICD; SYMPATHETIC DENERVATION: left cardiac sympathetic denervation (LCSD): bilateral thoracoscopic; reduce events; EXERCISE RESTRICTION: competitive sports contraindicated; vigorous recreational: risk; FLECAINIDE MONITORING: QRS widening; proarrhythmia in structurally abnormal hearts — SAFE in structurally normal CPVT | `text` |  |  |  |
 | Brugada, Long QT, CPVT, and Inherited Arrhythmia Syndromes | CPVT and Short QT Syndrome | `sqt` | Short QT Syndrome and Inherited SCD Evaluation | `select` |  |  |  |
-
-### Cardiac Rehab Phase II — `cardiac_rehab_phase2_cf`
-
-Screen: 1 page(s) · 4 section(s) · 24 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Cardiac Rehabilitation Phase II Progress Note | Program Information | `cr_session_number` | Session Number (of 36 typically covered) | `number` |  |  |  |
-| Cardiac Rehabilitation Phase II Progress Note | Program Information | `cr_indication` | Cardiac Rehab Indication | `select` |  |  |  |
-| Cardiac Rehabilitation Phase II Progress Note | Program Information | `cr_weeks_in_program` | Weeks in Current Phase II Program | `number` |  |  |  |
-| Cardiac Rehabilitation Phase II Progress Note | Program Information | `cr_ef` | Most Recent Ejection Fraction (%) and Date | `text` |  |  |  |
-| Cardiac Rehabilitation Phase II Progress Note | Pre-Exercise Assessment | `cr_pre_bp` | Pre-Exercise Blood Pressure (mmHg) | `text` |  |  |  |
-| Cardiac Rehabilitation Phase II Progress Note | Pre-Exercise Assessment | `cr_pre_hr` | Pre-Exercise Heart Rate (bpm) | `text` |  |  |  |
-| Cardiac Rehabilitation Phase II Progress Note | Pre-Exercise Assessment | `cr_pre_spo2` | Pre-Exercise O2 Saturation (%) | `text` |  |  |  |
-| Cardiac Rehabilitation Phase II Progress Note | Pre-Exercise Assessment | `cr_pre_weight` | Weight (lbs) | `text` |  |  |  |
-| Cardiac Rehabilitation Phase II Progress Note | Pre-Exercise Assessment | `cr_angina_pre` | Pre-Exercise Symptoms | `select` |  |  |  |
-| Cardiac Rehabilitation Phase II Progress Note | Pre-Exercise Assessment | `cr_rpm_level` | Current Risk Stratification (AACVPR) | `select` |  |  |  |
-| Cardiac Rehabilitation Phase II Progress Note | Exercise Session | `cr_exercise_mode` | Exercise Modalities Used Today | `select` |  |  |  |
-| Cardiac Rehabilitation Phase II Progress Note | Exercise Session | `cr_target_hr` | Target Heart Rate Range (bpm) — 50-80% HRR or Borg RPE 11-14 | `text` |  |  |  |
-| Cardiac Rehabilitation Phase II Progress Note | Exercise Session | `cr_peak_hr` | Peak Exercise Heart Rate Achieved (bpm) | `text` |  |  |  |
-| Cardiac Rehabilitation Phase II Progress Note | Exercise Session | `cr_duration` | Total Exercise Duration (minutes) | `number` |  |  |  |
-| Cardiac Rehabilitation Phase II Progress Note | Exercise Session | `cr_met_level` | Estimated MET Level Achieved | `select` |  |  |  |
-| Cardiac Rehabilitation Phase II Progress Note | Exercise Session | `cr_borg_rpe` | Peak Borg RPE (Rate of Perceived Exertion) | `select` |  |  |  |
-| Cardiac Rehabilitation Phase II Progress Note | Exercise Session | `cr_symptoms_during` | Symptoms During Exercise | `select` |  |  |  |
-| Cardiac Rehabilitation Phase II Progress Note | Risk Factor Modification and Discharge Planning | `cr_bp_control` | Blood Pressure Control | `select` |  |  |  |
-| Cardiac Rehabilitation Phase II Progress Note | Risk Factor Modification and Discharge Planning | `cr_cholesterol` | Lipid Management | `select` |  |  |  |
-| Cardiac Rehabilitation Phase II Progress Note | Risk Factor Modification and Discharge Planning | `cr_smoking` | Smoking Status | `select` |  |  |  |
-| Cardiac Rehabilitation Phase II Progress Note | Risk Factor Modification and Discharge Planning | `cr_diet_adherence` | Cardiac Diet Adherence | `select` |  |  |  |
-| Cardiac Rehabilitation Phase II Progress Note | Risk Factor Modification and Discharge Planning | `cr_sessions_completed` | Progress Toward Discharge Criteria | `select` |  |  |  |
-| Cardiac Rehabilitation Phase II Progress Note | Risk Factor Modification and Discharge Planning | `cr_home_program` | Home Exercise Program | `select` |  |  |  |
-| Cardiac Rehabilitation Phase II Progress Note | Risk Factor Modification and Discharge Planning | `cr_notes` | Cardiac Rehab Notes and Goals for Next Session | `textarea` |  |  |  |
-
-### Cardiac Rehabilitation — `cardiac_rehabilitation_cf`
-
-Screen: 1 page(s) · 3 section(s) · 13 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Cardiac Rehabilitation Visit | Patient & Referral Indication | `patientId` | Patient | `typeahead` | Y |  |  |
-| Cardiac Rehabilitation Visit | Patient & Referral Indication | `visitDate` | Visit Date | `date` | Y |  |  |
-| Cardiac Rehabilitation Visit | Patient & Referral Indication | `provider` | Cardiac Rehab Provider / Exercise Physiologist | `typeahead` | Y |  |  |
-| Cardiac Rehabilitation Visit | Patient & Referral Indication | `indication` | Phase II CR Indication | `select` | Y |  |  |
-| Cardiac Rehabilitation Visit | Patient & Referral Indication | `sessionNumber` | Session Number (36 total covered by Medicare) | `number` |  |  |  |
-| Cardiac Rehabilitation Visit | Patient & Referral Indication | `phaseStartDate` | Phase II Start Date | `date` |  |  |  |
-| Cardiac Rehabilitation Visit | Exercise Assessment | `metLevel` | Current METs Achieved (Metabolic Equivalents) | `number` |  |  |  |
-| Cardiac Rehabilitation Visit | Exercise Assessment | `exerciseBP` | Peak Exercise BP (mmHg) | `text` |  |  |  |
-| Cardiac Rehabilitation Visit | Exercise Assessment | `exerciseHR` | Peak Exercise HR (bpm) | `number` |  |  |  |
-| Cardiac Rehabilitation Visit | Exercise Assessment | `hrReserve` | Heart Rate Reserve (Karvonen formula: 40-80% HRR) | `text` |  |  |  |
-| Cardiac Rehabilitation Visit | Exercise Assessment | `exerciseAssessment` | Exercise Tolerance & Session Activity | `textarea` | Y |  |  |
-| Cardiac Rehabilitation Visit | Risk Factor Modification & Plan | `riskFactors` | Risk Factor Status | `textarea` | Y |  |  |
-| Cardiac Rehabilitation Visit | Risk Factor Modification & Plan | `plan` | Plan & Goals | `textarea` | Y |  |  |
-
-### Cardiac Sarcoidosis — `cardiology_cardiac_sarcoidosis_cf`
-
-Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Cardiac Sarcoidosis — Diagnosis, Imaging, Arrhythmia Management, Steroids, and ICD | Cardiac Sarcoidosis Diagnosis and Imaging | `cs_overview` | Cardiac Sarcoidosis Epidemiology (5% Clinical, 25% Autopsy), Manifestations (AV Block, VT, Heart Failure, Sudden Death), and HRS 2014 Diagnostic Criteria (CARDIAC SARCOIDOSIS (CS): EPIDEMIOLOGY: CLINICAL CARDIAC INVOLVEMENT: ~5% of systemic sarcoidosis patients; AUTOPSY PREVALENCE: 25-40% (subclinical); JAPANESE: higher prevalence of isolated CS (without pulmonary); CAUSE OF DEATH in sarcoidosis: CARDIAC ARRHYTHMIA + SUDDEN CARDIAC DEATH; HEART FAILURE; PATHOLOGY: NON-CASEATING GRANULOMAS in myocardium; basal septum; free wall; papillary muscles; HEALING: FIBROSIS (scars = arrhythmia substrate); CLINICAL MANIFESTATIONS: AV BLOCK (ATRIOVENTRICULAR BLOCK): most common presenting manifestation; HIGH-DEGREE AV BLOCK in young person (<55 years) is red flag; VENTRICULAR TACHYCARDIA (VT): monomorphic; scar-related; potentially LIFE-THREATENING; SUDDEN CARDIAC DEATH; HEART FAILURE: DILATED CARDIOMYOPATHY pattern; systolic + diastolic dysfunction; PALPITATIONS; SYNCOPE; ATRIAL ARRHYTHMIAS: AF; atrial flutter; PERICARDITIS; VENTRICULAR ANEURYSM; RIGHT HEART FAILURE (pulmonary sarcoid + cardiac); HRS 2014 DIAGNOSTIC CRITERIA: HISTOLOGICAL DIAGNOSIS: non-caseating granuloma in myocardial biopsy (endomyocardial biopsy; low sensitivity 20-30%); CLINICAL DIAGNOSIS (when histological from extracardiac biopsy confirmed + at least 1 of): STEROID-RESPONSIVE CARDIOMYOPATHY; SPONTANEOUS OR INDUCED SUSTAINED VT; MOBITZ TYPE II or COMPLETE AV BLOCK; UNEXPLAINED REDUCED LVEF <40%; UNEXPLAINED PATCHY UPTAKE on FDG-PET; LATE GADOLINIUM ENHANCEMENT (LGE) on CMR in a pattern consistent with CS; POSITIVE GALLIUM UPTAKE in heart; POSITIVE FLUORODEOXYGLUCOSE (FDG) PET in heart; JAPAN MINISTRY CRITERIA: similar but different; 3 major (AV block; VT; LVEF <50%) + 5 minor; >=3 major or >=1 major + >=2 minor = diagnosis | `text` |  |  |  |
-| Cardiac Sarcoidosis — Diagnosis, Imaging, Arrhythmia Management, Steroids, and ICD | Cardiac Sarcoidosis Diagnosis and Imaging | `cs_imaging` | FDG-PET and Cardiac MRI (CMR) Combined Protocol: Non-Uptake Areas Fibrosis vs. Active Inflammation Uptake, High-Fat Low-Carbohydrate Diet 12h Fast, LGE Pattern Midmyocardial and Subepicardial vs. Infarction Subendocardial | `select` |  |  |  |
-| Cardiac Sarcoidosis — Diagnosis, Imaging, Arrhythmia Management, Steroids, and ICD | Cardiac Sarcoidosis Treatment: Steroids, ICD, and Advanced Therapy | `cs_steroids` | High-Dose Prednisone for Active CS (0.5-1 mg/kg/day, 30-40 mg/day, Taper over 6-12 Months), Steroid Monitoring, LVEF Improvement on Treatment, and Steroid-Sparing Options (CARDIAC SARCOIDOSIS IMMUNOSUPPRESSION: STEROIDS: FIRST-LINE for ACTIVE CS (FDG-PET uptake or edema on CMR); GOAL: suppress granulomatous inflammation; may improve AV block; LVEF; REDUCE ARRHYTHMIA BURDEN; DOSE: PREDNISONE 30-40 mg/day (or 0.5-1 mg/kg/day); EVIDENCE: OBSERVATIONAL DATA (no RCTs for CS); RETROSPECTIVE: LVEF improvement in 30-50%; AV block may partially resolve; TAPER: over 6-12 months to lowest effective dose; MAINTENANCE: 5-10 mg/day often needed indefinitely; RELAPSE COMMON on taper; MONITORING STEROID RESPONSE: REPEAT FDG-PET at 3-6 months (active inflammation response); CMR (scar stabilization); HOLTER MONITOR; ECG (AV block improvement); ECHOCARDIOGRAM (LVEF); LFTs; glucose; bone density (DEXA); STEROID SIDE EFFECTS: HYPERGLYCEMIA; OSTEOPOROSIS; WEIGHT GAIN; INFECTION; HYPERTENSION; BONE PROTECTION: calcium + D3 + bisphosphonate; AV BLOCK AND STEROIDS: COMPLETE AV BLOCK MAY RESOLVE with steroids (in early active disease); MONITOR with progressive steroid therapy; TEMPORARY PACEMAKER DURING INITIATION; PERMANENT PACEMAKER: if AV block persists or recurs on taper; STEROID-SPARING AGENTS: METHOTREXATE (MTX): 10-20 mg/week; most studied; AZATHIOPRINE; MYCOPHENOLATE MOFETIL (MMF); add for steroid toxicity or relapsing disease; CYCLOPHOSPHAMIDE: refractory; severe; COMBINATION THERAPY: MTX or AZA added to reduced-dose steroids; ANTI-TNF THERAPY (INFLIXIMAB): refractory or relapsing PULMONARY sarcoid; CARDIAC sarcoid use: limited case series; concern for WORSENING HEART FAILURE; HYDROXYCHLOROQUINE: skin + joint sarcoid; NOT cardiac; CHECKPOINT INHIBITOR-INDUCED CS: HOLD IMMUNOTHERAPY; HIGH-DOSE STEROIDS; often responsive | `text` |  |  |  |
-| Cardiac Sarcoidosis — Diagnosis, Imaging, Arrhythmia Management, Steroids, and ICD | Cardiac Sarcoidosis Treatment: Steroids, ICD, and Advanced Therapy | `cs_devices` | ICD Implantation (Primary Prevention EF<35 or VT, Class IIa AV Block), VT Catheter Ablation Epicardial and Endocardial Approach, CRT for CS Cardiomyopathy, and Cardiac Transplantation (Sarcoid Can Recur in Allograft) | `select` |  |  |  |
-
-### Cardiac Tamponade — `cardiology_cardiac_tamponade_cf`
-
-Screen: 1 page(s) · 1 section(s) · 2 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Cardiac Tamponade — Diagnosis, Hemodynamics, and Emergency Pericardiocentesis | Tamponade Pathophysiology, Diagnosis, and Clinical Features | `tamp_f1` | Cardiac Tamponade Evaluation: PATHOPHYSIOLOGY (PERICARDIAL EFFUSION COMPRESSES CARDIAC CHAMBERS; INTRAPERICARDIAL PRESSURE RISES EXCEEDS FILLING PRESSURE; CARDIAC OUTPUT FALLS; COMPENSATORY TACHYCARDIA; VENOUS PRESSURE RISES; INTERDEPENDENCE: INSPIRATION INCREASES RV FILLING REDUCES LV FILLING; RATE OF ACCUMULATION KEY: SMALL RAPID ACCUMULATION WORSE THAN LARGE SLOW; PERICARDIUM NONCOMPLIANT ACUTE; ETIOLOGY (MALIGNANCY MOST COMMON US: LUNG BREAST LYMPHOMA MELANOMA; IDIOPATHIC VIRAL PERICARDITIS; BACTERIAL PURULENT: HIGHEST MORTALITY; UREMIA PERICARDITIS; AUTOIMMUNE SLE RA; POST-CARDIAC SURGERY; PROCEDURE COMPLICATION: PACEMAKER CATHETER CORONARY PERFORATION; RADIATION-INDUCED; HYPOTHYROIDISM; AORTIC DISSECTION TYPE A HEMOPERICARDIUM; BECK TRIAD CLASSIC (HYPOTENSION; MUFFLED HEART SOUNDS; JUGULAR VENOUS DISTENSION JVD; RARELY ALL THREE PRESENT; PULSUS PARADOXUS (BLOOD PRESSURE DECLINE OVER 10 mmHg WITH INSPIRATION; MEASURE WITH SPHYGMOMANOMETER; EXAGGERATED RESPIRATORY VARIATION; SENSITIVITY 82 pct SPECIFICITY 70 pct; FALSE NEGATIVE: SEVERE LV DYSFUNCTION; SEVERE AORTIC STENOSIS; ASD; ECG FINDINGS (ELECTRICAL ALTERNANS: BEAT TO BEAT VARIATION QRS AXIS; SPECIFIC FOR TAMPONADE; SINUS TACHYCARDIA; LOW VOLTAGE; ST ELEVATION DIFFUSE PERICARDITIS; GLOBAL FLAT T WAVES; PR DEPRESSION; ECHOCARDIOGRAPHY GOLD STANDARD (EFFUSION DISTRIBUTION; DIASTOLIC COLLAPSE RA PROLONGED; DIASTOLIC COLLAPSE RV; INFERIOR VENA CAVA IVC PLETHORA; RESPIRATORY VARIATION MITRAL INFLOW; SWINGING HEART) | `text` |  |  |  |
-| Cardiac Tamponade — Diagnosis, Hemodynamics, and Emergency Pericardiocentesis | Tamponade Pathophysiology, Diagnosis, and Clinical Features | `tamp_f2` | Pericardiocentesis and Drain Management | `select` |  |  |  |
-
-### Cath Report — `catheterization_report_cf`
-
-Screen: 1 page(s) · 3 section(s) · 15 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Cardiac Catheterization Report | Procedure Details | `indication` | Indication | `select` |  |  |  |
-| Cardiac Catheterization Report | Procedure Details | `access_site` | Vascular Access Site | `select` |  |  |  |
-| Cardiac Catheterization Report | Procedure Details | `contrast_volume_ml` | Contrast Volume (mL) | `number` |  |  |  |
-| Cardiac Catheterization Report | Procedure Details | `fluoroscopy_time_min` | Fluoroscopy Time (minutes) | `number` |  |  |  |
-| Cardiac Catheterization Report | Coronary Findings | `lmca` | LMCA | `select` |  |  |  |
-| Cardiac Catheterization Report | Coronary Findings | `lad` | LAD | `select` |  |  |  |
-| Cardiac Catheterization Report | Coronary Findings | `lcx` | LCx | `select` |  |  |  |
-| Cardiac Catheterization Report | Coronary Findings | `rca` | RCA | `select` |  |  |  |
-| Cardiac Catheterization Report | Coronary Findings | `lvef` | LVEF (% by left ventriculography or echo) | `number` |  |  |  |
-| Cardiac Catheterization Report | Intervention | `pci_performed` | PCI (percutaneous coronary intervention) performed | `checkbox` |  |  |  |
-| Cardiac Catheterization Report | Intervention | `pci_vessel` | Vessel(s) Treated | `text` |  |  |  |
-| Cardiac Catheterization Report | Intervention | `stent_type` | Stent Type | `select` |  |  |  |
-| Cardiac Catheterization Report | Intervention | `dapt_duration_months` | DAPT Duration Prescribed | `select` |  |  |  |
-| Cardiac Catheterization Report | Intervention | `cabg_recommended` | CABG recommended (complex CAD/LMCA/3-vessel) | `checkbox` |  |  |  |
-| Cardiac Catheterization Report | Intervention | `notes` | Additional Findings and Recommendations | `textarea` |  |  |  |

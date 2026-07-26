@@ -6,6 +6,99 @@ Every field of every published CF definition in these domains, exactly as the ru
 
 ## Cardiology
 
+### Cardiac Rehab Phase II — `cardiac_rehab_phase2_cf`
+
+Screen: 1 page(s) · 4 section(s) · 24 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Cardiac Rehabilitation Phase II Progress Note | Program Information | `cr_session_number` | Session Number (of 36 typically covered) | `number` |  |  |  |
+| Cardiac Rehabilitation Phase II Progress Note | Program Information | `cr_indication` | Cardiac Rehab Indication | `select` |  |  |  |
+| Cardiac Rehabilitation Phase II Progress Note | Program Information | `cr_weeks_in_program` | Weeks in Current Phase II Program | `number` |  |  |  |
+| Cardiac Rehabilitation Phase II Progress Note | Program Information | `cr_ef` | Most Recent Ejection Fraction (%) and Date | `text` |  |  |  |
+| Cardiac Rehabilitation Phase II Progress Note | Pre-Exercise Assessment | `cr_pre_bp` | Pre-Exercise Blood Pressure (mmHg) | `text` |  |  |  |
+| Cardiac Rehabilitation Phase II Progress Note | Pre-Exercise Assessment | `cr_pre_hr` | Pre-Exercise Heart Rate (bpm) | `text` |  |  |  |
+| Cardiac Rehabilitation Phase II Progress Note | Pre-Exercise Assessment | `cr_pre_spo2` | Pre-Exercise O2 Saturation (%) | `text` |  |  |  |
+| Cardiac Rehabilitation Phase II Progress Note | Pre-Exercise Assessment | `cr_pre_weight` | Weight (lbs) | `text` |  |  |  |
+| Cardiac Rehabilitation Phase II Progress Note | Pre-Exercise Assessment | `cr_angina_pre` | Pre-Exercise Symptoms | `select` |  |  |  |
+| Cardiac Rehabilitation Phase II Progress Note | Pre-Exercise Assessment | `cr_rpm_level` | Current Risk Stratification (AACVPR) | `select` |  |  |  |
+| Cardiac Rehabilitation Phase II Progress Note | Exercise Session | `cr_exercise_mode` | Exercise Modalities Used Today | `select` |  |  |  |
+| Cardiac Rehabilitation Phase II Progress Note | Exercise Session | `cr_target_hr` | Target Heart Rate Range (bpm) — 50-80% HRR or Borg RPE 11-14 | `text` |  |  |  |
+| Cardiac Rehabilitation Phase II Progress Note | Exercise Session | `cr_peak_hr` | Peak Exercise Heart Rate Achieved (bpm) | `text` |  |  |  |
+| Cardiac Rehabilitation Phase II Progress Note | Exercise Session | `cr_duration` | Total Exercise Duration (minutes) | `number` |  |  |  |
+| Cardiac Rehabilitation Phase II Progress Note | Exercise Session | `cr_met_level` | Estimated MET Level Achieved | `select` |  |  |  |
+| Cardiac Rehabilitation Phase II Progress Note | Exercise Session | `cr_borg_rpe` | Peak Borg RPE (Rate of Perceived Exertion) | `select` |  |  |  |
+| Cardiac Rehabilitation Phase II Progress Note | Exercise Session | `cr_symptoms_during` | Symptoms During Exercise | `select` |  |  |  |
+| Cardiac Rehabilitation Phase II Progress Note | Risk Factor Modification and Discharge Planning | `cr_bp_control` | Blood Pressure Control | `select` |  |  |  |
+| Cardiac Rehabilitation Phase II Progress Note | Risk Factor Modification and Discharge Planning | `cr_cholesterol` | Lipid Management | `select` |  |  |  |
+| Cardiac Rehabilitation Phase II Progress Note | Risk Factor Modification and Discharge Planning | `cr_smoking` | Smoking Status | `select` |  |  |  |
+| Cardiac Rehabilitation Phase II Progress Note | Risk Factor Modification and Discharge Planning | `cr_diet_adherence` | Cardiac Diet Adherence | `select` |  |  |  |
+| Cardiac Rehabilitation Phase II Progress Note | Risk Factor Modification and Discharge Planning | `cr_sessions_completed` | Progress Toward Discharge Criteria | `select` |  |  |  |
+| Cardiac Rehabilitation Phase II Progress Note | Risk Factor Modification and Discharge Planning | `cr_home_program` | Home Exercise Program | `select` |  |  |  |
+| Cardiac Rehabilitation Phase II Progress Note | Risk Factor Modification and Discharge Planning | `cr_notes` | Cardiac Rehab Notes and Goals for Next Session | `textarea` |  |  |  |
+
+### Cardiac Rehabilitation — `cardiac_rehabilitation_cf`
+
+Screen: 1 page(s) · 3 section(s) · 13 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Cardiac Rehabilitation Visit | Patient & Referral Indication | `patientId` | Patient | `typeahead` | Y |  |  |
+| Cardiac Rehabilitation Visit | Patient & Referral Indication | `visitDate` | Visit Date | `date` | Y |  |  |
+| Cardiac Rehabilitation Visit | Patient & Referral Indication | `provider` | Cardiac Rehab Provider / Exercise Physiologist | `typeahead` | Y |  |  |
+| Cardiac Rehabilitation Visit | Patient & Referral Indication | `indication` | Phase II CR Indication | `select` | Y |  |  |
+| Cardiac Rehabilitation Visit | Patient & Referral Indication | `sessionNumber` | Session Number (36 total covered by Medicare) | `number` |  |  |  |
+| Cardiac Rehabilitation Visit | Patient & Referral Indication | `phaseStartDate` | Phase II Start Date | `date` |  |  |  |
+| Cardiac Rehabilitation Visit | Exercise Assessment | `metLevel` | Current METs Achieved (Metabolic Equivalents) | `number` |  |  |  |
+| Cardiac Rehabilitation Visit | Exercise Assessment | `exerciseBP` | Peak Exercise BP (mmHg) | `text` |  |  |  |
+| Cardiac Rehabilitation Visit | Exercise Assessment | `exerciseHR` | Peak Exercise HR (bpm) | `number` |  |  |  |
+| Cardiac Rehabilitation Visit | Exercise Assessment | `hrReserve` | Heart Rate Reserve (Karvonen formula: 40-80% HRR) | `text` |  |  |  |
+| Cardiac Rehabilitation Visit | Exercise Assessment | `exerciseAssessment` | Exercise Tolerance & Session Activity | `textarea` | Y |  |  |
+| Cardiac Rehabilitation Visit | Risk Factor Modification & Plan | `riskFactors` | Risk Factor Status | `textarea` | Y |  |  |
+| Cardiac Rehabilitation Visit | Risk Factor Modification & Plan | `plan` | Plan & Goals | `textarea` | Y |  |  |
+
+### Cardiac Sarcoidosis — `cardiology_cardiac_sarcoidosis_cf`
+
+Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Cardiac Sarcoidosis — Diagnosis, Imaging, Arrhythmia Management, Steroids, and ICD | Cardiac Sarcoidosis Diagnosis and Imaging | `cs_overview` | Cardiac Sarcoidosis Epidemiology (5% Clinical, 25% Autopsy), Manifestations (AV Block, VT, Heart Failure, Sudden Death), and HRS 2014 Diagnostic Criteria (CARDIAC SARCOIDOSIS (CS): EPIDEMIOLOGY: CLINICAL CARDIAC INVOLVEMENT: ~5% of systemic sarcoidosis patients; AUTOPSY PREVALENCE: 25-40% (subclinical); JAPANESE: higher prevalence of isolated CS (without pulmonary); CAUSE OF DEATH in sarcoidosis: CARDIAC ARRHYTHMIA + SUDDEN CARDIAC DEATH; HEART FAILURE; PATHOLOGY: NON-CASEATING GRANULOMAS in myocardium; basal septum; free wall; papillary muscles; HEALING: FIBROSIS (scars = arrhythmia substrate); CLINICAL MANIFESTATIONS: AV BLOCK (ATRIOVENTRICULAR BLOCK): most common presenting manifestation; HIGH-DEGREE AV BLOCK in young person (<55 years) is red flag; VENTRICULAR TACHYCARDIA (VT): monomorphic; scar-related; potentially LIFE-THREATENING; SUDDEN CARDIAC DEATH; HEART FAILURE: DILATED CARDIOMYOPATHY pattern; systolic + diastolic dysfunction; PALPITATIONS; SYNCOPE; ATRIAL ARRHYTHMIAS: AF; atrial flutter; PERICARDITIS; VENTRICULAR ANEURYSM; RIGHT HEART FAILURE (pulmonary sarcoid + cardiac); HRS 2014 DIAGNOSTIC CRITERIA: HISTOLOGICAL DIAGNOSIS: non-caseating granuloma in myocardial biopsy (endomyocardial biopsy; low sensitivity 20-30%); CLINICAL DIAGNOSIS (when histological from extracardiac biopsy confirmed + at least 1 of): STEROID-RESPONSIVE CARDIOMYOPATHY; SPONTANEOUS OR INDUCED SUSTAINED VT; MOBITZ TYPE II or COMPLETE AV BLOCK; UNEXPLAINED REDUCED LVEF <40%; UNEXPLAINED PATCHY UPTAKE on FDG-PET; LATE GADOLINIUM ENHANCEMENT (LGE) on CMR in a pattern consistent with CS; POSITIVE GALLIUM UPTAKE in heart; POSITIVE FLUORODEOXYGLUCOSE (FDG) PET in heart; JAPAN MINISTRY CRITERIA: similar but different; 3 major (AV block; VT; LVEF <50%) + 5 minor; >=3 major or >=1 major + >=2 minor = diagnosis | `text` |  |  |  |
+| Cardiac Sarcoidosis — Diagnosis, Imaging, Arrhythmia Management, Steroids, and ICD | Cardiac Sarcoidosis Diagnosis and Imaging | `cs_imaging` | FDG-PET and Cardiac MRI (CMR) Combined Protocol: Non-Uptake Areas Fibrosis vs. Active Inflammation Uptake, High-Fat Low-Carbohydrate Diet 12h Fast, LGE Pattern Midmyocardial and Subepicardial vs. Infarction Subendocardial | `select` |  |  |  |
+| Cardiac Sarcoidosis — Diagnosis, Imaging, Arrhythmia Management, Steroids, and ICD | Cardiac Sarcoidosis Treatment: Steroids, ICD, and Advanced Therapy | `cs_steroids` | High-Dose Prednisone for Active CS (0.5-1 mg/kg/day, 30-40 mg/day, Taper over 6-12 Months), Steroid Monitoring, LVEF Improvement on Treatment, and Steroid-Sparing Options (CARDIAC SARCOIDOSIS IMMUNOSUPPRESSION: STEROIDS: FIRST-LINE for ACTIVE CS (FDG-PET uptake or edema on CMR); GOAL: suppress granulomatous inflammation; may improve AV block; LVEF; REDUCE ARRHYTHMIA BURDEN; DOSE: PREDNISONE 30-40 mg/day (or 0.5-1 mg/kg/day); EVIDENCE: OBSERVATIONAL DATA (no RCTs for CS); RETROSPECTIVE: LVEF improvement in 30-50%; AV block may partially resolve; TAPER: over 6-12 months to lowest effective dose; MAINTENANCE: 5-10 mg/day often needed indefinitely; RELAPSE COMMON on taper; MONITORING STEROID RESPONSE: REPEAT FDG-PET at 3-6 months (active inflammation response); CMR (scar stabilization); HOLTER MONITOR; ECG (AV block improvement); ECHOCARDIOGRAM (LVEF); LFTs; glucose; bone density (DEXA); STEROID SIDE EFFECTS: HYPERGLYCEMIA; OSTEOPOROSIS; WEIGHT GAIN; INFECTION; HYPERTENSION; BONE PROTECTION: calcium + D3 + bisphosphonate; AV BLOCK AND STEROIDS: COMPLETE AV BLOCK MAY RESOLVE with steroids (in early active disease); MONITOR with progressive steroid therapy; TEMPORARY PACEMAKER DURING INITIATION; PERMANENT PACEMAKER: if AV block persists or recurs on taper; STEROID-SPARING AGENTS: METHOTREXATE (MTX): 10-20 mg/week; most studied; AZATHIOPRINE; MYCOPHENOLATE MOFETIL (MMF); add for steroid toxicity or relapsing disease; CYCLOPHOSPHAMIDE: refractory; severe; COMBINATION THERAPY: MTX or AZA added to reduced-dose steroids; ANTI-TNF THERAPY (INFLIXIMAB): refractory or relapsing PULMONARY sarcoid; CARDIAC sarcoid use: limited case series; concern for WORSENING HEART FAILURE; HYDROXYCHLOROQUINE: skin + joint sarcoid; NOT cardiac; CHECKPOINT INHIBITOR-INDUCED CS: HOLD IMMUNOTHERAPY; HIGH-DOSE STEROIDS; often responsive | `text` |  |  |  |
+| Cardiac Sarcoidosis — Diagnosis, Imaging, Arrhythmia Management, Steroids, and ICD | Cardiac Sarcoidosis Treatment: Steroids, ICD, and Advanced Therapy | `cs_devices` | ICD Implantation (Primary Prevention EF<35 or VT, Class IIa AV Block), VT Catheter Ablation Epicardial and Endocardial Approach, CRT for CS Cardiomyopathy, and Cardiac Transplantation (Sarcoid Can Recur in Allograft) | `select` |  |  |  |
+
+### Cardiac Tamponade — `cardiology_cardiac_tamponade_cf`
+
+Screen: 1 page(s) · 1 section(s) · 2 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Cardiac Tamponade — Diagnosis, Hemodynamics, and Emergency Pericardiocentesis | Tamponade Pathophysiology, Diagnosis, and Clinical Features | `tamp_f1` | Cardiac Tamponade Evaluation: PATHOPHYSIOLOGY (PERICARDIAL EFFUSION COMPRESSES CARDIAC CHAMBERS; INTRAPERICARDIAL PRESSURE RISES EXCEEDS FILLING PRESSURE; CARDIAC OUTPUT FALLS; COMPENSATORY TACHYCARDIA; VENOUS PRESSURE RISES; INTERDEPENDENCE: INSPIRATION INCREASES RV FILLING REDUCES LV FILLING; RATE OF ACCUMULATION KEY: SMALL RAPID ACCUMULATION WORSE THAN LARGE SLOW; PERICARDIUM NONCOMPLIANT ACUTE; ETIOLOGY (MALIGNANCY MOST COMMON US: LUNG BREAST LYMPHOMA MELANOMA; IDIOPATHIC VIRAL PERICARDITIS; BACTERIAL PURULENT: HIGHEST MORTALITY; UREMIA PERICARDITIS; AUTOIMMUNE SLE RA; POST-CARDIAC SURGERY; PROCEDURE COMPLICATION: PACEMAKER CATHETER CORONARY PERFORATION; RADIATION-INDUCED; HYPOTHYROIDISM; AORTIC DISSECTION TYPE A HEMOPERICARDIUM; BECK TRIAD CLASSIC (HYPOTENSION; MUFFLED HEART SOUNDS; JUGULAR VENOUS DISTENSION JVD; RARELY ALL THREE PRESENT; PULSUS PARADOXUS (BLOOD PRESSURE DECLINE OVER 10 mmHg WITH INSPIRATION; MEASURE WITH SPHYGMOMANOMETER; EXAGGERATED RESPIRATORY VARIATION; SENSITIVITY 82 pct SPECIFICITY 70 pct; FALSE NEGATIVE: SEVERE LV DYSFUNCTION; SEVERE AORTIC STENOSIS; ASD; ECG FINDINGS (ELECTRICAL ALTERNANS: BEAT TO BEAT VARIATION QRS AXIS; SPECIFIC FOR TAMPONADE; SINUS TACHYCARDIA; LOW VOLTAGE; ST ELEVATION DIFFUSE PERICARDITIS; GLOBAL FLAT T WAVES; PR DEPRESSION; ECHOCARDIOGRAPHY GOLD STANDARD (EFFUSION DISTRIBUTION; DIASTOLIC COLLAPSE RA PROLONGED; DIASTOLIC COLLAPSE RV; INFERIOR VENA CAVA IVC PLETHORA; RESPIRATORY VARIATION MITRAL INFLOW; SWINGING HEART) | `text` |  |  |  |
+| Cardiac Tamponade — Diagnosis, Hemodynamics, and Emergency Pericardiocentesis | Tamponade Pathophysiology, Diagnosis, and Clinical Features | `tamp_f2` | Pericardiocentesis and Drain Management | `select` |  |  |  |
+
+### Cath Report — `catheterization_report_cf`
+
+Screen: 1 page(s) · 3 section(s) · 15 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Cardiac Catheterization Report | Procedure Details | `indication` | Indication | `select` |  |  |  |
+| Cardiac Catheterization Report | Procedure Details | `access_site` | Vascular Access Site | `select` |  |  |  |
+| Cardiac Catheterization Report | Procedure Details | `contrast_volume_ml` | Contrast Volume (mL) | `number` |  |  |  |
+| Cardiac Catheterization Report | Procedure Details | `fluoroscopy_time_min` | Fluoroscopy Time (minutes) | `number` |  |  |  |
+| Cardiac Catheterization Report | Coronary Findings | `lmca` | LMCA | `select` |  |  |  |
+| Cardiac Catheterization Report | Coronary Findings | `lad` | LAD | `select` |  |  |  |
+| Cardiac Catheterization Report | Coronary Findings | `lcx` | LCx | `select` |  |  |  |
+| Cardiac Catheterization Report | Coronary Findings | `rca` | RCA | `select` |  |  |  |
+| Cardiac Catheterization Report | Coronary Findings | `lvef` | LVEF (% by left ventriculography or echo) | `number` |  |  |  |
+| Cardiac Catheterization Report | Intervention | `pci_performed` | PCI (percutaneous coronary intervention) performed | `checkbox` |  |  |  |
+| Cardiac Catheterization Report | Intervention | `pci_vessel` | Vessel(s) Treated | `text` |  |  |  |
+| Cardiac Catheterization Report | Intervention | `stent_type` | Stent Type | `select` |  |  |  |
+| Cardiac Catheterization Report | Intervention | `dapt_duration_months` | DAPT Duration Prescribed | `select` |  |  |  |
+| Cardiac Catheterization Report | Intervention | `cabg_recommended` | CABG recommended (complex CAD/LMCA/3-vessel) | `checkbox` |  |  |  |
+| Cardiac Catheterization Report | Intervention | `notes` | Additional Findings and Recommendations | `textarea` |  |  |  |
+
 ### Channelopathy ECG — `cardiology_channelopathy_ecg_cf`
 
 Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
@@ -163,6 +256,16 @@ Screen: 1 page(s) · 3 section(s) · 16 field(s) · UI LIVE · DB UNBOUND
 | Heart Failure Clinic | GDMT Review | `icd_crt` | ICD/CRT in place or planned | `checkbox` |  |  |  |
 | Heart Failure Clinic | GDMT Review | `plan` | Plan and Medication Changes | `textarea` |  |  |  |
 
+### HFpEF — `cardiology_hfpef_management_cf`
+
+Screen: 1 page(s) · 2 section(s) · 3 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| HFpEF: Diagnosis, Phenotyping, SGLT2i, and Comorbidity Management | HFpEF Diagnosis, Classification, and Diastolic Dysfunction Assessment | `hfpef_class` | HFpEF: EF Above 50%; Signs/Symptoms HF; BNP Elevation; LVH Diastolic Dysfunction; Obesity Hypertension T2DM AF Comorbidities; ASE/EACVI Diastolic Function Grading I-IV; H2FPEF Score 0-9 Obesity BMI LV Hypertrophy Atrial Fibrillation HTN Filling Pressure E/e Ratio; HFmrEF EF 40-49% | `select` |  |  |  |
+| HFpEF: Diagnosis, Phenotyping, SGLT2i, and Comorbidity Management | HFpEF Diagnosis, Classification, and Diastolic Dysfunction Assessment | `hfpef_treatment` | HFpEF Treatment: SGLT2i: Empagliflozin EMPEROR-Preserved NEJM 2021 HR 0.79 CV Death+HF Hospitalization; Dapagliflozin DELIVER NEJM 2022 HR 0.82 Including HFmrEF; Sacubitril-Valsartan PARAGON-HF Neutral Overall; Spironolactone TOPCAT Positive HF Hospitalization Trend; GLP-1 Semaglutide STEP-HFpEF NEJM 2023 Weight+Symptoms -- HFPEF PHARMACOTHERAPY: SGLT2 INHIBITORS [MAJOR BREAKTHROUGH 2021-2022; FIRST PROVEN THERAPIES HFpEF]: EMPAGLIFLOZIN [JARDIANCE; EMPEROR-PRESERVED NEJM 2021: 5,988 HFpEF+HFmrEF [EF ABOVE 40%] PATIENTS: EMPAGLIFLOZIN 10 mg vs PLACEBO: PRIMARY [CV DEATH+HF HOSPITALIZATION]: HR 0.79 [21% REDUCTION]; HF HOSPITALIZATION 29% REDUCTION; CV DEATH NEUTRAL; BENEFIT ACROSS EF RANGE; FDA 2021 HFrEF 2022 HFpEF; DOSE 10 mg QD; GFR ABOVE 20 START; CONTINUE REGARDLESS GFR CHANGE ONCE STARTED]; DAPAGLIFLOZIN [FORXIGA; DELIVER NEJM 2022: 6,263 HFpEF+HFmrEF [EF ABOVE 40%] PATIENTS: DAPAGLIFLOZIN 10 mg vs PLACEBO: PRIMARY [CV DEATH+WORSENING HF+HF HOSPITALIZATION]: HR 0.82 [18% REDUCTION]; BENEFIT ACROSS ALL EF SUBGROUPS; WORSENING HF EVENT REDUCTION; FDA 2022 HFpEF; COMBINED EMPEROR+DELIVER META-ANALYSIS: HR 0.77]; MECHANISM SGLT2i [HFpEF]: REDUCE INTERSTITIAL FLUID [OSMOTIC DIURESIS; NATRIURESIS]; IMPROVE ENERGY METABOLISM [SHIFT TO KETONE BODIES]; REDUCE PRELOAD/AFTERLOAD; REDUCE ATRIAL FIBRILLATION BURDEN; RENAL PROTECTION; SACUBITRIL-VALSARTAN [ENTRESTO; ARNI; PARAGON-HF NEJM 2019: HFpEF EF ABOVE 45%: SACUBITRIL-VALSARTAN vs VALSARTAN: PRIMARY [CV DEATH+HF HOSPITALIZATION]: HR 0.87 [13% REDUCTION; P=0.059 JUST MISSED SIGNIFICANCE]; SUBGROUP BENEFIT WOMEN+EF 45-57%; STILL GUIDELINE CONSIDERATION EF 41-60% 2022 AHA; DOSE 49/51 mg BID TITRATE TO 97/103 mg BID; HOLD ACEi 36H BEFORE STARTING]; DIURETICS [SYMPTOM RELIEF; CONGESTION MANAGEMENT; NOT DISEASE-MODIFYING IN HFpEF; USE LOWEST DOSE FOR EUVOLEMIA; FUROSEMIDE 20-80 mg [OUTPATIENT]; TORSEMIDE [BETTER BIOAVAILABILITY; TORASEMIDE]; METOLAZONE [ADD-ON DIURETIC RESISTANCE]; SPIRONOLACTONE/EPLERENONE [TOPCAT NEJM 2014: SPIRONOLACTONE 15-45 mg QD vs PLACEBO HFpEF: PRIMARY [CV DEATH+HF HOSPITALIZATION+ABORTED CARDIAC ARREST]: HR 0.89 [P=0.14]; SUBGROUP ANALYSIS AMERICAS [ENROLLED GENUINE HFpEF] POSITIVE TREND; GUIDELINE CONSIDERATION FOR SYMPTOM RELIEF; WATCH K+ CKD]; GLP-1 RECEPTOR AGONISTS [OBESITY-HFpEF; WEIGHT LOSS CENTRAL]: SEMAGLUTIDE [WEGOVY; STEP-HFpEF NEJM 2023: OBESE HFpEF [BMI ABOVE 30]: SEMAGLUTIDE 2.4 mg QW vs PLACEBO: KCCQ SCORE +16.6 vs +8.7 POINTS; 6MWT +20.3 vs +1.2 m; WEIGHT LOSS 13.3% vs 2.6%; HF SYMPTOMS MARKEDLY IMPROVED; FDA HFpEF INDICATION NOT YET BUT EXPECTED; PREFERRED OBESITY-HFpEF; ALSO TIRZEPATIDE SUMMIT TRIAL POSITIVE 2024]; BLOOD PRESSURE CONTROL [TARGET BELOW 130/80; REDUCE CARDIAC STRESS; ACEi/ARB]; RATE CONTROL AF [BELOW 110 AT REST; DIGOXIN ADD-ON RENAL]; ANEMIA/IRON [IV IRON DEFICIENCY IF TSAT BELOW 20%]; CARDIAC REHAB [EXERCISE TRAINING IMPROVES VO2MAX SYMPTOMS HFpEF; GUIDELINE SUPPORTED] | `text` |  |  |  |
+| HFpEF: Diagnosis, Phenotyping, SGLT2i, and Comorbidity Management | HFpEF Management Notes | `hfpef_mgmt_notes` | HFpEF Management Notes and Cardiology/Heart Failure/Endocrinology/Nephrology/Pharmacy/Cardiac Rehab/Dietitian/Nursing/Palliative Care Coordination | `textarea` |  |  |  |
+
 ### HFpEF — `cardiology_heart_failure_preserved_ef_cf`
 
 Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
@@ -173,16 +276,6 @@ Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
 | HFpEF — Classification, Evidence-Based Therapy, and Monitoring | HFpEF Diagnosis and Classification | `hfpef_f2` | HF Classification: HFrEF LVEF Under 40% (ACEi/ARBi/ARNI/BB/MRA/SGLT2i ALL Class I); HFmrEF LVEF 40-49% (Mildly Reduced; SGLT2i and MRA Evidence Emerging; Treat Like HFrEF if Borderline); HFpEF LVEF 50%+ (Only SGLT2i Class I 2022); Universal Diuretics for Congestion; ECHO Key Parameters: E/e Ratio; Lateral e Prime; LAVI; TR Velocity; LV Wall Thickness; LA Size | `text` |  |  |  |
 | HFpEF — Classification, Evidence-Based Therapy, and Monitoring | HFpEF Therapy and Monitoring | `hfpef_f3` | SGLT2 Inhibitors HFpEF Class I 2022: Empagliflozin 10 mg Daily EMPEROR-Preserved (38% CV Death/HHF Reduction); Dapagliflozin 10 mg Daily DELIVER (18% CV Death/Worsening HF Reduction); Both Regardless of Diabetes Status; Benefit Consistent in LVEF 50-60% and Over 60%; Initiate if eGFR Above 20-25; Monitor BP and Creatinine | `select` |  |  |  |
 | HFpEF — Classification, Evidence-Based Therapy, and Monitoring | HFpEF Therapy and Monitoring | `hfpef_f4` | HFpEF Management: Diuretics Furosemide/Torsemide for Congestion Volume Status; BP Control Target Under 130/80 (Cornerstone); AF Rate Control; Weight Reduction Obese Phenotype (Exercise Training Class I; Cardiac Rehab); Sleep Apnea Screening CPAP; CKD Management Cardiorenal Syndrome; Avoid NSAIDs; Ivabradine if HR Elevated; Spironolactone 25-50 mg Reasonable (IIb) Symptomatic Despite Diuretics; Monitoring BNP/NT-proBNP; Renal Function Q3-6 Months | `text` |  |  |  |
-
-### HFpEF — `cardiology_hfpef_management_cf`
-
-Screen: 1 page(s) · 2 section(s) · 3 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| HFpEF: Diagnosis, Phenotyping, SGLT2i, and Comorbidity Management | HFpEF Diagnosis, Classification, and Diastolic Dysfunction Assessment | `hfpef_class` | HFpEF: EF Above 50%; Signs/Symptoms HF; BNP Elevation; LVH Diastolic Dysfunction; Obesity Hypertension T2DM AF Comorbidities; ASE/EACVI Diastolic Function Grading I-IV; H2FPEF Score 0-9 Obesity BMI LV Hypertrophy Atrial Fibrillation HTN Filling Pressure E/e Ratio; HFmrEF EF 40-49% | `select` |  |  |  |
-| HFpEF: Diagnosis, Phenotyping, SGLT2i, and Comorbidity Management | HFpEF Diagnosis, Classification, and Diastolic Dysfunction Assessment | `hfpef_treatment` | HFpEF Treatment: SGLT2i: Empagliflozin EMPEROR-Preserved NEJM 2021 HR 0.79 CV Death+HF Hospitalization; Dapagliflozin DELIVER NEJM 2022 HR 0.82 Including HFmrEF; Sacubitril-Valsartan PARAGON-HF Neutral Overall; Spironolactone TOPCAT Positive HF Hospitalization Trend; GLP-1 Semaglutide STEP-HFpEF NEJM 2023 Weight+Symptoms -- HFPEF PHARMACOTHERAPY: SGLT2 INHIBITORS [MAJOR BREAKTHROUGH 2021-2022; FIRST PROVEN THERAPIES HFpEF]: EMPAGLIFLOZIN [JARDIANCE; EMPEROR-PRESERVED NEJM 2021: 5,988 HFpEF+HFmrEF [EF ABOVE 40%] PATIENTS: EMPAGLIFLOZIN 10 mg vs PLACEBO: PRIMARY [CV DEATH+HF HOSPITALIZATION]: HR 0.79 [21% REDUCTION]; HF HOSPITALIZATION 29% REDUCTION; CV DEATH NEUTRAL; BENEFIT ACROSS EF RANGE; FDA 2021 HFrEF 2022 HFpEF; DOSE 10 mg QD; GFR ABOVE 20 START; CONTINUE REGARDLESS GFR CHANGE ONCE STARTED]; DAPAGLIFLOZIN [FORXIGA; DELIVER NEJM 2022: 6,263 HFpEF+HFmrEF [EF ABOVE 40%] PATIENTS: DAPAGLIFLOZIN 10 mg vs PLACEBO: PRIMARY [CV DEATH+WORSENING HF+HF HOSPITALIZATION]: HR 0.82 [18% REDUCTION]; BENEFIT ACROSS ALL EF SUBGROUPS; WORSENING HF EVENT REDUCTION; FDA 2022 HFpEF; COMBINED EMPEROR+DELIVER META-ANALYSIS: HR 0.77]; MECHANISM SGLT2i [HFpEF]: REDUCE INTERSTITIAL FLUID [OSMOTIC DIURESIS; NATRIURESIS]; IMPROVE ENERGY METABOLISM [SHIFT TO KETONE BODIES]; REDUCE PRELOAD/AFTERLOAD; REDUCE ATRIAL FIBRILLATION BURDEN; RENAL PROTECTION; SACUBITRIL-VALSARTAN [ENTRESTO; ARNI; PARAGON-HF NEJM 2019: HFpEF EF ABOVE 45%: SACUBITRIL-VALSARTAN vs VALSARTAN: PRIMARY [CV DEATH+HF HOSPITALIZATION]: HR 0.87 [13% REDUCTION; P=0.059 JUST MISSED SIGNIFICANCE]; SUBGROUP BENEFIT WOMEN+EF 45-57%; STILL GUIDELINE CONSIDERATION EF 41-60% 2022 AHA; DOSE 49/51 mg BID TITRATE TO 97/103 mg BID; HOLD ACEi 36H BEFORE STARTING]; DIURETICS [SYMPTOM RELIEF; CONGESTION MANAGEMENT; NOT DISEASE-MODIFYING IN HFpEF; USE LOWEST DOSE FOR EUVOLEMIA; FUROSEMIDE 20-80 mg [OUTPATIENT]; TORSEMIDE [BETTER BIOAVAILABILITY; TORASEMIDE]; METOLAZONE [ADD-ON DIURETIC RESISTANCE]; SPIRONOLACTONE/EPLERENONE [TOPCAT NEJM 2014: SPIRONOLACTONE 15-45 mg QD vs PLACEBO HFpEF: PRIMARY [CV DEATH+HF HOSPITALIZATION+ABORTED CARDIAC ARREST]: HR 0.89 [P=0.14]; SUBGROUP ANALYSIS AMERICAS [ENROLLED GENUINE HFpEF] POSITIVE TREND; GUIDELINE CONSIDERATION FOR SYMPTOM RELIEF; WATCH K+ CKD]; GLP-1 RECEPTOR AGONISTS [OBESITY-HFpEF; WEIGHT LOSS CENTRAL]: SEMAGLUTIDE [WEGOVY; STEP-HFpEF NEJM 2023: OBESE HFpEF [BMI ABOVE 30]: SEMAGLUTIDE 2.4 mg QW vs PLACEBO: KCCQ SCORE +16.6 vs +8.7 POINTS; 6MWT +20.3 vs +1.2 m; WEIGHT LOSS 13.3% vs 2.6%; HF SYMPTOMS MARKEDLY IMPROVED; FDA HFpEF INDICATION NOT YET BUT EXPECTED; PREFERRED OBESITY-HFpEF; ALSO TIRZEPATIDE SUMMIT TRIAL POSITIVE 2024]; BLOOD PRESSURE CONTROL [TARGET BELOW 130/80; REDUCE CARDIAC STRESS; ACEi/ARB]; RATE CONTROL AF [BELOW 110 AT REST; DIGOXIN ADD-ON RENAL]; ANEMIA/IRON [IV IRON DEFICIENCY IF TSAT BELOW 20%]; CARDIAC REHAB [EXERCISE TRAINING IMPROVES VO2MAX SYMPTOMS HFpEF; GUIDELINE SUPPORTED] | `text` |  |  |  |
-| HFpEF: Diagnosis, Phenotyping, SGLT2i, and Comorbidity Management | HFpEF Management Notes | `hfpef_mgmt_notes` | HFpEF Management Notes and Cardiology/Heart Failure/Endocrinology/Nephrology/Pharmacy/Cardiac Rehab/Dietitian/Nursing/Palliative Care Coordination | `textarea` |  |  |  |
 
 ### HFpEF — `cardiology_hfpef_cf`
 
@@ -1309,160 +1402,6 @@ Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables
 | Form | Form | `formType` | Form type | `text` |  |  |  |
 
 ### Plastic Surgery Board — `plastic_surgery_board_cf`
-
-Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Form | Form | `label` | Form | `text` |  |  |  |
-| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
-| Form | Form | `formName` | Full name | `text` |  |  |  |
-| Form | Form | `formType` | Form type | `text` |  |  |  |
-
-### Preventive Board — `preventive_board_cf`
-
-Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Form | Form | `label` | Form | `text` |  |  |  |
-| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
-| Form | Form | `formName` | Full name | `text` |  |  |  |
-| Form | Form | `formType` | Form type | `text` |  |  |  |
-
-### Preventive Medicine Board — `preventive_medicine_board_cf`
-
-Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Form | Form | `label` | Form | `text` |  |  |  |
-| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
-| Form | Form | `formName` | Full name | `text` |  |  |  |
-| Form | Form | `formType` | Form type | `text` |  |  |  |
-
-### Primary Care Board — `primary_care_board_cf`
-
-Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Form | Form | `label` | Form | `text` |  |  |  |
-| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
-| Form | Form | `formName` | Full name | `text` |  |  |  |
-| Form | Form | `formType` | Form type | `text` |  |  |  |
-
-### Psychiatry Board — `psychiatry_board_cf`
-
-Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Form | Form | `label` | Form | `text` |  |  |  |
-| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
-| Form | Form | `formName` | Full name | `text` |  |  |  |
-| Form | Form | `formType` | Form type | `text` |  |  |  |
-
-### Pulmonology Board — `pulmonology_board_cf`
-
-Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Form | Form | `label` | Form | `text` |  |  |  |
-| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
-| Form | Form | `formName` | Full name | `text` |  |  |  |
-| Form | Form | `formType` | Form type | `text` |  |  |  |
-
-### Quality Board — `quality_board_cf`
-
-Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Form | Form | `label` | Form | `text` |  |  |  |
-| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
-| Form | Form | `formName` | Full name | `text` |  |  |  |
-| Form | Form | `formType` | Form type | `text` |  |  |  |
-
-### RCM Board — `rcm_board_cf`
-
-Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Form | Form | `label` | Form | `text` |  |  |  |
-| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
-| Form | Form | `formName` | Full name | `text` |  |  |  |
-| Form | Form | `formType` | Form type | `text` |  |  |  |
-
-### Radiation Oncology Board — `radiation_oncology_board_cf`
-
-Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Form | Form | `label` | Form | `text` |  |  |  |
-| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
-| Form | Form | `formName` | Full name | `text` |  |  |  |
-| Form | Form | `formType` | Form type | `text` |  |  |  |
-
-### Radiology Board — `radiology_board_cf`
-
-Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Form | Form | `label` | Form | `text` |  |  |  |
-| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
-| Form | Form | `formName` | Full name | `text` |  |  |  |
-| Form | Form | `formType` | Form type | `text` |  |  |  |
-
-### Reference Board — `reference_board_cf`
-
-Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Form | Form | `label` | Form | `text` |  |  |  |
-| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
-| Form | Form | `formName` | Full name | `text` |  |  |  |
-| Form | Form | `formType` | Form type | `text` |  |  |  |
-
-### Reproductive Medicine Board — `reproductive_medicine_board_cf`
-
-Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Form | Form | `label` | Form | `text` |  |  |  |
-| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
-| Form | Form | `formName` | Full name | `text` |  |  |  |
-| Form | Form | `formType` | Form type | `text` |  |  |  |
-
-### Rheumatology Board — `rheumatology_board_cf`
-
-Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Form | Form | `label` | Form | `text` |  |  |  |
-| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
-| Form | Form | `formName` | Full name | `text` |  |  |  |
-| Form | Form | `formType` | Form type | `text` |  |  |  |
-
-### Scheduling Board — `scheduling_board_cf`
-
-Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Form | Form | `label` | Form | `text` |  |  |  |
-| Form | Form | `navGroup` | Specialty | `text` |  |  |  |
-| Form | Form | `formName` | Full name | `text` |  |  |  |
-| Form | Form | `formType` | Form type | `text` |  |  |  |
-
-### Sleep Medicine Board — `sleep_medicine_board_cf`
 
 Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `DYNAMIC_FORMS_CONFIGURATION`
 

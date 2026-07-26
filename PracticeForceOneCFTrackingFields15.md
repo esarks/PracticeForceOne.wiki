@@ -6,6 +6,35 @@ Every field of every published CF definition in these domains, exactly as the ru
 
 ## Admin
 
+### Letter Admin — `letter_admin_cf`
+
+Screen: 4 page(s) · 4 section(s) · 22 field(s) · UI LIVE · DB BUILT · tables `PRACTICES`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Letter Template (ECW-LT-1) | Template Definition (ECW-LT-1) | `templateName` | Template Name | `text` | Y |  |  |
+| Letter Template (ECW-LT-1) | Template Definition (ECW-LT-1) | `templateType` | Template Type | `select` |  |  |  |
+| Letter Template (ECW-LT-1) | Template Definition (ECW-LT-1) | `specialty` | Specialty Scope | `text` |  |  |  |
+| Letter Template (ECW-LT-1) | Template Definition (ECW-LT-1) | `letterBody` | Letter Body | `textarea` |  |  |  |
+| Patient Letter Execution & Log (ECW-LT-2) | Letter Execution Record (ECW-LT-2) | `letterTemplateName` | Template Used | `text` |  |  |  |
+| Patient Letter Execution & Log (ECW-LT-2) | Letter Execution Record (ECW-LT-2) | `recipientName` | Recipient Name | `text` |  |  |  |
+| Patient Letter Execution & Log (ECW-LT-2) | Letter Execution Record (ECW-LT-2) | `recipientAddress` | Recipient Address | `text` |  |  |  |
+| Patient Letter Execution & Log (ECW-LT-2) | Letter Execution Record (ECW-LT-2) | `sentDate` | Sent Date | `date` |  |  |  |
+| Patient Letter Execution & Log (ECW-LT-2) | Letter Execution Record (ECW-LT-2) | `deliveryMethod` | Delivery Method | `select` |  |  |  |
+| Patient Letter Execution & Log (ECW-LT-2) | Letter Execution Record (ECW-LT-2) | `deliveryStatus` | Delivery Status | `select` |  |  |  |
+| Patient Letter Execution & Log (ECW-LT-2) | Letter Execution Record (ECW-LT-2) | `dunningSeriesStep` | Dunning Series Step | `select` |  |  |  |
+| Patient Letter Execution & Log (ECW-LT-2) | Letter Execution Record (ECW-LT-2) | `communicationLogNote` | Communication Log Note | `textarea` |  |  |  |
+| Letter Draft → Assign → Finalize (ECW-LT-3) | Letter Workflow (ECW-LT-3) | `draftStatus` | Draft Status | `select` |  |  |  |
+| Letter Draft → Assign → Finalize (ECW-LT-3) | Letter Workflow (ECW-LT-3) | `assignedTo` | Assigned To | `text` |  |  |  |
+| Letter Draft → Assign → Finalize (ECW-LT-3) | Letter Workflow (ECW-LT-3) | `assignedDate` | Assigned Date | `date` |  |  |  |
+| Letter Draft → Assign → Finalize (ECW-LT-3) | Letter Workflow (ECW-LT-3) | `reviewedBy` | Reviewed / Approved By | `text` |  |  |  |
+| Letter Draft → Assign → Finalize (ECW-LT-3) | Letter Workflow (ECW-LT-3) | `reviewDate` | Review Date | `date` |  |  |  |
+| Letter Draft → Assign → Finalize (ECW-LT-3) | Letter Workflow (ECW-LT-3) | `chartFiled` | Filed to Chart | `checkbox` |  |  |  |
+| Letter Draft → Assign → Finalize (ECW-LT-3) | Letter Workflow (ECW-LT-3) | `chartFileDate` | Chart File Date | `date` |  |  |  |
+| Letter Draft → Assign → Finalize (ECW-LT-3) | Letter Workflow (ECW-LT-3) | `auditNote` | Audit / Revision Note | `textarea` |  |  |  |
+| Merge Field Mapping & PDF Forms (ECW-AD-16) | Merge Field Definitions (ECW-AD-16) | `mergeFieldRegistry` | Merge Field Registry | `textarea` |  |  |  |
+| Merge Field Mapping & PDF Forms (ECW-AD-16) | Merge Field Definitions (ECW-AD-16) | `pdfFormMapping` | PDF Form Field Mapping | `textarea` |  |  |  |
+
 ### Letter Templates — `letter_templates_cf`
 
 Screen: 1 page(s) · 1 section(s) · 10 field(s) · UI LIVE · DB BUILT · tables `PRACTICES`
@@ -147,6 +176,29 @@ Screen: 1 page(s) · 2 section(s) · 10 field(s) · UI LIVE · DB BUILT · table
 | Organization | Feature Configuration | `patient_portal_enabled` | Patient Portal Enabled | `checkbox` |  |  |  |
 | Organization | Feature Configuration | `feature_flags` | Feature Flags (JSON) | `textarea` |  |  |  |
 
+### Organization — `ORGANIZATIONS`
+
+Screen: 1 page(s) · 1 section(s) · 16 field(s) · UI LIVE · DB BUILT · tables `ORGANIZATIONS`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Organization Profile | Organization Settings (ORGANIZATIONSCrud; ORG_SETTINGS RBAC for writes) | `orgId` | Organization ID (read-only UUID) | `text` |  |  |  |
+| Organization Profile | Organization Settings (ORGANIZATIONSCrud; ORG_SETTINGS RBAC for writes) | `orgName` | Organization Name (required) | `text` | Y |  |  |
+| Organization Profile | Organization Settings (ORGANIZATIONSCrud; ORG_SETTINGS RBAC for writes) | `orgType` | Type (physician_practice/hospital/clinic/etc.) | `text` |  |  |  |
+| Organization Profile | Organization Settings (ORGANIZATIONSCrud; ORG_SETTINGS RBAC for writes) | `orgTaxId` | Tax ID (EIN; 9 digits) | `text` |  |  |  |
+| Organization Profile | Organization Settings (ORGANIZATIONSCrud; ORG_SETTINGS RBAC for writes) | `orgNpi` | NPI (10 digits) | `text` |  |  |  |
+| Organization Profile | Organization Settings (ORGANIZATIONSCrud; ORG_SETTINGS RBAC for writes) | `orgAddressLine1` | Address Line 1 | `text` |  |  |  |
+| Organization Profile | Organization Settings (ORGANIZATIONSCrud; ORG_SETTINGS RBAC for writes) | `orgAddressLine2` | Address Line 2 | `text` |  |  |  |
+| Organization Profile | Organization Settings (ORGANIZATIONSCrud; ORG_SETTINGS RBAC for writes) | `orgCity` | City | `text` |  |  |  |
+| Organization Profile | Organization Settings (ORGANIZATIONSCrud; ORG_SETTINGS RBAC for writes) | `orgState` | State (2-letter) | `text` |  |  |  |
+| Organization Profile | Organization Settings (ORGANIZATIONSCrud; ORG_SETTINGS RBAC for writes) | `orgZipCode` | ZIP Code | `text` |  |  |  |
+| Organization Profile | Organization Settings (ORGANIZATIONSCrud; ORG_SETTINGS RBAC for writes) | `orgPhone` | Phone | `text` |  |  |  |
+| Organization Profile | Organization Settings (ORGANIZATIONSCrud; ORG_SETTINGS RBAC for writes) | `orgEmail` | Email | `text` |  |  |  |
+| Organization Profile | Organization Settings (ORGANIZATIONSCrud; ORG_SETTINGS RBAC for writes) | `orgWebsite` | Website URL | `text` |  |  |  |
+| Organization Profile | Organization Settings (ORGANIZATIONSCrud; ORG_SETTINGS RBAC for writes) | `orgSubscriptionTier` | Subscription Tier (read-only) | `text` |  |  |  |
+| Organization Profile | Organization Settings (ORGANIZATIONSCrud; ORG_SETTINGS RBAC for writes) | `orgSubscriptionStatus` | Subscription Status (read-only) | `text` |  |  |  |
+| Organization Profile | Organization Settings (ORGANIZATIONSCrud; ORG_SETTINGS RBAC for writes) | `orgIsActive` | Is Active (read-only) | `checkbox` |  |  |  |
+
 ### Organization — `organizations`
 
 Screen: 1 page(s) · 1 section(s) · 7 field(s) · UI LIVE · DB BUILT · tables `ORGANIZATIONS`
@@ -182,42 +234,6 @@ Screen: 1 page(s) · 4 section(s) · 14 field(s) · UI LIVE · DB BUILT · table
 | Organization | Subscription (Read-Only) | `subscription_tier` | Tier | `text` |  |  |  |
 | Organization | Subscription (Read-Only) | `subscription_status` | Status | `text` |  |  |  |
 
-### Organization — `ORGANIZATIONS`
-
-Screen: 1 page(s) · 1 section(s) · 16 field(s) · UI LIVE · DB BUILT · tables `ORGANIZATIONS`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Organization Profile | Organization Settings (ORGANIZATIONSCrud; ORG_SETTINGS RBAC for writes) | `orgId` | Organization ID (read-only UUID) | `text` |  |  |  |
-| Organization Profile | Organization Settings (ORGANIZATIONSCrud; ORG_SETTINGS RBAC for writes) | `orgName` | Organization Name (required) | `text` | Y |  |  |
-| Organization Profile | Organization Settings (ORGANIZATIONSCrud; ORG_SETTINGS RBAC for writes) | `orgType` | Type (physician_practice/hospital/clinic/etc.) | `text` |  |  |  |
-| Organization Profile | Organization Settings (ORGANIZATIONSCrud; ORG_SETTINGS RBAC for writes) | `orgTaxId` | Tax ID (EIN; 9 digits) | `text` |  |  |  |
-| Organization Profile | Organization Settings (ORGANIZATIONSCrud; ORG_SETTINGS RBAC for writes) | `orgNpi` | NPI (10 digits) | `text` |  |  |  |
-| Organization Profile | Organization Settings (ORGANIZATIONSCrud; ORG_SETTINGS RBAC for writes) | `orgAddressLine1` | Address Line 1 | `text` |  |  |  |
-| Organization Profile | Organization Settings (ORGANIZATIONSCrud; ORG_SETTINGS RBAC for writes) | `orgAddressLine2` | Address Line 2 | `text` |  |  |  |
-| Organization Profile | Organization Settings (ORGANIZATIONSCrud; ORG_SETTINGS RBAC for writes) | `orgCity` | City | `text` |  |  |  |
-| Organization Profile | Organization Settings (ORGANIZATIONSCrud; ORG_SETTINGS RBAC for writes) | `orgState` | State (2-letter) | `text` |  |  |  |
-| Organization Profile | Organization Settings (ORGANIZATIONSCrud; ORG_SETTINGS RBAC for writes) | `orgZipCode` | ZIP Code | `text` |  |  |  |
-| Organization Profile | Organization Settings (ORGANIZATIONSCrud; ORG_SETTINGS RBAC for writes) | `orgPhone` | Phone | `text` |  |  |  |
-| Organization Profile | Organization Settings (ORGANIZATIONSCrud; ORG_SETTINGS RBAC for writes) | `orgEmail` | Email | `text` |  |  |  |
-| Organization Profile | Organization Settings (ORGANIZATIONSCrud; ORG_SETTINGS RBAC for writes) | `orgWebsite` | Website URL | `text` |  |  |  |
-| Organization Profile | Organization Settings (ORGANIZATIONSCrud; ORG_SETTINGS RBAC for writes) | `orgSubscriptionTier` | Subscription Tier (read-only) | `text` |  |  |  |
-| Organization Profile | Organization Settings (ORGANIZATIONSCrud; ORG_SETTINGS RBAC for writes) | `orgSubscriptionStatus` | Subscription Status (read-only) | `text` |  |  |  |
-| Organization Profile | Organization Settings (ORGANIZATIONSCrud; ORG_SETTINGS RBAC for writes) | `orgIsActive` | Is Active (read-only) | `checkbox` |  |  |  |
-
-### Patient Access Groups — `patient_access_groups_cf`
-
-Screen: 1 page(s) · 1 section(s) · 6 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Access Group | Group Information | `name` | Name | `text` |  | name |  |
-| Access Group | Group Information | `description` | Description | `textarea` |  | description |  |
-| Access Group | Group Information | `restricted` | Restricted | `text` |  | restricted |  |
-| Access Group | Group Information | `memberCount` | Member Count | `text` |  | memberCount |  |
-| Access Group | Group Information | `grantCount` | Grant Count | `text` |  | grantCount |  |
-| Access Group | Group Information | `createdAt` | Created | `text` |  | createdAt |  |
-
 ### Patient Access Groups — `PATIENT_ACCESS_GROUPS`
 
 Screen: 1 page(s) · 1 section(s) · 7 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`
@@ -231,6 +247,19 @@ Screen: 1 page(s) · 1 section(s) · 7 field(s) · UI LIVE · DB BUILT · tables
 | Access Group | Patient Cohort Access Group (Admin Only for Mutations) | `pagIsRestricted` | Restricted (only granted staff may view member charts) | `checkbox` |  |  |  |
 | Access Group | Patient Cohort Access Group (Admin Only for Mutations) | `pagMemberCount` | Member Count (read-only) | `text` |  |  |  |
 | Access Group | Patient Cohort Access Group (Admin Only for Mutations) | `pagGrantCount` | Granted Staff Count (read-only) | `text` |  |  |  |
+
+### Patient Access Groups — `patient_access_groups_cf`
+
+Screen: 1 page(s) · 1 section(s) · 6 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Access Group | Group Information | `name` | Name | `text` |  | name |  |
+| Access Group | Group Information | `description` | Description | `textarea` |  | description |  |
+| Access Group | Group Information | `restricted` | Restricted | `text` |  | restricted |  |
+| Access Group | Group Information | `memberCount` | Member Count | `text` |  | memberCount |  |
+| Access Group | Group Information | `grantCount` | Grant Count | `text` |  | grantCount |  |
+| Access Group | Group Information | `createdAt` | Created | `text` |  | createdAt |  |
 
 ### Patient Complaint — `patient_complaint_cf`
 
@@ -678,20 +707,6 @@ Screen: 0 page(s) · 0 section(s) · 0 field(s) · UI STUB · DB BUILT · tables
 
 _No fields declared (nav stub)._
 
-### Practices — `practices`
-
-Screen: 1 page(s) · 1 section(s) · 7 field(s) · UI LIVE · DB BUILT · tables `PRACTICES`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Practice | Practice Details | `name` | Practice Name | `text` | Y |  |  |
-| Practice | Practice Details | `npi` | NPI | `text` |  |  |  |
-| Practice | Practice Details | `taxId` | Tax ID | `text` |  |  |  |
-| Practice | Practice Details | `phone` | Phone | `text` |  |  |  |
-| Practice | Practice Details | `address` | Address | `textarea` |  |  |  |
-| Practice | Practice Details | `specialty` | Specialty | `text` |  |  |  |
-| Practice | Practice Details | `isActive` | Active | `checkbox` |  |  |  |
-
 ### Practices — `practices_cf`
 
 Screen: 1 page(s) · 2 section(s) · 17 field(s) · UI LIVE · DB BUILT · tables `PRACTICES`
@@ -715,6 +730,20 @@ Screen: 1 page(s) · 2 section(s) · 17 field(s) · UI LIVE · DB BUILT · table
 | Practice | Contact | `prcFax` | Fax | `text` |  |  |  |
 | Practice | Contact | `prcEmail` | Email | `text` |  |  |  |
 | Practice | Contact | `prcWebsite` | Website | `text` |  |  |  |
+
+### Practices — `practices`
+
+Screen: 1 page(s) · 1 section(s) · 7 field(s) · UI LIVE · DB BUILT · tables `PRACTICES`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Practice | Practice Details | `name` | Practice Name | `text` | Y |  |  |
+| Practice | Practice Details | `npi` | NPI | `text` |  |  |  |
+| Practice | Practice Details | `taxId` | Tax ID | `text` |  |  |  |
+| Practice | Practice Details | `phone` | Phone | `text` |  |  |  |
+| Practice | Practice Details | `address` | Address | `textarea` |  |  |  |
+| Practice | Practice Details | `specialty` | Specialty | `text` |  |  |  |
+| Practice | Practice Details | `isActive` | Active | `checkbox` |  |  |  |
 
 ### Practices — `PRACTICES`
 
@@ -807,54 +836,3 @@ Screen: 1 page(s) · 1 section(s) · 7 field(s) · UI LIVE · DB BUILT · tables
 | Provider Panel | Panel | `currentCount` | Current Count | `text` |  |  |  |
 | Provider Panel | Panel | `isOpen` | Open to New Patients | `checkbox` |  |  |  |
 | Provider Panel | Panel | `specialties` | Specialties | `text` |  |  |  |
-
-### Provider Schedule — `provider_schedule_cf`
-
-Screen: 1 page(s) · 4 section(s) · 31 field(s) · UI LIVE · DB BUILT · tables `PRACTICES`, `PROVIDERS`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Provider Schedule Setup | Provider | `providerId` | Provider | `typeahead` | Y |  |  |
-| Provider Schedule Setup | Provider | `practiceId` | Practice | `text` |  |  |  |
-| Provider Schedule Setup | Provider | `effectiveDate` | Effective Date | `date` | Y |  |  |
-| Provider Schedule Setup | Regular Hours | `monEnabled` | Monday | `checkbox` |  |  |  |
-| Provider Schedule Setup | Regular Hours | `monStart` | Monday Start | `text` |  |  |  |
-| Provider Schedule Setup | Regular Hours | `monEnd` | Monday End | `text` |  |  |  |
-| Provider Schedule Setup | Regular Hours | `tueEnabled` | Tuesday | `checkbox` |  |  |  |
-| Provider Schedule Setup | Regular Hours | `tueStart` | Tuesday Start | `text` |  |  |  |
-| Provider Schedule Setup | Regular Hours | `tueEnd` | Tuesday End | `text` |  |  |  |
-| Provider Schedule Setup | Regular Hours | `wedEnabled` | Wednesday | `checkbox` |  |  |  |
-| Provider Schedule Setup | Regular Hours | `wedStart` | Wednesday Start | `text` |  |  |  |
-| Provider Schedule Setup | Regular Hours | `wedEnd` | Wednesday End | `text` |  |  |  |
-| Provider Schedule Setup | Regular Hours | `thuEnabled` | Thursday | `checkbox` |  |  |  |
-| Provider Schedule Setup | Regular Hours | `thuStart` | Thursday Start | `text` |  |  |  |
-| Provider Schedule Setup | Regular Hours | `thuEnd` | Thursday End | `text` |  |  |  |
-| Provider Schedule Setup | Regular Hours | `friEnabled` | Friday | `checkbox` |  |  |  |
-| Provider Schedule Setup | Regular Hours | `friStart` | Friday Start | `text` |  |  |  |
-| Provider Schedule Setup | Regular Hours | `friEnd` | Friday End | `text` |  |  |  |
-| Provider Schedule Setup | Regular Hours | `satEnabled` | Saturday | `checkbox` |  |  |  |
-| Provider Schedule Setup | Regular Hours | `satStart` | Saturday Start | `text` |  |  |  |
-| Provider Schedule Setup | Regular Hours | `satEnd` | Saturday End | `text` |  |  |  |
-| Provider Schedule Setup | Slot Defaults | `defaultSlotMinutes` | Default Slot Duration (minutes) | `number` |  |  |  |
-| Provider Schedule Setup | Slot Defaults | `lunchBreakStart` | Lunch Break Start | `text` |  |  |  |
-| Provider Schedule Setup | Slot Defaults | `lunchBreakEnd` | Lunch Break End | `text` |  |  |  |
-| Provider Schedule Setup | Slot Defaults | `maxPatientsPerDay` | Max Patients Per Day | `number` |  |  |  |
-| Provider Schedule Setup | Slot Defaults | `overbook` | Allow overbooking (above max) | `checkbox` |  |  |  |
-| Provider Schedule Setup | Block / Time Off | `blockDate` | Block Date | `date` |  |  |  |
-| Provider Schedule Setup | Block / Time Off | `blockReason` | Block Reason | `text` |  |  |  |
-| Provider Schedule Setup | Block / Time Off | `blockAllDay` | Block All Day | `checkbox` |  |  |  |
-| Provider Schedule Setup | Block / Time Off | `blockStart` | Partial Block Start (if not all day) | `text` |  |  |  |
-| Provider Schedule Setup | Block / Time Off | `blockEnd` | Partial Block End | `text` |  |  |  |
-
-### Provider Teams — `provider_teams`
-
-Screen: 1 page(s) · 1 section(s) · 6 field(s) · UI LIVE · DB BUILT · tables `PRACTICES`, `PROVIDER_TEAMS`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Provider Team | Team | `name` | Team Name | `text` | Y |  |  |
-| Provider Team | Team | `practiceId` | Practice | `text` |  |  |  |
-| Provider Team | Team | `leadProviderId` | Lead Provider | `text` |  |  |  |
-| Provider Team | Team | `memberProviderIds` | Member Providers | `text` |  |  |  |
-| Provider Team | Team | `description` | Description | `textarea` |  |  |  |
-| Provider Team | Team | `isActive` | Active | `checkbox` |  |  |  |
