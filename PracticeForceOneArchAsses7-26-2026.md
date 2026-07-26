@@ -154,9 +154,22 @@ The founder reported the deploy looked stuck. Findings, in evidence order:
   2. `cloud-deploy.ps1`'s dirty check counts **untracked** files, so in a fleet-shared checkout `gitDirty=false` is effectively unachievable (builds 1974 and 1975 both stamped dirty). Ask filed to AgentMR7: scope the refusal to tracked changes (`git status --porcelain -uno`) since `.gcloudignore` governs the upload anyway.
 - **Outcome: build 1975 LIVE** — Cloud Build `6df24a57`, commit `49cbcdef9`, safe-canary gate SUCCESS, health provenance verified (`buildNumber 1975`, DB healthy). Carries the §6.1 purity commits (behavior-equivalent) plus three other lanes' fixes. Status recorded in `BUILD-STATUS.md` / `StatusPlan.md`.
 
-### 6.4 Remaining open from §5
+### 6.4 §5 queue — final state (evening 2026-07-26, all assignments run to completion)
 
-Items 1 (data drift commit — regen owner), 2-residual (3 orphan `.new`), 7 (definitions out of Java), 8 (22 unreferenced CRUD dispositions), 9-residual (`DocumentationIndex.md`), 10 (paper-only: table-driven registration, engine path for specialty surfaces).
+| §5 item | State |
+|---|---|
+| 1 — data drift | **RESOLVED** by the regen owner (committed); enabled build 1975. |
+| 2 — `.new` triage | **DONE 348/348** — 345 applied deleted; the 3 orphans proved to be zero-byte aborted generations referenced nowhere (incl. `ClaimsProcessingViews.xml`) and were deleted. |
+| 3, 4, 6 — SqlSafe / stray `.java` / regex | **DONE** (§6.1), shipped in build 1975. |
+| 5 — root sweep | **DONE** first pass (§6.2); residual candidates (office binaries, `pfo-wiki-sync/`, MR-era docs) are ⛔ **founder decisions**, listed below. |
+| 7 — definitions out of Java | **CONVERGED (pending seed):** `AppealTemplatesRoutes` was rewritten same-day (concurrent lane + ARCH auth hardening merged) to read `engine_configs type='appeal_template'` per-org with auth — templates are now metadata, no deploy to edit. Open residuals: seed the 3 legacy templates into the store, and audit the reference/stats routes for the same pattern. |
+| 8 — 22 unreferenced CRUDs | **DONE** — per-class dispositions written into `JAC-ApprovedRawSQL.md`: 19/22 reached via sanctioned raw paths (markers to add), `CLINICAL_ORDER_SETS`/`_ITEMS` pre-staged for the Diagnostic Order Engine, `EDI_ACKNOWLEDGMENTS` dormant transport target. Nothing deletable. |
+| 9 — doc refresh | **DONE** — `CLAUDE.md` (morning) + `DocumentationIndex.md` (evening: Codex→AgentMR7 dual-lane corrected, governance pointers added). |
+| 10 — paper designs | **DONE (paper only):** [Router registration table-driven design](PracticeForceOneRouterRegistrationDesign); the specialty-surface engine path is governed by North Star v2 / DR-4 — writing a second design doc would itself be duplication. |
+
+**⛔ Blocked on founder (cannot be completed by any agent):** DR-1 confirmation (one line);
+tracked office binaries at the app root (delete/move?); `pfo-wiki-sync/` deletion; whether the
+`tmp/` ICD-10 reference extract stays tracked.
 
 ---
 
