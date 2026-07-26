@@ -157,6 +157,19 @@ directed it explicitly and gated portal testing on it (2026-07-26), and it does 
 *evidence* (demographics, history, consents, medications) which the inference layer will need. But
 it should not be mistaken for progress against this North Star.
 
+### ⛔ Deploy blocked fleet-wide, 2026-07-26 (not AgentUI)
+
+`util/ClinicalEvidenceRoutes.script` is **uncommitted**, **is registered in the router**, and its
+two entities (`CLINICAL_EVIDENCE`, `DOCUMENTATION_RECOMMENDATION`) are **absent from
+`data/ClaimsProcessingDdl.xml`** — so the in-cloud `generate` cannot create their data classes and
+`compile-router` then fails. Every lane's deploy fails until the DDL entries land or the
+registration is pulled. `bin/phase0.ps1` is red locally for the same reason (**0 of 560** — it
+compiles as one batch). Raised in `AGENTS.md`.
+
+**Trap recorded while chasing it:** running `phase0.ps1` locally rewrites ~82 generated
+`data/*Crud.script` files with *different semantics* — `getIDPropertyValue().getValueString()`
+becomes `.toString()`. Do **not** commit that drift; `git checkout -- data/` after a local phase0.
+
 ## Already-materialising instance of the stated risk
 
 The founder's concern is not hypothetical — a second documentation architecture is already forming
@@ -241,9 +254,9 @@ Against live build 1974/1975, so the North Star is scored on facts:
 | Claim | Verified state |
 |---|---|
 | **One CF form for registration + check-in** | **True and live.** Both entry points request `portal_intake_cf`; the register/check-in difference is `whenAnonymous`/`whenAuthenticated` metadata, not two files. Q1/Q5/Q6 pass. |
-| **…and it is per-practice configurable** | **Not yet.** `GET /api/portal/form-definition?formType=portal_intake_cf` → 404 "No stored definition"; the engine falls back to the seed JSON. Editing the DB changes nothing because no row exists to edit. A stale `portal_precheckin_cf` row *is* in the DB. |
-| **Portal creates a provisional chart at registration** | **Not built.** Verified by live run: after `POST /api/portal/auth/register` there is no chart at all — the `patients` row is created only by the staff-review merge. Live provisional charts: **0**. Schema + the `034` guard are ready; the route is not. |
-| **Check-in updates the chart** | **No.** `PortalCheckInRoutes.script` contains **zero** references to the patients table. It writes `dynamic_forms`, `portal_check_in_questionnaires`, appointment/encounter prefill, and `patient_medications`. A patient correcting address, phone, insurance, language or consents at check-in does **not** update the chart. |
+| **…and it is per-practice configurable** | **Now yes — live.** `portal_intake_cf` seeded into `DYNAMIC_FORMS_CONFIGURATION` practice-scoped to Bay Area Cardiology; `GET /api/portal/form-definition?formType=portal_intake_cf&practiceId=…` returns **HTTP 200** from the Definition Repository (was 404 → seed fallback). Data change, so it took effect without a deploy. **Still missing: a `stage` column** (preprod/prod) — AgentCF + AgentDB own that half. |
+| **Portal creates a provisional chart at registration** | **Built, awaiting deploy (PROV-2/3/4).** The chart is now written inside the registration transaction as `chart_status='provisional'`, `chart_source='patient_portal'`; staff review **promotes** it to `active` with reviewer provenance instead of creating a chart; and PROV-4 landed **first** so no unreviewed chart can appear in a clinical list, even briefly. One definition of "provisional" lives in `util/ChartScope.script`. All compile-verified; **not live** — deploy is blocked fleet-wide (see below). |
+| **Check-in updates the chart** | **Built, awaiting deploy (PROV-5).** Check-in now writes through to the chart using the *existing* `EntityFieldBinder` + `PatientEntityFields.hubFields()` binder rather than a second field mapping. Per-field guarded, so a check-in can only ADD what the patient answered, never blank a field by omitting it. Best-effort: `dynamic_forms` stays the system of record, because failing a check-in would strand a patient in the waiting room. |
 
 **The pattern underneath all four:** the portal reliably captures answers into `dynamic_forms`, and
 only the **staff-review merge** promotes them onto the chart. Registration goes through that merge,
