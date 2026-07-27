@@ -989,7 +989,7 @@ the important one is not a screen a provider has to remember to open.
 
 ### In the visit — where a provider already is
 
-1. Open **** — **EHR → EncounterCF**
+1. Open **`/ui/encounter-cf.html`** — **EHR → EncounterCF**
 2. Open this run's encounter
 3. **See, as the FIRST section on the visit page — "What this visit needs":**
 
@@ -1007,13 +1007,13 @@ because §6 is *"the provider should never hunt"*.
 
 ### The cross-patient view
 
-1. Open **** — **Worklists → Documentation Intelligence**
+1. Open **`/ui/cf.html?formType=documentation_recommendations_cf`** — **Worklists → Documentation Intelligence**
 2. **See** every recommendation for the practice, with **Accept** and **Dismiss**.
 3. Open one: the detail page answers *why* — the rule that fired, and a collection reading the
-   **evidence store** (), so the facts shown are ones that still exist and
+   **evidence store** (`/api/clinical-evidence`), so the facts shown are ones that still exist and
    resolve rather than a copy embedded in the recommendation.
 
-**Dismiss is there on purpose.** The store records , and an engine that cannot be
+**Dismiss is there on purpose.** The store records `dismissedReason`, and an engine that cannot be
 told it is wrong cannot improve. A screen with only Accept would be a rubber stamp.
 
 ### Still missing
