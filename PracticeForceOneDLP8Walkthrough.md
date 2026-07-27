@@ -21,6 +21,9 @@ observer should believe: this clinic could actually run here."*
 > - **Observed** — what came back on this run.
 > - **What it does NOT prove** — wherever a green tick could be over-read.
 >
+> **Want to see it in the product rather than a log?** Appendix B maps every artefact to the screen
+> it appears on.
+>
 > **PASS / FAIL / GAP.** A GAP is neither: the capability does not exist yet, or cannot be proven from
 > here. Gaps are counted separately and kept visible, so the distance between the North Star and the
 > platform is measured every run instead of assumed.
@@ -718,6 +721,77 @@ node bin/dlp8-verify.mjs                   # the full journey, 36 steps
 ```
 
 Logs land in `bin/dlp8-results/` and are never torn down.
+
+&nbsp;
+
+---
+
+# Appendix B — Seeing this run in the PFO UI
+
+The harness talks to the API. Everything it created is a **real record**, so every artefact below can
+be opened in the product itself — which is how you check the demo without reading a log.
+
+Run `dlp8-1785168840346`. Patient **Marcus Whitfield-40346**, chart `337b4a0c-…`, encounter
+`e8b7f1ca-…`, claim `01dc3409-…`.
+
+> **These records live until the next DLP8 run**, whose step 0 scrubs them. To follow this appendix
+> against the *current* run, take the ids from the last three lines of
+> `bin/dlp8-results/dlp8-verify-latest.log` — the harness prints patient, encounter, document and
+> claim ids there for exactly this purpose.
+
+## The five-minute tour
+
+| # | to see | go to | then |
+|---|---|---|---|
+| 1 | the registration as it arrived | **EHR → Portal Users** | find `Whitfield-40346`; status reads **pending_review** before review, **active** after. Open it to see the submitted intake form attached |
+| 2 | the chart the portal produced | **EHR → Patient ChartCF** | search **Whitfield** → open Marcus. Demographics, address, race/ethnicity/language and consents are all portal answers — nobody typed them at the front desk |
+| 3 | the visit | **EHR → EncounterCF** | filter to Marcus. Chief complaint *"Diabetes follow-up; foot numbness"*, diagnosis **E11.42** |
+| 4 | **the inferred documentation** | **EHR → Documents** *(or Configurable Forms → DocumentsCF)* | filter to Marcus — the **Diabetic Foot Exam** the platform asked for and the clinician accepted |
+| 5 | the appointment and the rooming | **Today → Check-In Desk**, or **Configurable Forms → SchedulingCF** | Marcus's appointment; status walked `scheduled → checked_in → roomed` |
+| 6 | the claim | **Revenue → Claims** *(or ClaimsCF)* | claim `01dc3409-…`, built from the Florida Blue card Marcus typed into the portal |
+| 7 | the lab the visit ordered | **Configurable Forms → OrdersCF** | Hemoglobin A1c (83036) carrying dx E11.42 |
+| 8 | the day in aggregate | **Today → Dashboard** | Marcus is inside the `arrived` / `scheduled` / `rooming` counts |
+
+## Seeing the inference engine specifically
+
+This is the part worth showing an observer, because it is the part that is not an EHR feature.
+
+1. **Open the chart** — *EHR → Patient ChartCF*, search **Whitfield**, open Marcus.
+2. **Open the encounter** — *EHR → EncounterCF*. Chief complaint and the coded **E11.42** are the two
+   facts the engine reasons from.
+3. **Look at the documents on that encounter** — *EHR → Documents*. The **Diabetic Foot Exam** exists
+   because a rule fired, not because anyone chose it from a form library.
+4. **Ask why** — the explanation is currently API-only:
+
+   ```
+   GET /api/documentation-recommendations?patientId=337b4a0c-…&encounterId=e8b7f1ca-…
+   GET /api/documentation-recommendations/106a7cad-…/explain
+   ```
+
+   returns `explainable: true` and the six chart facts that triggered it.
+
+> ⚠ **Honest gap, and it is in my lane.** There is **no UI surface for documentation recommendations**.
+> The seven recommendations, their rules, their evidence and the accept/dismiss actions exist only as
+> API. *Worklists → Medical Evidence* is the nearest screen and does not show them. So the single most
+> important thing DLP8 proves — that the platform decides the documentation and can justify it — is
+> the one thing a person cannot currently *see*. For an August demo whose goal is confidence rather
+> than features, that is the highest-value screen still missing.
+
+## Seeing what is NOT there (the two gaps)
+
+- **4b — `chart_status`.** Marcus's chart is `active`, promoted from `provisional`. *Patient ChartCF*
+  shows no such field, because `GET /api/patients/{id}` does not return the column. The lifecycle is
+  real in the database and invisible in the product.
+- **18 — cross-org isolation.** Not visible in any UI by design; it needs a second organisation's
+  login, which this environment does not have.
+
+## Two records that will look wrong, and why
+
+- **Medications.** Marcus's chart shows *"Metformin 500mg BID"* as intake free text, but *no structured
+  medication*. `POST /api/patient-medications` answers 201 while persisting nothing (fix committed,
+  undeployed). This is also why medication reconciliation is absent from the inferred set.
+- **Phone.** The chart's phone may be blank for a patient registered through the wizard: the intake
+  definition declares `phoneCell` and the register route reads `phone`.
 
 &nbsp;
 
