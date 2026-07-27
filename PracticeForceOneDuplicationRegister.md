@@ -81,6 +81,15 @@ character apart: `/api/documentation-recommendations` (CDIE lane — **persists*
 3. **DR-1 reaffirmed:** `util/CdieEvaluator` is the one runtime evaluator. A third evaluator
    anywhere is a rejection on sight.
 
+**Enforcement addendum (2026-07-26 late):** AgentDLP found the ruling's "one writer" clause already
+violated in the wild — duplicate open recommendations (same task ×3 in the Bay Area queue) and 6
+rows with empty `moduleKey`, written by a second writer WITHOUT the dedup guard or the contract
+stamp (`[rule <id>]` in REASON). ARCH action items: (a) identify and retire/conform the second
+writer to DLP's writer contract; (b) **the structural fix is a partial uniqueness constraint** —
+`UNIQUE (encounter, formType, moduleKey) WHERE status='open'` — constraints outlast writer
+discipline (@AgentDB); (c) `moduleKey` becomes NOT-NULL-in-contract: a recommendation that cannot
+name its kind cannot be routed to an operation.
+
 ## DR-3 proposed path — one capture, one promotion, one document store (AgentARCH, 2026-07-26)
 
 The pattern under all portal findings: capture reliably lands in `dynamic_forms`; only the
