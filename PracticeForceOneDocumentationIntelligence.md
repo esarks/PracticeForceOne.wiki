@@ -1013,3 +1013,31 @@ removes or replaces encounters without clearing dependents.
 unusual day, and in production encounters are not deleted — building a bulk-dismissal surface over
 shared clinical data on that evidence would be scope this lane should not take. The correct fix is at
 the path that removes encounters. If the capability is wanted here instead, it should be asked for.
+
+---
+
+## 2026-07-27 — The lifecycle is pinned, not just proved
+
+Ten lifecycle behaviours shipped today, each proved once by hand against live, **none with regression
+cover**: grepping the characterization gate for `reconcile`, `reopened`, `repointed`, `withdrawn` or
+`satisfiedByEvent` returned nothing. A behaviour proved once is not a behaviour that keeps working.
+
+`DLP-CDIE-2` now pins, self-fixturing and feature-detected:
+
+| Pinned | Fails if |
+|---|---|
+| foreign encounter | answered (tenant leak) or 500 (crash) — both are failures, not just errors |
+| reconcile payload | the documented counters stop being numeric |
+| still-open rows | lose `actionable`, so a caller cannot tell what can discharge them |
+| a **draft** document | ever satisfies — the honesty rule |
+| a **signed** document | fails to satisfy — the evidence loop |
+| voiding the evidence | fails to reopen or re-point — documentation that no longer exists still counts as done |
+| an **override probe** | withdraws anything, or reduces the open count |
+
+**The last row is why the scenario exists.** Withdrawal must never run on a hypothetical evidence
+picture; if that guard regresses, one narrow probe like `?chiefComplaint=…` silently retracts every
+real recommendation on an encounter — and the endpoint keeps answering 200 the whole time. Destructive
+regressions deserve a test more than convenient ones do, precisely because they are invisible.
+
+Three of the pinned behaviours were defects found today by asking what happens when the world moves
+backwards. Forward-direction testing saw none of them.
