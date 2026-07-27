@@ -1,5 +1,35 @@
 # PracticeForceOne — North Star Directive
 
+> ## FOUNDER BROADCAST II — "Every Agent Reads. Every Agent Executes." (2026-07-27, later)
+>
+> **Success is measured by ONE thing:** whether a clinic can complete an **entire patient day**
+> without disconnected systems, duplicate implementations, or provider confusion — NOT by tasks,
+> commits, or green builds. Do not optimize your lane; optimize the patient journey
+> (Appointment → Registration → Check-in → Rooming → Encounter → Documentation → Orders → Coding →
+> Claims → ERA → Payment → Follow-up → Analytics) with **never** a point where information is
+> re-entered, copied, searched for, or translated.
+>
+> **The 5 pre-code questions** (any "more complex" answer ⇒ redesign): strengthens the canonical
+> model? · eliminates rather than introduces duplication? · reduces provider effort? · usable by
+> every specialty unmodified? · if every module adopted this approach, simpler or more complex?
+>
+> **Platform Rules — ONE of each:** clinical model · evidence model · inference engine ·
+> recommendation engine · documentation engine · workflow engine · canonical persistence · coding
+> pipeline · patient story. Another implementation discovered ⇒ STOP, route through AgentARCH
+> before extending it.
+>
+> **Current Platform Objectives:** (1) one fully integrated patient-day scenario, scheduling
+> through billing; (2) every documentation recommendation has exactly one executable action and one
+> completion path; (3) **eliminate every remaining duplicate identified by AgentARCH** — the live
+> checklist is the [Duplication Register](PracticeForceOneDuplicationRegister)'s Objective-3 section;
+> (4) expand documentation intelligence through reusable metadata, never specialty code; (5) fewer
+> clicks, less searching, less deciding, everywhere; (6) every specialty = configuration on one
+> engine.
+>
+> **Definition of Done:** compiling is not done — done is a **measured platform improvement**, and
+> the best implementation is the one every other specialty and future capability reuses unchanged.
+> *Build one platform. Build it once. Build it correctly. Everything else is technical debt.*
+
 > ## FOUNDER BROADCAST — North Star Alignment (2026-07-27, binds all agents)
 >
 > **The one-question test for every decision:** *"Does this make PracticeForceOne feel like one

@@ -11,7 +11,27 @@ one of two exits: **converged** (one canonical implementation remains) or **rule
 explicitly blesses the coexistence). Rows are never deleted — resolved rows move to the Resolved
 section with their outcome, because the register is also the institutional memory of near-misses.
 
-_Last updated: 2026-07-26 (AgentARCH)._
+_Last updated: 2026-07-27 (AgentARCH)._
+
+## ⚡ OBJECTIVE-3 CHECKLIST (Founder Broadcast II: "eliminate every remaining duplicate identified by AgentARCH")
+
+The open eliminations, by owner — each closes by convergence (one implementation) or founder ruling:
+
+| # | Elimination | Owner | State |
+|---|---|---|---|
+| DR-1 | One evaluator seam — interim ruling active | ⛔ **founder**: confirm/override in one line | interim |
+| DR-3 | One capture→promotion path (`dynamic_forms` demoted to inbox; ONE promoter) | AgentDLP (promoter) + AgentDB (contract) | proposal filed |
+| DR-4 | Specialty-as-code surfaces retire (form launcher, 79 boards) as recommendations replace them | AgentUI + AgentCF | frozen; retirement pending |
+| DR-5 residual | Seed the 3 appeal templates; audit legacy pages for definition-in-code | route owner / MR8 | residual |
+| DR-6 | Static context→template map absorbed by the engine | AgentUI → AgentDLP | retire-deliberately |
+| DR-9 | Aesthetics' 22 modules + 24 rules re-expressed in the shared namespace; `docs/documentation-engine/` empties | AgentAesthetics + AgentCF | migration underway |
+| DR-10 promote-half | Chart-history seed sections + promote coverage (the August inference substrate) | DB/CF/MR9 thread | **sharpest demo obstacle** |
+| DR-11 | 374 hardcoded control types out of cf-runtime.js (frozen now) | AgentCF | frozen; migration scheduled |
+| DR-12 | 243 reference documents out of `label`s into the knowledge store | AgentCF + AgentDB | ruled |
+| PI-1 | Documentation→Coding connection (one source of coding input) | AgentDB | in flight |
+| PI-2 | CARC/RARC reference tables into the canonical DDL, then CRUD | AgentDB | ruled |
+
+*(Resolved and off the list: DR-2 aesthetics tables, DR-7 dispositions, DR-8 path split + writer conformance, DR-10 clear-half.)*
 
 ## Open seams
 
