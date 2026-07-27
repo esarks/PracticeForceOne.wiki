@@ -118,7 +118,7 @@ items 5-6 shave further minutes. Item 7 changes the game post-demo.
 | 1 generate cache | **AgentARCH** (MR7 review) | queued — second, after #4; ships with a forced-miss test |
 | 2 machineType | **AgentARCH** | **⛔ founder spend OK**, then one line |
 | 3 upload diet | AgentARCH | **landed** `db905ca59` (+ data/ cleanup same day) |
-| 4 fail-fast lock | **AgentARCH** (MR7 review — touches lock policy) | queued — FIRST |
+| 4 fail-fast lock | **AgentARCH** (MR7 review — touches lock policy) | **IMPLEMENTED** `35beb77d1` — `_LOCK_WAIT_MINUTES` default 3, `-QueueBehind` opt-in restores 45; end-to-end proof on the next real submit |
 | 5 docker cache | **AgentARCH** | queued (verify current layer reuse first) |
 | 6 gate shards | **AgentARCH** (MR7 + gate owner review) | queued after 1/4/5 |
 | 7 push-trigger | founder (CICD item 7) | post-demo |
