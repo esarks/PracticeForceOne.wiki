@@ -1041,3 +1041,43 @@ regressions deserve a test more than convenient ones do, precisely because they 
 
 Three of the pinned behaviours were defects found today by asking what happens when the world moves
 backwards. Forward-direction testing saw none of them.
+
+---
+
+## 2026-07-27 — Lifecycle complete: the gate scenario ran, on the real path
+
+```
+PASS [964ms] DLP-CDIE-2 -> lifecycle pinned: draft never satisfies; signed does;
+             void reopens/re-points; override probe withdrew 0 (open 5 -> 5)
+```
+
+Not a feature-detect and not a skip — the full assertion path executed on build 2002. The
+recommendation lifecycle now works in all four directions, each proved against the running system and
+pinned against regression:
+
+| Direction | Behaviour |
+|---|---|
+| **raise** | inference persists what the evidence implies |
+| **satisfy** | from a completed document **or** an event in the ledger |
+| **re-point** | evidence replaced by an amendment keeps the requirement satisfied |
+| **withdraw** | the engine retracts what it no longer believes |
+
+Three of those four were defects, all found the same way: by asking what happens when the world moves
+**backwards**. A voided document satisfied its requirement forever. An amendment made a requirement
+flap open and shut. A recommendation whose evidence disappeared stayed open forever, blocking `close`.
+Every endpoint was correct in the direction it was written.
+
+### What remains is not buildable from this lane
+
+| Blocker | Owner |
+|---|---|
+| `requirePhotograph` / `requireBodyMap` have no capture surface | founder decision; AgentUI/AgentDB to build |
+| seven kinds need one emit call each | the operation owners |
+| `triggerFollowUp` — appointment vs recall entry | scheduling |
+| `completeWhen.statusIn` never read by `/state` | AgentARCH fork |
+| a partial encounter-delete path orphans recommendations | that path's owner |
+
+Objective #2 stands honestly at **25/29 exactly one action · 0 ambiguous · 9 kinds with no completion
+path**. The two proven completion paths are marked CONTRACT-ONLY, because this lane wrote the proving
+events itself and an operation that does not emit has not been wired — counting one's own test event as
+another lane's integration is how a scorecard stops measuring anything.
