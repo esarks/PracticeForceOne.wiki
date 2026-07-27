@@ -766,3 +766,30 @@ encounter demonstrably exists.
 
 Nothing changes until owners emit — which is the point of keeping it a plan rather than declaring the
 gap closed.
+
+### Proven: one event closes a recommendation (live 1996)
+
+The contract stopped being a proposal:
+
+```
+open        triggerQualityReporting  quality_measures_diabetes
+emit        POST /api/workflow-events  { eventType: "quality.reported",
+                                         encounterId: <enc>,
+                                         payload: { ref: "quality_measures_diabetes" } }
+reconcile   SATISFIED quality_measures_diabetes | by event | 240f2c35
+```
+
+Document kinds on the same encounter were correctly untouched — an event does not fake a document.
+
+`quality.report` is therefore promoted from `completionPlan` to a verified `completion`, which was the
+bar set when the contract was declared: **a plan is promoted by proof on live, never by intent.**
+Objective #2 moved on measured evidence — **no completion path 14 → 12 pairs, 9 → 8 kinds.**
+
+**No code was written to make that kind completable.** The mechanism shipped in the previous
+increment; the rest was one event. That is the test of whether this was built as a platform capability
+or a feature: the remaining seven kinds each need one emit call from their owner and nothing at all
+from this lane.
+
+A useful discovery for those owners: `POST /api/workflow-events` already accepts `eventType`,
+`encounterId` and `payload`, so nobody needs to build emit plumbing — and emitting through it sets
+`ENCOUNTER_ID`, sidestepping the FK trap that makes `writeEvent` omit it.
