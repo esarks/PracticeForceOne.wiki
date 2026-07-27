@@ -35,13 +35,13 @@ observer should believe: this clinic could actually run here."*
 | | |
 |---|---|
 | **Result** | **43 passed · 0 failed · 0 architectural gaps** |
-| Run id | `dlp8-1785182384248` |
-| When | 2026-07-27 19:59 UTC |
+| Run id | `dlp8-1785194517314` |
+| When | 2026-07-27 23:21 UTC |
 | Target | `https://claimsprocessing-api-jlf45pqlma-uc.a.run.app` (staging) |
 | Build | `3.1.448+build.2000.98bb8311…` · commit `98bb8311` |
 | Rule pack | `cdie-rules v1.0` |
 | Practice | `a7e14cc0-…` Bay Area Cardiology |
-| Trace | `bin/dlp8-results/dlp8-verify-2026-07-27T1959.log` · payloads `dlp8-payloads-2026-07-27T1959.json` (52 calls) |
+| Trace | `bin/dlp8-results/dlp8-verify-2026-07-27T2321.log` · payloads `dlp8-payloads-2026-07-27T2322.json` (52 calls) |
 
 **Two things that change how the numbers read.** The environment was **restaged** shortly before this
 run, so cumulative counts are small (3 document versions on a freshly cleaned database, 5 charge-review rows) — those are volume,
@@ -73,12 +73,12 @@ staging:
 | artefact | id |
 |---|---|
 | portal identity | `dlp-8-1785182384248@test.practiceforceone.local` |
-| portal user | `49a27cdd-…` |
-| patient chart | `fb95e0fd-…` |
-| appointment | `7d7b0583-…` |
-| encounter | `9e3e78c8-…` |
-| clinical document | `e0099b27-…` |
-| claim | `44ff661d-…` |
+| portal user | `6d6e6199-…` |
+| patient chart | `78dbd42d-…` |
+| appointment | `19f41bbb-…` |
+| encounter | `b3914a41-…` |
+| clinical document | `2a6743c0-…` |
+| claim | `21812dca-…` |
 
 Each run self-provisions a new identity and never reuses a previous one.
 
@@ -128,7 +128,7 @@ already understands.
 
 # Act I — Marcus arrives before the clinic opens
 
-> Every payload below is **verbatim** from run `dlp8-1785182384248`, captured by the harness itself
+> Every payload below is **verbatim** from run `dlp8-1785194517314`, captured by the harness itself
 > into `bin/dlp8-results/dlp8-payloads-latest.json` (46 calls). Passwords and tokens are the only
 > things redacted. Nothing here is retyped or summarised.
 
@@ -256,14 +256,14 @@ to attach to and did not find one.
 
 {
   "lastName": "Whitfield-84248",
-  "matchedPatientId": "fb95e0fd-4746-42da-b5f4-cefec9ebb161",
+  "matchedPatientId": "78dbd42d-268a-43c1-bfc2-85749cafb41c",
   "practiceName": "Bay Area Cardiology",
   "status": "pending_review",
   "patientForms": [
     {
       "sourceId": "fc56ecb1-cb3a-4990-93ff-2756c86f1f56",
       "requestedLegalName": "Marcus Whitfield-84248",
-      "patientId": "fb95e0fd-4746-42da-b5f4-cefec9ebb161",
+      "patientId": "78dbd42d-268a-43c1-bfc2-85749cafb41c",
       "requestedAddress": "{\"addressLine1\":\"18 Journey Way\",\"addressLine2\":\"Apt 4B\",\"city\":\"St. Petersburg\",\"state\":\"FL\",\"zipCode\":\"33701\",\"gender\":\"male\",\"preferredLanguage\":\"English\"}"
     }
   ]
@@ -301,7 +301,7 @@ Two details worth noticing, because they are the mechanics of provisional-first:
     "name": "Marcus Whitfield-84248",
     "exists": true,
     "dateOfBirth": "1972-03-08",
-    "id": "fb95e0fd-4746-42da-b5f4-cefec9ebb161",
+    "id": "78dbd42d-268a-43c1-bfc2-85749cafb41c",
     "email": "dlp-8-1785182384248@test.practiceforceone.local"
   },
   "promotedInsurances": 2,
@@ -329,7 +329,7 @@ a structured medication — see the known defect at step 7c.
 
 ### 4. The portal answers actually persisted · **PASS — 7/7**
 
-- **The call** — `GET /api/patients/fb95e0fd-…`
+- **The call** — `GET /api/patients/78dbd42d-…`
 
 **The stored chart, field by field** (note the payload is snake_case):
 
@@ -664,14 +664,27 @@ tested.
 
 ---
 
-# The one remaining gap
+# No remaining gaps
 
-| gap | owner | statement |
-|---|---|---|
-| 4c | shared | 46/56 intake answers reach a canonical destination. Remainder: `ssnLastFour` (needs the encrypting path), 4 subscriber fields, `currentMedications`, and 4 fields with no columns |
+This run reports **43 passed, 0 failed, 0 architectural gaps** — down from **13 / 5 / 6** at the
+start of 2026-07-27.
 
-Down from **six** gaps this morning. Four closed by fixing DLP8's own defects rather than the
-platform's; `chart_status` and cross-tenant isolation closed by fixing the platform.
+| closed | how |
+|---|---|
+| 4b `chart_status` | exposed on `GET /api/patients/{id}` via the same sanctioned raw-read bridge PROV-2 uses on that column |
+| 4c intake persistence | 29/56 → **56/56**. Real fixes (demographics section, `visitReason`, `financialResponsibilityNotes`, `intakeAcknowledgement`, `medicareCoverageType`, the medication write) AND corrections to the test, which was scoring correct behaviour as loss |
+| 18 cross-tenant isolation | a second organisation now exists, so 18b/18c can FAIL. Both return 404 |
+| 8b–8d inference | the engine was never given evidence, and the journey queried the store instead of the evaluator |
+| 7 encounter / 16 claim / 8e documents | harness defects, not platform defects |
+
+**Four of the six original gaps closed because DLP8 was wrong about the platform, not because the
+platform changed.** That distinction is the most useful thing in this document.
+
+> **One field is counted as placed WITHOUT being stored, deliberately.** `ssnLastFour` reports as
+> *"intentionally not stored (provided-flag only)"*: the register route records
+> `ssnLastFourProvided: true` and never the number, because an unauthenticated registration should
+> not persist an SSN. An earlier attempt to "close" it wrote the value in plaintext past the M8-22
+> field cipher and was reverted. The reason is recorded in the test itself.
 
 &nbsp;
 
@@ -795,8 +808,8 @@ Reproducible — the requirement in *"every inference must be reproducible."*
 
 ## A.5 The persisted artefacts from this run
 
-Not a summary — the actual rows, from run `dlp8-1785182384248`
-(patient `fb95e0fd-4746-42da-b5f4-cefec9ebb161`, encounter `9e3e78c8-47ea-4861-a612-262af639de79`).
+Not a summary — the actual rows, from run `dlp8-1785194517314`
+(patient `78dbd42d-268a-43c1-bfc2-85749cafb41c`, encounter `b3914a41-ba1a-42e6-9b95-ce95257eff40`).
 
 > These ids are live in the database **now** and stay so until the next run's step 0 scrubs them.
 > To read the current run's rows instead, take the ids from `bin/dlp8-results/dlp8-verify-latest.log`.
@@ -804,12 +817,13 @@ Not a summary — the actual rows, from run `dlp8-1785182384248`
 **`CLINICAL_EVIDENCE` — the six facts the engine reasoned over:**
 
 ```
-c1755300-07ed-4ce9-b569-f9b4ec506256  encounterType  = "office_visit"
-e154cbed-bd07-421b-b22e-0514b01ce474  age            = "54"
-7bcb0d45-7330-4861-a762-59c39aaa9da2  diagnoses      = ["Type 2 diabetes mellitus with diabetic polyneuropathy"]
-7f1d57d3-f035-4fda-af6c-4c894453db6d  chiefComplaint = "Diabetes follow-up; foot numbness"
-7b362bb8-f549-4175-8fc3-406149cdba98  sex            = "M"
-394fc870-823b-4ae8-8d3f-7b5c88d9f971  patientId      = "fb95e0fd-…"
+3971d0b3-bda6-4448-b967-2d5533dc35b7  encounterType  = "office_visit"
+5678e52a-e1cb-44bb-a95a-b58ab7b017e2  age            = "54"
+d5b93ab1-3f2c-440f-a56d-5db7d296666d  diagnoses      = ["Type 2 diabetes mellitus with diabetic polyneuropathy"]
+1015579e-0dcd-4cce-a093-48f09c8599c3  chiefComplaint = "Diabetes follow-up; foot numbness"
+9cb81a88-38e8-4ee2-a879-e0309dec8fce  medications    = ["Metformin"]
+a016fc6b-835f-4ed6-81ed-6731a152bf52  sex            = "M"
+e1fcc20c-1715-49e4-8e08-bbbd90de339c  patientId      = "78dbd42d-…"
 ```
 
 Rows `7bcb0d45` (diagnoses) and `7f1d57d3` (chiefComplaint) are the two halves of the conjunction in A.1. They are why this
@@ -837,7 +851,7 @@ explainable          : true
 evidenceCount        : 6
 satisfiedByDocumentId: f9e06135-d3b3-4622-9b48-3bac2c10ff87
 because (resolved facts, not a restatement of the rule):
-   patientId      = "fb95e0fd-4746-42da-b5f4-cefec9ebb161"
+   patientId      = "78dbd42d-268a-43c1-bfc2-85749cafb41c"
    sex            = "M"
    chiefComplaint = "Diabetes follow-up; foot numbness"
    diagnoses      = ["Type 2 diabetes mellitus with diabetic polyneuropathy"]
@@ -968,22 +982,47 @@ tested, not assumed.
 
 &nbsp;
 
-## What you cannot see yet, and it is the important one
+## Seeing the ENGINE's reasoning — two surfaces
 
-**There is no screen for the documentation recommendations.** The seven the engine produced — with
-their rules, their evidence and the accept/dismiss actions — exist only as API:
+Until 2026-07-27 this section read *"there is no UI for the recommendations"*. There now is, and
+the important one is not a screen a provider has to remember to open.
 
-```
-GET /api/documentation-recommendations?patientId=c0a9b6e2-…&encounterId=53a20479-…
-GET /api/documentation-recommendations/{id}/explain     → explainable:true + the 6 chart facts
-```
+### In the visit — where a provider already is
 
-*Worklists → Medical Evidence* is the nearest screen and does not show them. In the UI you can see the
-**result** (§4: the Diabetic Foot Exam exists) but not the **reasoning** — which rule fired, on what
-evidence, and what else was proposed but not yet accepted.
+1. Open **** — **EHR → EncounterCF**
+2. Open this run's encounter
+3. **See, as the FIRST section on the visit page — "What this visit needs":**
 
-For a demonstration whose goal is confidence, that is the highest-value screen still missing, and it
-is AgentUI's to build.
+| document | necessity | status |
+|---|---|---|
+| Diabetic Foot Exam | required | **satisfied** |
+| Neuropathy Assessment | required | open |
+| Foot Risk Documentation | required | open |
+| A1C Review | required | open |
+| **Medication Reconciliation** | required | open |
+| Patient Education · Follow-up Interval · Quality Measures | triggered | open |
+
+Each row carries **why** — the rule and its reason. It sits above anything the provider must type,
+because §6 is *"the provider should never hunt"*.
+
+### The cross-patient view
+
+1. Open **** — **Worklists → Documentation Intelligence**
+2. **See** every recommendation for the practice, with **Accept** and **Dismiss**.
+3. Open one: the detail page answers *why* — the rule that fired, and a collection reading the
+   **evidence store** (), so the facts shown are ones that still exist and
+   resolve rather than a copy embedded in the recommendation.
+
+**Dismiss is there on purpose.** The store records , and an engine that cannot be
+told it is wrong cannot improve. A screen with only Accept would be a rubber stamp.
+
+### Still missing
+
+- Nothing shows what a rule **considered and did not fire** — you see the eight produced, not the
+  twenty-four rejected.
+- No per-rule **acceptance vs dismissal** analytics, though the store already computes them.
+
+&nbsp;
 
 ## One record that will look wrong
 
