@@ -32,13 +32,13 @@ observer should believe: this clinic could actually run here."*
 | | |
 |---|---|
 | **Result** | **37 passed · 0 failed · 2 architectural gaps** |
-| Run id | `dlp8-1785168172769` |
-| When | 2026-07-27 16:02 UTC |
+| Run id | `dlp8-1785168840346` |
+| When | 2026-07-27 16:14 UTC |
 | Target | `https://claimsprocessing-api-jlf45pqlma-uc.a.run.app` (staging) |
 | Build | `3.1.448+build.1993.2bbb0d0d…` · commit `92b9eac7d` · `gitDirty=false` |
 | Rule pack | `cdie-rules v1.0` |
 | Practice | `a7e14cc0-…` Bay Area Cardiology |
-| Trace | `bin/dlp8-results/dlp8-verify-2026-07-27T1602.log` |
+| Trace | `bin/dlp8-results/dlp8-verify-2026-07-27T1614.log` |
 
 **Two things that change how the numbers read.** The environment was **restaged** shortly before this
 run, so cumulative counts are small (3 document versions on a freshly cleaned database, 5 charge-review rows) — those are volume,
@@ -69,13 +69,13 @@ staging:
 
 | artefact | id |
 |---|---|
-| portal identity | `dlp-8-1785168172769@test.practiceforceone.local` |
-| portal user | `04bb9cdf-…` |
-| patient chart | `4e412098-…` |
-| appointment | `d692020b-…` |
-| encounter | `419a065d-…` |
-| clinical document | `03ccc927-…` |
-| claim | `89bc498c-…` |
+| portal identity | `dlp-8-1785168840346@test.practiceforceone.local` |
+| portal user | `60b3ccd3-…` |
+| patient chart | `337b4a0c-…` |
+| appointment | `898a1302-…` |
+| encounter | `e8b7f1ca-…` |
+| clinical document | `c662d69d-…` |
+| claim | `01dc3409-…` |
 
 Each run self-provisions a new identity and never reuses a previous one.
 
@@ -125,36 +125,159 @@ already understands.
 
 # Act I — Marcus arrives before the clinic opens
 
+> Every payload below is **verbatim** from run `dlp8-1785168840346`, captured by the harness itself
+> into `bin/dlp8-results/dlp8-payloads-latest.json` (46 calls). Passwords and tokens are the only
+> things redacted. Nothing here is retyped or summarised.
+
 ### 1. Portal registration accepted · **PASS**
 
 - **What it proves** — a member of the public completes intake with no account, no staff member, no
   phone call.
-- **The call** — `POST /api/portal/auth/register` — identity, address, gender, insurance, medications,
-  allergies, conditions, race, ethnicity, language, four consents.
-- **Observed** — HTTP **200**.
-- **Does NOT prove** — that any answer reached the chart. That is step 4, and it is a different
-  question: until 2026-07-27 this passed while the address, gender and **all eight consents** were
-  silently dropped.
+- **The call** — `POST /api/portal/auth/register`
+
+**What Marcus actually sent:**
+
+```json
+{ "email": "dlp-8-1785168840346@test.practiceforceone.local",
+  "password": "«redacted»",
+  "firstName": "Marcus", "lastName": "Whitfield-40346", "dateOfBirth": "1972-03-08",
+  "phone": "7275550808", "gender": "male",
+  "intakeType": "new_patient", "clinicIdentifier": "a7e14cc0-a491-40d2-8c0f-40c74bfb6874",
+  "addressLine1": "18 Journey Way", "city": "St. Petersburg", "state": "FL", "zipCode": "33701",
+  "insurancePayer": "Florida Blue", "insuranceMemberId": "DLP8840346", "insurancePlanType": "ppo",
+  "currentMedications": "Metformin 500mg BID", "allergies": "Penicillin - rash",
+  "medicalConditions": "Type 2 diabetes",
+  "race": "white", "ethnicity": "not_hispanic", "preferredLanguage": "English",
+  "consentToTreat": true, "hipaaAcknowledgement": true,
+  "financialResponsibilityAccepted": true, "finalApproval": true }
+```
+
+**What came back — HTTP 200:**
+
+```json
+{ "success": true,
+  "data": {
+    "user": { "id": "60b3ccd3-067f-4ca3-ac23-2cc028128699",
+              "email": "dlp-8-1785168840346@test.practiceforceone.local",
+              "firstName": "Marcus", "lastName": "Whitfield-40346" },
+    "patientEstablishment": { "id": "3e9c09d7-0140-49bd-bf98-5deba6481102",
+                              "status": "pending_review",
+                              "matchStatus": "pending_patient_creation",
+                              "patientLifecycleStatus": "prospective_patient" },
+    "emailConfirmationRequired": true, "verificationCode": "999450" },
+  "timestamp": "2026-07-27T16:14:04.460347962Z" }
+```
+
+Read the response carefully — it is doing three things at once. It creates a **portal account**
+(`user.id`), an **establishment request** in `pending_review`, and stamps a **lifecycle status** of
+`prospective_patient`. The patient is not yet a patient; they are a person who has asked to become
+one. `matchStatus: "pending_patient_creation"` is the platform saying it looked for an existing chart
+to attach to and did not find one.
+
+- **Does NOT prove** — that any answer reached the chart. That is step 4, and it is a genuinely
+  different question: until 2026-07-27 this step returned exactly this 200 while the address, gender
+  and **all eight consents** were being silently dropped on the way to the record.
 
 ### 2. It arrives as a review request · **PASS**
 
 - **What it proves** — portal intake lands in a staff queue instead of writing straight into the
-  record. The chart exists from registration but is marked unverified.
-- **The call** — `GET /api/admin/portal-users` · **Observed** — `pending_review`, 1 form, unreviewed.
+  record.
+- **The call** — `GET /api/admin/portal-users`
+
+**The actual row the front desk sees:**
+
+```json
+{ "lastName": "Whitfield-40346",
+  "matchedPatientId": "337b4a0c-858a-4a8c-9995-9a1ea3a73414",
+  "practiceName": "Bay Area Cardiology",
+  "createdAt": "2026-07-27 16:14:03.18",
+  "patientForms": [
+    { "sourceId": "3e9c09d7-0140-49bd-bf98-5deba6481102",
+      "requestedLegalName": "Marcus Whitfield-40346",
+      "patientId": "337b4a0c-858a-4a8c-9995-9a1ea3a73414",
+      "requestedClinicIdentifier": "a7e14cc0-a491-40d2-8c0f-40c74bfb6874",
+      "requestedEmail": "dlp-8-1785168840346@test.practiceforceone.local",
+      "requestedDob": "1972-03-08",
+      "requestedAddress": "{\"addressLine1\":\"18 Journey Way\",\"addressLine2\":\"\",\"city\":\"St. Petersburg\",\"state\":\"FL\",\"zipCode\":\"33701\",\"gender\":\"male\",\"preferredLanguage\":\"English\"}",
+      "createdAt": "2026-07-27 16:14:03.207043" } ] }
+```
+
+Two details worth noticing, because they are the mechanics of provisional-first:
+
+1. **`matchedPatientId` is already populated** — `337b4a0c…`. A chart exists *before any staff member
+   has looked at this*. That is the provisional chart, created inside the registration transaction.
+2. **`requestedAddress` is a JSON blob**, not columns. The intake answers are held as a **submitted
+   document** distinct from the chart, so what the patient *claimed* stays separable from what the
+   practice has *accepted* — which is the whole point of a review step.
 
 ### 3. Staff review creates the chart · **PASS**
 
-- **The call** — `PUT /api/admin/portal-users/{id}/create-patient` · **Observed** — HTTP 200,
-  `patientId=4e412098-…`.
-- **Under the hood** — provisional-first is on, so review **promotes** the existing chart rather than
-  creating a second one. The merge's large create block is dead for portal registrants.
+- **The call** — `PUT /api/admin/portal-users/60b3ccd3-…/create-patient` with body `{"status":"active"}`
+
+**The actual response — HTTP 200:**
+
+```json
+{ "success": true,
+  "message": "Patient chart created or linked from portal account",
+  "oldStatus": "pending_review",
+  "createdPatients": 0,
+  "approvedRequests": 1,
+  "linkedForms": 1,
+  "activatedRelationships": 1,
+  "confirmedActiveRelationships": 1,
+  "submittedInsuranceEvidence": 1,
+  "promotionCandidateInsurances": 1,
+  "promotedInsurances": 1,
+  "promotedMedications": 0,
+  "canonicalPatientReadable": true,
+  "patient": { "id": "337b4a0c-858a-4a8c-9995-9a1ea3a73414",
+               "name": "Marcus Whitfield-40346",
+               "practiceId": "a7e14cc0-a491-40d2-8c0f-40c74bfb6874",
+               "dateOfBirth": "1972-03-08",
+               "email": "dlp-8-1785168840346@test.practiceforceone.local",
+               "exists": true } }
+```
+
+**`"createdPatients": 0` is the evidence for the claim.** Review did *not* create a chart — it
+**promoted** the provisional one made at registration, and returned the same `337b4a0c…` id that was
+already sitting in `matchedPatientId` at step 2. Provisional-first is not a description of intent
+here; it is visible in the counter. The merge's large `if (!patientExists)` create block never ran,
+which is exactly why it must not be treated as the mapping of record.
+
+`"promotedInsurances": 1` is the other half of the day quietly beginning: the card Marcus typed at
+09:00 has become a real coverage row, and that is what bills at step 16.
+
+`"promotedMedications": 0` is **not** a success. He typed "Metformin 500mg BID" and it did not become
+a structured medication — see the known defect at step 7c.
 
 ### 4. The portal answers actually persisted · **PASS — 7/7**
 
-- **The call** — `GET /api/patients/{id}` · **Observed** — **7/7**: firstName, dateOfBirth, zipCode,
-  race, ethnicity, preferredLanguage, medicalConditions.
-- **History** — read 2/7, then 4/7, then 7/7. Not data lost in transit: the portal posts camelCase,
-  the field metadata declared snake_case, and the binder compared keys exactly. Fixed once, centrally.
+- **The call** — `GET /api/patients/337b4a0c-…`
+
+**The stored chart, field by field** (note the payload is snake_case):
+
+```
+first_name            = "Marcus"              race                = "white"
+last_name             = "Whitfield-40346"     ethnicity           = "not_hispanic"
+date_of_birth         = "1972-03-08"          preferred_language  = "English"
+gender                = "M"                   medical_conditions  = "Type 2 diabetes"
+address_line1         = "18 Journey Way"      allergies_text      = "Penicillin - rash"
+city                  = "St. Petersburg"      consent_to_treat    = "true"
+state                 = "FL"                  hipaa_acknowledgement = "true"
+zip_code              = "33701"               phone_cell          = "7275550808"
+```
+
+Three of these are the fix from 2026-07-27 and would have been **empty** the day before:
+`address_line1 / city / state / zip_code` (never declared in the field mapping), `gender` — stored as
+**`"M"`**, normalised from the `"male"` Marcus sent, because `patients.GENDER` is `size="1"` — and the
+consents, which were all silently false because the portal posts camelCase while the mapping declared
+snake_case.
+
+**An inconsistency this makes visible.** `financial_responsibility_accepted` and `final_approval` are
+**absent from this payload** — but they are stored: `GET /api/portal/me/packet` for the same patient
+returns `financialResponsibilityAccepted: true` and `finalApproval: true`. So the chart read exposes
+six of the eight consents and the packet read exposes all eight. The data is right; two readers
+disagree about what to show. Worth resolving, and not something a green tick would ever have surfaced.
 
 ### 4b. Chart carries a review status · **GAP**
 
@@ -519,46 +642,49 @@ Reproducible — the requirement in *"every inference must be reproducible."*
 
 ## A.5 The persisted artefacts from this run
 
-Not a summary — the actual rows, from run `dlp8-1785168172769`
-(patient `4e412098-8fe3-412a-a98e-3b22c09d58e2`, encounter `419a065d-c724-4eaa-a00c-3869d2761c21`).
+Not a summary — the actual rows, from run `dlp8-1785168840346`
+(patient `337b4a0c-858a-4a8c-9995-9a1ea3a73414`, encounter `e8b7f1ca-ccd9-42ee-8732-32bdcc674acc`).
+
+> These ids are live in the database **now** and stay so until the next run's step 0 scrubs them.
+> To read the current run's rows instead, take the ids from `bin/dlp8-results/dlp8-verify-latest.log`.
 
 **`CLINICAL_EVIDENCE` — the six facts the engine reasoned over:**
 
 ```
-ff5817c5-2198-4855-8507-327b671724e0  encounterType  = "office_visit"
-cf0493e0-d456-44df-b44d-f89872a1fe11  age            = "54"
-b30d0bce-80da-42d2-a8ef-aff6a6c8264c  diagnoses      = ["Type 2 diabetes mellitus with diabetic polyneuropathy"]
-2cc5daa1-1565-41e3-9861-a22ad4313584  chiefComplaint = "Diabetes follow-up; foot numbness"
-da22081f-ed25-4980-b7c7-5cc61fbdaf5b  sex            = "M"
-4d1eb698-ed6f-4d3b-9a63-c97bbcdff953  patientId      = "4e412098-…"
+a85d7d38-26f0-44ae-9f4e-4bc2c057fa38  encounterType  = "office_visit"
+dc3e1d7d-f044-4aaf-b043-b105995b8e59  age            = "54"
+01ebeb9f-ebb1-4c33-a371-5e6d0f958c18  diagnoses      = ["Type 2 diabetes mellitus with diabetic polyneuropathy"]
+b6c69e4f-d8b1-4036-8c6a-fc5658c28141  chiefComplaint = "Diabetes follow-up; foot numbness"
+dfd3f7b8-0400-4091-9cde-53b54c2ec26d  sex            = "M"
+c3702af2-538b-433a-8309-2d705c8dbd4b  patientId      = "337b4a0c-…"
 ```
 
-Rows `b30d0bce` (diagnoses) and `2cc5daa1` (chiefComplaint) are the two halves of the conjunction in A.1. They are why this
+Rows `01ebeb9f` (diagnoses) and `b6c69e4f` (chiefComplaint) are the two halves of the conjunction in A.1. They are why this
 encounter gets a foot exam.
 
 **`DOCUMENTATION_RECOMMENDATION` — all seven rows, each carrying its rule and its evidence:**
 
 | id | formType | necessity | moduleKey | rule (from `reason`) | evidence ids | status |
 |---|---|---|---|---|---|---|
-| `25fb0ac9…` | `diabetic_foot_exam` | required | requireDocument | CLIN-DIABETIC-FOOT | 6 | **satisfied** |
-| `eec1d736…` | `neuropathy_assessment` | required | requireDocument | CLIN-DIABETIC-FOOT | 6 | open |
-| `3c54d82e…` | `foot_risk` | required | requireSection | CLIN-DIABETIC-FOOT | 6 | open |
-| `600dfabb…` | `a1c_review` | required | requireSection | CLIN-DIABETES-A1C | 6 | open |
-| `ea39e235…` | `education_foot_care` | triggered | triggerEducation | CLIN-DIABETIC-FOOT | 6 | open |
-| `1b4f1a2c…` | `followup_interval` | triggered | triggerFollowUp | CLIN-DIABETIC-FOOT | 6 | open |
-| `2f1875e6…` | `quality_measures_diabetes` | triggered | triggerQualityReporting | CLIN-DIABETES-A1C | 6 | open |
+| `106a7cad…` | `diabetic_foot_exam` | required | requireDocument | CLIN-DIABETIC-FOOT | 6 | **satisfied** |
+| `87ee5877…` | `neuropathy_assessment` | required | requireDocument | CLIN-DIABETIC-FOOT | 6 | open |
+| `b5b6a1a6…` | `foot_risk` | required | requireSection | CLIN-DIABETIC-FOOT | 6 | open |
+| `15b4b687…` | `a1c_review` | required | requireSection | CLIN-DIABETES-A1C | 6 | open |
+| `cbd54a13…` | `education_foot_care` | triggered | triggerEducation | CLIN-DIABETIC-FOOT | 6 | open |
+| `5cdf4f64…` | `followup_interval` | triggered | triggerFollowUp | CLIN-DIABETIC-FOOT | 6 | open |
+| `2d662d62…` | `quality_measures_diabetes` | triggered | triggerQualityReporting | CLIN-DIABETES-A1C | 6 | open |
 
-The first row's `documentId` is `530fff8f-5a82-4357-be91-710845193b7c` — the document created when the
+The first row's `documentId` is `1dc1b761-fea4-42d9-abcc-1e792451817f` — the document created when the
 clinician accepted it (step 8d2). The recommendation and the document it produced point at each other.
 
-**`GET /api/documentation-recommendations/25fb0ac9…/explain` — verbatim:**
+**`GET /api/documentation-recommendations/106a7cad…/explain` — verbatim:**
 
 ```
 explainable          : true
 evidenceCount        : 6
-satisfiedByDocumentId: 530fff8f-5a82-4357-be91-710845193b7c
+satisfiedByDocumentId: 1dc1b761-fea4-42d9-abcc-1e792451817f
 because (resolved facts, not a restatement of the rule):
-   patientId      = "4e412098-8fe3-412a-a98e-3b22c09d58e2"
+   patientId      = "337b4a0c-858a-4a8c-9995-9a1ea3a73414"
    sex            = "M"
    chiefComplaint = "Diabetes follow-up; foot numbness"
    diagnoses      = ["Type 2 diabetes mellitus with diabetic polyneuropathy"]
