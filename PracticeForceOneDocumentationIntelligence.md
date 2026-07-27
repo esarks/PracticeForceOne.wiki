@@ -629,3 +629,40 @@ existing versus a completion path existing — is exactly the one I had been col
 whichever entity the bound operation *produces*, driven by the registry, so adding a completable kind
 becomes a definition change. Designing that against the Unified Persistence Contract (no raw SQL, no
 per-entity branching in the runtime) is the next increment.
+
+### The completion contract: one concept, two evidence sources
+
+Nine kinds can be acted on and never completed. The fix cannot be nine special cases, and it cannot
+be per-entity reads either — the Unified Persistence Contract forbids raw SQL and generated CRUD is
+per-table, so reading six entities means six code paths plus a seventh for every future kind.
+
+One **event** read serves every kind, and the binding becomes a definition:
+
+| `completion.source` | Closes when |
+|---|---|
+| `clinicalDocument` | a completed, non-voided document has FORM_TYPE/MODULE_KEY == the rule ref *(live today)* |
+| `event` | a `SOURCE_RECORD_EVENTS` row carries EVENT_TYPE + ENCOUNTER_ID + `payload.ref` |
+
+The event is also the audit trail the platform already owes — *every workflow decision must be
+traceable* — so completion and traceability stop being two mechanisms. Each operation owner adds
+**one emit call**, and their kind becomes completable with no further runtime work. The documentation
+layer never learns what a consent or a lot IS.
+
+Recorded as **`completionPlan`, not `completion`.** Nothing emits these events yet, so the audit must
+keep reporting those nine kinds as uncompletable — and it does, unchanged, after the declaration. A
+registry that scored itself on intentions would be worse than no registry.
+
+### Sequencing risk worth naming
+
+AgentCF's evidence-alias fix repairs field resolution for the 27-of-36 dotted rule fields that never
+match today. It is structurally safe — with no alias map the evaluator is byte-identical to current
+behaviour — but `engine_configs type=evidence_schema` **is** published (38 fields), so it activates on
+deploy rather than lying dormant.
+
+Activating it makes many more rules fire. With nine kinds still uncompletable, that means encounters
+accumulate requirements nothing can clear, and `close` becomes *less* reachable. **Completion paths
+should land before alias activation** — or activation should be held.
+
+The honest counter-argument: that same fix is why `AES-EXPIRED-PRODUCT`, `AES-LOT-TRACEABILITY` and
+`AES-GFE-MISSING` never fire. Safety rules that never fire may well outrank tidier demo output. That
+is a founder trade, not a lane trade.
