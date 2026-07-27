@@ -416,3 +416,50 @@ requirement so a demo passes is a founder's decision, not a lane's.
 27-of-36 dotted rule fields that currently never match, so more aesthetic rules — several of which
 also require photographs — will begin firing once it lands. The capture surface is better built
 before that, not after.
+
+---
+
+## 2026-07-27 (later still) — A recommendation now carries its action, and the workflow seed had quietly drifted
+
+### Recommendations are actionable, and the gaps are counted
+
+Each recommendation now resolves its kind against the operations registry and carries
+`{name, endpoint, status, input, satisfiedBy}`. The engine no longer says "a Diabetic Foot Exam
+should exist" and leave the clinician to find the screen.
+
+The binding is metadata, so adding a kind or repointing an endpoint is a definition change rather
+than a deploy, and a missing registry degrades to recommendations-without-actions instead of taking
+inference down — the recommendation is still correct without an action attached.
+
+It also **counts what it cannot do**: `actionable` per recommendation, plus `unactionableCount` and
+`unactionableKinds`. That instrument is what turned `requirePhotograph` from a suspicion into the
+measured, reproducible dead end recorded above. Kinds that are engine semantics — `alert`,
+`blockSign`, `launchWorkflow` — are legitimately unbound and are deliberately *not* counted as gaps.
+
+### The workflow seed had drifted from live, twice, both silently
+
+`primary-visit` is seeded with `seedGlobalIfAbsent` and **the DB row wins once seeded**. The seed is
+therefore only ever exercised on a fresh or restaged environment — which is exactly why nobody had
+noticed it no longer matched:
+
+| Divergence | What a restaged environment would have got |
+|---|---|
+| All **six** evidence preconditions lived only in the DB row | checkin, encounter, orders, checkout, claim and close all revert to status-driven — the evidence→workflow half of this directive quietly not running, with every endpoint still answering 200 |
+| **`registration_review`** lived only in the DB row (seed had 10 steps, live has 11) | An entire workflow step missing |
+
+Both are fixed in the seed, verified field-by-field against the live row. The live definition is now
+exported to `docs/clinical-documentation/workflow-primary-visit.json`, and the publisher reports it
+as *identical* to live — which is the proof the export is faithful rather than approximate.
+
+**The general rule this establishes:** anything seeded with `seedGlobalIfAbsent` and later edited by
+a live PUT has this exposure, in any lane. `bin/publish-definition.mjs --check` exits non-zero on
+drift between a committed definition and live. Now that `POST /api/staging/clear-all-data` exists,
+"it only matters on a fresh environment" has stopped being hypothetical.
+
+### Publishing is not shipping — third instance in one night
+
+Three definitions in this lane existed only as live PUTs: the operations registry (which was
+**already lost** — live held 2 of the entries it should have held, with no commit anywhere that ever
+wrote the rest), the documentation worklist, and the primary-visit evidence preconditions. All three
+are now in source control behind one generic publisher that reads back and compares before claiming
+success.
