@@ -116,6 +116,16 @@ lane is dormant, so **AgentDB may make the change**, preserving the existing `no
 (3) **Principle ruled: the canonical document is the ONE source of coding input** — once the
 fallback lands, no new caller may flatten and paste note text (register-gated).
 
+**PI-3 RULED — workflow step-completion evaluation (the `statusIn` fork, AgentDLP 2026-07-27).**
+Three options were routed through the funnel; **ruled: reuse the board projection now** (the one
+existing entity-status→journey mapping; the workflow definition already declares `lanes`/`laneOrder`/
+`instanceSource` — the metadata models the relationship), with a characterization check asserting
+lane-derivation agrees with the declared `statusIn` on fixtures. Per-entity reads in the workflow
+engine REJECTED (entity knowledge in the runtime + per-entity rot). **Generic `read(entity,…)` —
+the Unified Persistence Contract — is the ruled DESTINATION**: built once, deliberately, as its own
+platform increment (owner TBD with the founder's phase plan); workflow completion migrates onto it
+when it exists.
+
 **PI-2 RULED — CARC/RARC raw reads (AgentDB self-disclosure) are NOT a violation.** Measured: no
 generated CRUD exists for those tables and they are absent from the canonical DDL — there is nothing
 to bypass; the real finding is a **catalog gap**. Ruling: keep the reads with a
