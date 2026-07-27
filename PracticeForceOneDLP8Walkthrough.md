@@ -31,17 +31,17 @@ observer should believe: this clinic could actually run here."*
 
 | | |
 |---|---|
-| **Result** | **36 passed · 0 failed · 2 architectural gaps** |
-| Run id | `dlp8-1785165668514` |
-| When | 2026-07-27 15:21 UTC |
+| **Result** | **37 passed · 0 failed · 2 architectural gaps** |
+| Run id | `dlp8-1785168172769` |
+| When | 2026-07-27 16:02 UTC |
 | Target | `https://claimsprocessing-api-jlf45pqlma-uc.a.run.app` (staging) |
 | Build | `3.1.448+build.1993.2bbb0d0d…` · commit `92b9eac7d` · `gitDirty=false` |
 | Rule pack | `cdie-rules v1.0` |
 | Practice | `a7e14cc0-…` Bay Area Cardiology |
-| Trace | `bin/dlp8-results/dlp8-verify-2026-07-27T1521.log` |
+| Trace | `bin/dlp8-results/dlp8-verify-2026-07-27T1602.log` |
 
 **Two things that change how the numbers read.** The environment was **restaged** shortly before this
-run, so cumulative counts are small (20 document versions, 5 charge-review rows) — those are volume,
+run, so cumulative counts are small (3 document versions on a freshly cleaned database, 5 charge-review rows) — those are volume,
 not assertions. And the deployed build does **not** yet carry two committed fixes: the claims NOT NULL
 gate (`8de0a8e74`) and the patient-medications ID fix (`9749bd78d`).
 
@@ -69,15 +69,55 @@ staging:
 
 | artefact | id |
 |---|---|
-| portal identity | `dlp8_1785164391202@test.practiceforceone.local` |
-| portal user | `58c4ba8f-…` |
-| patient chart | `fedae76e-…` |
-| appointment | `ee5358b5-…` |
-| encounter | `01a9ceac-…` |
-| clinical document | `06d9e3e9-…` |
-| claim | `e0e913f3-…` |
+| portal identity | `dlp-8-1785168172769@test.practiceforceone.local` |
+| portal user | `04bb9cdf-…` |
+| patient chart | `4e412098-…` |
+| appointment | `d692020b-…` |
+| encounter | `419a065d-…` |
+| clinical document | `03ccc927-…` |
+| claim | `89bc498c-…` |
 
 Each run self-provisions a new identity and never reuses a previous one.
+
+&nbsp;
+
+---
+
+# Act 0 — The day starts on a clean chart
+
+### 0. Previous runs are scrubbed before this one begins · **PASS**
+
+- **What it proves** — the run you are about to read was not flattered by leftovers from the last one.
+  Every artefact below was created by THIS execution.
+- **The call** — `POST /api/staging/clear-dlp {dryRun:false, confirm:true, runId:"8"}`
+- **Observed** — HTTP 200. On a repeat run this removes **29 rows across 17 tables** — patients,
+  encounters, appointments, claims, patient_insurances, encounter_diagnoses, clinical_orders,
+  portal_users, sessions, audit events — exactly one previous run’s chain, in dependency order.
+
+> ### Why the scrub is at the FRONT, and what survives
+>
+> Founder, 2026-07-26: *“when the DLP is finished, leave the evidence in tact.”*
+> Founder, 2026-07-27: *“I want it scrubbed as a first step… I need to see left over evidence of the run.”*
+>
+> Scrubbing at the **start** is what satisfies both. When a run finishes, **nothing is deleted** —
+> its patient, encounter, documents, recommendations, evidence rows, claim and follow-up appointment
+> are all still there to inspect, and their ids are printed in the trace. They survive until the
+> **next** run begins. There is no teardown at the end of this harness and there must not be one.
+>
+> Everything in Appendix A was read back out of the database **after** the run finished, which is only
+> possible because of that.
+
+**Scope, precisely.** The scrubber is identity-scoped by a compiled-in pattern anchored on
+`@test.practiceforceone.local` — a suffix no real account can hold — and `runId: "8"` narrows it to
+this journey, so DLP5/DLP6/DLP7 fixtures are never in scope. It never touches users, organizations,
+practices, providers or reference data.
+
+**A defect this exposed.** DLP8 used to mint identities as `dlp8_<stamp>@…` while the scrubber matched
+`dlp-<runId>%@…`. Digit-then-underscore cannot match that pattern, so the scrubber reported **0 rows
+for `all=true`** while ten DLP8 patients accumulated in a 54-patient demo practice — the fixtures were
+unreachable by the very tool built to remove them, and nothing surfaced it because “0 rows removed” is
+indistinguishable from “already clean”. DLP8 now mints `dlp-8-<stamp>@…`, which the existing capability
+already understands.
 
 &nbsp;
 
@@ -105,7 +145,7 @@ Each run self-provisions a new identity and never reuses a previous one.
 ### 3. Staff review creates the chart · **PASS**
 
 - **The call** — `PUT /api/admin/portal-users/{id}/create-patient` · **Observed** — HTTP 200,
-  `patientId=fedae76e-…`.
+  `patientId=4e412098-…`.
 - **Under the hood** — provisional-first is on, so review **promotes** the existing chart rather than
   creating a second one. The merge's large create block is dead for portal registrants.
 
@@ -284,7 +324,7 @@ Exam"**.
 | **11** | document signs | HTTP 200 |
 | **12** | **signed document is content-locked** | edit after sign → **HTTP 409** (any 2xx is a failure) |
 | **13** | amendment creates a new version, original preserved | HTTP 201, `versionNo=2` |
-| **14** | every version retrievable from the chart | 20 versions |
+| **14** | every version retrievable from the chart | 3 versions |
 
 Step 12 is the medico-legal guarantee, and the only step that passes by **refusing** an action.
 
@@ -298,7 +338,7 @@ Step 12 is the medico-legal guarantee, and the only step that passes by **refusi
 |---|---|---|
 | **15** | charge review reachable | HTTP 200, 5 rows |
 | **16** | **claim created from the coverage the portal supplied** | HTTP 201 |
-| **17** | claim retrievable | HTTP 200, claim `e0e913f3-…` |
+| **17** | claim retrievable | HTTP 200, claim `89bc498c-…` |
 
 Step 16 is the real portal→claims link: the insurance **Marcus typed into the portal** became a
 `patient_insurances` row with a resolved payer, and *that* coverage is what bills. The journey looks
@@ -374,7 +414,7 @@ platform.
 
 ## What DLP8 got wrong about the platform — recorded deliberately
 
-DLP8 previously reported **13 passed / 5 failed / 6 gaps**. It now reports **36 / 0 / 2**. Almost none
+DLP8 previously reported **13 passed / 5 failed / 6 gaps**. It now reports **37 / 0 / 2**. Almost none
 of that change was platform work:
 
 | step | reported as | actually |
@@ -479,46 +519,46 @@ Reproducible — the requirement in *"every inference must be reproducible."*
 
 ## A.5 The persisted artefacts from this run
 
-Not a summary — the actual rows, from run `dlp8-1785165668514`
-(patient `cf5abefe-5292-44cf-beb8-e924244b89c0`, encounter `0fef65a5-168b-4128-bfcb-e98a91832120`).
+Not a summary — the actual rows, from run `dlp8-1785168172769`
+(patient `4e412098-8fe3-412a-a98e-3b22c09d58e2`, encounter `419a065d-c724-4eaa-a00c-3869d2761c21`).
 
 **`CLINICAL_EVIDENCE` — the six facts the engine reasoned over:**
 
 ```
-d0e91718-40c1-46f9-8095-7d0437c3fd97  encounterType  = "office_visit"
-965594b5-5171-443c-833f-72df85794ace  age            = "54"
-ab102d4a-a31e-48d5-b748-e4dfc4e71c33  diagnoses      = ["Type 2 diabetes mellitus with diabetic polyneuropathy"]
-f6ada44b-fe81-4a16-8a96-b6970f6bf3d5  chiefComplaint = "Diabetes follow-up; foot numbness"
-cf611533-d09e-4ee1-8afb-c61de72d9f15  sex            = "M"
-e8ac9636-f6db-44b0-b472-d2d50d8b2b6c  patientId      = "cf5abefe-…"
+ff5817c5-2198-4855-8507-327b671724e0  encounterType  = "office_visit"
+cf0493e0-d456-44df-b44d-f89872a1fe11  age            = "54"
+b30d0bce-80da-42d2-a8ef-aff6a6c8264c  diagnoses      = ["Type 2 diabetes mellitus with diabetic polyneuropathy"]
+2cc5daa1-1565-41e3-9861-a22ad4313584  chiefComplaint = "Diabetes follow-up; foot numbness"
+da22081f-ed25-4980-b7c7-5cc61fbdaf5b  sex            = "M"
+4d1eb698-ed6f-4d3b-9a63-c97bbcdff953  patientId      = "4e412098-…"
 ```
 
-Rows `ab102d4a` and `f6ada44b` are the two halves of the conjunction in A.1. They are why this
+Rows `b30d0bce` (diagnoses) and `2cc5daa1` (chiefComplaint) are the two halves of the conjunction in A.1. They are why this
 encounter gets a foot exam.
 
 **`DOCUMENTATION_RECOMMENDATION` — all seven rows, each carrying its rule and its evidence:**
 
 | id | formType | necessity | moduleKey | rule (from `reason`) | evidence ids | status |
 |---|---|---|---|---|---|---|
-| `efe49643…` | `diabetic_foot_exam` | required | requireDocument | CLIN-DIABETIC-FOOT | 6 | **satisfied** |
-| `733f40e9…` | `neuropathy_assessment` | required | requireDocument | CLIN-DIABETIC-FOOT | 6 | open |
-| `ae54cfce…` | `foot_risk` | required | requireSection | CLIN-DIABETIC-FOOT | 6 | open |
-| `a211d7fa…` | `a1c_review` | required | requireSection | CLIN-DIABETES-A1C | 6 | open |
-| `edfbcbcf…` | `education_foot_care` | triggered | triggerEducation | CLIN-DIABETIC-FOOT | 6 | open |
-| `68879c97…` | `followup_interval` | triggered | triggerFollowUp | CLIN-DIABETIC-FOOT | 6 | open |
-| `923d2732…` | `quality_measures_diabetes` | triggered | triggerQualityReporting | CLIN-DIABETES-A1C | 6 | open |
+| `25fb0ac9…` | `diabetic_foot_exam` | required | requireDocument | CLIN-DIABETIC-FOOT | 6 | **satisfied** |
+| `eec1d736…` | `neuropathy_assessment` | required | requireDocument | CLIN-DIABETIC-FOOT | 6 | open |
+| `3c54d82e…` | `foot_risk` | required | requireSection | CLIN-DIABETIC-FOOT | 6 | open |
+| `600dfabb…` | `a1c_review` | required | requireSection | CLIN-DIABETES-A1C | 6 | open |
+| `ea39e235…` | `education_foot_care` | triggered | triggerEducation | CLIN-DIABETIC-FOOT | 6 | open |
+| `1b4f1a2c…` | `followup_interval` | triggered | triggerFollowUp | CLIN-DIABETIC-FOOT | 6 | open |
+| `2f1875e6…` | `quality_measures_diabetes` | triggered | triggerQualityReporting | CLIN-DIABETES-A1C | 6 | open |
 
-The first row's `documentId` is `03a7863e-5767-4574-b379-2707ba4536bd` — the document created when the
+The first row's `documentId` is `530fff8f-5a82-4357-be91-710845193b7c` — the document created when the
 clinician accepted it (step 8d2). The recommendation and the document it produced point at each other.
 
-**`GET /api/documentation-recommendations/efe49643…/explain` — verbatim:**
+**`GET /api/documentation-recommendations/25fb0ac9…/explain` — verbatim:**
 
 ```
 explainable          : true
 evidenceCount        : 6
-satisfiedByDocumentId: 03a7863e-5767-4574-b379-2707ba4536bd
+satisfiedByDocumentId: 530fff8f-5a82-4357-be91-710845193b7c
 because (resolved facts, not a restatement of the rule):
-   patientId      = "cf5abefe-5292-44cf-beb8-e924244b89c0"
+   patientId      = "4e412098-8fe3-412a-a98e-3b22c09d58e2"
    sex            = "M"
    chiefComplaint = "Diabetes follow-up; foot numbness"
    diagnoses      = ["Type 2 diabetes mellitus with diabetic polyneuropathy"]
