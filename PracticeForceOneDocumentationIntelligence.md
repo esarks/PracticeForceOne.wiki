@@ -515,3 +515,30 @@ and then blocks at `close` on `requirePhotograph`, which no endpoint in the prod
 **Together:** one journey has an engine with no evidence to reason over; the other has evidence, sound
 reasoning, and nowhere to perform the work. Neither is a defect in inference — which is worth stating
 plainly, because "the demo shows nothing" and "the engine doesn't work" are easy to confuse.
+
+### Closing the loop had to work in both directions
+
+Satisfying a recommendation from evidence was one-directional, and probing the live endpoint — rather
+than re-reading it — exposed what that costs:
+
+```
+signed diabetic_foot_exam -> reconcile -> satisfied
+POST /clinical-documents/{id}/void
+  recommendation: status=satisfied, documentId=<the voided document>
+re-run reconcile -> voidedIgnored=1, recommendation NOT reopened
+```
+
+`/state` blocks only on OPEN recommendations, so the step stayed clear: a required document had been
+explicitly retracted and the encounter could still close on it. Voiding means *this should never have
+existed*, so the requirement it discharged must come back. Reconcile now reopens any recommendation
+whose satisfying document is no longer valid evidence, clears the stale pointer, and reports
+`reopenedCount` so the correction is visible instead of silent.
+
+It reopens **only rows the platform itself closed** (`ACTED_BY = system:cdie-reconcile` with a
+document). A recommendation a clinician satisfied by judgement is theirs; the platform must not
+reopen a human decision because it cannot find the paperwork it expected.
+
+**The lesson worth keeping:** the reconcile endpoint passed every test written for it and had been
+verified end-to-end. The defect only appeared when the question changed from "does closing work?" to
+"what happens when the evidence is taken away?" — an endpoint that is right in the forward direction
+is not automatically right when the world moves backwards.
