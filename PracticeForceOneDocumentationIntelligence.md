@@ -666,3 +666,28 @@ should land before alias activation** — or activation should be held.
 The honest counter-argument: that same fix is why `AES-EXPIRED-PRODUCT`, `AES-LOT-TRACEABILITY` and
 `AES-GFE-MISSING` never fire. Safety rules that never fire may well outrank tidier demo output. That
 is a founder trade, not a lane trade.
+
+### Amendment is ordinary, and it broke the reopen logic
+
+Probing the amend path on live before trusting reasoning about it: amending leaves v1 **signed and
+locked** and creates a v2 **draft**, so two documents of one form type coexist on an encounter as a
+matter of course.
+
+```
+4b379376  v2  status=draft   amends=e8257ca4
+e8257ca4  v1  status=signed  locked=true
+```
+
+That breaks the reopen pass added earlier the same day. Once v2 is signed there are two valid
+documents; voiding v1 would reopen a recommendation that v2 plainly satisfies, and the next reconcile
+call would immediately close it again. **A requirement blinking open and shut is churn a clinician
+sees and cannot explain.**
+
+Reconcile now **re-points**: if the named document is no longer evidence but another valid document of
+the same type exists, the recommendation stays satisfied and its `DOCUMENT_ID` moves to the surviving
+document. It reopens only when no evidence remains — which is what "the documentation no longer
+exists" actually means. Reported as `repointedCount` so a pointer moving is visible, not silent.
+
+The lesson repeats from the void case: forward-direction correctness says nothing about what happens
+when the world moves sideways. Voiding was one question; amending was a different one, and the answer
+to the first was wrong for the second.
