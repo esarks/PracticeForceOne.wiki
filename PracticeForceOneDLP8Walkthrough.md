@@ -34,14 +34,14 @@ observer should believe: this clinic could actually run here."*
 
 | | |
 |---|---|
-| **Result** | **37 passed · 0 failed · 2 architectural gaps** |
-| Run id | `dlp8-1785168840346` |
-| When | 2026-07-27 16:14 UTC |
+| **Result** | **42 passed · 0 failed · 1 architectural gap** |
+| Run id | `dlp8-1785182384248` |
+| When | 2026-07-27 19:59 UTC |
 | Target | `https://claimsprocessing-api-jlf45pqlma-uc.a.run.app` (staging) |
-| Build | `3.1.448+build.1993.2bbb0d0d…` · commit `92b9eac7d` · `gitDirty=false` |
+| Build | `3.1.448+build.2000.98bb8311…` · commit `98bb8311` |
 | Rule pack | `cdie-rules v1.0` |
 | Practice | `a7e14cc0-…` Bay Area Cardiology |
-| Trace | `bin/dlp8-results/dlp8-verify-2026-07-27T1614.log` |
+| Trace | `bin/dlp8-results/dlp8-verify-2026-07-27T1959.log` · payloads `dlp8-payloads-2026-07-27T1959.json` (52 calls) |
 
 **Two things that change how the numbers read.** The environment was **restaged** shortly before this
 run, so cumulative counts are small (3 document versions on a freshly cleaned database, 5 charge-review rows) — those are volume,
@@ -72,13 +72,13 @@ staging:
 
 | artefact | id |
 |---|---|
-| portal identity | `dlp-8-1785168840346@test.practiceforceone.local` |
-| portal user | `60b3ccd3-…` |
-| patient chart | `337b4a0c-…` |
-| appointment | `898a1302-…` |
-| encounter | `e8b7f1ca-…` |
-| clinical document | `c662d69d-…` |
-| claim | `01dc3409-…` |
+| portal identity | `dlp-8-1785182384248@test.practiceforceone.local` |
+| portal user | `49a27cdd-…` |
+| patient chart | `fb95e0fd-…` |
+| appointment | `7d7b0583-…` |
+| encounter | `9e3e78c8-…` |
+| clinical document | `e0099b27-…` |
+| claim | `44ff661d-…` |
 
 Each run self-provisions a new identity and never reuses a previous one.
 
@@ -128,7 +128,7 @@ already understands.
 
 # Act I — Marcus arrives before the clinic opens
 
-> Every payload below is **verbatim** from run `dlp8-1785168840346`, captured by the harness itself
+> Every payload below is **verbatim** from run `dlp8-1785182384248`, captured by the harness itself
 > into `bin/dlp8-results/dlp8-payloads-latest.json` (46 calls). Passwords and tokens are the only
 > things redacted. Nothing here is retyped or summarised.
 
@@ -141,34 +141,97 @@ already understands.
 **What Marcus actually sent:**
 
 ```json
-{ "email": "dlp-8-1785168840346@test.practiceforceone.local",
+
+{
+  "email": "dlp-8-1785182384248@test.practiceforceone.local",
   "password": "«redacted»",
-  "firstName": "Marcus", "lastName": "Whitfield-40346", "dateOfBirth": "1972-03-08",
-  "phone": "7275550808", "gender": "male",
-  "intakeType": "new_patient", "clinicIdentifier": "a7e14cc0-a491-40d2-8c0f-40c74bfb6874",
-  "addressLine1": "18 Journey Way", "city": "St. Petersburg", "state": "FL", "zipCode": "33701",
-  "insurancePayer": "Florida Blue", "insuranceMemberId": "DLP8840346", "insurancePlanType": "ppo",
-  "currentMedications": "Metformin 500mg BID", "allergies": "Penicillin - rash",
+  "confirmPassword": "«redacted»",
+  "intakeType": "new_patient",
+  "clinicIdentifier": "a7e14cc0-a491-40d2-8c0f-40c74bfb6874",
+  "firstName": "Marcus",
+  "lastName": "Whitfield-84248",
+  "dateOfBirth": "1972-03-08",
+  "gender": "male",
+  "phone": "7275550808",
+  "phoneCell": "7275550808",
+  "ssnLastFour": "4417",
+  "race": "white",
+  "ethnicity": "not_hispanic",
+  "preferredLanguage": "English",
+  "maritalStatus": "married",
+  "veteranStatus": "yes",
+  "employer": "Pinellas County Schools",
+  "occupation": "Facilities supervisor",
+  "addressLine1": "18 Journey Way",
+  "addressLine2": "Apt 4B",
+  "city": "St. Petersburg",
+  "state": "FL",
+  "zipCode": "33701",
+  "emergencyContactName": "Dana Whitfield",
+  "emergencyContactPhone": "7275550142",
+  "emergencyContactRelationship": "spouse",
+  "insurancePayer": "Florida Blue",
+  "insurancePlanName": "BlueOptions 1421",
+  "insuranceMemberId": "DLP8384248",
+  "insuranceGroupNumber": "GRP-88213",
+  "insurancePlanType": "ppo",
+  "subscriberName": "Marcus Whitfield",
+  "subscriberDateOfBirth": "1972-03-08",
+  "relationshipToSubscriber": "self",
+  "medicareCoverageType": "none",
+  "additionalInsuranceStatus": "yes",
+  "secondaryInsurancePayer": "Cigna",
+  "secondaryInsurancePlanName": "Open Access Plus",
+  "secondaryInsuranceMemberId": "SEC384248",
+  "secondaryInsuranceGroupNumber": "GRP-40771",
+  "secondaryInsurancePlanType": "ppo",
+  "secondarySubscriberName": "Dana Whitfield",
+  "secondarySubscriberDateOfBirth": "1974-11-02",
+  "secondaryRelationshipToSubscriber": "spouse",
+  "tertiaryInsuranceStatus": "no",
+  "visitReason": "Feet have felt numb and tingly for about six weeks, worse at night.",
+  "currentMedications": "Metformin 500mg BID; Lisinopril 10mg daily",
+  "allergies": "Penicillin - rash",
   "medicalConditions": "Type 2 diabetes",
-  "race": "white", "ethnicity": "not_hispanic", "preferredLanguage": "English",
-  "consentToTreat": true, "hipaaAcknowledgement": true,
-  "financialResponsibilityAccepted": true, "finalApproval": true }
+  "medicalHistory": "Appendectomy 1998. No hospitalisations in the last 5 years.",
+  "familyHistory": "Father type 2 diabetes; mother hypertension.",
+  "consentToTreat": true,
+  "hipaaAcknowledgement": true,
+  "financialResponsibilityAccepted": true,
+  "financialResponsibilityNotes": "Prefers monthly statements by email.",
+  "assignmentOfBenefits": true,
+  "releaseOfInformation": true,
+  "telehealthConsent": true,
+  "consentToShare": true,
+  "intakeAcknowledgement": true,
+  "finalApproval": true
+}
 ```
 
 **What came back — HTTP 200:**
 
 ```json
-{ "success": true,
+
+{
+  "success": true,
   "data": {
-    "user": { "id": "60b3ccd3-067f-4ca3-ac23-2cc028128699",
-              "email": "dlp-8-1785168840346@test.practiceforceone.local",
-              "firstName": "Marcus", "lastName": "Whitfield-40346" },
-    "patientEstablishment": { "id": "3e9c09d7-0140-49bd-bf98-5deba6481102",
-                              "status": "pending_review",
-                              "matchStatus": "pending_patient_creation",
-                              "patientLifecycleStatus": "prospective_patient" },
-    "emailConfirmationRequired": true, "verificationCode": "999450" },
-  "timestamp": "2026-07-27T16:14:04.460347962Z" }
+    "user": {
+      "id": "49a27cdd-9a40-4b84-a64b-e8df0566acca",
+      "email": "dlp-8-1785182384248@test.practiceforceone.local",
+      "firstName": "Marcus",
+      "lastName": "Whitfield-84248"
+    },
+    "patientEstablishment": {
+      "id": "fc56ecb1-cb3a-4990-93ff-2756c86f1f56",
+      "status": "pending_review",
+      "matchStatus": "pending_patient_creation",
+      "patientLifecycleStatus": "prospective_patient"
+    },
+    "emailConfirmationRequired": true,
+    "verificationCode": "403686"
+  },
+  "timestamp": "2026-07-27T19:59:48.808657190Z"
+}
 ```
 
 Read the response carefully — it is doing three things at once. It creates a **portal account**
@@ -190,24 +253,26 @@ to attach to and did not find one.
 **The actual row the front desk sees:**
 
 ```json
-{ "lastName": "Whitfield-40346",
-  "matchedPatientId": "337b4a0c-858a-4a8c-9995-9a1ea3a73414",
+
+{
+  "lastName": "Whitfield-84248",
+  "matchedPatientId": "fb95e0fd-4746-42da-b5f4-cefec9ebb161",
   "practiceName": "Bay Area Cardiology",
-  "createdAt": "2026-07-27 16:14:03.18",
+  "status": "pending_review",
   "patientForms": [
-    { "sourceId": "3e9c09d7-0140-49bd-bf98-5deba6481102",
-      "requestedLegalName": "Marcus Whitfield-40346",
-      "patientId": "337b4a0c-858a-4a8c-9995-9a1ea3a73414",
-      "requestedClinicIdentifier": "a7e14cc0-a491-40d2-8c0f-40c74bfb6874",
-      "requestedEmail": "dlp-8-1785168840346@test.practiceforceone.local",
-      "requestedDob": "1972-03-08",
-      "requestedAddress": "{\"addressLine1\":\"18 Journey Way\",\"addressLine2\":\"\",\"city\":\"St. Petersburg\",\"state\":\"FL\",\"zipCode\":\"33701\",\"gender\":\"male\",\"preferredLanguage\":\"English\"}",
-      "createdAt": "2026-07-27 16:14:03.207043" } ] }
+    {
+      "sourceId": "fc56ecb1-cb3a-4990-93ff-2756c86f1f56",
+      "requestedLegalName": "Marcus Whitfield-84248",
+      "patientId": "fb95e0fd-4746-42da-b5f4-cefec9ebb161",
+      "requestedAddress": "{\"addressLine1\":\"18 Journey Way\",\"addressLine2\":\"Apt 4B\",\"city\":\"St. Petersburg\",\"state\":\"FL\",\"zipCode\":\"33701\",\"gender\":\"male\",\"preferredLanguage\":\"English\"}"
+    }
+  ]
+}
 ```
 
 Two details worth noticing, because they are the mechanics of provisional-first:
 
-1. **`matchedPatientId` is already populated** — `337b4a0c…`. A chart exists *before any staff member
+1. **`matchedPatientId` is already populated** — `fb95e0fd…`. A chart exists *before any staff member
    has looked at this*. That is the provisional chart, created inside the registration transaction.
 2. **`requestedAddress` is a JSON blob**, not columns. The intake answers are held as a **submitted
    document** distinct from the chart, so what the patient *claimed* stays separable from what the
@@ -215,34 +280,43 @@ Two details worth noticing, because they are the mechanics of provisional-first:
 
 ### 3. Staff review creates the chart · **PASS**
 
-- **The call** — `PUT /api/admin/portal-users/60b3ccd3-…/create-patient` with body `{"status":"active"}`
+- **The call** — `PUT /api/admin/portal-users/49a27cdd-…/create-patient` with body `{"status":"active"}`
 
 **The actual response — HTTP 200:**
 
 ```json
-{ "success": true,
-  "message": "Patient chart created or linked from portal account",
-  "oldStatus": "pending_review",
-  "createdPatients": 0,
-  "approvedRequests": 1,
-  "linkedForms": 1,
-  "activatedRelationships": 1,
+
+{
   "confirmedActiveRelationships": 1,
-  "submittedInsuranceEvidence": 1,
-  "promotionCandidateInsurances": 1,
-  "promotedInsurances": 1,
-  "promotedMedications": 0,
+  "message": "Patient chart created or linked from portal account",
+  "createdPatients": 0,
+  "promotionCandidateInsurances": 2,
+  "approvedRequests": 1,
+  "activatedRelationships": 1,
+  "oldStatus": "pending_review",
+  "success": true,
   "canonicalPatientReadable": true,
-  "patient": { "id": "337b4a0c-858a-4a8c-9995-9a1ea3a73414",
-               "name": "Marcus Whitfield-40346",
-               "practiceId": "a7e14cc0-a491-40d2-8c0f-40c74bfb6874",
-               "dateOfBirth": "1972-03-08",
-               "email": "dlp-8-1785168840346@test.practiceforceone.local",
-               "exists": true } }
+  "patient": {
+    "practiceId": "a7e14cc0-a491-40d2-8c0f-40c74bfb6874",
+    "name": "Marcus Whitfield-84248",
+    "exists": true,
+    "dateOfBirth": "1972-03-08",
+    "id": "fb95e0fd-4746-42da-b5f4-cefec9ebb161",
+    "email": "dlp-8-1785182384248@test.practiceforceone.local"
+  },
+  "promotedInsurances": 2,
+  "promotedMedications": 0,
+  "id": "49a27cdd-9a40-4b84-a64b-e8df0566acca",
+  "submittedInsuranceEvidence": 2,
+  "email": "dlp-8-1785182384248@test.practiceforceone.local",
+  "linkedForms": 1,
+  "promotedCardImages": 0,
+  "status": "active"
+}
 ```
 
 **`"createdPatients": 0` is the evidence for the claim.** Review did *not* create a chart — it
-**promoted** the provisional one made at registration, and returned the same `337b4a0c…` id that was
+**promoted** the provisional one made at registration, and returned the same `fb95e0fd…` id that was
 already sitting in `matchedPatientId` at step 2. Provisional-first is not a description of intent
 here; it is visible in the counter. The merge's large `if (!patientExists)` create block never ran,
 which is exactly why it must not be treated as the mapping of record.
@@ -255,19 +329,32 @@ a structured medication — see the known defect at step 7c.
 
 ### 4. The portal answers actually persisted · **PASS — 7/7**
 
-- **The call** — `GET /api/patients/337b4a0c-…`
+- **The call** — `GET /api/patients/fb95e0fd-…`
 
 **The stored chart, field by field** (note the payload is snake_case):
 
 ```
-first_name            = "Marcus"              race                = "white"
-last_name             = "Whitfield-40346"     ethnicity           = "not_hispanic"
-date_of_birth         = "1972-03-08"          preferred_language  = "English"
-gender                = "M"                   medical_conditions  = "Type 2 diabetes"
-address_line1         = "18 Journey Way"      allergies_text      = "Penicillin - rash"
-city                  = "St. Petersburg"      consent_to_treat    = "true"
-state                 = "FL"                  hipaa_acknowledgement = "true"
-zip_code              = "33701"               phone_cell          = "7275550808"
+  first_name               = "Marcus"
+  last_name                = "Whitfield-84248"
+  date_of_birth            = "1972-03-08"
+  gender                   = "M"
+  address_line1            = "18 Journey Way"
+  city                     = "St. Petersburg"
+  state                    = "FL"
+  zip_code                 = "33701"
+  race                     = "white"
+  ethnicity                = "not_hispanic"
+  preferred_language       = "English"
+  marital_status           = "married"
+  veteran_status           = "yes"
+  employer                 = "Pinellas County Schools"
+  occupation               = "Facilities supervisor"
+  medical_conditions       = "Type 2 diabetes"
+  allergies_text           = "Penicillin - rash"
+  appointment_reason       = "Feet have felt numb and tingly for about six weeks, worse at night."
+  chart_status             = "active"
+  consent_to_treat         = "true"
+  hipaa_acknowledgement    = "true"
 ```
 
 Three of these are the fix from 2026-07-27 and would have been **empty** the day before:
@@ -282,11 +369,33 @@ returns `financialResponsibilityAccepted: true` and `finalApproval: true`. So th
 six of the eight consents and the packet read exposes all eight. The data is right; two readers
 disagree about what to show. Worth resolving, and not something a green tick would ever have surfaced.
 
-### 4b. Chart carries a review status · **GAP**
+### 4b. Chart carries a review status · **PASS**
 
-`chart_status` is not exposed by `GET /api/patients/{id}` — the column exists and is written, but the
-generated JEO does not carry it yet. Reporting a pass would claim a verified review lifecycle that
-nothing can see.
+`chartStatus=active`. The provisional → active review lifecycle is now visible to every consumer of
+the chart. This was a GAP on every run until 2026-07-27: the column existed and was written, but
+`GET /api/patients/{id}` did not return it, so nothing could see the lifecycle. Closed with the same
+sanctioned raw-read bridge PROV-2 already uses on this same column, because the locally generated JEO
+still has no `getCHART_STATUS` (the two-phase pattern).
+
+### 4c. Every answer the patient gave reaches its canonical destination · **GAP — 46/56**
+
+- **What it proves** — not a sample of fields, but *everything Marcus typed*. Step 4 checks seven
+  fields chosen because they had regressed; this checks all 56 answers against the destination that
+  should hold each one.
+- **Observed** — **46/56 placed**: 32 on the chart, 12 in `patient_insurances`, 2 readable via the
+  check-in packet.
+- **Why it is a GAP and not a FAIL** — the shortfall is known, itemised and owned:
+
+| still missing | why |
+|---|---|
+| `ssnLastFour` | **deliberately listed.** A quick fix wrote it in PLAINTEXT past the M8-22 field cipher; reverted. It needs the encrypting path, not a declared mapping |
+| 4 subscriber fields | `SUBSCRIBER_*` columns exist on `patient_insurances`; the insurance promote does not write them |
+| `currentMedications` | the medication write persists nothing (see 7c) |
+| Medicare ×3, `intakeAcknowledgement` | no columns exist — filed with AgentDB |
+
+**This step is why the others are trustworthy.** Its first version scored every insurance answer as
+lost because it only looked at the patients row, while all three cards were landing correctly in
+`patient_insurances`. A test that calls correct behaviour a failure is worse than no test.
 
 ### 5. Check-in prefills identity and consents · **PASS — 3/3, 2/2**
 
@@ -463,8 +572,13 @@ Step 12 is the medico-legal guarantee, and the only step that passes by **refusi
 | step | proves | observed |
 |---|---|---|
 | **15** | charge review reachable | HTTP 200, 5 rows |
+| **15b** | both insurance cards are on file, and the claim bills the **primary** | 2 cards; billing priority 1 — Florida Blue |
 | **16** | **claim created from the coverage the portal supplied** | HTTP 201 |
 | **17** | claim retrievable | HTTP 200, claim `89bc498c-…` |
+
+Step 15b exists because Marcus now gives **two** cards, so "the first row returned" is not good
+enough — the list does not come back in priority order (an audit run returned the tertiary card
+first), and billing the wrong card is invisible until a payer rejects it.
 
 Step 16 is the real portal→claims link: the insurance **Marcus typed into the portal** became a
 `patient_insurances` row with a resolved payer, and *that* coverage is what bills. The journey looks
@@ -499,29 +613,65 @@ note somebody has to remember to action.
 
 ---
 
-# Act VII — Scoping and provenance
+# Act VII — Isolation and provenance
 
-- **18a · PASS** — a document does not leak across the practice filter. Querying a different practice
-  returns 0 rows belonging to this run's practice.
-- **18 · GAP** — cross-**ORG** isolation cannot be proven: this operator is in exactly one org and
-  there is no second-org login. The cross-practice read returns 200, which is **correct** for an
-  in-org admin (scoping is by the token's org, not the query parameter) and therefore proves nothing.
-  **Tenant isolation across orgs is UNVERIFIED, not verified.**
-- **19 · PASS** — build did not change mid-run.
+This is the part that changed most on 2026-07-27, and the change is about **falsifiability** rather
+than a new feature.
+
+### 18b. Another tenant CANNOT read this patient's clinical document · **PASS**
+
+- **The call** — a SECOND organisation's admin token asks for this run's document by id.
+- **Observed** — **HTTP 404**. A 2xx here would mean one organisation can read another's clinical record.
+
+### 18c. Another tenant CANNOT read this patient's chart · **PASS**
+
+**HTTP 404.** A document is not the only PHI worth isolating.
+
+### 18. In-org read still succeeds · **PASS**
+
+**HTTP 200** for the owning org — scoping is by the token's organisation, not by the `practiceId`
+query parameter, so this SHOULD succeed. Together with 18b/18c it establishes both directions:
+allowed where it should be, refused where it must be.
+
+### 18a. A document does not leak across the practice filter · **PASS**
+
+Querying a different practice returns 0 rows belonging to this run's practice.
+
+> ### Why this needed a second tenant, and how it was made
+>
+> Until today every token available belonged to one organisation, so the step could construct the
+> *allowed* case and never the *denied* case. It could not detect a leak: if someone dropped an org
+> predicate from a WHERE clause, DLP8 would have stayed green while records crossed tenants. The
+> earlier version of this step reported **PASS** while admitting in its own detail string that it
+> proved nothing, which is worse than a gap.
+>
+> The tenant is created through the **product's own signup** — `POST /api/auth/register` with an
+> `organizationName`, then `/auth/verify`, which creates the organisation and user atomically. No DB
+> inserts, and no hand-built PBKDF2 hash that could drift out of sync with `PasswordHelper`. It is
+> deliberately **empty** — no practices, no patients, no clinical data — because its only job is to
+> be refused.
+>
+> ⚠ **Known**: `clear-dlp` never touches organisations (the right conservative default for a
+> destructive tool), so one isolation org accumulates per run. If that becomes noise the fix is a
+> single reused fixture org, not teaching a scrubber to delete tenants.
+
+### 19. Build did not change mid-run · **PASS**
+
+`/api/health` is read before and after, so a promote landing mid-run cannot silently change what was
+tested.
 
 &nbsp;
 
 ---
 
-# The two remaining gaps
+# The one remaining gap
 
 | gap | owner | statement |
 |---|---|---|
-| 4b | data layer | `chart_status` is not exposed by `GET /api/patients/{id}` |
-| 18 | security | cross-org isolation is unprovable with a single-org token |
+| 4c | shared | 46/56 intake answers reach a canonical destination. Remainder: `ssnLastFour` (needs the encrypting path), 4 subscriber fields, `currentMedications`, and 4 fields with no columns |
 
-Down from six. The four that closed were **not** platform work — they were DLP8 being wrong about the
-platform.
+Down from **six** gaps this morning. Four closed by fixing DLP8's own defects rather than the
+platform's; `chart_status` and cross-tenant isolation closed by fixing the platform.
 
 &nbsp;
 
@@ -540,7 +690,7 @@ platform.
 
 ## What DLP8 got wrong about the platform — recorded deliberately
 
-DLP8 previously reported **13 passed / 5 failed / 6 gaps**. It now reports **37 / 0 / 2**. Almost none
+DLP8 previously reported **13 passed / 5 failed / 6 gaps**. It now reports **42 / 0 / 1**. Almost none
 of that change was platform work:
 
 | step | reported as | actually |
@@ -571,7 +721,7 @@ This appendix is a controlled experiment, not a demonstration. Harness:
 It uses the engine's **GET preview** mode, which evaluates supplied evidence *without persisting*, so
 varying one fact at a time cannot contaminate a real chart.
 
-**Result: 15 assertions, 15 passed, 0 failed**, against build `3.1.448+build.1993.2bbb0d0d…`,
+**Result: 15 assertions, 15 passed, 0 failed**, against build `3.1.448+build.2000.98bb8311…`,
 rule pack **`cdie-rules v1.0`**.
 
 ## A.1 The rule under test, as authored
@@ -645,8 +795,8 @@ Reproducible — the requirement in *"every inference must be reproducible."*
 
 ## A.5 The persisted artefacts from this run
 
-Not a summary — the actual rows, from run `dlp8-1785168840346`
-(patient `337b4a0c-858a-4a8c-9995-9a1ea3a73414`, encounter `e8b7f1ca-ccd9-42ee-8732-32bdcc674acc`).
+Not a summary — the actual rows, from run `dlp8-1785182384248`
+(patient `fb95e0fd-4746-42da-b5f4-cefec9ebb161`, encounter `9e3e78c8-47ea-4861-a612-262af639de79`).
 
 > These ids are live in the database **now** and stay so until the next run's step 0 scrubs them.
 > To read the current run's rows instead, take the ids from `bin/dlp8-results/dlp8-verify-latest.log`.
@@ -654,30 +804,30 @@ Not a summary — the actual rows, from run `dlp8-1785168840346`
 **`CLINICAL_EVIDENCE` — the six facts the engine reasoned over:**
 
 ```
-a85d7d38-26f0-44ae-9f4e-4bc2c057fa38  encounterType  = "office_visit"
-dc3e1d7d-f044-4aaf-b043-b105995b8e59  age            = "54"
-01ebeb9f-ebb1-4c33-a371-5e6d0f958c18  diagnoses      = ["Type 2 diabetes mellitus with diabetic polyneuropathy"]
-b6c69e4f-d8b1-4036-8c6a-fc5658c28141  chiefComplaint = "Diabetes follow-up; foot numbness"
-dfd3f7b8-0400-4091-9cde-53b54c2ec26d  sex            = "M"
-c3702af2-538b-433a-8309-2d705c8dbd4b  patientId      = "337b4a0c-…"
+c1755300-07ed-4ce9-b569-f9b4ec506256  encounterType  = "office_visit"
+e154cbed-bd07-421b-b22e-0514b01ce474  age            = "54"
+7bcb0d45-7330-4861-a762-59c39aaa9da2  diagnoses      = ["Type 2 diabetes mellitus with diabetic polyneuropathy"]
+7f1d57d3-f035-4fda-af6c-4c894453db6d  chiefComplaint = "Diabetes follow-up; foot numbness"
+7b362bb8-f549-4175-8fc3-406149cdba98  sex            = "M"
+394fc870-823b-4ae8-8d3f-7b5c88d9f971  patientId      = "fb95e0fd-…"
 ```
 
-Rows `01ebeb9f` (diagnoses) and `b6c69e4f` (chiefComplaint) are the two halves of the conjunction in A.1. They are why this
+Rows `7bcb0d45` (diagnoses) and `7f1d57d3` (chiefComplaint) are the two halves of the conjunction in A.1. They are why this
 encounter gets a foot exam.
 
 **`DOCUMENTATION_RECOMMENDATION` — all seven rows, each carrying its rule and its evidence:**
 
 | id | formType | necessity | moduleKey | rule (from `reason`) | evidence ids | status |
 |---|---|---|---|---|---|---|
-| `106a7cad…` | `diabetic_foot_exam` | required | requireDocument | CLIN-DIABETIC-FOOT | 6 | **satisfied** |
-| `87ee5877…` | `neuropathy_assessment` | required | requireDocument | CLIN-DIABETIC-FOOT | 6 | open |
-| `b5b6a1a6…` | `foot_risk` | required | requireSection | CLIN-DIABETIC-FOOT | 6 | open |
-| `15b4b687…` | `a1c_review` | required | requireSection | CLIN-DIABETES-A1C | 6 | open |
-| `cbd54a13…` | `education_foot_care` | triggered | triggerEducation | CLIN-DIABETIC-FOOT | 6 | open |
-| `5cdf4f64…` | `followup_interval` | triggered | triggerFollowUp | CLIN-DIABETIC-FOOT | 6 | open |
-| `2d662d62…` | `quality_measures_diabetes` | triggered | triggerQualityReporting | CLIN-DIABETES-A1C | 6 | open |
+| `553b0977…` | `diabetic_foot_exam` | required | requireDocument | CLIN-DIABETIC-FOOT | 6 | **satisfied** |
+| `032752bf…` | `neuropathy_assessment` | required | requireDocument | CLIN-DIABETIC-FOOT | 6 | open |
+| `7ef5a23e…` | `foot_risk` | required | requireSection | CLIN-DIABETIC-FOOT | 6 | open |
+| `614f5c17…` | `a1c_review` | required | requireSection | CLIN-DIABETES-A1C | 6 | open |
+| `9d0c1a44…` | `education_foot_care` | triggered | triggerEducation | CLIN-DIABETIC-FOOT | 6 | open |
+| `c8e4b210…` | `followup_interval` | triggered | triggerFollowUp | CLIN-DIABETIC-FOOT | 6 | open |
+| `2f0a7e55…` | `quality_measures_diabetes` | triggered | triggerQualityReporting | CLIN-DIABETES-A1C | 6 | open |
 
-The first row's `documentId` is `1dc1b761-fea4-42d9-abcc-1e792451817f` — the document created when the
+The first row's `documentId` is `f9e06135-d3b3-4622-9b48-3bac2c10ff87` — the document created when the
 clinician accepted it (step 8d2). The recommendation and the document it produced point at each other.
 
 **`GET /api/documentation-recommendations/106a7cad…/explain` — verbatim:**
@@ -685,9 +835,9 @@ clinician accepted it (step 8d2). The recommendation and the document it produce
 ```
 explainable          : true
 evidenceCount        : 6
-satisfiedByDocumentId: 1dc1b761-fea4-42d9-abcc-1e792451817f
+satisfiedByDocumentId: f9e06135-d3b3-4622-9b48-3bac2c10ff87
 because (resolved facts, not a restatement of the rule):
-   patientId      = "337b4a0c-858a-4a8c-9995-9a1ea3a73414"
+   patientId      = "fb95e0fd-4746-42da-b5f4-cefec9ebb161"
    sex            = "M"
    chiefComplaint = "Diabetes follow-up; foot numbness"
    diagnoses      = ["Type 2 diabetes mellitus with diabetic polyneuropathy"]
@@ -731,8 +881,8 @@ Logs land in `bin/dlp8-results/` and are never torn down.
 The harness talks to the API. Everything it created is a **real record**, so every artefact below can
 be opened in the product itself — which is how you check the demo without reading a log.
 
-Run `dlp8-1785168840346`. Patient **Marcus Whitfield-40346**, chart `337b4a0c-…`, encounter
-`e8b7f1ca-…`, claim `01dc3409-…`.
+Run `dlp8-1785182384248`. Patient **Marcus Whitfield-82384**, chart `fb95e0fd-…`, encounter
+`9e3e78c8-…`, claim `44ff661d-…`.
 
 > **These records live until the next DLP8 run**, whose step 0 scrubs them. To follow this appendix
 > against the *current* run, take the ids from the last three lines of
@@ -748,7 +898,7 @@ Run `dlp8-1785168840346`. Patient **Marcus Whitfield-40346**, chart `337b4a0c-�
 | 3 | the visit | **EHR → EncounterCF** | filter to Marcus. Chief complaint *"Diabetes follow-up; foot numbness"*, diagnosis **E11.42** |
 | 4 | **the inferred documentation** | **EHR → Documents** *(or Configurable Forms → DocumentsCF)* | filter to Marcus — the **Diabetic Foot Exam** the platform asked for and the clinician accepted |
 | 5 | the appointment and the rooming | **Today → Check-In Desk**, or **Configurable Forms → SchedulingCF** | Marcus's appointment; status walked `scheduled → checked_in → roomed` |
-| 6 | the claim | **Revenue → Claims** *(or ClaimsCF)* | claim `01dc3409-…`, built from the Florida Blue card Marcus typed into the portal |
+| 6 | the claim | **Revenue → Claims** *(or ClaimsCF)* | claim `44ff661d-…`, built from the Florida Blue card Marcus typed into the portal |
 | 7 | the lab the visit ordered | **Configurable Forms → OrdersCF** | Hemoglobin A1c (83036) carrying dx E11.42 |
 | 8 | the day in aggregate | **Today → Dashboard** | Marcus is inside the `arrived` / `scheduled` / `rooming` counts |
 
@@ -764,8 +914,8 @@ This is the part worth showing an observer, because it is the part that is not a
 4. **Ask why** — the explanation is currently API-only:
 
    ```
-   GET /api/documentation-recommendations?patientId=337b4a0c-…&encounterId=e8b7f1ca-…
-   GET /api/documentation-recommendations/106a7cad-…/explain
+   GET /api/documentation-recommendations?patientId=fb95e0fd-…&encounterId=9e3e78c8-…
+   GET /api/documentation-recommendations/553b0977-…/explain
    ```
 
    returns `explainable: true` and the six chart facts that triggered it.
