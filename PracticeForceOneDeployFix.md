@@ -115,7 +115,7 @@ items 5-6 shave further minutes. Item 7 changes the game post-demo.
 
 | Item | Owner | Status |
 |---|---|---|
-| 1 generate cache | **AgentARCH** (MR7 review) | queued — second, after #4; ships with a forced-miss test |
+| 1 generate cache | **AgentARCH** (MR7 review) | **IMPLEMENTED** `3c8e6ab68` — probe/store around generate, fingerprint = data/** + generator classes, `_GENERATE_CACHE=off` kill switch; proof: next deploy = MISS+store, the one after = HIT (~18 min → ~2 s); measured timings to be recorded here |
 | 2 machineType | **AgentARCH** | **⛔ founder spend OK**, then one line |
 | 3 upload diet | AgentARCH | **landed** `db905ca59` (+ data/ cleanup same day) |
 | 4 fail-fast lock | **AgentARCH** (MR7 review — touches lock policy) | **IMPLEMENTED** `35beb77d1` — `_LOCK_WAIT_MINUTES` default 3, `-QueueBehind` opt-in restores 45; end-to-end proof on the next real submit |
