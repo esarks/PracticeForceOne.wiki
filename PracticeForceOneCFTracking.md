@@ -49,9 +49,9 @@ A CF form is only "built" when **three** surfaces exist. This page reports each 
 
 | Capability | Live | Definition |
 |---|---|---|
-| Field catalog | 419 shared fields | `engine_config field_catalog/default` |
-| …withheld pending clinical review | 252 conflicted ids | `docs/platform/field-catalog-conflicts.md` |
-| Field validation (formats + plausibility ranges) | 46 fields / 242 declarations | `docs/platform/field-validation-overlay.json` |
+| Field catalog | 731 entries · 593 adoptable · **1,461 references live in 140 definitions** | `engine_config field_catalog/default` |
+| …withheld pending clinical review | 138 conflicted ids | `docs/platform/field-catalog-conflicts.md` |
+| Field validation (formats + plausibility ranges) | 50 fields | `docs/platform/field-validation-overlay.json` |
 | Module library (note spine) | 31 modules, v2.5 | `engine_config cf_modules/default` |
 | CDIE rules | 32 rules, one namespace | `engine_config cdie_rule/<id>` |
 | CDIE evidence vocabulary | 37 facts with aliases | `docs/clinical-documentation/evidence-schema.json` |
@@ -240,11 +240,19 @@ Items 2 and 5 now have a shipped mechanism rather than a plan. Both are **live d
 
 | # | Item | State | What exists |
 |---|---|---|---|
-| 2 | Canonical concept dictionary | 🟡 **mechanism shipped** | **Field catalog** — `engine_config field_catalog/default`, 419 shared fields live. Definitions reference a field as `{"$field":"id"}` (or a bare string) instead of re-declaring it; `type`, `options`, `lookup` and `unit` always come from the catalog, so a screen cannot redefine what a field collects while keeping its name. Presentation (label, help, required, span) stays local. |
+| 2 | Canonical concept dictionary | 🟢 **shipped + adopted** | **Field catalog** — `engine_config field_catalog/default`, 419 shared fields live. Definitions reference a field as `{"$field":"id"}` (or a bare string) instead of re-declaring it; `type`, `options`, `lookup` and `unit` always come from the catalog, so a screen cannot redefine what a field collects while keeping its name. Presentation (label, help, required, span) stays local. |
 | 5 | Units and valid ranges | 🟡 **46 fields covered** | **Validation overlay** — authored plausibility bounds and formats for vitals, scored instruments (PHQ-9 0–27, GAD-7 0–21, MMSE 0–30), common labs, plus NPI/phone/email/ZIP/state/SSN patterns. Covers 242 declarations. |
 | — | Inheritance | ✅ **shipped** | `extends: "<formType>"` — a specialty variant states only its differences instead of copying a base note. Merge is by id, so a child inherits the base's later improvements. 13/13 merge tests. |
 
 **The measurement that motivated it.** Across the 165 seed definitions: 6,252 field declarations for 4,385 distinct ids — 2,538 instances (41%) re-declare an id that already exists. Worse, **301 ids disagree with themselves**: `status` is declared 29 different ways, `visitType` 18, `providerName` 15, `notes` 7. Two clinics asking the same question differently is precisely what makes a pooled column meaningless.
+
+**Adoption.** The catalog is not just published — 1,461 inline declarations across 140 definitions now *reference* it, so meaning lives in one place and a fix to a shared field reaches every screen that uses it. The rewrite was proven null three ways: a field is replaced only when the catalog entry means the same thing; the adopter re-resolves each rewritten field and compares it to the original; and `bin/verify-catalog-adoption.mjs` re-checks the result independently against the pre-adoption tree in git — **6,755 fields across 203 definitions, PASS**.
+
+That third check earned its place. Written to share none of the adopter's assumptions, it caught `notes` silently degrading from `textarea` to `text`, because adoption had been running while the catalog was still being re-derived between passes. A published declaration is now immutable across rebuilds: definitions have adopted it, so changing what a field means has to be a deliberate act, not a side effect of re-running a script.
+
+Three other faults surfaced and were fixed in the same pass: the builder renamed `choices` to `options` (which would have emptied every dropdown that adopted an entry); it sampled `placeholder` from the dominant variant, leaking an aesthetics placeholder onto a cardiac EP field; and identical fields on different pages all matched the *first* occurrence's text span, so the second edit overwrote the first.
+
+**Also found: 38 of 203 seed files were unparseable JSON** at HEAD — a UTF-8 BOM — meaning they could never have been published from source control. BOM stripped; all 203 now parse.
 
 **What is deliberately NOT done.** 252 of the 671 shared fields are withheld from the live catalog as `needs-review` — those are ids whose dominant declaration has under 70% consensus. Publishing them would spread the ambiguity to every screen that adopted them. Each is either drift (adopt the majority) or two different questions wearing one name (split them); the list with every competing declaration is in `docs/platform/field-catalog-conflicts.md`. **This needs a clinical decision, not an agent's guess.**
 
