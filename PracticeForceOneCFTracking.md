@@ -246,6 +246,25 @@ Items 2 and 5 now have a shipped mechanism rather than a plan. Both are **live d
 
 **The measurement that motivated it.** Across the 165 seed definitions: 6,252 field declarations for 4,385 distinct ids — 2,538 instances (41%) re-declare an id that already exists. Worse, **301 ids disagree with themselves**: `status` is declared 29 different ways, `visitType` 18, `providerName` 15, `notes` 7. Two clinics asking the same question differently is precisely what makes a pooled column meaningless.
 
+### Corpus-wide, 2026-07-27 (supersedes the seed-only figures below)
+
+Every earlier number on this page was measured on the **165 definitions that had a seed file in git**. 1,902 of the 2,083 live definitions existed only in the database — no diff, no review, no rollback, and invisible to every offline tool. They are now all exported into source control, so these are the first figures measured on the whole platform:
+
+| | Seed-only view | Whole corpus |
+|---|---|---|
+| Definitions | 165 | **2,083** |
+| Field declarations | 6,252 | **24,819** |
+| Distinct field ids | 4,385 | 17,533 |
+| Re-declaration rate | 41% | **29.4%** |
+| Catalog entries | 731 | **2,475** (1,600 adoptable) |
+| Live catalog references | 1,461 | **4,275 across 994 definitions** |
+| Conflicted ids awaiting a decision | 134 | **968** |
+| FHIR Questionnaires | 180 | **2,063** (24,813 questions) |
+
+Two export traps worth knowing, both of which produce a complete-*looking* result that is quietly missing definitions: 59 formTypes exist both with and without the `_cf` suffix and collapsed onto one filename; and 23 differ only by CASE (`APPEAL_TEMPLATES` / `appeal_templates`), which on a case-insensitive filesystem is the same file. The exporter now aborts rather than overwrite.
+
+Also worth a look from whoever owns the legacy scrub: **58 twin pairs DIFFER**, consistent with legacy and CF versions of the same screen both still being live.
+
 **LIVE as of 2026-07-27, build 1984.** 132 definitions were republished carrying catalog references and verified against the deployed system, not just the repo: `bin/verify-live-definitions.mjs` pulls each definition and the catalog from the API and resolves them the way the *deployed* `cf-runtime.js` does — **1,379 references across 135 definitions, 0 unresolvable, 0 that would render without a control**. A single definition went first as a canary; changing 140 live clinical definitions in one shot leaves no way to tell a systemic fault from one bad row until every screen has already changed.
 
 Two known cosmetic gaps, self-clearing on the next runtime deploy: `patients_cf.zipCode` and `providers_cf.npi` show the catalog's validation *message* rather than their own wording. The regex is identical, so validation behaves the same.
