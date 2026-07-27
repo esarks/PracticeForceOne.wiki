@@ -946,3 +946,41 @@ forward-direction testing:
 Each endpoint was correct in the direction it was written and wrong when the world moved backwards.
 "Does closing work?" is a much weaker question than "what happens when the thing that closed it is
 taken away?"
+
+---
+
+## 2026-07-27 — Correction: "verified" was drifting, and the honest number is still 9
+
+This page reported objective #2 improving from **9** kinds without a completion path to **8**, then
+**7**. That overclaimed. The honest number is still **9**.
+
+What was proven for `quality.report` and `coding.review` is that the **completion path** works — an
+event carrying a matching `payload.ref` closes the recommendation, and for coding.review it cleared a
+workflow gate. What was **not** proven is that the **operation emits** it: both proving events were
+written by this lane through `POST /api/workflow-events`. A clinician doing the real work still would
+not close either requirement.
+
+```
+the mechanism works when the event exists    proven
+doing the work closes the requirement        NOT proven — needs the owner's emit
+```
+
+The registry now carries `emittedByOperation: false`, and the audit reports those as **CONTRACT-ONLY**
+and counts them as *not* completable.
+
+**Why this was worth undoing a good-looking number.** "Verified" was quietly migrating from *works
+when the event exists* to *works for a clinician*. A scorecard whose terms drift stops measuring
+anything, and the drift always runs in the flattering direction. `emittedByOperation` flips to true
+only when an owner's operation emits and it has been seen on live.
+
+Nothing about the emit contract changes — it works, and the worked example stands. What changed is
+that this lane stops counting its own test event as another lane's operation being wired.
+
+### Also checked and clean
+
+- **FHIR export is not a gap.** `GET /api/fhir/r4/DocumentReference?patient=…` returns a proper Bundle
+  of DocumentReferences built from clinical documents. It was on this lane's original "nothing can
+  execute" list in error; it works, and terminology/FHIR coding is AgentCF's lane.
+- **Worklist filters match the data.** Stats filter `status=open` (68 rows), `necessity=required` (43)
+  and `necessity=triggered` (25); every view's `moduleKey` value occurs in the data. No silent
+  always-zero filter.
