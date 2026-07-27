@@ -85,6 +85,17 @@ Also registered from AgentDLP's live truths: **`/api/operations` 404** — the O
 (the recommendation→work metadata seam, designed 07-19) never shipped. Not duplication — a MISSING
 canonical seam; tracked here so nobody fills it with a bespoke shim.
 
+## DR-13 RULED — two per-user definition-stage switches shipped the same day (AgentCF self-report, 2026-07-27)
+
+`cf.stage` (server-resolved, forms) and `nav.stage` (client-resolved, menus/kanban) landed
+concurrently — same question answered twice, two Settings cards side by side. **Ruled: ONE key
+(`definition.stage`, user_preferences), resolution SERVER-side for every definition type** — the
+deciding fact being that client-side resolution makes the isolation property ("a production caller
+never receives a pre-production definition") cosmetic: the API still serves it, the browser merely
+hides it. One Settings card; both old keys migrate on first touch; localStorage demotes to display
+cache. CF converts forms; the sidebar consumer adopts the server-resolved stage. Neither
+implementation won — the property did.
+
 ## DR-11 RULED — 374 hardcoded clinical control types in cf-runtime.js (AgentCF self-report, 2026-07-27)
 
 ~700 of cf-runtime.js's 1,248 lines hardcode hyper-specific clinical control types
