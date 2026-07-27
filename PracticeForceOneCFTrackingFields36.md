@@ -669,15 +669,6 @@ Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
 | Prostate Cancer — Active Surveillance vs. Definitive Treatment | Metastatic and Castration-Resistant Disease | `mcspc` | mCSPC (metastatic castration-sensitive) | `select` |  |  |  |
 | Prostate Cancer — Active Surveillance vs. Definitive Treatment | Metastatic and Castration-Resistant Disease | `mcrpc` | mCRPC Sequencing (castration-resistant: testosterone <50 ng/dL + PSA progression or radiographic progression + continuing ADT; first-line: abiraterone (COU-AA-302) or enzalutamide (PREVAIL) or darolutamide or apalutamide; second-line: alternate ARAT if no prior or docetaxel 75 mg/m2 Q3 weeks (or cabazitaxel); germline/somatic BRCA1/2 or HRRm: olaparib (PROfound) or rucaparib (TRITON2); PSMA-PET positive: 177Lu-PSMA-617 (VISION); bone mets: zoledronic acid or denosumab (monthly); sipuleucel-T (Provenge) immunotherapy minimal survival benefit asymptomatic mCRPC) | `text` |  |  |  |
 
-### Renal Cell Carcinoma — `urology_oncology_renal_cell_carcinoma_cf`
-
-Screen: 1 page(s) · 1 section(s) · 2 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Renal Cell Carcinoma RCC — Surgery, Immunotherapy, and Targeted Therapy | RCC Epidemiology, Histology, Risk Factors, and Staging | `rcc_f1` | RCC Evaluation: EPIDEMIOLOGY (MOST COMMON KIDNEY CANCER 90 pct; 76000 NEW CASES US ANNUALLY; MALE TO FEMALE 2:1; PEAK ONSET 60-70 YEARS; HISTOLOGIC SUBTYPES (CLEAR CELL 70-80 pct: VHL MUTATION; MOST COMMON TARGETED THERAPY RESPONSIVE; PAPILLARY TYPE 1 MET GENE; PAPILLARY TYPE 2 FH MUTATION; CHROMOPHOBE FAVORABLE PROGNOSIS; COLLECTING DUCT AGGRESSIVE RARE; MEDULLARY SICKLE CELL TRAIT YOUNG BLACK; TRANSLOCATION XPII YOUNG PATIENTS; HEREDITARY SYNDROMES (VON HIPPEL-LINDAU VHL: CLEAR CELL BILATERAL YOUNG; HEMANGIOBLASTOMAS PHEOCHROMOCYTOMA; HEREDITARY PAPILLARY RENAL CELL CANCER HPRC: MET MUTATION; BIRT-HOGG-DUBE BHD: FLCN MUTATION; CHROMOPHOBE ONCOCYTOMA; LUNG CYSTS; HEREDITARY LEIOMYOMATOSIS RENAL CELL CANCER HLRCC: FH; SUCCINATE DEHYDROGENASE: SDHB C D; RISK FACTORS (SMOKING OBESITY HYPERTENSION; ANALGESIC ABUSE PHENACETIN; CHRONIC DIALYSIS ACQUIRED CYSTIC DISEASE; CLINICAL PRESENTATION (CLASSIC TRIAD: HEMATURIA FLANK PAIN PALPABLE MASS LESS THAN 10 pct NOW; MOST INCIDENTAL IMAGING; PARANEOPLASTIC: HYPERCALCEMIA POLYCYTHEMIA HYPERTENSION; STAUFFER SYNDROME LIVER DYSFUNCTION; STAGING (T1 UNDER 7 cm ORGAN CONFINED T1A UNDER 4 cm T1B 4-7 cm; T2 OVER 7 cm ORGAN CONFINED; T3 RENAL VEIN IVC PERINEPHRIC; T4 GEROTA FASCIA; N0 N1; M0 M1) | `text` |  |  |  |
-| Renal Cell Carcinoma RCC — Surgery, Immunotherapy, and Targeted Therapy | RCC Epidemiology, Histology, Risk Factors, and Staging | `rcc_f2` | Surgery IMDC Risk Stratification and Systemic Therapy | `select` |  |  |  |
-
 ### Renal Cell Carcinoma — `urology_kidney_cancer_cf`
 
 Screen: 1 page(s) · 2 section(s) · 3 field(s) · UI LIVE · DB UNBOUND
@@ -687,6 +678,15 @@ Screen: 1 page(s) · 2 section(s) · 3 field(s) · UI LIVE · DB UNBOUND
 | Renal Cell Carcinoma — Staging and Treatment | Diagnosis and Staging | `histology` | RCC Histologic Subtype | `select` |  |  |  |
 | Renal Cell Carcinoma — Staging and Treatment | Diagnosis and Staging | `imdc_score` | IMDC Prognostic Score (favorable/intermediate/poor risk) | `select` |  |  |  |
 | Renal Cell Carcinoma — Staging and Treatment | Surgical Management | `surgery` | Surgical Approach | `select` |  |  |  |
+
+### Renal Cell Carcinoma — `urology_oncology_renal_cell_carcinoma_cf`
+
+Screen: 1 page(s) · 1 section(s) · 2 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Renal Cell Carcinoma RCC — Surgery, Immunotherapy, and Targeted Therapy | RCC Epidemiology, Histology, Risk Factors, and Staging | `rcc_f1` | RCC Evaluation: EPIDEMIOLOGY (MOST COMMON KIDNEY CANCER 90 pct; 76000 NEW CASES US ANNUALLY; MALE TO FEMALE 2:1; PEAK ONSET 60-70 YEARS; HISTOLOGIC SUBTYPES (CLEAR CELL 70-80 pct: VHL MUTATION; MOST COMMON TARGETED THERAPY RESPONSIVE; PAPILLARY TYPE 1 MET GENE; PAPILLARY TYPE 2 FH MUTATION; CHROMOPHOBE FAVORABLE PROGNOSIS; COLLECTING DUCT AGGRESSIVE RARE; MEDULLARY SICKLE CELL TRAIT YOUNG BLACK; TRANSLOCATION XPII YOUNG PATIENTS; HEREDITARY SYNDROMES (VON HIPPEL-LINDAU VHL: CLEAR CELL BILATERAL YOUNG; HEMANGIOBLASTOMAS PHEOCHROMOCYTOMA; HEREDITARY PAPILLARY RENAL CELL CANCER HPRC: MET MUTATION; BIRT-HOGG-DUBE BHD: FLCN MUTATION; CHROMOPHOBE ONCOCYTOMA; LUNG CYSTS; HEREDITARY LEIOMYOMATOSIS RENAL CELL CANCER HLRCC: FH; SUCCINATE DEHYDROGENASE: SDHB C D; RISK FACTORS (SMOKING OBESITY HYPERTENSION; ANALGESIC ABUSE PHENACETIN; CHRONIC DIALYSIS ACQUIRED CYSTIC DISEASE; CLINICAL PRESENTATION (CLASSIC TRIAD: HEMATURIA FLANK PAIN PALPABLE MASS LESS THAN 10 pct NOW; MOST INCIDENTAL IMAGING; PARANEOPLASTIC: HYPERCALCEMIA POLYCYTHEMIA HYPERTENSION; STAUFFER SYNDROME LIVER DYSFUNCTION; STAGING (T1 UNDER 7 cm ORGAN CONFINED T1A UNDER 4 cm T1B 4-7 cm; T2 OVER 7 cm ORGAN CONFINED; T3 RENAL VEIN IVC PERINEPHRIC; T4 GEROTA FASCIA; N0 N1; M0 M1) | `text` |  |  |  |
+| Renal Cell Carcinoma RCC — Surgery, Immunotherapy, and Targeted Therapy | RCC Epidemiology, Histology, Risk Factors, and Staging | `rcc_f2` | Surgery IMDC Risk Stratification and Systemic Therapy | `select` |  |  |  |
 
 ## Women's Health
 
@@ -972,17 +972,17 @@ Screen: 1 page(s) · 3 section(s) · 16 field(s) · UI LIVE · DB BUILT · table
 | Consult Letter (ECW-DOC-11) | Letter Delivery & Filing | `sentDate` | Sent Date | `date` |  |  |  |
 | Consult Letter (ECW-DOC-11) | Letter Delivery & Filing | `filedToChart` | Filed to Patient Chart | `checkbox` |  |  |  |
 
-### Document Folders — `DOCUMENT_FOLDERS`
+### Document Folders — `document_folders_cf`
 
 Screen: 1 page(s) · 1 section(s) · 8 field(s) · UI LIVE · DB BUILT · tables `DOCUMENTS`, `DOCUMENT_FOLDERS`, `PRACTICES`
 
 | Page | Section | Field id | Label | Type | Req | Bind | Opts |
 |---|---|---|---|---|---|---|---|
-| Document Folder | Folder (hierarchical path; '/' forbidden in name; cycle-guarded moves) | `dfId` | Folder ID (read-only) | `text` |  |  |  |
-| Document Folder | Folder (hierarchical path; '/' forbidden in name; cycle-guarded moves) | `dfName` | Folder Name (required; no '/', '.', or '..') | `text` | Y |  |  |
-| Document Folder | Folder (hierarchical path; '/' forbidden in name; cycle-guarded moves) | `dfParentId` | Parent Folder ID (null = root) | `text` |  |  |  |
-| Document Folder | Folder (hierarchical path; '/' forbidden in name; cycle-guarded moves) | `dfPracticeId` | Practice ID (required) | `text` | Y |  |  |
-| Document Folder | Folder (hierarchical path; '/' forbidden in name; cycle-guarded moves) | `dfFullPath` | Full Path (materialized; read-only) | `text` |  |  |  |
-| Document Folder | Folder (hierarchical path; '/' forbidden in name; cycle-guarded moves) | `dfSortOrder` | Sort Order (integer; optional) | `text` |  |  |  |
-| Document Folder | Folder (hierarchical path; '/' forbidden in name; cycle-guarded moves) | `dfIsShared` | Is Shared Folder (visible to all practice users) | `checkbox` |  |  |  |
-| Document Folder | Folder (hierarchical path; '/' forbidden in name; cycle-guarded moves) | `dfDocumentCount` | Document Count (read-only aggregate) | `text` |  |  |  |
+| Folder | Folder Details | `id` | Folder ID | `text` |  |  |  |
+| Folder | Folder Details | `practiceId` | Practice ID | `text` | Y |  |  |
+| Folder | Folder Details | `name` | Name (no slashes, max 255 chars) | `text` | Y |  |  |
+| Folder | Folder Details | `parentId` | Parent Folder ID (optional) | `text` |  |  |  |
+| Folder | Folder Details | `fullPath` | Full Path | `text` |  |  |  |
+| Folder | Folder Details | `depth` | Depth | `number` |  |  |  |
+| Folder | Folder Details | `createdAt` | Created At | `text` |  |  |  |
+| Folder | Folder Details | `updatedAt` | Updated At | `text` |  |  |  |

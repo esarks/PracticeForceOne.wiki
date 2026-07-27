@@ -78,22 +78,6 @@ Screen: 3 page(s) · 4 section(s) · 11 field(s) · UI LIVE · DB BUILT · table
 | Co-Sign & Metadata | Note Metadata | `supervisingProvider` | Supervising provider | `typeahead` |  |  |  |
 | Co-Sign & Metadata | Note Metadata | `cosignedAt` | Co-signed at | `text` |  |  |  |
 
-### Clinical Tasks — `clinical_tasks_cf`
-
-Screen: 1 page(s) · 1 section(s) · 9 field(s) · UI LIVE · DB BUILT · tables `CLINICAL_TASKS`, `PRACTICES`, `PROVIDERS`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Task | Task Details | `taskType` | Task type | `select` |  |  |  |
-| Task | Task Details | `priority` | Priority | `select` |  |  |  |
-| Task | Task Details | `title` | Title / summary | `text` | Y |  |  |
-| Task | Task Details | `description` | Description / instructions | `textarea` |  |  |  |
-| Task | Task Details | `dueDate` | Due date | `date` |  |  |  |
-| Task | Task Details | `status` | Status | `select` |  |  |  |
-| Task | Task Details | `assignedTo` | Assigned to | `typeahead` |  |  |  |
-| Task | Task Details | `completedAt` | Completed at | `text` |  |  |  |
-| Task | Task Details | `completionNotes` | Completion notes | `textarea` |  |  |  |
-
 ### Clinical Tasks — `CLINICAL_TASKS`
 
 Screen: 1 page(s) · 1 section(s) · 11 field(s) · UI LIVE · DB BUILT · tables `CLINICAL_TASKS`, `PRACTICES`
@@ -111,6 +95,22 @@ Screen: 1 page(s) · 1 section(s) · 11 field(s) · UI LIVE · DB BUILT · table
 | Clinical Task | Task | `ctAssignedTo` | Assigned To (user ID) | `text` |  |  |  |
 | Clinical Task | Task | `ctDueAt` | Due Date/Time (ISO 8601) | `text` |  |  |  |
 | Clinical Task | Task | `ctEncounterId` | Encounter ID (optional) | `text` |  |  |  |
+
+### Clinical Tasks — `clinical_tasks_cf`
+
+Screen: 1 page(s) · 1 section(s) · 9 field(s) · UI LIVE · DB BUILT · tables `CLINICAL_TASKS`, `PRACTICES`, `PROVIDERS`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Task | Task Details | `taskType` | Task type | `select` |  |  |  |
+| Task | Task Details | `priority` | Priority | `select` |  |  |  |
+| Task | Task Details | `title` | Title / summary | `text` | Y |  |  |
+| Task | Task Details | `description` | Description / instructions | `textarea` |  |  |  |
+| Task | Task Details | `dueDate` | Due date | `date` |  |  |  |
+| Task | Task Details | `status` | Status | `select` |  |  |  |
+| Task | Task Details | `assignedTo` | Assigned to | `typeahead` |  |  |  |
+| Task | Task Details | `completedAt` | Completed at | `text` |  |  |  |
+| Task | Task Details | `completionNotes` | Completion notes | `textarea` |  |  |  |
 
 ### Clinical Visit Notes — `clinical_visit_notes_cf`
 

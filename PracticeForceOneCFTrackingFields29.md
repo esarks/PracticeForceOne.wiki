@@ -197,6 +197,17 @@ Screen: 1 page(s) · 3 section(s) · 9 field(s) · UI LIVE · DB BUILT · tables
 | Urinary Incontinence Evaluation | Bladder History | `examination` | Physical Examination | `textarea` | Y |  |  |
 | Urinary Incontinence Evaluation | Management Plan | `plan` | Assessment & Plan | `textarea` | Y |  |  |
 
+### Urinary Incontinence — `urology_urinary_incontinence_cf`
+
+Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Urinary Incontinence — Classification and Management | Classification and Workup | `ui_type` | Incontinence Type | `select` |  |  |  |
+| Urinary Incontinence — Classification and Management | Classification and Workup | `evaluation` | Initial Evaluation (history: symptom type, duration, fluid intake, medications; ICIQ-UI for severity; bladder diary 3 days; physical exam: pelvic organ prolapse (POP-Q staging), rectal tone, neurologic; UA + culture; PVR; multichannel urodynamics for: surgical planning, mixed incontinence, prior failed surgery, suspected neurogenic; renal US if PVR >300 or recurrent UTI) | `text` |  |  |  |
+| Urinary Incontinence — Classification and Management | Treatment Ladder and Surgery | `conservative` | Conservative Measures (pelvic floor PT: 12-week supervised Kegel program; 65% improvement in SUI; bladder training: progressive voiding intervals for OAB (2h target); fluid management: 1.5-2L/day, avoid caffeine/alcohol; weight loss: 5-10% body weight reduction significantly reduces SUI; topical estrogen for postmenopausal atrophy (Vagifem, Premarin cream); pessary: ring or Gelhorn for SUI with prolapse; absorbent products for quality of life while pursuing definitive treatment) | `text` |  |  |  |
+| Urinary Incontinence — Classification and Management | Treatment Ladder and Surgery | `surgical` | Surgical Options | `select` |  |  |  |
+
 ### Urinary Incontinence — `urology_incontinence_cf`
 
 Screen: 1 page(s) · 3 section(s) · 12 field(s) · UI LIVE · DB UNBOUND
@@ -215,17 +226,6 @@ Screen: 1 page(s) · 3 section(s) · 12 field(s) · UI LIVE · DB UNBOUND
 | Urinary Incontinence Evaluation | Treatment Plan | `surgical_sui` | Surgical Options (SUI) | `select` |  |  |  |
 | Urinary Incontinence Evaluation | Treatment Plan | `sacral_neuromod` | Sacral neuromodulation (InterStim — refractory OAB / UUI / non-obstructive urinary retention) | `checkbox` |  |  |  |
 | Urinary Incontinence Evaluation | Treatment Plan | `botox_bladder` | Onabotulinumtoxin A (OnabotulinumtoxinA 100U — refractory OAB/UUI; repeat q6-12 months; risk of PVR elevation) | `checkbox` |  |  |  |
-
-### Urinary Incontinence — `urology_urinary_incontinence_cf`
-
-Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Urinary Incontinence — Classification and Management | Classification and Workup | `ui_type` | Incontinence Type | `select` |  |  |  |
-| Urinary Incontinence — Classification and Management | Classification and Workup | `evaluation` | Initial Evaluation (history: symptom type, duration, fluid intake, medications; ICIQ-UI for severity; bladder diary 3 days; physical exam: pelvic organ prolapse (POP-Q staging), rectal tone, neurologic; UA + culture; PVR; multichannel urodynamics for: surgical planning, mixed incontinence, prior failed surgery, suspected neurogenic; renal US if PVR >300 or recurrent UTI) | `text` |  |  |  |
-| Urinary Incontinence — Classification and Management | Treatment Ladder and Surgery | `conservative` | Conservative Measures (pelvic floor PT: 12-week supervised Kegel program; 65% improvement in SUI; bladder training: progressive voiding intervals for OAB (2h target); fluid management: 1.5-2L/day, avoid caffeine/alcohol; weight loss: 5-10% body weight reduction significantly reduces SUI; topical estrogen for postmenopausal atrophy (Vagifem, Premarin cream); pessary: ring or Gelhorn for SUI with prolapse; absorbent products for quality of life while pursuing definitive treatment) | `text` |  |  |  |
-| Urinary Incontinence — Classification and Management | Treatment Ladder and Surgery | `surgical` | Surgical Options | `select` |  |  |  |
 
 ## Geriatrics
 

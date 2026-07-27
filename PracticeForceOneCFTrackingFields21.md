@@ -89,21 +89,6 @@ Screen: 1 page(s) · 4 section(s) · 22 field(s) · UI LIVE · DB BUILT · table
 | CPT Charge Entry | Billing & Compliance Notes | `coderNotes` | Coder Notes / Flags | `textarea` |  |  |  |
 | CPT Charge Entry | Billing & Compliance Notes | `chargeStatus` | Charge Status | `select` | Y |  |  |
 
-### Charge Master — `charge_master_cf`
-
-Screen: 1 page(s) · 1 section(s) · 8 field(s) · UI LIVE · DB BUILT · tables `CHARGE_MASTER`, `PRACTICES`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| CPT Code | CPT Information | `cptCode` | CPT Code | `text` |  | cptCode |  |
-| CPT Code | CPT Information | `modifier` | Modifier | `text` |  | modifier |  |
-| CPT Code | CPT Information | `description` | Description | `text` |  | description |  |
-| CPT Code | CPT Information | `defaultChargeAmount` | Default Charge | `text` |  | defaultChargeAmount |  |
-| CPT Code | CPT Information | `defaultUnits` | Default Units | `text` |  | defaultUnits |  |
-| CPT Code | CPT Information | `active` | Active | `text` |  | active |  |
-| CPT Code | CPT Information | `effectiveDate` | Effective Date | `text` |  | effectiveDate |  |
-| CPT Code | CPT Information | `notes` | Notes | `textarea` |  | notes |  |
-
 ### Charge Master — `CHARGE_MASTER`
 
 Screen: 1 page(s) · 1 section(s) · 10 field(s) · UI LIVE · DB BUILT · tables `CHARGE_MASTER`, `PRACTICES`
@@ -121,26 +106,32 @@ Screen: 1 page(s) · 1 section(s) · 10 field(s) · UI LIVE · DB BUILT · table
 | Fee Schedule Entry | Fee Schedule Entry | `cmActive` | Active | `checkbox` |  |  |  |
 | Fee Schedule Entry | Fee Schedule Entry | `cmNotes` | Notes | `textarea` |  |  |  |
 
+### Charge Master — `charge_master_cf`
+
+Screen: 1 page(s) · 1 section(s) · 8 field(s) · UI LIVE · DB BUILT · tables `CHARGE_MASTER`, `PRACTICES`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| CPT Code | CPT Information | `cptCode` | CPT Code | `text` |  | cptCode |  |
+| CPT Code | CPT Information | `modifier` | Modifier | `text` |  | modifier |  |
+| CPT Code | CPT Information | `description` | Description | `text` |  | description |  |
+| CPT Code | CPT Information | `defaultChargeAmount` | Default Charge | `text` |  | defaultChargeAmount |  |
+| CPT Code | CPT Information | `defaultUnits` | Default Units | `text` |  | defaultUnits |  |
+| CPT Code | CPT Information | `active` | Active | `text` |  | active |  |
+| CPT Code | CPT Information | `effectiveDate` | Effective Date | `text` |  | effectiveDate |  |
+| CPT Code | CPT Information | `notes` | Notes | `textarea` |  | notes |  |
+
 ### Charge Review — `charge_review_workqueue_cf`
 
 Screen: 0 page(s) · 0 section(s) · 0 field(s) · UI STUB · DB BUILT · tables `CHARGE_REVIEW_QUEUE`, `ENCOUNTERS`
 
 _No fields declared (nav stub)._
 
-### Charge Review — `CHARGE_REVIEW`
+### Charge Review — `charge_review_wq_cf`
 
-Screen: 1 page(s) · 1 section(s) · 8 field(s) · UI LIVE · DB BUILT · tables `CHARGE_REVIEW_QUEUE`, `ENCOUNTERS`
+Screen: 0 page(s) · 0 section(s) · 0 field(s) · UI STUB · DB BUILT · tables `CHARGE_REVIEW_QUEUE`, `ENCOUNTERS`
 
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Charge Review Item | Charge Review | `crId` | Review Item ID (read-only) | `text` |  |  |  |
-| Charge Review Item | Charge Review | `crPracticeId` | Practice ID | `text` |  |  |  |
-| Charge Review Item | Charge Review | `crPatientId` | Patient ID | `text` |  |  |  |
-| Charge Review Item | Charge Review | `crEncounterId` | Encounter ID | `text` |  |  |  |
-| Charge Review Item | Charge Review | `crProcedureCode` | Procedure Code (CPT/HCPCS) | `text` |  |  |  |
-| Charge Review Item | Charge Review | `crChargeAmount` | Charge Amount ($) | `text` |  |  |  |
-| Charge Review Item | Charge Review | `crStatus` | Status (pending/approved/rejected) | `text` |  |  |  |
-| Charge Review Item | Charge Review | `crNote` | Review Note | `textarea` |  |  |  |
+_No fields declared (nav stub)._
 
 ### Charge Review — `charge_review_cf`
 
@@ -161,11 +152,20 @@ Screen: 2 page(s) · 3 section(s) · 12 field(s) · UI LIVE · DB BUILT · table
 | Charge Lines | CPT Codes & Charges | `units` | Units | `text` |  | units |  |
 | Charge Lines | CPT Codes & Charges | `chargeAmount` | Charge | `text` |  | chargeAmount |  |
 
-### Charge Review — `charge_review_wq_cf`
+### Charge Review — `CHARGE_REVIEW`
 
-Screen: 0 page(s) · 0 section(s) · 0 field(s) · UI STUB · DB BUILT · tables `CHARGE_REVIEW_QUEUE`, `ENCOUNTERS`
+Screen: 1 page(s) · 1 section(s) · 8 field(s) · UI LIVE · DB BUILT · tables `CHARGE_REVIEW_QUEUE`, `ENCOUNTERS`
 
-_No fields declared (nav stub)._
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Charge Review Item | Charge Review | `crId` | Review Item ID (read-only) | `text` |  |  |  |
+| Charge Review Item | Charge Review | `crPracticeId` | Practice ID | `text` |  |  |  |
+| Charge Review Item | Charge Review | `crPatientId` | Patient ID | `text` |  |  |  |
+| Charge Review Item | Charge Review | `crEncounterId` | Encounter ID | `text` |  |  |  |
+| Charge Review Item | Charge Review | `crProcedureCode` | Procedure Code (CPT/HCPCS) | `text` |  |  |  |
+| Charge Review Item | Charge Review | `crChargeAmount` | Charge Amount ($) | `text` |  |  |  |
+| Charge Review Item | Charge Review | `crStatus` | Status (pending/approved/rejected) | `text` |  |  |  |
+| Charge Review Item | Charge Review | `crNote` | Review Note | `textarea` |  |  |  |
 
 ### Claim Status Codes — `claim_status_codes_reg_cf`
 

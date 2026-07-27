@@ -491,6 +491,17 @@ Screen: 1 page(s) · 3 section(s) · 16 field(s) · UI LIVE · DB UNBOUND
 | Palliative Care — Advanced Illness Symptom Management | Other Symptom Management | `pc_family_communication` | Family and Caregiver Communication | `select` |  |  |  |
 | Palliative Care — Advanced Illness Symptom Management | Other Symptom Management | `pc_notes` | Palliative Care Notes — Symptom Burden Summary, Goals, and Next Priorities | `textarea` |  |  |  |
 
+### Palliative Symptom Management — `palliative_care_symptom_management_cf`
+
+Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Palliative Care — Symptom Management and End-of-Life Care | Pain and Dyspnea Management | `opioid_eol` | Opioid Titration and Conversion at End of Life (EQUIANALGESIC TABLE: morphine 30 mg PO = 10 mg IV/SC = 7.5 mg hydromorphone PO = 1.5 mg hydromorphone IV; oxycodone 20 mg PO = morphine 30 mg PO; fentanyl patch mcg/hr = 24h IV morphine mg / 2 (approximate); CONVERSION STEPS: (1) calculate total 24h dose current opioid; (2) convert to oral morphine equivalents; (3) reduce by 25-50% for incomplete cross-tolerance; (4) divide into dosing schedule; SCHEDULED + PRN: continuous SC/IV infusion + BREAKTHROUGH doses; breakthrough = 10-15% of daily dose Q1-2h PRN; ROUTES when PO not tolerated: SC (preferred at home; small volume); SC/IV infusion; transdermal; sublingual buprenorphine; oral transmucosal fentanyl for breakthrough; HOSPICE: comfort kit (oxycodone, lorazepam, haloperidol, glycopyrrolate, docusate); titrate until comfort) | `text` |  |  |  |
+| Palliative Care — Symptom Management and End-of-Life Care | Pain and Dyspnea Management | `dyspnea` | Dyspnea and Refractory Symptoms | `select` |  |  |  |
+| Palliative Care — Symptom Management and End-of-Life Care | Nausea, Secretions, and Existential Distress | `nausea_mgmt` | Nausea and GI Symptoms (NAUSEA: identify cause: opioid-induced (initiate antiemetic; switch opioid); bowel obstruction (bowel rest + NG; octreotide 300-600 mcg/day SC; dexamethasone 4-8 mg BID to reduce peritumoral edema; venting G-tube for persistent); brain mets (dexamethasone); constipation (polyethylene glycol; methylnaltrexone (Relistor) for opioid-induced constipation 8-12 mg SC QOD; naloxegol PO; ANTI-EMETICS: haloperidol 0.5-1 mg SC Q8h (best for opioid-nausea + broad use at EOL); prochlorperazine 10 mg SC Q6h; ondansetron 4-8 mg Q8h (serotonin-related); metoclopramide 10-20 mg Q4-6h (gastroparesis, partial bowel obstruction — avoid complete SBO); dexamethasone 4-8 mg QD (multiple mechanisms); DEATH RATTLE (pharyngeal secretions): glycopyrrolate 0.2-0.4 mg SC Q4-6h; scopolamine patch 1.5 mg Q72h; repositioning; reassure family) | `text` |  |  |  |
+| Palliative Care — Symptom Management and End-of-Life Care | Nausea, Secretions, and Existential Distress | `existential` | Existential Distress and Dignity Therapy | `select` |  |  |  |
+
 ### Palliative Symptom Management — `palliative_care_symptom_cf`
 
 Screen: 1 page(s) · 3 section(s) · 8 field(s) · UI LIVE · DB UNBOUND
@@ -505,17 +516,6 @@ Screen: 1 page(s) · 3 section(s) · 8 field(s) · UI LIVE · DB UNBOUND
 | Palliative Symptom Assessment and Management | Dyspnea Management | `dyspnea_treatment` | Dyspnea Management Strategy | `select` |  |  |  |
 | Palliative Symptom Assessment and Management | Nausea / Vomiting | `nausea_cause` | Nausea Etiology | `select` |  |  |  |
 | Palliative Symptom Assessment and Management | Nausea / Vomiting | `antiemetic` | Antiemetic Regimen (agent, dose, route — rectal/SC if unable to take PO; combine agents targeting different receptors for refractory nausea) | `text` |  |  |  |
-
-### Palliative Symptom Management — `palliative_care_symptom_management_cf`
-
-Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Palliative Care — Symptom Management and End-of-Life Care | Pain and Dyspnea Management | `opioid_eol` | Opioid Titration and Conversion at End of Life (EQUIANALGESIC TABLE: morphine 30 mg PO = 10 mg IV/SC = 7.5 mg hydromorphone PO = 1.5 mg hydromorphone IV; oxycodone 20 mg PO = morphine 30 mg PO; fentanyl patch mcg/hr = 24h IV morphine mg / 2 (approximate); CONVERSION STEPS: (1) calculate total 24h dose current opioid; (2) convert to oral morphine equivalents; (3) reduce by 25-50% for incomplete cross-tolerance; (4) divide into dosing schedule; SCHEDULED + PRN: continuous SC/IV infusion + BREAKTHROUGH doses; breakthrough = 10-15% of daily dose Q1-2h PRN; ROUTES when PO not tolerated: SC (preferred at home; small volume); SC/IV infusion; transdermal; sublingual buprenorphine; oral transmucosal fentanyl for breakthrough; HOSPICE: comfort kit (oxycodone, lorazepam, haloperidol, glycopyrrolate, docusate); titrate until comfort) | `text` |  |  |  |
-| Palliative Care — Symptom Management and End-of-Life Care | Pain and Dyspnea Management | `dyspnea` | Dyspnea and Refractory Symptoms | `select` |  |  |  |
-| Palliative Care — Symptom Management and End-of-Life Care | Nausea, Secretions, and Existential Distress | `nausea_mgmt` | Nausea and GI Symptoms (NAUSEA: identify cause: opioid-induced (initiate antiemetic; switch opioid); bowel obstruction (bowel rest + NG; octreotide 300-600 mcg/day SC; dexamethasone 4-8 mg BID to reduce peritumoral edema; venting G-tube for persistent); brain mets (dexamethasone); constipation (polyethylene glycol; methylnaltrexone (Relistor) for opioid-induced constipation 8-12 mg SC QOD; naloxegol PO; ANTI-EMETICS: haloperidol 0.5-1 mg SC Q8h (best for opioid-nausea + broad use at EOL); prochlorperazine 10 mg SC Q6h; ondansetron 4-8 mg Q8h (serotonin-related); metoclopramide 10-20 mg Q4-6h (gastroparesis, partial bowel obstruction — avoid complete SBO); dexamethasone 4-8 mg QD (multiple mechanisms); DEATH RATTLE (pharyngeal secretions): glycopyrrolate 0.2-0.4 mg SC Q4-6h; scopolamine patch 1.5 mg Q72h; repositioning; reassure family) | `text` |  |  |  |
-| Palliative Care — Symptom Management and End-of-Life Care | Nausea, Secretions, and Existential Distress | `existential` | Existential Distress and Dignity Therapy | `select` |  |  |  |
 
 ## Hematology/Oncology
 

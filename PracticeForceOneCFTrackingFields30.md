@@ -516,18 +516,6 @@ Screen: 1 page(s) · 1 section(s) · 5 field(s) · UI LIVE · DB BUILT
 | CPT Reference Statistics | Statistics | `active` | Active Codes | `text` |  |  |  |
 | CPT Reference Statistics | Statistics | `lastUpdated` | Last Updated | `text` |  |  |  |
 
-### CPT Stats — `REFERENCE_CPT_STATS`
-
-Screen: 1 page(s) · 1 section(s) · 5 field(s) · UI LIVE · DB BUILT
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| CPT Code Statistics (read-only) | CPT / HCPCS Code Database Statistics (aggregate counts from cpt_codes table) | `rcptTotal` | Total Codes (read-only) | `text` |  |  |  |
-| CPT Code Statistics (read-only) | CPT / HCPCS Code Database Statistics (aggregate counts from cpt_codes table) | `rcptCptCount` | CPT + LOCAL_DEMO Count (active; read-only) | `text` |  |  |  |
-| CPT Code Statistics (read-only) | CPT / HCPCS Code Database Statistics (aggregate counts from cpt_codes table) | `rcptHcpcsCount` | HCPCS Count (active; read-only) | `text` |  |  |  |
-| CPT Code Statistics (read-only) | CPT / HCPCS Code Database Statistics (aggregate counts from cpt_codes table) | `rcptActive` | Total Active Codes (read-only) | `text` |  |  |  |
-| CPT Code Statistics (read-only) | CPT / HCPCS Code Database Statistics (aggregate counts from cpt_codes table) | `rcptLastUpdated` | Last Updated (ISO 8601; read-only) | `text` |  |  |  |
-
 ### CPT Stats — `reference_cpt_stats_cf`
 
 Screen: 1 page(s) · 1 section(s) · 5 field(s) · UI LIVE · DB BUILT
@@ -539,6 +527,18 @@ Screen: 1 page(s) · 1 section(s) · 5 field(s) · UI LIVE · DB BUILT
 | CPT Code Statistics | Reference Table Summary | `cptHcpcsCount` | HCPCS Codes | `number` |  |  |  |
 | CPT Code Statistics | Reference Table Summary | `cptActive` | Active Codes | `number` |  |  |  |
 | CPT Code Statistics | Reference Table Summary | `cptLastUpdated` | Last Updated | `text` |  |  |  |
+
+### CPT Stats — `REFERENCE_CPT_STATS`
+
+Screen: 1 page(s) · 1 section(s) · 5 field(s) · UI LIVE · DB BUILT
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| CPT Code Statistics (read-only) | CPT / HCPCS Code Database Statistics (aggregate counts from cpt_codes table) | `rcptTotal` | Total Codes (read-only) | `text` |  |  |  |
+| CPT Code Statistics (read-only) | CPT / HCPCS Code Database Statistics (aggregate counts from cpt_codes table) | `rcptCptCount` | CPT + LOCAL_DEMO Count (active; read-only) | `text` |  |  |  |
+| CPT Code Statistics (read-only) | CPT / HCPCS Code Database Statistics (aggregate counts from cpt_codes table) | `rcptHcpcsCount` | HCPCS Count (active; read-only) | `text` |  |  |  |
+| CPT Code Statistics (read-only) | CPT / HCPCS Code Database Statistics (aggregate counts from cpt_codes table) | `rcptActive` | Total Active Codes (read-only) | `text` |  |  |  |
+| CPT Code Statistics (read-only) | CPT / HCPCS Code Database Statistics (aggregate counts from cpt_codes table) | `rcptLastUpdated` | Last Updated (ISO 8601; read-only) | `text` |  |  |  |
 
 ### Care Roles — `care_roles`
 
@@ -581,17 +581,6 @@ Screen: 1 page(s) · 1 section(s) · 5 field(s) · UI LIVE · DB BUILT · tables
 | Code Result | Code | `rcsIsActive` | Active | `checkbox` |  |  |  |
 | Code Result | Code | `rcsFee` | Practice Fee (if practiceId provided) | `text` |  |  |  |
 
-### ICD-10 Stats — `REFERENCE_ICD10_STATS`
-
-Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| ICD-10 Code Statistics (read-only) | ICD-10 Code Database Statistics (aggregate counts from icd10_codes table) | `ricdTotal` | Total Codes (read-only) | `text` |  |  |  |
-| ICD-10 Code Statistics (read-only) | ICD-10 Code Database Statistics (aggregate counts from icd10_codes table) | `ricdActive` | Active Codes (read-only) | `text` |  |  |  |
-| ICD-10 Code Statistics (read-only) | ICD-10 Code Database Statistics (aggregate counts from icd10_codes table) | `ricdBillable` | Billable + Active Codes (read-only) | `text` |  |  |  |
-| ICD-10 Code Statistics (read-only) | ICD-10 Code Database Statistics (aggregate counts from icd10_codes table) | `ricdLastUpdated` | Last Updated (ISO 8601; read-only) | `text` |  |  |  |
-
 ### ICD-10 Stats — `reference_icd10_stats_cf`
 
 Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT
@@ -602,6 +591,17 @@ Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT
 | ICD-10 Code Statistics | Reference Table Summary | `icd10Active` | Active Codes | `number` |  |  |  |
 | ICD-10 Code Statistics | Reference Table Summary | `icd10Billable` | Billable Codes | `number` |  |  |  |
 | ICD-10 Code Statistics | Reference Table Summary | `icd10LastUpdated` | Last Updated | `text` |  |  |  |
+
+### ICD-10 Stats — `REFERENCE_ICD10_STATS`
+
+Screen: 1 page(s) · 1 section(s) · 4 field(s) · UI LIVE · DB BUILT
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| ICD-10 Code Statistics (read-only) | ICD-10 Code Database Statistics (aggregate counts from icd10_codes table) | `ricdTotal` | Total Codes (read-only) | `text` |  |  |  |
+| ICD-10 Code Statistics (read-only) | ICD-10 Code Database Statistics (aggregate counts from icd10_codes table) | `ricdActive` | Active Codes (read-only) | `text` |  |  |  |
+| ICD-10 Code Statistics (read-only) | ICD-10 Code Database Statistics (aggregate counts from icd10_codes table) | `ricdBillable` | Billable + Active Codes (read-only) | `text` |  |  |  |
+| ICD-10 Code Statistics (read-only) | ICD-10 Code Database Statistics (aggregate counts from icd10_codes table) | `ricdLastUpdated` | Last Updated (ISO 8601; read-only) | `text` |  |  |  |
 
 ### ICD-10 Stats — `reference_icd10_stats`
 

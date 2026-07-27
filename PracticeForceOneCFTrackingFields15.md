@@ -176,29 +176,6 @@ Screen: 1 page(s) · 2 section(s) · 10 field(s) · UI LIVE · DB BUILT · table
 | Organization | Feature Configuration | `patient_portal_enabled` | Patient Portal Enabled | `checkbox` |  |  |  |
 | Organization | Feature Configuration | `feature_flags` | Feature Flags (JSON) | `textarea` |  |  |  |
 
-### Organization — `ORGANIZATIONS`
-
-Screen: 1 page(s) · 1 section(s) · 16 field(s) · UI LIVE · DB BUILT · tables `ORGANIZATIONS`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Organization Profile | Organization Settings (ORGANIZATIONSCrud; ORG_SETTINGS RBAC for writes) | `orgId` | Organization ID (read-only UUID) | `text` |  |  |  |
-| Organization Profile | Organization Settings (ORGANIZATIONSCrud; ORG_SETTINGS RBAC for writes) | `orgName` | Organization Name (required) | `text` | Y |  |  |
-| Organization Profile | Organization Settings (ORGANIZATIONSCrud; ORG_SETTINGS RBAC for writes) | `orgType` | Type (physician_practice/hospital/clinic/etc.) | `text` |  |  |  |
-| Organization Profile | Organization Settings (ORGANIZATIONSCrud; ORG_SETTINGS RBAC for writes) | `orgTaxId` | Tax ID (EIN; 9 digits) | `text` |  |  |  |
-| Organization Profile | Organization Settings (ORGANIZATIONSCrud; ORG_SETTINGS RBAC for writes) | `orgNpi` | NPI (10 digits) | `text` |  |  |  |
-| Organization Profile | Organization Settings (ORGANIZATIONSCrud; ORG_SETTINGS RBAC for writes) | `orgAddressLine1` | Address Line 1 | `text` |  |  |  |
-| Organization Profile | Organization Settings (ORGANIZATIONSCrud; ORG_SETTINGS RBAC for writes) | `orgAddressLine2` | Address Line 2 | `text` |  |  |  |
-| Organization Profile | Organization Settings (ORGANIZATIONSCrud; ORG_SETTINGS RBAC for writes) | `orgCity` | City | `text` |  |  |  |
-| Organization Profile | Organization Settings (ORGANIZATIONSCrud; ORG_SETTINGS RBAC for writes) | `orgState` | State (2-letter) | `text` |  |  |  |
-| Organization Profile | Organization Settings (ORGANIZATIONSCrud; ORG_SETTINGS RBAC for writes) | `orgZipCode` | ZIP Code | `text` |  |  |  |
-| Organization Profile | Organization Settings (ORGANIZATIONSCrud; ORG_SETTINGS RBAC for writes) | `orgPhone` | Phone | `text` |  |  |  |
-| Organization Profile | Organization Settings (ORGANIZATIONSCrud; ORG_SETTINGS RBAC for writes) | `orgEmail` | Email | `text` |  |  |  |
-| Organization Profile | Organization Settings (ORGANIZATIONSCrud; ORG_SETTINGS RBAC for writes) | `orgWebsite` | Website URL | `text` |  |  |  |
-| Organization Profile | Organization Settings (ORGANIZATIONSCrud; ORG_SETTINGS RBAC for writes) | `orgSubscriptionTier` | Subscription Tier (read-only) | `text` |  |  |  |
-| Organization Profile | Organization Settings (ORGANIZATIONSCrud; ORG_SETTINGS RBAC for writes) | `orgSubscriptionStatus` | Subscription Status (read-only) | `text` |  |  |  |
-| Organization Profile | Organization Settings (ORGANIZATIONSCrud; ORG_SETTINGS RBAC for writes) | `orgIsActive` | Is Active (read-only) | `checkbox` |  |  |  |
-
 ### Organization — `organizations`
 
 Screen: 1 page(s) · 1 section(s) · 7 field(s) · UI LIVE · DB BUILT · tables `ORGANIZATIONS`
@@ -233,6 +210,29 @@ Screen: 1 page(s) · 4 section(s) · 14 field(s) · UI LIVE · DB BUILT · table
 | Organization | Contact | `website` | Website | `text` |  |  |  |
 | Organization | Subscription (Read-Only) | `subscription_tier` | Tier | `text` |  |  |  |
 | Organization | Subscription (Read-Only) | `subscription_status` | Status | `text` |  |  |  |
+
+### Organization — `ORGANIZATIONS`
+
+Screen: 1 page(s) · 1 section(s) · 16 field(s) · UI LIVE · DB BUILT · tables `ORGANIZATIONS`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Organization Profile | Organization Settings (ORGANIZATIONSCrud; ORG_SETTINGS RBAC for writes) | `orgId` | Organization ID (read-only UUID) | `text` |  |  |  |
+| Organization Profile | Organization Settings (ORGANIZATIONSCrud; ORG_SETTINGS RBAC for writes) | `orgName` | Organization Name (required) | `text` | Y |  |  |
+| Organization Profile | Organization Settings (ORGANIZATIONSCrud; ORG_SETTINGS RBAC for writes) | `orgType` | Type (physician_practice/hospital/clinic/etc.) | `text` |  |  |  |
+| Organization Profile | Organization Settings (ORGANIZATIONSCrud; ORG_SETTINGS RBAC for writes) | `orgTaxId` | Tax ID (EIN; 9 digits) | `text` |  |  |  |
+| Organization Profile | Organization Settings (ORGANIZATIONSCrud; ORG_SETTINGS RBAC for writes) | `orgNpi` | NPI (10 digits) | `text` |  |  |  |
+| Organization Profile | Organization Settings (ORGANIZATIONSCrud; ORG_SETTINGS RBAC for writes) | `orgAddressLine1` | Address Line 1 | `text` |  |  |  |
+| Organization Profile | Organization Settings (ORGANIZATIONSCrud; ORG_SETTINGS RBAC for writes) | `orgAddressLine2` | Address Line 2 | `text` |  |  |  |
+| Organization Profile | Organization Settings (ORGANIZATIONSCrud; ORG_SETTINGS RBAC for writes) | `orgCity` | City | `text` |  |  |  |
+| Organization Profile | Organization Settings (ORGANIZATIONSCrud; ORG_SETTINGS RBAC for writes) | `orgState` | State (2-letter) | `text` |  |  |  |
+| Organization Profile | Organization Settings (ORGANIZATIONSCrud; ORG_SETTINGS RBAC for writes) | `orgZipCode` | ZIP Code | `text` |  |  |  |
+| Organization Profile | Organization Settings (ORGANIZATIONSCrud; ORG_SETTINGS RBAC for writes) | `orgPhone` | Phone | `text` |  |  |  |
+| Organization Profile | Organization Settings (ORGANIZATIONSCrud; ORG_SETTINGS RBAC for writes) | `orgEmail` | Email | `text` |  |  |  |
+| Organization Profile | Organization Settings (ORGANIZATIONSCrud; ORG_SETTINGS RBAC for writes) | `orgWebsite` | Website URL | `text` |  |  |  |
+| Organization Profile | Organization Settings (ORGANIZATIONSCrud; ORG_SETTINGS RBAC for writes) | `orgSubscriptionTier` | Subscription Tier (read-only) | `text` |  |  |  |
+| Organization Profile | Organization Settings (ORGANIZATIONSCrud; ORG_SETTINGS RBAC for writes) | `orgSubscriptionStatus` | Subscription Status (read-only) | `text` |  |  |  |
+| Organization Profile | Organization Settings (ORGANIZATIONSCrud; ORG_SETTINGS RBAC for writes) | `orgIsActive` | Is Active (read-only) | `checkbox` |  |  |  |
 
 ### Patient Access Groups — `PATIENT_ACCESS_GROUPS`
 

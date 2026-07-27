@@ -57,9 +57,9 @@ Marks: UI ✅ renders / ⚠️ stub · DB ✅ built / 🟡 partial / ❌ missing
 | HCM Management | ✅ | ⬜ | 5 | `/ui/cf.html?formType=cardiology_hcm_management_cf` |
 | HCM Management | ✅ | ⬜ | 6 | `/ui/cf.html?formType=cardiology_hcm_management2_cf` |
 | HF Clinic | ✅ | ⬜ | 16 | `/ui/cf.html?formType=heart_failure_clinic_cf` |
-| HFpEF | ✅ | ⬜ | 3 | `/ui/cf.html?formType=cardiology_hfpef_management_cf` |
 | HFpEF | ✅ | ⬜ | 4 | `/ui/cf.html?formType=cardiology_heart_failure_preserved_ef_cf` |
 | HFpEF | ✅ | ⬜ | 5 | `/ui/cf.html?formType=cardiology_hfpef_cf` |
+| HFpEF | ✅ | ⬜ | 3 | `/ui/cf.html?formType=cardiology_hfpef_management_cf` |
 | HFpEF (Advanced) | ✅ | ⬜ | 4 | `/ui/cf.html?formType=cardiology_hfpef_depth_cf` |
 | HFpEF (SGLT2 / EMPEROR) | ✅ | ⬜ | 4 | `/ui/cf.html?formType=cardiology_heart_failure_hfpef_cf` |
 | HFrEF | ✅ | ⬜ | 4 | `/ui/cf.html?formType=cardiology_hfref_management_cf` |
@@ -96,8 +96,8 @@ Marks: UI ✅ renders / ⚠️ stub · DB ✅ built / 🟡 partial / ❌ missing
 | Stable CAD / Angina | ✅ | ⬜ | 3 | `/ui/cf.html?formType=cardiology_stable_ischemic_heart_disease_cf` |
 | Stable IHD | ✅ | ⬜ | 6 | `/ui/cf.html?formType=cardiology_sihd_management_cf` |
 | Syncope | ✅ | ⬜ | 2 | `/ui/cf.html?formType=cardiology_syncope_cf` |
-| Syncope Evaluation | ✅ | ⬜ | 8 | `/ui/cf.html?formType=cardiology_syncope_evaluation_cf` |
 | Syncope Evaluation | ✅ | ⬜ | 4 | `/ui/cf.html?formType=cardiology_syncope_depth_cf` |
+| Syncope Evaluation | ✅ | ⬜ | 8 | `/ui/cf.html?formType=cardiology_syncope_evaluation_cf` |
 | Transcatheter F/U | ✅ | ⬜ | 12 | `/ui/cf.html?formType=transcatheter_procedure_cf` |
 | VT Management | ✅ | ⬜ | 5 | `/ui/cf.html?formType=cardiology_vt_management_cf` |
 | VT/VF | ✅ | ⬜ | 2 | `/ui/cf.html?formType=cardiology_ventricular_tachycardia_cf` |
@@ -115,12 +115,12 @@ Marks: UI ✅ renders / ⚠️ stub · DB ✅ built / 🟡 partial / ❌ missing
 | Acute Liver Failure | ✅ | ⬜ | 2 | `/ui/cf.html?formType=gastroenterology_acute_liver_failure_cf` |
 | Acute Pancreatitis | ✅ | ⬜ | 3 | `/ui/cf.html?formType=gastroenterology_acute_pancreatitis_cf` |
 | Alpha-1 Antitrypsin | ✅ | ⬜ | 2 | `/ui/cf.html?formType=gastroenterology_alpha1_antitrypsin_liver_cf` |
-| Autoimmune Hepatitis | ✅ | ⬜ | 4 | `/ui/cf.html?formType=gastroenterology_autoimmune_hepatitis_depth_cf` |
 | Autoimmune Hepatitis | ✅ | ⬜ | 5 | `/ui/cf.html?formType=gastroenterology_autoimmune_hepatitis_cf` |
+| Autoimmune Hepatitis | ✅ | ⬜ | 4 | `/ui/cf.html?formType=gastroenterology_autoimmune_hepatitis_depth_cf` |
 | C. difficile CDiff | ✅ | ⬜ | 2 | `/ui/cf.html?formType=gastroenterology_c_difficile_cf` |
 | Celiac / Malabsorption Visit | ✅ | ✅ | 12 | `/ui/cf.html?formType=celiac_disease_cf` |
-| Celiac Disease | ✅ | ⬜ | 24 | `/ui/cf.html?formType=gastro_celiac_disease_cf` |
 | Celiac Disease | ✅ | ⬜ | 5 | `/ui/cf.html?formType=gastroenterology_celiac_disease_cf` |
+| Celiac Disease | ✅ | ⬜ | 24 | `/ui/cf.html?formType=gastro_celiac_disease_cf` |
 | Celiac Disease (Advanced) | ✅ | ⬜ | 4 | `/ui/cf.html?formType=gastroenterology_celiac_refractory_cf` |
 | Celiac Disease in Adults | ✅ | ⬜ | 4 | `/ui/cf.html?formType=gastroenterology_celiac_refractory_adult_cf` |
 | Cholestatic Liver | ✅ | ⬜ | 2 | `/ui/cf.html?formType=gastroenterology_cholestatic_liver_cf` |
@@ -135,8 +135,8 @@ Marks: UI ✅ renders / ⚠️ stub · DB ✅ built / 🟡 partial / ❌ missing
 | Crohn's Disease | ✅ | ⬜ | 4 | `/ui/cf.html?formType=gastroenterology_crohns_disease_cf` |
 | Crohn's Disease Management | ✅ | ⬜ | 17 | `/ui/cf.html?formType=gastroenterology_crohn_management_cf` |
 | Diverticular Disease | ✅ | ⬜ | 2 | `/ui/cf.html?formType=gastroenterology_diverticular_disease_cf` |
-| Eosinophilic Esophagitis | ✅ | ⬜ | 5 | `/ui/cf.html?formType=gastroenterology_eosinophilic_esophagitis_cf` |
 | Eosinophilic Esophagitis | ✅ | ⬜ | 7 | `/ui/cf.html?formType=gastroenterology_eoe_management_cf` |
+| Eosinophilic Esophagitis | ✅ | ⬜ | 5 | `/ui/cf.html?formType=gastroenterology_eosinophilic_esophagitis_cf` |
 | Eosinophilic Esophagitis (EoE) | ✅ | ✅ | 9 | `/ui/cf.html?formType=eosinophilic_esophagitis_cf` |
 | Eosinophilic GI Disorders | ✅ | ⬜ | 4 | `/ui/cf.html?formType=gastroenterology_eosinophilic_disorders_depth_cf` |
 | GERD / Barrett Esophagus | ✅ | ⬜ | 3 | `/ui/cf.html?formType=gastroenterology_gerd_barrett_cf` |
@@ -226,20 +226,20 @@ Marks: UI ✅ renders / ⚠️ stub · DB ✅ built / 🟡 partial / ❌ missing
 | MS DMT Selection | ✅ | ⬜ | 4 | `/ui/cf.html?formType=neurology_multiple_sclerosis_dmt_cf` |
 | MS Management | ✅ | ⬜ | 12 | `/ui/cf.html?formType=neurology_ms_management_cf` |
 | Memory Clinic | ✅ | ⬜ | 15 | `/ui/cf.html?formType=dementia_cf` |
-| Migraine | ✅ | ⬜ | 4 | `/ui/cf.html?formType=neurology_migraine_management_cf` |
 | Migraine | ✅ | ⬜ | 5 | `/ui/cf.html?formType=neurology_migraine_cf` |
+| Migraine | ✅ | ⬜ | 4 | `/ui/cf.html?formType=neurology_migraine_management_cf` |
 | Migraine Management | ✅ | ✅ | 14 | `/ui/cf.html?formType=migraine_management_cf` |
 | Movement Disorder | ✅ | ⬜ | 9 | `/ui/cf.html?formType=movement_disorder_cf` |
-| Multiple Sclerosis | ✅ | ⬜ | 3 | `/ui/cf.html?formType=neurology_multiple_sclerosis_cf` |
 | Multiple Sclerosis | ✅ | ⬜ | 2 | `/ui/cf.html?formType=neurology_multiple_sclerosis_detail_cf` |
+| Multiple Sclerosis | ✅ | ⬜ | 3 | `/ui/cf.html?formType=neurology_multiple_sclerosis_cf` |
 | Myasthenia Gravis | ✅ | ⬜ | 5 | `/ui/cf.html?formType=neurology_myasthenia_gravis_cf` |
 | NMOSD (AQP4/MOG) | ✅ | ⬜ | 4 | `/ui/cf.html?formType=neurology_neuromyelitis_optica_cf` |
 | NMOSD / MOG | ✅ | ⬜ | 5 | `/ui/cf.html?formType=neurology_nmosd_cf` |
 | Neurofibromatosis | ✅ | ⬜ | 4 | `/ui/cf.html?formType=neurology_neurofibromatosis_cf` |
 | Neuromuscular | ✅ | ⬜ | 10 | `/ui/cf.html?formType=neuromuscular_disease_cf` |
-| Parkinson Disease | ✅ | ⬜ | 2 | `/ui/cf.html?formType=neurology_parkinson_detail_cf` |
 | Parkinson Disease | ✅ | ⬜ | 11 | `/ui/cf.html?formType=neurology_parkinsons_disease_cf` |
 | Parkinson Disease | ✅ | ⬜ | 3 | `/ui/cf.html?formType=neurology_parkinson_disease_cf` |
+| Parkinson Disease | ✅ | ⬜ | 2 | `/ui/cf.html?formType=neurology_parkinson_detail_cf` |
 | Parkinson Disease | ✅ | ⬜ | 2 | `/ui/cf.html?formType=neurology_parkinson_cf` |
 | Parkinson Disease | ✅ | ✅ | 11 | `/ui/cf.html?formType=parkinson_disease_cf` |
 | Parkinson Disease | ✅ | ⬜ | 25 | `/ui/cf.html?formType=doc_neurology_parkinson_disease_cf` |
@@ -280,8 +280,8 @@ Marks: UI ✅ renders / ⚠️ stub · DB ✅ built / 🟡 partial / ❌ missing
 | Advanced Dyslipidemia (PCSK9/FH) | ✅ | ⬜ | 4 | `/ui/cf.html?formType=endocrinology_hyperlipidemia_advanced_cf` |
 | Calcium Disorder | ✅ | ⬜ | 12 | `/ui/cf.html?formType=calcium_disorder_cf` |
 | Calcium Disorders | ✅ | ⬜ | 10 | `/ui/cf.html?formType=endo_calcium_disorders_cf` |
-| Cushing Syndrome | ✅ | ⬜ | 2 | `/ui/cf.html?formType=endocrinology_cushings_syndrome_cf` |
 | Cushing Syndrome | ✅ | ⬜ | 5 | `/ui/cf.html?formType=endocrinology_cushing_syndrome_cf` |
+| Cushing Syndrome | ✅ | ⬜ | 2 | `/ui/cf.html?formType=endocrinology_cushings_syndrome_cf` |
 | Hashimoto / Hypothyroidism | ✅ | ⬜ | 4 | `/ui/cf.html?formType=endocrinology_hashimoto_hypothyroidism_cf` |
 | Hyperaldosteronism | ✅ | ⬜ | 2 | `/ui/cf.html?formType=endocrinology_hyperaldosteronism_cf` |
 | Hyperparathyroidism | ✅ | ⬜ | 5 | `/ui/cf.html?formType=endocrinology_hyperparathyroidism_cf` |
@@ -333,8 +333,8 @@ Marks: UI ✅ renders / ⚠️ stub · DB ✅ built / 🟡 partial / ❌ missing
 | Form | UI | DB | Fields | Launch |
 |---|---|---|---|---|
 | AMS Review | ✅ | ⬜ | 11 | `/ui/cf.html?formType=id_antimicrobial_stewardship_cf` |
-| Antimicrobial Stewardship | ✅ | ⬜ | 5 | `/ui/cf.html?formType=infectious_disease_antimicrobial_stewardship_deep_cf` |
 | Antimicrobial Stewardship | ✅ | ⬜ | 4 | `/ui/cf.html?formType=infectious_disease_antimicrobial_stewardship_cf` |
+| Antimicrobial Stewardship | ✅ | ⬜ | 5 | `/ui/cf.html?formType=infectious_disease_antimicrobial_stewardship_deep_cf` |
 | C. diff / CDI | ✅ | ⬜ | 7 | `/ui/cf.html?formType=infectious_disease_cdi_recurrent_cf` |
 | C. difficile | ✅ | ⬜ | 9 | `/ui/cf.html?formType=infectious_disease_cdiff_cf` |
 | C. difficile CDI | ✅ | ⬜ | 3 | `/ui/cf.html?formType=infectious_disease_c_difficile_cf` |
@@ -350,8 +350,8 @@ Marks: UI ✅ renders / ⚠️ stub · DB ✅ built / 🟡 partial / ❌ missing
 | HIV Care Visit | ✅ | ⬜ | 46 | `/ui/cf.html?formType=doc_infectious_disease_hiv_care_visit_cf` |
 | HIV Clinic | ✅ | ⬜ | 13 | `/ui/cf.html?formType=hiv_management_cf` |
 | HIV Comprehensive ART | ✅ | ⬜ | 5 | `/ui/cf.html?formType=infectious_disease_hiv_comprehensive_cf` |
-| HIV Management | ✅ | ⬜ | 5 | `/ui/cf.html?formType=infectious_disease_hiv_cf` |
 | HIV Management | ✅ | ⬜ | 19 | `/ui/cf.html?formType=id_hiv_management_cf` |
+| HIV Management | ✅ | ⬜ | 5 | `/ui/cf.html?formType=infectious_disease_hiv_cf` |
 | HIV Management | ✅ | ⬜ | 5 | `/ui/cf.html?formType=infectious_disease_hiv_management_cf` |
 | HIV PrEP Management | ✅ | ⬜ | 13 | `/ui/cf.html?formType=infectious_disease_prep_cf` |
 | HIV PrEP Prevention | ✅ | ⬜ | 3 | `/ui/cf.html?formType=infectious_disease_hiv_prep_cf` |
@@ -504,8 +504,8 @@ Marks: UI ✅ renders / ⚠️ stub · DB ✅ built / 🟡 partial / ❌ missing
 | Systemic Sclerosis | ✅ | ⬜ | 5 | `/ui/cf.html?formType=rheumatology_systemic_sclerosis_cf` |
 | Systemic Sclerosis (SSc) | ✅ | ⬜ | 4 | `/ui/cf.html?formType=rheumatology_systemic_sclerosis_depth_cf` |
 | Tophaceous Gout / ULT | ✅ | ⬜ | 4 | `/ui/cf.html?formType=rheumatology_gout_tophaceous_cf` |
-| Vasculitis | ✅ | ⬜ | 22 | `/ui/cf.html?formType=rheumatology_vasculitis_cf` |
 | Vasculitis | ✅ | ⬜ | 2 | `/ui/cf.html?formType=rheumatology_vasculitis_gca_gpa_cf` |
+| Vasculitis | ✅ | ⬜ | 22 | `/ui/cf.html?formType=rheumatology_vasculitis_cf` |
 | Vasculitis GCA ANCA | ✅ | ⬜ | 3 | `/ui/cf.html?formType=rheumatology_vasculitis_gca_anca_cf` |
 
 ### Pulmonology — 42 surfaces, 3 persist, 269 fields · board `pulmonology_board_cf`
@@ -520,8 +520,8 @@ Marks: UI ✅ renders / ⚠️ stub · DB ✅ built / 🟡 partial / ❌ missing
 | Asthma Management | ✅ | ✅ | 12 | `/ui/cf.html?formType=asthma_management_cf` |
 | Bronchiectasis | ✅ | ⬜ | 5 | `/ui/cf.html?formType=pulmonology_bronchiectasis_cf` |
 | Bronchoscopy F/U | ✅ | ⬜ | 12 | `/ui/cf.html?formType=bronchoscopy_followup_cf` |
-| COPD | ✅ | ⬜ | 4 | `/ui/cf.html?formType=pulmonology_copd_management_cf` |
 | COPD | ✅ | ⬜ | 2 | `/ui/cf.html?formType=pulmonology_copd_cf` |
+| COPD | ✅ | ⬜ | 4 | `/ui/cf.html?formType=pulmonology_copd_management_cf` |
 | COPD Exacerbation Prevention | ✅ | ⬜ | 15 | `/ui/cf.html?formType=pulmonology_copd_exacerbation_prevention_cf` |
 | COPD and Exacerbation | ✅ | ⬜ | 4 | `/ui/cf.html?formType=pulmonology_copd_exacerbation_cf` |
 | CTD-ILD / Non-IPF ILD | ✅ | ⬜ | 5 | `/ui/cf.html?formType=pulmonology_ild_ctd_cf` |
@@ -586,8 +586,8 @@ Marks: UI ✅ renders / ⚠️ stub · DB ✅ built / 🟡 partial / ❌ missing
 | Hypertensive CKD | ✅ | ⬜ | 10 | `/ui/cf.html?formType=nephrology_hypertensive_ckd_cf` |
 | Hyponatremia | ✅ | ⬜ | 2 | `/ui/cf.html?formType=nephrology_hyponatremia_cf` |
 | Hyponatremia and Hypernatremia | ✅ | ⬜ | 4 | `/ui/cf.html?formType=nephrology_electrolyte_hyponatremia_cf` |
-| IgA Nephropathy | ✅ | ⬜ | 5 | `/ui/cf.html?formType=nephrology_iga_nephropathy_cf` |
 | IgA Nephropathy | ✅ | ⬜ | 4 | `/ui/cf.html?formType=nephrology_igan_management_cf` |
+| IgA Nephropathy | ✅ | ⬜ | 5 | `/ui/cf.html?formType=nephrology_iga_nephropathy_cf` |
 | Interstitial Nephritis | ✅ | ⬜ | 2 | `/ui/cf.html?formType=nephrology_interstitial_nephritis_cf` |
 | Kidney Stones | ✅ | ⬜ | 16 | `/ui/cf.html?formType=kidney_stones_cf` |
 | Kidney Transplant | ✅ | ⬜ | 7 | `/ui/cf.html?formType=nephrology_kidney_transplant_cf` |
@@ -607,8 +607,8 @@ Marks: UI ✅ renders / ⚠️ stub · DB ✅ built / 🟡 partial / ❌ missing
 | Acne Vulgaris | ✅ | ✅ | 9 | `/ui/cf.html?formType=acne_vulgaris_cf` |
 | Acne Vulgaris | ✅ | ⬜ | 2 | `/ui/cf.html?formType=dermatology_acne_vulgaris_cf` |
 | Acne and Rosacea | ✅ | ⬜ | 2 | `/ui/cf.html?formType=dermatology_acne_rosacea_cf` |
-| Atopic Dermatitis | ✅ | ⬜ | 4 | `/ui/cf.html?formType=dermatology_atopic_dermatitis_depth_cf` |
 | Atopic Dermatitis | ✅ | ⬜ | 5 | `/ui/cf.html?formType=dermatology_atopic_dermatitis_cf` |
+| Atopic Dermatitis | ✅ | ⬜ | 4 | `/ui/cf.html?formType=dermatology_atopic_dermatitis_depth_cf` |
 | Atopic Dermatitis (Adult) | ✅ | ✅ | 10 | `/ui/cf.html?formType=atopic_dermatitis_adult_cf` |
 | Autoimmune Bullous Diseases | ✅ | ⬜ | 4 | `/ui/cf.html?formType=dermatology_bullous_diseases_cf` |
 | CTCL: Mycosis Fungoides | ✅ | ⬜ | 4 | `/ui/cf.html?formType=dermatology_ctcl_mycosis_fungoides_cf` |
@@ -782,13 +782,13 @@ Marks: UI ✅ renders / ⚠️ stub · DB ✅ built / 🟡 partial / ❌ missing
 | Check-In Code | ✅ | ✅ | 4 | `/ui/cf.html?formType=portal_check_in_code_cf` |
 | Check-In Status | ✅ | ✅ | 4 | `/ui/cf.html?formType=portal_check_in_status_cf` |
 | Chiropractic | ✅ | ✅ | 74 | `/ui/cf.html?formType=chiropractic_cf` |
-| Chronic Disease Mgmt | ✅ | ✅ | 26 | `/ui/cf.html?formType=chronic_disease_mgmt_cf` |
 | Chronic Disease Mgmt | ✅ | ✅ | 20 | `/ui/cf.html?formType=chronic_disease_cf` |
+| Chronic Disease Mgmt | ✅ | ✅ | 26 | `/ui/cf.html?formType=chronic_disease_mgmt_cf` |
 | Chronic Pain Assessment | ✅ | ✅ | 24 | `/ui/cf.html?formType=chronic_pain_assessment_cf` |
 | Clinical Notes | ✅ | ✅ | 16 | `/ui/cf.html?formType=clinical_notes_cf` |
 | Clinical Notes | ✅ | ✅ | 11 | `/ui/cf.html?formType=clinical_notes_ext_cf` |
-| Clinical Tasks | ✅ | ✅ | 9 | `/ui/cf.html?formType=clinical_tasks_cf` |
 | Clinical Tasks | ✅ | ✅ | 11 | `/ui/cf.html?formType=CLINICAL_TASKS` |
+| Clinical Tasks | ✅ | ✅ | 9 | `/ui/cf.html?formType=clinical_tasks_cf` |
 | Clinical Visit Notes | ✅ | ✅ | 9 | `/ui/cf.html?formType=clinical_visit_notes_cf` |
 | Clinical Workflow | ✅ | ✅ | 9 | `/ui/cf.html?formType=clinical_workflow_cf` |
 | Co-Sign Queue | ✅ | ✅ | 7 | `/ui/cf.html?formType=supervision_cf` |
@@ -844,11 +844,11 @@ Marks: UI ✅ renders / ⚠️ stub · DB ✅ built / 🟡 partial / ❌ missing
 | Hospice / Palliative | ✅ | ✅ | 25 | `/ui/cf.html?formType=hospice_palliative_cf` |
 | Hospital Rounding Note | ✅ | ✅ | 12 | `/ui/cf.html?formType=hospital_rounding_note_cf` |
 | ICD�?'CPT Rules | ✅ | ✅ | 10 | `/ui/cf.html?formType=ICD_CPT_RULES` |
-| Imaging Orders | ✅ | ✅ | 11 | `/ui/cf.html?formType=imaging_orders_wq_cf` |
 | Imaging Orders | ✅ | ✅ | 16 | `/ui/cf.html?formType=imaging_orders_cf` |
+| Imaging Orders | ✅ | ✅ | 11 | `/ui/cf.html?formType=imaging_orders_wq_cf` |
 | Immunization Record | ✅ | ✅ | 27 | `/ui/cf.html?formType=immunization_schedule_cf` |
-| Immunizations | ✅ | ✅ | 24 | `/ui/cf.html?formType=immunization_admin_cf` |
 | Immunizations | ✅ | ✅ | 11 | `/ui/cf.html?formType=immunizations_cf` |
+| Immunizations | ✅ | ✅ | 24 | `/ui/cf.html?formType=immunization_admin_cf` |
 | Implantable Devices | ✅ | ✅ | 19 | `/ui/cf.html?formType=patient_implants_cf` |
 | In-Office Procedures | ✅ | ✅ | 17 | `/ui/cf.html?formType=in_office_procedures_cf` |
 | Infusion Therapy | ✅ | ✅ | 22 | `/ui/cf.html?formType=infusion_therapy_cf` |
@@ -891,12 +891,12 @@ Marks: UI ✅ renders / ⚠️ stub · DB ✅ built / 🟡 partial / ❌ missing
 | Neurosurgery | ✅ | 🟡 | 89 | `/ui/cf.html?formType=neurosurgery_cf` |
 | New Patient/Consult Note | ✅ | ✅ | 15 | `/ui/cf.html?formType=new_patient_consult_cf` |
 | Note Addendum | ✅ | ✅ | 10 | `/ui/cf.html?formType=clinical_addendum_cf` |
+| Note Macros | ✅ | ✅ | 7 | `/ui/cf.html?formType=NOTE_MACROS` |
 | Note Macros | ✅ | ✅ | 13 | `/ui/cf.html?formType=note_macros` |
 | Note Macros | ✅ | ✅ | 6 | `/ui/cf.html?formType=note_macros_cf` |
-| Note Macros | ✅ | ✅ | 7 | `/ui/cf.html?formType=NOTE_MACROS` |
 | Note Templates | ✅ | ✅ | 10 | `/ui/cf.html?formType=NOTE_TEMPLATES` |
-| Note Templates | ✅ | ✅ | 9 | `/ui/cf.html?formType=note_templates_cf` |
 | Note Templates | ✅ | ✅ | 9 | `/ui/cf.html?formType=note_templates` |
+| Note Templates | ✅ | ✅ | 9 | `/ui/cf.html?formType=note_templates_cf` |
 | Nurse Triage | ✅ | ✅ | 17 | `/ui/cf.html?formType=nurse_triage_cf` |
 | Nursing Assessment | ✅ | ✅ | 19 | `/ui/cf.html?formType=nursing_assessment_cf` |
 | Nutrition Assessments | ✅ | 🟡 | 31 | `/ui/cf.html?formType=clinical_nutrition_cf` |
@@ -970,8 +970,8 @@ Marks: UI ✅ renders / ⚠️ stub · DB ✅ built / 🟡 partial / ❌ missing
 | Radiology Results | ✅ | ✅ | 18 | `/ui/cf.html?formType=radiology_results_cf` |
 | Recall Registry | ✅ | ✅ | 6 | `/ui/cf.html?formType=recall_registry_cf` |
 | Referral Details | ✅ | ✅ | 11 | `/ui/cf.html?formType=referral_detail_extensions_cf` |
-| Referral Details | ✅ | ✅ | 12 | `/ui/cf.html?formType=referral_details_cf` |
 | Referral Details | ✅ | ✅ | 10 | `/ui/cf.html?formType=referral_detail_cf` |
+| Referral Details | ✅ | ✅ | 12 | `/ui/cf.html?formType=referral_details_cf` |
 | Referral Directory | ✅ | ✅ | 10 | `/ui/cf.html?formType=REFERRAL_DIRECTORY` |
 | Referral Orders | ✅ | ✅ | 14 | `/ui/cf.html?formType=referral_orders_cf` |
 | Referral Tracking | ✅ | ✅ | 14 | `/ui/cf.html?formType=referral_tracking_cf` |
@@ -1077,8 +1077,8 @@ Marks: UI ✅ renders / ⚠️ stub · DB ✅ built / 🟡 partial / ❌ missing
 | Appt Reminder Config | ✅ | ⬜ | 16 | `/ui/cf.html?formType=appointment_reminder_cf` |
 | Appt Types | ✅ | ✅ | 16 | `/ui/cf.html?formType=appointment_type_config_cf` |
 | Audit Console | ⚠️ | ✅ | 0 | `/ui/cf.html?formType=audit_console_cf` |
-| Audit Log | ⚠️ | ✅ | 0 | `/ui/cf.html?formType=audit_log_cf` |
 | Audit Log | ✅ | ✅ | 14 | `/ui/cf.html?formType=audit_cf` |
+| Audit Log | ⚠️ | ✅ | 0 | `/ui/cf.html?formType=audit_log_cf` |
 | Autopilot Executions | ✅ | ✅ | 7 | `/ui/cf.html?formType=autopilot_executions_cf` |
 | Autosend Queue | ✅ | ✅ | 13 | `/ui/cf.html?formType=autosend_queue_cf` |
 | Autosend Rules | ✅ | ✅ | 11 | `/ui/cf.html?formType=autosend_rules_cf` |
@@ -1091,8 +1091,8 @@ Marks: UI ✅ renders / ⚠️ stub · DB ✅ built / 🟡 partial / ❌ missing
 | Care Roles | ✅ | ✅ | 4 | `/ui/cf.html?formType=CARE_ROLES` |
 | Care Teams | ✅ | ✅ | 4 | `/ui/cf.html?formType=care_teams_cf` |
 | Clearinghouse | ✅ | ✅ | 8 | `/ui/cf.html?formType=admin_clearinghouse_cf` |
-| Clearinghouse | ✅ | ✅ | 6 | `/ui/cf.html?formType=admin_clearinghouse` |
 | Clearinghouse | ✅ | ✅ | 11 | `/ui/cf.html?formType=ADMIN_CLEARINGHOUSE` |
+| Clearinghouse | ✅ | ✅ | 6 | `/ui/cf.html?formType=admin_clearinghouse` |
 | Clinical Dictionary | ✅ | ❌ | 9 | `/ui/cf.html?formType=clinical_dictionary_cf` |
 | Compliance Evidence | ✅ | ✅ | 5 | `/ui/cf.html?formType=compliance_evidence_cf` |
 | Consent to Treat | ✅ | ✅ | 21 | `/ui/cf.html?formType=consent_to_treat_cf` |
@@ -1108,8 +1108,8 @@ Marks: UI ✅ renders / ⚠️ stub · DB ✅ built / 🟡 partial / ❌ missing
 | Entity Admin | ✅ | ✅ | 20 | `/ui/cf.html?formType=entities_admin_cf` |
 | Evidence Summary | ✅ | ✅ | 6 | `/ui/cf.html?formType=compliance_evidence_summary` |
 | Exports | ✅ | ❌ | 9 | `/ui/cf.html?formType=export_queue_cf` |
-| FMLA / Disability | ✅ | ✅ | 16 | `/ui/cf.html?formType=fmla_paperwork_cf` |
 | FMLA / Disability | ✅ | ✅ | 18 | `/ui/cf.html?formType=fmla_disability_cf` |
+| FMLA / Disability | ✅ | ✅ | 16 | `/ui/cf.html?formType=fmla_paperwork_cf` |
 | Fee Schedules | ✅ | ✅ | 8 | `/ui/cf.html?formType=FEE_SCHEDULES` |
 | Global Alerts | ✅ | ⬜ | 11 | `/ui/cf.html?formType=global_alerts_cf` |
 | Group NPI Rules | ✅ | ✅ | 15 | `/ui/cf.html?formType=group_npi_rules` |
@@ -1122,9 +1122,9 @@ Marks: UI ✅ renders / ⚠️ stub · DB ✅ built / 🟡 partial / ❌ missing
 | Module Settings | ✅ | ❌ | 8 | `/ui/cf.html?formType=module_settings_cf` |
 | Operations Monitor | ✅ | 🟡 | 32 | `/ui/cf.html?formType=operations_monitoring_cf` |
 | Org Settings | ✅ | ✅ | 10 | `/ui/cf.html?formType=organization_settings_cf` |
-| Organization | ✅ | ✅ | 16 | `/ui/cf.html?formType=ORGANIZATIONS` |
 | Organization | ✅ | ✅ | 7 | `/ui/cf.html?formType=organizations` |
 | Organization | ✅ | ✅ | 14 | `/ui/cf.html?formType=organizations_cf` |
+| Organization | ✅ | ✅ | 16 | `/ui/cf.html?formType=ORGANIZATIONS` |
 | Patient Access Groups | ✅ | ✅ | 7 | `/ui/cf.html?formType=PATIENT_ACCESS_GROUPS` |
 | Patient Access Groups | ✅ | ✅ | 6 | `/ui/cf.html?formType=patient_access_groups_cf` |
 | Patient Complaint | ✅ | ✅ | 16 | `/ui/cf.html?formType=patient_complaint_cf` |
@@ -1154,8 +1154,8 @@ Marks: UI ✅ renders / ⚠️ stub · DB ✅ built / 🟡 partial / ❌ missing
 | Provider Teams | ✅ | ✅ | 6 | `/ui/cf.html?formType=provider_teams` |
 | Providers | ✅ | ✅ | 7 | `/ui/cf.html?formType=providers_cf` |
 | Providers | ✅ | ✅ | 13 | `/ui/cf.html?formType=provider_cf` |
-| Providers | ✅ | ✅ | 9 | `/ui/cf.html?formType=providers` |
 | Providers | ✅ | ✅ | 12 | `/ui/cf.html?formType=PROVIDERS` |
+| Providers | ✅ | ✅ | 9 | `/ui/cf.html?formType=providers` |
 | Providers | ⚠️ | ✅ | 0 | `/ui/cf.html?formType=providers_admin_cf` |
 | Proxy Access | ✅ | ✅ | 8 | `/ui/cf.html?formType=proxy_access_cf` |
 | QI Initiative | ✅ | ✅ | 15 | `/ui/cf.html?formType=quality_improvement_cf` |
@@ -1180,8 +1180,8 @@ Marks: UI ✅ renders / ⚠️ stub · DB ✅ built / 🟡 partial / ❌ missing
 | Theme Settings | ✅ | ✅ | 8 | `/ui/cf.html?formType=SETTINGS_THEME` |
 | User Settings | ✅ | ✅ | 12 | `/ui/cf.html?formType=user_preferences_cf` |
 | Users | ✅ | ✅ | 17 | `/ui/cf.html?formType=users_cf` |
-| Users | ✅ | ✅ | 12 | `/ui/cf.html?formType=USERS` |
 | Users | ✅ | ✅ | 7 | `/ui/cf.html?formType=users` |
+| Users | ✅ | ✅ | 12 | `/ui/cf.html?formType=USERS` |
 | Users & Staff | ⚠️ | ✅ | 0 | `/ui/cf.html?formType=users_admin_cf` |
 | Visit Types | ✅ | ✅ | 10 | `/ui/cf.html?formType=visit_types_cf` |
 | Vitals Config | ✅ | ⬜ | 23 | `/ui/cf.html?formType=vitals_config_cf` |
@@ -1277,13 +1277,13 @@ Marks: UI ✅ renders / ⚠️ stub · DB ✅ built / 🟡 partial / ❌ missing
 |---|---|---|---|---|
 | CARC/RARC Codes | ✅ | ✅ | 8 | `/ui/cf.html?formType=reference_cf` |
 | CPT Stats | ✅ | ✅ | 5 | `/ui/cf.html?formType=reference_cpt_stats` |
-| CPT Stats | ✅ | ✅ | 5 | `/ui/cf.html?formType=REFERENCE_CPT_STATS` |
 | CPT Stats | ✅ | ✅ | 5 | `/ui/cf.html?formType=reference_cpt_stats_cf` |
+| CPT Stats | ✅ | ✅ | 5 | `/ui/cf.html?formType=REFERENCE_CPT_STATS` |
 | Care Roles | ✅ | ✅ | 4 | `/ui/cf.html?formType=care_roles` |
 | Code Search | ✅ | ✅ | 11 | `/ui/cf.html?formType=reference_coding_search_cf` |
 | Code Search | ✅ | ✅ | 5 | `/ui/cf.html?formType=REFERENCE_CODING_SEARCH` |
-| ICD-10 Stats | ✅ | ✅ | 4 | `/ui/cf.html?formType=REFERENCE_ICD10_STATS` |
 | ICD-10 Stats | ✅ | ✅ | 4 | `/ui/cf.html?formType=reference_icd10_stats_cf` |
+| ICD-10 Stats | ✅ | ✅ | 4 | `/ui/cf.html?formType=REFERENCE_ICD10_STATS` |
 | ICD-10 Stats | ✅ | ✅ | 4 | `/ui/cf.html?formType=reference_icd10_stats` |
 | Medication Search | ✅ | ✅ | 17 | `/ui/cf.html?formType=reference_medications_search_cf` |
 | Medication Stats | ✅ | ✅ | 5 | `/ui/cf.html?formType=REFERENCE_MEDICATIONS_STATS` |
@@ -1310,8 +1310,8 @@ Marks: UI ✅ renders / ⚠️ stub · DB ✅ built / 🟡 partial / ❌ missing
 | Form | UI | DB | Fields | Launch |
 |---|---|---|---|---|
 | Consult Notes | ✅ | ✅ | 16 | `/ui/cf.html?formType=consult_note_cf` |
-| Document Folders | ✅ | ✅ | 8 | `/ui/cf.html?formType=DOCUMENT_FOLDERS` |
 | Document Folders | ✅ | ✅ | 8 | `/ui/cf.html?formType=document_folders_cf` |
+| Document Folders | ✅ | ✅ | 8 | `/ui/cf.html?formType=DOCUMENT_FOLDERS` |
 | Fax Inbox/Outbox | ✅ | ✅ | 15 | `/ui/cf.html?formType=fax_cf` |
 | Patient Documents | ⚠️ | ✅ | 0 | `/ui/cf.html?formType=patient_documents_cf` |
 | Scan Queue | ✅ | ✅ | 12 | `/ui/cf.html?formType=scan_queue_cf` |
@@ -1374,8 +1374,8 @@ Marks: UI ✅ renders / ⚠️ stub · DB ✅ built / 🟡 partial / ❌ missing
 | Form | UI | DB | Fields | Launch |
 |---|---|---|---|---|
 | BPH / LUTS | ✅ | ⬜ | 11 | `/ui/cf.html?formType=bph_urology_cf` |
-| BPH / LUTS | ✅ | ⬜ | 5 | `/ui/cf.html?formType=urology_bph_cf` |
 | BPH / LUTS | ✅ | ⬜ | 2 | `/ui/cf.html?formType=urology_bph_luts_cf` |
+| BPH / LUTS | ✅ | ⬜ | 5 | `/ui/cf.html?formType=urology_bph_cf` |
 | BPH Comprehensive | ✅ | ⬜ | 5 | `/ui/cf.html?formType=urology_benign_prostatic_hyperplasia_depth_cf` |
 | BPH Management | ✅ | ✅ | 10 | `/ui/cf.html?formType=benign_prostatic_hyperplasia_cf` |
 | BPH Management | ✅ | ⬜ | 13 | `/ui/cf.html?formType=urology_bph_management_cf` |
@@ -1394,8 +1394,8 @@ Marks: UI ✅ renders / ⚠️ stub · DB ✅ built / 🟡 partial / ❌ missing
 | Prostate Cancer | ✅ | ⬜ | 9 | `/ui/cf.html?formType=urology_prostate_cancer_cf` |
 | Testicular Cancer | ✅ | ⬜ | 26 | `/ui/cf.html?formType=urology_testicular_cancer_cf` |
 | Urinary Incontinence | ✅ | ✅ | 9 | `/ui/cf.html?formType=urinary_incontinence_cf` |
-| Urinary Incontinence | ✅ | ⬜ | 12 | `/ui/cf.html?formType=urology_incontinence_cf` |
 | Urinary Incontinence | ✅ | ⬜ | 4 | `/ui/cf.html?formType=urology_urinary_incontinence_cf` |
+| Urinary Incontinence | ✅ | ⬜ | 12 | `/ui/cf.html?formType=urology_incontinence_cf` |
 
 ### Ophthalmology — 15 surfaces, 2 persist, 127 fields · board `ophthalmology_board_cf`
 
@@ -1939,8 +1939,8 @@ Marks: UI ✅ renders / ⚠️ stub · DB ✅ built / 🟡 partial / ❌ missing
 | Neuroendocrine Tumors | ✅ | ⬜ | 2 | `/ui/cf.html?formType=oncology_neuroendocrine_tumor_cf` |
 | Ovarian Cancer | ✅ | ⬜ | 5 | `/ui/cf.html?formType=oncology_ovarian_cancer_cf` |
 | Ovarian Cancer | ✅ | ⬜ | 10 | `/ui/cf.html?formType=oncology_ovarian_cancer_survivorship_cf` |
-| Pancreatic Cancer | ✅ | ⬜ | 5 | `/ui/cf.html?formType=oncology_pancreatic_adenocarcinoma_cf` |
 | Pancreatic Cancer | ✅ | ⬜ | 5 | `/ui/cf.html?formType=oncology_pancreatic_cancer_cf` |
+| Pancreatic Cancer | ✅ | ⬜ | 5 | `/ui/cf.html?formType=oncology_pancreatic_adenocarcinoma_cf` |
 | Pancreatic Cancer | ✅ | ⬜ | 9 | `/ui/cf.html?formType=pancreatic_cancer_cf` |
 | Pancreatic Cancer (Advanced) | ✅ | ⬜ | 4 | `/ui/cf.html?formType=oncology_pancreatic_cancer_depth_cf` |
 | Penile Cancer | ✅ | ⬜ | 4 | `/ui/cf.html?formType=oncology_penile_cancer_cf` |
@@ -1985,8 +1985,8 @@ Marks: UI ✅ renders / ⚠️ stub · DB ✅ built / 🟡 partial / ❌ missing
 | Bladder Cancer | ✅ | ⬜ | 2 | `/ui/cf.html?formType=urology_oncology_bladder_cancer_cf` |
 | Prostate Cancer | ✅ | ⬜ | 2 | `/ui/cf.html?formType=urology_oncology_prostate_cancer_detail_cf` |
 | Prostate Cancer — AS vs. Treatment | ✅ | ⬜ | 4 | `/ui/cf.html?formType=urology_prostate_cancer_active_surveillance_cf` |
-| Renal Cell Carcinoma | ✅ | ⬜ | 2 | `/ui/cf.html?formType=urology_oncology_renal_cell_carcinoma_cf` |
 | Renal Cell Carcinoma | ✅ | ⬜ | 3 | `/ui/cf.html?formType=urology_kidney_cancer_cf` |
+| Renal Cell Carcinoma | ✅ | ⬜ | 2 | `/ui/cf.html?formType=urology_oncology_renal_cell_carcinoma_cf` |
 
 ### Gynecologic Oncology — 6 surfaces, 0 persist, 27 fields · board `gynecologic_oncology_board_cf`
 
@@ -2263,12 +2263,12 @@ Marks: UI ✅ renders / ⚠️ stub · DB ✅ built / 🟡 partial / ❌ missing
 | Charge Automation | ✅ | ✅ | 9 | `/ui/cf.html?formType=charge_capture_cf` |
 | Charge Details | ✅ | ✅ | 14 | `/ui/cf.html?formType=patient_charge_details_cf` |
 | Charge Entry | ✅ | ✅ | 22 | `/ui/cf.html?formType=cpt_charge_entry_cf` |
-| Charge Master | ✅ | ✅ | 8 | `/ui/cf.html?formType=charge_master_cf` |
 | Charge Master | ✅ | ✅ | 10 | `/ui/cf.html?formType=CHARGE_MASTER` |
+| Charge Master | ✅ | ✅ | 8 | `/ui/cf.html?formType=charge_master_cf` |
 | Charge Review | ⚠️ | ✅ | 0 | `/ui/cf.html?formType=charge_review_workqueue_cf` |
-| Charge Review | ✅ | ✅ | 8 | `/ui/cf.html?formType=CHARGE_REVIEW` |
-| Charge Review | ✅ | ✅ | 12 | `/ui/cf.html?formType=charge_review_cf` |
 | Charge Review | ⚠️ | ✅ | 0 | `/ui/cf.html?formType=charge_review_wq_cf` |
+| Charge Review | ✅ | ✅ | 12 | `/ui/cf.html?formType=charge_review_cf` |
+| Charge Review | ✅ | ✅ | 8 | `/ui/cf.html?formType=CHARGE_REVIEW` |
 | Claim Status Codes | ⚠️ | ✅ | 0 | `/ui/cf.html?formType=claim_status_codes_reg_cf` |
 | Claim Submission | ✅ | 🟡 | 14 | `/ui/cf.html?formType=claim_submission_cf` |
 | Claims | ✅ | ✅ | 18 | `/ui/cf.html?formType=claims_cf` |
@@ -2345,8 +2345,8 @@ Marks: UI ✅ renders / ⚠️ stub · DB ✅ built / 🟡 partial / ❌ missing
 | Reconciliation | ✅ | ✅ | 10 | `/ui/cf.html?formType=RECONCILIATION` |
 | Reconciliation | ✅ | ✅ | 21 | `/ui/cf.html?formType=reconciliation_cf` |
 | Remittance (ERA) | ✅ | ✅ | 14 | `/ui/cf.html?formType=REMITTANCE` |
-| Reports | ✅ | ❌ | 6 | `/ui/cf.html?formType=REPORTS` |
 | Reports | ✅ | ❌ | 3 | `/ui/cf.html?formType=reports` |
+| Reports | ✅ | ❌ | 6 | `/ui/cf.html?formType=REPORTS` |
 | Result Charge Rules | ✅ | ✅ | 15 | `/ui/cf.html?formType=result_charge_rules` |
 | Rule Grammar | ✅ | ✅ | 6 | `/ui/cf.html?formType=RULE_GRAMMAR` |
 | Rules Catalog | ✅ | ✅ | 8 | `/ui/cf.html?formType=RULES` |
@@ -2432,8 +2432,8 @@ Marks: UI ✅ renders / ⚠️ stub · DB ✅ built / 🟡 partial / ❌ missing
 | Palliative Dyspnea | ✅ | ⬜ | 9 | `/ui/cf.html?formType=dyspnea_palliative_cf` |
 | Palliative Pain Mgmt | ✅ | ⬜ | 18 | `/ui/cf.html?formType=pain_management_palliative_cf` |
 | Palliative Symptom Management | ✅ | ⬜ | 16 | `/ui/cf.html?formType=palliative_symptom_management_cf` |
-| Palliative Symptom Management | ✅ | ⬜ | 8 | `/ui/cf.html?formType=palliative_care_symptom_cf` |
 | Palliative Symptom Management | ✅ | ⬜ | 4 | `/ui/cf.html?formType=palliative_care_symptom_management_cf` |
+| Palliative Symptom Management | ✅ | ⬜ | 8 | `/ui/cf.html?formType=palliative_care_symptom_cf` |
 
 ### Urgent Care — 8 surfaces, 0 persist, 162 fields · board `urgent_care_board_cf`
 

@@ -6,20 +6,20 @@ Every field of every published CF definition in these domains, exactly as the ru
 
 ## Documents
 
-### Document Folders — `document_folders_cf`
+### Document Folders — `DOCUMENT_FOLDERS`
 
 Screen: 1 page(s) · 1 section(s) · 8 field(s) · UI LIVE · DB BUILT · tables `DOCUMENTS`, `DOCUMENT_FOLDERS`, `PRACTICES`
 
 | Page | Section | Field id | Label | Type | Req | Bind | Opts |
 |---|---|---|---|---|---|---|---|
-| Folder | Folder Details | `id` | Folder ID | `text` |  |  |  |
-| Folder | Folder Details | `practiceId` | Practice ID | `text` | Y |  |  |
-| Folder | Folder Details | `name` | Name (no slashes, max 255 chars) | `text` | Y |  |  |
-| Folder | Folder Details | `parentId` | Parent Folder ID (optional) | `text` |  |  |  |
-| Folder | Folder Details | `fullPath` | Full Path | `text` |  |  |  |
-| Folder | Folder Details | `depth` | Depth | `number` |  |  |  |
-| Folder | Folder Details | `createdAt` | Created At | `text` |  |  |  |
-| Folder | Folder Details | `updatedAt` | Updated At | `text` |  |  |  |
+| Document Folder | Folder (hierarchical path; '/' forbidden in name; cycle-guarded moves) | `dfId` | Folder ID (read-only) | `text` |  |  |  |
+| Document Folder | Folder (hierarchical path; '/' forbidden in name; cycle-guarded moves) | `dfName` | Folder Name (required; no '/', '.', or '..') | `text` | Y |  |  |
+| Document Folder | Folder (hierarchical path; '/' forbidden in name; cycle-guarded moves) | `dfParentId` | Parent Folder ID (null = root) | `text` |  |  |  |
+| Document Folder | Folder (hierarchical path; '/' forbidden in name; cycle-guarded moves) | `dfPracticeId` | Practice ID (required) | `text` | Y |  |  |
+| Document Folder | Folder (hierarchical path; '/' forbidden in name; cycle-guarded moves) | `dfFullPath` | Full Path (materialized; read-only) | `text` |  |  |  |
+| Document Folder | Folder (hierarchical path; '/' forbidden in name; cycle-guarded moves) | `dfSortOrder` | Sort Order (integer; optional) | `text` |  |  |  |
+| Document Folder | Folder (hierarchical path; '/' forbidden in name; cycle-guarded moves) | `dfIsShared` | Is Shared Folder (visible to all practice users) | `checkbox` |  |  |  |
+| Document Folder | Folder (hierarchical path; '/' forbidden in name; cycle-guarded moves) | `dfDocumentCount` | Document Count (read-only aggregate) | `text` |  |  |  |
 
 ### Fax Inbox/Outbox — `fax_cf`
 

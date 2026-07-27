@@ -1040,6 +1040,15 @@ Screen: 1 page(s) · 2 section(s) · 4 field(s) · UI LIVE · DB UNBOUND
 | Tophaceous Gout — Urate-Lowering Therapy | Urate-Lowering Therapy Selection | `ult_agent` | ULT Agent | `select` |  |  |  |
 | Tophaceous Gout — Urate-Lowering Therapy | Urate-Lowering Therapy Selection | `lifestyle` | Lifestyle Modification (low purine diet: limit red meat, organ meats, shellfish, high-fructose corn syrup beverages; alcohol: beer worst (purines + ethanol), liquor less; low-fat dairy reduces SUA; vitamin C modest benefit; weight loss; discontinue diuretics if possible (especially thiazides); switch losartan for ACEi (uricosuric); avoid aspirin <325 mg (competes with renal urate excretion); SGLT2i (empagliflozin) and GLP-1 (semaglutide) reduce urate) | `text` |  |  |  |
 
+### Vasculitis — `rheumatology_vasculitis_gca_gpa_cf`
+
+Screen: 1 page(s) · 1 section(s) · 2 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Vasculitis — GCA, GPA, EGPA, and MPA | Large Vessel and ANCA-Associated Vasculitis | `vasc_f1` | Giant Cell Arteritis GCA: LARGE VESSEL VASCULITIS: GIANT CELL ARTERITIS GCA (Temporal Arteritis; Most Common Primary Vasculitis Over 50Y; Women 3:1; Peak 70-80Y; Aorta And Large Branches Inflamed Granulomatous; AHA CRITERIA 2022 ACR Updated; CLINICAL: NEW HEADACHE TEMPORAL REGION; TEMPORAL ARTERY TENDERNESS Thickened Nodular; JAW CLAUDICATION 50 pct Highly Specific; VISUAL SYMPTOMS Amaurosis Fugax Visual Loss EMERGENCY; Scalp Tenderness; Fever; Weight Loss; Night Sweats; Polymyalgia Rheumatica PMR 40-50 pct Concurrent Girdle Pain Stiffness; ESR Over 50 mm/H Sensitivity 84 pct; CRP Elevated; TEMPORAL ARTERY BIOPSY GOLD STANDARD (3 cm Minimum Length; Skip Lesions Serial Sections; SENSITIVITY 85-95 pct If Positive; Negative Does Not Exclude GCA; GCA Diagnosis Clinical; TAB Must Be Expedited But Do Not DELAY STEROIDS); PET SCAN 18F-FDG PET/CT (Large Vessel GCA Aortitis Subclavian Axillary; High Sensitivity For Aortitis); DUPLEX HALO SIGN Concentric Wall Edema Temporal Ultrasound; MRI Temporal Artery Gadolinium); PMR POLYMYALGIA RHEUMATICA (Bilateral Shoulder Pelvic Girdle Pain Stiffness; Morning Stiffness Over 45 Min; ESR Over 40 CRP; AGE Over 50; ACR EULAR Criteria; RAPID RESPONSE To Steroids Diagnostic; ULTRASONOGRAPHY Subdeltoid Bursitis Biceps Tenosynovitis Supporting) | `text` |  |  |  |
+| Vasculitis — GCA, GPA, EGPA, and MPA | Large Vessel and ANCA-Associated Vasculitis | `vasc_f2` | GCA Treatment and ANCA-Associated Vasculitis | `select` |  |  |  |
+
 ### Vasculitis — `rheumatology_vasculitis_cf`
 
 Screen: 1 page(s) · 4 section(s) · 22 field(s) · UI LIVE · DB UNBOUND
@@ -1068,15 +1077,6 @@ Screen: 1 page(s) · 4 section(s) · 22 field(s) · UI LIVE · DB UNBOUND
 | Vasculitis Evaluation and Management | Treatment | `vas_plasma_exchange` | Plasma Exchange (PEXIVAS - severe ANCA GN) | `select` |  |  |  |
 | Vasculitis Evaluation and Management | Treatment | `vas_disease_activity` | Current Disease Activity | `select` |  |  |  |
 | Vasculitis Evaluation and Management | Treatment | `vas_notes` | Additional Notes | `textarea` |  |  |  |
-
-### Vasculitis — `rheumatology_vasculitis_gca_gpa_cf`
-
-Screen: 1 page(s) · 1 section(s) · 2 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Vasculitis — GCA, GPA, EGPA, and MPA | Large Vessel and ANCA-Associated Vasculitis | `vasc_f1` | Giant Cell Arteritis GCA: LARGE VESSEL VASCULITIS: GIANT CELL ARTERITIS GCA (Temporal Arteritis; Most Common Primary Vasculitis Over 50Y; Women 3:1; Peak 70-80Y; Aorta And Large Branches Inflamed Granulomatous; AHA CRITERIA 2022 ACR Updated; CLINICAL: NEW HEADACHE TEMPORAL REGION; TEMPORAL ARTERY TENDERNESS Thickened Nodular; JAW CLAUDICATION 50 pct Highly Specific; VISUAL SYMPTOMS Amaurosis Fugax Visual Loss EMERGENCY; Scalp Tenderness; Fever; Weight Loss; Night Sweats; Polymyalgia Rheumatica PMR 40-50 pct Concurrent Girdle Pain Stiffness; ESR Over 50 mm/H Sensitivity 84 pct; CRP Elevated; TEMPORAL ARTERY BIOPSY GOLD STANDARD (3 cm Minimum Length; Skip Lesions Serial Sections; SENSITIVITY 85-95 pct If Positive; Negative Does Not Exclude GCA; GCA Diagnosis Clinical; TAB Must Be Expedited But Do Not DELAY STEROIDS); PET SCAN 18F-FDG PET/CT (Large Vessel GCA Aortitis Subclavian Axillary; High Sensitivity For Aortitis); DUPLEX HALO SIGN Concentric Wall Edema Temporal Ultrasound; MRI Temporal Artery Gadolinium); PMR POLYMYALGIA RHEUMATICA (Bilateral Shoulder Pelvic Girdle Pain Stiffness; Morning Stiffness Over 45 Min; ESR Over 40 CRP; AGE Over 50; ACR EULAR Criteria; RAPID RESPONSE To Steroids Diagnostic; ULTRASONOGRAPHY Subdeltoid Bursitis Biceps Tenosynovitis Supporting) | `text` |  |  |  |
-| Vasculitis — GCA, GPA, EGPA, and MPA | Large Vessel and ANCA-Associated Vasculitis | `vasc_f2` | GCA Treatment and ANCA-Associated Vasculitis | `select` |  |  |  |
 
 ### Vasculitis GCA ANCA — `rheumatology_vasculitis_gca_anca_cf`
 

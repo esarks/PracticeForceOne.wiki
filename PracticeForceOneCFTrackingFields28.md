@@ -339,6 +339,16 @@ Screen: 1 page(s) · 1 section(s) · 14 field(s) · UI LIVE · DB BUILT · table
 | Remittance Batch | Remittance Batch (ERA 835) | `remStatus` | Status (pending/posted/partial/error) | `text` |  |  |  |
 | Remittance Batch | Remittance Batch (ERA 835) | `remEdiFileName` | EDI 835 File Name | `text` |  |  |  |
 
+### Reports — `reports`
+
+Screen: 1 page(s) · 1 section(s) · 3 field(s) · UI LIVE · DB MISSING · tables `APPOINTMENTS`, `AUTHORIZATIONS`, `CLAIMS`, `DENIALS`, `ELIGIBILITY_CHECKS`, `ENCOUNTERS`, `PAYERS_MASTER`, `PAYMENTS`, `PROVIDERS`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Report | Report Parameters | `practiceId` | Practice | `text` |  |  |  |
+| Report | Report Parameters | `fromDate` | From Date | `text` |  |  |  |
+| Report | Report Parameters | `toDate` | To Date | `text` |  |  |  |
+
 ### Reports — `REPORTS`
 
 Screen: 1 page(s) · 1 section(s) · 6 field(s) · UI LIVE · DB MISSING · tables `APPOINTMENTS`, `AUTHORIZATIONS`, `CLAIMS`, `DENIALS`, `ELIGIBILITY_CHECKS`, `ENCOUNTERS`, `PAYERS_MASTER`, `PAYMENTS`, `PROVIDERS`
@@ -351,16 +361,6 @@ Screen: 1 page(s) · 1 section(s) · 6 field(s) · UI LIVE · DB MISSING · tabl
 | Report | Analytics Report (REPORTS_VIEW RBAC; ECW-BI-* report family) | `rptDateTo` | Date To | `text` |  |  |  |
 | Report | Analytics Report (REPORTS_VIEW RBAC; ECW-BI-* report family) | `rptGeneratedAt` | Generated At | `text` |  |  |  |
 | Report | Analytics Report (REPORTS_VIEW RBAC; ECW-BI-* report family) | `rptSummary` | Summary Data (JSON / table rows) | `textarea` |  |  |  |
-
-### Reports — `reports`
-
-Screen: 1 page(s) · 1 section(s) · 3 field(s) · UI LIVE · DB MISSING · tables `APPOINTMENTS`, `AUTHORIZATIONS`, `CLAIMS`, `DENIALS`, `ELIGIBILITY_CHECKS`, `ENCOUNTERS`, `PAYERS_MASTER`, `PAYMENTS`, `PROVIDERS`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Report | Report Parameters | `practiceId` | Practice | `text` |  |  |  |
-| Report | Report Parameters | `fromDate` | From Date | `text` |  |  |  |
-| Report | Report Parameters | `toDate` | To Date | `text` |  |  |  |
 
 ### Result Charge Rules — `result_charge_rules`
 
@@ -867,6 +867,15 @@ Screen: 1 page(s) · 3 section(s) · 11 field(s) · UI LIVE · DB UNBOUND
 | BPH / LUTS Evaluation | Treatment Plan | `treatment` | Treatment Selection | `select` |  |  |  |
 | BPH / LUTS Evaluation | Treatment Plan | `notes` | Assessment and Plan | `textarea` |  |  |  |
 
+### BPH / LUTS — `urology_bph_luts_cf`
+
+Screen: 1 page(s) · 1 section(s) · 2 field(s) · UI LIVE · DB UNBOUND
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| BPH and LUTS — Assessment and Management | Diagnosis, Symptom Assessment, and Treatment | `bph_f1` | BPH LUTS Evaluation: EPIDEMIOLOGY (50 pct MEN Over 50Y Histologic BPH; 80 pct Over 80Y; LOWER URINARY TRACT SYMPTOMS LUTS = Storage Voiding Post-Micturition; STORAGE LUTS: Urgency Frequency Nocturia Urgency Incontinence; VOIDING LUTS: Weak Stream Intermittency Hesitancy Straining Incomplete Emptying; POST-MICTURITION Dribbling Incomplete; PATHOPHYSIOLOGY STATIC COMPONENT: Prostate Enlargement Mechanical Obstruction; DYNAMIC COMPONENT: Smooth Muscle Alpha-1 Adrenergic Tone Bladder Neck Internal Sphincter; OVERACTIVE BLADDER OAB Detrusor Overactivity Storage; BLADDER OUTFLOW OBSTRUCTION BOO Detrusor Hypocontractility Or Obstruction Voiding; DIFFERENTIAL DIAGNOSIS (URINARY TRACT INFECTION UTI Urinalysis Culture; PROSTATE CANCER PSA; BLADDER CANCER Hematuria Cystoscopy; URETHRAL STRICTURE Young Men; NEUROGENIC BLADDER DM Parkinson Spinal Cord; MEDICATIONS Diuretics Anticholinergics; INITIAL WORKUP: DIGITAL RECTAL EXAM DRE Prostate Size Consistency; URINALYSIS Infection Hematuria Glucose; SERUM PSA If Concern Cancer; POST-VOID RESIDUAL PVR By Bladder Scan Or Catheterization Under 150 mL Normal; AUA IPSS INTERNATIONAL PROSTATE SYMPTOM SCORE 0-35 Questions (7 Symptom Items Incomplete Emptying Frequency Intermittency Urgency Stream Straining Nocturia; 0-7 Mild 8-19 Moderate 20-35 Severe; QOL Quality Of Life Single Question 0-6); UROFLOWMETRY Qmax Under 10 mL/s Obstruction Likely; 10-15 Equivocal; Pressure-Flow Studies Urodynamics Gold Standard Invasive; RENAL FUNCTION BMP If Obstructive Uropathy Suspected; ULTRASOUND Renal Bilateral Hydronephrosis) | `text` |  |  |  |
+| BPH and LUTS — Assessment and Management | Diagnosis, Symptom Assessment, and Treatment | `bph_f2` | Medical and Surgical Treatment for BPH | `select` |  |  |  |
+
 ### BPH / LUTS — `urology_bph_cf`
 
 Screen: 1 page(s) · 3 section(s) · 5 field(s) · UI LIVE · DB UNBOUND
@@ -878,15 +887,6 @@ Screen: 1 page(s) · 3 section(s) · 5 field(s) · UI LIVE · DB UNBOUND
 | Benign Prostatic Hyperplasia: IPSS Assessment, Medical Therapy, and Procedural Options | BPH Medical and Procedural Treatment: Alpha Blockers, 5-ARIs, and Minimally Invasive | `bph_treatment` | BPH Medical Treatment: Alpha-1 Blockers Monotherapy First-Line: Tamsulosin 0.4mg QD After Meal Most Prescribed; Silodosin 8mg QD Uroselective Alpha1A Most Selective; Alfuzosin 10mg QR; Doxazosin Terazosin Titrate BP Effect; 5-Alpha Reductase Inhibitors 5-ARI Prostate Volume Above 30g: Finasteride Proscar 5mg QD Type 2 Only; Dutasteride Avodart 0.5mg QD Type 1+2 Superior Finasteride; 12 Month Onset Symptom Reduction 25% PSA Reduction; Combination Alpha+5ARI Superior Mono: CombAT Dutasteride+Tamsulosin; Medical Therapy of Prostatic Symptoms MTOPS Finasteride+Doxazosin; PDE5 Inhibitor Tadalafil 5mg QD FDA Approved BPH Erectile Dysfunction; Anticholinergic Antimuscarinic OAB Overlap Caution PVR; Beta-3 Mirabegron Vibegron OAB Storage Symptoms; Minimally Invasive: UroLift Prostatic Urethral Lift; Rezum Water Vapor Thermal Therapy; Aquablation Aquabeam Robotic; TUMT; TUNA; Surgical: TURP Gold Standard Monopolar Bipolar; HoLEP Holmium Laser Large Prostate Above 100g; TURP Band Retrograde Ejaculation 65-90%; Open Simple Prostatectomy Very Large Above 100g | `select` |  |  |  |
 | Benign Prostatic Hyperplasia: IPSS Assessment, Medical Therapy, and Procedural Options | BPH Medical and Procedural Treatment: Alpha Blockers, 5-ARIs, and Minimally Invasive | `bph_notes_detail` | BPH Management Plan and Notes: IPSS Score Total and QOL, Prostate Volume Estimate, PSA Level and Density, Post-Void Residual, Qmax Uroflowmetry, Current Medical Therapy and Duration, Sexual Function Impact, Prior Procedures, AUR History, Surgical Candidacy, Ophthalmology IFIS Alert if Tamsulosin, Referral Decision, Next Assessment Date, Coordination Notes | `textarea` |  |  |  |
 | Benign Prostatic Hyperplasia: IPSS Assessment, Medical Therapy, and Procedural Options | BPH Management Notes | `bph_mgmt_notes` | BPH Management Notes and Urology Specialty/Primary Care LUTS Management/Pharmacy Tamsulosin Dutasteride/Radiology TRUS/Pathology PSA Interpretation/Anesthesia Surgical Risk/Ophthalmology IFIS Alert/PT Pelvic Floor/Nursing Catheter Care/Social Work/Coordination Notes | `textarea` |  |  |  |
-
-### BPH / LUTS — `urology_bph_luts_cf`
-
-Screen: 1 page(s) · 1 section(s) · 2 field(s) · UI LIVE · DB UNBOUND
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| BPH and LUTS — Assessment and Management | Diagnosis, Symptom Assessment, and Treatment | `bph_f1` | BPH LUTS Evaluation: EPIDEMIOLOGY (50 pct MEN Over 50Y Histologic BPH; 80 pct Over 80Y; LOWER URINARY TRACT SYMPTOMS LUTS = Storage Voiding Post-Micturition; STORAGE LUTS: Urgency Frequency Nocturia Urgency Incontinence; VOIDING LUTS: Weak Stream Intermittency Hesitancy Straining Incomplete Emptying; POST-MICTURITION Dribbling Incomplete; PATHOPHYSIOLOGY STATIC COMPONENT: Prostate Enlargement Mechanical Obstruction; DYNAMIC COMPONENT: Smooth Muscle Alpha-1 Adrenergic Tone Bladder Neck Internal Sphincter; OVERACTIVE BLADDER OAB Detrusor Overactivity Storage; BLADDER OUTFLOW OBSTRUCTION BOO Detrusor Hypocontractility Or Obstruction Voiding; DIFFERENTIAL DIAGNOSIS (URINARY TRACT INFECTION UTI Urinalysis Culture; PROSTATE CANCER PSA; BLADDER CANCER Hematuria Cystoscopy; URETHRAL STRICTURE Young Men; NEUROGENIC BLADDER DM Parkinson Spinal Cord; MEDICATIONS Diuretics Anticholinergics; INITIAL WORKUP: DIGITAL RECTAL EXAM DRE Prostate Size Consistency; URINALYSIS Infection Hematuria Glucose; SERUM PSA If Concern Cancer; POST-VOID RESIDUAL PVR By Bladder Scan Or Catheterization Under 150 mL Normal; AUA IPSS INTERNATIONAL PROSTATE SYMPTOM SCORE 0-35 Questions (7 Symptom Items Incomplete Emptying Frequency Intermittency Urgency Stream Straining Nocturia; 0-7 Mild 8-19 Moderate 20-35 Severe; QOL Quality Of Life Single Question 0-6); UROFLOWMETRY Qmax Under 10 mL/s Obstruction Likely; 10-15 Equivocal; Pressure-Flow Studies Urodynamics Gold Standard Invasive; RENAL FUNCTION BMP If Obstructive Uropathy Suspected; ULTRASOUND Renal Bilateral Hydronephrosis) | `text` |  |  |  |
-| BPH and LUTS — Assessment and Management | Diagnosis, Symptom Assessment, and Treatment | `bph_f2` | Medical and Surgical Treatment for BPH | `select` |  |  |  |
 
 ### BPH Comprehensive — `urology_benign_prostatic_hyperplasia_depth_cf`
 

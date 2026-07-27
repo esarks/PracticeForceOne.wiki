@@ -91,22 +91,6 @@ Screen: 1 page(s) · 2 section(s) · 13 field(s) · UI LIVE · DB BUILT · table
 | Provider | Roles | `is_referring` | Referring | `text` |  | is_referring |  |
 | Provider | Roles | `is_supervising` | Supervising | `text` |  | is_supervising |  |
 
-### Providers — `providers`
-
-Screen: 1 page(s) · 1 section(s) · 9 field(s) · UI LIVE · DB BUILT · tables `PRACTICES`, `PROVIDERS`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Provider | Provider Details | `firstName` | First Name | `text` | Y |  |  |
-| Provider | Provider Details | `lastName` | Last Name | `text` | Y |  |  |
-| Provider | Provider Details | `npi` | NPI | `text` |  |  |  |
-| Provider | Provider Details | `specialty` | Specialty | `text` |  |  |  |
-| Provider | Provider Details | `credentials` | Credentials | `text` |  |  |  |
-| Provider | Provider Details | `email` | Email | `text` |  |  |  |
-| Provider | Provider Details | `phone` | Phone | `text` |  |  |  |
-| Provider | Provider Details | `taxonomyCode` | Taxonomy Code | `text` |  |  |  |
-| Provider | Provider Details | `isActive` | Active | `checkbox` |  |  |  |
-
 ### Providers — `PROVIDERS`
 
 Screen: 1 page(s) · 1 section(s) · 12 field(s) · UI LIVE · DB BUILT · tables `PRACTICES`, `PROVIDERS`
@@ -125,6 +109,22 @@ Screen: 1 page(s) · 1 section(s) · 12 field(s) · UI LIVE · DB BUILT · table
 | Provider | Provider (PROVIDERSCrud; org-scoped via practices; PROVIDERS_MANAGE for writes) | `prvTaxonomy` | Taxonomy Code | `text` |  |  |  |
 | Provider | Provider (PROVIDERSCrud; org-scoped via practices; PROVIDERS_MANAGE for writes) | `prvPracticeId` | Practice ID (required for create) | `text` |  |  |  |
 | Provider | Provider (PROVIDERSCrud; org-scoped via practices; PROVIDERS_MANAGE for writes) | `prvIsActive` | Is Active (true/false; default true) | `checkbox` |  |  |  |
+
+### Providers — `providers`
+
+Screen: 1 page(s) · 1 section(s) · 9 field(s) · UI LIVE · DB BUILT · tables `PRACTICES`, `PROVIDERS`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Provider | Provider Details | `firstName` | First Name | `text` | Y |  |  |
+| Provider | Provider Details | `lastName` | Last Name | `text` | Y |  |  |
+| Provider | Provider Details | `npi` | NPI | `text` |  |  |  |
+| Provider | Provider Details | `specialty` | Specialty | `text` |  |  |  |
+| Provider | Provider Details | `credentials` | Credentials | `text` |  |  |  |
+| Provider | Provider Details | `email` | Email | `text` |  |  |  |
+| Provider | Provider Details | `phone` | Phone | `text` |  |  |  |
+| Provider | Provider Details | `taxonomyCode` | Taxonomy Code | `text` |  |  |  |
+| Provider | Provider Details | `isActive` | Active | `checkbox` |  |  |  |
 
 ### Providers — `providers_admin_cf`
 
@@ -552,6 +552,20 @@ Screen: 3 page(s) · 3 section(s) · 17 field(s) · UI LIVE · DB BUILT · table
 | Change Password | Password Update | `usrCurrentPassword` | Current Password | `text` | Y |  |  |
 | Change Password | Password Update | `usrNewPassword` | New Password | `text` | Y |  |  |
 
+### Users — `users`
+
+Screen: 1 page(s) · 1 section(s) · 7 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `ORGANIZATIONS`, `USERS`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| User | User Details | `firstName` | First Name | `text` | Y |  |  |
+| User | User Details | `lastName` | Last Name | `text` | Y |  |  |
+| User | User Details | `email` | Email | `text` | Y |  |  |
+| User | User Details | `role` | Role | `select` | Y |  |  |
+| User | User Details | `practiceIds` | Practice IDs | `textarea` |  |  |  |
+| User | User Details | `isActive` | Active | `checkbox` |  |  |  |
+| User | User Details | `mfaEnabled` | MFA Enabled | `checkbox` |  |  |  |
+
 ### Users — `USERS`
 
 Screen: 1 page(s) · 2 section(s) · 12 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `ORGANIZATIONS`, `USERS`
@@ -570,20 +584,6 @@ Screen: 1 page(s) · 2 section(s) · 12 field(s) · UI LIVE · DB BUILT · table
 | User | User Account | `usrIsActive` | Is Active | `checkbox` |  |  |  |
 | User | Change Password (POST /users/change-password) | `usrCurrentPassword` | Current Password (required for change) | `text` |  |  |  |
 | User | Change Password (POST /users/change-password) | `usrNewPassword` | New Password (required for change) | `text` |  |  |  |
-
-### Users — `users`
-
-Screen: 1 page(s) · 1 section(s) · 7 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `ORGANIZATIONS`, `USERS`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| User | User Details | `firstName` | First Name | `text` | Y |  |  |
-| User | User Details | `lastName` | Last Name | `text` | Y |  |  |
-| User | User Details | `email` | Email | `text` | Y |  |  |
-| User | User Details | `role` | Role | `select` | Y |  |  |
-| User | User Details | `practiceIds` | Practice IDs | `textarea` |  |  |  |
-| User | User Details | `isActive` | Active | `checkbox` |  |  |  |
-| User | User Details | `mfaEnabled` | MFA Enabled | `checkbox` |  |  |  |
 
 ### Users & Staff — `users_admin_cf`
 

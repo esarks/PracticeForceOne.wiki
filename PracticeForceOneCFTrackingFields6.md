@@ -6,24 +6,6 @@ Every field of every published CF definition in these domains, exactly as the ru
 
 ## Clinical
 
-### Imaging Orders — `imaging_orders_wq_cf`
-
-Screen: 1 page(s) · 1 section(s) · 11 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `CLINICAL_ORDERS`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `NOTIFICATION_DELIVERIES`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PAYER_RULES`, `PRACTICES`, `SOURCE_RECORD_EVENTS`, `USERS`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Imaging Order | Study Details | `patient_id` | Patient | `typeahead` |  |  |  |
-| Imaging Order | Study Details | `order_name` | Study Name | `text` | Y |  |  |
-| Imaging Order | Study Details | `order_code` | CPT Code | `text` |  |  |  |
-| Imaging Order | Study Details | `modality` | Modality | `select` |  |  |  |
-| Imaging Order | Study Details | `ordering_provider` | Ordering Provider | `text` |  |  |  |
-| Imaging Order | Study Details | `ordered_date` | Ordered Date | `date` |  |  |  |
-| Imaging Order | Study Details | `clinical_indication` | Clinical Indication | `textarea` |  |  |  |
-| Imaging Order | Study Details | `priority` | Priority | `select` |  |  |  |
-| Imaging Order | Study Details | `status` | Status | `select` |  |  |  |
-| Imaging Order | Study Details | `location` | Imaging Center | `text` |  |  |  |
-| Imaging Order | Study Details | `result_notes` | Result Notes | `textarea` |  |  |  |
-
 ### Imaging Orders — `imaging_orders_cf`
 
 Screen: 1 page(s) · 3 section(s) · 16 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `CLAIMS`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS`
@@ -46,6 +28,24 @@ Screen: 1 page(s) · 3 section(s) · 16 field(s) · UI LIVE · DB BUILT · table
 | Radiology / Imaging Order | Facility & Auth | `imagingFacility` | Preferred Imaging Facility | `text` |  |  |  |
 | Radiology / Imaging Order | Facility & Auth | `priorAuthNumber` | Prior Auth Number (if required) | `text` |  |  |  |
 | Radiology / Imaging Order | Facility & Auth | `sendOrder` | Send order electronically to imaging facility | `checkbox` |  |  |  |
+
+### Imaging Orders — `imaging_orders_wq_cf`
+
+Screen: 1 page(s) · 1 section(s) · 11 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `CLINICAL_ORDERS`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `NOTIFICATION_DELIVERIES`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PAYER_RULES`, `PRACTICES`, `SOURCE_RECORD_EVENTS`, `USERS`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Imaging Order | Study Details | `patient_id` | Patient | `typeahead` |  |  |  |
+| Imaging Order | Study Details | `order_name` | Study Name | `text` | Y |  |  |
+| Imaging Order | Study Details | `order_code` | CPT Code | `text` |  |  |  |
+| Imaging Order | Study Details | `modality` | Modality | `select` |  |  |  |
+| Imaging Order | Study Details | `ordering_provider` | Ordering Provider | `text` |  |  |  |
+| Imaging Order | Study Details | `ordered_date` | Ordered Date | `date` |  |  |  |
+| Imaging Order | Study Details | `clinical_indication` | Clinical Indication | `textarea` |  |  |  |
+| Imaging Order | Study Details | `priority` | Priority | `select` |  |  |  |
+| Imaging Order | Study Details | `status` | Status | `select` |  |  |  |
+| Imaging Order | Study Details | `location` | Imaging Center | `text` |  |  |  |
+| Imaging Order | Study Details | `result_notes` | Result Notes | `textarea` |  |  |  |
 
 ### Immunization Record — `immunization_schedule_cf`
 
@@ -81,6 +81,24 @@ Screen: 2 page(s) · 3 section(s) · 27 field(s) · UI LIVE · DB BUILT · table
 | Administration Record | Vaccines Administered Today | `observationTime` | Observation Period | `text` |  |  |  |
 | Administration Record | Vaccines Administered Today | `registrySubmitted` | Immunization registry updated (state registry) | `checkbox` |  |  |  |
 
+### Immunizations — `immunizations_cf`
+
+Screen: 1 page(s) · 1 section(s) · 11 field(s) · UI LIVE · DB BUILT · tables `PRACTICES`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Immunization | Vaccine Information | `vaccineName` | Vaccine Name | `text` |  | vaccineName |  |
+| Immunization | Vaccine Information | `cvxCode` | CVX Code | `text` |  | cvxCode |  |
+| Immunization | Vaccine Information | `doseNumber` | Dose Number | `text` |  | doseNumber |  |
+| Immunization | Vaccine Information | `administeredDate` | Date Administered | `text` |  | administeredDate |  |
+| Immunization | Vaccine Information | `route` | Route | `text` |  | route |  |
+| Immunization | Vaccine Information | `site` | Site | `text` |  | site |  |
+| Immunization | Vaccine Information | `lotNumber` | Lot Number | `text` |  | lotNumber |  |
+| Immunization | Vaccine Information | `manufacturer` | Manufacturer | `text` |  | manufacturer |  |
+| Immunization | Vaccine Information | `administeredBy` | Administered By | `text` |  | administeredBy |  |
+| Immunization | Vaccine Information | `status` | Status | `text` |  | status |  |
+| Immunization | Vaccine Information | `notes` | Notes | `textarea` |  | notes |  |
+
 ### Immunizations — `immunization_admin_cf`
 
 Screen: 1 page(s) · 4 section(s) · 24 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `CLAIMS`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS`
@@ -111,24 +129,6 @@ Screen: 1 page(s) · 4 section(s) · 24 field(s) · UI LIVE · DB BUILT · table
 | Immunization Administration Record | Post-Administration | `adverseReactionDetail` | Adverse Reaction Details | `textarea` |  |  |  |
 | Immunization Administration Record | Post-Administration | `observationTime` | Post-Immunization Observation Time (minutes) | `number` |  |  |  |
 | Immunization Administration Record | Post-Administration | `nextDoseDate` | Next Dose Due Date | `date` |  |  |  |
-
-### Immunizations — `immunizations_cf`
-
-Screen: 1 page(s) · 1 section(s) · 11 field(s) · UI LIVE · DB BUILT · tables `PRACTICES`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Immunization | Vaccine Information | `vaccineName` | Vaccine Name | `text` |  | vaccineName |  |
-| Immunization | Vaccine Information | `cvxCode` | CVX Code | `text` |  | cvxCode |  |
-| Immunization | Vaccine Information | `doseNumber` | Dose Number | `text` |  | doseNumber |  |
-| Immunization | Vaccine Information | `administeredDate` | Date Administered | `text` |  | administeredDate |  |
-| Immunization | Vaccine Information | `route` | Route | `text` |  | route |  |
-| Immunization | Vaccine Information | `site` | Site | `text` |  | site |  |
-| Immunization | Vaccine Information | `lotNumber` | Lot Number | `text` |  | lotNumber |  |
-| Immunization | Vaccine Information | `manufacturer` | Manufacturer | `text` |  | manufacturer |  |
-| Immunization | Vaccine Information | `administeredBy` | Administered By | `text` |  | administeredBy |  |
-| Immunization | Vaccine Information | `status` | Status | `text` |  | status |  |
-| Immunization | Vaccine Information | `notes` | Notes | `textarea` |  | notes |  |
 
 ### Implantable Devices — `patient_implants_cf`
 

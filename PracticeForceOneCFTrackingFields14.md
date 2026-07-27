@@ -299,12 +299,6 @@ Screen: 0 page(s) · 0 section(s) · 0 field(s) · UI STUB · DB BUILT · tables
 
 _No fields declared (nav stub)._
 
-### Audit Log — `audit_log_cf`
-
-Screen: 0 page(s) · 0 section(s) · 0 field(s) · UI STUB · DB BUILT
-
-_No fields declared (nav stub)._
-
 ### Audit Log — `audit_cf`
 
 Screen: 1 page(s) · 1 section(s) · 14 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`
@@ -325,6 +319,12 @@ Screen: 1 page(s) · 1 section(s) · 14 field(s) · UI LIVE · DB BUILT · table
 | Audit Entry | Audit Information | `accessedPhi` | PHI Access | `text` |  | accessedPhi |  |
 | Audit Entry | Audit Information | `errorMessage` | Error | `text` |  | errorMessage |  |
 | Audit Entry | Audit Information | `notes` | Notes | `textarea` |  | notes |  |
+
+### Audit Log — `audit_log_cf`
+
+Screen: 0 page(s) · 0 section(s) · 0 field(s) · UI STUB · DB BUILT
+
+_No fields declared (nav stub)._
 
 ### Autopilot Executions — `autopilot_executions_cf`
 
@@ -520,19 +520,6 @@ Screen: 1 page(s) · 2 section(s) · 8 field(s) · UI LIVE · DB BUILT · tables
 | Clearinghouse Connection | Transaction Stats | `success_count` | Success Count | `number` |  |  |  |
 | Clearinghouse Connection | Transaction Stats | `failure_count` | Failure Count | `number` |  |  |  |
 
-### Clearinghouse — `admin_clearinghouse`
-
-Screen: 1 page(s) · 1 section(s) · 6 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| Clearinghouse Connection | Connection | `name` | Connection Name | `text` | Y |  |  |
-| Clearinghouse Connection | Connection | `clearinghouseType` | Type | `select` | Y |  |  |
-| Clearinghouse Connection | Connection | `endpoint` | Endpoint URL | `text` |  |  |  |
-| Clearinghouse Connection | Connection | `submitterId` | Submitter ID | `text` |  |  |  |
-| Clearinghouse Connection | Connection | `isActive` | Active | `checkbox` |  |  |  |
-| Clearinghouse Connection | Connection | `testMode` | Test Mode | `checkbox` |  |  |  |
-
 ### Clearinghouse — `ADMIN_CLEARINGHOUSE`
 
 Screen: 1 page(s) · 1 section(s) · 11 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`
@@ -550,6 +537,19 @@ Screen: 1 page(s) · 1 section(s) · 11 field(s) · UI LIVE · DB BUILT · table
 | Clearinghouse Connection | EDI Clearinghouse Connection (ORG_SETTINGS for create/update/delete) | `chUsername` | Username / Login | `text` |  |  |  |
 | Clearinghouse Connection | EDI Clearinghouse Connection (ORG_SETTINGS for create/update/delete) | `chSuccessCount` | Successful Submissions (read-only) | `text` |  |  |  |
 | Clearinghouse Connection | EDI Clearinghouse Connection (ORG_SETTINGS for create/update/delete) | `chFailureCount` | Failed Submissions (read-only) | `text` |  |  |  |
+
+### Clearinghouse — `admin_clearinghouse`
+
+Screen: 1 page(s) · 1 section(s) · 6 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| Clearinghouse Connection | Connection | `name` | Connection Name | `text` | Y |  |  |
+| Clearinghouse Connection | Connection | `clearinghouseType` | Type | `select` | Y |  |  |
+| Clearinghouse Connection | Connection | `endpoint` | Endpoint URL | `text` |  |  |  |
+| Clearinghouse Connection | Connection | `submitterId` | Submitter ID | `text` |  |  |  |
+| Clearinghouse Connection | Connection | `isActive` | Active | `checkbox` |  |  |  |
+| Clearinghouse Connection | Connection | `testMode` | Test Mode | `checkbox` |  |  |  |
 
 ### Clinical Dictionary — `clinical_dictionary_cf`
 
@@ -820,29 +820,6 @@ Screen: 1 page(s) · 1 section(s) · 9 field(s) · UI LIVE · DB MISSING · tabl
 | Export Job | Export Details | `record_count` | Record Count | `number` |  |  |  |
 | Export Job | Export Details | `file_name` | File Name | `text` |  |  |  |
 
-### FMLA / Disability — `fmla_paperwork_cf`
-
-Screen: 1 page(s) · 4 section(s) · 16 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS`
-
-| Page | Section | Field id | Label | Type | Req | Bind | Opts |
-|---|---|---|---|---|---|---|---|
-| FMLA / Short-Term Disability Completion | Patient & Employer | `patientId` | Patient | `typeahead` | Y |  |  |
-| FMLA / Short-Term Disability Completion | Patient & Employer | `requestDate` | Request Date | `date` | Y |  |  |
-| FMLA / Short-Term Disability Completion | Patient & Employer | `completingProvider` | Completing Provider | `typeahead` | Y |  |  |
-| FMLA / Short-Term Disability Completion | Patient & Employer | `formType2` | Form Type | `select` | Y |  |  |
-| FMLA / Short-Term Disability Completion | Patient & Employer | `employer` | Employer Name | `text` |  |  |  |
-| FMLA / Short-Term Disability Completion | Patient & Employer | `insurer` | Insurer / Carrier (if applicable) | `text` |  |  |  |
-| FMLA / Short-Term Disability Completion | Medical Condition | `primaryCondition` | Primary Diagnosis / Condition | `text` | Y |  |  |
-| FMLA / Short-Term Disability Completion | Medical Condition | `conditionChronicity` | Condition Chronicity | `select` | Y |  |  |
-| FMLA / Short-Term Disability Completion | Medical Condition | `incapacityStart` | Incapacity Start Date | `date` | Y |  |  |
-| FMLA / Short-Term Disability Completion | Medical Condition | `estimatedReturn` | Estimated Return to Work Date | `date` |  |  |  |
-| FMLA / Short-Term Disability Completion | Medical Condition | `returnRestrictions` | Return to Work Status | `select` |  |  |  |
-| FMLA / Short-Term Disability Completion | Medical Condition | `workRestrictions` | Work Restrictions (if returning with restrictions) | `textarea` |  |  |  |
-| FMLA / Short-Term Disability Completion | Intermittent Leave (if applicable) | `intermittentLeave` | Intermittent leave requested / authorized | `checkbox` |  |  |  |
-| FMLA / Short-Term Disability Completion | Intermittent Leave (if applicable) | `episodeFrequency` | Expected Episode Frequency | `text` |  |  |  |
-| FMLA / Short-Term Disability Completion | Intermittent Leave (if applicable) | `episodeDuration` | Episode Duration per Occurrence | `text` |  |  |  |
-| FMLA / Short-Term Disability Completion | Clinical Findings | `clinicalJustification` | Clinical Justification | `textarea` | Y |  |  |
-
 ### FMLA / Disability — `fmla_disability_cf`
 
 Screen: 1 page(s) · 3 section(s) · 18 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `CLAIMS`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`
@@ -867,6 +844,29 @@ Screen: 1 page(s) · 3 section(s) · 18 field(s) · UI LIVE · DB BUILT · table
 | FMLA / Disability Form Completion | Completion Status | `faxDate` | Fax Date | `date` |  |  |  |
 | FMLA / Disability Form Completion | Completion Status | `adminFee` | Administrative Fee Collected ($) | `number` |  |  |  |
 | FMLA / Disability Form Completion | Completion Status | `notes` | Notes | `textarea` |  |  |  |
+
+### FMLA / Disability — `fmla_paperwork_cf`
+
+Screen: 1 page(s) · 4 section(s) · 16 field(s) · UI LIVE · DB BUILT · tables `AUDIT_LOG`, `CLINICAL_TASKS`, `ENCOUNTER_VITALS`, `PATIENTS`, `PATIENT_ALLERGIES`, `PATIENT_INSURANCES`, `PATIENT_MEDICATIONS`, `PATIENT_PROBLEMS`, `PAYERS_MASTER`, `PRACTICES`, `PROVIDERS`
+
+| Page | Section | Field id | Label | Type | Req | Bind | Opts |
+|---|---|---|---|---|---|---|---|
+| FMLA / Short-Term Disability Completion | Patient & Employer | `patientId` | Patient | `typeahead` | Y |  |  |
+| FMLA / Short-Term Disability Completion | Patient & Employer | `requestDate` | Request Date | `date` | Y |  |  |
+| FMLA / Short-Term Disability Completion | Patient & Employer | `completingProvider` | Completing Provider | `typeahead` | Y |  |  |
+| FMLA / Short-Term Disability Completion | Patient & Employer | `formType2` | Form Type | `select` | Y |  |  |
+| FMLA / Short-Term Disability Completion | Patient & Employer | `employer` | Employer Name | `text` |  |  |  |
+| FMLA / Short-Term Disability Completion | Patient & Employer | `insurer` | Insurer / Carrier (if applicable) | `text` |  |  |  |
+| FMLA / Short-Term Disability Completion | Medical Condition | `primaryCondition` | Primary Diagnosis / Condition | `text` | Y |  |  |
+| FMLA / Short-Term Disability Completion | Medical Condition | `conditionChronicity` | Condition Chronicity | `select` | Y |  |  |
+| FMLA / Short-Term Disability Completion | Medical Condition | `incapacityStart` | Incapacity Start Date | `date` | Y |  |  |
+| FMLA / Short-Term Disability Completion | Medical Condition | `estimatedReturn` | Estimated Return to Work Date | `date` |  |  |  |
+| FMLA / Short-Term Disability Completion | Medical Condition | `returnRestrictions` | Return to Work Status | `select` |  |  |  |
+| FMLA / Short-Term Disability Completion | Medical Condition | `workRestrictions` | Work Restrictions (if returning with restrictions) | `textarea` |  |  |  |
+| FMLA / Short-Term Disability Completion | Intermittent Leave (if applicable) | `intermittentLeave` | Intermittent leave requested / authorized | `checkbox` |  |  |  |
+| FMLA / Short-Term Disability Completion | Intermittent Leave (if applicable) | `episodeFrequency` | Expected Episode Frequency | `text` |  |  |  |
+| FMLA / Short-Term Disability Completion | Intermittent Leave (if applicable) | `episodeDuration` | Episode Duration per Occurrence | `text` |  |  |  |
+| FMLA / Short-Term Disability Completion | Clinical Findings | `clinicalJustification` | Clinical Justification | `textarea` | Y |  |  |
 
 ### Fee Schedules — `FEE_SCHEDULES`
 
