@@ -793,3 +793,47 @@ from this lane.
 A useful discovery for those owners: `POST /api/workflow-events` already accepts `eventType`,
 `encounterId` and `payload`, so nobody needs to build emit plumbing — and emitting through it sets
 `ENCOUNTER_ID`, sidestepping the FK trap that makes `writeEvent` omit it.
+
+### An event cleared a workflow gate (live 1996)
+
+The earlier proof closed a recommendation. This one closes what the directive actually asks for —
+evidence → documentation → **workflow**:
+
+```
+inference (a procedure was selected)      stepsSatisfied 6 -> 0
+    orders   blocked on [openRecommendation:requireCodingReview]
+    checkout blocked on [openRecommendation:requireCodingReview]
+
+emit  coding.reviewed  payload.ref=coding_review          -> event 7d5a0b24
+reconcile                                                  SATISFIED coding_review | by event
+
+state                                     stepsSatisfied 0 -> 2
+    orders   satisfied=true  missing=[]
+    checkout satisfied=true  missing=[]
+    claim/close still blocked on requireDocument / requireSignature / requireConsent — correctly,
+    those kinds have no completion path yet
+```
+
+**A workflow gate was cleared by work that produced no clinical document.** That was impossible
+before this lane's previous two increments, and nothing was written to achieve it — the mechanism
+already existed and the rest was one event. `coding.review` promoted to verified completion;
+objective #2 now **11 pairs / 7 kinds** without a completion path.
+
+### The queue was showing clinicians a rule id
+
+Verifying the consumer rather than the write turned up the surface that still failed objective #7.
+The documentation queue's own `listUrl` returns 25 rows with every declared column resolving — and its
+`reason` column read:
+
+```
+Neuropathy Assessment | requireDocument | rule CLIN-DIABETIC-FOOT
+```
+
+Explainability had been fixed on the *compute* surface; the *persisted* recommendation still stored
+the rule id, and the persisted row is what the queue displays. REASON now carries the same resolution
+as `why` — the output's reason, else the rule's description — with the rule id in brackets so the row
+stays traceable.
+
+Three views were added on the queue's measured composition, not on symmetry: `requireSection` was 10
+of 25 open rows and `requireDocument` 4 — **56% of the queue reachable only through "all"** — while
+photography, inventory and coding each had a dedicated view and zero rows.
