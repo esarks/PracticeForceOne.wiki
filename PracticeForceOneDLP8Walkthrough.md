@@ -454,6 +454,10 @@ rendering provider.
 
 # Act III — The Document Inference Engine
 
+> **Full reference:** [PracticeForceOneDocumentationInferenceEngine](PracticeForceOneDocumentationInferenceEngine)
+> — the evidence contract, the rule contract, the response fields, the recommendation lifecycle,
+> and what the engine does NOT do. This act is the narrative; that page is the specification.
+
 **This is the heart of the demonstration.** Evidence has been recorded. Nobody has chosen a form.
 
 ### 8. The platform infers the visit's documentation · **PASS**
