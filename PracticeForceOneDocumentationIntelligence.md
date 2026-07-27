@@ -240,3 +240,48 @@ step at a time.
 deduction, education, follow-up scheduling and FHIR mapping have **no endpoint to execute**. The
 engine already recommends all of them for an aesthetics visit. The registry names the gap instead of
 dropping the recommendation silently.
+
+
+## Status 2026-07-26 — the five-item runtime queue is complete
+
+| Capability | Surface | State |
+|---|---|---|
+| Inference (compute, never writes) | `GET /api/documentation/inference?encounterId=` | live |
+| Inference + persistence | `POST` same URL → `CLINICAL_EVIDENCE` + `DOCUMENTATION_RECOMMENDATION` | live, idempotent |
+| The one evaluator | `util/CdieEvaluator` | live |
+| Knowledge (rule pack) | `engine_configs type=cdie_rules key=default` | live, 8 rules |
+| Operations registry | `engine_configs type=operations key=default` | live, 16/16 bound, 7 wired |
+| Documentation work queue | `engine_configs type=worklist key=documentation` | live, 9 views |
+| Evidence-driven workflow | `GET /api/workflows/{id}/state?encounterId=` | live, 6 of 11 steps |
+
+### The compute surface is `/documentation/inference`
+
+Per DR-8 the compute route was renamed away from `/documentation/recommendations`, which collided
+with the canonical persistence route `/api/documentation-recommendations`. **Compute = inference;
+the plural noun belongs to the stored rows.**
+
+### Why only 6 of 11 workflow steps are evidence-driven
+
+The remaining five report `basis: "status"` and `satisfied: null` **on purpose**. Their completion
+is a real-world event — the patient physically arriving, being roomed — and no amount of clinical
+evidence can establish that. The engine reports what it knows and declines to guess at the rest;
+a step that silently claimed `satisfied: true` because nothing contradicted it would be worse than
+one that admits it is status-driven.
+
+### Tenancy rule for evidence reads
+
+`/state` originally filtered its evidence queries on `ENCOUNTER_ID` alone, which let a caller read
+another organization's documentation state. Fixed in `f5acdcd1f`. **Any route that accepts an id
+from the query string and reads child rows by it must also carry `ORG_ID`** — an id supplied by the
+caller is not proof of the caller's right to it.
+
+It was found by calling two endpoints with the same encounter id and noticing they disagreed: the
+inference route refused it, `/state` answered it. That disagreement is a reusable detection method.
+
+### Current constraint: the knowledge base, not the architecture
+
+The pipeline — evidence → knowledge → documentation → workflow — is proven end to end. The rule
+pack is 8 rules, three with defects a clinician would notice (a label-less output that renders as a
+blank queue row, a pregnancy screen with no age bound, duplicate quality-measure labels). Five of
+twelve operations are recommended by the engine but have no endpoint to execute them. Further
+value now comes from **more and better rules**, not from more runtime.
