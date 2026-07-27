@@ -984,3 +984,32 @@ that this lane stops counting its own test event as another lane's operation bei
 - **Worklist filters match the data.** Stats filter `status=open` (68 rows), `necessity=required` (43)
   and `necessity=triggered` (25); every view's `moduleKey` value occurs in the data. No silent
   always-zero filter.
+
+---
+
+## 2026-07-27 — Orphaned recommendations: a row that can never be closed and never be retracted
+
+Measured on live 1999:
+
+```
+open recommendations                                80
+  pointing at an encounter that cannot be retrieved 55   (9 distinct dead encounters)
+```
+
+Both `/api/documentation/reconcile` and `/api/documentation/inference` answer
+`NOT_FOUND — Encounter not found in this organization` for those encounters. The two endpoints agree,
+which is the healthy signal: the encounter really is gone.
+
+**The structural problem is that satisfy and withdraw are both encounter-scoped.** An orphaned
+recommendation therefore cannot be closed *and* cannot be retracted, while it keeps appearing in the
+practice-scoped work queue. Every other lifecycle hole found today had an exit; this one has none.
+
+**The full restage is not the cause** — checked before blaming it. `GET /api/staging/tables` reports
+`documentation_recommendation`, `clinical_evidence`, `clinical_form_instances`, `source_record_events`
+and `encounters` all in **cleared**, so a catalog-driven restage removes them together. Some other path
+removes or replaces encounters without clearing dependents.
+
+**Deliberately not fixed here.** A large share of these rows are this lane's own test data from a very
+unusual day, and in production encounters are not deleted — building a bulk-dismissal surface over
+shared clinical data on that evidence would be scope this lane should not take. The correct fix is at
+the path that removes encounters. If the capability is wanted here instead, it should be asked for.
