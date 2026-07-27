@@ -837,3 +837,43 @@ stays traceable.
 Three views were added on the queue's measured composition, not on symmetry: `requireSection` was 10
 of 25 open rows and `requireDocument` 4 — **56% of the queue reachable only through "all"** — while
 photography, inventory and coding each had a dedicated view and zero rows.
+
+---
+
+## 2026-07-27 — RETRACTION: the five status-driven steps are not un-inferable
+
+Twice above, this page explains that five `primary-visit` steps report `basis:"status"` and
+`satisfied:null` **on purpose**, because *"their completion is a real-world event — the patient
+physically arriving — and no amount of clinical evidence can establish it."*
+
+**That explanation is wrong and is withdrawn.** Every step already declares its own completion
+contract in the definition:
+
+| Step | entity | statusIn |
+|---|---|---|
+| registration_review | appointment | 9 values |
+| appointment | appointment | 7 |
+| eligibility | eligibilityCheck | 3 |
+| rooming | appointment | 6 |
+| payment | claim | 2 |
+
+`/api/workflows/{id}/state` **never reads `completeWhen.statusIn`**. It evaluates only
+`evidence.documentsPresent` and `evidence.noOpenRecommendations`, and reports `satisfied:null` for
+everything else. An appointment reaching `checked_in` *is* the evidence that the patient arrived.
+
+The gap was an unimplemented check, and it was then explained as a principle — which is worse than the
+gap, because a principle stops people looking. Recorded here as prominently as the original claim.
+
+### Why the fix is a fork rather than a patch
+
+Evaluating `statusIn` means reading the declared entity, and generated CRUD is per-table:
+
+1. **Per-entity reads in the workflow engine** — implements the contract exactly, but teaches the
+   *workflow engine* about appointments and claims, which the North Star resists.
+2. **Derive from the board projection** — `WorkflowBoardRoutes` already maps entity status to lane,
+   every step declares its `lanes`, and the workflow declares `laneOrder` and
+   `instanceSource: "/api/workflow/board"`. No entity knowledge, no second implementation.
+3. **A generic `read(entity, …)`** per the Unified Persistence Contract — correct, and does not exist.
+
+(2) appears right on anti-duplication grounds, but "the board already answers this" is exactly the
+claim that should be ruled by AgentARCH rather than assumed by the lane that benefits from it.
