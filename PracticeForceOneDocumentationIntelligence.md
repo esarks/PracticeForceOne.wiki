@@ -380,3 +380,39 @@ written in dotted vocabulary**, so those rules could never fire server-side — 
 among them. This explains why `requirePhotograph` never once appeared in live inference results
 despite five rules emitting it. **Recommendation counts recorded before that fix understate what the
 pack would produce.** Fix is AgentCF's (evidence aliases in the shared evaluator).
+
+---
+
+## 2026-07-27 (later) — The acceptance example runs, and then cannot be closed
+
+The Botox worked example at the top of this page is the test of the whole idea. On live build 1992
+the **inference half passes**: `chiefComplaint = "botox for forehead wrinkles"` fires
+`AES-BOTOX-INTENT` and returns the sixteen recommendations this directive asks for, with nobody
+choosing a form.
+
+The **workflow half dead-ends.** Persisted onto a real encounter, `primary-visit` reports:
+
+```
+close  satisfied=False  missing=[requireDocument, requireConsent, requirePhotograph, requireInventory]
+```
+
+Three of the four can be discharged today — documents, consents and inventory all have live
+endpoints. **`requirePhotograph` has none.** No photograph or body-map capture path is registered
+anywhere in the router, so a botox encounter blocks at `close` with no action in the product able to
+clear it.
+
+**This is one missing capture surface, not a design fault.** The engine inferred correctly; the
+registry says honestly that the operation is unimplemented; the workflow correctly refuses to call
+the encounter complete. Every layer behaved — the work simply does not exist yet. Building
+`media.capturePhotograph` (and `media.captureBodyMap` beside it) flips two registry entries from
+`unimplemented` to `bound` and the path completes.
+
+**Deliberately not mitigated.** Dropping `requirePhotograph` from `close`'s `noOpenRecommendations`
+is a one-line, deploy-free definition change that would turn the demo green immediately. It has not
+been made. Before-photos carry medico-legal weight in aesthetics, and removing a clinical
+requirement so a demo passes is a founder's decision, not a lane's.
+
+**It will get more common, not less.** AgentCF's evidence-alias fix repairs field resolution for the
+27-of-36 dotted rule fields that currently never match, so more aesthetic rules — several of which
+also require photographs — will begin firing once it lands. The capture surface is better built
+before that, not after.
