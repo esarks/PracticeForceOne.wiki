@@ -580,3 +580,52 @@ coding, quality and follow-up. That is the whole reason the demo returns zero re
 What promotes a form-captured fact into its canonical entity — the form runtime, a documentation-layer
 step, or a rule that forms must bind to the entity as their storage — is a platform decision, not a
 lane decision. It is with AgentARCH.
+
+---
+
+## 2026-07-27 — Objective #2 measured: one action, one completion path
+
+Founder Platform Objective #2 — *every documentation recommendation has exactly one executable action
+and one completion path* — is now measured rather than asserted, by
+`bin/audit-recommendation-actions.mjs`, which walks every `(kind, ref)` the live rule pack can emit.
+
+| | |
+|---|---|
+| Exactly one executable action | **25 / 29** |
+| **No** executable action | `requirePhotograph`, `requireBodyMap`, `triggerFollowUp` |
+| Ambiguous (more than one) | **0** — was `requireConsent`, fixed |
+| **No completion path** | 14 pairs across **9** kinds |
+
+### What the audit corrected about my own claims
+
+Three times in one session it contradicted something I had asserted:
+
+1. **`requireConsent` had TWO actions.** I caused it by binding both `consent.capture` and
+   `consent.captureAesthetic`, leaving the caller to choose — the exact provider decision this
+   platform exists to remove. Fixed on live; no deploy needed, it is a definition.
+2. **`triggerFollowUp` has NO action.** I had recorded `POST /api/recall`. `/api/recall` is GET-only
+   and returns 405. Five other operations' POST handlers were confirmed real by probing (400 on an
+   empty body); this one was not. `POST /api/appointments` exists, but whether a follow-up is
+   discharged by booking an appointment or writing a recall entry is a scheduling decision, so it
+   stays unimplemented rather than being silently rebound.
+3. **An earlier version of the audit itself was wrong** — it resolved completability from template
+   membership and reported `diabetic_foot_exam` as uncompletable, which live had already disproved.
+   It now derives from the registry's declared `produces.entity`.
+
+### The completion gap is the larger finding
+
+Reconcile closes a recommendation only from a completed, non-voided **clinical document** whose
+FORM_TYPE equals the rule's ref. An operation that writes any other entity — a consent row, a lot row,
+an education assignment, a recall, a quality measure, a charge review — **cannot close its
+recommendation**. A clinician can do the work correctly and the requirement stays open forever, and
+any workflow step gated on that kind can never clear.
+
+This corrects the earlier note above about the Botox encounter: `requirePhotograph` is not the single
+unsatisfiable blocker. `requireConsent` and `requireInventory` have actions but no completion path, so
+that encounter is unclosable for **four** reasons. The distinction the objective draws — an action
+existing versus a completion path existing — is exactly the one I had been collapsing.
+
+**The fix is not nine special cases.** Reconcile should satisfy a recommendation from evidence in
+whichever entity the bound operation *produces*, driven by the registry, so adding a completable kind
+becomes a definition change. Designing that against the Unified Persistence Contract (no raw SQL, no
+per-entity branching in the runtime) is the next increment.
