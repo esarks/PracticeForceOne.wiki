@@ -877,3 +877,41 @@ Evaluating `statusIn` means reading the declared entity, and generated CRUD is p
 
 (2) appears right on anti-duplication grounds, but "the board already answers this" is exactly the
 claim that should be ruled by AgentARCH rather than assumed by the lane that benefits from it.
+
+---
+
+## 2026-07-27 — The engine could not change its mind
+
+Probed on live 1997. Persist recommendations for an encounter with a procedure, then remove the
+procedure and re-infer:
+
+```
+with procedure      GEN-PROCEDURE-CONSENT fires   -> 5 recommendations recorded
+without procedure   rule no longer fires
+recommendations     consent_procedure · procedure_note · coding_review · signature_provider
+                    ALL STILL OPEN
+```
+
+The platform went on demanding a consent, a procedure note, a coding review and a signature for a
+procedure that is no longer part of the encounter — and `close` blocked on all four, permanently.
+
+**A requirement the engine itself no longer believes in is worse than a missing one:** nobody can act
+on it and nobody can explain it. It also inverts the directive — instead of the system determining the
+paperwork, the clinician is left arguing with a stale demand.
+
+A full chart-based recompute now withdraws open recommendations the current evaluation did not
+produce.
+
+### The guard that makes withdrawal safe
+
+**Withdrawal never runs when evidence was supplied by query parameters.** Those overrides exist so a
+rule can be exercised against a hypothetical chart without seeding one. If withdrawal honoured them, a
+single narrow probe — `?proceduresSelected=botox` — would retract every real recommendation on the
+encounter. Only a true recompute may retract. That guard is the whole difference between a
+self-correcting engine and a destructive one.
+
+Also deliberate: **satisfied rows are never touched** (the work was done; withdrawing it would erase a
+record); the existing `dismissed` status is reused rather than inventing a second lifecycle, with
+`ACTED_BY = system:cdie-inference` so the audit never implies a clinician made the call; the update
+re-asserts `STATUS='open'` so a row satisfied between read and write is not retracted by a race; and
+`withdrawnCount` is reported, because a requirement disappearing must be visible rather than silent.
