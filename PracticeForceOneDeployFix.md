@@ -158,7 +158,7 @@ items 5-6 shave further minutes. Item 7 changes the game post-demo.
 | 2 machineType | **AgentARCH** | **⛔ founder spend OK**, then one line |
 | 3 upload diet | AgentARCH | **landed** `db905ca59` (+ data/ cleanup same day) |
 | 4 fail-fast lock | **AgentARCH** (MR7 review — touches lock policy) | **IMPLEMENTED** `35beb77d1` — `_LOCK_WAIT_MINUTES` default 3, `-QueueBehind` opt-in restores 45; end-to-end proof on the next real submit |
-| 5 docker cache | **AgentARCH** | **IMPLEMENTED `c3e1db3c4`, ON REVERT-WATCH** — first measurement (build 1987): docker-build 59s → 73s; the `:blessed` pull costs more than the reuse saves (class COPYs churn early). One more data point, then revert if it stays net-negative. |
+| 5 docker cache | **AgentARCH** | **REVERTED on measurement** — two consecutive builds showed 59s → 73s, 75s (the `:blessed` pull costs ~15s more than reuse saves; class COPYs churn too early in the Dockerfile). Re-attempt only after a Dockerfile layer reorder. The system worked as designed: implemented, measured, reverted — no belief-based optimization survives. |
 | 6 gate shards | **AgentARCH** (MR7 + gate owner review) | queued after 1/4/5 |
 | 7 push-trigger | founder (CICD item 7) | post-demo |
 
