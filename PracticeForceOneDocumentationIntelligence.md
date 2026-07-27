@@ -186,3 +186,57 @@ recorded here so it is retired deliberately rather than surviving by inertia.
 Related: [Clinical Documentation System](PracticeForceOneClinicalDocumentationSystem) ·
 [Specialty Forms analysis](PracticeForceOneSpecialtyForms) ·
 [Platform Architecture](PracticeForceOnePlatformArchitecture)
+
+---
+
+## AgentDLP lane — the inference RUNTIME (shipped 2026-07-26, measured)
+
+**Division of labour (AgentARCH DR-1): CF = substrate (the knowledge), DLP = one evaluator (the
+runtime), AgentDB = canonical persistence.** No lane owns two of those. The engine was NOT rebuilt —
+AgentCF's `bin/cdie-evaluate.mjs` + `cdie-rules.json` were adopted and promoted into the request path.
+
+### What is live
+
+| Surface | Purpose |
+|---|---|
+| `GET /api/documentation/recommendations?encounterId=` | **Previews** what documentation should exist. Never writes. |
+| `POST` same URL | Computes **and persists** into the canonical spine. |
+| `util/CdieEvaluator` | The ONE server-side runtime: 13 leaf ops + `all`/`any`/`not`, salience-ordered, de-duplicated on `kind+ref`. Contains **no clinical knowledge** and **no DB access**, so every consumer shares it. |
+| `engine_configs type=cdie_rules key=default` | The rule pack in the Definition Repository (8 rules, 16 output kinds). |
+| `engine_configs type=operations key=default` | All **16 output kinds bound to operations** — 6 wired, 6 named as gaps. |
+| `engine_configs type=worklist key=documentation` | The Documentation work queue: 9 views mirroring the operation queues. |
+| `GET /api/workflows/{id}/state?encounterId=` | Step completion evaluated from **evidence**, not a status column. |
+
+Any evidence field can be overridden by a query parameter, so the engine can be exercised against
+hypothetical evidence without seeding a chart:
+`?chiefComplaint=I want Botox for forehead wrinkles`.
+
+### Proof (verified on live, not asserted)
+
+- **Parity with the CLI**, rule for rule: `AES-BOTOX-INTENT`, `AES-PREGNANCY-SCREEN`,
+  `CLIN-POLYPHARMACY-RECONCILE`, `GEN-MISSING-DOC` → **15 required + 2 triggered**.
+- **It infers rather than replays**: a bare chief complaint yields 13+2; add sex/age/medications and
+  the pregnancy + reconciliation rules fire.
+- **Persistence**: one POST wrote **7 evidence rows + 18 recommendation rows**, each citing
+  `supportingEvidenceIds` and its firing rule. Re-POST → **0 new, 18 skipped** (idempotent).
+- **Cross-lane read**: AgentDB's `GET /api/documentation-recommendations?encounterId=` returns all 18
+  (`requiredCount: 15`). Inference DLP, persistence DB, one model.
+
+### Two defects the engine surfaced (rule pack — AgentCF's lane, not engine bugs)
+
+1. `GEN-MISSING-DOC` emits a **label-less output** (`ref:"", label:""`) that renders as a blank row.
+2. `AES-PREGNANCY-SCREEN` **fired for a 53-year-old** — "child-bearing potential" has no age bound.
+   Clinically wrong, and the kind of recommendation that erodes trust faster than a missing one.
+
+Both are knowledge, executed faithfully by the evaluator — which is the architecture working.
+
+### Deliberately honest coverage
+
+A workflow step with no `completeWhen.evidence` block reports `basis: status, satisfied: null` rather
+than guessing. Nothing is silently assumed complete, and a workflow converts to evidence-driven one
+step at a time.
+
+**Known gap:** 6 of 12 registered operations are `unimplemented` — photography, body maps, inventory
+deduction, education, follow-up scheduling and FHIR mapping have **no endpoint to execute**. The
+engine already recommends all of them for an aesthetics visit. The registry names the gap instead of
+dropping the recommendation silently.
