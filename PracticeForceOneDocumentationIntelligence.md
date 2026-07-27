@@ -915,3 +915,34 @@ record); the existing `dismissed` status is reused rather than inventing a secon
 `ACTED_BY = system:cdie-inference` so the audit never implies a clinician made the call; the update
 re-asserts `STATUS='open'` so a row satisfied between read and write is not retracted by a race; and
 `withdrawnCount` is reported, because a requirement disappearing must be visible rather than silent.
+
+### Verified both directions (live 1999)
+
+| Case | Result |
+|---|---|
+| Narrow override probe (`?chiefComplaint=unrelated headache`) | `withdrawnCount 0` — all 5 rows still open |
+| Full chart recompute, no overrides | `withdrawnCount 4` — consent_procedure, procedure_note, coding_review, signature_provider |
+| Selectivity | `medication_reconciliation` stayed **open** — its rule still fires |
+| Workflow effect | `stepsSatisfied 0 → 6`, every evidence-gated step cleared |
+
+Withdrawn rows read *"Withdrawn by the documentation engine: the evidence on this encounter no longer
+supports it."* — a stale demand does not merely vanish, it explains itself.
+
+**The negative case is the one that mattered.** Without the override guard, any narrow probe would
+have silently retracted every real requirement on an encounter. A self-correcting engine and a
+destructive one differ by exactly that condition, which is why it was verified first.
+
+### A pattern across the day
+
+Three lifecycle defects were found in this lane's own shipped code, and none were visible to
+forward-direction testing:
+
+| Question | Defect |
+|---|---|
+| what if the document is **voided**? | a retracted document went on satisfying its requirement forever |
+| what if it is **amended**? | reopening flapped a requirement that a surviving version plainly satisfied |
+| what if the engine **stops believing** it? | the demand persisted after the evidence for it was gone |
+
+Each endpoint was correct in the direction it was written and wrong when the world moved backwards.
+"Does closing work?" is a much weaker question than "what happens when the thing that closed it is
+taken away?"
