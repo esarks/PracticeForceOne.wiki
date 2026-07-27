@@ -691,3 +691,44 @@ exists" actually means. Reported as `repointedCount` so a pointer moving is visi
 The lesson repeats from the void case: forward-direction correctness says nothing about what happens
 when the world moves sideways. Voiding was one question; amending was a different one, and the answer
 to the first was wrong for the second.
+
+---
+
+## 2026-07-27 — Build 1995: the lifecycle work is live and verified
+
+After the deploy lane sat frozen for 10.5 hours, `DEPLOY COMPLETE ... (gated + promoted)` put sixteen
+increments on live 1995. Verified against the running system rather than assumed:
+
+**Explainability (founder #7).** A recommendation now reads:
+
+```
+why          "diabetes with neuropathic foot symptoms"
+whyEvidence  diagnoses=[Type 2 diabetes mellitus with diabetic polyneuropathy, E11.9 diabetes],
+             chronicConditions=[diabetes], chiefComplaint="Diabetes follow-up; foot numbness"
+whyRule      CLIN-DIABETIC-FOOT      whyRulePack  cdie-rules v1.0
+operation    POST /api/clinical-documents   actionable  true
+```
+
+Every part of that is checkable by the clinician it is shown to, which `becauseOf: CLIN-DIABETIC-FOOT`
+never was.
+
+**Objective #2 instrument.** `actionableCount 7 · unactionableCount 1 (triggerFollowUp)` — the gap is
+now reported by the running platform, not only by an offline audit.
+
+**Recommendation lifecycle, both directions proven on live.**
+
+| Scenario | Result |
+|---|---|
+| satisfying document voided, no other evidence | `reopened 1` — the requirement correctly comes back |
+| satisfying document voided, another valid document of the same type exists | `repointed 1` (`4b379376 → debd9187`) — stays satisfied, pointer moves |
+
+The second case is the one that matters in practice: amendment makes two valid documents of one type
+ordinary, and without re-pointing the requirement would blink open and shut between reconcile calls.
+
+**Definitions.** The documentation worklist published with its row action; the drift guard reports **no
+drift** for both `workflow/primary-visit` and `worklist/documentation` — committed source and live
+definition now agree, and will fail loudly when they stop agreeing.
+
+**Demo data moving too:** the diabetes encounter now carries a real coded diagnosis and infers **7
+recommendations, 6 actionable** — up from **0** for every encounter this morning. That change was
+someone else's; it is the difference between the flagship capability demoing and appearing dead.
