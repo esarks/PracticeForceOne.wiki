@@ -463,3 +463,55 @@ Three definitions in this lane existed only as live PUTs: the operations registr
 wrote the rest), the documentation worklist, and the primary-visit evidence preconditions. All three
 are now in source control behind one generic publisher that reads back and compares before claiming
 success.
+
+---
+
+## 2026-07-27 — Both demo journeys stop short, for opposite reasons
+
+Measured on live 1993 after the canonical restage. Neither failure is in the engine.
+
+### Clinical journey: the engine infers nothing, because the chart holds nothing
+
+Every encounter in the seeded demo returns `recommendationCount: 0`. The only rule that fires is
+`GEN-MISSING-DOC`, the known-malformed one that produces nothing usable.
+
+```
+encounter "Diabetes follow-up; foot numbness"
+  diagnoses=0  problems=0  medications=0  chronicConditions=0  ->  0 recommendations
+```
+
+All **seven** patients holding demo encounters have `problems=0, medications=0`. Most of the clinical
+rule pack keys on a diagnosis, problem or medication list, so almost nothing can fire.
+
+**The engine is correct, and three facts prove it.** Same encounter, same rules, same build, with a
+coded diabetes chart supplied as evidence:
+
+```
+E11.9 + chronic condition + one medication
+  -> CLIN-DIABETIC-FOOT, CLIN-DIABETES-A1C, CLIN-POLYPHARMACY-RECONCILE
+  -> 8 recommendations: Diabetic Foot Exam · Neuropathy Assessment · Foot Risk · Patient Education
+     · Follow-up Interval · A1C Review · Quality Measures · Medication Reconciliation
+```
+
+That is **verbatim the clinical worked example at the top of this page.** The capability works; the
+demo chart is empty. `AdminSeedDemoClinicDayRoutes` does insert problems and medications, but for the
+*panel* patient — not the patients the demo encounters are created on.
+
+### The boundary underneath it
+
+Patient `cc90c064` has two `problem_list_cf` instances, one **signed**, and zero rows in
+`patient_problems`. The facts are in form answers; evidence is read from the canonical model. That is
+the "configurable responses stored separately from normalized clinical entities" split behaving
+exactly as designed — but with nothing promoting responses into entities, **a signed problem list is
+invisible to inference.** A form that saves is not the same as a fact the platform knows. Whether that
+promotion belongs to the form runtime or to a documentation-layer step is a real architectural
+question, and it is the difference between the engine working on demo data and not.
+
+### Aesthetics journey: the engine infers everything, and the workflow cannot finish
+
+The mirror image, recorded earlier today: the Botox path returns all sixteen expected recommendations
+and then blocks at `close` on `requirePhotograph`, which no endpoint in the product can satisfy.
+
+**Together:** one journey has an engine with no evidence to reason over; the other has evidence, sound
+reasoning, and nowhere to perform the work. Neither is a defect in inference — which is worth stating
+plainly, because "the demo shows nothing" and "the engine doesn't work" are easy to confuse.
