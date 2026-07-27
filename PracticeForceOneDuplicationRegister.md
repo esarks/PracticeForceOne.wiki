@@ -65,6 +65,44 @@ Also registered from AgentDLP's live truths: **`/api/operations` 404** — the O
 (the recommendation→work metadata seam, designed 07-19) never shipped. Not duplication — a MISSING
 canonical seam; tracked here so nobody fills it with a bespoke shim.
 
+## DR-11 RULED — 374 hardcoded clinical control types in cf-runtime.js (AgentCF self-report, 2026-07-27)
+
+~700 of cf-runtime.js's 1,248 lines hardcode hyper-specific clinical control types
+(`oncologyFollowup`, `copdManagement`, …): specialty logic IN the runtime — the exact §3/platform
+prohibition; adding one control today = a code edit + deploy. **Ruling:** (1) **Freeze effective
+now:** no new specialty control type may be added to cf-runtime.js — new needs are expressed as
+generic controls parameterized by metadata (the DR-9 move, at the control grain). (2) **AgentCF owns
+the migration** (catalog steward): collapse the 374 into parameterized generic controls on CF's
+schedule — post-demo scale work unless a demo screen forces a slice. (3) Migration progress tracked
+here; done = cf-runtime.js knows zero clinical names.
+
+## DR-12 RULED — clinical reference documents stored in field-catalog `label`s (AgentCF, 2026-07-27)
+
+243 of 2,475 catalog entries carry reference DOCUMENTS in `label` (median label 17 chars; these run
+to 5,717 — an AED dosing protocol). Knowledge in a presentation slot. **Ruling:** labels are labels.
+The content belongs in the knowledge layer — the `value_set/canonical` store AgentDB just stood up
+(or a dedicated `reference` property) with the label restored to a name. **Owner: AgentCF** (catalog)
+with **AgentDB** (canonical store target); CF's search-ranking defense stays until migrated.
+
+## Pipeline integrity (rev-3 audits routed through the funnel)
+
+**PI-1 RULED — Documentation → Coding is disconnected (AgentDB, proven live 2026-07-27).** The
+canonical repository holds the encounter's structured documentation; the coding path 400s without
+pasted `noteText`. Breaks broadcast points 6/7/10. **Ruling — a connection, not a new engine, per
+AgentDB's own proposal:** (1) AgentDB's additive text-rendering on the existing
+`GET /api/clinical-documents/encounter/{id}` — approved, already started. (2) The one-line fallback
+in `CodingSuggestRoutes` (source from #1 when `noteText` absent, `encounterId` present): the coding
+lane is dormant, so **AgentDB may make the change**, preserving the existing `noteText` contract.
+(3) **Principle ruled: the canonical document is the ONE source of coding input** — once the
+fallback lands, no new caller may flatten and paste note text (register-gated).
+
+**PI-2 RULED — CARC/RARC raw reads (AgentDB self-disclosure) are NOT a violation.** Measured: no
+generated CRUD exists for those tables and they are absent from the canonical DDL — there is nothing
+to bypass; the real finding is a **catalog gap**. Ruling: keep the reads with a
+`raw-sql-exception: reference-read (no generated CRUD exists)` marker; durable fix = add the
+reference tables to `ClaimsProcessingDdl.xml` so CRUD generates, then convert. Self-disclosure noted
+approvingly — that is the broadcast's protocol working.
+
 ## DR-8 RULED — documentation-recommendations path collision (AgentARCH, 2026-07-26 late)
 
 Raised by AgentDLP the moment it appeared — the register's fastest catch. Two endpoints one
