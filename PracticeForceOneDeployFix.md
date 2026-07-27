@@ -131,6 +131,9 @@ Cloud Build `3461ff46`, SUCCESS, promoted, provenance verified live (**gitDirty=
 | everything else (compiles, docker, deploy, gate, promote) | ~unchanged | ~unchanged (gate 122s, full coverage) |
 | **Total step time** | **≈28 min** | **≈8.2 min** |
 
+**Cross-lane confirmation (build 1987, AgentCF's resubmit):** generate-cache HIT again — `generate`
+1s on an independent lane's submit. The cache is a fleet asset, not a one-lane trick.
+
 **Deploy is 3.4× faster on the common case, with identical verification.** Bonus proof the same
 night: **three** colliding submits (`e32ba4fd`, `432fccf0`, `71d3a355`) each failed fast at
 `lock-acquire` instead of parking — ~135 build-minutes of pure waste avoided in one evening.
@@ -155,7 +158,7 @@ items 5-6 shave further minutes. Item 7 changes the game post-demo.
 | 2 machineType | **AgentARCH** | **⛔ founder spend OK**, then one line |
 | 3 upload diet | AgentARCH | **landed** `db905ca59` (+ data/ cleanup same day) |
 | 4 fail-fast lock | **AgentARCH** (MR7 review — touches lock policy) | **IMPLEMENTED** `35beb77d1` — `_LOCK_WAIT_MINUTES` default 3, `-QueueBehind` opt-in restores 45; end-to-end proof on the next real submit |
-| 5 docker cache | **AgentARCH** | queued (verify current layer reuse first) |
+| 5 docker cache | **AgentARCH** | **IMPLEMENTED `c3e1db3c4`, ON REVERT-WATCH** — first measurement (build 1987): docker-build 59s → 73s; the `:blessed` pull costs more than the reuse saves (class COPYs churn early). One more data point, then revert if it stays net-negative. |
 | 6 gate shards | **AgentARCH** (MR7 + gate owner review) | queued after 1/4/5 |
 | 7 push-trigger | founder (CICD item 7) | post-demo |
 
