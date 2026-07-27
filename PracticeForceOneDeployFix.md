@@ -73,6 +73,32 @@ into scheduled promotes instead of per-lane manual fires — this ends both the 
 lapse and the queue collisions entirely, and makes deploy latency a property of the pipeline rather
 than of who fires when. Belongs with the founder's deployment-model decision (CICD item 7).
 
+## Splitting vs sequencing — the founder's question, answered precisely
+
+**Mostly neither.** The core chain (generate → compile → image → deploy → gate → promote) is a true
+dependency chain and cannot be reordered; the fix is making its longest steps **no-ops when their
+inputs didn't change** (items 1, 5) and running them on adequate hardware (item 2) — same sequence,
+minutes instead of tens of minutes.
+
+Where **splitting** genuinely applies, three places only:
+1. **The gate's scenarios** → parallel shards (item 6). Split the checking, never the coverage.
+2. **Work out of the pipeline entirely — the strategic one.** Definitions, menus, and rule packs
+   already publish to the Definition Repository with ZERO deploy (seconds). Every capability moved
+   from code to metadata permanently exits the deploy pipeline. **The North Star and the
+   deploy-speed strategy are the same strategy** — the fastest deploy is the one a definition
+   change doesn't need.
+3. **Static UI assets out of the server image** (post-demo candidate): today a one-line
+   `cf-runtime.js` tweak costs a full image build; a bucket-served `ui/public` makes asset changes
+   near-instant. Touches the content-hash provenance model — deliberate, after August.
+
+**Do NOT split the monolith itself.** One image, one router, one gate, one content hash is
+load-bearing for the JAC architecture and honest provenance; microservice-splitting trades a
+40-minute deploy for a distributed-versioning problem the platform doesn't need.
+
+The only **sequencing** changes that matter concern submissions, not builds: fail-fast lock
+coalescing (item 4) and, post-demo, push-trigger batching (item 7) — resequencing *when* deploys
+happen, not how one runs.
+
 ## Expected outcome
 
 Items 1 + 2 take the common-case deploy from ~35-45 min to **~12-15 min**. Item 3 (landed) trims
