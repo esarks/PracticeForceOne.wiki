@@ -221,10 +221,13 @@ string-binding CRUD.
 
 ---
 
-## Signatures — co-signature, witness, refusal
+## Signatures — co-signature, witness, refusal ✅ LIVE and PROVEN on build 1984
 
-⚠️ **Built and committed; deploying.** Proof (`tests/clinical-signature-e2e.mjs`) runs against the
-deploy; this section turns ✅ when it passes.
+✅ **30/30** (`tests/clinical-signature-e2e.mjs`) against the deployed API: author attestation +
+attending counter-signature + optional witness + patient consent on one document; the supervisor
+work queue; completeness recomputed on every sign; a decline stored with its reason and NOT counted
+as satisfied; decline/waive without a reason refused; a given signature never re-given (409); the
+body-claimed signer ignored in favour of the authenticated user; and two-org isolation.
 
 `SIGNED_BY` / `SIGNED_AT` on the document remain the **authoring attestation and the lock trigger** —
 everything proven above about signed-document immutability is unchanged. `CLINICAL_DOCUMENT_SIGNATURE`
