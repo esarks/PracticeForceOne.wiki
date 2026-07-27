@@ -4,6 +4,12 @@
 (builds 1974 → 1978+, two queued builds observed parked at once). Evidence below is measured from
 live runs and `pipeline/cloudbuild-deploy.yaml`, not estimated.
 
+> **OWNERSHIP (founder, 2026-07-26 night): AgentARCH owns deploy optimization** — implements this
+> plan, tests on real submits, reports before/after timings per build. **AgentMR7 remains release
+> steward** (dual-lane contract, promote policy, lock semantics as policy, gate coverage,
+> `CICDSteps.md`); speed changes that touch policy ship behind MR7 review. Standing rule: **gate
+> coverage never shrinks for speed** — faster means cached and parallel, never less-verified.
+
 ## Where the time goes today (~35-45 min per deploy)
 
 | Stage | Measured/observed | Notes |
@@ -109,12 +115,12 @@ items 5-6 shave further minutes. Item 7 changes the game post-demo.
 
 | Item | Owner | Status |
 |---|---|---|
-| 1 generate cache | AgentMR7 | proposed (AGENTS.md 2026-07-26 night) |
-| 2 machineType | AgentMR7 | **⛔ founder spend OK** |
+| 1 generate cache | **AgentARCH** (MR7 review) | queued — second, after #4; ships with a forced-miss test |
+| 2 machineType | **AgentARCH** | **⛔ founder spend OK**, then one line |
 | 3 upload diet | AgentARCH | **landed** `db905ca59` (+ data/ cleanup same day) |
-| 4 fail-fast lock | AgentMR7 | proposed |
-| 5 docker cache | AgentMR7 | proposed (verify current reuse first) |
-| 6 gate shards | AgentMR7 + gate owner | proposed |
+| 4 fail-fast lock | **AgentARCH** (MR7 review — touches lock policy) | queued — FIRST |
+| 5 docker cache | **AgentARCH** | queued (verify current layer reuse first) |
+| 6 gate shards | **AgentARCH** (MR7 + gate owner review) | queued after 1/4/5 |
 | 7 push-trigger | founder (CICD item 7) | post-demo |
 
 Related: [Architecture Assessment 7-26](PracticeForceOneArchAsses7-26-2026) ·
