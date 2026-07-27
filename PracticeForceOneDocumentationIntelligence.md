@@ -732,3 +732,37 @@ definition now agree, and will fail loudly when they stop agreeing.
 **Demo data moving too:** the diabetes encounter now carries a real coded diagnosis and infers **7
 recommendations, 6 actionable** — up from **0** for every encounter this morning. That change was
 someone else's; it is the difference between the flagship capability demoing and appearing dead.
+
+---
+
+## 2026-07-27 — Completion from the event ledger: nine kinds get a path
+
+The contract declared earlier is now executable. Reconcile reads the encounter's
+`SOURCE_RECORD_EVENTS` once and matches `"<eventType>|<ref>"` — eventType from the operations
+registry, ref from the event payload.
+
+**Why events rather than reading each entity.** Consent lives in one table, product lots in another,
+education assignments in a third. Reading them means six code paths in the documentation layer plus a
+seventh for every future kind — and generated CRUD is per-table while the Unified Persistence Contract
+forbids the raw SQL a generic version would need. One event read serves every kind, the binding stays
+a definition, and the event is the traceability the platform already owes. **The documentation layer
+never learns what a consent or a lot IS.**
+
+Deliberate details, because each encodes a judgement:
+
+- **`DOCUMENT_ID` stays NULL for an event-satisfied recommendation.** That column means *the document
+  that discharges this*. Filling it with an event id would make the reopen pass — which asks whether
+  that document is still valid evidence — meaningless. The response says `satisfiedBy: "event"`.
+- **The runtime honours `completionPlan` as well as `completion`**, so the day an owner adds their
+  emit call it works with no registry edit. The **audit still scores only `completion`**, so the
+  scorecard never credits an intention.
+- **A malformed payload or an event without a `ref` fails to match rather than throwing** — the same
+  outcome as no event, which is the honest degradation.
+
+**The cross-lane cost is one emit call**: `EVENT_TYPE`, `ENCOUNTER_ID`, `ORG_ID`, and
+`EVENT_PAYLOAD` containing `{"ref": …}`. Note that the existing `writeEvent` helper deliberately omits
+`ENCOUNTER_ID` because of the FK trap; a completion event must set it, and safely can, because the
+encounter demonstrably exists.
+
+Nothing changes until owners emit — which is the point of keeping it a plan rather than declaring the
+gap closed.
