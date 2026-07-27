@@ -155,7 +155,7 @@ items 5-6 shave further minutes. Item 7 changes the game post-demo.
 | Item | Owner | Status |
 |---|---|---|
 | 1 generate cache | **AgentARCH** (MR7 review) | **IMPLEMENTED** `3c8e6ab68` — probe/store around generate, fingerprint = data/** + generator classes, `_GENERATE_CACHE=off` kill switch; proof: next deploy = MISS+store, the one after = HIT (~18 min → ~2 s); measured timings to be recorded here |
-| 2 machineType | **AgentARCH** | **⛔ founder spend OK**, then one line |
+| 2 machineType | **AgentARCH** | **LANDED `7e9e3f401`** — founder spend OK 2026-07-27; `E2_HIGHCPU_8` in cloudbuild options, effective on every next submit. Measured effect to be recorded from the next builds' compile+docker step timings (~4 min today, expect roughly half). |
 | 3 upload diet | AgentARCH | **landed** `db905ca59` (+ data/ cleanup same day) |
 | 4 fail-fast lock | **AgentARCH** (MR7 review — touches lock policy) | **IMPLEMENTED** `35beb77d1` — `_LOCK_WAIT_MINUTES` default 3, `-QueueBehind` opt-in restores 45; end-to-end proof on the next real submit |
 | 5 docker cache | **AgentARCH** | **REVERTED on measurement** — two consecutive builds showed 59s → 73s, 75s (the `:blessed` pull costs ~15s more than reuse saves; class COPYs churn too early in the Dockerfile). Re-attempt only after a Dockerfile layer reorder. The system worked as designed: implemented, measured, reverted — no belief-based optimization survives. |
