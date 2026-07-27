@@ -45,6 +45,18 @@ A CF form is only "built" when **three** surfaces exist. This page reports each 
 | Distinct DB tables reached | 73 |
 | Nav domains | 162 |
 
+**Platform substrate (live definitions — no deploy required to change):**
+
+| Capability | Live | Definition |
+|---|---|---|
+| Field catalog | 419 shared fields | `engine_config field_catalog/default` |
+| …withheld pending clinical review | 252 conflicted ids | `docs/platform/field-catalog-conflicts.md` |
+| Field validation (formats + plausibility ranges) | 46 fields / 242 declarations | `docs/platform/field-validation-overlay.json` |
+| Module library (note spine) | 31 modules, v2.5 | `engine_config cf_modules/default` |
+| CDIE rules | 32 rules, one namespace | `engine_config cdie_rule/<id>` |
+| CDIE evidence vocabulary | 37 facts with aliases | `docs/clinical-documentation/evidence-schema.json` |
+| Definition inheritance | `extends` — 13/13 merge tests | runtime capability |
+
 ## ⚠️ Active directive — Specialty Form Wiring (founder, 2026-07-25)
 
 **Specialty-form persistence is now the priority. Catalog expansion is STOPPED** except where a new definition is required to complete an active clinical workflow. This supersedes depth-target work in the sizing section below — those numbers describe what coverage *would* cost, not what we are doing now.
@@ -221,6 +233,22 @@ The forms are currently a **UI achievement, not a data asset.** Pooling clinical
 | Choice fields | 6,959 select + 2,555 checkbox | ad-hoc option lists, no bound value sets — answers are not comparable |
 | Numeric fields | 3,233 | no UCUM units or ranges, so mg/dL vs mmol/L cannot be reconciled |
 | Duplicate forms | 200 clusters / 269 redundant | six Epilepsy forms = six incompatible schemas for one concept |
+
+### Progress against this list (AgentCF, 2026-07-27)
+
+Items 2 and 5 now have a shipped mechanism rather than a plan. Both are **live definitions**, so they took effect without a deploy.
+
+| # | Item | State | What exists |
+|---|---|---|---|
+| 2 | Canonical concept dictionary | 🟡 **mechanism shipped** | **Field catalog** — `engine_config field_catalog/default`, 419 shared fields live. Definitions reference a field as `{"$field":"id"}` (or a bare string) instead of re-declaring it; `type`, `options`, `lookup` and `unit` always come from the catalog, so a screen cannot redefine what a field collects while keeping its name. Presentation (label, help, required, span) stays local. |
+| 5 | Units and valid ranges | 🟡 **46 fields covered** | **Validation overlay** — authored plausibility bounds and formats for vitals, scored instruments (PHQ-9 0–27, GAD-7 0–21, MMSE 0–30), common labs, plus NPI/phone/email/ZIP/state/SSN patterns. Covers 242 declarations. |
+| — | Inheritance | ✅ **shipped** | `extends: "<formType>"` — a specialty variant states only its differences instead of copying a base note. Merge is by id, so a child inherits the base's later improvements. 13/13 merge tests. |
+
+**The measurement that motivated it.** Across the 165 seed definitions: 6,252 field declarations for 4,385 distinct ids — 2,538 instances (41%) re-declare an id that already exists. Worse, **301 ids disagree with themselves**: `status` is declared 29 different ways, `visitType` 18, `providerName` 15, `notes` 7. Two clinics asking the same question differently is precisely what makes a pooled column meaningless.
+
+**What is deliberately NOT done.** 252 of the 671 shared fields are withheld from the live catalog as `needs-review` — those are ids whose dominant declaration has under 70% consensus. Publishing them would spread the ambiguity to every screen that adopted them. Each is either drift (adopt the majority) or two different questions wearing one name (split them); the list with every competing declaration is in `docs/platform/field-catalog-conflicts.md`. **This needs a clinical decision, not an agent's guess.**
+
+**Validation was the other surprise.** The runtime has had a declarative validation engine for a while (required, requiredIf, pattern, min/max, length, page-level compare rules). The corpus barely used it: of 6,252 declarations, **zero** carried a format pattern and only 13 carried a numeric range. Fixing that per-declaration is 6,252 edits; fixing it in the catalog was 46. Bounds are deliberately *plausibility* bounds, not clinical normals — systolic tops out at 300, because the job is catching a transposed digit, never telling a clinician a real value is disallowed.
 
 ### The explicit work, in dependency order
 
