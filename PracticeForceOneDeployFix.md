@@ -120,10 +120,26 @@ Cloud Build `4f64c987`, SUCCESS end-to-end, provenance verified live. Per-step w
 | deploy / gate / promote | 76s / 83s / 41s | gate untouched, full coverage |
 | **Total step time** | **≈28 min** | |
 
-**Next deploy = the HIT proof** (inputs unchanged, fingerprint matches): generate ~0, projected
-total **≈7-8 min**. Upload note: diet exclusions verified active (docs/archive etc. absent from
-the upload manifest); gross size grew to 752.7 MiB only because the fleet added new artifacts —
-`.docx_render/` since excluded too (`710f4a145`).
+## MEASURED — HIT proof, build 1985 (2026-07-27, ~40 min after the baseline)
+
+Cloud Build `3461ff46`, SUCCESS, promoted, provenance verified live (**gitDirty=false**). The claim held exactly:
+
+| Step | MISS (1984) | **HIT (1985)** |
+|---|---|---|
+| generate-cache-probe | 27s (miss) | 39s (**hit + restore**) |
+| **generate** | **1,225s** | **1s** |
+| everything else (compiles, docker, deploy, gate, promote) | ~unchanged | ~unchanged (gate 122s, full coverage) |
+| **Total step time** | **≈28 min** | **≈8.2 min** |
+
+**Deploy is 3.4× faster on the common case, with identical verification.** Bonus proof the same
+night: **three** colliding submits (`e32ba4fd`, `432fccf0`, `71d3a355`) each failed fast at
+`lock-acquire` instead of parking — ~135 build-minutes of pure waste avoided in one evening.
+Remaining upside: #2 machineType (⛔ founder spend OK) and #5 docker layer cache target the
+now-dominant ~4 min of compile+docker.
+
+Upload note: diet exclusions verified active (docs/archive etc. absent from the upload manifest);
+gross size grew to 752.7 MiB only because the fleet added new artifacts — `.docx_render/` since
+excluded too (`710f4a145`).
 
 ## Expected outcome
 
