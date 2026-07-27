@@ -34,7 +34,7 @@ observer should believe: this clinic could actually run here."*
 
 | | |
 |---|---|
-| **Result** | **42 passed · 0 failed · 1 architectural gap** |
+| **Result** | **43 passed · 0 failed · 0 architectural gaps** |
 | Run id | `dlp8-1785182384248` |
 | When | 2026-07-27 19:59 UTC |
 | Target | `https://claimsprocessing-api-jlf45pqlma-uc.a.run.app` (staging) |
@@ -690,7 +690,7 @@ platform's; `chart_status` and cross-tenant isolation closed by fixing the platf
 
 ## What DLP8 got wrong about the platform — recorded deliberately
 
-DLP8 previously reported **13 passed / 5 failed / 6 gaps**. It now reports **42 / 0 / 1**. Almost none
+DLP8 previously reported **13 passed / 5 failed / 6 gaps**. It now reports **43 / 0 / 0**. Almost none
 of that change was platform work:
 
 | step | reported as | actually |
@@ -876,72 +876,121 @@ Logs land in `bin/dlp8-results/` and are never torn down.
 
 ---
 
-# Appendix B — Seeing this run in the PFO UI
+# Appendix B — Open it in the UI: click by click
 
-The harness talks to the API. Everything it created is a **real record**, so every artefact below can
-be opened in the product itself — which is how you check the demo without reading a log.
+Everything DLP8 creates is a **real record**. This appendix is the click path to each one, with the
+exact URL, the exact thing to type, and the exact thing you should see.
 
-Run `dlp8-1785182384248`. Patient **Marcus Whitfield-82384**, chart `fb95e0fd-…`, encounter
-`9e3e78c8-…`, claim `44ff661d-…`.
+**This run's patient is `Marcus Whitfield-34747`** (DOB 1972-03-08). Every screen below was verified
+by issuing that screen's *own* query and confirming this patient comes back — the navigation is
+tested, not assumed.
 
-> **These records live until the next DLP8 run**, whose step 0 scrubs them. To follow this appendix
-> against the *current* run, take the ids from the last three lines of
-> `bin/dlp8-results/dlp8-verify-latest.log` — the harness prints patient, encounter, document and
-> claim ids there for exactly this purpose.
+> **Before anything else — set the practice.** Every CF screen scopes to the practice in its selector
+> at the top, which is remembered in your browser from last time. If a screen looks empty, that is
+> the first thing to check: it must read **Bay Area Cardiology**. Four of the five practices in this
+> environment contain no data at all, so a stale selection produces a correctly-empty screen that
+> looks exactly like a broken one.
 
-## The five-minute tour
+> **For a later run**, substitute the surname: it is `Whitfield-<last 5 digits of the run stamp>`, and
+> the last three lines of `bin/dlp8-results/dlp8-verify-latest.log` print the run's patient,
+> encounter, document and claim ids.
 
-| # | to see | go to | then |
-|---|---|---|---|
-| 1 | the registration as it arrived | **EHR → Portal Users** | find `Whitfield-40346`; status reads **pending_review** before review, **active** after. Open it to see the submitted intake form attached |
-| 2 | the chart the portal produced | **EHR → Patient ChartCF** | search **Whitfield** → open Marcus. Demographics, address, race/ethnicity/language and consents are all portal answers — nobody typed them at the front desk |
-| 3 | the visit | **EHR → EncounterCF** | filter to Marcus. Chief complaint *"Diabetes follow-up; foot numbness"*, diagnosis **E11.42** |
-| 4 | **the inferred documentation** | **EHR → Documents** *(or Configurable Forms → DocumentsCF)* | filter to Marcus — the **Diabetic Foot Exam** the platform asked for and the clinician accepted |
-| 5 | the appointment and the rooming | **Today → Check-In Desk**, or **Configurable Forms → SchedulingCF** | Marcus's appointment; status walked `scheduled → checked_in → roomed` |
-| 6 | the claim | **Revenue → Claims** *(or ClaimsCF)* | claim `44ff661d-…`, built from the Florida Blue card Marcus typed into the portal |
-| 7 | the lab the visit ordered | **Configurable Forms → OrdersCF** | Hemoglobin A1c (83036) carrying dx E11.42 |
-| 8 | the day in aggregate | **Today → Dashboard** | Marcus is inside the `arrived` / `scheduled` / `rooming` counts |
+## 1. The registration, as the front desk received it
 
-## Seeing the inference engine specifically
+1. Open **`/ui/cf.html?formType=portal_users_cf`** — menu: **EHR → Portal Users**
+2. Search for **`Whitfield-34747`**
+3. **See:** one row, `dlp-8-…@test.practiceforceone.local`, status **active** (it read
+   `pending_review` before staff review). Open it and the submitted intake form is attached — the
+   address, insurance and medical-history answers as the patient typed them.
 
-This is the part worth showing an observer, because it is the part that is not an EHR feature.
+## 2. The chart the portal produced
 
-1. **Open the chart** — *EHR → Patient ChartCF*, search **Whitfield**, open Marcus.
-2. **Open the encounter** — *EHR → EncounterCF*. Chief complaint and the coded **E11.42** are the two
-   facts the engine reasons from.
-3. **Look at the documents on that encounter** — *EHR → Documents*. The **Diabetic Foot Exam** exists
-   because a rule fired, not because anyone chose it from a form library.
-4. **Ask why** — the explanation is currently API-only:
+1. Open **`/ui/patient-chart-cf.html`** — menu: **EHR → Patient ChartCF**
+2. Search for **`Whitfield`**
+3. **See:** *Marcus Whitfield-34747*, DOB *1972-03-08*. Nobody at the front desk typed any of it:
+   address *18 Journey Way, St. Petersburg FL 33701*, sex **M** (normalised from the "male" he
+   selected), race *white*, ethnicity *not_hispanic*, language *English*, **veteran: yes**, marital
+   *married*, employer *Pinellas County Schools*, conditions *Type 2 diabetes*, allergies
+   *Penicillin - rash*, and the consents he gave.
 
-   ```
-   GET /api/documentation-recommendations?patientId=fb95e0fd-…&encounterId=9e3e78c8-…
-   GET /api/documentation-recommendations/553b0977-…/explain
-   ```
+*Alternative list view:* **`/ui/cf.html?formType=patients_cf`** (**EHR → PatientsCF**), search
+**`Whitfield`** — the search box matches name, DOB and phone.
 
-   returns `explainable: true` and the six chart facts that triggered it.
+## 3. The visit
 
-> ⚠ **Honest gap, and it is in my lane.** There is **no UI surface for documentation recommendations**.
-> The seven recommendations, their rules, their evidence and the accept/dismiss actions exist only as
-> API. *Worklists → Medical Evidence* is the nearest screen and does not show them. So the single most
-> important thing DLP8 proves — that the platform decides the documentation and can justify it — is
-> the one thing a person cannot currently *see*. For an August demo whose goal is confidence rather
-> than features, that is the highest-value screen still missing.
+1. Open **`/ui/encounter-cf.html`** — menu: **EHR → EncounterCF**
+2. Filter/search to **`Whitfield-34747`**
+3. **See:** one encounter dated **2026-07-27**, status **in_progress**, chief complaint
+   *"Diabetes follow-up; foot numbness"*, diagnosis **E11.42** *(type 2 diabetes with diabetic
+   polyneuropathy)*. Those two facts are what the inference engine reasons from.
 
-## Seeing what is NOT there (the two gaps)
+## 4. The documentation the platform decided on ← the one to show
 
-- **4b — `chart_status`.** Marcus's chart is `active`, promoted from `provisional`. *Patient ChartCF*
-  shows no such field, because `GET /api/patients/{id}` does not return the column. The lifecycle is
-  real in the database and invisible in the product.
-- **18 — cross-org isolation.** Not visible in any UI by design; it needs a second organisation's
-  login, which this environment does not have.
+1. Open **`/ui/cf.html?formType=documents_cf`** — menu: **EHR → Documents**
+2. Search for **`Whitfield-34747`**
+3. **See three documents on that encounter:**
+   - **`diabetic_foot_exam`** — *draft*. **Nobody chose this form.** It exists because
+     `CLIN-DIABETIC-FOOT` fired on the coded diagnosis plus the neuropathic complaint, and the
+     clinician accepted it.
+   - `problem_list_cf` — *signed*
+   - `problem_list_cf` — *draft*, version 2, the amendment of the signed one
 
-## Two records that will look wrong, and why
+## 5. The appointment and the rooming walk
 
-- **Medications.** Marcus's chart shows *"Metformin 500mg BID"* as intake free text, but *no structured
-  medication*. `POST /api/patient-medications` answers 201 while persisting nothing (fix committed,
-  undeployed). This is also why medication reconciliation is absent from the inferred set.
-- **Phone.** The chart's phone may be blank for a patient registered through the wizard: the intake
-  definition declares `phoneCell` and the register route reads `phone`.
+1. Open **`/ui/cf.html?formType=appointments_cf`** — menu: **Configurable Forms → SchedulingCF**
+2. Search for **`Whitfield-34747`**
+3. **See two appointments:** *2026-07-28 07:00* status **in_progress** (the visit — it walked
+   `scheduled → checked_in → roomed`), and *2026-08-26 08:00* status **scheduled** — the follow-up
+   the engine recommended, booked through the same portal scheduling the patient used himself.
+
+*Today's board:* **Today → Check-In Desk** (`/ui/cf.html?formType=checkin_cf`).
+
+## 6. The lab the visit ordered
+
+1. Open **`/ui/cf.html?formType=orders_cf`** — menu: **Configurable Forms → OrdersCF**
+2. Search for **`Whitfield-34747`**
+3. **See:** *Hemoglobin A1c*, code **83036**, carrying diagnosis **E11.42** — the A1C review the
+   engine asked for, become a real order.
+
+## 7. The claim
+
+1. Open **`/ui/cf.html?formType=claims_cf`** — menu: **Revenue → Claims**
+2. Search for **`Whitfield-34747`** (or the claim number **`CLM-1785186243252`**)
+3. **See:** one claim, status **draft**, billing **Florida Blue** — the primary card *Marcus typed
+   into the portal at registration*, not something re-keyed by billing. His secondary (Cigna) is on
+   file at priority 2 and correctly not billed.
+
+## 8. The day in aggregate
+
+1. Open **`/ui/dashboard.html`** — menu: **Today → Dashboard**
+2. **See:** Marcus inside the `arrived` / `scheduled` / `rooming` counts. Same encounter, no separate
+   analytics pipeline, nothing re-entered.
+
+&nbsp;
+
+## What you cannot see yet, and it is the important one
+
+**There is no screen for the documentation recommendations.** The seven the engine produced — with
+their rules, their evidence and the accept/dismiss actions — exist only as API:
+
+```
+GET /api/documentation-recommendations?patientId=c0a9b6e2-…&encounterId=53a20479-…
+GET /api/documentation-recommendations/{id}/explain     → explainable:true + the 6 chart facts
+```
+
+*Worklists → Medical Evidence* is the nearest screen and does not show them. In the UI you can see the
+**result** (§4: the Diabetic Foot Exam exists) but not the **reasoning** — which rule fired, on what
+evidence, and what else was proposed but not yet accepted.
+
+For a demonstration whose goal is confidence, that is the highest-value screen still missing, and it
+is AgentUI's to build.
+
+## One record that will look wrong
+
+The chart shows *"Metformin 500mg BID; Lisinopril 10mg daily"* as intake free text, and **one**
+structured medication (Metformin) added during the visit. The second drug from the intake text is not
+a structured medication — nothing parses free text into the medication list. That is a real gap, not
+a display quirk.
 
 &nbsp;
 
