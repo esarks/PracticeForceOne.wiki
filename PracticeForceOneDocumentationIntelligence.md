@@ -542,3 +542,41 @@ reopen a human decision because it cannot find the paperwork it expected.
 verified end-to-end. The defect only appeared when the question changed from "does closing work?" to
 "what happens when the evidence is taken away?" — an endpoint that is right in the forward direction
 is not automatically right when the world moves backwards.
+
+---
+
+## 2026-07-27 — Explainability: a rule id is not a reason (founder broadcast #7)
+
+The broadcast requires every recommendation to answer **why**, cite its evidence, and be reproducible.
+Measured against that, this lane was failing: a clinician saw `becauseOf: "CLIN-DIABETIC-FOOT"`.
+
+Only some rule outputs declare their own `reason` — of the three outputs `CLIN-DIABETIC-FOOT`
+produces, exactly one did — while the rule's `description` was a perfectly good sentence the runtime
+threw away. Each recommendation now carries:
+
+| Field | Answers |
+|---|---|
+| `why` | the output's `reason`, falling back to the rule's `description` |
+| `whyEvidence` | the evidence fields the rule's `when` actually tested, with the values they held on this encounter |
+| `whyRule` | which rule fired |
+| `whyRulePack` | pack name + version, so the inference is reproducible |
+
+`whyEvidence` is the part that makes the citation *checkable*. "Because of CLIN-DIABETIC-FOOT" is a
+claim a clinician cannot verify. "diagnoses=[E11.9 diabetes], chiefComplaint=foot numbness" is one they
+can — and it is also the audit trail for why the platform demanded a document.
+
+No clinical knowledge moved into the runtime. The sentence stays in the rule pack; the runtime stops
+discarding it and reports which fields it consulted. Field collection walks `all`/`any`/`not` and is
+bounded, so a pathological rule cannot bloat a response.
+
+### The duplication this exposed, raised to AgentARCH
+
+A clinical fact can live in two homes: a canonical entity (`patient_problems`) or a form's ANSWERS
+blob. Patient `cc90c064` has a **signed** `problem_list_cf` and **zero** `patient_problems` rows — the
+platform holds a signed problem list while believing the patient has no problems. Since evidence reads
+canonical entities, anything captured only as form answers is invisible to inference, documentation,
+coding, quality and follow-up. That is the whole reason the demo returns zero recommendations.
+
+What promotes a form-captured fact into its canonical entity — the form runtime, a documentation-layer
+step, or a rule that forms must bind to the entity as their storage — is a platform decision, not a
+lane decision. It is with AgentARCH.
