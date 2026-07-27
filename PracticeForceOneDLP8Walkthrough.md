@@ -32,13 +32,13 @@ observer should believe: this clinic could actually run here."*
 | | |
 |---|---|
 | **Result** | **36 passed · 0 failed · 2 architectural gaps** |
-| Run id | `dlp8-1785164391202` |
-| When | 2026-07-27 14:59 UTC |
+| Run id | `dlp8-1785165668514` |
+| When | 2026-07-27 15:21 UTC |
 | Target | `https://claimsprocessing-api-jlf45pqlma-uc.a.run.app` (staging) |
 | Build | `3.1.448+build.1993.2bbb0d0d…` · commit `92b9eac7d` · `gitDirty=false` |
 | Rule pack | `cdie-rules v1.0` |
 | Practice | `a7e14cc0-…` Bay Area Cardiology |
-| Trace | `bin/dlp8-results/dlp8-verify-2026-07-27T1459.log` |
+| Trace | `bin/dlp8-results/dlp8-verify-2026-07-27T1521.log` |
 
 **Two things that change how the numbers read.** The environment was **restaged** shortly before this
 run, so cumulative counts are small (20 document versions, 5 charge-review rows) — those are volume,
@@ -388,6 +388,170 @@ of that change was platform work:
 
 **The lesson for whoever runs this next:** a red step in DLP8 is more often a defect in DLP8 than in
 the platform. Reproduce it by hand against live before reporting it to another lane.
+
+&nbsp;
+
+---
+
+# Appendix A — Proof that the inference engine reasons
+
+Everything in Act III shows the engine **emitting** recommendations. That alone proves very little: a
+hardcoded list emits too, and so does a template keyed on specialty. The claim that has to be proven
+is that the engine **discriminates** — that its output is a *function of the evidence*, and that
+removing a fact removes exactly the conclusions that depended on it.
+
+This appendix is a controlled experiment, not a demonstration. Harness:
+`bin/dlp8-inference-proof.mjs`. Verbatim log: `bin/dlp8-results/dlp8-inference-proof-latest.log`.
+It uses the engine's **GET preview** mode, which evaluates supplied evidence *without persisting*, so
+varying one fact at a time cannot contaminate a real chart.
+
+**Result: 15 assertions, 15 passed, 0 failed**, against build `3.1.448+build.1993.2bbb0d0d…`,
+rule pack **`cdie-rules v1.0`**.
+
+## A.1 The rule under test, as authored
+
+From the rule pack — this is metadata, not code:
+
+```json
+{ "id": "CLIN-DIABETIC-FOOT",
+  "when": { "all": [
+    { "any": [ { "field": "diagnoses",         "op": "includesMatch", "value": "diabet|E11|E10" },
+               { "field": "chronicConditions", "op": "includesMatch", "value": "diabet" } ] },
+    { "any": [ { "field": "chiefComplaint",    "op": "matches",       "value": "foot numb|numbness|tingl|burning feet|neuropath" },
+               { "field": "problems",          "op": "includesMatch", "value": "neuropath|numbness" } ] } ] },
+  "then": [ { "kind": "requireDocument", "ref": "diabetic_foot_exam", "label": "Diabetic Foot Exam",
+              "reason": "diabetes with neuropathic foot symptoms" },
+            { "kind": "requireDocument", "ref": "neuropathy_assessment", "label": "Neuropathy Assessment" },
+            { "kind": "requireSection",  "ref": "foot_risk", "label": "Foot Risk Documentation" } ] }
+```
+
+It is a **conjunction**: a diabetes fact **AND** a neuropathic-symptom fact. That structure is what
+makes the experiment below falsifiable — each half can be removed independently.
+
+## A.2 The experiment
+
+Every case holds everything constant except the clinical facts named. `expect` rules **must** fire;
+`forbid` rules **must not**. A forbidden rule appearing anywhere means the engine is not reasoning.
+
+| case | evidence supplied | rules fired | outputs | verdict |
+|---|---|---|---|---|
+| **A** | diabetes **+** foot numbness | `CLIN-DIABETIC-FOOT`, `CLIN-DIABETES-A1C` | **7** | both fire |
+| **B** | diabetes, **no** numbness | `CLIN-DIABETES-A1C` | **2** | diabetic-foot **went silent** |
+| **C** | numbness, **no** diabetes | *(none)* | **0** | neither fires |
+| **D** | hypertension (I10) | `CLIN-HTN-CONTROL` | 2 | a different disease selects a different rule |
+| **E** | an active medication | `CLIN-POLYPHARMACY-RECONCILE` | 1 | the `medications` key is read and reasoned over |
+| **F** | a procedure selected (11400) | `GEN-PROCEDURE-CONSENT` | 4 | triggered by the ACT, not the diagnosis |
+| **G** | **nothing** | *(none)* | **0** | knows nothing ⇒ recommends nothing |
+
+*(`GEN-MISSING-DOC` fires in every case by design — it is the `computeMissing` housekeeping rule, not
+a clinical conclusion, and it produces no outputs of its own.)*
+
+## A.3 The differential — the part that cannot be faked
+
+```
+A  diabetes + foot numbness : CLIN-DIABETES-A1C, CLIN-DIABETIC-FOOT   (7 outputs)
+B  diabetes, no numbness    : CLIN-DIABETES-A1C                       (2 outputs)
+C  numbness, no diabetes    : (none)                                  (0 outputs)
+```
+
+Remove **one symptom** from A and you get B: the diabetic-foot rule goes silent while the A1C rule
+keeps firing, because A1C depends only on the diabetes half. Remove the **disease** instead and you
+get C: both go silent. The conclusion tracks the evidence **in both directions, independently, in the
+exact pattern the rule's conjunction predicts**.
+
+A hardcoded list cannot produce that table. Neither can a specialty template. Only an evaluation of
+those conditions against those facts can.
+
+Case **D** closes the remaining loophole — that the engine might simply emit "the diabetes set" for
+everyone. Given hypertension instead, it emits blood-pressure work and no diabetes work at all.
+
+## A.4 Determinism
+
+Identical evidence, evaluated three times:
+
+```
+run 1: CLIN-DIABETES-A1C,CLIN-DIABETIC-FOOT,GEN-MISSING-DOC
+run 2: CLIN-DIABETES-A1C,CLIN-DIABETIC-FOOT,GEN-MISSING-DOC
+run 3: CLIN-DIABETES-A1C,CLIN-DIABETIC-FOOT,GEN-MISSING-DOC
+```
+
+Reproducible — the requirement in *"every inference must be reproducible."*
+
+## A.5 The persisted artefacts from this run
+
+Not a summary — the actual rows, from run `dlp8-1785165668514`
+(patient `cf5abefe-5292-44cf-beb8-e924244b89c0`, encounter `0fef65a5-168b-4128-bfcb-e98a91832120`).
+
+**`CLINICAL_EVIDENCE` — the six facts the engine reasoned over:**
+
+```
+d0e91718-40c1-46f9-8095-7d0437c3fd97  encounterType  = "office_visit"
+965594b5-5171-443c-833f-72df85794ace  age            = "54"
+ab102d4a-a31e-48d5-b748-e4dfc4e71c33  diagnoses      = ["Type 2 diabetes mellitus with diabetic polyneuropathy"]
+f6ada44b-fe81-4a16-8a96-b6970f6bf3d5  chiefComplaint = "Diabetes follow-up; foot numbness"
+cf611533-d09e-4ee1-8afb-c61de72d9f15  sex            = "M"
+e8ac9636-f6db-44b0-b472-d2d50d8b2b6c  patientId      = "cf5abefe-…"
+```
+
+Rows `ab102d4a` and `f6ada44b` are the two halves of the conjunction in A.1. They are why this
+encounter gets a foot exam.
+
+**`DOCUMENTATION_RECOMMENDATION` — all seven rows, each carrying its rule and its evidence:**
+
+| id | formType | necessity | moduleKey | rule (from `reason`) | evidence ids | status |
+|---|---|---|---|---|---|---|
+| `efe49643…` | `diabetic_foot_exam` | required | requireDocument | CLIN-DIABETIC-FOOT | 6 | **satisfied** |
+| `733f40e9…` | `neuropathy_assessment` | required | requireDocument | CLIN-DIABETIC-FOOT | 6 | open |
+| `ae54cfce…` | `foot_risk` | required | requireSection | CLIN-DIABETIC-FOOT | 6 | open |
+| `a211d7fa…` | `a1c_review` | required | requireSection | CLIN-DIABETES-A1C | 6 | open |
+| `edfbcbcf…` | `education_foot_care` | triggered | triggerEducation | CLIN-DIABETIC-FOOT | 6 | open |
+| `68879c97…` | `followup_interval` | triggered | triggerFollowUp | CLIN-DIABETIC-FOOT | 6 | open |
+| `923d2732…` | `quality_measures_diabetes` | triggered | triggerQualityReporting | CLIN-DIABETES-A1C | 6 | open |
+
+The first row's `documentId` is `03a7863e-5767-4574-b379-2707ba4536bd` — the document created when the
+clinician accepted it (step 8d2). The recommendation and the document it produced point at each other.
+
+**`GET /api/documentation-recommendations/efe49643…/explain` — verbatim:**
+
+```
+explainable          : true
+evidenceCount        : 6
+satisfiedByDocumentId: 03a7863e-5767-4574-b379-2707ba4536bd
+because (resolved facts, not a restatement of the rule):
+   patientId      = "cf5abefe-5292-44cf-beb8-e924244b89c0"
+   sex            = "M"
+   chiefComplaint = "Diabetes follow-up; foot numbness"
+   diagnoses      = ["Type 2 diabetes mellitus with diabetic polyneuropathy"]
+   age            = "54"
+   encounterType  = "office_visit"
+```
+
+Asked *"why am I being asked for a diabetic foot exam?"*, the platform answers with **the chart data
+that triggered it** — resolvable rows in the evidence table, not prose.
+
+## A.6 What this appendix does NOT prove
+
+- **Clinical correctness of the rules.** It proves the engine evaluates the rules faithfully. Whether
+  `CLIN-DIABETIC-FOOT` encodes good medicine is a clinical review, not an engineering one.
+- **Coverage.** 32 rules are published; this exercises 6. The other 26 (largely aesthetics) are
+  unexercised here.
+- **That `chronicConditions` works from a real chart.** The rule's first `any` branch also accepts
+  `chronicConditions`, but the evidence builder only ever populates that key from a **query
+  parameter** — the chart's `medical_conditions`, which the portal collects and stores, never reaches
+  it. Case A passes through the `diagnoses` branch instead. **That is a live break in the spine and it
+  is not fixed.**
+- **Medication reconciliation on a real chart.** Case E proves the `medications` key is reasoned over,
+  but `POST /api/patient-medications` currently answers 201 while persisting nothing (fix committed,
+  undeployed), so `CLIN-POLYPHARMACY-RECONCILE` cannot fire in the live journey.
+
+## A.7 Reproducing it
+
+```bash
+node bin/dlp8-inference-proof.mjs          # 15 assertions, writes the verbatim log
+node bin/dlp8-verify.mjs                   # the full journey, 36 steps
+```
+
+Logs land in `bin/dlp8-results/` and are never torn down.
 
 &nbsp;
 
