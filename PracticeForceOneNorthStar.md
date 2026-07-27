@@ -1,5 +1,45 @@
 # PracticeForceOne — North Star Directive
 
+> ## FOUNDER BROADCAST — North Star Alignment (2026-07-27, binds all agents)
+>
+> **The one-question test for every decision:** *"Does this make PracticeForceOne feel like one
+> integrated clinical operating system, or another collection of independent features?"* If the
+> latter — stop and redesign. The provider thinks about the patient; the software thinks about
+> everything else.
+>
+> Operative points (full text with the founder):
+> 1. **One canonical pipeline** — Evidence → Inference → Documentation → Workflow → Coding →
+>    Billing → Analytics → Follow-up. No alternate documentation paths, specialty workflows,
+>    duplicate engines, or second document repositories. Everything feeds the same clinical spine.
+> 2. **Duplication protocol is now FORMAL:** on discovering another workflow/rules engine/
+>    recommendation engine/document store/persistence path/inference engine/redundant UI —
+>    **STOP. Document it. Bring it through AgentARCH** (a row in the
+>    [Duplication Register](PracticeForceOneDuplicationRegister)). One implementation always beats two.
+> 3. **Metadata before code**, always: configuration over switches, definitions over specialty
+>    logic, inference over hardcoding. Every feature that becomes metadata permanently reduces cost.
+> 4. **Think like an entire clinic** — the whole patient journey (scheduling → portal →
+>    registration → rooming → provider → documentation → orders → coding → claims → ERA →
+>    collections → quality → follow-up) as ONE continuous experience.
+> 5. **Build for every specialty**: ask "how does medicine work?", then prove each specialty is
+>    merely configuration.
+> 6. **Minimize provider effort** — never hunt, never remember; every unnecessary click is
+>    technical debt.
+> 7. **Build trust**: every recommendation answers *why*, cites evidence, is traceable and
+>    reproducible.
+> 8. **Clinical data is sacred**: no duplicated patient information, no lost provenance, no
+>    weakened auditing, no generated-CRUD bypass, no table-per-form designs — canonical entities only.
+> 9. **Provider experience matters**: minimal clicks/scrolling, keyboard-first, intelligent
+>    defaults, immediate responsiveness — the software disappears behind the workflow.
+> 10. **The August demonstration demonstrates CONFIDENCE, not features:** one patient, one complete
+>     encounter, one coherent workflow, one clinical story, no disconnected experiences — the
+>     observer believes *"this clinic could actually run here."*
+>
+> **Success:** the clinician walks in thinking only about the patient while the platform quietly
+> understands the encounter, determines documentation, guides workflow, captures structured
+> evidence, satisfies regulation, produces billing artifacts, and leaves a rich record — without
+> the clinician ever wondering which form, screen, or workflow comes next.
+> **Build one platform. Build it once. Build it correctly.**
+
 ## Clinical Documentation Intelligence Initiative
 
 **TOP-LEVEL GOVERNING DIRECTIVE** — founder, 2026-07-26 (revision 2). Effective immediately.
