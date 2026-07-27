@@ -105,6 +105,26 @@ The only **sequencing** changes that matter concern submissions, not builds: fai
 coalescing (item 4) and, post-demo, push-trigger batching (item 7) — resequencing *when* deploys
 happen, not how one runs.
 
+## MEASURED — proof build 1984 (2026-07-26 night, cache MISS baseline)
+
+Cloud Build `4f64c987`, SUCCESS end-to-end, provenance verified live. Per-step wall clock:
+
+| Step | Time | Note |
+|---|---|---|
+| lock-acquire | 31s | #4 substitution live; clear lane |
+| **generate-cache-probe** | 27s | correct **MISS** (first run) |
+| **generate** | **1,225s (20.4 min)** | the measured baseline — **73% of the whole build** |
+| generate-cache-store | 6s | cache now populated |
+| compile-data / phase0 / compile-router | 26s / 31s / 8s | |
+| docker-build | 52s | no layer cache yet (#5) |
+| deploy / gate / promote | 76s / 83s / 41s | gate untouched, full coverage |
+| **Total step time** | **≈28 min** | |
+
+**Next deploy = the HIT proof** (inputs unchanged, fingerprint matches): generate ~0, projected
+total **≈7-8 min**. Upload note: diet exclusions verified active (docs/archive etc. absent from
+the upload manifest); gross size grew to 752.7 MiB only because the fleet added new artifacts —
+`.docx_render/` since excluded too (`710f4a145`).
+
 ## Expected outcome
 
 Items 1 + 2 take the common-case deploy from ~35-45 min to **~12-15 min**. Item 3 (landed) trims

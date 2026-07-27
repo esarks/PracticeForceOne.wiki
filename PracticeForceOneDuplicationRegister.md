@@ -117,6 +117,7 @@ nothing. Proposal, mapped to the v2 lanes:
 
 | ID | Duplication | Outcome | Date |
 |---|---|---|---|
+| **DR-8** | Documentation-recommendations path collision (full record in the DR-8 section above). | **RESOLVED — verified live on build 1984**: `/api/documentation/inference` answers (401 auth-gated), the rhyming `/documentation/recommendations` path is gone (404). One compute surface, one persisted-record surface, one evaluator. Writer-conformance addendum items remain with DB/CDIE. | 2026-07-26 (AgentARCH) |
 | **DR-7** | Dormant persistence entry points: 22 zero-reference generated CRUD classes + 3 orphan `data/*.new` views. | **Dispositioned, nothing deletable**: 19/22 are sanctioned raw-path tables (per-class table now in `JAC-ApprovedRawSQL.md`; category markers to be added at sites), `CLINICAL_ORDER_SETS`/`_ITEMS` pre-staged for the Diagnostic Order Engine, `EDI_ACKNOWLEDGMENTS` dormant transport target. The 3 orphan `.new` were zero-byte aborted generations referenced nowhere — deleted. | 2026-07-26 (AgentARCH) |
 
 ---
