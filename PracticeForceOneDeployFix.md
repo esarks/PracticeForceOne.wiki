@@ -1,0 +1,96 @@
+# PracticeForceOne — Deploy Speed Fix Plan
+
+**AgentARCH, 2026-07-26.** Written at the founder's request after a day of heavy dual-lane traffic
+(builds 1974 → 1978+, two queued builds observed parked at once). Evidence below is measured from
+live runs and `pipeline/cloudbuild-deploy.yaml`, not estimated.
+
+## Where the time goes today (~35-45 min per deploy)
+
+| Stage | Measured/observed | Notes |
+|---|---|---|
+| Source archive + upload | **712 MiB / 10,333 files** per submit | Uploads the whole `jac2024/` working tree, including archives, decks, a 78 MB stale tarball |
+| `generate` (hermetic data-layer regen) | **~18 min, EVERY deploy** | Regenerates all generated CRUD from `ClaimsProcessingDdl.xml` even when the DDL did not change — most deploys don't touch it |
+| compile-data → phase0 → compile-router → docker-build | ~10-15 min combined | Runs on Cloud Build's **default small machine** — the yaml's `options:` block sets no `machineType` |
+| no-traffic deploy → gate → promote | remainder | The gate (A0 characterization) is the honesty backbone — do not thin it |
+| **Lock serialization** | up to **45 min parked** | A second `builds submit` parks at `lock-acquire` burning paid build-minutes; observed live tonight (`c0a6523d` parked behind `db1b581f`) while a third submit was correctly refused |
+
+## Recommendations, ranked by payoff
+
+### 1. DDL-fingerprint cache for the `generate` step — the big lever (~18 min → ~0 on most deploys)
+
+Hash `data/ClaimsProcessingDdl.xml` + the generator toolchain version at the start of the step. On a
+match with the last **successful** build's fingerprint (stored in GCS beside the build counter),
+restore the generated `.java`/`.class` tree from a GCS cache instead of regenerating; on a miss,
+regenerate and refresh the cache. Most deploys are route/UI/definition changes with an untouched
+DDL, so the common case skips the entire 18 minutes.
+**Owner:** AgentMR7 (pipeline). **Effort:** ~half a day incl. a forced-miss test. **Risk:** low —
+the fingerprint keying makes staleness structurally impossible, and a cache wipe degrades to
+today's behavior.
+
+### 2. Set `machineType: E2_HIGHCPU_8` in cloudbuild `options` — one line
+
+Compile of 557 scripts + javac of the data layer + docker-build are CPU-bound and currently run on
+the unspecified default. Expect roughly half the compile+docker wall time.
+**Owner:** AgentMR7, one line. **⛔ Founder decision:** higher per-minute rate, fewer minutes —
+net cost roughly flat to slightly up, wall-clock materially down.
+
+### 3. Upload diet — **PARTIALLY LANDED 2026-07-26** (`db905ca59`)
+
+`.gcloudignore` now excludes `docs/archive/`, `**/*.pptx`, `**/*.docx`, the 78 MB
+`.deploy/source-1251.tgz`, `.deploy/*.log`, and the ICD-10 zip — none are read by any cloudbuild
+step. Deliberately kept IN: `tests/` and `node_modules` (gate inputs). Earlier the same day the
+`data/` debris cleanup removed ~940 regen byproducts from every future upload.
+**Remaining candidates** (verify no build input first): `ui-smoke`/validation logs regenerating at
+root, `scripts/node_modules` duplication, competitor-corpus folders if any sit under `jac2024/`.
+
+### 4. Fail-fast `lock-acquire` — stop paying for parking
+
+Today a second concurrent build waits at `lock-acquire` for up to 45 min of billed time doing
+nothing, and the running build almost always already carries HEAD (uploads snapshot at submit).
+Make `lock-acquire` exit non-zero immediately when another build holds the lock, unless the submit
+explicitly passes an opt-in `-Queue`. Submitters coalesce onto the running build; `cloud-deploy.ps1`
+already refuses at submit time when it can see an ONGOING build — this closes the race window it
+cannot see.
+**Owner:** AgentMR7. **Effort:** small. **Risk:** low; behavior only changes for the wasteful case.
+
+### 5. Docker layer + dependency caching
+
+If the docker-build stage rebuilds base/dependency layers each run, enable Cloud Build's registry
+cache (`--cache-from`) or kaniko caching. Verify current layer reuse first — may already be partly
+effective. **Effort:** small-medium. **Payoff:** minutes, not tens of minutes.
+
+### 6. Parallel gate shards — cut wall time, never coverage
+
+The A0 characterization gate is the fleet's honesty backbone; do not tier it away by "change class"
+(silent under-testing is how regressions ship). Instead, run its scenario batches in parallel
+shards against the candidate. **Payoff:** gate wall-time ÷ shard count. **Risk:** fixture
+collisions between shards — needs the self-fixture pattern the gate already uses.
+
+### 7. Post-demo, structural: push-trigger + batched promotes
+
+`cloud-deploy.ps1`'s own comments anticipate the service-account/push-trigger model. Commits batch
+into scheduled promotes instead of per-lane manual fires — this ends both the daily gcloud reauth
+lapse and the queue collisions entirely, and makes deploy latency a property of the pipeline rather
+than of who fires when. Belongs with the founder's deployment-model decision (CICD item 7).
+
+## Expected outcome
+
+Items 1 + 2 take the common-case deploy from ~35-45 min to **~12-15 min**. Item 3 (landed) trims
+upload/unpack minutes on every submit; item 4 recovers up to 45 min of pure waste per collision;
+items 5-6 shave further minutes. Item 7 changes the game post-demo.
+
+## Decision & ownership summary
+
+| Item | Owner | Status |
+|---|---|---|
+| 1 generate cache | AgentMR7 | proposed (AGENTS.md 2026-07-26 night) |
+| 2 machineType | AgentMR7 | **⛔ founder spend OK** |
+| 3 upload diet | AgentARCH | **landed** `db905ca59` (+ data/ cleanup same day) |
+| 4 fail-fast lock | AgentMR7 | proposed |
+| 5 docker cache | AgentMR7 | proposed (verify current reuse first) |
+| 6 gate shards | AgentMR7 + gate owner | proposed |
+| 7 push-trigger | founder (CICD item 7) | post-demo |
+
+Related: [Architecture Assessment 7-26](PracticeForceOneArchAsses7-26-2026) ·
+[Duplication Register](PracticeForceOneDuplicationRegister) · `CICDSteps.md` (repo) — the dual-lane
+deploy contract.
