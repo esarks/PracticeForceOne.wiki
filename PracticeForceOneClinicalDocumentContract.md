@@ -221,6 +221,48 @@ string-binding CRUD.
 
 ---
 
+## Signatures — co-signature, witness, refusal
+
+⚠️ **Built and committed; deploying.** Proof (`tests/clinical-signature-e2e.mjs`) runs against the
+deploy; this section turns ✅ when it passes.
+
+`SIGNED_BY` / `SIGNED_AT` on the document remain the **authoring attestation and the lock trigger** —
+everything proven above about signed-document immutability is unchanged. `CLINICAL_DOCUMENT_SIGNATURE`
+(`ddl/migrations/037`) adds the signatures *around* it, because two columns hold one signer at one
+moment and real practice needs more:
+
+| Case | How |
+|---|---|
+| A resident signs, an attending **counter-signs** | `signerRole:'supervisor'`, `signatureType:'cosignature'` |
+| An injector documents, a **medical director** counter-signs | identical shape — this is why it is shared, not aesthetics-only |
+| A non-clinician **witnesses** a consent | `signerRole:'witness'` (`signerId` is VARCHAR — witnesses and patients are not platform users) |
+| The **patient** signs their own consent | `signerRole:'patient'`, `signatureType:'consent'` |
+| **Awaiting co-signature** | a `status:'required'` row — a work-queue state that cannot exist while a signature is a column |
+| A **refused** signature | `status:'declined'` with a reason — clinically meaningful, and never stored as an absence |
+
+```
+GET  /api/clinical-signatures?documentId=            the block + computed completeness
+GET  /api/clinical-signatures?signerId=&status=required   "what needs my signature?"
+GET  /api/clinical-signatures?practiceId=&signerRole=supervisor&status=required
+POST /api/clinical-signatures                        request one (or record a given one)
+POST /api/clinical-signatures/{id}/sign | decline | waive
+```
+
+**Four rules are enforced by the API, not merely documented:**
+
+1. **The signer is whoever is authenticated**, never a body field. A signature that can name its own
+   signer is not an attestation.
+2. **A given signature is never re-given** (`409`). Otherwise an attestation could be silently
+   reassigned to another person or time.
+3. **Declining or waiving requires a reason.** A refusal without one is not a clinical record, and
+   waiving a *required* signature is a decision someone must own.
+4. **Completeness is computed, never assumed:** `signatureComplete` is true only when every
+   **required** signature is signed or waived. It is returned on every read *and* on every sign, so a
+   caller learns the document just became complete without a second call. A decline is reported
+   separately from "still waiting" — they are different clinical situations.
+
+---
+
 ## What AgentCF binds (the repeatable pattern)
 
 The point of this contract is that **no form gets hand-wired**. One binding block, scripted across
