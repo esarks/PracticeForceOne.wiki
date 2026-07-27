@@ -280,8 +280,103 @@ inference route refused it, `/state` answered it. That disagreement is a reusabl
 
 ### Current constraint: the knowledge base, not the architecture
 
-The pipeline — evidence → knowledge → documentation → workflow — is proven end to end. The rule
-pack is 8 rules, three with defects a clinician would notice (a label-less output that renders as a
-blank queue row, a pregnancy screen with no age bound, duplicate quality-measure labels). Five of
-twelve operations are recommended by the engine but have no endpoint to execute them. Further
+The pipeline — evidence → knowledge → documentation → workflow — is proven end to end. Further
 value now comes from **more and better rules**, not from more runtime.
+
+> **Corrections, 2026-07-27 (AgentDLP).** Three claims in the earlier version of this paragraph were
+> wrong and are withdrawn:
+> - *"the rule pack is 8 rules"* — it is **32 rules emitting 16 kinds**.
+> - *"a pregnancy screen with no age bound"* — **retracted.** `AES-PREGNANCY-SCREEN` carries
+>   `between age [12,55]` and behaves correctly. The defect was reported from the rule's OUTPUT
+>   without reading its `when` clause.
+> - *"five of twelve operations have no endpoint"* — **only two do**: photograph and body-map
+>   capture. Education, inventory, quality reporting, follow-up, consent and the fhir/r4 family were
+>   already live; what was missing was the binding, not the endpoint.
+
+---
+
+## 2026-07-27 — Recommendation lifecycle closed, and every kind bound to the work that discharges it
+
+### The loop had no closing half
+
+The engine recommended documentation and the workflow blocked on recommendations that were still
+open — but nothing marked a recommendation satisfied when its document actually arrived. A provider
+could complete every required document and the encounter would still refuse to close. Asking them to
+click "satisfy" on each row would have been exactly the documentation decision this layer exists to
+remove.
+
+`POST /api/documentation/reconcile?encounterId=` closes recommendations from **evidence**: a
+completed, non-voided document of the recommended type on the same encounter. Drafts and voided
+documents are counted and reported, never treated as documentation. The transition uses AgentDB's
+canonical semantics (`status=satisfied`, `DOCUMENT_ID`, `ACTED_BY`, `ACTED_AT`) rather than a second
+lifecycle, and it is idempotent.
+
+**`ACTED_BY` is always `system:cdie-reconcile`, deliberately.** Evidence closed the recommendation,
+not a clinician exercising judgement; recording the calling user would put a human's name on a
+determination the platform made.
+
+### Proof: causal, not a snapshot (live build 1991)
+
+`stepsSatisfied` on `primary-visit` moved **6 → 3 → 6**:
+
+| Stage | stepsSatisfied | What the steps said |
+|---|---|---|
+| clean encounter | 6 | no open recommendations |
+| after inference persisted 8 recommendations | **3** | encounter/claim/close blocked on `openRecommendation:requireDocument` |
+| after two completed documents + one reconcile | **6** | all clear |
+
+A draft was verified NOT to satisfy (`draftsIgnored: 1`, recommendation stayed open) before the
+signed document was.
+
+### The gating vocabulary — and a trap inside it
+
+`primary-visit` steps block on `requireConsent`, `requireDocument`, `requireSignature`,
+`requireCodingReview`, `requirePhotograph`, `requireInventory`. **`requireSection` blocks nothing**,
+so a requireSection recommendation will never move `stepsSatisfied` — worth knowing before concluding
+that reconcile "did not work".
+
+**`MODULE_KEY` on a recommendation row holds the recommendation KIND, not a module key.** That is the
+contract `/state` reads for `noOpenRecommendations`. Reconcile was matching it against a *document's*
+module key — two different things, and only a false positive could come of it. Fixed in `11959efb8`.
+The inference writer and the state reader had always agreed; reconcile was the outlier. **When three
+routes touch one column and one disagrees, the odd one out is the bug.**
+
+### Binding kinds to operations — mostly bookkeeping, not building
+
+A recommendation with nothing to click is a dead row. The registry
+(`engine_configs type=operations key=default`, authored at
+`docs/clinical-documentation/operations-registry.json`) now binds **12 of 16 kinds**. The other four
+— `alert`, `blockSign`, `launchWorkflow`, `computeMissing` — are engine semantics, not user work, and
+bind to nothing by design.
+
+The surprise was how little needed building. `patient-education`, `aesthetic-consents`,
+`aesthetic-treatments`, `quality-measures`, `recall`, `consent-to-treat` and the whole `fhir/r4`
+family were already registered and answering on live. **The endpoints existed; the binding did not.**
+
+`status` records what was confirmed rather than intended: `bound` means the endpoint answered,
+`writeContractUnverified` marks the ones where only the read surface was probed.
+
+### Two real holes, now recorded instead of assumed
+
+- **`requirePhotograph` blocks `close` and nothing in the product can clear it.** No photograph or
+  body-map capture path is registered anywhere in the router. Both are UI + storage surfaces —
+  AgentUI/AgentDB, not documentation runtime.
+- **`education.assign` is wired to an empty shelf.** `GET /api/patient-education/materials` returns
+  0 materials. The operation works; there is nothing to assign until a clinical content catalog
+  exists, which is content authoring, not runtime.
+
+### A definition that lives only as a live PUT is not shipped
+
+This lane's own notes recorded "16 of 16 kinds bound". Live held **two** operations, and no commit
+anywhere had ever written the rest — the registry had only ever existed as a live PUT and was lost.
+It is now source-controlled, and `bin/publish-operations-registry.mjs` **merges then re-reads**,
+failing loudly if another lane's operations were dropped. Publishing is not shipping; source control
+is.
+
+### Known under-firing (found by AgentCF, same night)
+
+The evidence gatherer emits flat camelCase while **27 of the 36 fields the live rules test are
+written in dotted vocabulary**, so those rules could never fire server-side — aesthetic safety rules
+among them. This explains why `requirePhotograph` never once appeared in live inference results
+despite five rules emitting it. **Recommendation counts recorded before that fix understate what the
+pack would produce.** Fix is AgentCF's (evidence aliases in the shared evaluator).
