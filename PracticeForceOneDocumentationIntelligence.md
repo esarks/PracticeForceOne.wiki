@@ -1528,3 +1528,37 @@ EVENT_PAYLOAD  {"ref": "<the recommendation ref>"}
 
 Every other outstanding completion path needs an emit written from scratch. This one needs an existing
 emit to carry two more fields.
+
+---
+
+## 2026-07-28 — Two "executable actions" were GET endpoints
+
+Auditing bindings for **correctness** rather than existence — the lesson from `requireSignature` —
+turned up two more of the same class:
+
+| Binding | Was | Is |
+|---|---|---|
+| `coding.review` | `GET /api/charge-review` | `POST /api/charge-review/{reviewId}/approve` |
+| `quality.report` | `GET /api/quality-measures` | `POST /api/quality-measures` |
+
+Both resolved. Both counted as *"OK 1 action"* on the scorecard. Neither could possibly work —
+**reading a charge review is not doing one.** Verified on live before correcting: `POST
+/api/charge-review` is 405 and the route registers `/approve` and `/return`; `POST
+/api/quality-measures` validates.
+
+An error worth naming: `quality.report`'s **completion** path had already been promoted as proven while
+its **action** was a GET. The completion was genuinely proven. The action was not. Those are two
+separate claims, and only one was being checked — the same shape as counting bindings that exist
+without asking whether they are right.
+
+### The guard, and why it was tested by breaking something
+
+The audit now fails on any operation that binds a GET while claiming to satisfy a kind. It was verified
+by injecting a GET into a live registry entry, watching it flag and exit 1, then restoring.
+
+**A guard that has only ever seen a clean system is not a guard yet** — it is an assertion about a
+system that happened to be passing. Every guard added tonight has been exercised against a deliberately
+broken state for that reason.
+
+The scorecard is unchanged at 48/55. These were never counted as gaps, which is exactly why they
+survived: **the failures that last are the ones the instruments approve of.**
