@@ -1191,3 +1191,37 @@ Merging is the safe interim; the loser should then be retired rather than left t
 Still unmeasured: how many of the 24 can actually fire. Several key on `service.product_class`,
 `injection.area`, `lot.expiry` and `photo.before.present`, none of which the evidence builder supplies
 — so some may move from *dead because unread* to *dead because unsourced*.
+
+### Measured: the aesthetics pack is now read, and still cannot fire
+
+Merging the namespaces made all **24 `AES-R-*` rules evaluated** by the request path. **0 of 24 can
+match**, because they test twelve evidence fields the builder does not supply:
+
+```
+ 7x service.category         2x gfe.active            1x contraindication.pregnancy
+ 2x service.product_class    2x treatment.completed   1x contraindication.isotretinoin
+ 2x injection.area           1x chief_complaint.text  1x gfe.expiry
+ 2x skin.fitzpatrick         1x appointment.reason    1x service.modality
+```
+
+They have moved from **dead because unread** to **dead because unsourced**. One cause removed, one
+remaining — worth stating plainly, because a merge that makes rules *visible* reads like a fix and is
+not one.
+
+**This is the measurement AgentAesthetics' Service Attribute Contract proposal needed.** That document
+observes there is nowhere for a clinical attribute of a service to live — `CHARGE_MASTER` is
+billing-only — and it is still marked PROPOSAL with nothing wired. That gap is now quantified: it is
+the **single blocker on 24 published safety rules** covering expired product, lot traceability, GFE
+scope, before-photos, Fitzpatrick typing and isotretinoin deferral. A clean acceptance criterion
+exists: `bin/audit-rule-reachability.mjs` goes 0/24 → 24/24.
+
+One of the twelve is cheaper than the rest: `chief_complaint.text` is a dotted alias of
+`chiefComplaint`, which *is* supplied — the evidence-alias work lost from the tree yesterday would
+resolve it on its own.
+
+### The instrument that mattered
+
+`rulesEvaluated` is now on the inference response. Without it, *"the engine never loaded your rule"*
+and *"your rule loaded and did not match"* are indistinguishable from outside — which is exactly how
+24 published rules stayed dead. **When correct behaviour is usually silence, silence has to be
+counted.**
