@@ -1489,3 +1489,42 @@ invites a rewrite.
 The engine, the evidence sourcing, the four-direction lifecycle and the five guards are done and proven
 on live. What remains is not architectural — it is five small asks with named owners, and every emit
 contract and worked example is already published.
+
+---
+
+## 2026-07-28 — `requireSignature` was bound to the author signing their own work
+
+Recorded above as *"ref `signature_provider` is an act, not a document type — needs a ref
+convention"*. **The ref was fine. The operation was wrong, and wrong in the dangerous direction.**
+
+`requireSignature` pointed at `document.sign` — the **authoring attestation**. The only rule that emits
+it (`AES-R-016`) requires it because *"the treating provider's role works under supervision"*: it is a
+**supervision co-signature**.
+
+So the binding claimed a supervision requirement is discharged by the supervisee signing their own
+note. It would have read as *satisfied* on every surface — queue, workflow state, completeness meter —
+while the attestation that legally matters never happened. **A wrong binding that resolves is worse
+than a missing one that reports itself.**
+
+Rebound to `signature.capture` → `POST /api/clinical-signatures`, which exists for precisely this and
+says so in its own header: *"a resident signs, an attending counter-signs… in a teaching practice the
+counter-signature is the attestation that legally matters, and it happens hours later, by someone
+else."*
+
+`document.sign` now satisfies no kind, recorded as such rather than left looking orphaned: it is what
+makes a document valid **evidence** for reconcile, not what satisfies a signature **requirement**.
+Conflating those two jobs is what produced the original error.
+
+### The cheapest remaining completion path
+
+`ClinicalSignatureRoutes` **already emits** `clinical_document.signature_recorded`. It routes through
+`writeEvent`, which deliberately omits `ENCOUNTER_ID` (the FK trap) and carries no payload — and
+reconcile scopes by encounter, so it cannot see it. Two fields on an existing emit:
+
+```
+ENCOUNTER_ID   set it — safe here, the encounter demonstrably exists
+EVENT_PAYLOAD  {"ref": "<the recommendation ref>"}
+```
+
+Every other outstanding completion path needs an emit written from scratch. This one needs an existing
+emit to carry two more fields.
