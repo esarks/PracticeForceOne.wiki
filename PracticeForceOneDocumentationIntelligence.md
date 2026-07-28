@@ -1129,3 +1129,24 @@ forever, demanding a consent, note, coding review and signature for a procedure 
 the voided-document defect pointed the other way. Cancelled orders are now excluded; **draft orders
 still count**, because "selected but not yet placed" is exactly what the rule is about, and getting
 the consent before the procedure is the whole point.
+
+### All ten evidence keys audited, and the two features interlock
+
+Two of ten keys having no chart source made "how many others?" the obvious question, so all ten were
+audited rather than only the two reported. Every key now has a verified chart source — ENCOUNTERS,
+PATIENTS, ENCOUNTER_DIAGNOSES, PATIENT_PROBLEMS, PATIENT_MEDICATIONS, CLINICAL_FORM_INSTANCES, and now
+the encounter's PROCEDURE orders. Confirmed empirically on live rather than by reading the code.
+
+**The compound behaviour is what matters**, and neither half was built for it:
+
+```
+active procedure order  -> proceduresSelected populated -> GEN-PROCEDURE-CONSENT fires -> 5 recs
+cancel the order
+recompute               -> proceduresSelected []        -> rule silent -> withdrawnCount 4
+```
+
+**Cancelling a procedure automatically retracts its consent, procedure note, coding review and
+provider signature.** No clinician clicks anything; `close` stops being blocked by paperwork for a
+procedure nobody is doing. Chart-sourced evidence was built to make a rule reachable and engine
+withdrawal was built to stop stale demands — together they produce a system that changes its mind when
+the clinic does, which is closer to the directive than either half was on its own.
