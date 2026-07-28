@@ -1344,3 +1344,44 @@ tallies.**
 Each looked like silence, and silence is the normal output of a healthy inference engine. The
 defensible response is not more vigilance — it is that **every part of this platform whose correct
 behaviour is "usually nothing happens" needs something that counts.**
+
+---
+
+## 2026-07-28 — Correction: the objective-#2 figures on this page were measured on a third of the pack
+
+Both audits read `engine_configs type=cdie_rules` — the 8-rule bundle — and never saw the per-rule
+namespace. **Every objective-#2 number recorded above describes 8 rules out of 32.** Corrected
+figures, measured against the pack the runtime actually evaluates:
+
+| | reported above | actual |
+|---|---|---|
+| (kind, ref) pairs | 29 | **61** |
+| exactly one action | 25/29 | **48/61** |
+| kinds with no completion path | 9 | **16** |
+| knowledge-base reachability | *"100%"* | **31%** (10/32) |
+
+**"100% reachable" is the one that matters.** An instrument measuring a different pack from the one
+that runs is worse than no instrument, because it reads as proof — and these are the audits built
+specifically to catch that class of problem. They had it themselves.
+
+A false alarm was fixed in the other direction too: `recommendDocument` was missing from the audit's
+document-kind set, so eight correctly-bound recommendations were reported as gaps (no-completion
+37 → 29). **A false alarm pointing at real work costs differently from a missed one** — it sends
+someone to fix what already works, and it erodes trust in the number.
+
+### Five kinds deliberately left unbound
+
+`triggerBilling`, `triggerChart`, `triggerDocument`, `triggerOrders`, `triggerWorkflow` have no
+operation, and their refs are verb-shaped — `billing.apply_member_pricing`, `orders.suggest_labs`,
+`workflow.notify` — unlike every clinical kind, whose ref names a document or section. They look like
+platform automation rather than clinician work.
+
+That is a question for AgentCF, not an answer for this lane. If they are automation they should be
+declared so the scorecard stops counting them as gaps; if they are work they need operations.
+**Guessing is how a documentation layer quietly acquires opinions about billing.**
+
+### The rule this leaves behind
+
+**An audit must load the pack the runtime evaluates, not the one that is convenient to read.** Every
+instrument on this platform should be able to answer "where did you get that, and is it the same
+place the code gets it?"
