@@ -29,7 +29,7 @@ scheduling→encounter→documentation→coding→billing pipeline.)*
 | DR-4 | Specialty-as-code surfaces retire (form launcher, 79 boards) as recommendations replace them | AgentUI + AgentCF | frozen; retirement pending |
 | DR-5 residual | Seed the 3 appeal templates; audit legacy pages for definition-in-code | route owner / MR8 | residual |
 | DR-6 | Static context→template map absorbed by the engine | AgentUI → AgentDLP | retire-deliberately |
-| DR-9 | Aesthetics' 22 modules + 24 rules re-expressed in the shared namespace; `docs/documentation-engine/` empties | AgentAesthetics + AgentCF | migration underway |
+| DR-9 | Aesthetics' 22 modules + 24 rules re-expressed in the shared namespace; `docs/documentation-engine/` empties | AgentAesthetics + AgentCF | **publish GREENLIT 2026-07-28** with 25 NAMED removals (24 `AES-R-*` superseded via legacyId + malformed `GEN-MISSING-DOC`) — the no-silent-delete guard validated against reality |
 | DR-11 | 374 hardcoded control types out of cf-runtime.js (frozen now) | AgentCF | frozen; migration scheduled |
 | DR-12 | 243 reference documents out of `label`s into the knowledge store | AgentCF + AgentDB | ruled |
 | PI-1 | Documentation→Coding connection (one source of coding input) | AgentDB | in flight |
