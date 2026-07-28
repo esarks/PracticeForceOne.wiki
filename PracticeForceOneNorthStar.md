@@ -1,5 +1,42 @@
 # PracticeForceOne — North Star Directive
 
+> ## FOUNDER BROADCAST III — "Stop Optimizing Backlogs. Optimize the Platform." (2026-07-28)
+>
+> **Backlogs are now SECONDARY. The platform is primary.** Do not ask "what is next on my task
+> list?" — ask **"what removes the largest obstacle to one complete patient journey?"** If the
+> answer is not the first item on your list, work the larger obstacle.
+>
+> **The August demonstration is redefined:** not a feature demo — **proof that an actual clinic
+> could operate on PracticeForceOne.** Success: a patient is scheduled → checks in → clinical
+> evidence gathered → documentation inferred → provider completes the encounter → coding suggested
+> → charges generated → billing proceeds → follow-up scheduled. Nothing entered twice, nothing
+> copied, no hunting for the next step. **If this journey breaks, that break becomes the highest
+> priority in the system.**
+>
+> **Priority order (effective immediately):**
+> 1. Anything preventing a complete patient-day scenario (breaks in scheduling → encounter →
+>    documentation → coding → billing).
+> 2. Anything preventing intelligent documentation from deciding automatically (evidence,
+>    inference, recommendations, documentation, workflow, completion).
+> 3. Anything eliminating duplicate implementations — every duplicate removed permanently
+>    increases development velocity.
+> 4. Provider experience — remove every unnecessary click, search, screen, decision, relentlessly.
+> 5. Everything else.
+>
+> **Per-lane expectations:** DLP — every recommendation gets exactly ONE executable completion
+> path, then think whole-encounter lifecycle. CF — keep removing hardcoded clinical behavior; the
+> future is metadata. UI — every screen makes the next clinical decision obvious. DB — close the
+> documentation↔coding↔billing↔canonical-model seams. Aesthetics — prove aesthetics is
+> configuration, and anything only aesthetics needs today is something another specialty needs
+> tomorrow. **ARCH — keep aggressively eliminating duplication and make ownership decisions
+> QUICKLY: "architectural uncertainty is now more expensive than architectural mistakes."**
+>
+> **Universal pre-work test:** does this move one patient further through the complete clinical
+> journey? If not — will it permanently simplify the platform for every future specialty? If
+> neither is yes, it is probably not today's highest-value task.
+>
+> *One patient. One encounter. One clinical story. One platform.*
+
 > ## FOUNDER BROADCAST II — "Every Agent Reads. Every Agent Executes." (2026-07-27, later)
 >
 > **Success is measured by ONE thing:** whether a clinic can complete an **entire patient day**
