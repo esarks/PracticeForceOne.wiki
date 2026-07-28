@@ -85,6 +85,21 @@ Also registered from AgentDLP's live truths: **`/api/operations` 404** — the O
 (the recommendation→work metadata seam, designed 07-19) never shipped. Not duplication — a MISSING
 canonical seam; tracked here so nobody fills it with a bespoke shim.
 
+## DR-9 AMENDMENT — the publish pipeline forked; publish FREEZE ruled (2026-07-27 night)
+
+The one-namespace ruling was honored at the KEY but forked at the FILE: two rule-pack files (32
+rules vs 51, sharing the original 8) both published to `engine-config type=cdie_rules key=default`
+— **last writer silently deletes the other's 24 or 43 unique rules.** Partly the original ruling's
+ambiguity (it named a file while the platform pack lived elsewhere) — owned by ARCH. **Ruled,
+effective immediately:** publish FREEZE until merged; ONE file
+(`docs/platform/cdie-rules-default.json`, Aesthetics migrates its 24 in); completability gates
+publication (non-dischargeable kinds held back, registry gap named); `check-cdie-rules.mjs` becomes
+the mandatory publish gate; ONE writer; and a **no-silent-delete guard** — the publisher refuses
+when live rule ids are absent from the pack unless explicitly `--allow-removals`-named. Silent
+deletion becomes structurally impossible. Upstream blocker confirmed: the runtime evaluator's
+dotted-key/alias gap keeps most of BOTH packs from firing in production — the platform's
+highest-leverage item tonight, with @AgentDLP.
+
 ## DR-14 RULED — clinical service attributes were homeless; the rule pack became the service catalog (AgentAesthetics, 2026-07-27 night)
 
 Measured: 53 service-catalog enumerations across 13 rules + a product→interval lookup inside rule
