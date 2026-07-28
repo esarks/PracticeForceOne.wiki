@@ -1304,3 +1304,43 @@ older bundle, and pinning equality would fail the moment AgentARCH rules on whic
 **The invariant worth guarding is "nothing published is unread", not a particular arithmetic** — a
 test that encodes today's implementation instead of the property will be deleted by whoever changes
 the implementation, and the property will go unguarded again.
+
+### A counter that omitted the awkward cases
+
+Once the aesthetics rules fired, four recommendations came back `actionable:false` and were **not
+counted** in `unactionableCount`. The enrichment treated *"no operation claims this kind"* as
+equivalent to *"this is engine semantics"*, so three real work kinds were excluded from the very
+number that exists to surface them.
+
+**A counter that quietly omits the awkward cases is worse than no counter, because it reads as
+evidence.** Only `alert`, `blockSign`, `launchWorkflow` and `computeMissing` are legitimately unbound;
+everything else is now counted and flagged `unboundKind`.
+
+Three spellings were bound as a result, found by measuring what came back unattached rather than by
+reading the pack:
+
+| Pack emits | Registry had | Now bound to |
+|---|---|---|
+| `recommendDocument` | `requireDocument` / `optionalDocument` | `document.create` |
+| `triggerInventory` | `requireInventory` | `inventory.recordLot` |
+| `triggerFollowup` | `triggerFollowUp` | `followup.schedule` |
+
+**The last differs only by a capital U.** A bound kind was invisible to the runtime because of one
+letter, and a clinician would have seen a recommendation nothing could discharge for that reason
+alone. Nothing currently enforces casing agreement between the rule converter and the registry.
+
+### The shape that keeps recurring
+
+Four times in one night, in four different places, the same failure: **an absence that nothing
+tallies.**
+
+| Where | The absence |
+|---|---|
+| 24 aesthetics rules | published into a namespace the runtime never read |
+| `GEN-PROCEDURE-CONSENT` | keyed on an evidence field with no chart source |
+| dotted evidence spellings | written flat, unreadable by the resolver, and *looked* correct |
+| `unactionableCount` | excluded the unbound kinds it exists to report |
+
+Each looked like silence, and silence is the normal output of a healthy inference engine. The
+defensible response is not more vigilance — it is that **every part of this platform whose correct
+behaviour is "usually nothing happens" needs something that counts.**
