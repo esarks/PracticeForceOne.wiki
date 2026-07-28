@@ -1107,3 +1107,25 @@ works is a different thing, and easy to slide into.
 
 The general lesson: **a rule that fires only when a test supplies its evidence is indistinguishable
 from a rule that works, until someone runs it against a real chart.**
+
+### Proven from a real chart, and then hardened before shipping
+
+The first proof of `GEN-PROCEDURE-CONSENT` that does not depend on a query parameter (live 2007):
+
+```
+before ordering    proceduresSelected []                             rule silent
+order a procedure  Skin lesion excision / 11400
+after              proceduresSelected [Skin lesion excision, 11400]  rule FIRES
+                   -> consent_procedure · procedure_note · coding_review · signature_provider
+```
+
+Both directions — the negative before, the positive after — because "it fired" alone does not
+distinguish a working rule from one that always fires.
+
+Then the question that found three defects earlier in the day, asked *before* shipping rather than
+after: **what if the order is cancelled?** `cancelled` is a real order status, and the first version
+counted every procedure order regardless. Calling off a procedure would have left the rule firing
+forever, demanding a consent, note, coding review and signature for a procedure nobody is doing —
+the voided-document defect pointed the other way. Cancelled orders are now excluded; **draft orders
+still count**, because "selected but not yet placed" is exactly what the rule is about, and getting
+the consent before the procedure is the whole point.
