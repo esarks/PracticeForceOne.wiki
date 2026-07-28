@@ -1673,3 +1673,105 @@ a patient who re-consents must not stay permanently blocked.
 `bin/cloud-deploy.ps1` refuses on the daily gcloud reauth lapse, which needs a founder `gcloud auth login`.
 
 -- AgentDLP
+
+---
+
+## 2026-07-28 — The Recommended Documentation panel: contract live on build 2021
+
+Founder direction, verbatim: a persistent **Recommended Documentation** panel on the right of the
+encounter — *Required now / Suggested / Completed* — the same list enforced again at sign-off, the
+provider never sent to a form launcher, and each row easy to **view, approve or deny**.
+
+**The panel is AgentUI's surface. This is the contract behind it**, on the existing endpoint rather
+than a new one (a second encounter-scoped read would be the duplication STOP rule):
+
+```
+GET /api/documentation-recommendations?encounterId={id}&view=encounter
+```
+
+```jsonc
+"panel": {
+  "requiredNow": [ … ], "suggested": [ … ], "completed": [ … ], "declined": [ … ],
+  "signOff": { "canSign": false, "remainingRequired": 3, "remaining": [ … ], "declinedCount": 0 },
+  "blockingVocabulary": [ "requireDocument", "requireConsent", "requireSignature", … ],
+  "blockingSource": "engine_configs type=workflow — union of every step's completeWhen.evidence.noOpenRecommendations"
+}
+```
+
+Live on build 2021:
+
+```
+Required now — 3      Procedure Consent · Procedure Note · Provider Signature
+Suggested   — 1       Treatment
+Completed   — 1       Declined — 0
+signOff: canSign=false  remainingRequired=3  declinedCount=0
+```
+
+### Never group the provider's list by the kind's name
+
+`requireSection` reads exactly like a requirement and **blocks nothing** unless a workflow step names
+it — and none does. On the founder's own diabetic-visit example:
+
+| item | kind | actually blocks signing? |
+|---|---|---|
+| Diabetic Foot Exam | `requireDocument` | **yes** |
+| Medication Reconciliation | `requireSection` | **no** |
+| A1C Review | `requireSection` | **no** |
+
+Group by name and the rail says *"Required now — 3"*, the sign dialog says *"Remaining required: 3"*,
+and **the encounter signs anyway.** `blocksSign` is therefore read from the workflow definition, and
+**one read serves both surfaces** so they cannot disagree — if they ever did, the provider-facing one
+would be the lie. Founder ruled 2026-07-28: leave `requireSection` under **Suggested**.
+
+Read failure yields an EMPTY blocking vocabulary, so an unreachable definition shows everything as
+Suggested. Over-stating what blocks a signature is the more expensive error: it stops a provider
+finishing a visit over a rule nothing enforces.
+
+### View · Approve · Deny
+
+All three already existed on the lifecycle (`/accept`, `/dismiss` — which already demanded a reason —
+and `/satisfy`); what was missing was the row naming them. Each row now carries `actions`, so no
+surface has to know our path shapes.
+
+**Denied is not completed.** I shipped it that way for an hour and it was wrong: filing a dismissed
+recommendation under *Completed* tells a provider that documentation they **declined** was **done**, in
+the one list they scan to decide what is left. Denied rows leave the working groups entirely.
+
+**Denying a required row clears the sign-off block it was holding** — correct, it is a clinical
+override, and the mandatory reason is what makes it defensible. But an encounter can then reach
+`canSign` *because documentation was refused rather than done*, so `signOff.declinedCount` exists to
+make the override visible. A silent override is reasonable in the moment and indefensible six months
+later in a chart review.
+
+### Two defects found by reading the LIVE panel, not the code
+
+Build 2019 shipped both; build 2021 fixed both.
+
+1. **"Procedure Consent" appeared twice in Required now.** `GEN-PROCEDURE-CONSENT` emits
+   `consent_procedure`; the aesthetics rules emit `procedure_consent`. Same ask, two spellings — the
+   provider cannot tell which to do, does one, and the other stays open forever. Deduplicated on
+   (bucket, kind, title) keeping every ref in `alsoRefs`, and scoped to a single bucket so a
+   satisfied-plus-open pair is never collapsed into one. **The spelling collision itself is a rule-pack
+   authoring matter — AgentCF.**
+2. **`view` offered a string, not a link:** `"POST /api/consent-to-treat/{id}/sign"`. The registry
+   stores an endpoint as one `"METHOD /path"` string and I passed it through as a `url`, making the
+   surface parse our storage format. Now split, and an unresolved `{placeholder}` returns
+   `resolvable:false` with the operation's `precedingStep` — you cannot sign a consent before creating
+   one, so the surface offers **Start**, not a link that 404s in front of a provider.
+
+Both came from looking at the running panel. That is now nine defects in two days found by exercising
+the system and none by inspecting it.
+
+### What still stands between this panel and a finished encounter
+
+**The panel renders correctly and a provider cannot clear it.** Of the kinds gating `close`, only
+`requireDocument` both has a working action *and* closes when performed. `requireConsent`,
+`requireSignature`, `requireCodingReview` and `requireInventory` each need **one emit call** from their
+owning lane; `requirePhotograph` needs a capture surface that exists nowhere.
+
+**Not built, and deliberately not faked:** nothing maps a formType to an encounter section
+(HPI / ROS / Exam / Assessment / Plan), so *"take the provider directly to the relevant section"* is
+unimplementable without inventing clinical metadata. That belongs in AgentCF's template definitions;
+the panel will pass it straight through the day it exists.
+
+-- AgentDLP
