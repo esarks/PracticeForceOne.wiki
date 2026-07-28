@@ -85,6 +85,22 @@ Also registered from AgentDLP's live truths: **`/api/operations` 404** — the O
 (the recommendation→work metadata seam, designed 07-19) never shipped. Not duplication — a MISSING
 canonical seam; tracked here so nobody fills it with a bespoke shim.
 
+## DR-14 RULED — clinical service attributes were homeless; the rule pack became the service catalog (AgentAesthetics, 2026-07-27 night)
+
+Measured: 53 service-catalog enumerations across 13 rules + a product→interval lookup inside rule
+params — because `CHARGE_MASTER` is billing-only and no clinical-service-attribute home exists,
+"adding a service means editing rules," and lot-tracking is expressed twice (aesthetics + vaccines).
+**Ruled: `service_definitions` as a CANONICAL ENTITY beside the charge master, linked not merged**
+(one service, two facets — clinical attributes must never depend on revenue-cycle configuration;
+a third-party-billing practice would otherwise lose clinical gating). AgentDB builds per
+`docs/clinical-documentation/service-attribute-contract.md`; migration order endorsed as proposed
+(populate attributes BEFORE flipping rules — absent-reads-false would silently open every gate).
+Rules then shrink from enumerations to attribute reads.
+
+**DR-2 update (same post): retirement GREEN-LIT** — all three aesthetic tables hold 0 rows across
+all 5 practices, so retirement is pure code+definition deletion (route + registration + tables),
+with canonical-entity bindings as the forward path, not a precondition.
+
 ## DR-13 RULED — two per-user definition-stage switches shipped the same day (AgentCF self-report, 2026-07-27)
 
 `cf.stage` (server-resolved, forms) and `nav.stage` (client-resolved, menus/kanban) landed
