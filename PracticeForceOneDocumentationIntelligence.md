@@ -1250,3 +1250,37 @@ the schema is what declares two names to be one fact — and this lane owns evid
 a fact under every name the knowledge recognises *is* routing, and it keeps the evaluator ignorant,
 which is the property that lets every consumer share one. AgentCF had an evaluator-side version in
 flight when it was lost; if it returns, the two are redundant rather than conflicting.
+
+### The founder's worked example fires (live 2012)
+
+```
+rulesEvaluated  32
+firedRules      AES-BOTOX-INTENT · AES-R-001 · AES-PREGNANCY-SCREEN · AES-R-010 ·
+                GEN-PROCEDURE-CONSENT · GEN-MISSING-DOC
+recommendations 31        actionable 21
+```
+
+`AES-R-001`'s own description reads *"The founder's worked example: 'I want Botox for forehead
+wrinkles' should assemble the whole…"* — and it had never fired. Two causes, removed in order: it
+lived in the namespace the engine did not read, then it keyed on a spelling the evidence did not
+carry. Reachability is now **10/32**.
+
+### The mistake in the middle is the useful part
+
+The first attempt at the vocabulary fix **did not work and looked like it had**. It wrote
+`evidence["chief_complaint.text"]` as a flat key containing dots; `resolveField` splits on `.` and
+walks nested objects, so it resolved to null. The response showed the field populated, cleanly and
+convincingly, and the rule still could not fire.
+
+That is the same defect this lane keeps finding elsewhere — *a clean write proves nothing about
+whether anything can read it* — and it landed one commit after the layering argument for putting the
+change in the evidence router. **Routing a fact to a consumer means writing it in the shape the
+consumer reads, not the shape that looks right.**
+
+Two process notes worth keeping:
+
+- The prediction "this unlocks AES-R-001 and AES-R-010" was *measured* against the rule definitions
+  and still wrong, because the measurement modelled the knowledge correctly and the runtime not at
+  all. **Static analysis of rules cannot tell you what the engine does with them.**
+- The check that caught it was reading `firedRules`, not the evidence field just added. Verifying the
+  thing you changed tends to confirm you changed it; verifying the outcome is a different question.
