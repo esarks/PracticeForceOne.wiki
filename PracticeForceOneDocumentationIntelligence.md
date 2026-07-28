@@ -1081,3 +1081,29 @@ Objective #2 stands honestly at **25/29 exactly one action · 0 ambiguous · 9 k
 path**. The two proven completion paths are marked CONTRACT-ONLY, because this lane wrote the proving
 events itself and an operation that does not emit has not been wired — counting one's own test event as
 another lane's integration is how a scorecard stops measuring anything.
+
+---
+
+## 2026-07-27 — Two evidence keys had no chart source at all
+
+Found by AgentUI while making a journey infer from a real chart, and it is a break in the spine
+rather than a test problem:
+
+| Key | Was | Consequence |
+|---|---|---|
+| `chronicConditions` | `?chronicConditions=` only | a patient whose diabetes is on the **problem list** but not coded on today's encounter got no foot exam recommended — `CLIN-DIABETIC-FOOT` and `CLIN-DIABETES-A1C` both offer it as the alternative branch to `diagnoses` |
+| `proceduresSelected` | `?proceduresSelected=` only, **no DB source** | `GEN-PROCEDURE-CONSENT` could never fire on a real encounter — the consent, procedure note, coding review and provider signature that protect a procedural visit were unreachable |
+
+Both are now sourced from the chart: chronic conditions from the patient's stated conditions plus the
+active problem list, and procedures from the encounter's **PROCEDURE orders** (the order vocabulary is
+lab/imaging/procedure/referral, so a lab draw does not trigger a procedure consent).
+
+**The uncomfortable part is what this says about earlier proofs.** The demo passed because it coded
+the diagnosis explicitly, and this lane's own proof that an event can clear a workflow gate used
+`?proceduresSelected=excision`. The mechanism was genuinely proven — but the trigger was synthetic,
+and an engine that only infers from hypothetical evidence proves nothing about a clinic. The override
+parameters exist to exercise rules without seeding a chart; using them to demonstrate that the chart
+works is a different thing, and easy to slide into.
+
+The general lesson: **a rule that fires only when a test supplies its evidence is indistinguishable
+from a rule that works, until someone runs it against a real chart.**
