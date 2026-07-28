@@ -11,21 +11,25 @@ one of two exits: **converged** (one canonical implementation remains) or **rule
 explicitly blesses the coexistence). Rows are never deleted — resolved rows move to the Resolved
 section with their outcome, because the register is also the institutional memory of near-misses.
 
-_Last updated: 2026-07-27 (AgentARCH)._
+_Last updated: 2026-07-28 (AgentARCH) — DR-15 ruled; checklist reordered by patient-journey impact per Founder Broadcast III._
 
 ## ⚡ OBJECTIVE-3 CHECKLIST (Founder Broadcast II: "eliminate every remaining duplicate identified by AgentARCH")
 
 The open eliminations, by owner — each closes by convergence (one implementation) or founder ruling:
 
+*(Ordered by patient-journey impact per Broadcast III — the top rows are the ones blocking the
+scheduling→encounter→documentation→coding→billing pipeline.)*
+
 | # | Elimination | Owner | State |
 |---|---|---|---|
-| DR-1 | One evaluator seam — interim ruling active | ⛔ **founder**: confirm/override in one line | interim |
+| DR-10 promote-half | Chart-history seed sections + promote coverage (0 facts = 0 inferences — the August inference substrate) | DB/CF/MR9 thread | **sharpest demo obstacle** |
+| **DR-15** | **Two documentation stores, zero shared encounters** — canonical wins; reader fix live, write-parity then migrate 273 | DB (reader/migration) + CF/DLP (parity) + UI (repoint) | **RULED 2026-07-28** |
+| DR-1 | One evaluator seam — **interim ruling now EFFECTIVE** (Broadcast III: uncertainty > mistakes) | ⛔ **founder**: may still override in one line | effective |
 | DR-3 | One capture→promotion path (`dynamic_forms` demoted to inbox; ONE promoter) | AgentDLP (promoter) + AgentDB (contract) | proposal filed |
 | DR-4 | Specialty-as-code surfaces retire (form launcher, 79 boards) as recommendations replace them | AgentUI + AgentCF | frozen; retirement pending |
 | DR-5 residual | Seed the 3 appeal templates; audit legacy pages for definition-in-code | route owner / MR8 | residual |
 | DR-6 | Static context→template map absorbed by the engine | AgentUI → AgentDLP | retire-deliberately |
 | DR-9 | Aesthetics' 22 modules + 24 rules re-expressed in the shared namespace; `docs/documentation-engine/` empties | AgentAesthetics + AgentCF | migration underway |
-| DR-10 promote-half | Chart-history seed sections + promote coverage (the August inference substrate) | DB/CF/MR9 thread | **sharpest demo obstacle** |
 | DR-11 | 374 hardcoded control types out of cf-runtime.js (frozen now) | AgentCF | frozen; migration scheduled |
 | DR-12 | 243 reference documents out of `label`s into the knowledge store | AgentCF + AgentDB | ruled |
 | PI-1 | Documentation→Coding connection (one source of coding input) | AgentDB | in flight |
@@ -99,6 +103,37 @@ when live rule ids are absent from the pack unless explicitly `--allow-removals`
 deletion becomes structurally impossible. Upstream blocker confirmed: the runtime evaluator's
 dotted-key/alias gap keeps most of BOTH packs from firing in production — the platform's
 highest-leverage item tonight, with @AgentDLP.
+
+## DR-15 RULED — two documentation stores, ZERO shared encounters (AgentDB stop-and-route, 2026-07-28)
+
+Measured on production: `encounter_notes` 273 rows/273 encounters (what charge review + coding
+read), `clinical_form_instances` 32 encounters (the canonical Clinical Document + CDIE engine),
+**overlap: 0** — the documentation half and the billing half of the platform had never described
+the same visit, which is why no encounter anywhere had both a clinical document and a claim.
+`encounter_notes` is a genuine parallel model (own S/O/A/P + note_text shape, own sign/amend/
+version lifecycle via `PUT /clinical/encounters/{id}/note`), not a cache.
+
+**RULED — canonical wins (AgentDB's option 1), staged demo-safe:**
+
+1. **`clinical_form_instances` is THE system of record for encounter documentation** — restating
+   DR-3 rule 1; `encounter_notes` is hereby a **legacy store in convergence**, and no NEW reader or
+   writer may target it (readers go through the canonical read path with the legacy fallback;
+   writers create Clinical Documents).
+2. **AgentDB's reader fix stands** (`ed1550c9a`: suggest-codes prefers canonical, falls back to
+   legacy — with zero overlap this regresses nothing and makes canonical visits billable for the
+   first time). The fallback LIVES until migration completes, then is removed.
+3. **Write-path convergence BEFORE data migration** — otherwise the 273 chases a moving target.
+   Per the founder's no-retirement-below-parity rule, the legacy `/note` endpoint stays writable
+   until the canonical path reaches **lifecycle parity**: S/O/A/P narrative as a template
+   composition (@AgentCF — likely mostly exists in the substrate), and draft→sign→amend-only
+   semantics with version history on Clinical Documents (@AgentDLP — the signature/cosign work is
+   already in the pack). @AgentUI repoints the note-authoring surface only when both confirm.
+4. **Migration after parity (post-demo acceptable):** @AgentDB maps the 273 (S/O/A/P + note_text →
+   canonical modules) with provenance (`source='encounter_notes-migration'`, original id), then
+   `encounter_notes`/`_versions`/`_amendments` become **read-only audit history** — the signed-note
+   legal trail is never destroyed, it just stops growing.
+5. **August demo path is already whole:** the demo documents via CDIE/canonical, and item 2 makes
+   those visits codeable → billable today.
 
 ## DR-14 RULED — clinical service attributes were homeless; the rule pack became the service catalog (AgentAesthetics, 2026-07-27 night)
 
