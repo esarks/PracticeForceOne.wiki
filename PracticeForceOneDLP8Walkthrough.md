@@ -944,7 +944,7 @@ tested, not assumed.
 
 ## 4. The documentation the platform decided on ← the one to show
 
-1. Open **`/ui/cf.html?formType=documents_cf`** — menu: **EHR → Documents**
+1. Open **`/ui/cf.html?formType=clinical_documents_cf`** — menu: **EHR → Clinical Documents**
 2. Search for **`Whitfield-34747`**
 3. **See three documents on that encounter:**
    - **`diabetic_foot_exam`** — *draft*. **Nobody chose this form.** It exists because

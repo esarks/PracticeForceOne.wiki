@@ -190,10 +190,32 @@ it**, so "done" is defined by the engine rather than by whoever builds the UI.
 
 | to see | open |
 |---|---|
+| **the documents themselves** | **EHR → Clinical Documents** |
 | **what this visit needs** (first section on the visit page) | **EHR → EncounterCF** |
 | every recommendation, with Accept / Dismiss and the *why* | **Worklists → Documentation Intelligence** |
 | acceptance vs dismissal, most-dismissed, reasons given | **Worklists → Engine Quality** |
 | the raw reasoning | `GET /api/documentation/inference?patientId=…&encounterId=…` |
+
+&nbsp;
+
+## 7b. Where everything is persisted
+
+| what | table | endpoint |
+|---|---|---|
+| the facts the engine reasoned from | `CLINICAL_EVIDENCE` | `/api/clinical-evidence` |
+| what the engine decided | `DOCUMENTATION_RECOMMENDATION` | `/api/documentation-recommendations` |
+| the documents that result | `CLINICAL_FORM_INSTANCES` | `/api/clinical-documents` |
+| uploaded / scanned files — **not** the above | `documents` | `/api/documents` |
+
+> ⚠ **That last row is a trap I fell into.** "EHR → Documents" reads the `documents` table (uploaded
+> files) and shows **no** clinical documents at all. I documented it as the place to see the inferred
+> Diabetic Foot Exam; it was never going to appear there. Until 2026-07-27 **nothing listed clinical
+> documents** — 22 `doc-*` configs could edit one by id, but none listed them. **EHR → Clinical
+> Documents** now does, including the version lineage (root · amends · versionNo · signedBy), which
+> is what makes the medico-legal guarantee visible: a signed document is never edited, it is amended,
+> and both versions survive.
+>
+> The lesson generalises: a menu label is not evidence of what a screen queries.
 
 &nbsp;
 
