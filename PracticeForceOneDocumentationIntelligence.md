@@ -1562,3 +1562,114 @@ broken state for that reason.
 
 The scorecard is unchanged at 48/55. These were never counted as gaps, which is exactly why they
 survived: **the failures that last are the ones the instruments approve of.**
+
+---
+
+## 2026-07-28 — Six of the seven non-document bindings pointed at the wrong act
+
+Yesterday's entry above reported two "executable actions" that were GET endpoints, and I treated that
+as a closed finding. It was not a finding, it was the first two instances of a class. Continuing to
+read handlers rather than probe them took the count of wrong bindings from **three to six**.
+
+| Kind | Was bound to | The act it actually is | Why the binding was wrong |
+|---|---|---|---|
+| `requireSignature` | `document.sign` | — | AUTHOR signing own work, not the supervision co-signature `AES-R-016` asks for |
+| `requireCodingReview` | `GET /api/charge-review` | `POST …/{id}/approve` | a GET cannot discharge a requirement |
+| `triggerQualityReporting` | `GET /api/quality-measures` | `POST …/attestations` | reading measures is not reporting them |
+| `requireConsent` | `POST /api/consent-to-treat` | `POST …/{id}/sign` | **`insertConsent` hardcodes `status='PENDING'`** — a created consent is a form nobody signed |
+| `requireSignature` (again) | `POST /api/clinical-signatures` | `POST …/{id}/sign` | the bare POST **REQUESTS** a signature (`status='required'`) — it would discharge a requirement by creating another one |
+| `triggerQualityReporting` (again) | `POST /api/quality-measures` | `POST …/attestations` | that handler `INSERT`s into `quality_measure_catalog` — it authors a new measure DEFINITION |
+| `triggerEducation` | `POST /api/patient-education` | `PUT …/{id}` (`markDelivered`) | queuing a handout is not educating a patient; `AES-R-023`'s ref is literally `education.deliver` |
+| `requireInventory` (3 refs) | `POST /api/aesthetic-treatments` | one ref only | see the ref-scoping section below |
+
+**Two of these are corrections of corrections.** `quality.report` I moved from GET to POST yesterday
+and verified only that the POST validates — **I fixed the verb and not the resource.** Following my own
+corrected registry, a clinician discharging the requirement would have written junk into shared
+practice configuration while the attestation never happened. `signature.capture` I rebound yesterday
+off `document.sign` and today off the signature-REQUEST endpoint. Both of its errors were **an act
+adjacent to the required one**, which is the shape to look for.
+
+### The cause, and the generalised fix
+
+Every one of the six was found by **reading the handler**. Not one was found by probing. `_meta.honesty`
+in the registry defined `bound` as *"the endpoint answered on live"*, and a probe returning 400 on an
+empty body proves a handler exists and **nothing whatever about what it does**. It cannot distinguish:
+
+```
+create (status PENDING)        from  sign
+request a signature            from  give one
+insert into a measure catalog  from  attest against a measure
+assign a handout               from  deliver it
+read a charge review           from  approve it
+record an administered lot     from  deduct stock
+```
+
+Each of those distinctions was a live binding that resolved and scored **OK 1 action** on the
+objective-#2 scorecard. So the **strength of the evidence behind a binding is itself a thing to count**
+— the fifth instance of this lane's recurring shape, *an absence that nothing tallies*.
+
+Every operation now carries `evidence`: `probe-only` · `handler-read` · `live-end-to-end` ·
+`absence-verified`. `bin/audit-recommendation-actions.mjs` flags anything `probe-only` or ungraded, and
+`--strict` fails on it. Verified by degrading a live entry to `probe-only`, watching it flag and exit 1,
+then restoring.
+
+### `satisfies` is keyed by KIND; correctness is per (kind, REF)
+
+`requireInventory` / `triggerInventory` arrive with refs asking for **three different acts**, and one
+operation claimed all three:
+
+| ref | the act | reality |
+|---|---|---|
+| `administered_product_lot`, `product_lot_tracking` | record what entered the patient | ✅ writes lot / expiry / manufacturer / NDC |
+| `inventory_deduction`, `inventory.deduct` | decrement stock | ❌ **no stock store exists anywhere in the platform** |
+| `inventory.flag_lot` | quarantine a lot (`AES-R-017`) | ❌ same |
+
+So the scorecard reported an executable action for deducting stock that no code can perform — and for
+flagging a lot it pointed at **recording another administration from the lot you meant to quarantine**,
+a safety act inverted. Searched the DDL for a stock/lot table and the router for an `/api/inventory`
+context: neither exists.
+
+Operations may now declare **`satisfiesRefs`**, and the runtime and the audit both resolve refs-scoped
+before kind-wide. `inventory.deduct` and `inventory.flagLot` split out as `unimplemented` with the
+store gap named. **Whether aesthetics stock is its own entity or a governed extension is a persistence
+ruling (AgentARCH), not a documentation-layer call.**
+
+### A retracted event went on satisfying its requirement forever
+
+Reconcile closes a recommendation from a document **or** an event. The reopen pass found reopenable rows
+by *"holds a `DOCUMENT_ID` that is no longer valid evidence"* — and an event-satisfied row deliberately
+carries a **NULL `DOCUMENT_ID`**, because that column means *the document that discharges this*. So it
+skipped every event-closed row with the comment `nothing claimed to satisfy it`. Something had.
+
+**Revoke a consent, or return an approved charge review, and the requirement stayed discharged on
+evidence that had been withdrawn — with the workflow gate it cleared staying clear.**
+
+The ledger is append-only, so *"the evidence vanished"* can never happen for an event. **The retraction
+is itself an event, and the LATEST event for a ref decides.** Operations declare `retractionEventType`
+(`consent.revoked`, `coding.review_returned`, `quality.report_retracted`, `clinical_document.signature_declined`)
+because only an owner knows what undoing their work is called. Both directions now call **one**
+predicate, `eventSatisfying()` — three defects in this file came from the satisfy path and the
+un-satisfy path each deciding for themselves what counted as evidence.
+
+`quality.report` is where I got this wrong again inside the same hour: I wrote that nothing in the
+platform un-reports a measure. `DELETE /api/quality-measures/attestations/{id}` does exactly that. **I
+asserted an absence without reading the route — the same failure mode as the bindings, twice in one hour.**
+
+### Scorecard moved the honest way
+
+| | before | after |
+|---|---|---|
+| exactly one action | 48/55 | **45/55** |
+| NO action | 7 | **10** |
+
+**It got worse because three impossible bindings stopped being approved.** If a number improves when
+you look harder, look again.
+
+Gate **`DLP-CDIE-4`** pins the retraction direction *and* that a retracted ref can be satisfied again —
+a patient who re-consents must not stay permanently blocked.
+
+**Shipping state:** registry corrections are **live** (they publish through the API). The runtime change
+— retraction reopen, per-ref resolution — is committed (`867d17f09`, `a4675de82`) and **not deployed**:
+`bin/cloud-deploy.ps1` refuses on the daily gcloud reauth lapse, which needs a founder `gcloud auth login`.
+
+-- AgentDLP
