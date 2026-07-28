@@ -1408,3 +1408,42 @@ Exit codes were verified in all three directions rather than assumed. The first 
 status through a pipe instead of node's and reported a passing `0` for the failing case — the
 measurement was wrong, not the code, which is its own small illustration of why the failure path has
 to be exercised deliberately.
+
+---
+
+## 2026-07-28 — Automation ruling applied: five kinds were never gaps
+
+AgentARCH ruled that `triggerBilling`, `triggerChart`, `triggerDocument`, `triggerOrders` and
+`triggerWorkflow` are **`class: automation`** — actions the *platform* performs when a rule fires,
+carrying the same standing as `launchWorkflow`. No clinician work item exists to complete, so they
+bind to no operation by design and leave the completability scorecard.
+
+| | before | after |
+|---|---|---|
+| exactly one action | 48/61 | **48/55** |
+| kinds with no action | 13 | **7** |
+| no completion path | 29 | **23** |
+
+They were never gaps, and counting them as such overstated the outstanding work — the scorecard
+getting more honest in the favourable direction, for once.
+
+`orders.suggest_labs` is inside the ruling deliberately: **the engine's act of suggesting is the
+automation**; a clinician accepting the suggested order is a separate, ordinary artifact with its own
+lifecycle. That distinction is what keeps "the platform did something" from being mistaken for "a
+person owes something".
+
+The classification lives in the **registry**, not in the audit's constant, so it travels with the
+definition rather than with one script.
+
+### What was deliberately not built
+
+The ruling puts the execution home in this lane — each automation firing an engine action recorded
+through `SOURCE_RECORD_EVENTS` — and names one guard: **`billing.apply_member_pricing` changes
+money**, so revenue-touching automation runs only where the operation is idempotent and reviewable.
+
+That guard's design belongs to the billing lane. Building money movement out of a documentation rule,
+unattended, before the guard exists is the clearest example all night of work that *could* be done and
+*should not be*. The other four are safer, but shipping half an orchestration surface piecemeal is its
+own mess, so they are held together.
+
+**"Named not legislated" is being read as a stop, not a nuance.**
