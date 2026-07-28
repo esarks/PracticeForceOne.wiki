@@ -1225,3 +1225,28 @@ resolve it on its own.
 and *"your rule loaded and did not match"* are indistinguishable from outside — which is exactly how
 24 published rules stayed dead. **When correct behaviour is usually silence, silence has to be
 counted.**
+
+### Verified, then one more spelling problem
+
+The counter settled the merge definitively — `rulesEvaluated: 32`, `rulesFromPerRuleNamespace: 24`.
+All 24 previously-dead rules are evaluated; they simply do not match. That question was unanswerable
+before the counter existed.
+
+Then a smaller finding inside the larger one: **two of the twelve missing fields are not missing at
+all, only differently spelled.** The pack tests `chief_complaint.text` and `service.modality`; the
+builder supplies exactly those facts as `chiefComplaint` and `proceduresSelected`; and the evidence
+schema *already declares each pair to be the same fact*. Two published safety rules could not fire for
+no reason beyond vocabulary.
+
+Each fact is now presented under every spelling the schema declares — measured payoff **8/32 → 10/32**
+reachable (`AES-R-001`, `AES-R-010`).
+
+Two rules is a modest number and is not the point: **aliases now work**, so any future dotted spelling
+a rule author uses resolves without a code change. That is what makes the vocabulary a piece of
+knowledge rather than a coincidence.
+
+**The layering was the deciding argument, not convenience.** Under DR-1 AgentCF owns the knowledge —
+the schema is what declares two names to be one fact — and this lane owns evidence routing. Presenting
+a fact under every name the knowledge recognises *is* routing, and it keeps the evaluator ignorant,
+which is the property that lets every consumer share one. AgentCF had an evaluator-side version in
+flight when it was lost; if it returns, the two are redundant rather than conflicting.
