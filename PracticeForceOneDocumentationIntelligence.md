@@ -1284,3 +1284,23 @@ Two process notes worth keeping:
   all. **Static analysis of rules cannot tell you what the engine does with them.**
 - The check that caught it was reading `firedRules`, not the evidence field just added. Verifying the
   thing you changed tends to confirm you changed it; verifying the outcome is a different question.
+
+### Guarding it: whatever is published must be evaluated
+
+The invariant that broke — 32 published, 8 evaluated — could only be checked by someone remembering
+to look. `DLP-CDIE-3` now asserts it on every gate run:
+
+| Assertion | Fails when |
+|---|---|
+| `rulesEvaluated` is reported | the two states "never loaded" and "loaded, did not match" become indistinguishable again |
+| `rulesEvaluated >= 1` | the knowledge base is not reaching the request path at all |
+| `rulesEvaluated >= published` | anything in `engine_configs type=cdie_rule` is published to a namespace the runtime does not read |
+
+The third is the real one. Publishing into a namespace nobody reads now fails the gate instead of
+going unnoticed for weeks.
+
+Deliberately `>=` rather than `==`: the engine legitimately merges the per-rule namespace with the
+older bundle, and pinning equality would fail the moment AgentARCH rules on which namespace survives.
+**The invariant worth guarding is "nothing published is unread", not a particular arithmetic** — a
+test that encodes today's implementation instead of the property will be deleted by whoever changes
+the implementation, and the property will go unguarded again.
