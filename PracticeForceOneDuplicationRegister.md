@@ -23,7 +23,7 @@ scheduling→encounter→documentation→coding→billing pipeline.)*
 | # | Elimination | Owner | State |
 |---|---|---|---|
 | DR-10 promote-half | Chart-history seed sections + promote coverage (0 facts = 0 inferences — the August inference substrate) | DB/CF/MR9 thread | **sharpest demo obstacle** |
-| **DR-15** | **Two documentation stores, zero shared encounters** — canonical wins; reader fix live, write-parity then migrate 273 | DB (reader/migration) + CF/DLP (parity) + UI (repoint) | **RULED 2026-07-28** |
+| **DR-15** | **Two documentation stores, zero shared encounters** — canonical wins; reader fix live, write-parity then migrate 273. *Addendum same day:* the "Open Encounter" button collision (legacy EHR encounter vs EncounterCF) is this same seam — ruled legacy holds until the DR-15 parity bar passes, then the `nextAction` DEFINITION flips (never a hard-coded branch); one visible label ⇒ one destination, `dedupeActions` enforced. | DB (reader/migration) + CF/DLP (parity) + UI (repoint) | **RULED 2026-07-28** |
 | DR-1 | One evaluator seam — **interim ruling now EFFECTIVE** (Broadcast III: uncertainty > mistakes) | ⛔ **founder**: may still override in one line | effective |
 | DR-3 | One capture→promotion path (`dynamic_forms` demoted to inbox; ONE promoter) | AgentDLP (promoter) + AgentDB (contract) | proposal filed |
 | DR-4 | Specialty-as-code surfaces retire (form launcher, 79 boards) as recommendations replace them | AgentUI + AgentCF | frozen; retirement pending |
