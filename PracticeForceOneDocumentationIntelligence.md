@@ -1447,3 +1447,45 @@ unattended, before the guard exists is the clearest example all night of work th
 own mess, so they are held together.
 
 **"Named not legislated" is being read as a stop, not a nuance.**
+
+---
+
+## 2026-07-28 — What stands between the Botox encounter and `close`, precisely
+
+The founder's flagship path now fires **entirely from chart data**. A new encounter with the chief
+complaint on the record and one real procedure order:
+
+```
+chiefComplaint      "Botox for forehead wrinkles"                (ENCOUNTERS)
+proceduresSelected  [Neurotoxin injection - glabellar, 64615]    (a procedure ORDER)
+fired               AES-BOTOX-INTENT · AES-R-001 · AES-PREGNANCY-SCREEN · AES-R-010 ·
+                    CLIN-POLYPHARMACY-RECONCILE · GEN-PROCEDURE-CONSENT · GEN-MISSING-DOC
+32 recommendations · 25 actionable · stepsSatisfied 0 of 11
+```
+
+That morning, the same path produced **zero** recommendations on demo data, and sixteen only when fed
+hypothetical evidence.
+
+### The six kinds blocking `close`
+
+| Kind | Can a clinician do it? | Will doing it close it? | Needs |
+|---|---|---|---|
+| `requireDocument` | yes | **yes** | nothing — works today |
+| `requireConsent` | yes | no | one emit: `consent.captured` |
+| `requireInventory` | yes | no | one emit: `inventory.lot_recorded` |
+| `requireCodingReview` | yes | no | one emit: `coding.reviewed` |
+| `requireSignature` | yes | no | ref `signature_provider` is an act, not a document type |
+| `requirePhotograph` | **no** | no | a capture surface that does not exist |
+
+**One kind works, four are one line of code away, one needs building.** That is the entire distance
+between the flagship demo and a closeable encounter.
+
+### Why this framing is worth more than the work that produced it
+
+"The demo is blocked" and "five discharge paths are one emit call away, and one capture surface does
+not exist" describe the same system. The second can be assigned, estimated and finished; the first
+invites a rewrite.
+
+The engine, the evidence sourcing, the four-direction lifecycle and the five guards are done and proven
+on live. What remains is not architectural — it is five small asks with named owners, and every emit
+contract and worked example is already published.
