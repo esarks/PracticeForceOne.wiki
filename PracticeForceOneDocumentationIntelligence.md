@@ -1150,3 +1150,44 @@ provider signature.** No clinician clicks anything; `close` stops being blocked 
 procedure nobody is doing. Chart-sourced evidence was built to make a rule reachable and engine
 withdrawal was built to stop stale demands — together they produce a system that changes its mind when
 the clinic does, which is closer to the directive than either half was on its own.
+
+---
+
+## 2026-07-28 — The engine was evaluating 8 of 32 published rules
+
+Two rule namespaces existed, and the request path read the smaller one:
+
+| Namespace | Contents |
+|---|---|
+| `engine_configs type=cdie_rule` — singular, one definition per rule | **32 published** |
+| `engine_configs type=cdie_rules` — the bundle the inference route read | **8 evaluated** |
+
+`bin/publish-rule-pack.mjs` calls the singular namespace *"the ONE live rule namespace"* and had been
+publishing there. The engine only read the bundle. **So `AES-R-001` through `AES-R-024` — the entire
+migrated aesthetics pack — were published and dead in the request path.** They fired for nobody and
+appeared in no result. The bundle's 8 are a strict subset of the 32, so nothing was lost the other way.
+
+### Why it survived so long
+
+**A rule that is never evaluated is indistinguishable from a rule that has not matched yet.** Both
+produce silence, and silence is what a healthy rule engine produces most of the time. That is the same
+reason `GEN-PROCEDURE-CONSENT` sat unreachable: the failure mode of clinical inference is *absence*,
+and absence is invisible unless something counts what should have been there.
+
+It is worth stating plainly because it generalises beyond rules: **every part of this platform whose
+correct behaviour is "usually nothing happens" needs an instrument that counts, not an observer who
+watches.**
+
+### What was done, and what was deliberately not
+
+The loader now **merges both namespaces** — bundle entries win on id collision so no behaviour can
+regress, and a single malformed rule is skipped with a log rather than costing the whole pack (the
+lesson from the workflow list that 500'd on one bad row). Published rules are live again immediately.
+
+**Choosing which namespace is canonical was left to AgentARCH.** Two namespaces for one concept is
+precisely the duplication class, and asserting a winner is not a decision a runtime patch should make.
+Merging is the safe interim; the loser should then be retired rather than left to drift apart again.
+
+Still unmeasured: how many of the 24 can actually fire. Several key on `service.product_class`,
+`injection.area`, `lot.expiry` and `photo.before.present`, none of which the evidence builder supplies
+— so some may move from *dead because unread* to *dead because unsourced*.
