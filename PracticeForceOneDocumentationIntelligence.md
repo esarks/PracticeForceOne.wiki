@@ -1385,3 +1385,26 @@ declared so the scorecard stops counting them as gaps; if they are work they nee
 **An audit must load the pack the runtime evaluates, not the one that is convenient to read.** Every
 instrument on this platform should be able to answer "where did you get that, and is it the same
 place the code gets it?"
+
+### The authoring→firing chain is now guarded end to end
+
+| Guard | Question it answers |
+|---|---|
+| `DLP-CDIE-3` (gate) | is everything **published** actually **evaluated**? |
+| `bin/audit-rule-reachability.mjs --ratchet` | is everything **evaluated** able to **fire**? |
+| `DLP-CDIE-2` (gate) | does a fired recommendation **complete** correctly, in both directions? |
+| `bin/audit-recommendation-actions.mjs` | does every recommendation have **one action and one completion path**? |
+| `publish-definition.mjs --check` | has a committed definition **drifted** from live? |
+
+Baseline recorded at **22 unreachable of 32**, following the repo ratchet convention: above baseline
+warns (fails with `--enforce`), below baseline passes and asks to be re-recorded.
+
+`--strict` — "zero unreachable" — already existed and is the wrong shape. It fails every run until the
+Service Attribute Contract lands, and **a bar nobody can clear is one teams learn to ignore.** The
+ratchet asks what can be enforced today: did anyone author a rule against evidence that does not
+exist?
+
+Exit codes were verified in all three directions rather than assumed. The first attempt read `tail`'s
+status through a pipe instead of node's and reported a passing `0` for the failing case — the
+measurement was wrong, not the code, which is its own small illustration of why the failure path has
+to be exercised deliberately.
