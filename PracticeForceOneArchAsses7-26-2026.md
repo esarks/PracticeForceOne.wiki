@@ -171,6 +171,28 @@ The founder reported the deploy looked stuck. Findings, in evidence order:
 tracked office binaries at the app root (delete/move?); `pfo-wiki-sync/` deletion; whether the
 `tmp/` ICD-10 reference extract stays tracked.
 
+## 7. The 24-hours-later re-audit (2026-07-27 night) — every invariant held under fire
+
+The day between the two audits was the heaviest in the project's history: ~100 commits across
+eight-plus lanes, two founder broadcasts, the CDIE platform built end-to-end, a 10.5-hour deploy
+blockage and its custody resolution, and the deploy pipeline rebuilt (30 → ~7 min). Re-running the
+§1 battery against that churn:
+
+| Invariant | Morning (§1) | Tonight | Verdict |
+|---|---|---|---|
+| Architecture check | 0 failures | **0 failures** | held |
+| Non-JAC SQL access lines | 0 | **0** (prepareStatement sites grew 4,227→4,289, all sanctioned paths) | held |
+| Router ↔ module registry | 461 ↔ 461 | **465 ↔ 465** — grew by 4, stayed perfectly bidirectional | held |
+| New modules' tenancy | (n/a) | ClinicalEvidence/ClinicalSignature/DocumentationRecommendations born with 21-38 org/practice tokens each | born conformant |
+| Write-reply ratchet | 100% (346 sites) | **100% (362 sites)** — +16 writes, every one checked or honestly marked | held |
+| Where-clause ratchet | 154 baseline | **152 baseline, tightened** — grew 919→939 sites with zero new review-class | held+tightened |
+
+**Conclusion: the guardrails scale.** The fleet added a whole intelligence platform in one day and
+the invariants didn't flex — because the ratchets caught the three regressions that did appear
+within minutes of each landing, and the funnel converged five would-be duplicate systems (DR-8,
+DR-9, DR-13, PI-1, PI-3) before any calcified. The architecture is not clean because change was
+slow; it is clean because the checks run faster than the drift.
+
 ---
 
-*Assessment produced 2026-07-26 from live guardrail runs and static scans (§1–§5 pre-remediation; §6 records same-day remediation). Prior assessment for comparison: [PracticeForceOneArchitectureAssessment](PracticeForceOneArchitectureAssessment) (in the app root of ArchitectsCompanion).*
+*Assessment produced 2026-07-26 from live guardrail runs and static scans (§1–§5 pre-remediation; §6 records same-day remediation; §7 the day-after re-audit). Prior assessment for comparison: [PracticeForceOneArchitectureAssessment](PracticeForceOneArchitectureAssessment) (in the app root of ArchitectsCompanion).*
