@@ -57,9 +57,48 @@ node bin/dlp-aesthetics-1.mjs                      # against the deployed stagin
 node bin/dlp-aesthetics-1.mjs https://your-host    # against any other build
 ```
 
-Exit code is `0` only when `FAIL` is zero. Every request and response is logged verbatim to
-`bin/dlp-aesthetics-results/` so the reasoning can be audited by hand afterwards. Logs are
-`.gitignore`d — re-run to regenerate.
+No setup steps. Nothing to seed. Three exit codes, and they mean different things:
+
+| Exit | Meaning |
+|---|---|
+| **0** | Ran, and no case failed |
+| **1** | Ran, and a rule behaved wrongly |
+| **2** | **Refused to run** — a precondition was not met, so nothing was tested |
+
+Every request and response is logged verbatim to `bin/dlp-aesthetics-results/` so the reasoning can be
+audited by hand afterwards. Logs are `.gitignore`d — re-run to regenerate.
+
+### Preflight — the background it checks for you
+
+The harness depends on state it does not own, so it verifies each piece and **names** it before
+testing anything:
+
+```
+preflight
+  ok    evidence_schema published — 39 fields declared
+  ok    aesthetics rules published — 99 rule definitions live, 25 aesthetics
+  ok    rule conditions intact — no empty-field conditions
+  ok    encounter available — 6e4a5b87-…
+```
+
+This exists because every one of those failure modes accuses the wrong lane:
+
+| If this is missing | What you would have seen before |
+|---|---|
+| The rule pack | All 40 cases **FAIL**, blaming the rules, when nothing was published at all |
+| The evidence schema | Overrides silently do nothing, so everything reports **UNSUPPORTED** |
+| An encounter | A bare fatal error — and a restage wipes encounters routinely |
+| Intact conditions | Rules silently never fire; invisible from the files (see §7.1) |
+
+**A harness whose red output accuses the wrong lane is worse than one that refuses to start.** On a
+failed precondition it exits **2** and prints the command that fixes it, rather than producing 40
+misleading failures. A missing encounter is **self-provisioned** — needing a human to seed state
+before a proof can run is how proofs stop being run.
+
+The condition check runs every time because that corruption hit all 74 rules at once on 2026-07-29,
+is invisible from the source files, and makes a rule silently never fire. It is cheap, so it is
+unconditional. Negative-tested in both directions: corrupt one live rule → refuses with exit 2;
+restore → exit 0.
 
 **It cannot contaminate a chart.** The harness uses the engine's **GET preview** mode, which
 evaluates supplied evidence without persisting. It picks up an existing encounter purely as a
