@@ -1,5 +1,35 @@
 # PracticeForceOne — North Star Directive
 
+> ## FOUNDER BROADCAST V — "Build the Product, Not the Components" (2026-07-29, later)
+>
+> Phase shift: **the architecture, documentation model, and metadata are no longer the bottleneck —
+> the provider's day is.** Every decision answers ONE question: **"Does this make the provider's
+> day easier?"** If no, it is not a P0. The provider never decides which document to open, never
+> hunts, never wonders why the system asks, never loses work — **the system already knows.**
+> Evidence → inference → recommendations → documentation → coding → revenue; everything else
+> supports that flow.
+>
+> **Lane identities:** DLP — the clinician's SECOND BRAIN: every recommendation explainable,
+> actionable, completable, dismissible, auditable; disappears when satisfied; always says WHY;
+> always takes the provider to the work. CF — clinical knowledge: specialties disappear behind one
+> engine; a new specialty is configuration, not programming. UI — cognition: every screen answers
+> *what needs my attention / why / what next*; recommendations feel like conversation, not alerts;
+> the encounter is the center. DB — truth: ONE source of truth, documentation repository,
+> inventory model, evidence store, workflow history; never a specialty fork. Aesthetics — prove
+> universality: never request an aesthetics-specific feature unless medicine genuinely cannot use
+> it. **ARCH — protect convergence: delete duplicate systems, duplicate ownership, duplicate
+> concepts; one owner per feature, one implementation per capability, one existence per concept —
+> success is measured by what no longer exists.**
+>
+> **The 5-question design test** (any "no" ⇒ reconsider): Would a physician naturally expect this?
+> · Does it remove work? · Does another specialty immediately benefit? · Is there only one
+> implementation? · Does it make the Margaret Chen clinic day SHORTER?
+>
+> Success is no longer APIs written, rules created, tables added, metadata expanded, or components
+> completed. Success: *a physician walks into a room, the system already understands the visit,
+> quietly assembles everything required, and the physician simply practices medicine.* **We are
+> building an EHR that THINKS.**
+
 > ## FOUNDER BROADCAST IV — "Complete the Patient Journey" (2026-07-29)
 >
 > **ONE measurable objective: Margaret Chen** (seeded via `POST /admin/seed-demo-clinic-day`)
