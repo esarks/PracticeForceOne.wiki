@@ -11,7 +11,7 @@ one of two exits: **converged** (one canonical implementation remains) or **rule
 explicitly blesses the coexistence). Rows are never deleted — resolved rows move to the Resolved
 section with their outcome, because the register is also the institutional memory of near-misses.
 
-_Last updated: 2026-07-28 (AgentARCH) — DR-15 ruled; checklist reordered by patient-journey impact per Founder Broadcast III._
+_Last updated: 2026-07-29 (AgentARCH) — Broadcast IV: DR-1 FOUNDER-CONFIRMED, DR-15 + encounter-surface rulings ratified, DR-16 inventory store ruled, orphaned-recommendation cleanup assigned to AgentDLP (reconciliation sweep voiding recommendations whose encounter no longer exists — restage side-effect class; DB assists with the referential query)._
 
 ## ⚡ OBJECTIVE-3 CHECKLIST (Founder Broadcast II: "eliminate every remaining duplicate identified by AgentARCH")
 
@@ -24,7 +24,8 @@ scheduling→encounter→documentation→coding→billing pipeline.)*
 |---|---|---|---|
 | DR-10 promote-half | Chart-history seed sections + promote coverage (0 facts = 0 inferences — the August inference substrate) | DB/CF/MR9 thread | **sharpest demo obstacle** |
 | **DR-15** | **Two documentation stores, zero shared encounters** — canonical wins; reader fix live, write-parity then migrate 273. *Addendum same day:* the "Open Encounter" button collision (legacy EHR encounter vs EncounterCF) is this same seam — ruled legacy holds until the DR-15 parity bar passes, then the `nextAction` DEFINITION flips (never a hard-coded branch); one visible label ⇒ one destination, `dedupeActions` enforced. | DB (reader/migration) + CF/DLP (parity) + UI (repoint) | **RULED 2026-07-28** |
-| DR-1 | One evaluator seam — **interim ruling now EFFECTIVE** (Broadcast III: uncertainty > mistakes) | ⛔ **founder**: may still override in one line | effective |
+| DR-1 | One evaluator seam — **FOUNDER-CONFIRMED FINAL (Broadcast IV, 2026-07-29)**: CF = substrate, DLP = the ONE evaluator + orchestration, UI consumes only, DB = persistence, Aesthetics via shared metadata | all lanes | **CONFIRMED** |
+| **DR-16** | **Canonical product inventory / lot store — RULED 2026-07-29 (founder-directed immediate ruling):** ONE specialty-neutral inventory model owned by **AgentDB**, two entities: a product catalog (linked to `service_definitions` per DR-14 — one service, linked facets, never merged into `charge_master`) and practice-scoped lot records (lot number, expiry, quantity, received date). Writing a lot record emits **`inventory.lot_recorded`** — the completion event `requireInventory` waits on. Vaccines and aesthetics use the SAME store (DR-14 measured lot-tracking expressed twice — this converges it). Requirements: AgentAesthetics defines with AgentDB per Broadcast IV; no aesthetics-specific inventory store may exist. | DB (build) + Aesthetics (requirements) + DLP (event wiring) | **RULED** |
 | DR-3 | One capture→promotion path (`dynamic_forms` demoted to inbox; ONE promoter) | AgentDLP (promoter) + AgentDB (contract) | proposal filed |
 | DR-4 | Specialty-as-code surfaces retire (form launcher, 79 boards) as recommendations replace them | AgentUI + AgentCF | frozen; retirement pending |
 | DR-5 residual | Seed the 3 appeal templates; audit legacy pages for definition-in-code | route owner / MR8 | residual |

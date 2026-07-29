@@ -1,5 +1,42 @@
 # PracticeForceOne — North Star Directive
 
+> ## FOUNDER BROADCAST IV — "Complete the Patient Journey" (2026-07-29)
+>
+> **ONE measurable objective: Margaret Chen** (seeded via `POST /admin/seed-demo-clinic-day`)
+> moves through the complete 15-step journey — open encounter → evidence → inference →
+> top-priority obligations (5-7 visible) → one visible action per blocking recommendation →
+> automatic completion recognition → sign the canonical document → charge review → suggest codes →
+> apply/approve → charges → claim → billing confirmed → follow-up → **prove nothing was copied,
+> re-entered, or stored in a parallel system.** Any break in this journey is the highest-priority
+> task in the owning lane. **The journey outranks every backlog.**
+>
+> **Eight FINAL founder rulings** (full text with the founder; register updated):
+> 1. **DR-1 CONFIRMED** — CF owns the knowledge substrate; DLP owns the ONE runtime evaluator +
+>    orchestration; UI consumes, never authors; DB owns canonical persistence; Aesthetics goes
+>    through shared metadata. No second evaluator, rule language, or inference path — ever.
+> 2. **Encounter surface** — legacy EHR encounter stays the "Open Encounter" destination until
+>    EncounterCF passes the DR-15 parity bar; the destination stays DEFINITION-driven.
+> 3. **Canonical store** — `clinical_form_instances` is the system of record; `encounter_notes`
+>    is legacy-in-convergence (no new readers/writers; migrate with provenance after parity).
+> 4. **Recommendation presentation** — encounter obligations SEPARATE from patient care gaps;
+>    5-7 primary items visible, rest collapsed; high-risk longitudinal items need explicit
+>    disposition rules.
+> 5. **Registration Review stays** until chart sync provably auto-completes it.
+> 6. **`billing.apply_member_pricing` must not execute** until idempotency + audit contract exist.
+> 7. **`requirePhotograph` stays** — build the capture surface; never delete an obligation to go green.
+> 8. **DB-6 Path A** — measured incremental, not a redesign.
+>
+> **Fleet blockers before any backlog:** the 7 completion events (consent.captured/revoked,
+> inventory.lot_recorded, coding.reviewed/review_returned, signature_signed/waived — multi-event
+> completion supported, tenant-scoped, idempotent, auditable, verified DEPLOYED); recommendation
+> reachability (target: **zero unreachable blocking recommendations**, ratchet wired into the
+> gate); evidence breadth through the SHARED contract (vitals, labs, meds, allergies, diagnoses,
+> problems, questionnaires, procedures, prior encounters, consent/document state, photos/body
+> maps, inventory, context); CF publishes the recommendation→encounter-section map and UI
+> navigates with it. **Mandatory 6-part reporting format** for every agent report: journey work
+> done · deployed proof · first remaining break · owner+dependency · duplication check · single
+> next action.
+
 > ## FOUNDER BROADCAST III — "Stop Optimizing Backlogs. Optimize the Platform." (2026-07-28)
 >
 > **Backlogs are now SECONDARY. The platform is primary.** Do not ask "what is next on my task
