@@ -66,8 +66,30 @@ No setup steps. Nothing to seed. Three exit codes, and they mean different thing
 | **1** | Ran, and a rule behaved wrongly |
 | **2** | **Refused to run** — a precondition was not met, so nothing was tested |
 
-Every request and response is logged verbatim to `bin/dlp-aesthetics-results/` so the reasoning can be
-audited by hand afterwards. Logs are `.gitignore`d — re-run to regenerate.
+### What a run leaves behind
+
+Two artifacts in `bin/dlp-aesthetics-results/`, both regenerable and both `.gitignore`d:
+
+| File | Contents |
+|---|---|
+| `dlp-aesthetics-1-*.log` | The narrative — preflight, each case, **the documentation the engine inferred**, and every assertion |
+| `dlp-aesthetics-1-payloads-*.json` | **46 verbatim inference results** across 42 cases: full request, full response, `firedRules`, `recommendations`, the assembled evidence bundle, and counts |
+
+The log renders each case's result the way a provider's list would read:
+
+```
+engine inferred: 17 recommendations (15 actionable) from 99 rules evaluated
+  - Product Lot Record            requireInventory   [ENCOUNTER]  <- AES-LOT-TRACEABILITY
+      why: Every injectable is traceable to a lot
+      on : {"service.category":"INJECTABLE","lot.recorded":false}
+      do : POST /api/aesthetic-treatments  -> completes on inventory.lot_recorded
+  - Signature blocked: treatment  blockSign          [ENCOUNTER]  <- AES-LOT-TRACEABILITY
+      why: Lot number is required: a recall must be answerable from the record.
+```
+
+**The assertions are the checks; the payloads are the result being checked.** Without them a reader
+takes every PASS on trust, which is the opposite of a proof — and it is how the endpoint defect in
+§4a became visible at all.
 
 ### Preflight — the background it checks for you
 
