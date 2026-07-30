@@ -1,5 +1,37 @@
 # PracticeForceOne — North Star Directive
 
+> ## FOUNDER BROADCAST VI — "Complete the Intelligent Clinical Documentation Engine" (2026-07-30)
+>
+> **Mission: complete the Intelligent Clinical Documentation Engine.** The provider never hunts
+> for documents, never determines which forms apply, never manually assembles evidence — the
+> platform continuously INFERS documentation requirements from history, encounter context,
+> diagnoses, medications, procedures, orders, prior documentation, regulatory requirements, and
+> workflow state. The goal is no longer ECW parity: **the first EHR where clinicians spend LESS
+> time documenting because the system already understands what the encounter requires.**
+>
+> **Three questions before building anything** (any "no" ⇒ not the highest priority): does this
+> reduce provider effort? · does this eliminate another manual decision? · does this remove
+> another branch of code?
+>
+> **The five immediate priorities:**
+> 1. **Stabilize production deployment** — eliminate DB pool exhaustion during deploys.
+> 2. Complete the Documentation Engine — recommendations always explainable, actionable,
+>    completable, intelligently organized.
+> 3. Provider workflow polish — rooming, encounters, recommendation presentation.
+> 4. Complete canonical inventory + follow-up workflow — the whole journey without manual
+>    intervention.
+> 5. Keep deleting duplicate architectures, specialty forks, legacy paths, runtime branching —
+>    until the platform operates almost entirely from metadata and inference.
+>
+> **Founder scoreboard (2026-07-30):** Clinical Platform 88 · Documentation Engine 83 · CF 92 ·
+> Workflow 86 · Inference 80 · UI 82 · Architecture 91 · DB 90 · **Production Stability 70** ·
+> Vision Alignment 95. Per-lane: CF finishes the Engine's metadata; DLP makes every
+> recommendation actionable (zero unreachable blockers; why/what/where/when-complete); UI makes
+> providers stop thinking; DB finishes canonical truth; Aesthetics proves universality
+> ("could cardiology use this?"); **ARCH protects the platform — deployment instability FIRST,
+> duplication removal, boundaries, canonical inventory architecture, North Star alignment. No new
+> architecture may increase complexity; every release reduces it.**
+
 > ## FOUNDER BROADCAST V — "Build the Product, Not the Components" (2026-07-29, later)
 >
 > Phase shift: **the architecture, documentation model, and metadata are no longer the bottleneck —
