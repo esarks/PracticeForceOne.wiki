@@ -1245,6 +1245,176 @@ the payloads rather than trusting the summary line.
 
 &nbsp;
 
+# Re-run 2026-07-30 — build 2067, step by step
+
+Founder: *"I want dlp8 to contain the steps I can run one at a time and view intermediate steps"* and
+*"run it and create the walkthrough"*.
+
+DLP8 is now a **chain you can run one step at a time** from **Staging Data → UAT tests → DLP8
+Journey**, with a ledger that survives a page reload: step 3 uses the chart step 2 found, step 12
+uses the encounter step 7 opened. Each step reports its own intermediate values.
+
+| | |
+|---|---|
+| **Result** | **15 of 15 steps passed** |
+| **Target** | production `practiceforceone.net`, build **2067** |
+| **In the product** | Staging Data → UAT tests → category **DLP8 Journey** (18 entries incl. RESET) |
+| **Headless** | `node bin/dlp8-steps.mjs https://practiceforceone.net` |
+| **Captured** | `bin/dlp8-results/dlp8-steps-latest.json` — ledger + per-step detail |
+
+The in-app chain and the headless runner perform the **same requests in the same order**, so a
+difference between them is a real difference rather than a testing artefact.
+
+---
+
+## The run, step by step
+
+### 1. A stranger registers on the portal
+
+**PASS** — HTTP 200 — dlp8-steps-1785431389186@test.practiceforceone.local
+
+> hands to the next step: `email` = `dlp8-steps-1785431389186@test.practicefo`
+
+### 2. The registration appears on the staff review feed
+
+**PASS** — portalUser 9db74591 status=pending_review
+
+> hands to the next step: `portalUserId` = `9db74591-cc41-4bb7-98e8-49b69fa65c0e`
+
+### 3. Staff review creates the patient chart
+
+**PASS** — HTTP 200 — patient f8b8a7f3, promotedAllergies=1, promotedInsurances=1
+
+> hands to the next step: `patientId` = `f8b8a7f3-1c64-4bac-8fa3-2672bcf3240f`
+
+### 4. The penicillin allergy is on the chart ALLERGY LIST
+
+**PASS** — 1 row(s); "Penicillin - rash" — notes: Reported by the patient during portal registration. Not yet 
+
+### 5. The patient books a real open slot
+
+**PASS** — 1000 opening(s); booked HTTP 201 — appointment e0f913a2 with Frank Martinez
+
+> hands to the next step: `appointmentId` = `e0f913a2-dcf6-401a-b243-8dd18a35a362` · `portalToken` = `(captured)`
+
+### 6. The patient is checked in and roomed
+
+**PASS** — checked_in HTTP 200 → roomed HTTP 200
+
+### 7. An encounter is opened for the visit
+
+**PASS** — HTTP 201 — encounter 945c40e9
+
+> hands to the next step: `encounterId` = `945c40e9-27bc-4aaf-b0cc-1260ff3105a7`
+
+### 8. The visit records the evidence the engine will reason from
+
+**PASS** — E11.42 HTTP 200, I10 HTTP 200, Metformin HTTP 201
+
+### 9. The platform decides what documentation this visit requires
+
+**PASS** — 24 recommendation(s) from "cdie-rules v1.0"; considered 99, fired 14, persisted=24
+
+> hands to the next step: `rulePack` = `cdie-rules v1.0` · `considered` = `99` · `fired` = `14`
+
+### 10. Every recommendation names its rule, its evidence and its reason
+
+**PASS** — 24 recommendation(s): names a rule 24/24, cites evidence 24/24, says WHY 24/24
+
+> hands to the next step: `recommendationId` = `bfc78294-d214-4407-a72b-5b14f6292fdd` · `count` = `24`
+
+### 11. The clinician accepts what the platform proposed
+
+**PASS** — HTTP 200 — status=accepted
+
+### 12. The recommended document is created as a draft, and closes the recommendation
+
+**PASS** — document bfd3d8c6 HTTP 201; satisfy HTTP 200 — status=satisfied
+
+> hands to the next step: `documentId` = `bfd3d8c6-c6c3-4070-a194-677e4f66378a`
+
+### 13. The note signs, and is then content-locked
+
+**PASS** — reload HTTP 200 status=draft; sign HTTP 200; edit-after-sign HTTP 409 (locked)
+
+### 14. An amendment creates v2 and preserves the original
+
+**PASS** — HTTP 201 — v2 9349f3e6 amends bfd3d8c6
+
+### 15. The visit reaches the revenue cycle
+
+**PASS** — charge review HTTP 200 (200 rows); insurances 1; claim HTTP 201 — a7c45178
+
+> hands to the next step: `claimId` = `a7c45178-3055-484b-8cce-544188fed067` · `patientInsuranceId` = `de358819-961e-463f-8da4-f6fd24719136`
+
+
+---
+
+## The ledger this run produced
+
+```
+practice     a7e14cc0-a491-40d2-8c0f-40c74bfb6874
+portalUser   9db74591-cc41-4bb7-98e8-49b69fa65c0e
+patient      f8b8a7f3-1c64-4bac-8fa3-2672bcf3240f
+appointment  e0f913a2-dcf6-401a-b243-8dd18a35a362
+encounter    945c40e9-27bc-4aaf-b0cc-1260ff3105a7
+document     bfd3d8c6-c6c3-4070-a194-677e4f66378a
+claim        a7c45178-3055-484b-8cce-544188fed067
+```
+
+Every id above was produced by one step and consumed by a later one. That is the point of the
+chain: it is not 15 independent probes, it is one patient moving through the platform.
+
+---
+
+## What building this found
+
+Four defects, none of them in the product — all four in how the journey was being *driven*. Each
+one is the same class: **a call that fails for one reason reported as if it failed for another.**
+
+1. **`/create-patient`, not `/confirm`.** My first pass invented a plausible endpoint and got 404.
+2. **The chart id is nested — `patient.id`.** The response *also* carries a top-level `id`, which is
+   the PORTAL USER id. Reading that would have silently poisoned every later step with the wrong
+   entity, and every step would still have "passed".
+3. **Portal endpoints need the patient's own session.** With the staff token, openings answers
+   **HTTP 401 "Portal session required"** — and my step reported *"no openings offered"*. That is the
+   identical lie the kanban board used to tell about an expired session, which I fixed this morning
+   and then reproduced here within the hour.
+4. **Coverage lives at `/api/patient-insurances?patientId=`**, not as a sub-resource of the patient.
+   The sub-resource path answers 200 with nothing, which reads as *"the patient is uninsured"*
+   rather than *"you asked the wrong question"*.
+
+And one flaw in the harness itself, worth naming because it is the failure this whole exercise
+exists to prevent: **step 15 reported PASS while the claim returned HTTP 400.** Its `ok` only
+checked the charge-review half. It now fails when the claim fails, and the message carries the
+server's own reason (`payerId is required`) instead of a green tick.
+
+---
+
+## What the chain proves on build 2067
+
+- A stranger registers on the portal and a **penicillin allergy reaches the chart allergy list**,
+  marked *"Reported by the patient during portal registration. Not yet reviewed by clinical staff."*
+- The patient **books a real open slot** with their own portal session, is checked in and roomed
+- The visit records its evidence, and the platform then **decides what documentation the visit
+  requires** — 24 recommendations from the live rule pack, out of 99 rules considered
+- **Every recommendation names its rule, cites evidence, and can say WHY** — 24/24 on all three
+- A recommendation is **accepted, instantiated as a document, and closed** (`status=satisfied`)
+- The note **signs**, an edit after signing is **refused with HTTP 409**, and an **amendment creates
+  v2 while preserving v1**
+- The **coverage the portal supplied bills the claim** — no re-keying
+
+## What it does NOT prove
+
+- It runs as the **UAT harness user**, not through the provider's screens. It proves the platform
+  can do these things, not that a clinician can do them without hunting.
+- The **full 46-assertion harness** (`bin/dlp8-verify.mjs`) still covers more: tenant-isolation
+  denials, ERA remittance, payments, follow-up booking, analytics, and the amendment chain read-back.
+  This chain is the part you can drive by hand and watch.
+- Documents still store **empty `formTitle`/`specialty`/`documentType`** — carried from the earlier
+  section on this page and not fixed by anything here.
+
+
 Related: [PracticeForceOneDLP8](PracticeForceOneDLP8) (the journey's own page) ·
 [PracticeForceOneDLP7Walkthrough](PracticeForceOneDLP7Walkthrough) ·
 [PracticeForceOneDLP5Walkthrough](PracticeForceOneDLP5Walkthrough) ·
