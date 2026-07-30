@@ -53,7 +53,7 @@ walked. DLP9 is the whole spine in one run.
 | 6 | The engine infers the documentation from the chart | **PASS** |
 | 7 | The provider gets a prioritised, explained panel | **PASS** |
 | 8 | Doing the work closes the requirement automatically | **PASS** |
-| 9 | A charge review appears for the signed encounter | **GAP** |
+| 9 | A charge review is visible for the signed encounter | **GAP** — unanswerable from the API |
 | 10 | Coding is suggested from the canonical document | **PASS** |
 | 11 | A claim is created | **PASS** |
 | 12 | The claim is scrubbed before submission | **PASS** |
@@ -197,19 +197,31 @@ visible with the rest collapsed, and longitudinal care gaps separated from today
 
 ## The gap
 
-### 9 — signing did not create a charge review
+### 9 — the charge review cannot be seen from the API
 
-The documentation→money seam did not fire for this encounter. **AgentDB owns it**, and Broadcast IV
-named it as their first task: *"verify that signing canonical documentation creates the expected
-`charge_review_queue` record. If it does not, stop and repair that seam."*
+**This gap is about visibility, not about the seam.** `GET /api/charge-review`:
 
-The claim was still created (step 11), so the journey continues — but it continues **around** the
-charge review rather than through it, which is not the intended path.
+- **ignores `encounterId`** — the filter is accepted and discarded
+- **ignores `limit`**
+- is **capped at a hardcoded 200 rows** (`ChargeReviewRoutes`: `setTop("200")`)
 
-**Found underneath it, and worth its own fix:** `GET /api/charge-review?encounterId=` **ignores the
-filter**. It returned 200 rows and the first belonged to a different encounter. An earlier version of
-this harness took `[0]` and scored a PASS on somebody else's charge review — across two separate runs,
-with the same id both times. A filter that is silently ignored turns a broken seam into a green tick.
+With more than 200 rows in the queue, a specific encounter's review is simply **unreachable**. A miss
+means *cannot be seen from this endpoint*, not *was never created*.
+
+**A correction to an earlier version of this page.** It said "signing did not create a charge review".
+That claim is not supported by the evidence: `ClinicalDocumentsRoutes` demonstrably creates the queue
+row when an encounter has any signed document — AgentDB shipped that on 2026-07-28, with the comment
+recording that 7 encounters had canonical documentation, 63 were in charge review, and the two sets
+shared zero encounters. **I asserted an absence I could not observe.** The founder challenged the
+label; this is the second time in one run, the first being a GET-only endpoint I had POSTed.
+
+**The real defect, and it is not only a test problem.** A biller looking at a queue of more than 200
+items cannot reach most of them, and cannot search for one encounter. That is a product gap in the
+same surface, found because a journey needed to ask it a question it could not answer.
+
+**Also true:** an earlier harness took `[0]` from the unfiltered list and scored a PASS on somebody
+else's charge review — the same id under two different encounters. A filter that is silently ignored
+turns an unanswerable question into a green tick.
 
 ## What DLP9 got wrong before it got it right
 
@@ -295,7 +307,7 @@ coverage, was seen, and left behind: documentation the platform chose and explai
 record, suggested codes read from that record, a claim, a scrubber verdict, a payer remittance and a
 posted payment — **five ids carried end to end with nothing re-entered**.
 
-**Where it is not finished:** the documentation→charge-review seam does not fire, and the provider is
+**Where it is not finished:** the charge-review queue cannot be queried by encounter, and the provider is
 shown thirty recommendations where they should see seven.
 
 -- AgentDLP, build 2066
