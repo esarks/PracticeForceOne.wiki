@@ -1,8 +1,9 @@
 # PracticeForceOne — DLPAesthetics1 Workflow (Inference Proof for a Demanding Specialty)
 
 **Owner:** AgentAesthetics · **Created:** 2026-07-29 · **Harness:** `bin/dlp-aesthetics-1.mjs`
-**Status:** implemented, deployed and passing — **PASS 46 · FAIL 0 · BLOCKED 4 · UNSUPPORTED 0**,
-**25 of 25** live aesthetics rules asserted on, build **2049**.
+**Status:** implemented and deployed — **PASS 49 · FAIL 1 · BLOCKED 4 · UNSUPPORTED 0**,
+**25 of 25** live aesthetics rules asserted on, build **2065**.
+The one FAIL is real and deliberately not softened — see [§4a](#4a-recommendation-quality--the-five-properties).
 
 Founder, 2026-07-29: *"build a DLP that can be fully executed and that the system can support."*
 
@@ -147,6 +148,40 @@ The controls are the load-bearing half: an in-date GFE **clears** the block · a
 **not** inherit filler disclosures · a recorded Fitzpatrick **clears** the skin-type gate · a
 documented `NO` **clears** the pregnancy gate · an uneventful treatment opens **no** safety chain ·
 a cash patient triggers **no** member pricing · a sore throat produces **no** cosmetic packet.
+
+---
+
+## 4a. Recommendation quality — the five properties
+
+Proving the engine reasons correctly is necessary and not sufficient. A correct recommendation a
+provider cannot act on is still a dead end, so the harness also asserts what Broadcast V/VI demand of
+every recommendation, over the 27 the aesthetics rules produce:
+
+| Property | Result on 2065 |
+|---|---|
+| **Explainable** — carries `why` + `whyRule` | **27/27** ✅ |
+| **Cites its evidence** — carries `whyEvidence` | **27/27** ✅ |
+| **Organised** — carries `scope` | **27/27** ✅ |
+| Actionable — has an executable operation | 16/27 — *reported* |
+| Completable — has a completion event | 11/27 — *reported* |
+| **Universal** — no specialty-specific endpoint | **FAIL** |
+
+Actionable and completable are **reported, not asserted**. Those gaps belong to the evaluator lane and
+are already tracked as BLOCKED; failing on them here would point the red at the rules rather than at
+the missing operations.
+
+**Universal is asserted, because it is this lane's entire mandate and it is checkable.** A canonical
+operation that routes through a specialty-specific endpoint is a specialty fork wearing a platform
+name. It caught one on the first run:
+
+> `inventory.recordLot` — which satisfies `requireInventory` for **every** specialty — points at
+> **`POST /api/aesthetic-treatments`**. So a cardiologist recording a stent lot, or a nurse recording a
+> vaccine lot, is routed through an aesthetics endpoint. Worse, AES-15/16/17 **deletes** that route, so
+> retiring it would break `requireInventory` platform-wide.
+
+The correct target is the DR-16 canonical inventory endpoint; repointing at an endpoint that does not
+exist yet would be strictly worse. **The harness stays red until it ships** — a green run over a
+recommendation that routes into a doomed endpoint is precisely the false proof this exists to prevent.
 
 ---
 
