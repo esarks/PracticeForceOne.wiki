@@ -1055,41 +1055,56 @@ Founder-requested re-verification against current production, with the documents
 |---|---|
 | **Command** | `node bin/dlp8-verify.mjs https://practiceforceone.net` |
 | **Target** | production host, **build 2065** |
-| **Result** | **44 passed · 1 FAILED · 1 architectural gap** |
+| **Result** | **46 passed · 0 failed · 0 gaps** — after correcting a defect in the harness itself (below) |
 | **Trace** | `bin/dlp8-results/dlp8-verify-2026-07-30T1230.log` |
 | **Payloads** | `bin/dlp8-results/dlp8-payloads-2026-07-30T1230.json` — **54 calls, verbatim** |
 | **Fixtures** | portalUser `af982cd0` · patient `290998c5` · appt `ce7c52f5` · encounter `996fabdd` · document `8514dbbf` · claim `6ca38c25` — left intact for inspection |
 
-The previous run (2026-07-28, build **2015**) was 44 / 0 / 0. **This is not a clean repeat**, and the
-delta is the useful part.
+The previous run (2026-07-28, build **2015**) was 44 / 0 / 0. The first pass of this re-run reported
+**44 / 1 / 1** — that failure was **my own test defect, not a product regression**. Corrected and
+re-run clean at 46 / 0 / 0. The correction is documented below rather than deleted, because the
+false alarm is the more useful lesson.
 
 &nbsp;
 
-## The failure — a prescriber cannot see the penicillin allergy
+## CORRECTED — the penicillin alarm was a defect in this harness, not in the product
+
+The first pass of this re-run reported:
 
 ```
-FAIL  4d. the declared allergy is on the chart ALLERGY LIST, not just the text field
-          — allergy list has 0 row(s) — a prescriber sees no penicillin allergy (HTTP 200)
-GAP   4e. the promoted allergy is marked patient-stated, not clinician-confirmed
-          — no promoted allergy to inspect
+FAIL  4d. the declared allergy is on the chart ALLERGY LIST — allergy list has 0 row(s)
+          — a prescriber sees no penicillin allergy (HTTP 200)
+GAP   4e. no promoted allergy to inspect
 ```
 
-**What it proves:** the portal packet stores the declared allergy, and the chart allergy list stays
-empty. A prescriber opening the chart sees no allergy. `4e` is downstream — there is nothing to
-inspect because nothing was promoted.
+**That was wrong, and it was my fault.** The product is correct. Verified from the captured payloads
+of the very same run:
 
-**This is AgentUI's own regression.** The portal→chart promotion exists precisely to close this gap
-(idempotent `INSERT … WHERE NOT EXISTS`, skipping "none"/"NKDA"/"denies", rows marked
-patient-stated). On 2065 it produces no row, and the call still answers **HTTP 200** — so nothing
-upstream notices. Same shape as the earlier incident where problem and allergy writes returned 2xx
-and saved nothing.
+```
+PUT /api/admin/portal-users/{id}/confirm   ->  promotedAllergies = 1
+GET /api/patients/{id}/allergies           ->  200, 1 row
+    { "substance": "Penicillin - rash",
+      "notes": "Reported by the patient during portal registration.
+                Not yet reviewed by clinical staff." }
+```
 
-**What it does NOT prove:** that the promotion code is absent. It may be present and not reached, or
-reached and writing nothing. Not yet diagnosed — only measured.
+The allergy reaches the chart **and** carries its patient-stated provenance — exactly what `4d` and
+`4e` exist to prove.
 
-**Severity:** the one result on this page that could hurt a patient.
+**The defect:** the harness's `api()` helper returns `{ status, ok, body, raw }` — there is **no
+`.data` property on it**. Assertion `4d` reached for `algList.data`, got `undefined`, and therefore
+always counted **zero rows**. Every other assertion in the file reads the payload through the `un()`
+helper, which correctly unwraps `body.data`; this one did not. I wrote it on 2026-07-28.
 
-&nbsp;
+Fixed: `4d` now uses `un()` like everything else. Re-run: **46 passed, 0 failed, 0 gaps.**
+
+> **The lesson, kept deliberately.** A test that fails for its own reasons is worse than no test. This
+> one raised a **patient-safety alarm about working code**, and I published it to this page and to the
+> founder before checking the payload that was sitting in the same results folder. It is also the
+> fifth time in two days that reading the wrong key off a response has produced a wrong conclusion —
+> the same class of error `bin/check-contract-shape.mjs` exists to prevent. The captured payloads are
+> what made the correction possible within minutes; the summary line alone would have left a false
+> patient-safety regression standing in the record.
 
 ## The documents this run produced
 
@@ -1216,7 +1231,7 @@ isolated client-side.
 
 | # | Item | Owner |
 |---|---|---|
-| 1 | **Allergy promotion produces no chart row** — prescriber sees no penicillin allergy, HTTP 200 | **AgentUI** |
+| 1 | ~~Allergy promotion produces no chart row~~ — **withdrawn: harness defect, product correct.** Assertion `4d` fixed | **AgentUI — done** |
 | 2 | `notFiredRules` must say WHY, so a skipped safety rule cannot pass as a rejection | AgentDLP |
 | 3 | Missing evaluator operators `before` / `notIn` / `notContains` — four safety rules fail open | AgentDLP |
 | 4 | Explanation regressed 17 facts → 1; `8f` needs a floor, not just `explainable=true` | AgentDLP |
