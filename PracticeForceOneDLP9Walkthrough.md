@@ -144,6 +144,57 @@ scrubber working, not failing. A real 835 came back and the payment posted to a 
 
 &nbsp;
 
+## Where to SEE the inference advice
+
+The engine's advice is not only in this manual — it renders in four places in the product. All four
+were verified against encounter `52169769` on build 2066.
+
+### 1. The encounter right rail — the provider's surface
+
+**Kanban → a card in *Provider Documentation Incomplete* or *Ready To Sign* → the right panel.**
+
+The `documentation` section leads both lanes, above everything else:
+
+```
+documentation_incomplete   lead > documentation > nextResolution > details > …
+ready_to_sign              lead > documentation > readyToSign > nextResolution > …
+```
+
+Each row shows the title, **why** it was recommended, the resolved evidence behind it, and
+**View / Approve / Deny**. Required items are separated from suggested ones, and the sign-off block
+reports what is still outstanding.
+
+### 2. Inside the encounter form
+
+`encounter-default.json` binds a section to
+`/api/documentation-recommendations?encounterId={id}&view=encounter`, so the advice appears in the
+encounter itself rather than only on the board.
+
+### 3. The documentation work queue
+
+**Worklist** — definition `worklist/documentation`, listing
+`/api/documentation-recommendations?practiceId={practiceId}&status=open` — every open recommendation
+across the practice, not just one encounter.
+
+### 4. The API, for anyone reproducing it by hand
+
+```
+GET /api/documentation/inference?encounterId=<id>                       # preview: what WOULD be advised
+POST /api/documentation/inference?encounterId=<id>                      # compute AND persist
+GET  /api/documentation-recommendations?encounterId=<id>&view=encounter # the panel the provider sees
+GET  /api/documentation-recommendations?encounterId=<id>                # the plain persisted list
+POST /api/documentation/reconcile?encounterId=<id>                      # close what the evidence satisfies
+```
+
+On the run above: **31 recommendations from 99 rules** — the preview and the persisted list agree, and
+the panel splits them 9 required / 20 suggested.
+
+**The honest caveat:** the panel renders correctly and shows *thirty* items. Founder ruling is 5–7
+visible with the rest collapsed, and longitudinal care gaps separated from today's work. See
+*Presentation* below.
+
+&nbsp;
+
 ## The gap
 
 ### 9 — signing did not create a charge review
@@ -214,9 +265,15 @@ node bin/dlp9.mjs http://localhost:8080
 ```
 
 Every run creates its own patient (`dlp-9-<stamp>@test.practiceforceone.local`), so runs never
-collide, and **step 0 scrubs the previous run** so the demo practice never accumulates fixtures. The
-run you just did is left intact and printed at the end, so any id in this manual can be opened in the
-product — it is removed by the NEXT run, not this one.
+collide, and **step 0 scrubs the previous run** so the demo practice never accumulates fixtures.
+
+**Two durable things survive every execution:**
+
+- **The record on disk** — `bin/dlp9-results/` gets `dlp9-<timestamp>.log` (the transcript you
+  watched), `dlp9-<timestamp>.json` (every step, its verdict, and the fixtures), a `-latest` pair, and
+  one line appended to `dlp9-history.tsv` so the trend is visible without opening anything.
+- **The fixtures in the product** — because the scrub runs at the START, the run you just did is still
+  live. Every id printed at the end can be opened in the UI. The NEXT run removes them, not this one.
 
 Fixtures from the run above:
 
