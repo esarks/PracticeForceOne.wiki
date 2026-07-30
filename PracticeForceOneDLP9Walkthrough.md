@@ -18,7 +18,7 @@ walked. DLP9 is the whole spine in one run.
 > **GAP** the capability does not exist yet, or cannot be proven from here.
 >
 > A GAP is never counted as a pass. The distance between the North Star and the platform is measured
-> every run rather than assumed — which is the only reason "14 of 16" means anything.
+> every run rather than assumed — which is the only reason "16 of 17" means anything.
 >
 > **Nothing is simulated.** Every step is an HTTP call to the deployed product, and each step consumes
 > the id the previous step returned. A journey where step 11 works only because the harness handed it
@@ -33,7 +33,7 @@ walked. DLP9 is the whole spine in one run.
 | **Build** | 2066 |
 | **Target** | `https://claimsprocessing-api-jlf45pqlma-uc.a.run.app` |
 | **Harness** | `bin/dlp9.mjs` — `node bin/dlp9.mjs` |
-| **Result** | **PASS 15 · FAIL 0 · GAP 1** of 16 steps |
+| **Result** | **PASS 16 · FAIL 0 · GAP 1** of 17 steps |
 | **Money** | `claimTotalPaid 25.00 · claimBalance 0.00` |
 
 **The patient reached payment.** One gap remains, and it is named below.
@@ -44,6 +44,7 @@ walked. DLP9 is the whole spine in one run.
 
 | # | Step | Result |
 |---|---|---|
+| 0 | **The previous run is scrubbed before this one begins** | **PASS** |
 | 1 | A patient registers on the portal | **PASS** |
 | 2 | Registration becomes a patient chart | **PASS** |
 | 3 | The chart carries a problem and a medication | **PASS** |
@@ -64,6 +65,25 @@ walked. DLP9 is the whole spine in one run.
 &nbsp;
 
 ## What the run actually showed
+
+### 0 — the day starts on a clean chart
+
+```
+16 row(s) removed — portal_users:1 patients:1 encounters:1 claims:1
+                    patient_insurances:1 payments:1 clinical_orders:1
+                    patient_problems:1 patient_medications:1 source_record_events:3 …
+```
+
+Scrubbed at the **start**, not the end. Both halves of the standing instruction hold: the run you just
+did is always still there to inspect, while the ones before it stop piling up in the demo practice. It
+reuses the platform's surgical scrubber rather than deleting rows itself.
+
+**The trap this walked into first.** That scrubber is identity-scoped by a compiled-in pattern —
+`dlp-<runId>%@test.practiceforceone.local`. DLP9 was minting `dlp9.<stamp>@example.com`, which matches
+neither that nor the legacy spelling, so the teardown would have reported success and removed
+**nothing**. The scrubber's own source records DLP8 doing exactly this: ten patients accumulated in the
+demo practice for months while it reported 0 rows — *the fixtures were unreachable by the very tool
+built to remove them.* Identity moved to the canonical form, then verified across consecutive runs.
 
 ### 6 — the platform decides what the visit requires. Nobody chooses a form.
 
@@ -193,8 +213,10 @@ node bin/dlp9.mjs                      # against production
 node bin/dlp9.mjs http://localhost:8080
 ```
 
-Every run creates its own patient (`dlp9.<stamp>@example.com`), so runs never collide. Fixtures are
-**left intact** and printed at the end, so any id in this manual can be opened in the product.
+Every run creates its own patient (`dlp-9-<stamp>@test.practiceforceone.local`), so runs never
+collide, and **step 0 scrubs the previous run** so the demo practice never accumulates fixtures. The
+run you just did is left intact and printed at the end, so any id in this manual can be opened in the
+product — it is removed by the NEXT run, not this one.
 
 Fixtures from the run above:
 
