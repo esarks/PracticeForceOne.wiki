@@ -1047,6 +1047,189 @@ Exit code is `0` only when 0 steps failed; gaps do not fail the run. Every run w
 `bin/dlp8-results/dlp8-verify-<timestamp>.log` and `…-latest.log`. Source:
 `jac2024/app/com/claimsprocessing/bin/dlp8-verify.mjs`. Owner: **AgentUI**.
 
+# Re-run 2026-07-30 — build 2065
+
+Founder-requested re-verification against current production, with the documents shown.
+
+| | |
+|---|---|
+| **Command** | `node bin/dlp8-verify.mjs https://practiceforceone.net` |
+| **Target** | production host, **build 2065** |
+| **Result** | **44 passed · 1 FAILED · 1 architectural gap** |
+| **Trace** | `bin/dlp8-results/dlp8-verify-2026-07-30T1230.log` |
+| **Payloads** | `bin/dlp8-results/dlp8-payloads-2026-07-30T1230.json` — **54 calls, verbatim** |
+| **Fixtures** | portalUser `af982cd0` · patient `290998c5` · appt `ce7c52f5` · encounter `996fabdd` · document `8514dbbf` · claim `6ca38c25` — left intact for inspection |
+
+The previous run (2026-07-28, build **2015**) was 44 / 0 / 0. **This is not a clean repeat**, and the
+delta is the useful part.
+
+&nbsp;
+
+## The failure — a prescriber cannot see the penicillin allergy
+
+```
+FAIL  4d. the declared allergy is on the chart ALLERGY LIST, not just the text field
+          — allergy list has 0 row(s) — a prescriber sees no penicillin allergy (HTTP 200)
+GAP   4e. the promoted allergy is marked patient-stated, not clinician-confirmed
+          — no promoted allergy to inspect
+```
+
+**What it proves:** the portal packet stores the declared allergy, and the chart allergy list stays
+empty. A prescriber opening the chart sees no allergy. `4e` is downstream — there is nothing to
+inspect because nothing was promoted.
+
+**This is AgentUI's own regression.** The portal→chart promotion exists precisely to close this gap
+(idempotent `INSERT … WHERE NOT EXISTS`, skipping "none"/"NKDA"/"denies", rows marked
+patient-stated). On 2065 it produces no row, and the call still answers **HTTP 200** — so nothing
+upstream notices. Same shape as the earlier incident where problem and allergy writes returned 2xx
+and saved nothing.
+
+**What it does NOT prove:** that the promotion code is absent. It may be present and not reached, or
+reached and writing nothing. Not yet diagnosed — only measured.
+
+**Severity:** the one result on this page that could hurt a patient.
+
+&nbsp;
+
+## The documents this run produced
+
+Two documents on encounter `996fabdd`:
+
+| id | formType | status | version |
+|---|---|---|---|
+| `8514dbbf` | `problem_list_cf` | draft → **signed** → amended | v1 → v2 |
+| `171ebb97` | *(empty)* | draft | v1 |
+
+### The signed document, as stored
+
+```
+id            8514dbbf-68d2-40a5-a988-66405e4185fb
+formType      problem_list_cf
+formTitle     (empty)
+specialty     (empty)
+documentType  (empty)
+isModule      false
+versionNo     1  ->  2 after amendment
+answers       { "chiefComplaint": "Diabetes follow-up",
+                "footExam":       "pending" }
+```
+
+### Lifecycle, proven on these documents
+
+| Step | Observed |
+|---|---|
+| create | HTTP **201**, `draft` |
+| draft survives reload with its answers | HTTP **200**, `draft` |
+| sign | HTTP **200** → `signed`, `signedBy=008f4b9d`, `signedAt=2026-07-30 12:30:25.711` |
+| **edit after sign** | HTTP **409** — content-locked, correctly refused |
+| amend | HTTP **201** → `ae76a987` v2, `amendsInstanceId=8514dbbf`, same `rootInstanceId` |
+| original preserved | v1 answers, signer and timestamps intact |
+| encounter lists its documents | HTTP **200**, 2 documents |
+
+### Two observations about the documents themselves
+
+1. **`formTitle`, `specialty` and `documentType` are empty** on the stored record. A document with no
+   title cannot be labelled in a chart list or a panel, and is poor audit material.
+2. **The answers do not match the `formType`.** `footExam` and `chiefComplaint` are filed under
+   `problem_list_cf`. Anything trusting `formType` — a coder, an inference rule, a chart list — will
+   read this wrongly.
+
+&nbsp;
+
+## The inference engine — and where its green ticks are too generous
+
+| | assertion | observed on 2065 |
+|---|---|---|
+| 8 | infers the documentation from evidence | **24 recommendations**, rule pack **`cdie_rules v2.1`**, `persisted=true` |
+| 8a | persisted, not merely returned | store holds 24 |
+| 8b | every recommendation cites evidence that RESOLVES | 24/24 cite · **6/6** resolve against 17 stored facts |
+| 8c | each names the rule that fired | 24/24 — `BEHAV-ALCOHOL-SCREEN`, `CHRON-DM-EYE-EXAM`, `CHRON-DM-NEPHROPATHY`, … |
+| 8d | the clinician accepts the proposal | "Allergy Status" → HTTP 200, `accepted` |
+| 8e | the encounter lists its documents | HTTP 200, 2 |
+| 8f | the recommendation explains itself | `explainable=true` — **1 fact: `medications`** |
+| 8g | reports what it weighed and rejected | **considered 99 · fired 13 · rejected 86** |
+
+Captured evidence from the payload file: inference **11.6 KB** · recommendations **13.8 KB** ·
+accept 142 B · satisfy 197 B · **explain 12.9 KB**. The reasoning is inspectable after the fact.
+
+### Delta against build 2015 — the engine grew, the explanation shrank
+
+| | build 2015 | build 2065 |
+|---|---|---|
+| rule pack | `cdie-rules v1.0` | **`cdie_rules v2.1`** |
+| recommendations | 10 | **24** |
+| considered / fired / rejected | 32 / 5 / 27 | **99 / 13 / 86** |
+| cited evidence ids resolving | **17/17** | 6/6 |
+| facts in the explanation | **17** | **1** (`medications`) |
+
+Three times the rules and more than twice the recommendations is real progress. But **the
+explanation fell from 17 facts to one**, and both runs pass `8f` because it only checks
+`explainable=true`. "Because: medications" is technically an explanation and practically not one.
+**The assertion was too weak to catch this.**
+
+### A hole in `8g` that its pass line hides
+
+```
+consideredRuleCount: 99   firedRules: 13   notFiredRules: 86  ->  ["AES-BOTOX-INTENT", ...]
+```
+
+`notFiredRules` is a **flat list of ids with no reason attached** — no `unsupported`,
+`missingOperator` or `failOpen` marker anywhere in the payload. So **a rule skipped because the
+evaluator lacks an operator is indistinguishable from one that correctly did not fire.**
+
+Not hypothetical. The same-day DLPAESTHETICS1 run (46 pass / 0 fail / **4 blocked**) proves four
+safety rules are skipped for exactly that reason:
+
+| rule | missing operator |
+|---|---|
+| `AES-EXPIRED-PRODUCT` — an out-of-date lot must be a hard stop | `before` |
+| `AES-GFE-SCOPE` — treating outside the standing order | `notIn` |
+| `AES-MEDIA-RELEASE` — marketing use needs its own release | `notIn` |
+| `AES-CONSENT-CURRENT` — consent must match the modality | `notContains` |
+
+Those four land inside "rejected 86" and **`8g` still passes**. A safety rule that silently does not
+run is worse than one that is absent, because the gate looks green.
+
+**Fix:** `notFiredRules` should carry a reason per rule — `no-match` vs `unsupported-operator` — so
+`8g` can assert the valuable thing: *zero rules skipped for lack of an operator.*
+
+&nbsp;
+
+## Still passing on 2065
+
+- Portal → chart → claim with no re-keying: claim created from the coverage the portal supplied
+  (201); both insurance cards on file; billing priority 1 = Florida Blue
+- The visit ordered the lab its documentation called for — A1c (83036) on dx E11.42
+- Charge review reachable (200 rows) · ERA accepted without re-keying · payments reachable
+- The recommended follow-up became a booked appointment — 2026-08-27
+- The day is visible in the practice's analytics
+- Tenant isolation: another org cannot read the document (404) or the chart (404); the practice
+  filter returns 0 cross-practice documents
+- The build did not change mid-run
+
+Carried note: the version-chain endpoint still **ignores `?rootInstanceId`**, so the chain is
+isolated client-side.
+
+&nbsp;
+
+## Actions arising
+
+| # | Item | Owner |
+|---|---|---|
+| 1 | **Allergy promotion produces no chart row** — prescriber sees no penicillin allergy, HTTP 200 | **AgentUI** |
+| 2 | `notFiredRules` must say WHY, so a skipped safety rule cannot pass as a rejection | AgentDLP |
+| 3 | Missing evaluator operators `before` / `notIn` / `notContains` — four safety rules fail open | AgentDLP |
+| 4 | Explanation regressed 17 facts → 1; `8f` needs a floor, not just `explainable=true` | AgentDLP |
+| 5 | Documents store empty `formTitle`/`specialty`/`documentType`; answers do not match `formType` | AgentDB / AgentCF |
+| 6 | Version-chain endpoint ignores `?rootInstanceId` | AgentDB |
+
+**Method note.** Every figure here comes from a run against production and from the verbatim payload
+capture — none is inferred from an exit code. The two most important findings (`8f` thinning,
+`8g`'s missing reasons) are things **the suite reports as green**, which is the argument for keeping
+the payloads rather than trusting the summary line.
+
+&nbsp;
+
 Related: [PracticeForceOneDLP8](PracticeForceOneDLP8) (the journey's own page) ·
 [PracticeForceOneDLP7Walkthrough](PracticeForceOneDLP7Walkthrough) ·
 [PracticeForceOneDLP5Walkthrough](PracticeForceOneDLP5Walkthrough) ·
