@@ -33,10 +33,10 @@ walked. DLP9 is the whole spine in one run.
 | **Build** | 2066 |
 | **Target** | `https://claimsprocessing-api-jlf45pqlma-uc.a.run.app` |
 | **Harness** | `bin/dlp9.mjs` — `node bin/dlp9.mjs` |
-| **Result** | **PASS 14 · FAIL 0 · GAP 2** of 16 steps |
+| **Result** | **PASS 15 · FAIL 0 · GAP 1** of 16 steps |
 | **Money** | `claimTotalPaid 25.00 · claimBalance 0.00` |
 
-**The patient reached payment.** Two gaps remain and both are named below.
+**The patient reached payment.** One gap remains, and it is named below.
 
 &nbsp;
 
@@ -55,7 +55,7 @@ walked. DLP9 is the whole spine in one run.
 | 9 | A charge review appears for the signed encounter | **GAP** |
 | 10 | Coding is suggested from the canonical document | **PASS** |
 | 11 | A claim is created | **PASS** |
-| 12 | The claim is scrubbed before submission | **GAP** |
+| 12 | The claim is scrubbed before submission | **PASS** |
 | 13 | The claim is submitted | **PASS** |
 | 14 | A payer remittance is received | **PASS** |
 | 15 | A payment is posted against the claim | **PASS** |
@@ -113,6 +113,7 @@ that produces the codes.
 ### 13–15 — the money end
 
 ```
+12  scrub preview    GET /api/claim-scrub-preview?claimId= — issues listed before submission
 13  submitted        blockedSubmissions: [{ reason: "Missing rendering provider", firstPassImpact: "error" }]
 14  remittance       ISA*00*…*ZZ*MOCKPAYER…  (an actual 835)
 15  payment posted   claimTotalPaid 25.00 · claimBalance 0.00
@@ -123,7 +124,7 @@ scrubber working, not failing. A real 835 came back and the payment posted to a 
 
 &nbsp;
 
-## The two gaps
+## The gap
 
 ### 9 — signing did not create a charge review
 
@@ -138,14 +139,6 @@ charge review rather than through it, which is not the intended path.
 filter**. It returned 200 rows and the first belonged to a different encounter. An earlier version of
 this harness took `[0]` and scored a PASS on somebody else's charge review — across two separate runs,
 with the same id both times. A filter that is silently ignored turns a broken seam into a green tick.
-
-### 12 — the claim scrub preview is not a POST
-
-`POST /api/claim-scrub-preview` returns **405**. The scrub itself demonstrably runs — step 13 blocked
-the submission with a reason — so this is a shape mismatch on the preview surface, not a missing
-capability.
-
-&nbsp;
 
 ## What DLP9 got wrong before it got it right
 
@@ -164,6 +157,13 @@ was telling the truth each time.
 **An empty document satisfies a requirement and starves the coder.** The first document had no body.
 The requirement closed, the panel looked complete, and coding refused: *"Clinical note is too short
 (<40 chars)."* A journey can look finished while producing nothing billable.
+
+**A gap that was not a gap.** Step 12 was recorded as a GAP because `POST /api/claim-scrub-preview`
+returned 405. The endpoint is **GET-only** — my call was wrong, and the very next step showed the
+scrubber working, blocking the submission with a reason. A GAP means the capability does not exist;
+mislabelling a caller error as one sends somebody to build what is already there. Founder caught it by
+reading the two lines together. Same mistake as probing an endpoint and drawing a conclusion about the
+platform from how *I* called it.
 
 **The false green.** Step 9 passed twice on a charge review belonging to another encounter, because
 the endpoint ignored the filter and the harness trusted `[0]`. It was caught only by noticing the same
