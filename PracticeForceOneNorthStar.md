@@ -1,5 +1,41 @@
 # PracticeForceOne — North Star Directive
 
+> ## FOUNDER BROADCAST VIII — "One Team. One Journey. One Documentation Inference Engine." (2026-07-31)
+>
+> **Roster formalized:** the running agents are DLP, CF, UI, DB, Aesthetics, ARCH — nothing may be
+> addressed to MR7, MR8, JAC, or any retired agent; **AgentARCH owns coordination and disposition
+> of retired-lane work** (deployment, production readiness, deployment safety, and security
+> coordination are now permanently in the ARCH lane — "Coordinate. Protect the architecture. Do
+> not author clinical behavior").
+>
+> **ONE canonical journey, portal-first:** Portal → Appointment → Pre-Visit Questionnaires →
+> Evidence Collection → Arrival → Check-In → Rooming → Encounter → Inference → Recommendations →
+> Coding → Charge Review → Claim → Completion → Follow-Up → Next Appointment. The engine consumes
+> evidence continuously; by the time the provider opens the Encounter it has already evaluated the
+> scheduling reason, patient-entered history, questionnaires, medications, allergies,
+> demographics, prior documentation, and payer/org/specialty requirements. **The provider never
+> begins with a blank screen.**
+>
+> **The Encounter is the product.** "Today I still cannot clearly see the value of the
+> Documentation Inference Engine inside the Encounter. That becomes our highest priority."
+> Immediately visible inside the Encounter: recommendations with evidence and why · one-click
+> document creation · automatic section placement · auto-disappearance when satisfied · no
+> searching, hunting, or manual document selection. Every recommendation answers: why am I seeing
+> this · what evidence · what document · what happens when I complete it · why did it disappear ·
+> what next.
+>
+> **UAT/journey RESET:** all historical journeys, stale UAT scenarios, duplicate demos, and legacy
+> validation paths are deprecated; the catalog republishes around ONE objective — only journeys
+> that demonstrate evidence→inference→recommendation→action→creation→completion→disappearance
+> provider-visibly survive. "The Documentation Inference Engine is now the demonstration."
+> Specific orders: the Patient Needs Appointment lane's primary action opens Scheduling; the
+> legacy restage retires and the new staging workflow becomes the only one — the founder awaits
+> the go-ahead for the first production-quality restage.
+>
+> **Reporting:** answer first — "how does this improve the provider's experience during the
+> canonical patient journey?" No lane reports, rule counts, or database statistics. **Show, don't
+> tell.**
+
 > ## FOUNDER BROADCAST VII — "Complete the Intelligent Clinical Documentation Engine" (2026-07-30 night, consolidates VI)
 >
 > "The provider supplies clinical information. PracticeForceOne does the thinking." The provider
