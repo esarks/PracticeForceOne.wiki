@@ -1,5 +1,29 @@
 # PracticeForceOne — North Star Directive
 
+> ## FOUNDER BROADCAST VII — "Complete the Intelligent Clinical Documentation Engine" (2026-07-30 night, consolidates VI)
+>
+> "The provider supplies clinical information. PracticeForceOne does the thinking." The provider
+> never decides which document, consent, questionnaire, inventory record, coding task, or workflow
+> step — the RECOMMENDATION ENGINE owns that decision, determined automatically from evidence.
+>
+> **Priorities in order:** 1 — finish the Margaret Chen journey end-to-end without manual
+> intervention. 2 — provider cognition (every unnecessary click is technical debt; present exactly
+> what is needed when it is needed). 3 — metadata everywhere (replace switch statements, specialty
+> branches, hardcoded URLs/buttons/renderers/workflows with definitions). 4 — production stability
+> ("a feature that cannot be deployed safely is unfinished"). 5 — security ("now part of product
+> quality": deny-by-default, auth enforcement, DB hardening, security ratchets).
+>
+> **The 5-question test** (any "no" ⇒ redesign): reduces provider effort? · eliminates a manual
+> decision? · removes hardcoded logic? · reusable by every specialty? · benefits another specialty
+> unmodified? **Canonical-first:** ONE documentation repository, evidence store, recommendation
+> engine, inventory model, workflow engine, signature engine, knowledge graph, persistence model —
+> no forks, no parallel implementations, **no temporary solutions that become permanent.**
+>
+> Lane guidance unchanged from VI except sharpened: ARCH — "convert today's discoveries into
+> tomorrow's ratchets." Philosophy: optimize the provider experience, the clinical workflow, the
+> patient journey — never components, forms, or screens. Ask *"what is the provider trying to
+> accomplish,"* not *"what screen are they on."*
+
 > ## FOUNDER BROADCAST VI — "Complete the Intelligent Clinical Documentation Engine" (2026-07-30)
 >
 > **Mission: complete the Intelligent Clinical Documentation Engine.** The provider never hunts
