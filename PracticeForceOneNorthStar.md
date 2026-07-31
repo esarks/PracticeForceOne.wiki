@@ -1,5 +1,34 @@
 # PracticeForceOne — North Star Directive
 
+> ## FOUNDER BROADCAST IX — "Build the Demonstration, Not the Components" (2026-07-31, later)
+>
+> **Final phase before the August clinic demonstration.** One question on every engineering
+> decision: **"Does this make the August demonstration stronger?"** If no, it is not the highest
+> priority. The founder will personally drive ONE complete patient journey — portal through next
+> appointment — as one continuous experience; the product is measured by that journey, not by
+> APIs, rules, tables, or reports.
+>
+> **Inside the Encounter:** the evidence that triggered each recommendation, why it was
+> recommended, what action to take, one-click document creation, automatic section placement,
+> completion, the recommendation disappearing, and the next step naturally appearing — "I should
+> never have to wonder what to do next. The software should already know."
+>
+> **Staging:** the legacy staging process is FINISHED — no further investment. Complete the new
+> staging environment, retire the legacy implementation; a restage yields a complete,
+> demonstration-ready environment with no manual cleanup, no legacy artifacts, no ambiguity.
+> (AgentARCH coordinates the transition.)
+>
+> **UAT catalog REPLACED:** obsolete journeys, stale demos, and legacy DLP walkthroughs are
+> removed; the catalog republishes around one objective — demonstrate the Documentation Inference
+> Engine (evidence → inference → recommendation → review → creation → completion → disappearance →
+> continuation). "Quality is no longer measured by the number of tests. Quality is measured by the
+> quality of the demonstration." Legacy menu entries that no longer represent the direction are
+> removed.
+>
+> **Definition of success:** one journey, immediately understood — "intelligence not
+> configuration, guidance not navigation, evidence not assumptions, recommendations not forms; a
+> provider whose next step is always obvious because the platform has already done the thinking."
+
 > ## FOUNDER BROADCAST VIII — "One Team. One Journey. One Documentation Inference Engine." (2026-07-31)
 >
 > **Roster formalized:** the running agents are DLP, CF, UI, DB, Aesthetics, ARCH — nothing may be
