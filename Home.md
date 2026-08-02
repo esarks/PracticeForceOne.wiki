@@ -178,6 +178,12 @@ This wiki contains comprehensive documentation for JAC (Java Architects Companio
 ### [PracticeForceOnePracticeEHR.md](PracticeForceOnePracticeEHR.md)
 **PracticeForceOne™ Practice EHR Replacement Plan**
 
+### [PracticeForceOneReCenterKanban.md](PracticeForceOneReCenterKanban)
+**ReCenter Kanban — Why These Lanes**
+- Rationale for every lane in ReCenter Medical LLC (23) and ReCenter Oasis LLC (16), and why seven claims lanes are deliberately absent from a cash-pay board.
+- How a practice-scoped lane catalog resolves through PracticeContext, and why deleting one blanks that board rather than inheriting another.
+- The honest limitation: lane ids are still engine built-ins, so a renamed lane behaves as the lane it renames.
+
 ### [PracticeForceOneKanban.md](PracticeForceOneKanban.md)
 **Dashboard Kanban Workflow Plan**
 - Assessment and implementation plan for a Dashboard Kanban that directs users to the next patient-to-cash work item by role.
