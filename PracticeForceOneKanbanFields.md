@@ -148,7 +148,19 @@ primary CTA** (that lives in `nextResolution`/the card); buttons are **text-labe
 
 ## 4. Field resolution — what `field:` can name
 
-A `field` binds to the card payload the board API emits (`data.workItems[]`), with three forms:
+**⚠ THE CARD FACE BINDS THE VIEW-MODEL, NOT THE RAW API PAYLOAD.** The board transforms each
+work item into a per-entity-type view-model before rendering, and the property names differ.
+Measured on the live showcase (2026-08-07): binding the raw payload names `dob`/`email`/`status`
+rendered nothing while `entityType` rendered — the view-model for a `portal_registration` card
+carries `patientDob`, `practiceName`, `priority`, `ownerRole`, `dueAt`, `ageMinutes`,
+`portalUserId`, `registrationStatus`, `reviewTypeLabel`, `appointmentLinked`, `nextAction`,
+`blockers`, `chips` … but never `email` or raw `status`. When a bound field renders empty on a
+card that plainly has the data, the NAME is wrong for the view-model — find the card builder in
+`kanban.js` (search the lane's `reviewTypeLabel`-style constant) and bind what it actually sets.
+Panel `details`/`custom`/`technical` sections additionally fall back to the patient context
+(`ctx.p`), so patient-chart fields resolve there that the card face cannot see.
+
+A `field` binds to the card's view-model properties, with three forms:
 
 - **Plain name** — `patientDob`, `phone`, `providerName`…
 - **Dotted path** — `nextAction.label` walks nested objects
