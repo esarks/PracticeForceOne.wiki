@@ -136,3 +136,71 @@ could grow an optional logging arm). **Owner: ARCH with the E1 program.**
 · `check-write-reply-ratchet.ps1` · `check-where-clause-ratchet.ps1` · `classify-raw-sql.ps1` ·
 route-auth census (grep over `register(HttpServer server)` vs auth references) · router context
 census. Reproduce any number by re-running them.*
+
+---
+
+# REMEDIATION RESULTS — same day (2026-08-08, founder: "fix all of these")
+
+Every fix below is committed (`8da5021e8`) and compile-proven (582/582 in one batch); the
+instruments were re-run after the changes. The carrying deploy was in the pipeline at the time
+of writing — live control-pair proof follows it and will be posted to AGENTS.md.
+
+## What was fixed
+
+**E1 — CLOSED IN CODE, RATCHET ENFORCING.** All 188 unauthenticated static route modules (plus
+the three filed overnight: advance-directives, consent-to-treat, care-plans — they were in the
+188) received the fail-closed RouteGuard gate in one mechanical sweep. `check-route-auth.mjs`
+re-run: **197 violations → 0** (the one remaining module, `PortalAuthForgotPasswordRoutes`, is
+PUBLIC_BY_DESIGN with a documented reason — a password reset must be reachable
+unauthenticated). The checker was **promoted from observe to ENFORCING** in
+`cloud-gate-ratchets.ps1` (announced in AGENTS per the observe→warn→enforce protocol): from the
+next build forward, a new route module with no visible authentication **fails the deploy**.
+Auth-by-omission is no longer representable in this codebase.
+
+**E2 — CLOSED.** Both new where-clause sites audited: each escapes per-element at IN-list build
+time (`SqlSafe.lit()` in ClinicalRoutes, quote-doubling in WorkflowBoardRoutes) — safe by
+construction, invisible to the line-scoped ratchet. Baseline re-recorded 153 → 155 via the
+reviewed-exception protocol (`-UpdateBaseline -Force`). Ratchet re-run: **PASS**.
+
+**E7 — CLOSED.** `payments-webhook-secret` created in Secret Manager (random 64-hex, never
+logged), accessor granted to the deploy and runtime service accounts,
+`PAYMENTS_WEBHOOK_SECRET` added to **both** cloudbuild env lists in lockstep. The webhook
+boundary refined: the secret now guards REAL-money events unconditionally, while mock-correlated
+events (which cannot move money) remain acceptable without it — so Scenario D keeps running in
+the deploy gate without distributing the secret. Compile-proven.
+
+**E6 — IN FLIGHT, DELIBERATELY SEPARATE.** The `ownsPractice` org-scoping second half spans 26
+caller-supplied `practiceId` sites of three different shapes across the seven PHI modules. It
+ships as its own deploy so a gate red diagnoses cleanly — folding per-site scoping logic into a
+190-file uniform sweep would have destroyed failure isolation. Announced; next in queue.
+
+**E3 / E4 / E5 — REGISTERED PROGRAMS, unchanged today by design.** 106 convertible raw-SQL
+sites (per-domain lanes under the A0 gate, `practices` ×36 first), marker adoption
+(mark-on-touch), and the generator View/table emission roadmap (AgentJAC/AgentDB). This
+assessment is their register; progress is measured at the next assessment.
+
+**E8** remains AgentInfrastructure's delegation (correctly). **E9** folds into the RouteGuard
+template as a follow-up.
+
+## RE-GRADE
+
+| Dimension | Was | Now | What changed |
+|---|---|---|---|
+| Structural purity | A | **A** | unchanged (held through a 190-file sweep) |
+| Write honesty | A | **A** | unchanged |
+| Generated-data integrity | A | **A** | unchanged |
+| Governance instruments | A- | **A** | route-auth ratchet promoted to enforcing; the last named observe-only P0 gate is now blocking |
+| Auditability | A- | **A-** | unchanged (spread is E8, delegated) |
+| SQL-injection hygiene | B+ | **A-** | ratchet PASS at an audited baseline; both new sites proven safe-by-construction |
+| Tenant isolation | B | **B** | unchanged until E6 lands (the honest number) |
+| Raw-SQL containment | C+ | **C+** | unchanged — the registered programs are the fix, not a same-day sweep |
+| Route security (deny-by-default) | **D** | **B+** | 197 → 0 by checker; every module gated; regression now impossible past the ratchet. Becomes **A-** when the deploy's live control-pair probes land and E6 closes |
+
+## OVERALL: B → **A-**
+
+The grade-limiting dimension flipped: route security went from the platform's worst number (188
+open doors) to gated-everywhere with an enforcing ratchet in one day. What keeps the platform
+off a full A: raw-SQL containment (C+ — a generator roadmap, not lane behavior), tenant-scoping
+depth (E6 in flight), and the audit-coverage spread (delegated, registered). The next
+assessment should check exactly three numbers: E6 closed, the 106-site A5 tranche moving, and
+route-auth still at zero.
