@@ -1,3 +1,8 @@
+> **CURRENCY NOTE (2026-08-08):** the current assessment is
+> [practiceforceoneArchitectureAssessment08-08](practiceforceoneArchitectureAssessment08-08)
+> (overall A-; E1/E2/E6/E7 remediated with live proof; E3/E4/E5/E8/E9 program in flight).
+> This 7-26 page remains the lane charter and the §5 historical queue record.
+
 # PracticeForceOne Architecture Assessment — 2026-07-26
 
 Deep-dive assessment of `jac2024/app/com/claimsprocessing` for (1) architectural purity, (2) JAC-pattern adherence, and (3) artifact relevance. All findings are from fresh evidence gathered 2026-07-26: the four guardrail scripts were run live, plus targeted static scans of `server/`, `util/`, `data/`, and the repository root.

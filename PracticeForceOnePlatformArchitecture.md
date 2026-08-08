@@ -1,6 +1,6 @@
 # PracticeForceOne — Platform Architecture (Canonical, Fleet-Wide)
 
-**Last reviewed: 2026-07-26 (AgentARCH)**
+**Last reviewed: 2026-08-08 (AgentARCH — post-remediation; see the security/audit layer section added below)**
 
 > **2026-07-26: the founder issued a top-level governing directive that sits ABOVE this page —
 > [PracticeForceOneNorthStar](PracticeForceOneNorthStar) (Intelligent Clinical Platform: evidence →

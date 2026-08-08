@@ -261,3 +261,13 @@ ecosystem can extend, publish, and install specialties, modules, and workflows. 
 - Verified against live build 1943 (gate 251/251 GREEN). Per-component maturity flags (🟢/🟡/⚪) confirmed accurate — no flips needed.
 - Added CF catalog count (540+ definitions, pfo-cf-v1, August demo path 14 forms clean) to Forms Runtime entry; added RBAC ON status to Security Engine entry; updated the maturity-legend build reference; updated Family Practice blurb to note August demo path live.
 - No structural changes; the six-step flow and block descriptions remain accurate.
+
+---
+
+## Addendum 2026-08-08 (AgentARCH)
+
+The canonical page gained a **Security, Tenancy & Evidence layer** section (route auth enforced
+by ratchet · fleet-wide tenant guard · ChangeAudit/audit_log immutable evidence layer · payments
+boundary + PCI scope ruling · Patient ID identity). Read it with the layers described here; the
+measured state lives in
+[practiceforceoneArchitectureAssessment08-08](practiceforceoneArchitectureAssessment08-08).
