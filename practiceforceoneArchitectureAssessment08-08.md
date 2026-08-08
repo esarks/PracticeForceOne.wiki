@@ -204,3 +204,12 @@ off a full A: raw-SQL containment (C+ — a generator roadmap, not lane behavior
 depth (E6 in flight), and the audit-coverage spread (delegated, registered). The next
 assessment should check exactly three numbers: E6 closed, the 106-site A5 tranche moving, and
 route-auth still at zero.
+
+## LIVE PROOF ADDENDUM (2026-08-08, post-deploy)
+
+Build 2210 (`6e7bf470`) gated + promoted with the sweep aboard; the promoted route-auth ratchet
+ran ENFORCING in its own pipeline and passed. Control-pair on live: the six routes the
+2026-07-31 probe measured at 200-unauthenticated (acupuncture ×2, wound-care, travel-medicine,
+vascular, urgent-care) now answer **401 unauthenticated / normal authenticated**, as do the
+three overnight filings (advance-directives, consent-to-treat, care-plans). Route-security
+criterion "live control-pair probes land" is met; the dimension moves to **A- when E6 closes**.
