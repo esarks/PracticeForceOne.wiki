@@ -249,3 +249,14 @@ the E1 sweep + ratchet promotion + webhook-secret wiring (+450) — plus ~450 li
 assessment, and status documentation. For scale: 2,241 authored lines closed the platform's
 largest security exception and built its audit evidence layer; the 188-module sweep itself was
 ~380 of those lines because the fix was a *template*, not per-module invention.
+
+## E6 LIVE PROOF ADDENDUM (2026-08-08, build 2211)
+
+E6 executed FLEET-WIDE, not just the PHI seven: `RouteGuard.ownsPracticeParam` (one line after
+every gate; caller-named practiceId honoured only when the token's org owns it; fail-closed;
+pool-safe) swept onto **all 219 gate sites across 195 modules**. Build 2211 gated + promoted.
+Four-way live probe (wound-care sample): own practice **200** · foreign practice **403** ·
+no param **200** · unauthenticated **401**. **Route security: B+ → A-** (both criteria met).
+Registered residual for the next assessment: body-borne practiceId on bare-module write paths
+(per-site), and the E3/E4/E5/E8/E9 program queue in flight. **Overall grade holds at A- with
+route security no longer the limiting dimension — raw-SQL containment now is.**
