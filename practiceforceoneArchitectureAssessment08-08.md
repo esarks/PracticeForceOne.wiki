@@ -213,3 +213,39 @@ ran ENFORCING in its own pipeline and passed. Control-pair on live: the six rout
 vascular, urgent-care) now answer **401 unauthenticated / normal authenticated**, as do the
 three overnight filings (advance-directives, consent-to-treat, care-plans). Route-security
 criterion "live control-pair probes land" is met; the dimension moves to **A- when E6 closes**.
+
+## CODE-SIZE METRIC (added on founder request, measured 2026-08-08)
+
+Line counts by bucket (`wc -l`, working tree at `ff7242467`). "Generated" = emitted by the JAC
+generator from the authored XML; it is never hand-edited (Architecture Rule #5) and regenerates
+in-cloud on every deploy. Everything else is authored — in this repo, authored means
+agent-written under founder direction.
+
+| Bucket | Lines | Files | Nature |
+|---|---:|---:|---|
+| `data/*.script` (CRUD/JEO layer) | **622,372** | 246 | **GENERATED** by JAC from the DDL XML |
+| `data/*.xml` (DDL — the source of truth the generator reads) | 40,832 | | authored |
+| `util/*.script` (route modules, engines, helpers) | **235,385** | 561 | authored |
+| `server/*.script` (router — registration only) | 10,130 | 1 | authored |
+| `ui/public` (JS/HTML/CSS) | 169,802 | | authored |
+| `bin/` (tooling, guardrails, probes, harnesses) | 81,107 | | authored |
+| `tests/` | 35,882 | | authored |
+| `ddl/schema/*.sql` | 7,315 | | authored |
+| `pipeline/` (cloud build + gates) | 3,941 | | authored |
+| **Total application tree** | **~1,206,766** | | |
+
+**The ratio that matters:** the generated CRUD layer is **622k lines — roughly 52% of the
+tree — produced from 41k lines of authored XML**, a ~15:1 leverage ratio. That is the platform
+thesis in one number: the durable relational spine is emitted, not maintained. The authored
+~584k lines split ~40% engines/routes, ~29% UI, ~14% tooling/guardrails, ~6% tests — a
+notably high tooling share, which is why this assessment could be *measured* rather than
+estimated.
+
+**What AgentARCH itself wrote in this assessment cycle (08-07 → 08-08), by commit:**
+`+2,241` lines of code — the Enterprise Patient Audit platform (capture helper, reporting/
+reversal module, immutability DDL, verify probe: +1,677), the pool-sidecar fix (+53), the
+staging-GUC fix (+13), the per-request correlation fix (+17), the PHI-seven gates (+31), and
+the E1 sweep + ratchet promotion + webhook-secret wiring (+450) — plus ~450 lines of rulings,
+assessment, and status documentation. For scale: 2,241 authored lines closed the platform's
+largest security exception and built its audit evidence layer; the 188-module sweep itself was
+~380 of those lines because the fix was a *template*, not per-module invention.
