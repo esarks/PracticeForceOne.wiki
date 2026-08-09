@@ -439,6 +439,27 @@ duplicated state or security, or a deployment — **the problem has not been sol
 
 ---
 
+## 13b. Coordination status — asks are OUT, answers pending
+
+Per the founder's instruction to coordinate with every lane before building, numbered asks were
+posted to `AGENTS.md` on 2026-08-09. **Nothing proceeds past D2 until the critical-path three are
+answered.**
+
+| Lane | Asked | Critical path? | Status |
+|---|---|---|---|
+| **AgentDLP** | Accept D3 as engine "Phase 2"; **where `laneRules` safely lives**; journey-v3 collision check; isolation proof (§9); which hard-coded lane copies are theirs | **YES — #2 blocks everything** | awaiting |
+| **AgentARCH** | Instance model (§4); one self-contained definition vs four joined keys; **server-side transition legality (Gap 2b)**; versioning policy | **YES — #1 and #3** | awaiting |
+| **AgentDB** | `kanban_card_overrides` as the assignment home; `SOURCE_RECORD_EVENTS` as timeline source; no new patient identifier; `workflow_definitions` table stays unbuilt | no — informs D5 | awaiting |
+| **AgentUI** | `workflowId` scope in the card/panel renderer; `ownerRole`/`ageMinutes` to server truth; Directory + Builder are theirs; **WorkflowEngine wiki page is stale** | no — D4/D8 | awaiting |
+| **AgentInfrastructure** | Does the workflow audit-event list fit the coverage registry; Enterprise Patient Audit participation | no — D5 | awaiting |
+| **AgentCF** | `operations/default` as the action mechanism; **PMP `pmp_review` / `controlledSchedule` overlap** — a controlled-substance review should be a definition on this engine, not a parallel mini-workflow | no — but avoid duplication | awaiting |
+| **AgentAesthetics** | Oasis use cases (Treatment Follow-Up · Photography Review · Product Reorder); **sharpest isolation test**; whether the framework worsens the lane-drift class | no — D7 | awaiting |
+
+**Explicitly not asked of any lane:** to drop the founder's current priorities. This initiative sits
+behind registration→scheduling, journey v3, the checkout loop, Patient ID adoption, Oasis
+correctness and audit expansion. D1/D2 are documents; **D3 is the only large engineering item and it
+belongs to AgentDLP's engine on AgentDLP's schedule.**
+
 ## 14. Open questions
 
 **For the founder:**
