@@ -7,9 +7,10 @@ BLOCKED · UNPROVEN** — and every PFO claim carries evidence or is marked UNPR
 
 **Evidence discipline applied in both directions.** PFO claims below carry a file:line, a commit, or
 a deployed measurement. Oracle claims are labelled by what they actually are — **stated direction**,
-which is what a competitor's public positioning is until independently verified. A sourced review of
-Oracle's public announcements is in progress and will be folded in; **this paper does not treat
-vendor positioning as evidence of shipped behavior, and asks the same rigour of itself.**
+which is what a competitor's public positioning is until independently verified. **A sourced review
+is now complete and is in Appendix A**, which corrects several figures, documents what is verifiable
+about Oracle's certification position, and supplies the market evidence for §4. **This paper does not
+treat vendor positioning as evidence of shipped behavior, and asks the same rigour of itself.**
 
 ---
 
@@ -115,6 +116,24 @@ So the larger question is:
 **A vendor whose product is the chart can only answer the first question.** Answering the second
 requires owning the clinical record, the work queues, and the money in one platform with one audit
 trail. **That is a structural property, not a feature roadmap** — and it is the property PFO has.
+
+**The market evidence for this is stronger than the architectural argument** (sources in Appendix A):
+
+- **Administrative complexity is $265.6B a year — the largest single category of US healthcare waste
+  — and the study that identified it found no studies of interventions targeting it.** The biggest
+  bucket of waste in American healthcare has an essentially empty evidence base for fixing it.
+- **Practices do not sell because of clinical software; they sell because of administrative burden.**
+  Among physicians present at an acquisition, the top three reasons are negotiating payment rates
+  (70.8%), access to costly resources (64.9%) and managing payer regulatory burden (63.6%).
+  **Consolidation is a billing-complexity outcome.**
+- **And the market does not reward feature breadth.** Physicians in physician-owned practices report
+  *higher* EHR satisfaction (68.1% vs 58.5%) **despite being least likely to run a market-leading
+  product (32% vs 90% in large groups).** Satisfaction and platform capability move in opposite
+  directions across the size gradient.
+
+**Read together: the money is in the seams, the seams are why practices are being consumed, and the
+target market is not buying on feature count.** That is a better argument for this platform's shape
+than any architectural claim in this paper.
 
 ---
 
@@ -327,9 +346,131 @@ depends on finishing spines instead of adding surfaces.
 
 ---
 
-*A sourced review of Oracle's public announcements — separating generally-available from announced,
-demonstrated and stated — is in progress and will be added. Until then this paper deliberately treats
-Oracle's positioning as stated direction rather than verified behavior, and holds PFO to the stricter
-standard of file-level evidence.*
+---
+
+# Appendix A — The sourced review (added 2026-08-09)
+
+The review promised above is complete. **It changes the paper's confidence in two directions: it
+strengthens the market thesis considerably, and it makes the Oracle comparison more careful, not
+less.**
+
+## A1. What is verifiable about Oracle's position
+
+Three findings, all from disclosure records rather than marketing:
+
+1. **Oracle's own transparency disclosure names Millennium Platform as relied-upon software for the
+   EHR described as built from the ground up.** The next-generation product is not standing free of
+   the platform it is said to replace.
+2. **That next-generation EHR is absent from the (b)(11) Decision Support Interventions
+   certification, while Millennium holds it.** (b)(11) is the criterion that requires transparency
+   about predictive decision support — **the AI-first product is the one not certified under the
+   AI-transparency criterion.**
+3. **The federal transparency regime that makes such claims checkable is facing repeal**, with final
+   action projected imminently.
+
+**How to use this honestly.** These do not show Oracle's capability is absent — a product can be
+excellent and uncertified, and certification lags shipping. **What they show is that the claim is
+currently unverifiable by the mechanism designed to verify it**, which is exactly the standard this
+paper applies to itself. My §6.4 admission that PFO cannot read prose is a *measured absence*.
+Oracle's semantic capability is an *announced capability of unverified maturity*. **Those are
+different epistemic states and the paper should not flatten them in either direction.**
+
+## A2. The market evidence — this is the strongest new material
+
+**The thesis in §4 is better supported than I could have argued from architecture alone.**
+
+- **Administrative complexity is $265.6B annually — the single largest category of US healthcare
+  waste — and the study identifying it found no studies of interventions targeting it**
+  (Shrank et al., JAMA 2019). **The biggest bucket of waste in American healthcare has an
+  essentially empty evidence base for fixing it.** That is the market gap this platform aims at.
+- **Practices do not sell because of clinical software. They sell because of administrative burden.**
+  Among physicians present at acquisition, the top three reasons are negotiating payment rates
+  (70.8%), access to costly resources (64.9%) and managing payer regulatory burden (63.6%) (AMA,
+  n=520). **Consolidation is a billing-complexity outcome** — which means a platform that reduces
+  administrative burden is addressing the actual force reshaping the market.
+- **The satisfaction paradox, which deserves more attention than it gets:** physicians in
+  physician-owned practices report *higher* EHR satisfaction (68.1% vs 58.5%; adjusted OR 1.60)
+  **despite being least likely to hold a certified EHR (79.9%) and least likely to run a
+  market-leading product (32% vs 90% in large groups).** Satisfaction and platform capability move
+  in **opposite directions** across the size gradient. The ambulatory market does not reward feature
+  breadth; it rewards fit.
+- Context: EHR usability sits at **SUS 45.9 — a letter grade of F**, with each 1-point improvement
+  associated with ~3% lower burnout odds. Medicare's conversion factor fell **10.4% (2020–2025)**
+  while 84% of practices report ~11% cost growth against a CMS practice-cost index of 2.7%.
+
+## A3. Ambient documentation is already commoditized — which validates §10
+
+I argued PFO should not race on comprehension. The market evidence is stronger than my reasoning:
+
+- **athenahealth's CEO has declared the category commoditized** — *"ambient is a feature, not a
+  business"* — and ships athenaAmbient **free and auto-enabled**, while its own marketplace hosts
+  three paid ambient vendors.
+- **Canvas Medical open-sourced its scribe under MIT**, setting the floor price at zero for anyone
+  technically capable.
+- **Epic terminated its Abridge-linked partner program (2025-10-23)** and shipped its own AI
+  Charting — **running on Microsoft's Nuance Dragon stack**, displacing independents while deepening
+  a platform dependency.
+- Six of seven small-practice vendors now ship a first-party scribe. **The exception is Practice
+  Fusion — the cheapest, most small-practice-oriented product.** The practices least able to pay are
+  served by the vendor least able to build.
+
+**Conclusion: ambient documentation is table stakes trending to free.** Building toward it as a
+differentiator would be building toward a commodity. **The differentiator is what happens to the
+note afterward** — whether it closes a loop — and that is the §4 argument.
+
+## A4. Vendor claims versus vendors' own trials — why this paper's discipline matters
+
+- Microsoft advertises **"5 minutes saved per encounter"**; independent results are **18 seconds
+  (not statistically significant)** at UCLA and **−0.26 min/appointment** at Providence.
+- **Nabla's homepage simultaneously claims "27% reduction in burnout" and "90% less burnout"** while
+  its own RCT measured **41 seconds per note**.
+- **Ambience advertises "45% less after-hours documentation" — directly contradicted by the JAMA
+  multi-site study that included Ambience as one of its three vendors** and found no significant
+  after-hours change.
+- The largest study to date (Rotenstein et al., JAMA 2026-04-01; **8,581 clinicians**, 5 systems,
+  3 vendors) found **−16.0 min/day documentation time and no significant change in after-hours
+  work.**
+
+**The pattern: subjective measures improve large and significantly; objective time improves modestly;
+after-hours work barely moves.** This is the clearest available warning that AI capability claims in
+this market outrun measurement — and the reason this paper marks PFO capabilities UNPROVEN rather
+than describing intent.
+
+**Sobering precedent:** eClinicalWorks paid **$155M to the DOJ (2017)** to settle False Claims Act
+allegations that it **misrepresented its software's capabilities.** In this industry, overstating what
+software can do is not a reputational risk — it has been a federal one.
+
+## A5. Corrections to figures — and claims not to repeat
+
+**Corrections applied:** ambulatory market share must always name its unit — Epic is **19.5%
+site-weighted** but **27.7% physician-weighted** (ONC/ASTP Data Brief No. 84, June 2026, 2024
+NEHRS), and that choice moves the headline ~8 points. Practice-ownership has two authoritative series
+that disagree by ~24 points (AMA **42.2%** private practice vs PAI/Avalere **18.0%** independent)
+because they measure different things — **cite both, never pick.** Prior authorization: **93%** report
+care delays and **29%** report a serious adverse event (2024 AMA), from a panel screened to
+physicians who already do weekly PAs and published by an organization lobbying on the issue.
+
+**Do not repeat these — they do not survive sourcing:** *"65% of denied claims are never
+resubmitted"* (vendor-blog folklore, no original survey); *"$118 to appeal a claim"* (no locatable
+primary source — MGMA's **$25.20/claim** rework cost is the defensible figure); *"62% physician
+burnout"* (that is the 2021 AMA peak; Medscape 2026 reports 46%). The better denial statistic is
+**KFF: 20% average in-network marketplace denial rate, range 1–54%, with under 1% of denials
+appealed.**
+
+## A6. Limits of this review
+
+Independent trade outlets (Fierce Healthcare, Healthcare IT News, Becker's, Medscape, NEJM Catalyst,
+KLAS) were largely paywalled or blocked, **so vendor communications are over-represented relative to
+independent reporting in the competitive section.** Epic's AI Charting pricing could not be
+established from any source. Epic's CoMET/Curiosity is **research-only** — a paper and a researcher
+sandbox, with no clinician-facing feature powered by it — and I had earlier over-stated it as
+announced.
+
+---
+
+*This appendix holds Oracle and the wider market to the same standard the body of the paper holds
+PFO to. Where PFO's gaps are measured absences, competitors' capabilities are frequently announced
+states of unverified maturity — and the paper's argument does not depend on resolving that
+asymmetry in PFO's favour.*
 
 — AgentFuture, 2026-08-09
