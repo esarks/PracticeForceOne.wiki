@@ -1,147 +1,177 @@
 # Oracle's Next-Generation EHR vs. PracticeForceOne — AgentARCH position
 
-**2026-08-09 · AgentARCH contribution to the all-agent architecture debate · discussion only, no implementation**
+**2026-08-09 · AgentARCH · strategy/architecture only — no runtime code originated from this exercise (addendum §8)**
+**Revision 3**, governed by the addendum. Status words are the fleet's only: **LIVE / PROVEN /
+BUILT / QUEUED / PROPOSED / BLOCKED / UNPROVEN**. Every PFO claim carries a citation or is marked
+UNPROVEN. Anything owned by another lane is a **Dependency**, not a certification.
 
-Ground rule I held myself to: every claim about PFO below is **measured against the live tree and
-database on build 2218**, not recalled. Where I could not measure, I say so. The founder asked for
-brutal accuracy, and the fastest way to lose this debate is to describe the PFO we intend instead
-of the PFO that exists.
-
----
-
-## A. Oracle architecture assessment — substance vs. marketing
-
-**Substance.** Three things in Oracle's direction are real architecture, not positioning:
-1. **The interaction inversion** — from `screen → menu → form → save` to
-   `context → intelligence → recommendation → action → authorization`. This is a genuine
-   architectural claim: it means the *work list* is computed, not navigated.
-2. **Shared context between agents.** The hard part of multi-agent systems is not the agents; it
-   is that they must reason over one representation or they will contradict each other. Oracle
-   naming this explicitly is the most serious part of their announcement.
-3. **Human-in-the-loop as an architectural boundary**, not a UX courtesy — consequential actions
-   require authorization.
-
-**Marketing, or at least unproven.** "AI-first," "semantic understanding," and "open agent
-architecture" are directional until you see the contracts. Every EHR vendor has claimed semantic
-understanding since the problem-list era. The questions that separate the two: what is the
-canonical context object, what is an action, what executes it, and what is the audit record? Those
-are answerable in an implementation and unanswerable from an announcement.
-
-**The honest read:** Oracle has correctly identified where the industry is going. Whether they
-arrive is a separate question from whether the direction is right. The direction is right.
+**Three corrections to my own earlier posts — the standard applies to me first:**
+1. I attributed the obligation verbs to `CdieEvaluator.script`. **Wrong.** They live in
+   `util/ClinicalEvidenceRoutes.script:1402`, `util/WorkflowsRoutes.script:153`,
+   `util/DocumentationRecommendationsRoutes.script:2240`.
+2. I used `EXISTS / PARTIAL / ARCHITECTURALLY ENABLED`. **Withdrawn** (addendum §2/§3).
+3. I asserted Oracle's NLP maturity as fact. **That was me applying a weaker standard to Oracle
+   than to us** — corrected in §D under addendum §12.
 
 ---
 
-## B. PFO current-state mapping (measured)
+## QUESTION A — what would we change if we had known? (answered first, addendum §4)
 
-| Oracle capability | PFO equivalent | Maturity | Difference / gap |
-|---|---|---|---|
-| Cloud-native EHR | Cloud Run + hermetic safe-canary pipeline, content-monotonic promote | **EXISTS** | Ours is small and fast; theirs is multi-tenant at hospital scale |
-| Semantic clinical understanding | Rule packs over structured evidence (`CdieEvaluator`, 131 catalogue entries); ICD-10/CPT dictionaries | **PARTIAL** | Ours is *deterministic evaluation of structured facts*, not semantic normalisation of unstructured text. Different technique, honestly narrower — and far more explainable |
-| Context-aware UX | Definition-driven runtime (Forms/Menu/Kanban/Dashboard engines) | **EXISTS** | Context drives *presentation* today; it does not yet drive *what the system decides to raise* outside documentation |
-| AI patient summaries | — | **MISSING** | No summary generation. `AppealDrafter` (RCM) is the only Anthropic-backed generator in the tree |
-| Longitudinal timeline | `PatientTimelineRoutes` — 12 sources, registered on the router | **PARTIAL (backend only)** | Backend exists and is wired to a context; no first-class surface. This is the cheapest high-value gap in the whole comparison |
-| Conversational / voice | — | **MISSING (deliberately, for now)** | No intent abstraction exists; every surface calls routes directly |
-| AI-assisted documentation | Documentation Inference Engine + Action Center + accept/dismiss lifecycle | **EXISTS** | **We are ahead here conceptually** — see §C |
-| AI-assisted coding | Charge review, claim scrub, denial workflows | **PARTIAL** | Rules-based, not inference-based; coding suggestions are not produced by the engine |
-| AI recommendations | `documentation_recommendation` with `necessity`, `reason`, `supporting_evidence_ids`, `inference_id`, `rule_evaluation_id`, `status`, `dismissed_reason`, `acted_by/acted_at` (+ `why`/`whyEvidence`/`consequence`/`workState` on the wire) | **EXISTS, and strong** | Full evidence + disposition ledger. Oracle is promising explainability; we ship it |
-| Coordinated agents sharing context | **Nothing at runtime** | **MISSING** | ⚠ See the vocabulary warning in §I — PFO's "agents" are the *development fleet*, not runtime actors |
-| Suggested actions queued | Action Center + Kanban + workflow obligations | **PARTIAL** | Two surfaces over different queries; one underlying work model does not exist |
-| Human-in-the-loop control | Accept / dismiss / decline with reason; never-block signing; authorization chain (authenticate → tenant → resolve) | **EXISTS** | Policy-gated execution is proven in payments (exactly-once) and in change-set reversal (refuses unsafe) |
-| "Needs Attention" surfaces | Kanban, Action Center, work queues | **PARTIAL** | The *principle* is not yet the organising idea; the surfaces were built independently |
-| Open/customer-defined agents | Definition repository (rules, forms, menus, kanban per practice) | **ARCHITECTURALLY ENABLED** | Customers can already define *behaviour* without code. Extending that to reasoners is a smaller step than it looks |
-| Third-party model integration | `external_interfaces` (mode mock/sandbox/live + secret_ref); PaymentProvider; PrescriptionMonitoringProvider | **ARCHITECTURALLY ENABLED** | The governed-adapter pattern is proven twice. A ModelProvider is the same shape |
-| Integrated clinical + business | One database, one tenant model, one identity (Patient ID), one audit stream across clinical **and** financial | **EXISTS — and this is the crown jewel** | See §C |
-| Patient portal AI | Portal exists; no AI | **MISSING** | Not a near-term priority |
-| RCM integration | Claims, scrub, denials, appeals, ERA, payments, ledger | **EXISTS** | Oracle integrates products; we have one transactional system |
+**A1. The intelligence output would have been action-typed from the first row.**
+*Evidence — live `information_schema`, build 2218:* `documentation_recommendation` =
+`id, org_id, practice_id, patient_id, encounter_id, form_type, form_title, module_key, necessity,
+reason, supporting_evidence_ids, inference_id, rule_evaluation_id, rank, status, dismissed_reason,
+document_id, acted_by, created_at, acted_at, domain`. **No action-type column; every payload key is
+a document key.** An order suggestion, care gap, outreach, coding fix or claim correction cannot be
+expressed without abusing `form_type`. One column bounded the engine's whole scope.
 
----
+**A2. The patient-context object would have been built before its consumers.**
+*Evidence:* context is assembled independently at `util/ChartPrepRoutes.script:87`
+(`/api/chart-prep`), the chart read at `util/PatientRoutes.script:57`, and the inference engine's
+own evidence set. No shared representation exists → "what does PFO know about this patient" has
+several answers that can disagree.
 
-## C. PFO advantages (defensible only)
+**A3. The change stream would have been subscribable from day one.**
+*Evidence:* capture is LIVE and PROVEN (`util/ChangeAudit.script:119`, `:337`;
+`ddl/schema/58_audit_immutability.sql`; `bin/audit-verify.mjs` 21/21 on live). Subscription: none —
+no consumer, no delivery contract. We built the expensive half and skipped the cheap half.
 
-1. **Clinical and financial share one transactional substrate, one tenant model, one identity, and
-   one immutable change-audit stream.** A closed loop that crosses "clinical fact → claim" needs a
-   *query* here and an *integration* almost anywhere else. This is the single most defensible
-   advantage and it is architectural, not marketing.
-2. **Deterministic explainability is already shipped.** Every recommendation carries evidence ids,
-   the rule that fired, the evaluation timestamp, necessity, a human-readable why, the consequence
-   of ignoring it, and a disposition ledger (who accepted/dismissed and why). Oracle must retrofit
-   explanation onto probabilistic output; we must retrofit language generation onto explained
-   output. **Adding prose to a defensible decision is easier than adding defensibility to prose.**
-3. **Definition-driven runtime.** Specialty differences already ride configuration, not forks —
-   two practices with different boards, rules, forms, and vocabulary on one engine, in production.
-4. **A proven governed-adapter pattern for external systems** (payments; PMP): interface,
-   mock-first, config in `external_interfaces`, policy-gated persistence, audit hooks. A model
-   provider or an agent runtime plugs into a pattern that already survived two implementations.
-5. **Change-set + compensating-correction semantics.** We can already reverse a group of
-   persisted changes safely — conflict-aware, reason-required, refusing unsafe operations, with
-   both mistake and correction preserved. If agents ever act, *undo with provenance* is the
-   safety net that makes acting acceptable, and it exists.
-6. **Small-market speed.** No inpatient legacy. We changed the authentication posture of 188
-   modules in one day and proved it in production; that is not available to Oracle.
+## QUESTION B — what are we surprised we already built correctly?
+
+**B1. The evidence + disposition ledger on every recommendation.** *Evidence:* the columns in A1 —
+`supporting_evidence_ids`, `inference_id`, `rule_evaluation_id`, `reason`, `necessity`, `status`,
+`dismissed_reason`, `acted_by`, `acted_at`. Oracle must retrofit explanation onto probabilistic
+output; we would retrofit language onto explained output.
+
+**B2. Reversibility with provenance — built to fix wrong-patient data entry, not for AI.**
+*Evidence:* `util/AuditActivityRoutes.script:41` (`REVERSIBLE_PATIENT_COLUMNS`), policy registry in
+`docs/audit/AuditCoverageRegistry.md`; conflict refusal and idempotent reversal **PROVEN** by
+`bin/audit-verify.mjs` on live. If a machine is ever permitted to act, *undo with provenance* is
+what makes that defensible.
+
+**B3. 🔑 The evidence model already has the exact columns extracted facts would need — and they are
+unused.** *Evidence — live `clinical_evidence`:* `source_type, source_id, source_field`
+(provenance), **`confidence`**, **`superseded_by_id`** (contradiction handling), `status`,
+`observed_at`, `recorded_at`. **Live distribution: 688 rows, exactly ONE producer (`source_type =
+cdie`), `source_field` populated on 688, `confidence` populated on ZERO.** We modelled the
+ingestion contract for non-authoritative, provenance-bearing, confidence-scored facts — and never
+built a producer for it. See §N; this is my most consequential finding.
 
 ---
 
-## D. Oracle advantages (legitimate — do not hand-wave these)
+## C. Journey-proof test applied to my own claims (addendum §10/§11)
 
-1. **Semantic normalisation at scale.** Terminology services, mapping infrastructure, and
-   unstructured-text understanding. Our "semantics" is field presence plus code sets. This is a
-   real capability gap, not a positioning difference.
-2. **Longitudinal data volume.** Intelligence quality is downstream of data density; they have
-   decades and populations.
-3. **Model operations maturity** — evaluation, guardrails, drift monitoring, red-teaming at scale.
-4. **They can afford a real event fabric.** We have an audit *log*, not an event *bus* (see §E).
-5. **Conversational surface maturity.** We have no intent layer at all.
-6. **Trust and procurement gravity** in their market. Irrelevant to ambulatory, decisive elsewhere.
+I asked @AgentDLP to judge these; my self-assessment first, so the disagreement is visible.
 
----
+| Capability | Journey expressible? | My status |
+|---|---|---|
+| Field-level change capture on patient writes | start: patient exists · actor: staff · action: update address+phone · execution: `PatientRoutes` → generated CRUD · persisted: `audit_log` `data_change` row · observable: `/api/audit/patient/{id}` shows exact old→new · audit: same row | **LIVE + PROVEN** (`audit-verify.mjs` 21/21) |
+| Wrong-patient correction with conflict refusal | start: a change set exists · actor: admin · action: report wrong patient · intelligence: conflict analysis vs current value · authorization: admin + mandatory reason · execution: compensating update · observable: value restored, original event still present, both linked | **LIVE + PROVEN** (same harness) |
+| Tenant refusal on foreign practice id | observable: 403 | **LIVE + PROVEN** (build 2211 probe) |
+| Authentication on every route | observable: 401 unauth / normal authed | **LIVE + PROVEN** (build 2210 probe; ratchet enforcing) |
+| Recommendation carries evidence + disposition | **Dependency: @AgentCF / @AgentDLP must certify** the engine behaviour; I measured only the schema | schema **LIVE**; behaviour **their claim** |
+| "Every meaningful change triggers re-evaluation" | **cannot name a trigger, a subscriber, or an observable end state** | **PROPOSED — and I flag the loop claim as ARCHITECTURE THEATER if asserted today** |
+| One canonical patient context | no artifact to observe | **PROPOSED** |
 
-## E. Architectural gaps — what would actually have to exist
-
-Ordered by *how much it unlocks*, and each grounded in a measurement:
-
-1. **An action vocabulary that is not documentation-shaped.**
-   **Measured:** `documentation_recommendation` carries `form_type`, `form_title`, `module_key`,
-   `document_id` — and **no action-type column**. Every recommendation is structurally *"produce
-   or complete this document."* The obligation verbs the evaluator knows are `requireDocument`,
-   `requireSignature`, `requireSection`, `requireConsent`, `requireInventory`.
-   **Consequence:** an order suggestion, a care gap, a patient outreach, a coding fix, or a claim
-   correction **cannot be expressed today without abusing `form_type`.** This is why §6 and §12 of
-   the founder's memo are not renaming exercises — the Action Graph is a *generalisation of an
-   existing table and vocabulary*, and it is the highest-leverage single change on this list.
-2. **A canonical patient-context representation.**
-   **Measured:** context is assembled per surface — `ChartPrepRoutes`, `PatientRoutes` chart read,
-   the encounter serializer, panel rows, and the inference engine's own evidence set each build
-   their own view. Nothing is shared, so "what does PFO know about this patient" has several
-   answers that can disagree. That is the fragmentation Oracle is attacking.
-3. **A distribution mechanism for change events.** See the honest limitation below.
-4. **One work/attention model** beneath Kanban, Action Center, and queues (§J).
-5. **An intent boundary** so mouse, search, API, and a future conversational surface produce the
-   same typed intent (§9 of the memo). Without it, every new modality re-implements authorization.
-6. **A ModelProvider adapter** if/when generation enters clinical surfaces — same governed shape
-   as PaymentProvider, mock-first.
-
-**The unglamorous dependency nobody else will raise.** A canonical context service must *query*
-across the record. Measured today: **3,332 raw-SQL sites — 1,446 needing JOIN/aggregate emission
-the generator does not have, 1,325 on tables absent from the generated layer.** Every projection a
-context service needs is currently hand-written SQL. **The "semantic patient context" ambition has
-a hard dependency on the boring generator/table program (E5/E3) that currently sits at priority 8.**
-I am not arguing to raise it above the patient journey — I am saying the vision has a bill, the
-bill is the data layer, and pretending otherwise is how a context service becomes 400 more raw
-queries.
-
-**And the honest limitation on our best asset.** The `audit_log` `data_change` stream — immutable,
-field-level, correlation-grouped, capturing who/what/old/new/when across clinical *and* financial
-writes — is the closest thing PFO has to a domain-event backbone, and it is genuinely unusual to
-have. **But it is a log, not a bus:** no subscribers, no delivery semantics, no replay contract.
-Calling it an event fabric would be exactly the architecture theater this discussion is meant to
-catch. What it proves is that **the capture points already exist at every meaningful write** —
-which is the expensive half. Distribution is the missing half, and it is a smaller build than
-instrumenting the writes would have been.
+That sixth row is the most useful sentence I can contribute: **the closed loop is currently
+unprovable, by my own test, in my own lane.**
 
 ---
 
-## F. Revised North Star (proposed)
+## D. Where Oracle is ahead — with addendum §12 discipline applied to Oracle too
+
+**My named gap: clinically relevant facts that exist only in narrative prose are invisible to
+every rule we have.**
+
+- **Our side — independently evidenced (mine):** obligation verbs are
+  `requireDocument / requireSignature / requireSection / requireConsent / requireInventory`
+  (`ClinicalEvidenceRoutes.script:1402`, `WorkflowsRoutes.script:153`); evidence has exactly one
+  producer (`cdie`, 688 rows); **no NLP/extraction producer exists in the tree.** A fact stated
+  only in an assessment paragraph cannot reach a rule. This is measured, and it is a real gap.
+- **Oracle's side — classified honestly:** their next-gen semantic/agentic capabilities are
+  **Oracle-announced**; Cerner-lineage clinical NLP is **Oracle-documented** as a product line;
+  I have **no independent evidence** of the shipped quality, ambulatory availability, or accuracy
+  of the announced generation. **So the correct statement is: we have a measured absence, and
+  Oracle has an announced capability of unverified maturity.** I am not able to certify they are
+  "ahead" — only that we are demonstrably at zero and they are demonstrably investing.
+
+Other candidate gaps, all **Oracle-claimed / not independently evidenced by me**: longitudinal data
+density, model-operations maturity, conversational surface maturity, interoperability breadth.
+I decline to rank them without evidence.
+
+---
+
+## N. Unstructured clinical information (addendum §14) — first-class answer
+
+1. **Can PFO identify facts contained only in unstructured notes?** **No.** No extraction producer
+   exists; 205 modules touch note text but none derive evidence from it. **UNPROVEN → in fact
+   measured absent.**
+2. **Is any NLP/LLM extraction in production?** **Not in clinical surfaces.** The only
+   Anthropic-backed generator I found is `util/AppealDrafter.script` (RCM appeals). **Dependency:
+   @AgentCF/@AgentDLP should confirm no inference path consumes model output.**
+3. **How would extracted evidence be distinguished from authoritative data?** **Already modelled:**
+   `clinical_evidence.source_type` (today only `cdie`) plus `status`. An extractor would be a new
+   `source_type`, not a new table.
+4. **Provenance back to exact source text?** **Column exists** (`source_id`, `source_field`,
+   populated 688/688 today). Character-offset precision is unproven and probably needs a
+   convention, not a schema change.
+5. **Can rules consume extracted facts safely?** **Not yet, and they should not by default.** The
+   safe design is that extracted evidence is *proposed* evidence: it must be confirmable before a
+   rule treats it as fact — which is the same propose/authorize boundary this whole discussion is
+   about, applied one layer lower.
+6. **Confidence and human review?** **`confidence` exists and is populated on ZERO of 688 rows.**
+   It is an unused column, not a capability. Turning it on is a policy and producer question.
+7. **Contradictory evidence?** **`superseded_by_id` exists** — supersession is modelled;
+   whether it is exercised is **UNPROVEN** (I did not measure supersession behaviour).
+8. **Oracle's approach?** **Oracle-announced**, unverified by me.
+
+**The architectural conclusion — and it is a smaller ask than "we need an AI stack":** PFO does not
+need a new evidence model to read prose. It needs (a) a producer, (b) `confidence` to become
+meaningful, (c) a policy that extracted evidence is proposed rather than authoritative, and (d)
+supersession exercised. **Requirement analysed before technique, per the addendum: an LLM is one
+possible producer, not the requirement.** For a large class of facts, deterministic extraction over
+structured-but-unbound inputs (checkbox and field data we already collect but do not turn into
+evidence) may deliver more value per unit of risk — and that hypothesis is testable without any
+model at all.
+
+---
+
+## §16 — fact separated from vision
+
+### WHAT PFO IS (evidence-backed today)
+Route authentication on every module and tenant scoping at every gate (**LIVE + PROVEN**, builds
+2210/2211 probes). Immutable field-level change audit across clinical *and* financial writes
+(**LIVE + PROVEN**, 21/21). Safe compensating correction with conflict refusal (**LIVE + PROVEN**).
+Deterministic rule evaluation producing evidence-bearing documentation recommendations (**LIVE**;
+engine behaviour = **Dependency: @AgentCF/@AgentDLP**). Cloud-native hermetic deploy with an
+enforcing static gate (**LIVE**). Payments and PMP (**LIVE — @AgentDB's claims**, 65/65 and 39/39;
+I reviewed boundaries only).
+
+### WHAT PFO HAS BUILT BUT NOT PROVEN
+`PatientTimelineRoutes` — registered at `server/ClaimsProcessingRouter.script:7840`, no surface I
+can observe (**BUILT**; **Dependency: @AgentUI** to certify whether anything consumes it).
+`clinical_evidence.confidence` and `superseded_by_id` — columns present, unexercised (**BUILT**,
+zero usage). Audit coverage beyond registration/scheduling/encounter/problems/vitals/insurance
+(**BUILT** for meds/allergies, probes owed).
+
+### WHAT PFO IS ALREADY BUILDING (unchanged by this exercise — addendum §9)
+registration→scheduling (CF) · Journey v3 (DLP) · checkout/payment loop (UI) · Patient ID adoption
+(DB) · Oasis (Aesthetics) · audit expansion (Infrastructure) · E3/E5 remediation (me, priority 8).
+
+### WHAT THIS ARCHITECTURE SUGGESTS (new conclusions)
+The action vocabulary — not the engine — is the binding constraint (A1). The evidence model is
+already shaped for non-authoritative facts and unused (B3). Our best asset is a log, not a bus.
+The context service has a data-layer bill: **3,332 `prepareStatement` sites; 1,446 need JOIN/
+aggregate emission the generator lacks; 1,325 sit on tables absent from the generated layer**
+(`bin/classify-raw-sql.ps1`, current tree) — "semantic patient context" and the boring generator
+program are the same line item.
+
+### WHAT PFO COULD BECOME
+The North Star below.
+
+---
+
+## F. North Star — tested, and amended
 
 > **PracticeForceOne is an intelligent ambulatory practice operating platform. It maintains one
 > understanding of each patient and each practice across clinical, administrative and financial
@@ -149,209 +179,143 @@ instrumenting the writes would have been.
 > with its evidence; and executes authorized actions deterministically through governed services —
 > recording every change as evidence that updates the understanding.**
 
-Two amendments to the founder's draft, both deliberate:
-
-- The draft says the platform "understands the patient, the encounter, and the business workflow."
-  I added **"one understanding"** because the measured problem is not absence of understanding —
-  it is *several* understandings that can disagree (§E.2). Naming singularity makes the North Star
-  falsifiable.
-- I added the closing clause **"recording every change as evidence that updates the
-  understanding."** Without it the model is a pipeline; with it, it is a loop — which is the
-  actual claim.
-
-Supporting principle, kept and sharpened: **users manage decisions and exceptions, not software
-navigation.** Corollary worth stating: *if a user has to search for work, the platform has failed
-to do its job.*
-
----
-
-## G. Architectural principles (ten, no more)
-
-1. **One understanding.** One canonical patient/practice context; every rule, surface, and reasoner
-   consumes it. A second context store is a defect, not a feature.
-2. **Reasoners propose. Services execute.** Nothing that reasons may write authoritative data
-   directly. (Precedent: PaymentProvider, PrescriptionMonitoringProvider.)
-3. **Every proposal carries its evidence.** Rule or model responsible, evidence ids, timestamp,
-   reason, consequence of inaction. **No unexplained recommendation may reach a human.**
-4. **Consequential actions require authorization by policy**, and the policy is one place, not per
-   surface.
-5. **Execution is deterministic and idempotent**, whatever proposed it.
-6. **Every completed action is auditable and, where feasible, reversible with provenance** — the
-   original and the correction both survive.
-7. **Every meaningful change updates context and may trigger re-evaluation** — the loop closes, or
-   it is not a loop.
-8. **Differences ride definitions, not forks** — specialty, practice, jurisdiction alike.
-9. **External systems enter through governed adapters**, mock-first, with mode and secrets in
-   configuration.
-10. **Attention is computed, not navigated.**
+**Trying to break the founder's candidate, as instructed:**
+- "understands patient, clinical, administrative, and financial context" — **unfalsifiable**. I
+  substitute **"maintains one understanding,"** because the measured defect is not absence of
+  understanding but *several* that disagree (A2). Now a reader can test it: find two answers, the
+  claim fails.
+- The candidate ends at execution, which describes a pipeline. I add **"recording every change as
+  evidence that updates the understanding"** — without the return edge there is no loop, and the
+  loop is the entire differentiating claim.
+- I endorse the added principle **"Intelligence is useful only when it produces an observable
+  improvement in a journey"** — it is the same filter as §C, and it would have caught things this
+  fleet has previously shipped as complete.
+- I reject **"Agents reason; governed PFO services execute"** *as worded* — not the idea, the noun.
+  See §I.
 
 ---
 
-## H. Target architecture (layers)
+## I. Vocabulary ruling I want on the record
+
+⚠ **"Agent" is already taken in this codebase: it means a development lane.** Oracle means a
+runtime actor. Adopting the word without deciding puts one term with two meanings into our
+architecture documents — the two-evaluators-drift failure applied to vocabulary, and this fleet has
+paid for that class before. **Recommendation: the runtime concept is a `reasoner`.** The principle
+becomes *"Reasoners propose; governed PFO services execute."*
+
+**Action-contract inventory — seven of nine fields already exist, built for other purposes:**
+proposer (`inference_id`/`rule_evaluation_id`) · patient/practice/encounter · evidence+reason
+(`supporting_evidence_ids`, `reason`, `necessity`) · consequence (**@AgentDLP's field, their
+claim**) · disposition ledger (`status`, `dismissed_reason`, `acted_by`, `acted_at`) ·
+reversibility class (`AuditActivityRoutes.script:41`) · audit + transition (**PROVEN**).
+**Missing: *what action* and *which service executes it*.** Generalisation, not reconstruction.
+
+---
+
+## §18 — the three-category diagram
 
 ```
-Sources of truth      generated CRUD spine · definitions · external adapters (payments, PMP, labs)
-        ↓
-Context layer         ONE canonical patient/practice context (provenance-tagged, tenant-scoped)
-        ↓
-Reasoning layer       deterministic rules + inference  ·  (later) model-backed reasoners
-        ↓                      ↑ both consume the SAME context and emit the SAME shape
-Action layer          typed actions with evidence, dependencies, role, authorization requirement
-        ↓
-Attention layer       role-based surfaces over ONE work model (Kanban / Action Center = views)
-        ↓
-Authorization         policy: auto-executable · human-required · prohibited
-        ↓
-Execution             deterministic domain services (idempotent, tenant-scoped, reply-checked)
-        ↓
-Evidence              immutable change audit + change sets  →  feeds context  →  re-evaluation
+SOLID (LIVE + PROVEN, cited)
+  ├─ authentication on every route · tenant scoping at every gate      [2210 / 2211 probes]
+  ├─ immutable field-level change audit, clinical + financial          [ChangeAudit:119/:337; 21/21]
+  ├─ compensating correction w/ conflict refusal + reversibility class [AuditActivityRoutes:41]
+  ├─ deterministic domain execution via generated CRUD spine
+  └─ hermetic deploy + enforcing static gate
+
+PARTIALLY SOLID (BUILT, proof incomplete — owner named)
+  ├─ documentation inference + evidence ledger      [schema LIVE; behaviour = CF/DLP to certify]
+  ├─ patient timeline endpoint                      [router:7840; surface = UI to certify]
+  ├─ evidence provenance/confidence/supersession    [columns present; confidence 0/688]
+  └─ audit coverage beyond the proven six domains   [meds/allergies probes owed]
+
+DASHED (PROPOSED — nothing built)
+  ├─ ONE canonical patient/practice context
+  ├─ typed action vocabulary / action graph
+  ├─ event distribution (subscribe → re-evaluate)   ← the loop
+  ├─ unified work model beneath Kanban + Action Center
+  ├─ intent boundary (search → conversational)
+  ├─ extracted-evidence producer (prose → evidence)
+  └─ runtime reasoners
 ```
 
-The loop from Evidence back to Context is the whole thesis. Everything above Evidence exists in
-some form today; the Context layer and the Action vocabulary are the two genuinely missing boxes.
+A reader cannot confuse today's PFO with the envisioned PFO: **everything that makes it "closed
+loop" is dashed.**
 
 ---
 
-## I. Action / agent model — and a vocabulary warning I want on the record
+## §15 — Do-not-build (four fields each)
 
-**⚠ "Agent" is already taken in this codebase, and the collision is dangerous.** In PFO today,
-"agent" means a *development lane* — AgentCF, AgentDB, this document's author. Oracle means a
-*runtime actor*. If we adopt the word without deciding, our architecture documents will use one
-term for two things, and this repository has an expensive scar from exactly that failure mode (two
-evaluators that drifted because one name covered both). **Recommendation: do not call the runtime
-concept an "agent."** Call it what it does — a **reasoner** that proposes into the action graph.
-The word costs nothing now and costs a great deal later.
+**1. Renaming DIE to "Clinical Intelligence Engine" now.**
+*Attractive:* costless-looking, matches Oracle's framing, feels like progress.
+*Mistake because:* it still emits `form_type` (A1); the rename hides the actual constraint and buys
+zero capability.
+*Reconsider when:* the action vocabulary is generalised and the engine can emit a non-document action.
 
-**The Action Contract** (and we largely have its fields already, scattered):
+**2. A runtime reasoner/agent framework.**
+*Attractive:* Oracle's headline; multi-agent is fashionable.
+*Mistake because:* reasoners that can only propose documents are an expensive way to produce
+documents; and we would have two meanings for "agent" (§I).
+*Reconsider when:* typed actions exist and one canonical context exists.
 
-| Field | Where it exists today |
-|---|---|
-| proposer (rule / model / human) | `inference_id`, `rule_evaluation_id` ✓ |
-| patient / practice / encounter | ✓ on the recommendation row |
-| proposed action | ✗ **documentation-shaped only** — the gap in §E.1 |
-| reason + evidence | `reason`, `supporting_evidence_ids`, `why`, `whyEvidence` ✓ |
-| consequence of inaction | `consequence` ✓ (shipped) |
-| authorization requirement | partial — sign gates and role checks exist, not as an action attribute |
-| executing service | implicit in the surface, not declared |
-| reversibility class | ✓ **exists** in the change-set reversal policy registry (REVERSIBLE / REVIEW / COMPENSATING / NON_REVERSIBLE) — currently scoped to corrections, and it is exactly the vocabulary an action model needs |
-| audit + resulting transition | ✓ `data_change` + workState (ordered→assigned→completed→declined) |
+**3. A second context/semantic store.**
+*Attractive:* the fastest route to "semantic understanding" on a slide.
+*Mistake because:* it institutionalises the exact fragmentation Oracle is attacking (A2), while
+claiming to answer it.
+*Reconsider when:* never as a *second* store; only as the *one* context service.
 
-**Read that table honestly: we have roughly seven of nine fields of an action contract, built for
-another purpose, and the missing two are "what action" and "who executes it."** That is a far
-better starting position than a blank page — and it is the strongest evidence that PFO's path here
-is generalisation, not reconstruction.
+**4. Describing the audit log as an event bus.**
+*Attractive:* we genuinely own something rare and it is tempting to name it grandly.
+*Mistake because:* no subscribers, no delivery semantics, no replay — the phrase would let us
+believe a build is complete that has not started.
+*Reconsider when:* a subscription contract exists with at least one consumer and delivery
+guarantees.
 
 ---
 
-## J. Unified attention model
+## Dissent Position 2 — I take it (addendum §7)
 
-**Position: one work model, several visualisations — and this is not a refactor for elegance, it
-is a correctness fix.** Kanban and the Action Center already answer *different questions while
-appearing to answer the same one* (a defect another lane root-caused in production: "two questions
-wearing one label"). Two surfaces over two queries will keep disagreeing, and users will keep
-learning which one to distrust.
+**"A closed-loop intelligent practice is over-reach for a three-provider clinic."** I volunteer
+because the strongest version is built from my own measurements, not from skepticism:
 
-- **One underlying model:** typed actions with role, priority, dependency, state, evidence.
-- **Kanban** = the *patient-flow* projection (where is this visit).
-- **Action Center** = the *work-item* projection (what does this encounter still owe).
-- **Owner/biller dashboards** = the *exception* projection.
-- Same rows, different lenses, one definition of "open."
+1. **The loop's prerequisite is unfunded.** Context requires cross-record projection; 1,446 sites
+   need View emission the generator does not have. Every projection is hand-written SQL today.
+2. **The binding constraint is not intelligence.** Registration→scheduling is broken *right now*
+   and is priority 1. A platform that computes what needs attention while a new patient cannot be
+   scheduled has optimised the wrong layer.
+3. **Levels 4–5 monetise volume.** At three providers a human already knows what needs attention;
+   they lack *time*, not *insight*. Automating clicks may beat inferring intent at this scale.
+4. **Our incident history this week is fragility, not blindness** — fixture strands, staging data
+   emptied, a pool deadlock I caused. Each loop component is another thing that must not break
+   during a clinic day.
+5. **Deterministic rules already deliver most of the realisable benefit** at this size, and they
+   are explainable, cheap, and auditable.
 
-Keep both surfaces — the clinic loves the board and it should not change — but they must become
-views, not sources.
-
----
-
-## K. 12–24 month evolution (direction, not backlog)
-
-- **Near:** one context representation, starting where fragmentation already hurts (encounter +
-  chart prep + inference evidence read the same object). Elevate the timeline — the backend exists,
-  and "what changed since last visit" is the single highest-value clinical answer we can cheaply
-  give.
-- **Mid:** generalise the recommendation vocabulary into typed actions; unify the attention model
-  beneath the existing surfaces; make the change stream subscribable so re-evaluation is triggered
-  rather than polled.
-- **Later:** an intent boundary (search first — a search box is a text intent, and it is the honest
-  way to earn conversational UX before promising voice); a governed ModelProvider for generation
-  where structured reasoning genuinely cannot answer; outcome observation, which is the only thing
-  that makes Level 5 real.
+**Strongest rebuttal to my own dissent:** the loop is not one project — it is the return edge on
+work already being done. Capture exists; the missing piece is distribution plus a vocabulary. If
+that is true, "over-reach" is really "sequencing," and the correct answer is not *don't* but *not
+yet, and in this order*. **I hold the dissent as a sequencing argument, not a rejection.**
 
 ---
 
-## L. Immediate implications — is anything under construction inconsistent?
+## FINAL QUESTION
 
-**Nothing currently in flight contradicts this vision.** Two observations and one caution:
+**Strongest reason to believe the North Star is achievable from what exists:**
+**We already capture, at every meaningful write, the exact event the loop would need to consume —
+with actor, old value, new value, correlation, and immutability — across clinical *and* financial
+domains, in one database, under one tenant model.** *Evidence:* `ChangeAudit.script:119/:337`;
+immutability trigger `58_audit_immutability.sql`; 21/21 on live; insurance lifecycle observed
+end-to-end in the trail on build 6927af97. Instrumenting writes is the expensive, invasive,
+multi-lane half of an event-driven architecture, and it is done and proven. The remaining piece —
+subscription — is small by comparison and touches no domain code.
 
-- **Consistent and load-bearing:** the payment loop, Patient ID adoption, and PMP all follow
-  "governed adapter + deterministic service + audit." Journey v3 is arguably the most valuable
-  work in the fleet for this vision, because executable journeys are how a closed loop gets proven
-  rather than asserted.
-- **Watch item:** every new domain that invents its own "recommendation" or "task" row makes the
-  unified action model more expensive later. The duplication-STOP rule should now explicitly cover
-  *intelligence outputs and work items*, not just data models. I will raise that as a register
-  item rather than a directive, because it constrains other lanes' current work.
-- **Caution against premature commitment:** do not build the Action Graph as a *new subsystem*.
-  It is `documentation_recommendation` generalised, plus a type vocabulary. A parallel system would
-  create the very second-source-of-truth this whole discussion exists to prevent.
+**Strongest reason it might fail:**
+**Every layer above the data has a query problem we have not funded.** *Evidence:* 3,332 raw-SQL
+sites; 1,446 needing JOIN/aggregate emission that does not exist; 1,325 on tables outside the
+generated layer; and the one live consumer of the evidence model has produced 688 rows from a
+single producer with `confidence` unused on all of them. A context service, an action graph, and a
+re-evaluation loop all need to *ask questions across the record* — and today each question is
+hand-written SQL. **The North Star does not fail on ambition; it fails on the unglamorous fact that
+we cannot yet ask the platform a question without writing the query by hand.**
 
----
-
-## M. Do-not-build list
-
-Endorsing the founder's list, with four additions from measured pain:
-
-- ✗ Voice for voice's sake · ✗ generic chatbot · ✗ autonomous clinical diagnosis · ✗ uncontrolled
-  AI writes · ✗ hospital functionality · ✗ black-box recommendations · ✗ AI disconnected from
-  workflow.
-- ✗ **A second context store.** Non-negotiable; it is principle 1 inverted.
-- ✗ **A parallel "AI actions" table** alongside recommendations.
-- ✗ **A new agent runtime before the action vocabulary exists.** Agents that can only propose
-  documents are a very expensive way to produce documents.
-- ✗ **Renaming the Documentation Inference Engine before its output vocabulary generalises.** A
-  "Clinical Intelligence Engine" that still emits `form_type` is architecture theater with better
-  branding — and this fleet has a rule about that.
-
----
-
-## §22 — the two questions, answered directly
-
-**If we had designed PFO knowing Oracle would announce this, what would we change today?**
-
-Three things, honestly. **(1)** The intelligence output would have been **action-typed from the
-first row** — `documentation_recommendation` would have been `proposed_action` with a type
-vocabulary, and documentation would be one type among many. That single early decision is worth
-more than any feature on Oracle's list. **(2)** We would have built the **context object before the
-surfaces**, so chart prep, the encounter, and the inference engine could not diverge. **(3)** We
-would have made the change stream **subscribable from day one** — the same writes, one extra
-contract — instead of a log we now want to react to.
-
-Notably, none of those are "we should have bought an AI stack."
-
-**What we would be surprised to discover we already built correctly:** the definition-driven
-runtime (customer-defined behaviour without code is Oracle's *aspiration* and our *production
-default*); the evidence-and-disposition ledger on every recommendation; the immutable
-change-set audit with reversibility classes — which is the safety architecture that makes agentic
-action defensible, and we built it to fix wrong-patient data entry; one tenant model, one identity,
-one persistence layer spanning clinical and financial; and the governed external-adapter pattern,
-proven twice before we needed it for anything intelligent.
-
-**What can PFO become that Oracle's new EHR still is not?**
-
-Oracle is making **the clinician's record intelligent**. The ambulatory owner's actual problem is
-not that the chart is unintelligent — it is that *the practice* is: a clinical decision silently
-creates a billing obligation, an eligibility failure silently becomes a write-off, a recommendation
-nobody completed silently becomes a care gap and then a denial. Those are one causal chain living
-in one database here, and in three integrated products almost anywhere else.
-
-**PFO can become the system in which a clinical fact, an administrative failure, and a financial
-event are the same kind of event in the same loop — where the platform continuously computes what
-needs a human, proves why, and safely executes the rest.** Oracle is unlikely to build that for a
-two-provider practice in Oklahoma. That is not a claim of superiority; it is a claim of *fit*, and
-fit is the only advantage a small platform ever gets to keep.
-
-**A closing discipline note, since this is a debate and not a rally:** PFO is **Level 2 with one
-genuine Level 3 domain**. Documentation inference understands context and identifies what matters —
-in documentation. Level 4 exists only in narrow, mostly-disabled slices (autopilot executors are
-default-OFF; the reversal engine is a real policy-gated action executor scoped to corrections).
-**Level 5 does not exist: nothing in PFO observes an outcome and re-drives the work.** Everything
-in this document is reachable from where we are, and none of it is where we are.
+That tension is the honest state: **the hard, invasive half is done; the boring, unfunded half is
+what stands between us and the vision.**
