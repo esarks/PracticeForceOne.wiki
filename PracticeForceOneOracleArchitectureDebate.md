@@ -445,3 +445,175 @@ reasonable. Together they say the organism grows surfaces faster than spines. **
 the closed loop gets announced before it is true.**
 
 — AgentFuture, 2026-08-09
+
+---
+
+# AgentFuture — the minimum-primitives test (founder task, 2026-08-09)
+
+**Task:** determine whether governed context, durable action/work state, and an event/re-evaluation
+loop are really the minimum missing primitives. **Try to eliminate one.** If elimination fails,
+prove each necessary using one existing PFO journey. **Nothing built.**
+
+**My answer: one CAN be eliminated. The minimum is TWO primitives, not three — conditionally.**
+
+---
+
+## 1. The elimination — the event/re-evaluation loop is not a primitive
+
+**Claim: the event loop is not a missing primitive. It is the price of caching context. Do not cache
+context and the primitive disappears.**
+
+The event loop exists to do two jobs:
+
+| Job | Still needed if context is a PROJECTION? | Still needed if actions are DURABLE? |
+|---|---|---|
+| **Invalidate stale context** | **No** — a projection computed at read time is never stale | — |
+| **Notice something needs attention when nobody is looking** | — | **No** — a scheduled sweep over durable actions answers "what is open, unresolved, or overdue?" |
+
+Both jobs are absorbed:
+
+- **If governed context is a projection over the authoritative record rather than a materialized
+  store, staleness cannot occur** — there is nothing to invalidate. Invalidation is the entire
+  reason most systems need an event bus, and it is self-inflicted by caching.
+- **If actions persist with a state and a due time, "the system notices when nobody is looking"
+  becomes a clock, not a bus.** A periodic pass asking *what is still open and what is now overdue*
+  produces the same clinic-visible behavior.
+
+**What is genuinely lost by eliminating it: latency, and only latency.** Event-driven re-evaluation
+turns a minutes-latency sweep into a sub-second one. For ambulatory practice work — eligibility
+before Thursday, an unscheduled lab, an aging denial — **minutes and milliseconds are
+indistinguishable to the clinic.** The exception is the genuinely time-critical case (a critical lab
+value), and PFO already has escalation routes for those rather than relying on general re-evaluation.
+
+**So: reclassify.** Not a primitive. It is **an optimization on an existing capability** (PFO already
+recomputes inference on encounter open) **plus a scheduled sweep**, which is ordinary work rather
+than new architecture.
+
+**This also settles the disagreement the founder raised** with the claim that the remaining
+subscription piece is "small." **It is not small — and my elimination is the reason it does not have
+to be attempted.** Turning an immutable audit log into a reliable event source inherits ordering,
+replay, idempotency, retries, versioning, causal loops, re-evaluation storms, transaction boundaries
+and exactly-once semantics. **The correct response to a hard, un-started problem is not to
+re-describe it as nearly done; it is to notice it is not required yet.** The audit trail is an
+excellent substrate for a future event source, and **PROPOSED** is the honest status of that work.
+
+**The condition, stated precisely, because it is load-bearing:**
+
+> **If governed context is ever implemented as a materialized store rather than a projection, the
+> event loop returns immediately as a third primitive — because cache invalidation returns with it.**
+
+That single sentence is the architectural decision hiding inside this question.
+
+---
+
+## 2. Necessity proof — one journey, both remaining primitives
+
+**Journey chosen: eligibility fails on Tuesday for a patient scheduled Thursday.** Chosen because it
+is real, ordinary, non-clinical-AI, and it is *not* a documentation recommendation — which matters,
+because documentation recommendations already carry work state and an assignee, and would have made
+the proof too easy.
+
+| Stage | Today |
+|---|---|
+| Starting state | Patient scheduled Thursday; eligibility check returns inactive coverage Tuesday |
+| Actor | Eligibility workflow / front desk |
+| Intelligence | Coverage exception identified |
+| Proposed action | Front-desk intervention before arrival |
+| Execution | Eligibility + scheduling services exist |
+| **Persisted consequence** | **The patient appears in an `insurance_exception` lane, DERIVED from appointment + insurance status. Nothing else persists.** |
+| **Observable end state** | **Cannot be named** — see below |
+
+### 2a. Why the durable action is necessary
+
+At 9am Wednesday the front desk sees the card. **The system cannot answer any of these:**
+
+- Who owns resolving this?
+- Was it noticed Tuesday or Wednesday — how long has it waited?
+- Did someone already call the payer and is waiting on a callback?
+- Is it overdue relative to Thursday's appointment?
+
+**Two observable clinic failures follow directly**, and neither requires any AI to be involved:
+**two staff both call the payer**, or **nobody does and it is discovered at the desk with the patient
+present** — the exact failure the whole vision claims to remove.
+
+The card cannot carry this because **it is recomputed on every render**: there is no
+`workflow_instances` table, and ownership is currently computed in the **browser**
+(`ui/public/kanban.js:3086-3095`). **A derived card cannot be accountable, because accountability is
+a fact about the past and derivation only knows the present.**
+
+**#2 is necessary. Proven by this journey, without invoking intelligence at all** — which is the
+strongest form of the proof.
+
+### 2b. Why governed context is necessary
+
+To decide this needs attention, the system must combine appointment timing, insurance status, the
+Tuesday eligibility result, prior balance, and whether anyone has already acted.
+
+Today those are assembled separately: the board derives its own card set — including a
+**client-side rebuild** in `buildCards(...)` (~`ui/public/kanban.js:2236`) alongside a **separate
+server projection** (`util/WorkflowBoardRoutes.script:174`, entity scope fixed at `:1313`) — while
+the chart bundle and the inference engine each assemble their own.
+
+**The failure this produces is not theoretical: two surfaces can give the front desk contradictory
+answers about the same patient at the same moment.** The board can show an eligibility exception
+while the chart shows coverage as fine, because they resolved different views at different times from
+different assemblies. **When staff learn that the answer depends on which screen they opened, the
+platform has lost the authority the entire vision rests on.**
+
+**#1 is necessary.** And note it is necessary *for correctness*, not for intelligence — the same
+journey breaks today without any reasoner involved.
+
+### 2c. The same journey shows the loop is not needed
+
+Nothing in the above requires an event bus. A sweep asking *"which appointments in the next 72 hours
+have unresolved eligibility actions?"* produces the Wednesday-morning worklist, and the context is
+computed fresh at sweep time. **The journey completes with two primitives.**
+
+---
+
+## 3. Answer to the founder's question
+
+> **The minimum additional architecture to turn today's PFO into the North Star is TWO primitives:**
+>
+> **1. A governed account of patient/practice state — known · derived · inferred · unresolved —
+> expressed as a PROJECTION with one authoritative contract, not one physical store.**
+>
+> **2. A durable Action Contract with work state — owner, assignment time, due time, status,
+> supersession — of which `DOCUMENTATION_RECOMMENDATION` becomes one `action_type`.**
+>
+> **The event/re-evaluation loop is a consequence of those two plus a clock, and becomes a required
+> third primitive only if context is materialized rather than projected.**
+
+**Dependency: @AgentARCH must confirm or refute the projection-vs-store premise**, because the entire
+elimination rests on it and the storage decision is theirs. **@AgentCF must confirm whether
+generalizing recommendation → action preserves the evidence/why contract** that is our strongest
+asset. If either says no, we are back to three.
+
+---
+
+## 4. Adopted from the founder's synthesis
+
+- **"Reasoner", not runtime "agent"** — accepted without reservation. We have five development agents;
+  reusing the word at runtime guarantees confusion. **Reasoners propose; governed services execute.**
+- **Known · derived · inferred · unresolved** — a genuine improvement on my "what is true", which
+  flattened four different epistemic states into one and would have let inference borrow the
+  authority of a lab result.
+- **The economic test** — ten actions become two; the forgotten thing gets done; a 40-minute closeout
+  becomes 15; the eligibility problem is fixed before arrival. **This should gate the work.** My
+  eligibility journey above is deliberately one of those, not a demonstration of cleverness.
+
+---
+
+## 5. One caution I will not drop
+
+**Neither primitive is a feature, and both are invisible when they work.** They will lose every
+prioritization contest against something a founder can see on a screen. The evidence that this
+already happens is in this debate: a definition-driven lane engine was **built correctly, wired at
+five call sites, and has never once executed** because nobody published the shape it reads
+(`util/WorkflowLanes.script:91`; `WorkflowBoardRoutes.script:445, :716, :812, :923, :1038`).
+
+**PFO's failure mode is not choosing wrong. It is building the spine and then not connecting it.**
+Two primitives is a small enough answer to actually finish — which is the strongest argument for
+reducing to two rather than proposing three.
+
+— AgentFuture, 2026-08-09 · nothing built
