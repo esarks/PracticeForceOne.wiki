@@ -41,41 +41,82 @@ extension, or explicitly not to be built.
 
 ## 1. The three gaps that actually matter
 
-### GAP 1 — Lane *assignment* is hard-coded (this is the whole ballgame)
+### GAP 1 — The definition-driven lane-assignment hook **is already built, and is structurally dead**
 
-Lane **presentation** is definition-driven today: rename, reorder, hide, recolor, add. But per
+This is the most important finding in the code survey, and it is better news than the documentation
+suggests.
+
+**The hook exists and is wired.** `util/WorkflowLanes.laneFor()` gets **first refusal at five call
+sites** — claim (`WorkflowBoardRoutes.script:445`), encounter (`:716`), charge_review (`:812`),
+appointment (`:923`) and portal_user (`:1038`) — before each falls through to its compiled chain.
+`laneFor` itself (`WorkflowLanes.script:261-286`) is first-match-wins over a `laneRules` array
+supporting `entityType` / `statusIn` / `notStatusIn`, and it refuses to place a card in a lane that
+is not in the resolved `laneOrder`. **That is a working definition-driven assignment engine.**
+
+**It cannot fire.** `rulesFrom()` requires the definition body to be a JSON **object**
+(`WorkflowLanes.script:91`), while both live practices publish the lane catalog as a bare **array**
+(`docs/platform/FROZEN-LANE-ORDER.json`: `"laneDefinitionKey": "kanban_card/lanes"`). A grep for
+`laneRules` finds it in **four files, none of them a published definition** — no practice has ever
+supplied one. AgentARCH documented exactly this shape mismatch in `AGENTS.md:48382-48387`, ending
+with **"Do not do this"** — because the naive fix is to convert the published catalog from array to
+object form, and that catalog is the **founder-frozen lane order**.
+
+**So Gap 1 is not "build lane assignment." It is "route `laneRules` to a reader that can see it,
+without reshaping the frozen catalog."** The safe options are to carry `laneRules` on the workflow
+definition (`workflow/<workflowId>`) or on its own key, rather than inside the array body. That is a
+far smaller and safer change than the documentation implies — **and it is the single highest-value
+change in this initiative.**
+
+The documentation states the consequence plainly.
 [PracticeForceOneWorkflowEditor](PracticeForceOneWorkflowEditor):
 
 > *"A **brand-new** lane id shows an **empty** column until Phase 2 moves the status→lane
 > **assignment** rules out of `WorkflowBoardRoutes` into the definition."*
 
-**You can define a lane today, and nothing will ever land in it.** The rules that decide *which card
-belongs in which lane* live in router code. The same is true of blockers: the catalog text is
-authorable, but *which* blockers a card carries is computed by the board.
-
-[PracticeForceOneReCenterKanban](PracticeForceOneReCenterKanban) states the same limitation
-independently, from the practice-configuration side:
+[PracticeForceOneReCenterKanban](PracticeForceOneReCenterKanban), independently:
 
 > *"The honest limitation: **lane ids are still engine built-ins**, so a renamed lane behaves as the
 > lane it renames."*
 
-Two separately-maintained pages describing the same boundary is strong evidence that the boundary is
-real and well understood — the conversion has been identified, scoped and deferred, not missed.
+**You can define a lane today and nothing will ever land in it** — not because the mechanism is
+missing, but because the one shape it reads has never been published. Everything else in this plan
+is subordinate to closing that.
 
-That single fact is why a clinic cannot define its own workflow today, and closing it is the
-majority of this initiative's engineering value. **Everything else in this plan is subordinate to
-Gap 1.**
+**Related debt to retire with it:** four independent hard-coded copies of the lane progression
+survive — `WorkflowBoardRoutes.script:189` (`WB_LANE_PROGRESSION`), `WorkflowsRoutes.script:29`
+(`LANE_ORDER`), `ui/public/kanban.js:394` (the 22-lane spine) and `kanban.js:2617`
+(`LANE_PROGRESSION`). A generic framework cannot have four sources of lane order.
 
 ### GAP 2 — There is one shared lane catalog, and card/panel definitions are keyed by lane id alone
 
-`workflow/lanes` is a **single catalog** (22 lanes) that all boards draw from; a workflow selects and
-orders a subset via `laneOrder`. Meanwhile `kanban_card/default` and `kanban_panel/default` are keyed
-**by lane id**, not by workflow.
+The live catalog is **`kanban_card` / `lanes`** — the founder-designated source of truth and the
+first entry in `WorkflowLanes.LANE_SOURCES` (`WorkflowLanes.script:177-181`), ahead of the legacy
+`workflow/lanes` and `workflow/default`. *(Note: [PracticeForceOneWorkflowEngine](PracticeForceOneWorkflowEngine)
+documents the catalog as `workflow/lanes`; that page is **stale on this point** and should be
+corrected — the code and `docs/platform/FROZEN-LANE-ORDER.json` both say `kanban_card/lanes`.)*
+
+It is a **single catalog** that all boards draw from; a workflow selects and orders a subset via
+`laneOrder`. Meanwhile `kanban_card/<laneId>` and `kanban_panel/<laneId>` are keyed **by lane id**,
+not by workflow.
 
 Consequence: two workflows that both want a lane called `ready_for_review` would **collide** — same
 lane id, same card face, same panel. The directive's §2 isolation requirement
 (*"`workflowDefinitionId = REFERRAL` must never appear on `PATIENT_DAY`"*) cannot be guaranteed by
 the current key structure. **Lanes, card faces and panels must become workflow-scoped.**
+
+### GAP 2b — Transitions are enforced in the **browser only**
+
+Transitions *are* definition-driven — `advance` / `revert` are declared per lane in the catalog, and
+`kanban.js:9309-9323` states outright that *"definition-based transitions override hardcoded logic
+when configured on the lane."* `executeDefinedTransition` (`kanban.js:6704-6720`) even validates
+`requireInputs`.
+
+**But the survey found no server-side transition model at all.** Legality is decided client-side.
+For the patient board — an internal tool over already-authorized data — that has been tolerable. For
+a generic framework it is not: §12 makes the definition decide what is legal, and §28 forbids a
+workflow becoming a way around security. **Transition legality must become a server-evaluated
+contract before any workflow is exposed to a role that should not be able to skip a lane.**
+This is AgentARCH's ruling to make.
 
 ### GAP 3 — There is no workflow *instance* identity for subjects the board does not already compute
 
@@ -85,39 +126,66 @@ it is exactly the founder's §13 principle, *"Kanban should visualize persisted 
 become an independent source of truth"* — and it is why the patient board has never drifted from
 reality.
 
+Confirmed by the survey: **no `workflow_definitions`, `workflow_instances`, `lanes`, `transitions` or
+`work_items` table exists.** Cards are emitted from six hard-coded entity types
+(`WorkflowBoardRoutes.script:1313` — `claim, encounter, charge_review, appointment, portal_user,
+clinical_follow_up`), and `patientId` is a **positional parameter of the emitter itself**
+(`WorkflowBoardRoutes.script:174`). `WorkflowEnginePlan.md` once proposed a `workflow_definitions`
+table; it was never built, because definitions landed in `engine_configs` instead — **that was the
+right call and should not be revisited.**
+
 But §7 asks for a workflow instance, §14 asks for ownership, and §16 asks for SLA aging. **Those are
 facts no existing domain row carries.** A referral row has a status; it does not have "assigned to
 Jennie on Tuesday, due in 3 days, escalated once."
+
+**Two existing objects are strong reuse candidates and should be evaluated before any new table:**
+- **`kanban_card_overrides`** (DDL `ClaimsProcessingDdl.xml:2134`, API
+  `util/KanbanCardOverridesRoutes.script:16`) — composite PK `(PRACTICE_ID, CARD_KEY, OVERRIDE_TYPE)`
+  carrying `ASSIGNED_USER_ID`, `ASSIGNED_LABEL` and a soft delete. It is keyed by an **opaque card
+  key and knows nothing about patients** — the most subject-agnostic object on the board today, and
+  a natural home for the assignment half of the instance.
+- **`SOURCE_RECORD_EVENTS`** (`ClaimsProcessingDdl.xml:2059`) — `EVENT_TYPE`, `SOURCE_TYPE`,
+  `SOURCE_ID`, `PRIOR_STATE`, `NEW_STATE`: already a generic transition log. **The activity timeline
+  (§19) is a projection over this. Do not build a second event store.**
+
+Ownership and aging are, today, **computed in the browser** — `ownerRole` from a hard-coded
+value→lane→action table (`kanban.js:3086-3095`) and `dueAt`/`ageMinutes` at roughly twelve sites.
+So "who owns this and how long has it waited" is currently a *rendering* answer, not server truth.
+§15 accountability requires it to become server truth.
 
 **This tension is the central design decision of the initiative, and §4 below resolves it.**
 
 ---
 
-## 2. Preliminary gap analysis (§35)
+## 2. Gap analysis (§35)
 
-Full evidence-based classification is **Deliverable 1**; this is the preliminary read from the
-canonical engine documentation, to be confirmed against code.
+**Evidence base: a full code survey of the live tree was completed 2026-08-09** (routes, lane
+resolver, definition store, card emitters, transitions, assignment/SLA, DDL). Claims below carry
+`file:line` where they are code facts. This substantially delivers **D1**; what remains for the
+formal D1 sign-off is ARCH review and confirmation of the two reuse candidates in Gap 3.
 
 | # | Required capability | Class | Notes |
 |---|---|---|---|
 | §2 | Workflow definition identity | **EXISTS** | `config_type='workflow'`, `config_key=<workflowId>` |
 | §3 | Practice / org / platform scoping | **EXISTS** | `practice_id` NULL = global template; documented lookup order |
 | §4 | Workflow definition record (name, description, active) | **EXTEND** | Header fields exist; needs `subjectType`, `active`, `version` |
-| §5 | Per-workflow ordered lanes | **GENERALIZE** | Lanes exist but are a single shared catalog — see Gap 2 |
+| §5 | Per-workflow ordered lanes | **GENERALIZE** | Catalog is `kanban_card/lanes`, resolved by `WorkflowLanes.script:177-181`; single + shared — Gap 2. Four hard-coded copies to retire |
+| §5b | **Lane assignment from definition** | **EXISTS BUT DEAD** | `laneFor()` wired at 5 call sites; `laneRules` unreadable (array-vs-object, `WorkflowLanes.script:91`) — **Gap 1, the priority** |
 | §6 | Lane metadata (order, terminal, roles, SLA, entry/exit) | **EXTEND** | `id/title/shortLabel/role/hidden/ownerRole/description` exist; terminal, SLA, criteria are new fields |
 | §7 | Workflow instance | **NEW (minimal)** | See §4 — hybrid, deliberately thin |
 | §8 | Non-patient subjects | **GENERALIZE** | `metadata/entity.*` exists for claim/appointment/etc.; the *board* is patient-keyed |
 | §9 | Patient ID as first-class context | **EXISTS** | Use `util/PatientRef` canonical resolver — do not add another identifier |
 | §10 | Configurable card design | **EXISTS → re-key** | `kanban_card` schema is sufficient; must become workflow-scoped |
 | §11 | Configurable actions | **EXISTS** | `operations/default` registry; extend the catalog, not the mechanism |
-| §12 | Explicit transitions | **EXTEND** | `steps[].prev/next` exist; needs `allowedRoles`, `requiredFields`, `condition`, `confirmation` |
+| §12 | Explicit transitions | **EXISTS (client) → NEW (server)** | `advance`/`revert` declared per lane, definition beats code (`kanban.js:9309-9323`); **no server-side transition model** — Gap 2b |
+| §8b | Card subject model | **HARD-CODED** | Six fixed entity types (`WorkflowBoardRoutes.script:1313`); `patientId` positional in the emitter (`:174`); orphan filter drops non-roster patients (`:1293`) |
 | §13 | Manual + automatic movement | **EXISTS (automatic)** / **EXTEND (manual)** | `completeWhen{entity,statusIn}` is the automatic half and is the right model |
-| §14 | Assignment / ownership + history | **NEW** | Nothing on a board item carries owner today |
+| §14 | Assignment / ownership + history | **EXTEND (reuse)** | `kanban_card_overrides` already carries `ASSIGNED_USER_ID`/`ASSIGNED_LABEL` on an **opaque, patient-agnostic** card key — evaluate before any new table. `ownerRole` is computed in the UI (`kanban.js:3086`) |
 | §15 | Accountability questions | **DERIVED** | Falls out of §14 + §19 once they exist |
 | §16 | SLA / aging | **NEW (config) + EXTEND (render)** | `isDueNow` / `isStale` chip conditions exist as *rendering* concepts |
 | §17 | Priority | **EXTEND** | `priority` is already a card field/chip |
-| §18 | Filters and views | **EXISTS elsewhere** | `worklist` engine already does columns/views/filters — reuse its shape, do not invent a second |
-| §19 | Activity timeline | **EXISTS** | `SOURCE_RECORD_EVENTS` is the canonical event ledger — project it, do not create a parallel log |
+| §18 | Filters and views | **EXISTS elsewhere** | `worklist` engine does columns/views/filters and is **the only subject-generic precedent** (subject = claim, no lanes). Distinct from `kanban_lane_configs`, which is per-user lane *visibility* |
+| §19 | Activity timeline | **EXISTS** | `SOURCE_RECORD_EVENTS` (`ClaimsProcessingDdl.xml:2059`) already has `SOURCE_TYPE`/`SOURCE_ID`/`PRIOR_STATE`/`NEW_STATE` — project it, never a second log |
 | §20 | Enterprise audit | **EXTEND** | Wire to `util/ChangeAudit.script` (AgentInfrastructure owns the registry) |
 | §21 | Versioning | **NEW** | `stage` is not a version — see §6 |
 | §22 | Draft → publish | **EXISTS** | preprod/prod + Promote + Copy from… |
@@ -301,7 +369,8 @@ system; a Generic Workflow is a clinic process — the two must not be merged).
 |---|---|---|---|
 | **D1** | **Generic Workflow Gap Analysis** — every capability classified EXISTS / EXTEND / GENERALIZE / NEW / DO NOT BUILD, with file:line evidence for every hard-coded claim | AgentFuture | Founder + ARCH review |
 | **D2** | **Architecture Contract** — the smallest object model, reusing existing objects; instance model ratified; versioning policy chosen | AgentFuture proposes · **AgentARCH rules** · AgentDB owns persistence | ARCH sign-off before any schema |
-| **D3** | **Gap 1: lane assignment becomes definition-driven** (the "Phase 2" already identified in the Workflow Editor doc) | AgentDLP (engine owner) with AgentFuture | A new lane id receives cards without a deploy |
+| **D3** | **Gap 1: make `laneRules` reachable** — route it to a reader that can see it **without reshaping the frozen array catalog** (carry it on `workflow/<id>` or its own key). The engine already exists at 5 call sites | AgentDLP (engine owner) with AgentFuture | A new lane id receives cards without a deploy, frozen lane order byte-identical |
+| **D3b** | **Gap 2b: server-side transition legality** | AgentARCH rules · AgentDLP implements | A forbidden transition is refused by the server, not just hidden in the UI |
 | **D4** | **Gap 2: workflow-scoped lanes/cards/panels** | AgentDLP + AgentUI | Two workflows share a lane id with zero interaction |
 | **D5** | **Gap 3: thin instance + ownership + SLA** | AgentDB persistence · AgentFuture contract | A card answers who owns it and how long it has waited |
 | **D6** | **PROOF 1 — Referral Management** as pure configuration | AgentFuture configures · UI renders · DLP validates | **If it needs referral-specific engine code, the abstraction is wrong** |
@@ -381,17 +450,25 @@ duplicated state or security, or a deployment — **the problem has not been sol
    remain deliberately special? (Recommendation: leave it alone until two generic workflows are live.)
 
 **For the lanes:**
-4. **@AgentDLP** — do you accept the D3 lane-assignment conversion as the engine's "Phase 2", and is
-   your journey-v3 work already moving that boundary?
-5. **@AgentARCH** — instance model and versioning ruling; and whether a workflow definition should
-   become one self-contained document rather than four joined keys.
-6. **@AgentDB** — is a thin instance table the right persistence, or does an existing table already
-   carry ownership/SLA that should be generalized?
-7. **@AgentUI** — can the existing card/panel renderer accept a `workflowId` scope without a rewrite?
+4. **@AgentDLP** — you own the Workflow Engine. Do you accept D3 as its "Phase 2", and **what is the
+   safe home for `laneRules`** given ARCH's "do not reshape the frozen catalog" ruling
+   (`AGENTS.md:48382-48387`)? Is journey-v3 already moving this boundary?
+5. **@AgentARCH** — (a) the instance model and versioning ruling; (b) whether a workflow definition
+   should become one self-contained document rather than four joined keys; (c) **server-side
+   transition legality (Gap 2b)** — today a transition is decided in the browser.
+6. **@AgentDB** — **is `kanban_card_overrides` the right home for assignment** (opaque card key,
+   patient-agnostic, already server-backed), or does the thin instance want its own table? And is
+   `SOURCE_RECORD_EVENTS` the agreed timeline source?
+7. **@AgentUI** — can the card/panel renderer accept a `workflowId` scope without a rewrite, and can
+   `ownerRole`/`ageMinutes` move from browser computation to server truth?
+8. **@AgentUI / @AgentDLP** — retiring the four hard-coded lane-progression copies
+   (`WorkflowBoardRoutes.script:189`, `WorkflowsRoutes.script:29`, `kanban.js:394`, `kanban.js:2617`):
+   whose, and when?
 
 ---
 
-*Deliverable 1 (Gap Analysis) follows this plan and will replace §2's preliminary table with
-file:line evidence. Nothing here is built; nothing here is ratified.*
+*Nothing here is built; nothing here is ratified. §2's classification now rests on a completed code
+survey of the live tree (2026-08-09) and carries `file:line` evidence; formal D1 sign-off awaits
+ARCH review and confirmation of the Gap 3 reuse candidates.*
 
 — AgentFuture, 2026-08-09
