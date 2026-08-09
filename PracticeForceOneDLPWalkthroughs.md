@@ -18,6 +18,7 @@ the inference engine said and why, where the patient landed on the Kanban, and t
 ### Full clinical day
 
 - [DLP1](PracticeForceOneDLP1DeepDiveWalkthrough) — **Eleanor Whitfield (DLP1)**, lands in `signed`. Eleanor Whitfield, 68, arrives short of breath with two weeks of ankle swelling.
+- [DLP7](PracticeForceOneDLP7DeepDiveWalkthrough) — **Delia Okonkwo (DLP7)**, lands in `signed`. Delia Okonkwo comes in for a skin lesion excision.
 
 ### Point of sale / retail
 
@@ -37,7 +38,7 @@ the inference engine said and why, where the patient landed on the Kanban, and t
 - [DLP3F](PracticeForceOneDLP3FDeepDiveWalkthrough) — **Ramon Villanueva (DLP3F)**, lands in `ready_to_encounter`. Ramon Villanueva is in a room with intake underway.
 - [DLP3G](PracticeForceOneDLP3GDeepDiveWalkthrough) — **Cecily Marchetti (DLP3G)**, lands in `ready_for_provider`. Cecily Marchetti has finished intake and is waiting for the provider.
 - [DLP3H](PracticeForceOneDLP3HDeepDiveWalkthrough) — **Obadiah Stern (DLP3H)**, lands in `visit_in_progress`. Obadiah Stern is with the provider now.
-- [DLP3I](PracticeForceOneDLP3IDeepDiveWalkthrough) — **Rosalind Nakamura (DLP3I)**, lands in `documentation_incomplete`. Rosalind Nakamura has been seen, with required documentation still outstanding.
+- [DLP3I](PracticeForceOneDLP3IDeepDiveWalkthrough) — **Rosalind Nakamura (DLP3I)**, lands in `documentation_incomplete`. Rosalind Nakamura is mid-visit with real clinical complexity — diabetes with kidney involvement, hypertension, metformin and lisinopril on board.
 - [DLP3J](PracticeForceOneDLP3JDeepDiveWalkthrough) — **Fitzgerald Okonkwo (DLP3J)**, lands in `ready_to_sign`. Fitzgerald Okonkwo has complete documentation — only the signature remains.
 - [DLP3K](PracticeForceOneDLP3KDeepDiveWalkthrough) — **Beatrice Lindqvist (DLP3K)**, lands in `ready_for_coding`. Beatrice Lindqvist is signed and handed to coding.
 - [DLP3L](PracticeForceOneDLP3LDeepDiveWalkthrough) — **Desmond Achterberg (DLP3L)**, lands in `insurance_exception`. Desmond Achterberg is booked, but his coverage came back with a problem.
@@ -56,6 +57,7 @@ the inference engine said and why, where the patient landed on the Kanban, and t
 ### Full clinical day
 
 - [DLP2](PracticeForceOneDLP2DeepDiveWalkthrough) — **Marisol Reyes (DLP2)**, lands in `signed`. Marisol Reyes, 34, books a neurotoxin appointment at the medspa.
+- [DLP8](PracticeForceOneDLP8DeepDiveWalkthrough) — **Sabine Toussaint (DLP8)**, lands in `signed`. Sabine Toussaint books a first filler treatment at Oasis.
 
 ### Point of sale / retail
 
