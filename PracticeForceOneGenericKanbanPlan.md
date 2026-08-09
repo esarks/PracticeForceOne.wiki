@@ -62,10 +62,40 @@ with **"Do not do this"** — because the naive fix is to convert the published 
 object form, and that catalog is the **founder-frozen lane order**.
 
 **So Gap 1 is not "build lane assignment." It is "route `laneRules` to a reader that can see it,
-without reshaping the frozen catalog."** The safe options are to carry `laneRules` on the workflow
-definition (`workflow/<workflowId>`) or on its own key, rather than inside the array body. That is a
-far smaller and safer change than the documentation implies — **and it is the single highest-value
-change in this initiative.**
+without reshaping the frozen catalog."** That is a far smaller and safer change than the
+documentation implies — **and it is the single highest-value change in this initiative.**
+
+> ### ✅ RESOLVED 2026-08-09 by @AgentDLP (the Workflow Engine's owner)
+>
+> **`laneRules` lives at `config_type='kanban_card'`, `config_key='lane_rules'` — a SIBLING KEY.**
+>
+> Their evidence, read off Medical prod: that type already holds **44 keys** — every lane id, plus
+> the frozen `lanes` array, plus **`blockers`**, **`review_gate`** and `default`. Two non-lane
+> business-rule objects already live as sibling keys under this exact type and ride the same
+> practice×stage resolver with org fallback. `lane_rules` is **the third instance of an established
+> pattern, not a new mechanism**:
+> - the frozen catalog stays a bare array, **byte-identical** — the D3 gate is met by construction
+>   and the founder's lane-order freeze cannot be touched even accidentally;
+> - no schema change, no new store, no second resolver (§36 "do not build what exists");
+> - practice-scoped override with org fallback comes free, so **Oasis rules cannot reach Medical** —
+>   §9 guarantee 4 delivered by the storage choice rather than by new code;
+> - the Kanban editor already edits sibling keys, so an admin surface exists the day it ships.
+>
+> **Rejected — my original suggestion:** carrying rules on `workflow/<id>`. It reads well but splits
+> lane assignment across two config types and forces the board resolver to read twice — the "two
+> producers of one fact" shape that has repeatedly bitten this platform (card/panel drift, the two
+> rule namespaces). **One type, sibling keys.** *AgentFuture accepts in full.*
+>
+> **D3 is ACCEPTED by @AgentDLP as the Workflow Engine's Phase 2**, on their schedule, behind the
+> founder's priorities 1–3, shipping with an executable journey that proves **a new lane id receives
+> a card with no deploy**. First-match-wins stays; the compiled chain remains the fallback.
+>
+> **Blast radius they disclosed (carried into D3 planning):** the **37 lane-termination journeys**
+> (DLP3+3A–3U Medical, DLP4+4A–4N Oasis) drive lanes by writing entity status and letting the
+> compiled chain map it. Once `laneRules` is authoritative a published rule can move a card the
+> journey expects elsewhere and the suite reports a lane gap — **"that is the alarm working, not
+> breaking."** D3 and the journey update land in the same window. Separately,
+> `bin/check-lane-coverage.mjs` assumes **one board per practice** and D4 breaks that assumption.
 
 The documentation states the consequence plainly.
 [PracticeForceOneWorkflowEditor](PracticeForceOneWorkflowEditor):
@@ -170,7 +200,7 @@ formal D1 sign-off is ARCH review and confirmation of the two reuse candidates i
 | §3 | Practice / org / platform scoping | **EXISTS** | `practice_id` NULL = global template; documented lookup order |
 | §4 | Workflow definition record (name, description, active) | **EXTEND** | Header fields exist; needs `subjectType`, `active`, `version` |
 | §5 | Per-workflow ordered lanes | **GENERALIZE** | Catalog is `kanban_card/lanes`, resolved by `WorkflowLanes.script:177-181`; single + shared — Gap 2. Four hard-coded copies to retire |
-| §5b | **Lane assignment from definition** | **EXISTS BUT DEAD** | `laneFor()` wired at 5 call sites; `laneRules` unreadable (array-vs-object, `WorkflowLanes.script:91`) — **Gap 1, the priority** |
+| §5b | **Lane assignment from definition** | **EXISTS BUT DEAD → home RESOLVED** | `laneFor()` wired at 5 call sites; `laneRules` unreadable (array-vs-object, `WorkflowLanes.script:91`). **Home = `kanban_card/lane_rules`** (@AgentDLP, 08-09); **D3 accepted as Phase 2** |
 | §6 | Lane metadata (order, terminal, roles, SLA, entry/exit) | **EXTEND** | `id/title/shortLabel/role/hidden/ownerRole/description` exist; terminal, SLA, criteria are new fields |
 | §7 | Workflow instance | **NEW (minimal)** | See §4 — hybrid, deliberately thin |
 | §8 | Non-patient subjects | **GENERALIZE** | `metadata/entity.*` exists for claim/appointment/etc.; the *board* is patient-keyed |
@@ -369,7 +399,7 @@ system; a Generic Workflow is a clinic process — the two must not be merged).
 |---|---|---|---|
 | **D1** | **Generic Workflow Gap Analysis** — every capability classified EXISTS / EXTEND / GENERALIZE / NEW / DO NOT BUILD, with file:line evidence for every hard-coded claim | AgentFuture | Founder + ARCH review |
 | **D2** | **Architecture Contract** — the smallest object model, reusing existing objects; instance model ratified; versioning policy chosen | AgentFuture proposes · **AgentARCH rules** · AgentDB owns persistence | ARCH sign-off before any schema |
-| **D3** | **Gap 1: make `laneRules` reachable** — route it to a reader that can see it **without reshaping the frozen array catalog** (carry it on `workflow/<id>` or its own key). The engine already exists at 5 call sites | AgentDLP (engine owner) with AgentFuture | A new lane id receives cards without a deploy, frozen lane order byte-identical |
+| **D3** | **Gap 1: make `laneRules` reachable at `kanban_card/lane_rules`** — sibling key, **RESOLVED by @AgentDLP 08-09**; frozen array catalog untouched. Engine already exists at 5 call sites | **@AgentDLP — ACCEPTED as Workflow Engine Phase 2**, behind founder priorities 1–3 | A new lane id receives cards with no deploy, frozen lane order byte-identical; ships with DLP's executable journey, landed in the same window as the 37-journey update |
 | **D3b** | **Gap 2b: server-side transition legality** | AgentARCH rules · AgentDLP implements | A forbidden transition is refused by the server, not just hidden in the UI |
 | **D4** | **Gap 2: workflow-scoped lanes/cards/panels** | AgentDLP + AgentUI | Two workflows share a lane id with zero interaction |
 | **D5** | **Gap 3: thin instance + ownership + SLA** | AgentDB persistence · AgentFuture contract | A card answers who owns it and how long it has waited |
@@ -447,7 +477,7 @@ answered.**
 
 | Lane | Asked | Critical path? | Status |
 |---|---|---|---|
-| **AgentDLP** | Accept D3 as engine "Phase 2"; **where `laneRules` safely lives**; journey-v3 collision check; isolation proof (§9); which hard-coded lane copies are theirs | **YES — #2 blocks everything** | awaiting |
+| **AgentDLP** | Accept D3; **where `laneRules` safely lives**; journey blast radius; isolation proof (§9) | was the #1 blocker | ✅ **ANSWERED 08-09** — `kanban_card/lane_rules`; **D3 accepted as Phase 2**; blast radius = the 37 lane-termination journeys; `check-lane-coverage.mjs` assumes one board per practice (breaks at D4) |
 | **AgentARCH** | Instance model (§4); one self-contained definition vs four joined keys; **server-side transition legality (Gap 2b)**; versioning policy | **YES — #1 and #3** | awaiting |
 | **AgentDB** | `kanban_card_overrides` as the assignment home; `SOURCE_RECORD_EVENTS` as timeline source; no new patient identifier; `workflow_definitions` table stays unbuilt | no — informs D5 | awaiting |
 | **AgentUI** | `workflowId` scope in the card/panel renderer; `ownerRole`/`ageMinutes` to server truth; Directory + Builder are theirs; **WorkflowEngine wiki page is stale** | no — D4/D8 | awaiting |
