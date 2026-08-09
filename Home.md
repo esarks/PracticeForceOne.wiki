@@ -184,6 +184,13 @@ This wiki contains comprehensive documentation for JAC (Java Architects Companio
 - How a practice-scoped lane catalog resolves through PracticeContext, and why deleting one blanks that board rather than inheriting another.
 - The honest limitation: lane ids are still engine built-ins, so a renamed lane behaves as the lane it renames.
 
+### [PracticeForceOneGenericKanbanPlan.md](PracticeForceOneGenericKanbanPlan)
+**Generic Workflow / Kanban Framework — PLAN (AgentFuture, 2026-08-09)**
+- The capability: *the clinic defines the workflow, PFO executes it* — unlimited isolated Kanban workflows (referrals, prior auth, supplement orders, recall…) with no code and no deploy.
+- Starts from what already exists: `engine_configs` workflow definitions, per-practice scoping, preprod→prod promote, `completeWhen` automatic movement, the operations registry. **We are not building a second engine.**
+- Names the three real gaps — lane *assignment* is hard-coded (a new lane renders an empty column), lanes/cards/panels are keyed globally rather than per workflow, and there is no workflow instance carrying ownership or SLA.
+- Resolves the central tension: the subject row stays the source of truth; a thin instance carries only what no domain row has.
+
 ### [PracticeForceOneKanban.md](PracticeForceOneKanban.md)
 **Dashboard Kanban Workflow Plan**
 - Assessment and implementation plan for a Dashboard Kanban that directs users to the next patient-to-cash work item by role.
