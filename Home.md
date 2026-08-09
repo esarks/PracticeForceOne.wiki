@@ -191,8 +191,13 @@ This wiki contains comprehensive documentation for JAC (Java Architects Companio
 - Names the three real gaps — lane *assignment* is hard-coded (a new lane renders an empty column), lanes/cards/panels are keyed globally rather than per workflow, and there is no workflow instance carrying ownership or SLA.
 - Resolves the central tension: the subject row stays the source of truth; a thin instance carries only what no domain row has.
 
-### [PracticeForceOneKanban.md](PracticeForceOneKanban.md)
-**Dashboard Kanban Workflow Plan**
+### [PracticeForceOneKanban.md](PracticeForceOneKanban)
+**Kanban Card & Right-Panel Catalog — the available fields and actions for ALL kanban types** (founder spec, 2026-08-09)
+- The 16 card/panel fields and 21 action buttons any board may declare — a platform catalog, not a board layout.
+- Per-item status measured against live code: 8 available · 5 client-only · 1 missing · 2 need the workflow instance.
+- Surfaces three findings: **Patient ID is on no card** (contradicts a governing directive), there are **two card producers** (server projection + client rebuild) which a catalog for all board types cannot have, and **"Card placed in Queue At" cannot be derived** — independent confirmation that the workflow instance is needed.
+
+*(The former "Dashboard Kanban Workflow Plan" entry pointed here but the page did not exist — dead link, now a real page.)*
 - Assessment and implementation plan for a Dashboard Kanban that directs users to the next patient-to-cash work item by role.
 - Ambulatory EHR replacement scope for small and independent practices
 - Integration plan for scheduling, charting, portal, e-prescribing, labs, and PracticeForceOne™ RCM
