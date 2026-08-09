@@ -1,6 +1,6 @@
 # PracticeForceOne Kanban Fields — the complete card + right-panel configuration reference
 
-*AgentDLP, 2026-08-07. Compiled from the running system: the renderer (`ui/public/kanban.js`), the
+*AgentDLP 2026-08-07; canonical field + action set added by AgentCF 2026-08-09 from the founder's `PracticeForceOneKanban` list (§4a, §4b supersede all earlier enumerations). Compiled from the running system: the renderer (`ui/public/kanban.js`), the
 authored definitions (`docs/kanban/kanban-cards.json` / `kanban-panels.json`), and the publisher
 (`bin/publish-kanban-layout.mjs`). Everything on this page is definition-driven — no code change
 is needed to add, remove, reorder, or relabel any of it.*
@@ -169,15 +169,70 @@ A `field` binds to the card's view-model properties, with three forms:
 Unresolved fields render as empty (the row simply doesn't show) — a definition can safely name a
 field only some cards carry.
 
-Field names in production use today: `patientName`, `patientDob`, `phone`, `providerName`,
-`providerNameDisplay`, `visitReason`, `chiefComplaint`, `roomNumber`, `apptWhen`, `visitDate`,
-`dueAt`, `formattedDueAt`, `submittedWhen`, `registrationStatus`, `reviewTypeLabel`,
-`appointmentLinked`, `claimLabel`, `payerName`, `amountFmt`, `balance`, `primaryInsurance`,
-`insuranceCopay`, `ownerRole`, `assignedTo`, `subjectLabel` — plus every other property the board
-API emits for a card (the list is open: a new API field is immediately bindable).
-
 Note: most cards carry no `patientName` in the raw board JSON — the UI resolves it via
 `patientId`. A name absent from the payload proves nothing.
+
+### 4a. THE CANONICAL CARD FIELD SET (founder, `PracticeForceOneKanban`)
+
+*This list supersedes every earlier field enumeration on this page.* These are the facts a card
+and its right panel are expected to be able to show. Bind them by the **Binding name** column;
+each renders empty when the source is absent, so a definition may name a field only some cards
+carry.
+
+| # | Founder's field | Binding name | Source |
+|---|---|---|---|
+| 1 | Patient Name | `patientName` | card (resolved via `patientId` when absent from the payload) |
+| 2 | Patient ID | `patientDisplayId` ▸ fallback `patientId` | the six-character human Patient ID (AgentDB); UUID only until adoption reaches this surface |
+| 3 | User ID | `portalUserId` | portal account behind the registration |
+| 4 | DOB | `patientDob` | card / patient context |
+| 5 | **Age** | **`patientAge`** | **DERIVED at render from DOB — never stored, cannot go stale** |
+| — | DOB + Age in one cell | **`dobAge`** | **DERIVED** — `1958-12-13 (Age 67)` |
+| 6 | Scheduled with provider | `providerName` (or `providerNameDisplay`) | appointment |
+| 7 | Scheduled appointment date | `apptWhen` (or `visitDate`, `formattedDueAt`) | appointment |
+| 8 | Chief Complaint | `chiefComplaint` | encounter / registration |
+| 9 | **Visit Type** | **`visitType`** | **DERIVED** — resolves `visitType`/`appointmentType`/`appointmentTypeName`/`encounterType` |
+| 10 | Visit Reason | `visitReason` | appointment / registration |
+| 11 | **Top Diagnosis** | **`topDiagnosis`** | **DERIVED** — principal diagnosis; resolves `topDiagnosis`/`primaryDiagnosis`/`diagnosisCode`/`diagnoses[0]` |
+| 12 | Role / Assignment | `ownerRole`, `assignedTo` (+ the `assignmentControl` technical row) | workflow |
+| 13 | Phone | `phone` | patient context |
+| 14 | Insurance | `primaryInsurance` (+ `insuranceCopay`) | coverage |
+| 15 | **Card placed in Queue At** | **`placedAt`** | **DERIVED** — absolute, readable; falls back through `queuedAt`/`createdAt`/`submittedWhen`/`dueAt` |
+| 16 | **Time since placed, live** | **`queuedFor`** | **DERIVED** — recomputed from `boardNowMs()` on EVERY render, so it ages between refreshes (raw minutes remain on `ageMinutes`) |
+
+The six **DERIVED** names are computed in `resolveField` (`ui/public/kanban.js`), deliberately not
+in the six per-entity card builders — a builder-by-builder copy is how one fact ends up spelled
+three ways, and a new lane would silently lack them. Every other property the board API emits for
+a card also remains bindable: the list is open, and a new API field is immediately usable.
+
+### 4b. THE CANONICAL ACTION SET (founder, `PracticeForceOneKanban`)
+
+*This list supersedes every earlier button enumeration on this page.* Most are declared per lane —
+no code — using the `actions`/`controls` vocabulary in §2 and §3.
+
+| Founder's action | How it is declared |
+|---|---|
+| Portal Registration | `next`/`action-button` → the registration review CF (`showWhen: portalUserId`) |
+| Patient Chart | `action-button` → `/ui/patient-chart.html?patientId={patientId}` |
+| Patient Insurance | `action-button` → the chart's insurance tab |
+| Verify Patient Insurance | `action-button` → the eligibility check for `{patientId}` |
+| Schedule New Appointment | `action-button` → SchedulingCF carrying `patientId` + `patientName` |
+| Reschedule Current Appointment | `action-button` → SchedulingCF with `recordId={appointmentId}` |
+| Cancel Appointment and remove card | `delete` control (danger-styled) |
+| Mark No-Show | `no-show` control |
+| Get Portal Code for Patient | `portal-code` control / `portal-code-panel` section |
+| Move card backward | `back` control |
+| Move card forward | `primary-action` (the lane's advance — **its label is founder-protected**) |
+| Enter Room and Room Patient | `primary-action` on the rooming lanes |
+| Encounter | `action-button` → EncounterCF for `{encounterId}`/`{patientId}` |
+| Check-In / Check-Out | the `autopilots` section one-taps |
+| Charge Coding | `action-button` → the encounter's coding surface |
+| Create Claim / Scrub Claim | `action-button` on the revenue lanes |
+| Appeal Denial | the `denial` section workspace |
+| View Payor Response | the payer-response workspace / `action-button` |
+| Collect Payment from Patient | `action-button` → checkout carrying `{patientId}` (PaymentService) |
+
+Buttons are **text-label only, no icons** (founder design rule), and a lane panel never carries a
+second copy of the primary CTA.
 
 ---
 
