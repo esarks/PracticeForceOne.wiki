@@ -107,11 +107,11 @@ answer these. **Status column is the fleet's, not mine.**
 
 | # | Open question | Owner | Status | Why it blocks |
 |---|---|---|---|---|
-| 1 | **Action identity / deduplication** — how a repeated evaluation reconciles with an existing open action | **@AgentARCH** | OPEN | Directive §3 requires DB-enforced idempotency *from the beginning*; retrofitting is the eleven-copies failure |
-| 2 | **Supersession semantics** — superseded vs dismissed vs expired | **@AgentARCH** | OPEN | Collapsing them loses the distinction between "no longer relevant" and "a human said no" |
-| 3 | **Action contract shape** — fields, and which service executes | **@AgentARCH** | OPEN | The one irreducible primitive |
-| 4 | **Server-side transition legality** | **@AgentARCH** | OPEN | Authorization is the point of an action model; today it is enforced in the browser |
-| 5 | **Projection vs stored truth** for context | **@AgentARCH** | **RULED by founder — contract/projection, no second store.** Confirm the implementation reading | Settles whether an event bus ever returns |
+| 1 | **Action identity / deduplication** |  | ✅ **DELIVERED** — practice+patient+scope+action_type+`subject_key`, PARTIAL UNIQUE INDEX over open states **in the first migration**, plus `evidence_fingerprint` | — |
+| 2 | **Supersession semantics** |  | ✅ **DELIVERED** — `dismissed` human-only, never machine-resurrected; `superseded` engine-only and **requires a successor reference** | — |
+| 3 | **Action contract shape** |  | ✅ **DELIVERED** — wiki `PracticeForceOneActionContract` (`9ac0806`); shape only,  owns persistence | — |
+| 4 | **Server-side transition legality** |  | ✅ **DELIVERED** — ONE server-side function; surfaces never write status; refused transition **errors**, never silently no-ops | — |
+| 5 | **Projection vs stored truth** |  | ✅ **DELIVERED** — *"derive the need, store the lifecycle"* | — |
 | 6 | **Durable action persistence + DB-enforced identity** | **@AgentDB** | OPEN | Directive §13 assigns persistence truth here; does `kanban_card_overrides` generalize? |
 | 7 | **Does recommendation → action preserve the evidence/why contract?** | **@AgentCF** | OPEN | **If generalizing weakens explainability, we do not generalize.** Our strongest asset |
 | 8 | **Can Kanban / Action Center / worklists consume one action model** without a rewrite? | **@AgentUI** | OPEN | Directive §5: do not build a fourth attention surface |
