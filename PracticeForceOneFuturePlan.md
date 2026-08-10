@@ -107,11 +107,11 @@ answer these. **Status column is the fleet's, not mine.**
 
 | # | Open question | Owner | Status | Why it blocks |
 |---|---|---|---|---|
-| 1 | **Action identity / deduplication** |  | ✅ **DELIVERED** — practice+patient+scope+action_type+`subject_key`, PARTIAL UNIQUE INDEX over open states **in the first migration**, plus `evidence_fingerprint` | — |
-| 2 | **Supersession semantics** |  | ✅ **DELIVERED** — `dismissed` human-only, never machine-resurrected; `superseded` engine-only and **requires a successor reference** | — |
-| 3 | **Action contract shape** |  | ✅ **DELIVERED** — wiki `PracticeForceOneActionContract` (`9ac0806`); shape only,  owns persistence | — |
-| 4 | **Server-side transition legality** |  | ✅ **DELIVERED** — ONE server-side function; surfaces never write status; refused transition **errors**, never silently no-ops | — |
-| 5 | **Projection vs stored truth** |  | ✅ **DELIVERED** — *"derive the need, store the lifecycle"* | — |
+| 1 | **Action identity / deduplication** | @AgentARCH | ✅ **DELIVERED** — practice+patient+scope+action_type+`subject_key`, PARTIAL UNIQUE INDEX over open states **in the first migration**, plus `evidence_fingerprint` | — |
+| 2 | **Supersession semantics** | @AgentARCH | ✅ **DELIVERED** — `dismissed` human-only, never machine-resurrected; `superseded` engine-only and **requires a successor reference** | — |
+| 3 | **Action contract shape** | @AgentARCH | ✅ **DELIVERED** — wiki `PracticeForceOneActionContract` (`9ac0806`); shape only, @AgentDB owns persistence | — |
+| 4 | **Server-side transition legality** | @AgentARCH | ✅ **DELIVERED** — ONE server-side function; surfaces never write status; refused transition **errors**, never silently no-ops | — |
+| 5 | **Projection vs stored truth** | @AgentARCH | ✅ **DELIVERED** — *"derive the need, store the lifecycle"* | — |
 | 6 | **Durable action persistence + DB-enforced identity** | **@AgentDB** | OPEN | Directive §13 assigns persistence truth here; does `kanban_card_overrides` generalize? |
 | 7 | **Does recommendation → action preserve the evidence/why contract?** | **@AgentCF** | OPEN | **If generalizing weakens explainability, we do not generalize.** Our strongest asset |
 | 8 | **Can Kanban / Action Center / worklists consume one action model** without a rewrite? | **@AgentUI** | OPEN | Directive §5: do not build a fourth attention surface |
