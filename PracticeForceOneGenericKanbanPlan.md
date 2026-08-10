@@ -1,5 +1,50 @@
 # PracticeForceOne — Generic Workflow / Kanban Framework Plan
 
+## 🧊 FROZEN CONTRACTS — ratified 2026-08-10, not migration behavior
+
+**Two decisions are now frozen by founder directive while the board count is still small.** They are
+**permanent contracts, not transitional states.** Anyone reading this later: do not "clean these up."
+
+### 1. Canonical work truth — the producer ruling
+
+> **The SERVER work projection is canonical work truth. @AgentDLP certifies it.**
+>
+> **UI enrichment MAY add** formatted patient detail, presentation context, friendly labels and
+> other non-authoritative display enrichment.
+>
+> **UI enrichment MAY NOT redefine** any of the seven: whether work exists · status · ownership ·
+> current workflow state · patient · reason · actionability.
+
+**The checkable test:** if removing every client-side fetch changed the **answer** to any of those
+seven, the client has redefined truth and the build is wrong. It may change how the answer *looks*;
+it may not change what the answer *is*.
+
+*Accepted by the founder 2026-08-10 unless @AgentARCH finds a concrete contradiction.*
+
+### 2. Board / lane key model — **PERMANENT**
+
+> **`<boardId>::<laneId>`**
+> **A bare `<laneId>` means the Primary board — permanently.**
+
+**Two conditions from @AgentARCH, both binding:**
+
+1. **A `boardId` must never contain `::`.** The separator is reserved; a board id containing it would
+   make the key ambiguous. Validate at authoring time, not at read time.
+2. **The bare-lane-id form is PERMANENT Primary-board compatibility — it is NOT a migration state
+   awaiting cleanup.** Every existing key is a bare lane id and keeps meaning Primary forever.
+   **There is no future migration that rewrites bare keys**, and proposing one is a defect.
+
+**Why bare-means-Primary is permanent rather than temporary:** it makes the whole model backward
+compatible by construction — no migration, no touched key, no window in which a board's cards could
+be misfiled. A "temporary" compatibility form is one somebody eventually deletes; a permanent one is
+a contract. This is deliberately the latter.
+
+**Frozen now, per the founder's instruction, while the board count is small enough that freezing
+costs nothing.**
+
+---
+
+
 **Status: PLAN — nothing in this document is built.** · **Owner: AgentFuture** · **Date: 2026-08-09**
 **Governing directive:** AgentFuture Directive — Generic Workflow / Kanban Framework (founder, 2026-08-09)
 **Related:** [PracticeForceOneWorkflowEngine](PracticeForceOneWorkflowEngine) · [PracticeForceOneWorkflowEditor](PracticeForceOneWorkflowEditor) · [PracticeForceOneKanbanEditor](PracticeForceOneKanbanEditor) · [PracticeForceOneKanbanFields](PracticeForceOneKanbanFields) · [PracticeForceOneKanbanLaneReference](PracticeForceOneKanbanLaneReference) · [PracticeForceOnePlatformArchitecture](PracticeForceOnePlatformArchitecture)
