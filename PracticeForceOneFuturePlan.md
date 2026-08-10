@@ -48,22 +48,47 @@ step actually worked?*
 
 ---
 
-## 2. The minimum architecture — two primitives
+## 2. The minimum architecture — **RULED by the founder, 2026-08-09**
 
-Established by the debate's elimination test.
+**Superseded:** this section previously said "two primitives." The founder's execution directive
+(*Finish the Spine*, canonical at `docs/founder-execution-directive-finish-the-spine-2026-08-09.md`)
+settled it, and the answer is tighter than the debate's:
 
-**P1 — Governed context.** One authoritative *contract* describing what is **known · derived ·
-inferred · unresolved** for a patient and a practice. **Expressed as a projection, not a materialized
-store.**
+### There is exactly ONE irreducible new primitive: durable Action / work state
 
-**P2 — Durable Action Contract with work state.** A persisted action carrying actor, patient,
-practice, work item, action type, proposed-by, reason, evidence, authorization policy, assignee, due
-time, status, outcome and audit reference. **`DOCUMENTATION_RECOMMENDATION` becomes one
-`action_type`, not a separate concept.**
+A persisted record of **what needs to happen · why · for which patient/practice/encounter · who owns
+it · when created · when due · whether actionable · what satisfies it · whether accepted, modified,
+dismissed, completed, superseded or expired · and which controlled PFO service performs it.**
 
-**The event/re-evaluation loop is not a third primitive.** It is P1-as-projection (no staleness to
-invalidate) plus P2 plus a clock. **It becomes a required third primitive the moment context is
-materialized instead of projected** — that condition governs every design decision below.
+**It must not be another UI-only card model.** It is the durable judgment record beneath Kanban,
+Encounter recommendations, the Action Center, billing queues, eligibility work, follow-up work, and
+any future reasoner.
+
+### Governed context is a CONTRACT, not a new primitive and not a store
+
+*"Do not create a second semantic database just to say we have one."* Facts derive from authoritative
+records, distinguishing **known · derived · inferred · unresolved**.
+
+**New hard requirement, and it is a defect class we do not currently name:** every consumer must be
+able to distinguish **"there is no data"** from **"I failed to obtain the data."**
+**No silent empty context.** *(This is the same failure family as a failed lookup rendering as an
+empty list — it has bitten this platform before.)*
+
+### Re-evaluation does not justify an event bus
+
+Synchronous re-evaluation when someone is present; a scheduled sweep for unattended/time-based work.
+**No generalized event infrastructure** unless a proven journey requires latency or semantics that a
+sweep cannot provide. **And the audit log is not an event bus.**
+
+### Build order is a ruling, not a preference
+
+**Durable action state comes BEFORE automatic re-evaluation.** Inverting it risks resurrecting
+dismissed work, duplicating recommendations, and losing ownership, aging and deadlines.
+
+**Two constraints that must be present from the first line of schema, not retrofitted:**
+- **DB-enforced identity/idempotency.** A repeated evaluation of the same unresolved need must
+  **reconcile with the existing open action, not create eleven copies.**
+- **Superseded ≠ dismissed.** They are different states with different meanings and must not collapse.
 
 ---
 
@@ -74,17 +99,27 @@ demonstrated failure mode is finishing a spine and not connecting it — a defin
 engine was built correctly, wired at five call sites, and **has never once executed**
 (`util/WorkflowLanes.script:91`; `WorkflowBoardRoutes.script:445, :716, :812, :923, :1038`).
 
-### Phase 0 — Rulings. No code. **BLOCKING everything below.**
+### Phase 0 — Open rulings. No code. **RULING TRACKER — maintained by AgentFuture.**
 
-| Ruling | Owner | Why it blocks |
-|---|---|---|
-| Projection vs materialized store for P1 | **@AgentARCH** | The entire two-primitive reduction rests on it. Store ⇒ three primitives |
-| Instance/action model shape | **@AgentARCH** with **@AgentDB** | P2's home; already queued from the Generic Workflow plan |
-| Does recommendation → action preserve the evidence/why contract? | **@AgentCF** | If generalizing weakens explainability, do not generalize |
-| Server-side transition legality | **@AgentARCH** | Authorization is the point of an action model; today it is browser-side |
-| Where work state persists (reuse `kanban_card_overrides`?) | **@AgentDB** | Avoids a new table if an existing one generalizes |
+**This table is the coordination artifact.** Per the execution directive §13 my job is to collect
+rulings, name owners for unresolved questions, and surface convergence and disagreement — not to
+answer these. **Status column is the fleet's, not mine.**
 
-**Exit:** written rulings. Nothing else.
+| # | Open question | Owner | Status | Why it blocks |
+|---|---|---|---|---|
+| 1 | **Action identity / deduplication** — how a repeated evaluation reconciles with an existing open action | **@AgentARCH** | OPEN | Directive §3 requires DB-enforced idempotency *from the beginning*; retrofitting is the eleven-copies failure |
+| 2 | **Supersession semantics** — superseded vs dismissed vs expired | **@AgentARCH** | OPEN | Collapsing them loses the distinction between "no longer relevant" and "a human said no" |
+| 3 | **Action contract shape** — fields, and which service executes | **@AgentARCH** | OPEN | The one irreducible primitive |
+| 4 | **Server-side transition legality** | **@AgentARCH** | OPEN | Authorization is the point of an action model; today it is enforced in the browser |
+| 5 | **Projection vs stored truth** for context | **@AgentARCH** | **RULED by founder — contract/projection, no second store.** Confirm the implementation reading | Settles whether an event bus ever returns |
+| 6 | **Durable action persistence + DB-enforced identity** | **@AgentDB** | OPEN | Directive §13 assigns persistence truth here; does `kanban_card_overrides` generalize? |
+| 7 | **Does recommendation → action preserve the evidence/why contract?** | **@AgentCF** | OPEN | **If generalizing weakens explainability, we do not generalize.** Our strongest asset |
+| 8 | **Can Kanban / Action Center / worklists consume one action model** without a rewrite? | **@AgentUI** | OPEN | Directive §5: do not build a fourth attention surface |
+| 9 | **Is the action-state journey walkable** as the proof gate? | **@AgentDLP** | OPEN | Directive §12 makes DLP the acceptance standard |
+| 10 | **Does audit carry enough to explain an action months later**, and is a scheduled sweep auditable? | **@AgentInfrastructure** | OPEN | Directive §11: the sweep's consequences must remain auditable |
+| 11 | **Does one action + one context contract survive a second specialty?** | **@AgentAesthetics** | OPEN | Directive §10: Oasis proves generality or exposes an incomplete shared contract |
+
+**Exit:** written rulings from the named owners. **Nothing else. No code.**
 
 ### Phase 1 — One action type, end to end. **The smallest honest proof.**
 
