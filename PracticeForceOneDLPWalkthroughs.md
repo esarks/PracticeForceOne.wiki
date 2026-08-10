@@ -76,7 +76,7 @@ the inference engine said and why, where the patient landed on the Kanban, and t
 - [DLP4F](PracticeForceOneDLP4FDeepDiveWalkthrough) — **Giselle Ravensworth (DLP4F)**, lands in `ready_to_encounter`. Giselle Ravensworth is in a room with intake underway.
 - [DLP4G](PracticeForceOneDLP4GDeepDiveWalkthrough) — **Harriet Nakagawa (DLP4G)**, lands in `ready_for_provider`. Harriet Nakagawa has finished intake and is waiting for the provider.
 - [DLP4H](PracticeForceOneDLP4HDeepDiveWalkthrough) — **Imogen Vasquez (DLP4H)**, lands in `visit_in_progress`. Imogen Vasquez is with the provider now.
-- [DLP4I](PracticeForceOneDLP4IDeepDiveWalkthrough) — **Juno Whitfield-Barre (DLP4I)**, lands in `documentation_incomplete`. Juno Whitfield-Barre has been seen, with required documentation still outstanding.
+- [DLP4I](PracticeForceOneDLP4IDeepDiveWalkthrough) — **Juno Whitfield-Barre (DLP4I)**, lands in `documentation_incomplete`. Mid-treatment at Oasis with real aesthetic complexity — the engine reads the chart and raises the consent, good-faith exam and product-lot documentation the treatment genuinely owes, so this card sits in Documentation Incomplete because the ENGINE says work is outstanding, not because a status was set.
 - [DLP4J](PracticeForceOneDLP4JDeepDiveWalkthrough) — **Katarina Mbeki (DLP4J)**, lands in `ready_to_sign`. Katarina Mbeki has complete documentation — only the signature remains.
 - [DLP4K](PracticeForceOneDLP4KDeepDiveWalkthrough) — **Lucienne Ferreira (DLP4K)**, lands in `ready_for_coding`. Lucienne Ferreira is signed and handed to coding.
 - [DLP4L](PracticeForceOneDLP4LDeepDiveWalkthrough) — **Solveig Marchetti (DLP4L)**, lands in `insurance_exception`. Solveig Marchetti is booked, but her coverage came back with a problem.
