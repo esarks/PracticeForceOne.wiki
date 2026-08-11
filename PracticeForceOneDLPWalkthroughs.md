@@ -9,6 +9,11 @@ observed on the live system at the moment the journey executed, not composed by 
 **How to read one:** the story in one sentence, then step by step what the platform did, what
 the inference engine said and why, where the patient landed on the Kanban, and the verdict.
 
+
+> **Where is the journey that starts at the portal?** It is built and it does not run:
+> the front desk cannot see a registration from someone who has no chart yet, so the
+> chart-from-registration step is unreachable. See [PracticeForceOneDLPPortalFirstEntry](PracticeForceOneDLPPortalFirstEntry)
+> for the measurements and the three ways to unblock it.
 > **Naming note.** These are the DEEP-DIVE suite (`…DeepDiveWalkthrough.md`). Older pages named
 > `PracticeForceOneDLP5Walkthrough.md` / `DLP6` / `DLP7` (July 2026) belong to a DIFFERENT,
 > earlier journey series — same-looking names, different files, different scenarios.
