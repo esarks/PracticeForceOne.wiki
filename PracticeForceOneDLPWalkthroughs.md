@@ -10,10 +10,11 @@ observed on the live system at the moment the journey executed, not composed by 
 the inference engine said and why, where the patient landed on the Kanban, and the verdict.
 
 
-> **Where is the journey that starts at the portal?** It is built and it does not run:
-> the front desk cannot see a registration from someone who has no chart yet, so the
-> chart-from-registration step is unreachable. See [PracticeForceOneDLPPortalFirstEntry](PracticeForceOneDLPPortalFirstEntry)
-> for the measurements and the three ways to unblock it.
+> **Every journey starts at the patient portal.** The patient registers from home, confirms
+> their email, and the front desk accepting the registration is what CREATES the chart -
+> nobody at the clinic types the patient in. Four journeys stop before that acceptance and
+> deliberately have no chart at all: their card waits in Review Registration. See
+> [PracticeForceOneDLPPortalFirstEntry](PracticeForceOneDLPPortalFirstEntry).
 > **Naming note.** These are the DEEP-DIVE suite (`…DeepDiveWalkthrough.md`). Older pages named
 > `PracticeForceOneDLP5Walkthrough.md` / `DLP6` / `DLP7` (July 2026) belong to a DIFFERENT,
 > earlier journey series — same-looking names, different files, different scenarios.
