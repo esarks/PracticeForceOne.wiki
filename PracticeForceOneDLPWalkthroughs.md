@@ -25,6 +25,10 @@ the inference engine said and why, where the patient landed on the Kanban, and t
 
 - [DLP1](PracticeForceOneDLP1DeepDiveWalkthrough) — **Eleanor Whitfield (DLP1)**, lands in `signed`. Eleanor Whitfield, 68, arrives short of breath with two weeks of ankle swelling.
 - [DLP7](PracticeForceOneDLP7DeepDiveWalkthrough) — **Delia Okonkwo (DLP7)**, lands in `signed`. Delia Okonkwo comes in for a skin lesion excision.
+- [DLP9](PracticeForceOneDLP9DeepDiveWalkthrough) — **DLP9**, lands in `visit_in_progress`. Eleanor Whitfield returns.
+- [DLP9A](PracticeForceOneDLP9ADeepDiveWalkthrough) — **DLP9A**, lands in `visit_in_progress`. Obadiah Stern returns.
+- [DLP9B](PracticeForceOneDLP9BDeepDiveWalkthrough) — **DLP9B**, lands in `visit_in_progress`. Arthur returns because the cough did not settle.
+- [DLP9C](PracticeForceOneDLP9CDeepDiveWalkthrough) — **DLP9C**, lands in `visit_in_progress`. A returning patient whose prior visit ended in coding.
 
 ### Point of sale / retail
 
@@ -64,6 +68,8 @@ the inference engine said and why, where the patient landed on the Kanban, and t
 
 - [DLP2](PracticeForceOneDLP2DeepDiveWalkthrough) — **Marisol Reyes (DLP2)**, lands in `signed`. Marisol Reyes, 34, books a neurotoxin appointment at the medspa.
 - [DLP8](PracticeForceOneDLP8DeepDiveWalkthrough) — **Sabine Toussaint (DLP8)**, lands in `signed`. Sabine Toussaint books a first filler treatment at Oasis.
+- [DLP10](PracticeForceOneDLP10DeepDiveWalkthrough) — **DLP10**, lands in `visit_in_progress`. Marisol Reyes returns after treatment.
+- [DLP10A](PracticeForceOneDLP10ADeepDiveWalkthrough) — **DLP10A**, lands in `visit_in_progress`. A returning aesthetics client whose first visit is already on the chart.
 
 ### Point of sale / retail
 
