@@ -356,3 +356,73 @@ rigorous live evidence, and **independently built two of this page's own remedia
 The gap between B− and A− is no longer an engineering programme — it is **wiring two passing checkers, fixing
 two exit codes, deleting one stale file, and collapsing one duplicated producer.** None of it requires a new
 idea.
+
+---
+
+# CORRECTION — three of my own numbers were wrong (same day, after founder review)
+
+The founder read the code directly and identified `|| true` as the masking mechanism. **They were right
+and I was wrong, twice, in the addendum above.** Corrected here rather than quietly edited, because the
+wrong versions were acted on.
+
+**C1. `check-inference-not-duplicated.mjs` does NOT exit 0.** It exits **1**, correctly. My "exits 0"
+measurement was an artifact of my own command — I piped the checker through `grep | head`, so `$?` reported
+**head's** exit status, not node's. The checker is honest; **the masking is `|| true` in
+`pipeline/cloudbuild-deploy.yaml:134`.** I published a defect against a well-written checker on the strength
+of a shell mistake. The remediation advice ("verify exit codes, not output") survives — but it now applies
+to *me*, and the reason it applies is that I measured through a pipe.
+
+**C2. `check-teardown-fk-coverage.mjs` IS wired**, hard, in `cloudbuild-deploy.yaml`. I reported it unwired
+because I grepped only `pipeline/scripts/cloud-gate-ratchets.ps1` and never looked at the yaml's own
+invocations. D5's remediation is **done**, not outstanding.
+
+**C3. The D2 taxonomy was wrong in both directions**, and "16 gated / 51 ungated" should be retired. The
+machine-produced inventory (`bin/check-checker-governance.mjs`):
+
+```
+checkers on disk : 69
+observed ENFORCE      : 14
+observed OBSERVE      : 2
+observed MASKED       : 7    <-- `|| true`: renders as enforcement, behaves as observe
+observed UNREFERENCED : 46
+undeclared            : 53
+```
+
+**`MASKED` is the category I entirely missed, and it is the dangerous one.** An UNREFERENCED checker is
+visibly absent. A masked one *appears* in the pipeline, reads as enforcement to anyone scanning the yaml,
+and cannot fail the build. `pipeline/cloudbuild-deploy.yaml:117` even says *"drop the `|| true` after
+Wednesday"* — a deliberately temporary measure that outlived its Wednesday.
+
+**I hand-counted this three times and produced three different wrong answers.** That is the argument for
+item 6 better than any I wrote: the number is not humanly countable, so it is now computed by
+`check-checker-governance.mjs`, which was falsified against three planted violations before being trusted.
+
+## D6 upgraded LOW -> CRITICAL, then closed by other lanes
+
+I wrote that the stale root `cloudbuild.yaml` was *"one `--config` flag away"* from an ungated promotion.
+**It was zero flags away: `bin/ci-deploy.ps1` and `bin/deploy.bat` both already submitted it** — and
+`ci-deploy.ps1` is the lane CLAUDE.md documents as the founder's own. Worse than "ungated": that config runs
+`gcloud run services update-traffic ... --to-revisions "$REV=100"`, taking **100% of traffic immediately,
+with no candidate stage at all**. I found one dormant bypass and stopped looking; there were two live ones.
+
+**Both are now closed** (not by me): `deploy.bat` refuses with an explanation, and `ci-deploy.ps1` delegates
+to `cloud-deploy.ps1` and explicitly refuses to fall back. Verified: **no live caller of the ungated config
+remains.** The file itself still exists with immediate-traffic semantics and no trigger — deleting it is now
+safe and still worth doing.
+
+## The founder's framing, adopted
+
+> *PFO has acquired enough sophistication that it now has multiple generations of its own safety machinery —
+> and some of the older machinery has to be retired or made authoritative.*
+
+That is a better diagnosis than the one this page opened with. I wrote D2 as a discipline failure —
+51 rules the fleet declined to enforce. It is better read as **generational sediment**: each checker was the
+right idea when written, and the defect is that the newer generation never became authoritative over the
+older. That framing predicts where else to look — every subsystem with two implementations, one older —
+and it is why the governing rule is the correct one:
+
+> **One production deployment path. One schema-lifecycle path. One source for every clinical verdict.
+> Everything else is a bug.**
+
+By that rule this page's findings re-rank: D6 (two deploy paths) and D4 (two readiness producers) were
+always the most important, and my ordering under-weighted both.
