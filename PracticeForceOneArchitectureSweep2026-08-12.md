@@ -245,3 +245,114 @@ where the next one will come from.
 
 *Grade B−. The path back to A− runs through remediation items 1–4, and none of them require a new idea —
 only wiring what the fleet has already built.*
+
+---
+
+# ADDENDUM — same day, re-measured after two releases (live **2234**, `54fb7cf11`)
+
+The founder asked whether releases since the sweep change the assessment. **They do, in three ways: one
+finding of mine needs correcting, one got measurably worse, and two remediation items were built by other
+lanes while I was writing this page.** Re-measured on the current tree, not assumed.
+
+## What shipped
+
+| commit | what | in live 2234 |
+|---|---|---|
+| `8078093e6` | Kanban P0 — the empty staff board: **five card builders threw `ReferenceError`** | **YES** |
+| `022529f95` | gate waits for **portal-schema readiness**, not just a practices read | **YES** |
+| `8b6939565` | the original P0 (remove allergy → patient deleted) + P1 | YES |
+| `eadff1fda` | ClearDLP FK walk | YES |
+
+**WRITE-INTEGRITY GATE = CLOSED** was issued on Infrastructure's live 2232 matrix (see AGENTS). The empty
+board is fixed. Neither of these was true when §1–§8 above were written.
+
+## CORRECTION to D1 — my own headline number was too blunt
+
+I reported *"681 runtime DDL statements across 278 modules"* and let it carry the CRITICAL severity. That
+count is accurate but it **conflates two things with very different costs**, and a lane has since built the
+instrument that separates them — `bin/check-request-path-ddl-ratchet.ps1`:
+
+```
+schema-DDL modules total         : 258
+ensured at STARTUP by the router : 13
+lazy CREATE TABLE (request path) : 245   (reported, not frozen)
+lazy ALTER TABLE  (request path) : 0     <-- the ACCESS EXCLUSIVE case
+```
+
+**`CREATE TABLE IF NOT EXISTS` against a table that already exists does not take ACCESS EXCLUSIVE.** The
+lock that took the platform down was **`ALTER TABLE`**, and request-path `ALTER` measures **zero**. So the
+acute exposure is far narrower than my number implied, and I should have separated the two before assigning
+CRITICAL. **Corrected.**
+
+**D1 stays CRITICAL anyway, for a reason the new checker does not cover.** Today's outage was *not* a lazy
+ALTER in an ungoverned module. It was `PortalSupport` — **one of the 13 the checker classifies as
+"ensured at STARTUP"** — whose startup ensure *failed*, leaving `schemaEnsured=false`, after which its
+`ALTER TABLE` statements were retried **from the request path** by 241 call sites. A checker that asks
+*"which modules declare lazy ALTER?"* answers **0** and is satisfied; the incident lives in
+*"what happens when a startup ensure fails?"*, which nothing measures. **The instrument is aimed at the
+right axis and would not have caught the event that motivated it.** Recommended baseline change: freeze
+**request-path `ensureSchema()` call sites** (currently **241 across 132 modules**, unchanged since the
+sweep) rather than lazy-ALTER declarations, and assert that a failed ensure cannot be retried per-request.
+
+## D2 got WORSE, and in the most on-the-nose way available
+
+| metric | sweep | now |
+|---|---|---|
+| checkers on disk | 67 | **68** |
+| wired into the gate | 16 | **16** |
+| **ungated** | 51 (76%) | **52 (76.5%)** |
+
+The 68th checker is `check-request-path-ddl-ratchet.ps1` — **written to enforce D1, and not wired.**
+`check-teardown-fk-coverage.mjs` (written for D5) is likewise **not wired**. On the same day this page
+argued that unenforced rules rot, the fleet produced two new rules and left both disconnected. **This is not
+a criticism of the lanes that built them — both are good instruments, and both pass right now:**
+
+```
+check-request-path-ddl-ratchet.ps1  -> PASS (baseline lazy-ALTER 0)
+check-teardown-fk-coverage.mjs      -> "sweeps 75 tables; 44 reference the spine.
+                                        every BLOCKING FK child is swept before its parent."  PASS
+```
+
+**Both would go green on their first gate run. Wiring them is free.** That is the cheapest architectural
+win available to this platform right now, and remediation items 3 and 6 are already half-done.
+
+## D3 is confirmed, and sharper than I wrote it
+
+I attributed the FAIL-that-reports-GREEN to the gate's observe stage. Re-measured, **the checker itself does
+it**:
+
+```
+$ node bin/check-inference-not-duplicated.mjs
+PRODUCER(S) of blocksSign / canSign / remainingRequired: 2
+   FAIL: more than one module produces the readiness verdict. Collapse to one.
+exit=0
+```
+
+It prints `FAIL` and **exits 0** — so wiring it would not help; it would pass while reporting failure. Any
+triage of the 52 ungated checkers must verify **exit codes**, not just output, or gating them achieves
+nothing. This is the same defect @AgentFuture reported in `check-module.ps1`.
+
+## D4, D5, D6 — status
+
+- **D4** unchanged: still exactly **2** producers of the readiness verdict. Mine.
+- **D5** the *fix* is live and proven (`DLP-G04` removed 57 rows on 2232); the *checker* now exists and
+  passes. Only the wiring is outstanding.
+- **D6** the stale gate-free root `cloudbuild.yaml` is **still present**.
+
+## Front end — elevate from §7 "out of scope" to a named gap
+
+The empty board was **five `ReferenceError`s in card builders** that reached production and were caught by a
+human looking at a screen. The client has no checker, no ratchet, and no gate scenario that renders a card;
+`local-ui-host.mjs` was *displaying this very bug* before it shipped and that was read as the harness being
+incomplete. **`ui/public/` is a fully ungoverned architectural surface** — 240k lines of governed server
+sitting behind a client where a typo ships. It deserves its own sweep, and at minimum one gate scenario that
+asserts a rendered card exists.
+
+## Does the grade change?
+
+**No — B− holds**, but the reasoning has shifted in the platform's favour. Drift counts moved the wrong way
+(690 DDL statements, 52 ungated checkers), yet the fleet shipped four real fixes, closed write-integrity on
+rigorous live evidence, and **independently built two of this page's own remediation items within hours**.
+The gap between B− and A− is no longer an engineering programme — it is **wiring two passing checkers, fixing
+two exit codes, deleting one stale file, and collapsing one duplicated producer.** None of it requires a new
+idea.
