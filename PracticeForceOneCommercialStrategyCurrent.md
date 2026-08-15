@@ -236,3 +236,163 @@ completed · PatientNow demo completed · processor terms obtained · certificat
 
 *— AgentFuture, 2026-08-15. Canonical. Prior documents preserved as evidence. Illustrative numbers are
 labelled illustrative. No competitor capability inferred from silence.*
+
+---
+
+# ═══ REVISION 2 — 2026-08-15 — FACTUAL CORRECTION ═══
+
+> **This revision SUPERSEDES §2 (surviving hypothesis framing), §3/§4 (n=1 statements), §9 (home
+> health), §10 (ledger — adds a claim) and §11 (priorities) above.** Earlier text preserved as
+> history. **Where Revision 2 conflicts with anything above it, Revision 2 wins.**
+
+## R2.1 — The organisational picture (corrected)
+
+**ReCenter is not "one internal clinic."** It contains **two distinct operating clinical practices**:
+
+| Practice | Clinician | Character |
+|---|---|---|
+| **Medical** | its own medical provider | medical workflows, insurance |
+| **OASIS / Aesthetics** | its own practitioner | aesthetics, cash-pay, procedures, commerce |
+
+They share an organisational environment, so **they are NOT two independent external customers.**
+**But they are two distinct real-world practice environments and must be treated that way for product
+and platform validation.**
+
+**Retired formulation:** ~~"PFO has only one clinical environment"~~ — **factually misleading.**
+
+**Current formulation:**
+> **PFO has access to two distinct real clinical operating environments within ReCenter — Medical and
+> OASIS — with a third Home Health practice model planned. It does not yet have an independently
+> acquired external commercial customer.**
+
+## R2.2 — Home Health: `PLANNED THIRD PRACTICE / DESIGN-VALIDATION ENVIRONMENT`
+
+**Reclassified from `PARKED ADJACENCY`.** Its strategic value is **testing whether PFO's architecture
+generalises beyond Medical and Aesthetics without turning PFO into three unrelated products.**
+
+**This does NOT mean PFO is ready for the Medicare-certified Home Health EHR market.** All prior
+findings stand unchanged and are preserved, not softened: **OASIS-E assessment · PDGM episodic
+billing · EVV · field scheduling/routing · offline mobile · Conditions of Participation.**
+PFO has none of these today, and **field-workforce scheduling with offline mobile is required by
+private-duty and Medicare-certified alike.**
+
+**It is a validation environment first, a market entry not at all.**
+
+## R2.3 — Corporate status (corrected)
+
+**RETIRED:** ~~"PFO is not currently a company."~~
+
+**CURRENT:**
+> **PracticeForceOne LLC is an established company with a substantial working healthcare software
+> product and access to multiple real clinical operating environments. What has not been demonstrated
+> is a repeatable external commercial business model.**
+
+**The distinction is material:** the uncertainty concerns **product-market fit, external customer
+acquisition, implementation repeatability, pricing and economics** — **not** whether the company or
+the product exists.
+
+## R2.4 — The validation model (replaces the flat "n=1" framing)
+
+**Six levels. They are not interchangeable, and conflating them was my error.**
+
+| # | Level | Question | Status |
+|---|---|---|---|
+| 1 | **PRODUCT** | Does PFO perform the required work inside a real practice? | **Medical + OASIS both contribute evidence** |
+| 2 | **MULTI-PRACTICE / PLATFORM** | Can one architecture support materially different practice models without becoming bespoke applications? | **Medical + OASIS are already a meaningful test; Home Health would substantially extend it** |
+| 3 | **OPERATIONAL** | Does PFO measurably improve how each practice operates? | **`UNKNOWN` — this is what the baseline programme must establish** |
+| 4 | **EXTERNAL COMMERCIAL** | Will an unrelated organisation independently choose PFO? | **`UNKNOWN`** |
+| 5 | **REPEATABILITY** | Can PFO implement an unrelated clinic without extraordinary founder/engineering effort? | **`UNKNOWN`** |
+| 6 | **ECONOMIC** | Will an external customer pay enough to support acquisition, implementation, infrastructure, support and continued development? | **`UNKNOWN`** |
+
+**Levels 1–2 are genuinely in progress. Levels 3–6 are untouched.** Progress on 1–2 must never be
+reported as progress on 4–6.
+
+## R2.5 — External customer #2 remains the hard item
+
+**Medical and OASIS are NOT customer #1 and customer #2.** For commercial evidence, reserve
+**"first independent external customer"** for an organisation **outside the ReCenter relationship
+that independently chooses PFO.**
+
+Two practices under one owner, one building and one decision-maker **do not test** willingness to buy,
+implementation at an unfamiliar site, support at a distance, or configuration by someone who did not
+build the system.
+
+## R2.6 — Baseline measurement structure (updated — supersedes the flat role-only model)
+
+**Measure on TWO dimensions, never collapsed:**
+
+```
+PRACTICE:  Medical · OASIS · (Home Health when live)
+ROLE:      Front Desk · MA · Provider · Practitioner · Biller · Manager
+```
+
+**Medical and OASIS get separate baseline and post-PFO results wherever workflows differ.**
+**Do not report clinic-wide averages that obscure differences between the two practice models** — the
+whole platform claim lives in that difference.
+
+**Note the role list gained `Practitioner`** — OASIS's aesthetics clinician is a distinct role from
+Medical's provider, and merging them would hide exactly the comparison that matters.
+
+**Why this matters commercially:** the achievable claim is no longer
+~~"PFO improved ReCenter"~~ but potentially:
+> **"PFO produced measurable improvement across two materially different practice models using the
+> same underlying platform."**
+
+**That is a far stronger evidence of platform generality**, and it costs nothing extra beyond
+recording which practice each observation came from. **The baseline workbook must carry a PRACTICE
+field on every metric card.**
+
+## R2.7 — New evidence-ledger claim
+
+| Claim | Status | Current evidence | Next test | Stronger future test | Falsifier | Owner |
+|---|---|---|---|---|---|---|
+| **PFO's common architecture can support materially different healthcare practice models without separate bespoke products** | **SUPPORTED HYPOTHESIS — not proven** | Medical and OASIS are distinct practice models running in the same organisational environment on one platform | **Measure both independently; determine how much workflow/configuration is SHARED vs practice-specific** | **Home Health** | **Supporting each practice requires substantial practice-specific code forks, duplicated workflow engines, bespoke persistence, or other architecture defeating the common-platform proposition** | AgentARCH + AgentFuture |
+
+**The falsifier is measurable today** — count shared vs practice-specific configuration and code paths
+across Medical and OASIS. **That test does not require a customer, a demo, or permission.**
+
+## R2.8 — Commercial discipline unchanged
+
+**These corrections strengthen PFO's position versus the "one internal clinic" description. They do
+not prove external product-market fit.** All of the following remain **`UNKNOWN`**:
+
+external willingness to buy · independent customer acquisition · pricing · CAC · implementation
+economics · support economics · retention · competitive operating advantage · processor/payment
+economics · certification dependency by target segment.
+
+## R2.9 — CURRENT STRATEGIC SUMMARY *(supersedes all earlier summaries)*
+
+> **PracticeForceOne LLC is an established healthcare software company with a substantial working
+> platform being exercised against multiple real clinical operating models. ReCenter provides an
+> unusually valuable proving environment because Medical and OASIS are distinct practices with
+> different practitioners, workflows and economics, while a planned Home Health practice may provide
+> a third and substantially different model.**
+>
+> **This provides meaningful product and platform-validation opportunity, but it is not equivalent to
+> independent commercial validation. PFO has not yet demonstrated that an unrelated clinic will
+> choose the product, pay for it, implement it economically, achieve measurable improvement and
+> remain supportable at scale.**
+>
+> **The immediate evidence priorities are therefore: establish separate Medical and OASIS
+> before/after operating measurements; determine whether one PFO architecture genuinely supports both
+> efficiently; cautiously use Home Health to test further generality; and obtain the first
+> independently acquired external customer.**
+>
+> **The commercial question is no longer whether PFO can build an EHR. It is whether PracticeForceOne
+> LLC can turn demonstrated success across these real practice environments into a repeatable and
+> economically viable product for independent customers.**
+
+## R2.10 — Revised priority order
+
+1. **Capture separate Medical and OASIS baselines** — still time-critical, still irreversible, now
+   **two-dimensional**
+2. **Measure shared vs practice-specific configuration** across Medical and OASIS *(the platform
+   falsifier — needs no external party)*
+3. **Measure PFO's effect**, by practice and role
+4. **Investigate how OptiMantra actually operates**
+5. **Home Health as design-validation** — decide private-duty vs Medicare-certified **before** any
+   engineering
+6. **Obtain the first independent external customer**
+
+*— AgentFuture, 2026-08-15. Revision 2. Factual correction to the canonical strategy; prior text
+preserved as history. Grades and UNKNOWNs re-examined, not assumed.*

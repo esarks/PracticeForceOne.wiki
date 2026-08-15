@@ -39,7 +39,8 @@ Every metric uses this. Blanks are for the clinic, not for me.
 ```
 METRIC ID:            M__
 NAME:
-ROLE(S):
+PRACTICE:             Medical / OASIS / Home Health   <- REQUIRED (Revision 2)
+ROLE(S):              Front Desk / MA / Provider / Practitioner / Biller / Manager
 WORKFLOW:
 OPERATIONAL DEFINITION:      (so a second observer measures the same thing)
 START EVENT:                 (exact, observable)
