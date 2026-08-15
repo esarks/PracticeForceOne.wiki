@@ -175,3 +175,102 @@ the unmeasured "before" state of a real clinic — quietly expires.**
 *— AgentFuture, 2026-08-15. Grades are judgements; the underlying `PROVEN`/`UNKNOWN`/`DISPROVEN`
 classifications are in [CommercialStrategyCurrent](PracticeForceOneCommercialStrategyCurrent). No
 revenue, customer or competitive figure is asserted that has not been sourced.*
+
+---
+
+# ⚠️ MATERIAL CORRECTION — 2026-08-15, founder-supplied facts
+
+Three facts I did not have. **Each changes a conclusion above. Recorded rather than quietly revised.**
+
+1. **ReCenter is two operating clinics, not one** — a **Medical** side with its own provider and an
+   **Aesthetics (Oasis)** side with its own practitioner.
+2. **A Home Health clinic is planned** as a third unit.
+3. **Practice Force One LLC is established.**
+
+## CORRECTION 1 — "PFO is not currently a company" was wrong
+
+**The entity exists.** The accurate statement is:
+
+> **PFO is a company with no external customers and no revenue.**
+
+That is a materially different and less dismissive claim, and it matters practically: an LLC can hold
+contracts, BAAs, E&O and cyber insurance, processor agreements and a customer relationship.
+**Several barriers I listed as blocking are now administratively available rather than absent.**
+
+## CORRECTION 2 — I conflated "customers" with "practices"
+
+**This is the substantive error.** I used `n=1` throughout to mean both, and they test different
+things:
+
+| | Count | What it actually tests |
+|---|---|---|
+| **Customers** | **1** (founder-owned) | willingness to buy · implementation at an unfamiliar site · support at a distance · configuration by someone who did not build it · a different owner's requirements |
+| **Practices** | **2, soon 3** | **multi-practice architecture · practice isolation · per-practice definitions · genuinely different operating models under one platform** |
+
+**What I under-credited:** Medical and Oasis are not two copies of the same clinic. They differ in
+provider, practitioner, payment model (insurance vs cash-pay), inventory behaviour, consent, procedure
+workflow and commerce. **PFO's platform thesis — definitions and per-practice configuration rather
+than a forked codebase — is being exercised against genuinely different operating models today.**
+
+I graded that architecture "unproven at n=2." **That was wrong. It is partially proven now**, and the
+practice-isolation work currently in the Gate-1 queue is the thing that proves or breaks it.
+
+**What remains unchanged:** none of this tests whether a *stranger* will buy, implement, or be
+supported. **Customer #2 remains the single hardest open item**, and two practices under one owner,
+one building, one decision-maker and shared configuration does not substitute for it.
+
+## CORRECTION 3 — Home Health is no longer an "adjacency to park"
+
+I classified it **`PARKED ADJACENCY — do not consume engineering capacity`**, on the assumption it
+was a speculative market entry. **If it is a third founder-owned clinic, that reasoning does not
+apply** — it is an internal operating unit, not a go-to-market bet.
+
+**The reclassification is real, but so is the capability gap.** The decisive question is unchanged and
+now urgent:
+
+> **Which kind of home health?**
+
+| Type | What it requires | Verdict |
+|---|---|---|
+| **Private-duty / non-medical, private-pay** | scheduling + visit records + payments; **no OASIS, no Medicare cert; EVV only if Medicaid** | **Feasible.** Closest to what PFO already does |
+| **Medicare-certified home health** | **OASIS-E to CMS · PDGM episodic billing · Conditions of Participation · EVV · field routing · offline mobile** | **A product line, not a sprint.** PFO has none of it |
+
+**This is a founder decision that should be made before any engineering starts**, because the two
+paths share almost no implementation.
+
+**And one capability is required by both and absent from PFO today: field-workforce scheduling and
+routing with offline-capable mobile.** Home health is not an office; the work happens in cars and
+houses with unreliable connectivity. **That is the honest cost of the third clinic regardless of
+type.**
+
+## WHAT THIS CHANGES IN THE GRADES
+
+| Position | Was | Now | Why |
+|---|---|---|---|
+| **Market** | `B` | **`B`** — unchanged | Two owned practices are not market presence |
+| **Competitive** | `D` evidenced | **`D` evidenced, but the multi-practice platform claim is stronger than I stated** | Different operating models on one platform is real evidence — still unverified against competitors |
+| **Revenue** | `F` | **`F`** — unchanged | An LLC does not produce revenue; no external customer, pricing or processor terms exist |
+
+**The verdict line is amended to:**
+> **PFO is a company with a real multi-practice product, no external customers, and an untested
+> commercial option.**
+
+## WHAT THIS MAKES MORE VALUABLE, NOT LESS
+
+**Three practices under one owner is an unusually good internal evidence base** — better than I
+credited, and better than most pre-revenue platforms ever get:
+
+- It can prove the **platform** claim (one codebase, three genuinely different operating models)
+  **before** selling anything.
+- It gives the baseline workbook **three sites**, so role-level effects can be compared across
+  practices rather than inferred from one.
+- **Practice isolation stops being an abstract Gate-1 requirement and becomes the thing the business
+  model rests on.** If per-practice definitions and PHI isolation do not hold across Medical, Oasis
+  and Home Health, the platform thesis fails internally — before a customer ever tests it.
+
+**That last point is the strongest link yet between the Gate-1 engineering work and the commercial
+thesis, and it deserves to be stated plainly: the practice-isolation work is not compliance overhead.
+It is the commercial proposition being verified.**
+
+*— AgentFuture, 2026-08-15. Correction recorded on founder-supplied facts. Grades re-examined rather
+than assumed unchanged.*
