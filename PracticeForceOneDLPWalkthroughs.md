@@ -2,17 +2,15 @@
 
 > ### CURRENT DLP CORPUS — BUILD 2254 `ac440f629`
 >
-> **86 journeys · 80 PASS · 3 BLOCKED · 3 FAIL** · run 2026-08-15T17:31:32.546Z
+> **86 journeys · 82 PASS · 3 BLOCKED · 1 FAIL** · run 2026-08-15T18:43:12.280Z
 >
 > The serving build was verified **unmoved before, during and after** the run, so every page below
 > describes ONE artifact rather than several.
 >
 > **Not-PASS verdicts:**
 > `BLOCKED` **DLP7** — 1 of 19 step verbs are not implemented in this engine yet
-> `FAIL` **DLP4H** — 1 step(s) failed
 > `FAIL` **DLP4J** — 1 step(s) failed
 > `BLOCKED` **DLP8** — 1 of 16 step verbs are not implemented in this engine yet
-> `FAIL` **DLP10A** — 1 step(s) failed
 > `BLOCKED` **PROD-OASIS-01** — 3 of 15 step verbs are not implemented in this engine yet
 >
 > **This is CURRENT CORPUS evidence, NOT a Gate-1 certification.** Practice isolation is still
@@ -112,7 +110,7 @@ the inference engine said and why, where the patient landed on the Kanban, and t
 - `PASS` [DLP2](PracticeForceOneDLP2DeepDiveWalkthrough) — **Marisol Reyes (DLP2)**, lands in `signed`. Marisol Reyes, 34, books a neurotoxin appointment at the medspa.
 - **`BLOCKED`** [DLP8](PracticeForceOneDLP8DeepDiveWalkthrough) — **Sabine Toussaint (DLP8)**, lands in `signed`. Sabine Toussaint books a first filler treatment at Oasis. — _1 of 16 step verbs are not implemented in this engine yet_
 - `PASS` [DLP10](PracticeForceOneDLP10DeepDiveWalkthrough) — **DLP10**, lands in `visit_in_progress`. Marisol Reyes returns after treatment.
-- **`FAIL`** [DLP10A](PracticeForceOneDLP10ADeepDiveWalkthrough) — **DLP10A**, lands in `visit_in_progress`. A returning aesthetics client whose first visit is already on the chart. — _1 step(s) failed_
+- `PASS` [DLP10A](PracticeForceOneDLP10ADeepDiveWalkthrough) — **DLP10A**, lands in `visit_in_progress`. A returning aesthetics client whose first visit is already on the chart.
 - `PASS` [LANE-OAS-VISIT-IN-PROGRESS](PracticeForceOneLANE-OAS-VISIT-IN-PROGRESSDeepDiveWalkthrough) — **Camille Aubert (LANE-OAS)**, lands in `visit_in_progress`. The injector is with her now, mid-treatment.
 - `PASS` [LANE-OAS-DOCUMENTATION-INCOMPLETE](PracticeForceOneLANE-OAS-DOCUMENTATION-INCOMPLETEDeepDiveWalkthrough) — **Noor Haddad (LANE-OAS)**, lands in `documentation_incomplete`. Her treatment record is not complete — the consent and the before photographs this procedure owes are still outstanding.
 - `PASS` [LANE-OAS-READY-TO-SIGN](PracticeForceOneLANE-OAS-READY-TO-SIGNDeepDiveWalkthrough) — **Greta Lindholm (LANE-OAS)**, lands in `ready_to_sign`. Her treatment is finished and the record is waiting on the injector signature.
@@ -133,7 +131,7 @@ the inference engine said and why, where the patient landed on the Kanban, and t
 - `PASS` [DLP4E](PracticeForceOneDLP4EDeepDiveWalkthrough) — **Fiona Castellanos (DLP4E)**, lands in `ready_for_intake`. Fiona Castellanos is checked in and ready to be taken to a room.
 - `PASS` [DLP4F](PracticeForceOneDLP4FDeepDiveWalkthrough) — **Giselle Ravensworth (DLP4F)**, lands in `ready_to_encounter`. Giselle Ravensworth is in a room with intake underway.
 - `PASS` [DLP4G](PracticeForceOneDLP4GDeepDiveWalkthrough) — **Harriet Nakagawa (DLP4G)**, lands in `ready_for_provider`. Harriet Nakagawa has finished intake and is waiting for the provider.
-- **`FAIL`** [DLP4H](PracticeForceOneDLP4HDeepDiveWalkthrough) — **Imogen Vasquez (DLP4H)**, lands in `visit_in_progress`. Imogen Vasquez is with the provider now. — _1 step(s) failed_
+- `PASS` [DLP4H](PracticeForceOneDLP4HDeepDiveWalkthrough) — **Imogen Vasquez (DLP4H)**, lands in `visit_in_progress`. Imogen Vasquez is with the provider now.
 - `PASS` [DLP4I](PracticeForceOneDLP4IDeepDiveWalkthrough) — **Juno Whitfield-Barre (DLP4I)**, lands in `documentation_incomplete`. Mid-treatment at Oasis with real aesthetic complexity — the engine reads the chart and raises the consent, good-faith exam and product-lot documentation the treatment genuinely owes, so this card sits in Documentation Incomplete because the ENGINE says work is outstanding, not because a status was set.
 - **`FAIL`** [DLP4J](PracticeForceOneDLP4JDeepDiveWalkthrough) — **Katarina Mbeki (DLP4J)**, lands in `ready_to_sign`. Katarina Mbeki has complete documentation — only the signature remains. — _1 step(s) failed_
 - `PASS` [DLP4K](PracticeForceOneDLP4KDeepDiveWalkthrough) — **Lucienne Ferreira (DLP4K)**, lands in `ready_for_coding`. Lucienne Ferreira is signed and handed to coding.
