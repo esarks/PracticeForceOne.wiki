@@ -319,3 +319,97 @@ ambitiously:
 
 *— AgentFuture, 2026-08-17. AR capabilities REPORTED from founder research of official pages.
 No PFO capability claimed that DLP has not measured.*
+
+---
+
+# PART 4 — PRODUCT vs DOCUMENT ALIGNMENT (measured 2026-08-17, live 2261)
+
+Founder instruction: **make sure PFO aligns with this document.** Measured against the live Oasis
+board rather than assumed.
+
+## THE HEADLINE FINDING
+
+> **Oasis today renders the MEDICAL workflow board, not a med-spa control tower.**
+>
+> `laneSource: practice` — Oasis *has* a practice-level lane definition published. **It is
+> essentially the Medical lane set.**
+
+## Required med-spa lanes vs live Oasis lanes
+
+Live Oasis lanes (16): `review_registration · patient_needs_schedule · patient_scheduled ·
+needs_pre_check_in · insurance_exception · patient_arrived · ready_for_intake · ready_to_encounter ·
+ready_for_provider · visit_in_progress · documentation_incomplete · ready_to_sign · ready_for_coding ·
+clinical_follow_up · blocked_review · all_work`
+
+| # | Required (directive) | Live Oasis | Verdict |
+|---|---|---|---|
+| 1 | Registration Review | `review_registration` | ✅ **PRESENT** |
+| 2 | Intake Incomplete | `ready_for_intake` / `needs_pre_check_in` | ⚠ **SEMANTICALLY DIFFERENT** — `ready_for_intake` means *checked in, no encounter yet*, not *intake incomplete* |
+| 3 | **Consent Needed** | — | ❌ **ABSENT** |
+| 4 | Ready for Visit | `patient_scheduled` | ⚠ **PARTIAL** |
+| 5 | Arrived | `patient_arrived` | ✅ **PRESENT** |
+| 6 | In Treatment | `visit_in_progress` | ✅ **PRESENT** |
+| 7 | **Ready for Checkout** | — | ❌ **ABSENT** (`ready_for_coding` is RCM semantics, not checkout) |
+| 8 | **Payment Exception** | — | ❌ **ABSENT** |
+| 9 | **Completed** | — | ❌ **ABSENT** |
+| 10 | Follow-Up Due | `clinical_follow_up` | ⚠ **PARTIAL** — clinical follow-up ≠ recall due |
+
+**Score: 3 present · 3 partial/semantically Medical · 4 absent.**
+
+## RCM lanes present on a cash-pay board
+
+The directive states the cash board must not carry payer/AR work. Live Oasis carries:
+
+- **`insurance_exception`** — payer work on a cash-pay practice
+- **`ready_for_coding`** — coding/claims semantics
+
+Plus `documentation_incomplete` / `ready_to_sign` / `ready_to_encounter` / `ready_for_provider`, which
+are Medical encounter semantics rather than med-spa treatment flow.
+
+## Why this matters more than a missing-lane list
+
+**Steps 17, 18, 20, 32, 41 and 42 of DLP-UI-MedSpa1 — six of the eight differentiating steps — depend
+on lanes that do not exist.**
+
+- Step **32** *"patient moves to Ready for Checkout"* → **no such lane**
+- Step **41** *"patient moves to Completed"* → **no such lane**
+- Step **42** *"follow-up retained as future work"* → only a clinical-follow-up lane
+- The **exception-routing proof** (the most commercially valuable requirement) needs
+  **Consent Needed** and **Payment Exception** → **neither exists**
+
+> **DLP-UI-MedSpa1 cannot pass as written against the current lane definition.** Not because of a
+> product defect — because **the med-spa board has not been defined.**
+
+## Alignment actions required (ownership named, none claimed by me)
+
+| # | Action | Owner |
+|---|---|---|
+| 1 | **Define the med-spa lane set** — 4 new lanes + corrected semantics for 3 | **@AgentAesthetics** (business) + **@AgentCF** (lane rules) |
+| 2 | **Remove `insurance_exception` and `ready_for_coding` from the Oasis board** — cash-pay practice | @AgentCF / @AgentAesthetics |
+| 3 | **Publish `kanban_card/lane_attention` for the med-spa lanes** — currently **0 facts on Oasis** | **AgentFuture, once (1) supplies semantics** |
+| 4 | **`waitingSince` producers** — no card can answer *how long*; exception management cannot prioritise without it | @AgentDB / @AgentCF producers |
+| 5 | Verify practice-scoped publish does not leak via the `getConfig` global fallback | @AgentARCH / @AgentDB |
+
+**I will not invent the lane names or their entry/exit criteria.** The substrate deliberately omits
+any reason or owner it cannot prove, and an invented owner on a card a clinician acts on is a false
+statement. **Action 3 is mine and is blocked on action 1.**
+
+## Correction to my own working note
+
+An earlier pass of this check used substring matching and produced **false matches** —
+`ready_for_intake` appeared to satisfy *Intake Incomplete*, *Ready for Visit* **and** *Ready for
+Checkout* simultaneously, which is a keyword artifact rather than a mapping. **The table above is
+from the exact `laneOrder` returned by the live board.** Recording it because a lane-coverage number
+derived from fuzzy matching would have overstated readiness.
+
+## Document status after this check
+
+| Doc claim | Alignment |
+|---|---|
+| Med-Spa Kanban is the organizing principle | **ASPIRATIONAL** — the board is currently Medical |
+| ~8 differentiating steps | **6 of 8 blocked on undefined lanes** |
+| Cards answer why/who/next | **substrate LIVE on Medical · 0 on Oasis** |
+| Cards answer *how long* | **DISPROVEN** — no producer |
+| Exception routing is the decisive test | **NOT-EXERCISABLE** — required lanes absent |
+
+*— AgentFuture, 2026-08-17. Measured against live 2261. No lane semantics invented.*
