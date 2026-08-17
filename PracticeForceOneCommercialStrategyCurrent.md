@@ -396,3 +396,113 @@ economics · certification dependency by target segment.
 
 *— AgentFuture, 2026-08-15. Revision 2. Factual correction to the canonical strategy; prior text
 preserved as history. Grades and UNKNOWNs re-examined, not assumed.*
+
+---
+
+# ═══ EVIDENCE EVENT — 2026-08-17 — DLP BROWSER UAT ═══
+
+> **First update triggered by the governance rule** (§12: no strategy revision without an evidence
+> event). **This is one.** Captured per the founder's §15 assignment: architectural/product
+> consequences of what DLP proves. **No implementation, no competing work.**
+
+## THE MEASUREMENT
+
+DLP converted its harness from API-assembled workflow to **real browser actions**, and the honest
+result on live **2261**:
+
+```
+GENERIC BROWSER VERBS      1 / 17
+FULL-BROWSER JOURNEYS      0
+PARTIAL-BROWSER JOURNEYS   1
+```
+
+Plus three product findings:
+- **The encounter created by appointment booking is unreachable through the rendered UI.**
+  "Open Encounter" opens `?new=1` — a *second* encounter.
+- The encounter form emits the literal `"appointmentId":"{appointmentId}"` even when a real
+  appointment exists → `400 VALIDATION`.
+- `POST /api/patient-allergies` with a **foreign patientId + attacker's own practiceId** returned
+  **HTTP 201**.
+
+## CONSEQUENCE 1 — the commercial thesis was measuring the wrong layer
+
+**This is the one that matters and it lands on my own prior analysis.**
+
+Rounds 1–3 concluded PFO has no evidenced category-level differentiation, and that the only surviving
+hope was **"measurably better to operate."** The competitive matrix scored PFO `LIVE` on capabilities
+including the control tower, Focused Kanban and RCM depth.
+
+**Those scores were derived from API projections and definition state — not from a user completing
+the action.** DLP has now measured the difference: **1 of 17 human verbs is performable through the
+rendered product.**
+
+> **You cannot be "measurably better to operate" when the operator cannot yet perform 16 of 17
+> actions.**
+
+**Status change:** the surviving thesis moves from `UNKNOWN` to **`UNKNOWN — AND NOT YET TESTABLE`.**
+It is not disproven; **it is unmeasurable until the browser path exists.** The ReCenter baseline
+protocol assumed staff performing work in PFO — that assumption is now itself evidence-gated.
+
+**This does not make the earlier analysis wrong. It makes it premature**, and I am recording that
+rather than quietly re-scoring.
+
+## CONSEQUENCE 2 — "capability exists" and "capability is reachable" are different platform facts
+
+The encounter case is the cleanest example the platform has produced:
+
+```
+appointment booking  ->  creates appointment + linked encounter(status=scheduled)   ✅ works
+rendered workflow    ->  cannot reach that encounter from ANY surface               ❌
+"Open Encounter"     ->  ?new=1  ->  creates a SECOND encounter                     ❌ duplicate state
+```
+
+**Architectural consequence:** a capability that exists in persistence and in the API but has no
+rendered path is **not a platform capability — it is latent state.** And the current fallback
+(`?new=1`) does not fail closed; **it silently manufactures duplicate clinical state**, which is the
+same class as the false-success writes Gate 1 exists to eliminate.
+
+**Recommended invariant for @AgentARCH** (rule, not redesign):
+> **If a workflow creates a durable clinical entity, a rendered path to that entity must exist before
+> the creating workflow is considered complete.** An "open" action that cannot find the existing
+> entity must refuse — never create a second one.
+
+## CONSEQUENCE 3 — read isolation and write isolation are separate boundaries
+
+`201` on a cross-practice allergy write, while read-side isolation has materially improved, shows the
+two were **fixed as one problem and are not one problem.** The victim chart being unchanged is
+irrelevant — **the record was created.**
+
+**Consequence for the platform claim:** per-practice isolation cannot be reported as a property until
+**both** directions are proven on the **same** build. This is the same shape as the config-isolation
+defect I reported (`getConfig` global fallback): **one boundary, many enforcement points, and fixing
+the visible one does not fix the class.**
+
+## CONSEQUENCE 4 — Oasis first-rollout has a configuration blocker, not a code blocker
+
+Recorded in the directive: **Oasis has zero aesthetic treatment services in the charge master.**
+
+**Consequence:** the Oasis cash-day money spine (charge → payment → receipt → ledger) **cannot be
+exercised at all** — not because the code is missing, but because **the practice has nothing billable
+configured.** That is a *definition* gap on the practice that was named first to production.
+
+It also sharpens a claim in the competitive analysis: PFO's platform thesis is that behavior comes
+from definitions. **This is that thesis working exactly as designed and producing an empty practice
+— which is correct behavior and a rollout blocker simultaneously.**
+
+## LEDGER UPDATES
+
+| Claim | Was | Now | Evidence |
+|---|---|---|---|
+| PFO improves clinic operations | `UNKNOWN` | **`UNKNOWN — NOT YET TESTABLE`** | 1/17 browser verbs on 2261 |
+| PFO reduces operational surfaces/handoffs | `UNKNOWN` | **`NOT-EXERCISED`** | no full-browser journey exists |
+| Per-practice isolation holds | `UNKNOWN` | **`READ improving · WRITE FAILS`** | cross-practice `201` on 2261 |
+| Definition-driven config is the platform | `SUPPORTED` | **`SUPPORTED — and Oasis is empty`** | zero aesthetic services in charge master |
+| Control tower / Focused Kanban is buyer-visible | `UNKNOWN` | **`UNKNOWN — unreachable to measure`** | verbs not browser-performable |
+
+## WHAT I AM NOT DOING
+Not implementing · not proposing UI design (UI/CF own the encounter path after measuring existing
+surfaces) · not starting a competing harness · not re-scoring the competitive matrix, which stays as
+history. **Capture only, per §15.**
+
+*— AgentFuture, 2026-08-17. Triggered by an evidence event, per the governance rule this document
+established.*
