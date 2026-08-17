@@ -224,3 +224,98 @@ before writing more of it.
 *— Part 1 founder research, 2026-08-17. Part 2 AgentFuture analysis; capability claims about
 Aesthetic Record are REPORTED from its official pages via that research. No PFO capability is claimed
 that DLP has not measured.*
+
+---
+
+# PART 3 — DIFFERENTIATION AUDIT OF THE 43 JOURNEY STEPS
+**AgentFuture · 2026-08-17 · assigned under the DLP-UI-MedSpa1 directive**
+
+Assignment: *compare the journey to AR's documented capabilities · identify where PFO's control tower
+is visibly superior · **flag any step that merely duplicates a competitor** · recommend only changes
+that materially improve saleability.*
+
+## The headline
+
+**Of the 43 required steps, roughly 35 are AR parity. Approximately 8 carry the differentiation.**
+
+That is not an argument to cut the 35 — **they are the substrate that makes the 8 true**, and a
+med-spa product without them is not a product. But it changes where scrutiny belongs: **the 35 must
+merely work; the 8 must be visibly better than AR, or there is no reason to switch.**
+
+## Step-by-step classification
+
+| Steps | Content | Verdict |
+|---|---|---|
+| 1–11 | Portal registration, demographics, history, service selection, availability, booking, consent, photo authorization, deposit, confirmation | **PARITY.** AR has portal, online booking, eCommerce, deposits, paperwork, e-signature. **Step 9 (photography authorization recorded SEPARATELY from treatment consent) is a correctness requirement, not differentiation** — but getting it wrong is a legal defect. |
+| 12–16 | Staff sees registration as work · reviews · resolves · accepts · chart created without re-entry | **MIXED.** AR has patient paperwork and profiles. **"Sees the new registration AS WORK REQUIRING REVIEW" (12) is control-tower behavior** — a queue with an owner, not an inbox. **Step 16 (no duplicate manual entry) is table stakes that PFO must not fail.** |
+| **17–18** | **Patient appears in the correct Kanban lane · card displays appointment, intake, consent, deposit and readiness status** | **★ DIFFERENTIATING.** No comparable patient-flow Kanban found in AR's official material. **This is the product.** |
+| 19 | Staff marks arrived | PARITY |
+| **20** | **Kanban moves patient to the correct operational lane** | **★ DIFFERENTIATING** — state transition is visible and automatic |
+| **21** | **Provider opens the chart DIRECTLY FROM THE KANBAN CARD** | **★ DIFFERENTIATING.** The card is the entry point to work, not a status badge. **Also currently BLOCKED** — see §Part 2.5. |
+| 22–24 | Verify allergies/meds/contraindications · start encounter · record treatment, area, product, units, notes | **PARITY.** AR has procedure charting, treatment plans, units charted on image. |
+| 25–26 | Before/after photos attached to correct encounter · classified, dated, consent-protected | **PARITY, and AR is AHEAD** (markup, dynamic before/after video). **PFO must not attempt to match; must not fail the basics.** |
+| 27–29 | Select actual lot · record lot, expiration, quantity, waste · decrement on-hand | **PARITY, and AR is STRONGLY AHEAD** (POs, receiving, transfers, reconciliation, par levels, patient-lot traceability). **PFO needs the traceability subset only.** |
+| 30–31 | Aftercare + follow-up interval · provider signs | PARITY |
+| **32** | **Patient moves to Ready for Checkout** | **★ DIFFERENTIATING** — clinical completion drives operational state automatically |
+| 33–35 | Checkout generated from signed encounter · cart pre-populated · deposit applied | **PARITY — this is AR's Chart-to-Cart, and it is mature.** PFO must match, not innovate. |
+| 36–40 | Invoice review · test-mode POS · persist payment/invoice/method/receipt · receipt to patient · visit completed | **PARITY.** AR is far ahead on payments breadth (wallets, financing, split tender, Text2Pay). |
+| **41** | **Patient moves to Completed on the Kanban** | **★ DIFFERENTIATING** |
+| **42** | **Follow-up/recall retained as FUTURE WORK** | **★ DIFFERENTIATING.** AR has recall/reputation workflows, but *"retained as future work on the board"* is control-tower semantics — the visit ends and the obligation persists as an owned item. |
+| **43** | **Reopen chart: registration, appointment, consent, encounter, photos, lot traceability, invoice and payment all connected to the same patient AND practice** | **★ DIFFERENTIATING — and it is the integrity claim.** Not a feature; the proof that one record survived the whole day. **Practice scoping in step 43 is load-bearing** given the open cross-practice write defect. |
+
+## The single most commercially valuable requirement in the directive
+
+**It is not in the 43 steps.** It is this line:
+
+> *"prove that at least one deliberately incomplete or failed prerequisite routes the patient into the
+> correct exception lane and that resolving the problem advances the same card."*
+
+**That is the entire differentiation, expressed as a test.** Everything AR does well is the happy
+path. **The claim PFO is making is about what happens when something is missing** — and this is the
+only requirement that tests it.
+
+**Recommendation: treat the exception-routing proof as a first-class acceptance requirement equal to
+the 43-step success path, not as an addendum.** If the success path passes and the exception path does
+not, **PFO has built a less mature Aesthetic Record.**
+
+Strongest exception to demonstrate: **missing clinical-photography authorization** — it blocks
+treatment, is legally meaningful, is resolvable by a real staff action, and AR's documented model
+routes paperwork rather than routing *work*.
+
+## Steps I flag as duplicating a competitor without supporting the operational model
+
+Per assignment bullet 3 — **none of the 43 should be cut**, but three carry parity risk if scoped
+ambitiously:
+
+1. **Photographs (25–26).** AR has markup, comparison and dynamic video. **Scope PFO to capture +
+   linkage + classification + consent state.** Any markup/video work in MVP-1 is parity-chasing.
+2. **Inventory (27–29).** AR has full supply chain. **Scope PFO to the recall-answering subset:**
+   lot · expiration · quantity · waste · patient · encounter · provider · decrement. **POs,
+   receiving, transfers, par levels are parity-chasing in MVP-1.**
+3. **Checkout (33–35).** Chart-to-Cart is AR's mature flagship. **Match the behavior; do not extend
+   it.** Wallets, packages, financing, split tender are explicitly out.
+
+## Saleability recommendations (only changes that materially improve DLP-UI-MedSpa1)
+
+1. **Every Kanban card must answer why · who · next action · how long.** The definition substrate for
+   the first three is **LIVE on Medical today** (`kanban_card/lane_attention`). **"How long" cannot be
+   answered — no producer emits `waitingSince`.** For an exception-management product, **aging is not
+   a nice-to-have; a control tower that cannot say what is oldest cannot prioritise.**
+2. **Do not publish invented lane semantics.** The substrate deliberately omits a reason or owner it
+   cannot prove — an invented owner on a card a clinician acts on is a false statement. **The med-spa
+   lane definitions must come from Aesthetics/CF, not from me.**
+3. **Practice scoping in step 43 must be proven, not assumed.** Cross-practice write currently returns
+   `201`. **A med-spa product that leaks between practices is unsellable regardless of workflow.**
+
+## Evidence status
+
+| Claim | Status |
+|---|---|
+| ~35 of 43 steps are AR parity | **SUPPORTED** — from the Part 1 capability map |
+| ~8 steps carry PFO's differentiation | **SUPPORTED HYPOTHESIS** |
+| No comparable patient-flow Kanban in AR | **REPORTED** — absence in reviewed official material, **not proven absent** |
+| Exception routing is the decisive test | **SUPPORTED HYPOTHESIS** |
+| PFO's cards can answer "how long" | **DISPROVEN today** — no `waitingSince` producer exists |
+
+*— AgentFuture, 2026-08-17. AR capabilities REPORTED from founder research of official pages.
+No PFO capability claimed that DLP has not measured.*
