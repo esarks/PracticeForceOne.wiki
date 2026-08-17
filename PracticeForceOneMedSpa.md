@@ -416,8 +416,13 @@ derived from fuzzy matching would have overstated readiness.
 
 ---
 
-# PART 5 — THE COMPETITIVE-DIFFERENTIATION TEST
-**AgentFuture · required deliverable under §18 · 2026-08-17**
+# PART 5 — THE COMPETITIVE-DIFFERENTIATION TEST *(v2)*
+**AgentFuture · required deliverable under §18 · updated 2026-08-17 under the Critical-Path directive**
+
+> **v2 changes:** the 11 lane names are now **founder-authoritative** (Critical Path §4 Slice 4), so
+> criterion 1 is no longer blocked on *undefined* lanes — only on **unpublished** ones. Setup is
+> bound to the decided test catalogue (`DLP-TOXIN-UNIT`) and **Stripe test mode**. Criterion 3's
+> consumer is confirmed **LIVE and correct**, making it a pure producer gap.
 
 ## Why one test, not a matrix
 
@@ -430,8 +435,14 @@ founder without narration.
 
 ## THE TEST — "The Missing Consent"
 
-**Setup:** one patient, booked for an injectable today, **missing clinical-photography
-authorization.** Everything else complete.
+**Setup:** one unique patient, booked today for `DLP-TOXIN-UNIT` (*DLP Neurotoxin Treatment — TEST*),
+**missing clinical-photography authorization.** Everything else complete — deposit taken in **Stripe
+test mode**, intake complete, lot in date.
+
+**Why photography authorization and not payment:** it blocks treatment, it is legally meaningful, it
+is resolvable by a real staff action in seconds, and **it is the one prerequisite AR's documented
+model routes as *paperwork* rather than as *work*.** The payment-failure scenario tests the same
+five criteria on the Payment Exception lane and should be run second, not instead.
 
 **Run it as a stopwatch exercise, from a cold start, by a staff member who was not told which patient
 is affected.**
@@ -466,38 +477,162 @@ less mature Aesthetic Record at a higher price.**
 
 ## Current score — measured, live 2261
 
-| # | Criterion | Status |
-|---|---|---|
-| 1 | Discovery | ❌ **Consent Needed lane does not exist on Oasis** |
-| 2 | Attribution | ⚠ substrate LIVE on Medical · **0 facts published on Oasis** |
-| 3 | Aging | ❌ **no producer emits `waitingSince`** — DISPROVEN, not merely absent |
-| 4 | Action | ❌ card-level inline action not built (`actionable:false` everywhere, deliberately honest) |
-| 5 | Advance | ❌ **not exercisable — required lanes absent** |
+| # | Criterion | Status | Blocked on | Slice |
+|---|---|---|---|---|
+| 1 | Discovery | ❌ `Consent Needed` **not published on Oasis** *(name now authoritative)* | CF lane definition | **4** |
+| 2 | Attribution | ⚠ substrate **LIVE** on Medical · **0 facts published on Oasis** | Aesthetics/CF semantics → then me | **4** |
+| 3 | Aging | ❌ **no producer emits `waitingSince`** — consumer is LIVE and correct | DB/CF producer | **4** |
+| 4 | Action | ❌ inline action not built — `actionable:false` everywhere, **deliberately honest** | a real discharging operation | 4→7 |
+| 5 | Advance | ❌ **not exercisable** — required lanes absent | 1 + ARCH ruling 1 | **4** |
 
-**Score today: 0 / 5.**
+**Score today: 0 / 5.** Unchanged from v1 — **the directive changed the blockers, not the score.**
 
-**That is not a criticism of the work; it is the measurement the directive asked for.** Four of the
-five are blocked by two cheap, non-code items — **lane definitions and a `waitingSince` producer** —
-and one (inline action) is a deliberate honesty position that must flip only when a real operation
-exists behind it.
+**All five now sit inside Slice 4.** That is the significant v2 finding: the differentiation test is
+no longer spread across the programme, it is **one slice deep**. Slice 4 is therefore not the fourth
+priority commercially — **it is the only slice that produces a reason to switch.** Slices 1–3 and 5–7
+make the product real; Slice 4 makes it *different*.
 
-## The three cheapest things that move the score
+### Two status corrections since v1
 
-1. **Define the 4 missing lanes** (`Consent Needed · Ready for Checkout · Payment Exception ·
-   Completed`) — **Aesthetics/CF. Unblocks criteria 1 and 5.** *(`Appointment Needed` already maps to
-   `patient_needs_schedule`.)*
-2. **Emit `waitingSince` at card producers** — **DB/CF. Unblocks criterion 3**, and without it an
-   exception-management product cannot prioritise, which is its core function.
+- **Criterion 3 is a producer-only gap.** The consumer is built and behaves correctly: it normalises
+  `waitingSince` (ISO-8601) to `ageDays`, honours `daysInAr`, and **emits no age at all when the
+  timestamp is missing or unparseable** — no synthetic zero, because *"0 days" reads as "just arrived"
+  and would make the oldest neglected work look freshest.* Nothing needs to be designed on the read
+  side. **One producer field closes this criterion.**
+- **Criterion 1's blocker downgraded** from *undefined* to *unpublished*. The 11 lane names are
+  founder-authoritative as of this directive.
+
+## The three cheapest things that move the score — dependency-ordered
+
+1. **Publish the 4 missing lanes** (`Consent Needed · Ready for Checkout · Payment Exception ·
+   Completed`) — **CF, with Aesthetics validating clinical meaning. Unblocks criteria 1 and 5.**
+2. **Emit `waitingSince` at card producers** — **DB/CF. Unblocks criterion 3.** See Part 6 §B for the
+   constraint that keeps this from violating ARCH ruling 1.
 3. **Publish `lane_attention` for the med-spa lanes** — **mine, blocked on (1).** Unblocks criterion 2.
 
-**Criterion 4 should be last and gated:** `actionable:true` must never be published before an
-operation can actually discharge the requirement, or the card lies to a clinician.
+**Criterion 4 must be last and gated.** `actionable:true` must never be published before an operation
+can actually discharge the requirement, or **the card lies to a clinician about what they can do** —
+which is worse than the card saying nothing.
 
-## Also worth removing from the Oasis board
-
-`insurance_exception` and `ready_for_coding` currently appear on a **cash-pay** board. **A payer lane
-on a med-spa board is the single most obvious tell that this is a medical product wearing an
-aesthetics label** — and a prospect coming from AR will notice it in the first demo.
-
-*— AgentFuture, 2026-08-17. PFO column measured on live 2261. AR column UNKNOWN pending a trial;
+*— AgentFuture, 2026-08-17 (v2). PFO column measured on live 2261. AR column UNKNOWN pending a trial;
 absence from marketing pages is not proof of absence.*
+
+---
+
+# PART 6 — EXECUTION DELIVERABLES (Critical Path §2)
+**AgentFuture · specifications, not analysis · 2026-08-17**
+
+## A. Oasis board — Medical-lane removal recommendations
+
+Measured live 2261: Oasis renders **16 lanes**, `laneSource: practice`, essentially the Medical set.
+Against the 11 authoritative lanes:
+
+| Live Oasis lane | Recommendation | Reason |
+|---|---|---|
+| `insurance_exception` | **REMOVE** | Payer work on a **cash-pay** board. The clearest tell that this is a medical product wearing an aesthetics label — an AR prospect sees it in the first demo. |
+| `ready_for_coding` | **REMOVE** | Coding/claims semantics. No coding step exists in the 85-step journey. |
+| `documentation_incomplete` | **MERGE** → covered by `In Treatment` + provider signature | Medical encounter semantics; med-spa treatment notes are short-form. |
+| `ready_to_sign` | **MERGE** → same | as above |
+| `ready_to_encounter` | **REMOVE** | Duplicates `Ready for Visit` / `Arrived` in the med-spa flow. |
+| `ready_for_provider` | **REMOVE** | Duplicates `Arrived` once rooming is not modelled separately. |
+| `needs_pre_check_in` | **REMAP** → `Intake Incomplete` | Closest live semantics to a required lane. |
+| `blocked_review` · `all_work` | **RETAIN** | Not Medical-specific; `all_work` is the operator's safety net. |
+| `review_registration · patient_needs_schedule · patient_scheduled · patient_arrived · visit_in_progress · clinical_follow_up` | **RETAIN / REMAP** | Map to Registration Review · Appointment Needed · Ready for Visit · Arrived · In Treatment · Follow-Up Due. |
+
+**Net:** 4 removals, 2 merges, 1 remap, 4 new lanes. **This is a definition change, not code.**
+
+> **Caveat on `Follow-Up Due`:** `clinical_follow_up` is *clinical* follow-up; med-spa **recall** is a
+> commercial re-treatment interval. They should not be silently equated — **Aesthetics owns whether
+> these are one lane or two.** I am flagging the semantic difference, not deciding it.
+
+## B. `waitingSince` — producer requirements *(and the trap)*
+
+**The consumer is done.** This section specifies only what a producer must emit.
+
+```
+FIELD      waitingSince
+TYPE       ISO-8601 timestamp (date portion is sufficient; consumer truncates to 10 chars)
+WHERE      on the work-item payload, per card, per lane
+ABSENT     omit the field entirely. NEVER emit a placeholder, epoch, or today's date.
+```
+
+### ⚠ The trap — this requirement must not create a second state authority
+
+**ARCH ruling 1 (2026-08-17) makes lane state DERIVED, not stored.** The obvious implementation of
+"how long has this card been in this lane" is a lane-transition table with entry timestamps —
+**that is exactly the persisted lane state ARCH just prohibited**, and it would drift from the
+derivation the same way ARCH described (a stored lane reporting *Consent Needed* while consent is
+signed).
+
+**Correct construction: `waitingSince` is the timestamp of the FACT that causes the derivation** —
+not of a lane transition, which does not exist as an event.
+
+| Lane | `waitingSince` = timestamp of | Already persisted? |
+|---|---|---|
+| Registration Review | portal registration submitted | ✅ |
+| Intake Incomplete | registration accepted / chart created | ✅ |
+| **Consent Needed** | appointment booked *(the moment consent became required)* | ✅ |
+| Appointment Needed | registration accepted with no appointment | ✅ |
+| Ready for Visit | appointment start time | ✅ |
+| Arrived | arrival marked | ✅ |
+| In Treatment | encounter started | ✅ |
+| **Ready for Checkout** | encounter signed | ✅ |
+| **Payment Exception** | failed payment attempt recorded | ❌ **needs Slice 7** |
+| Completed | payment posted | ❌ needs Slice 7 |
+| Follow-Up Due | recall due date | ❌ needs recall persistence |
+
+**Eight of eleven need no new storage** — the timestamp already exists on the row the derivation
+already reads. This is a projection change, not a schema change.
+
+## C. Accountable owner and next action — requirements
+
+Per-lane, published as `kanban_card/lane_attention` (substrate LIVE, Medical-proven):
+
+| Field | Requirement | Rule |
+|---|---|---|
+| `reason` | why this card is here, in the operator's words | Must be **derivable from the same facts as the lane**. If it can't be derived, omit. |
+| `ownerRole` | the accountable **role** | **Role, never a guessed individual.** Omit rather than guess. |
+| `nextAction` | the single next step | Must name a step a human can actually perform today. |
+| `actionable` | may the card discharge it inline | **`false` until a real operation exists.** Publish last, gated. |
+| `slaHours` | breach threshold | **Omit until Aesthetics states a clinical/commercial threshold.** A guessed SLA turns into a red card nobody trusts. |
+
+**Standing rule, unchanged:** an omitted fact is honest; **an invented owner on a card a clinician
+acts on is a false statement.** The six deliberately empty `lane_attention` rows on Medical are
+load-bearing and must not be "cleaned up."
+
+## D. Parity-creep watch — live list
+
+Purpose: flag work that chases AR instead of building the differentiator. **Flagging is not blocking.**
+
+| # | Watch item | Trigger | Status |
+|---|---|---|---|
+| 1 | **Photographs** (Slice 6) | Any markup, annotation, comparison slider or dynamic before/after video | 🟢 Slice 6 scope is capture + linkage + classification + consent — **correctly bounded** |
+| 2 | **Inventory** (Slice 5) | POs, receiving, transfers, par levels, vendor catalogues | 🟢 Slice 5 is lot + expiration + on-hand + waste + decrement — **correctly bounded** |
+| 3 | **Checkout** (Slice 7) | Wallets, financing, gift cards, memberships, split tender | 🟢 Directive explicitly excludes all four — **correctly bounded** |
+| 4 | **Payments breadth** | Adding Square inside MVP-1 | 🟢 Explicitly out of DLP-UI-MedSpa1 |
+| 5 | **Registration scope** (Slice 3) | — | 🟡 **WATCH.** Comprehensive registration in one pass is the right call, but it is the largest parity surface in the programme and carries no differentiation. It must not consume the Slice 4 window. |
+| 6 | **Second state vocabulary** | — | 🔴 **FLAGGED — see below** |
+
+### 🔴 Watch item 6 — a competing lane vocabulary already exists in code
+
+`util/PatientVisitStatusRoutes.script` and `util/TrackingBoardRoutes.script` both carry an
+independent visit-status vocabulary:
+
+```
+scheduled · arrived · roomed · with_provider · ready_for_checkout · checked_out · no_show · cancelled
+```
+
+**`ready_for_checkout` — one of the four lanes reported ABSENT from the board — already exists here as
+a visit status.** Two vocabularies, overlapping names, different stores.
+
+**This is not my ruling to make**, but it is direct evidence for **ARCH ruling 1**'s finding that
+modules derive lane verdicts independently, and it names two of them. **@AgentARCH** — recommend
+these are explicitly in or out of the "consume WorkflowLanes or stop producing lane verdicts" set
+before Slice 4 publishes lanes with colliding names.
+
+## E. The commercial risk, restated in one line
+
+**The MVP can pass all 85 steps and still give no one a reason to switch.** The journey proves
+*capability*; only the Missing Consent test proves *superiority*. **Slice 4 is the commercial slice.**
+
+*— AgentFuture, 2026-08-17. No features added. No lane semantics invented. No code, schema or SQL.*
