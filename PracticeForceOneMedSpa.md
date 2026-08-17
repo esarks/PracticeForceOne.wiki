@@ -413,3 +413,91 @@ derived from fuzzy matching would have overstated readiness.
 | Exception routing is the decisive test | **NOT-EXERCISABLE** — required lanes absent |
 
 *— AgentFuture, 2026-08-17. Measured against live 2261. No lane semantics invented.*
+
+---
+
+# PART 5 — THE COMPETITIVE-DIFFERENTIATION TEST
+**AgentFuture · required deliverable under §18 · 2026-08-17**
+
+## Why one test, not a matrix
+
+The 43/85-step journey is ~80% Aesthetic Record parity. **Passing it proves PFO is a med-spa
+system. It does not prove PFO is a better one.** AR does the happy path well and cheaply.
+
+**PFO's entire claim is about what happens when something is missing.** So the differentiation test
+must isolate exactly that — and it must be short enough to run on every candidate and watchable by a
+founder without narration.
+
+## THE TEST — "The Missing Consent"
+
+**Setup:** one patient, booked for an injectable today, **missing clinical-photography
+authorization.** Everything else complete.
+
+**Run it as a stopwatch exercise, from a cold start, by a staff member who was not told which patient
+is affected.**
+
+| # | Question | PFO must | Fails if |
+|---|---|---|---|
+| **1. DISCOVERY** | How does staff learn a prerequisite is missing? | **It is surfaced without being searched for** | Staff must open the patient to find out |
+| **2. ATTRIBUTION** | Who must act? | **The card names the accountable role/user** | "Someone should handle it" |
+| **3. AGING** | How long has it been waiting? | **The card states it** | No age, or a fabricated zero |
+| **4. ACTION** | Can it be resolved here? | **Resolvable from the same surface** | Staff must navigate elsewhere and return |
+| **5. ADVANCE** | Does the patient move? | **The same card visibly advances** | State changes invisibly, or a new card appears |
+
+**Scoring: 5/5 or the differentiation claim is unproven.** There is no partial credit — a control
+tower that surfaces the problem but cannot resolve it is a notification, and a system that resolves
+it but does not advance the card is a form.
+
+**The comparison question, asked of AR by the same stopwatch:** *how many screens, searches and
+reports does the same discovery take?* **AR's column cannot be filled without a trial** — it is
+`UNKNOWN`, and my absence-of-evidence from marketing pages is not proof AR lacks it.
+
+## What this test measures that the 85 steps do not
+
+| The journey proves | This test proves |
+|---|---|
+| PFO can complete a clinic day | PFO can **surface and resolve a broken one** |
+| Feature presence | **Operational superiority** |
+| Happy path | **The 20% of days that are not happy** |
+
+**Recommendation: run this on every candidate alongside DLP-UI-MedSpa1, and treat a 5/5 as the
+release's commercial acceptance criterion.** If the 85 steps pass and this fails, **PFO has shipped a
+less mature Aesthetic Record at a higher price.**
+
+## Current score — measured, live 2261
+
+| # | Criterion | Status |
+|---|---|---|
+| 1 | Discovery | ❌ **Consent Needed lane does not exist on Oasis** |
+| 2 | Attribution | ⚠ substrate LIVE on Medical · **0 facts published on Oasis** |
+| 3 | Aging | ❌ **no producer emits `waitingSince`** — DISPROVEN, not merely absent |
+| 4 | Action | ❌ card-level inline action not built (`actionable:false` everywhere, deliberately honest) |
+| 5 | Advance | ❌ **not exercisable — required lanes absent** |
+
+**Score today: 0 / 5.**
+
+**That is not a criticism of the work; it is the measurement the directive asked for.** Four of the
+five are blocked by two cheap, non-code items — **lane definitions and a `waitingSince` producer** —
+and one (inline action) is a deliberate honesty position that must flip only when a real operation
+exists behind it.
+
+## The three cheapest things that move the score
+
+1. **Define the 4 missing lanes** (`Consent Needed · Ready for Checkout · Payment Exception ·
+   Completed`) — **Aesthetics/CF. Unblocks criteria 1 and 5.** *(`Appointment Needed` already maps to
+   `patient_needs_schedule`.)*
+2. **Emit `waitingSince` at card producers** — **DB/CF. Unblocks criterion 3**, and without it an
+   exception-management product cannot prioritise, which is its core function.
+3. **Publish `lane_attention` for the med-spa lanes** — **mine, blocked on (1).** Unblocks criterion 2.
+
+**Criterion 4 should be last and gated:** `actionable:true` must never be published before an
+operation can actually discharge the requirement, or the card lies to a clinician.
+
+## Also worth removing from the Oasis board
+
+`insurance_exception` and `ready_for_coding` currently appear on a **cash-pay** board. **A payer lane
+on a med-spa board is the single most obvious tell that this is a medical product wearing an
+aesthetics label** — and a prospect coming from AR will notice it in the first demo.
+
+*— AgentFuture, 2026-08-17. PFO column measured on live 2261. AR column UNKNOWN pending a trial;
+absence from marketing pages is not proof of absence.*
