@@ -315,20 +315,55 @@ expensive to correct later than to allow for now.
 
 ---
 
-## 15. Current implementation status
+## 15. Build status — what is BUILT and READY TO TEST
 
-| Suite | Built | State |
-|---|---|---|
-| DLP-UI-MedSpa1 | yes | RED, 11/85 |
-| REG | REG3 built and **passing**; REG4 built (BLOCKED — no lane) | rest to build |
-| SCH | partial via MedSpa1 | SCH1 blocked (no service), SCH7 blocked (slot geometry) |
-| ENC | ENC1/ENC3 pre-written and waiting | ENC1 BLOCKED — no control opens the existing encounter |
-| CON | CON2 built | INCOMPLETE — causal claim unproven |
-| PHOTO | none | blocked — no capture surface or storage |
-| INV | INV1-7 built, 8-18 specified | 0/7 — no ledger; 24 candidate routes 404 |
-| PAY | 10 controls specified | blocked — no invoice or POS |
-| WORK | WORK1/WORK2/WORK11 built | blocked — 5 lanes missing |
-| X | X10 enforced in the actor; X8 in every result | rest to build |
+Measured on **2261 / 4a6d2a685 / dirty=true**, ReCenter Oasis. "Ready to test" means the journey
+executes today and produces a verdict; it does not mean the product passes.
+
+### Built and executing
+
+| Journey | Runner | Verdict today | Note |
+|---|---|---|---|
+| **DLP-UI-MedSpa1** | `bin/dlp-medspa1.mjs` | **11 PASS / 48 BLOCKED / 26 NOT-EXERCISED** | the release gate; walkthrough published |
+| **DLP-AES-REG2** | `bin/prove-aes-duplicates.mjs` | **PASS** | re-registering the same person created no second chart and no second portal identity (charts 1→1, identities 0→0). **Narrow claim:** the second submission was *refused*; whether the patient was told why is unproven |
+| **DLP-AES-REG3** | `bin/prove-medspa-retry-patient.mjs` | **PASS** | accepting the same registration twice → one patient, one chart |
+| **DLP-AES-REG4** | `bin/prove-medspa-exceptions.mjs` | **BLOCKED** | no Intake Incomplete lane; an abandoned registration produces **no card at all** |
+| **DLP-AES-CON2** | `bin/prove-medspa-exceptions.mjs` | **INCOMPLETE** | all six consent boxes unchecked → no persisted registration; causal validation and visible explanation **unproven** |
+| **DLP-AES-ENC1/ENC3** | `bin/prove-encounter-reachability.mjs` | **BLOCKED** | no rendered control opens the existing encounter |
+| **DLP-AES-SCH6** | `bin/prove-aes-duplicates.mjs` | **NOT-EXERCISED** | cannot book — see SCH7 |
+| **DLP-INV1..INV7** | `bin/dlp-inventory.mjs` | **0 / 7 BLOCKED** | 24 candidate routes 404, with four probe controls proving the absence claim |
+
+### Measured but not yet a formal journey
+
+| Journey | Finding |
+|---|---|
+| **DLP-AES-SCH7** | **Oasis renders 100 open slots and NOT ONE is clickable** — every one is covered by an already-booked appointment. On Medical it was 20 slots with 1 clickable. Availability is not missing; it is entirely unreachable, and this now blocks SCH2/SCH3/SCH4/SCH6 as well |
+| **DLP-AES-REG1** | registration completes, but Oasis is served the **global** definition containing SSN, insurance and employer — the cash-pay exclusion assertion fails today |
+| **DLP-AES-REG9** | Oasis and Medical are served the **same** definition, `portal_intake_cf_default v1.12`, `sha256:d819ffd4b0ed04bf` — isolation does not exist to test |
+| **DLP-AES-SCH1** | no bookable aesthetic service: scheduling reads `/api/appointment-types` (18 duration presets), checkout reads `/api/charge-master` (51 medical CPT). **Separate stores, neither priced for aesthetics** |
+| **DLP-AES-X10** | enforced in the actor: a human action dispatched off the BROWSER channel returns HARNESS-FAILURE |
+| **DLP-AES-X8** | enforced in every result: build, commit, dirty flag, content hash, environment |
+
+### Buildable now, in value order (needs no other lane)
+
+1. **DLP-AES-X1** practice isolation — cross-practice read *and write* refusal across every domain
+2. **DLP-AES-REG7** minor/guardian — age derived from persisted DOB, not a URL flag
+3. **DLP-AES-REG5** unanswered vs No vs hidden remain distinguishable in what persists
+4. **DLP-AES-REG8** transactional / promotional / photography permissions independently selectable
+5. **DLP-AES-ENC2** wrong-patient refusal via stale card, altered URL, duplicate DOM node
+6. **DLP-AES-X5 / X6** reload recovery and expired-session mutation refusal
+
+### Blocked on another lane
+
+| Suite | Waiting on |
+|---|---|
+| SCH1-SCH5, SCH7 | @AgentAesthetics (service catalogue) · @AgentUI (slot geometry) |
+| ENC1-ENC13 | @AgentUI (open the existing encounter) · @AgentCF (`{appointmentId}`) |
+| CON1, CON3-CON6 | @AgentCF (consent versioning) · @AgentAesthetics (neuromodulator consent content) |
+| PHOTO1-8 | @AgentDB + @AgentInfrastructure (capture surface, object storage) |
+| INV1-18 | @AgentDB (ledger) · @AgentARCH (business-event identity) |
+| PAY1-14 | @AgentDB (invoice/POS) · @AgentInfrastructure (Stripe test mode) |
+| WORK3-WORK10, WORK12 | @AgentCF (5 missing lanes) |
 
 ---
 
