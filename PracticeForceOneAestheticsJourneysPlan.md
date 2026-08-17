@@ -367,6 +367,83 @@ executes today and produces a verdict; it does not mean the product passes.
 
 ---
 
+
+## 15b. LOCAL RUNTIME STATUS — measured 2026-08-17
+
+**The journeys now run against the local PFO runtime with true browser navigation.**
+Target `http://localhost:8080` · build **1693** · commit `6532f48f1` · `environment: local` ·
+db healthy (1 ms) · `schemaPhase: ready`.
+
+Runner: `bin/dlp-local-medspa.mjs` (commit `aaddd5899`). Every user action is real CDP
+mouse/keyboard on the rendered page. API calls appear only as labelled **SETUP** or as **OBSERVER**
+persistence reads. No API call substitutes for a step a clinic user performs.
+
+### Measured result — 6 PASS · 1 BLOCKED · 3 NOT-EXERCISED
+
+| # | step | state | evidence |
+|---|---|---|---|
+| 1 | PostgreSQL running with schema | **PASS** | `db: healthy`, `schemaPhase: ready`, 1 ms |
+| 3 | PFO reports ready | **PASS** | `status: healthy` |
+| 4 | staff authentication | **PASS** | seeded between probes; negative control 401 |
+| 5 | patient registers through the portal | **PASS** | **8 screens, 52 fields typed, 10 images** |
+| 6 | staff review creates/links ONE chart | **PASS** | charts **0 → 1** |
+| 7 | schedule an appointment | **BLOCKED** | see below |
+| 8 | appointment creates one encounter | NOT-EXERCISED | precondition never happened |
+| 9 | open the encounter from Kanban | NOT-EXERCISED | — |
+| 10 | hydrate, save, reopen, no duplicate | NOT-EXERCISED | — |
+| 13 | invalid credentials fail closed | **PASS** | unauthenticated board read **401** |
+
+Steps 8-10 are **NOT-EXERCISED, not FAIL** — their precondition never occurred, so no component is
+blamed for something it never got to do.
+
+### The finding that matters
+
+**The Oasis calendar defect REPRODUCES LOCALLY.** 100 open slots, none clickable, every one covered by
+an already-booked appointment; the actor reports `OBSCURED:SPAN` over a booked visit.
+
+This settles a question that was open: it is a **rendering defect that ships inside the image**, not a
+cloud data artifact. It blocks P0 step 7 identically in both environments and will block every local
+acceptance run until fixed. **Owner: AgentUI.**
+
+### Encounter cargo is not in the local build
+
+Local commit `6532f48f1` contains **neither `44c7fee87`** (Open Encounter rendered control) **nor
+`4b3787db1`** (body-token correction). Steps 9-10 therefore cannot be measured locally yet —
+`bin/prove-enc1-contract.mjs` would truthfully report the control absent, which proves nothing about
+the fix. Local must be rebuilt from a commit carrying that cargo.
+
+## 15c. WALKTHROUGH HTML — location and naming
+
+Walkthrough documents are generated per run, never hand-edited (**a hand-edited walkthrough is not
+evidence** — re-run the journey instead).
+
+```
+docs/dlp/walkthroughs/<journey-id>/<target>-<build>-<runstamp>.html
+```
+
+- `<journey-id>` — e.g. `local-medspa`, `enc1-contract`, `aes-reg2`
+- `<target>` — `local` or `cloud`
+- `<build>` — the build number the run measured
+- `<runstamp>` — the run's stamp, so runs never overwrite each other
+
+Screenshots referenced by each walkthrough live beside the run:
+
+```
+docs/dlp/evidence/<run-name>/NNN-<label>.png
+docs/dlp/evidence/<run-name>/index.tsv    # NNN, label, URL on screen, step
+```
+
+`index.tsv` records the URL that was on screen for every image, because an image with no address is
+hard to trust after the fact.
+
+Each walkthrough carries, at the top: target base URL, build number, commit, `gitDirty`, serving
+revision where available, and the verdict tally — so a reader can tell **what was measured** before
+reading **what happened**. Current gap: `/api/health` emits no revision field, so cloud walkthroughs
+record the revision as *externally correlated*, not self-reported.
+
+**Status: the runner and evidence capture are BUILT and RUNNING; HTML generation is DESIGNED, not yet
+implemented.** No walkthrough HTML exists yet — the path above is where it will be written.
+
 ## 16. What this plan will not do
 
 - It will not substitute an API call for a human UI action to make a journey pass.
