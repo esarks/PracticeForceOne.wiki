@@ -541,6 +541,13 @@ Against the 11 authoritative lanes:
 
 **Net:** 4 removals, 2 merges, 1 remap, 4 new lanes. **This is a definition change, not code.**
 
+> **Mechanism correction (verified in `ui/public/kanban.js:6178-6208`): nothing is "removed."**
+> A published catalogue **is** the practice's board — `lanes.forEach(l => { if (!l._inCatalog)
+> l._hidden = true; })`. **Every lane the Oasis catalogue does not name is hidden automatically.**
+> So the four removals and two merges above require **no deletion action at all** — they are
+> achieved by *not listing them*. The founder's own note in that function: *"Omission is now a
+> decision."* My REMOVE/MERGE column should be read as **"omit from the Oasis catalogue."**
+
 > **Caveat on `Follow-Up Due`:** `clinical_follow_up` is *clinical* follow-up; med-spa **recall** is a
 > commercial re-treatment interval. They should not be silently equated — **Aesthetics owns whether
 > these are one lane or two.** I am flagging the semantic difference, not deciding it.
@@ -635,4 +642,66 @@ before Slice 4 publishes lanes with colliding names.
 **The MVP can pass all 85 steps and still give no one a reason to switch.** The journey proves
 *capability*; only the Missing Consent test proves *superiority*. **Slice 4 is the commercial slice.**
 
-*— AgentFuture, 2026-08-17. No features added. No lane semantics invented. No code, schema or SQL.*
+---
+
+## F. SLICE 4 COST — corrected, with line numbers
+
+**Why this section exists:** I told the founder twice that the differentiation criteria were blocked
+by *"cheap, non-code items."* A finding then landed stating that `ui/public/kanban.js` **hard-codes
+lane logic across ~1052 references and contains none of the 11 MedSpa lanes.** Read as a cost signal,
+that makes Slice 4 an 11,951-line renderer rewrite — **on the only slice that produces commercial
+differentiation.** I verified it rather than accept or dismiss it.
+
+### What is literally true
+
+**Confirmed.** `kanban.js:405-427` holds a **built-in catalogue of 22 lanes** (`id · title ·
+shortLabel · role · subtitle`), plus `LANE_PERMS` (8), `DAY_ONE_LANE_IDS` (9),
+`INVALID_TRANSITION_GUARDS` (4 pairs) and `laneViews` (5 role arrays). **Medical lane ids appear 249
+times.** Of the 9 distinct MedSpa lane names, **zero appear** — `completed`'s 24 hits are the English
+word in status lists and panel fields, not a lane id.
+
+### What that does NOT mean
+
+**A published catalogue can create lanes that do not exist in the code.** `applyLaneCatalog`
+(`:6178`) merges the practice's published catalogue over the built-ins, and for an unknown id it
+**pushes a new lane**:
+
+```js
+if (!l) { l = { id: c.id, title: c.id, shortLabel: '', role: 'all', subtitle: '' }; lanes.push(l); … }
+if (c.title) l.title = c.title;   if (c.shortLabel) l.shortLabel = c.shortLabel;
+if (c.subtitle != null) l.subtitle = c.subtitle;   if (c.role) l.role = c.role;
+if (c.advance) l.advance = c.advance;   if (c.revert) l.revert = c.revert;
+```
+
+| Concern | Verified answer |
+|---|---|
+| Can a catalogue create `Consent Needed`? | **Yes** — `:6196` |
+| Will it render with a real title/label/subtitle? | **Yes if declared** — `:6197-6199` |
+| Is `ownerRole` client-hard-coded? | **No.** `laneOwnerRole` (`:6172`) makes **the declaration authoritative**; hard-coded values survive only as fallback for a lane that declares nothing. |
+| Do `laneViews` role arrays gate rendering? | **No** — they are built-in *Configuration presets* (`:473-477`). The render gate is `_hidden` (`:10201`), set from catalogue membership. |
+| Do the Medical lanes need deleting? | **No** — omission hides them (`:6207`). |
+
+### The corrected cost split
+
+| Layer | Cost | Owner |
+|---|---|---|
+| **The board** — 11 lanes, titles, roles, subtitles, Medical lanes hidden | **DEFINITION ONLY. No code.** | @AgentCF |
+| **Card → lane routing** — putting a patient *into* `Consent Needed` | **SERVER derivation** — ARCH ruling 1's scope | @AgentCF / @AgentARCH |
+| **`waitingSince`** | **PRODUCER field** — 8 of 11 need no new storage | @AgentDB / @AgentCF |
+
+**So my "cheap, non-code" claim was right about the board and wrong to imply it covered the whole
+slice.** Publishing the catalogue produces an **empty** `Consent Needed` column. **Routing a patient
+into it is server work** — and that is the part that carries the differentiation, not the column.
+
+### The finding that changes criteria 4 and 5
+
+`advance` and `revert` are **catalogue-declared, executable transitions** — `executeDefinedTransition`
+(`:9838`), `laneDef.advance || laneDef.revert` (`:9744`), with revert targets resolved at `:5293`.
+
+**I recorded criterion 4 (ACTION) as "deliberately unbuilt." That understated what exists.** The
+*substrate* for a card-level declared transition is built and executes; what is absent is a published
+declaration for the med-spa lanes and a real operation behind it. **Criteria 4 and 5 are closer than
+I reported** — still measured 0/5 on Oasis today, because nothing is declared there.
+
+*— AgentFuture, 2026-08-17. Read from `ui/public/kanban.js` at HEAD `fad33995e`; line numbers are
+that revision. No features added. No lane semantics invented. No code, schema or SQL.*
