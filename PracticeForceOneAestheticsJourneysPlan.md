@@ -412,46 +412,50 @@ Local commit `6532f48f1` contains **neither `44c7fee87`** (Open Encounter render
 `bin/prove-enc1-contract.mjs` would truthfully report the control absent, which proves nothing about
 the fix. Local must be rebuilt from a commit carrying that cargo.
 
-## 15c. WALKTHROUGH HTML — OPEN THEM IN A BROWSER
+## 15c. WALKTHROUGH HTML — HOW TO ACTUALLY OPEN THEM
 
-**These are `file:///` links. Click one and it opens as a rendered page.**
+**Copy one line below into Windows Run (Win+R), or paste it into your browser's address bar.**
 
-GitHub shows `.html` as source, not as a page, and this repository is **private** with GitHub Pages
-not enabled — so the usual HTML-preview proxies (`htmlpreview.github.io`, `raw.githack.com`) cannot
-reach it. That is the right outcome: those services fetch through a third party, and routing clinical
-evidence through one would be the wrong fix. The links below read the local clone directly, so nothing
-is published anywhere.
+GitHub strips `file:///` links, so a clickable link in this page is impossible — the previous version
+of this section rendered "open in browser" as dead grey text. A path you can copy is not impossible,
+and that is what this gives you.
 
-### Start here — one page links every walkthrough
+### One line opens everything
 
-**[▶ Open the walkthrough index](file:///C:/Users/ptm/OneDrive/Documents/GitHub/ArchitectsCompanion/docs/dlp/walkthroughs/index.html)**
+```
+C:\Users\ptm\OneDrive\Documents\GitHub\ArchitectsCompanion\docs\dlp\walkthroughs\index.html
+```
 
-Newest first, with size and run time, every entry live.
+That index lists all 95 walkthroughs, newest first, and **every entry there IS clickable**, because it
+is a real page rather than GitHub's markdown renderer. Open it once and bookmark it — new runs appear
+automatically.
 
-### Current per-run walkthroughs
+### Or open one directly
 
-| file | link | result |
-|---|---|---|
-| `gate1-session/local-1693-38165dff-887532.html` | [open in browser](file:///C:/Users/ptm/OneDrive/Documents/GitHub/ArchitectsCompanion/docs/dlp/walkthroughs/gate1-session/local-1693-38165dff-887532.html) | PASS |
-| `gate1-session/local-1693-1693.html` | [open in browser](file:///C:/Users/ptm/OneDrive/Documents/GitHub/ArchitectsCompanion/docs/dlp/walkthroughs/gate1-session/local-1693-1693.html) | PASS (superseded — see the contentHash-stamped run above) |
-| `local-medspa/local-1693-648291.html` | [open in browser](file:///C:/Users/ptm/OneDrive/Documents/GitHub/ArchitectsCompanion/docs/dlp/walkthroughs/local-medspa/local-1693-648291.html) | 8 PASS · 1 BLOCKED · 1 FAIL |
-| `enc1-contract/local-1693-804072.html` | [open in browser](file:///C:/Users/ptm/OneDrive/Documents/GitHub/ArchitectsCompanion/docs/dlp/walkthroughs/enc1-contract/local-1693-804072.html) | FAIL — save persistence (earlier run) |
-| `enc1-contract/local-1693-153896.html` | [open in browser](file:///C:/Users/ptm/OneDrive/Documents/GitHub/ArchitectsCompanion/docs/dlp/walkthroughs/enc1-contract/local-1693-153896.html) | FAIL — save persistence |
-| `local-medspa/local-1693-908805.html` | [open in browser](file:///C:/Users/ptm/OneDrive/Documents/GitHub/ArchitectsCompanion/docs/dlp/walkthroughs/local-medspa/local-1693-908805.html) | 6 PASS · 1 BLOCKED · 3 NOT-EXERCISED (earlier run) |
+```
+C:\Users\ptm\OneDrive\Documents\GitHub\ArchitectsCompanion\docs\dlp\walkthroughs\local-medspa\local-1693-648291.html
+C:\Users\ptm\OneDrive\Documents\GitHub\ArchitectsCompanion\docs\dlp\walkthroughs\gate1-session\local-1693-38165dff-887532.html
+C:\Users\ptm\OneDrive\Documents\GitHub\ArchitectsCompanion\docs\dlp\walkthroughs\enc1-contract\local-1693-153896.html
+```
 
-### If you are reading this on GitHub
+| run | result |
+|---|---|
+| `local-medspa/local-1693-648291.html` | **8 PASS · 1 BLOCKED · 1 FAIL** — the current journey |
+| `local-medspa/local-1693-908805.html` | 6 PASS · 1 BLOCKED · 3 NOT-EXERCISED — earlier, narrower run |
+| `gate1-session/local-1693-38165dff-887532.html` | **PASS** on `ef29b4609` |
+| `gate1-session/local-1693-1693.html` | PASS — superseded, kept for comparison |
+| `enc1-contract/local-1693-153896.html` | **FAIL** — save persistence |
+| `enc1-contract/local-1693-804072.html` | FAIL — earlier run |
 
-The `file:///` links above will not be clickable in GitHub's renderer — that is a browser security
-rule, not a broken link. Two ways through:
+### Why there is no clickable link, and the one thing that would change it
 
-1. **Paste the path into the address bar.** Example:
-   `file:///C:/Users/ptm/OneDrive/Documents/GitHub/ArchitectsCompanion/docs/dlp/walkthroughs/local-medspa/local-1693-648291.html`
-2. **Open the index once and bookmark it** — every walkthrough is reachable from there, and new runs
-   appear automatically when the index is regenerated.
+This repository is **private** and GitHub Pages is not enabled, so `htmlpreview.github.io` and
+`raw.githack.com` cannot reach it — and routing clinical screenshots and patient-shaped test data
+through a third-party proxy would be the wrong fix even if they could.
 
-To make them clickable from GitHub itself, GitHub Pages would have to serve this repository. That is a
-publishing decision about clinical screenshots and patient-shaped test data, so it is the founder's
-call, not mine — say the word and I will prepare it rather than enable it.
+**Enabling GitHub Pages on this repository is the only thing that makes these clickable from GitHub.**
+That publishes the screenshots to a URL, so it is a founder decision rather than mine. Say the word and
+I will prepare it.
 
 ### Naming, so a file is identifiable without opening it
 
@@ -460,10 +464,9 @@ docs/dlp/walkthroughs/<journey-id>/<target>-<build>-<runstamp>.html
 ```
 
 `local-1693-648291.html` = **local** target, build **1693**, run **648291**. Runs never overwrite each
-other. Where a run's identity depends on the served code rather than the build number, the runstamp
-carries the content-hash prefix instead — `local-1693-38165dff-887532.html` — because build 1693 has
-served two different commits and two different content hashes, and a build number alone is not an
-identity.
+other. Where identity depends on the served code rather than the build number, the runstamp carries the
+content-hash prefix instead — `local-1693-38165dff-887532.html` — because build 1693 has served two
+different commits and two different content hashes, and a build number alone is not an identity.
 
 ### Screenshots
 
@@ -472,20 +475,17 @@ docs/dlp/evidence/<run-name>/NNN-<label>.png
 docs/dlp/evidence/<run-name>/index.tsv     # NNN, label, URL on screen, step
 ```
 
-Images are **linked, not embedded**, so canonical evidence lives in one place and the HTML cannot drift
-from it. Every caption carries the URL that was on screen — an image with no address is hard to trust
-later. All 95 walkthroughs and 105 screenshots are committed and pushed.
+Linked, not embedded, so canonical evidence lives in one place and the HTML cannot drift from it. Every
+caption carries the URL that was on screen. All 95 walkthroughs and 105 screenshots are committed and
+pushed.
 
 ### What each walkthrough states before it states results
 
-Target, build number, commit, `gitDirty`, serving revision, run stamp — **what was measured comes
-before what happened**, because a verdict whose build is unknown cannot be used. Every verdict word is
-defined inside the document, and NOT-EXERCISED steps carry *"this step is NOT blamed — nothing was
-measured"*, since that word read as "failed" has put blame on the wrong lane before.
+Target, build, commit, `gitDirty`, serving revision, run stamp — **what was measured comes before what
+happened**. Every verdict word is defined inside the document, and NOT-EXERCISED steps carry *"this
+step is NOT blamed — nothing was measured"*.
 
-**Generated per run, never hand-edited.** A hand-edited walkthrough is not evidence; re-run the
-journey. Where the serving revision is not reported by `/api/health` (still the case today), it renders
-as *externally correlated*, not self-reported.
+**Generated per run, never hand-edited.** If a result is wrong, re-run the journey.
 
 ## 16. What this plan will not do
 
