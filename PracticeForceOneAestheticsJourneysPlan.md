@@ -433,11 +433,11 @@ Newest first, with size and run time, every entry live.
 | file | link | result |
 |---|---|---|
 | `gate1-session/local-1693-38165dff-887532.html` | [open in browser](file:///C:/Users/ptm/OneDrive/Documents/GitHub/ArchitectsCompanion/docs/dlp/walkthroughs/gate1-session/local-1693-38165dff-887532.html) | PASS |
-| `gate1-session/local-1693-1693.html` | [open in browser](file:///C:/Users/ptm/OneDrive/Documents/GitHub/ArchitectsCompanion/docs/dlp/walkthroughs/gate1-session/local-1693-1693.html) | PASS |
+| `gate1-session/local-1693-1693.html` | [open in browser](file:///C:/Users/ptm/OneDrive/Documents/GitHub/ArchitectsCompanion/docs/dlp/walkthroughs/gate1-session/local-1693-1693.html) | PASS (superseded — see the contentHash-stamped run above) |
 | `local-medspa/local-1693-648291.html` | [open in browser](file:///C:/Users/ptm/OneDrive/Documents/GitHub/ArchitectsCompanion/docs/dlp/walkthroughs/local-medspa/local-1693-648291.html) | 8 PASS · 1 BLOCKED · 1 FAIL |
-| `enc1-contract/local-1693-804072.html` | [open in browser](file:///C:/Users/ptm/OneDrive/Documents/GitHub/ArchitectsCompanion/docs/dlp/walkthroughs/enc1-contract/local-1693-804072.html) | FAIL — save persistence |
+| `enc1-contract/local-1693-804072.html` | [open in browser](file:///C:/Users/ptm/OneDrive/Documents/GitHub/ArchitectsCompanion/docs/dlp/walkthroughs/enc1-contract/local-1693-804072.html) | FAIL — save persistence (earlier run) |
 | `enc1-contract/local-1693-153896.html` | [open in browser](file:///C:/Users/ptm/OneDrive/Documents/GitHub/ArchitectsCompanion/docs/dlp/walkthroughs/enc1-contract/local-1693-153896.html) | FAIL — save persistence |
-| `local-medspa/local-1693-908805.html` | [open in browser](file:///C:/Users/ptm/OneDrive/Documents/GitHub/ArchitectsCompanion/docs/dlp/walkthroughs/local-medspa/local-1693-908805.html) | 8 PASS · 1 BLOCKED · 1 FAIL |
+| `local-medspa/local-1693-908805.html` | [open in browser](file:///C:/Users/ptm/OneDrive/Documents/GitHub/ArchitectsCompanion/docs/dlp/walkthroughs/local-medspa/local-1693-908805.html) | 6 PASS · 1 BLOCKED · 3 NOT-EXERCISED (earlier run) |
 
 ### If you are reading this on GitHub
 
