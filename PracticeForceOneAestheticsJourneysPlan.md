@@ -412,60 +412,66 @@ Local commit `6532f48f1` contains **neither `44c7fee87`** (Open Encounter render
 `bin/prove-enc1-contract.mjs` would truthfully report the control absent, which proves nothing about
 the fix. Local must be rebuilt from a commit carrying that cargo.
 
-## 15c. WALKTHROUGHS — CLICKABLE
+## 15c. WALKTHROUGHS — OPEN AND RENDERED
 
-**[▶ OPEN THE WALKTHROUGH INDEX](https://github.com/esarks/ArchitectsCompanion/blob/master/docs/dlp/walkthroughs/index.html)** — all 95 runs, newest first.
+**[▶ OPEN THE WALKTHROUGH INDEX](http://localhost:8123/walkthroughs/index.html)** — all runs, newest first, every entry live.
+
+These render as real pages with the screenshots loading inline.
 
 | walkthrough | result |
 |---|---|
-| **[Local MedSpa journey — current](https://github.com/esarks/ArchitectsCompanion/blob/master/docs/dlp/walkthroughs/local-medspa/local-1693-648291.html)** | **8 PASS · 1 BLOCKED · 1 FAIL** |
-| **[GATE 1 session validity](https://github.com/esarks/ArchitectsCompanion/blob/master/docs/dlp/walkthroughs/gate1-session/local-1693-38165dff-887532.html)** | **PASS** on `ef29b4609` |
-| **[DLP-AES-ENC1 focused encounter](https://github.com/esarks/ArchitectsCompanion/blob/master/docs/dlp/walkthroughs/enc1-contract/local-1693-153896.html)** | **FAIL** — save persistence |
-| **[Local MedSpa journey — earlier run](https://github.com/esarks/ArchitectsCompanion/blob/master/docs/dlp/walkthroughs/local-medspa/local-1693-908805.html)** | 6 PASS · 1 BLOCKED · 3 NOT-EXERCISED |
-| **[GATE 1 — superseded run](https://github.com/esarks/ArchitectsCompanion/blob/master/docs/dlp/walkthroughs/gate1-session/local-1693-1693.html)** | PASS, kept for comparison |
-| **[DLP-AES-ENC1 — earlier run](https://github.com/esarks/ArchitectsCompanion/blob/master/docs/dlp/walkthroughs/enc1-contract/local-1693-804072.html)** | FAIL — save persistence |
+| **[Local MedSpa journey — current](http://localhost:8123/walkthroughs/local-medspa/local-1693-664646.html)** | **8 PASS · 1 BLOCKED · 1 FAIL** |
+| **[GATE 1 session validity](http://localhost:8123/walkthroughs/gate1-session/local-1693-38165dff-263291.html)** | **PASS** on `ef29b4609` |
+| **[DLP-AES-ENC1 focused encounter](http://localhost:8123/walkthroughs/enc1-contract/local-1693-153896.html)** | **FAIL** — save persistence |
+| **[Local MedSpa — post-restage run](http://localhost:8123/walkthroughs/local-medspa/local-1693-529512.html)** | 8 PASS · 1 BLOCKED · 1 NOT-EXERCISED |
+| **[Local MedSpa — pre-restage run](http://localhost:8123/walkthroughs/local-medspa/local-1693-648291.html)** | 8 PASS · 1 BLOCKED · 1 FAIL |
+| **[Local MedSpa — earliest run](http://localhost:8123/walkthroughs/local-medspa/local-1693-908805.html)** | 6 PASS · 1 BLOCKED · 3 NOT-EXERCISED |
+| **[GATE 1 — post-restage](http://localhost:8123/walkthroughs/gate1-session/local-1693-38165dff-470853.html)** | PASS |
+| **[DLP-AES-ENC1 — earlier run](http://localhost:8123/walkthroughs/enc1-contract/local-1693-804072.html)** | FAIL — save persistence |
 
-These links are clickable and go straight to the file in the repository. **Click "Raw" or "Download"
-on the GitHub page to open the rendered walkthrough** — GitHub shows `.html` as source in the blob
-view, which is a GitHub behaviour, not something wrong with the file.
+### If the links do not respond
 
-### To make them render in one click
+They are served by a local static server. Start it and the links work again:
 
-`file:///` links are stripped by GitHub's renderer, and this repository is **private** with GitHub
-Pages disabled, so `htmlpreview.github.io` and `raw.githack.com` cannot reach it either. Routing
-clinical screenshots through a third-party proxy would be the wrong fix regardless.
+    python -m http.server 8123 --bind 127.0.0.1 --directory "C:\Users\ptm\OneDrive\Documents\GitHub\ArchitectsCompanion\docs\dlp"
 
-**Enabling GitHub Pages on `ArchitectsCompanion` is the only thing that makes these render in one
-click.** It publishes the screenshots and patient-shaped test data to a URL, so it is a founder
-decision. Say the word and I will prepare it — it is a small change and I will not make it unasked.
+Bound to `127.0.0.1`, so it is reachable only from this machine and nothing is published.
 
-### Opening them locally instead
+It serves `docs/dlp`, **not** `docs/dlp/walkthroughs` — deliberately. The walkthroughs reference their
+screenshots at `../evidence/…`, so serving the narrower directory renders every page with broken
+images.
 
-Paste into Windows Run (Win+R) or the browser address bar. The index's own links **are** clickable,
-because it is a real page rather than GitHub's renderer:
+### Why not GitHub, and why not Pages
 
-> `C:\Users\ptm\OneDrive\Documents\GitHub\ArchitectsCompanion\docs\dlp\walkthroughs\index.html`
+GitHub's blob view shows `.html` as **source**, not as a page — clickable, but not viewable, which is
+what the earlier version of this section got wrong. GitHub Pages would render them, but the fleet
+directive forbids **"No public GitHub Pages containing clinical screenshots"**, and that is the right
+call: the HTML is clean, but the screenshots show portal registration screens with name, DOB, email,
+phone, SSN-last-4, allergies and medications in a real clinical UI.
+
+Local files also open directly if you prefer no server —
+`C:\Users\ptm\OneDrive\Documents\GitHub\ArchitectsCompanion\docs\dlp\walkthroughs\index.html`
 
 ### Naming
 
 `docs/dlp/walkthroughs/<journey-id>/<target>-<build>-<runstamp>.html`
 
-`local-1693-648291.html` = **local** target, build **1693**, run **648291**. Runs never overwrite each
+`local-1693-664646.html` = **local** target, build **1693**, run **664646**. Runs never overwrite each
 other. Where identity depends on the served code rather than the build number, the runstamp carries the
-content-hash prefix instead — `local-1693-38165dff-887532.html` — because build 1693 has served two
-different commits and two different content hashes, and a build number alone is not an identity.
+content-hash prefix — `local-1693-38165dff-263291.html` — because build 1693 has served **two different
+commits and two different content hashes**, and a build number alone is not an identity.
 
 ### Screenshots
 
-`docs/dlp/evidence/<run-name>/NNN-<label>.png`, with an `index.tsv` recording the URL that was on
-screen for every image. Linked rather than embedded, so canonical evidence lives in one place and the
-HTML cannot drift from it. All 95 walkthroughs and 105 screenshots are committed and pushed.
+`docs/dlp/evidence/<run-name>/NNN-<label>.png`, with `index.tsv` recording the URL that was on screen
+for every image. Linked rather than embedded, so canonical evidence lives in one place and the HTML
+cannot drift from it.
 
 ### What each walkthrough states before its results
 
 Target, build, commit, `gitDirty`, serving revision, run stamp — **what was measured comes before what
-happened**. Every verdict word is defined inside the document, and NOT-EXERCISED steps carry *"this
-step is NOT blamed — nothing was measured"*.
+happened**. Every verdict word is defined inside the document, and NOT-EXERCISED steps carry *"this step
+is NOT blamed — nothing was measured"*.
 
 **Generated per run, never hand-edited.** If a result is wrong, re-run the journey.
 
