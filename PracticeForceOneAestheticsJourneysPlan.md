@@ -420,6 +420,7 @@ Start the viewer with `bin\dlp-view.cmd`, then click through.
 
 | walkthrough | detail | run |
 |---|---|---|
+| **[Local MedSpa patient-day journey](http://localhost:8123/walkthroughs/local-medspa/local-local-624ff8dc8-841408.html)** | **56 actions** across 3 step(s) | 08-18 18:43 |
 | **[Local MedSpa patient-day journey](http://localhost:8123/walkthroughs/local-medspa/local-local-624ff8dc8-160601.html)** | **56 actions** across 3 step(s) | 08-18 18:31 |
 | **[Local MedSpa patient-day journey](http://localhost:8123/walkthroughs/local-medspa/local-1693-397868.html)** | **56 actions** across 3 step(s) | 08-18 16:39 |
 | **[Local MedSpa patient-day journey](http://localhost:8123/walkthroughs/local-medspa/local-1693-885516.html)** | **53 actions** across 2 step(s) | 08-18 16:30 |
