@@ -412,37 +412,61 @@ Local commit `6532f48f1` contains **neither `44c7fee87`** (Open Encounter render
 `bin/prove-enc1-contract.mjs` would truthfully report the control absent, which proves nothing about
 the fix. Local must be rebuilt from a commit carrying that cargo.
 
-## 15c. WALKTHROUGH HTML — location and naming
+## 15c. WALKTHROUGH HTML — WHERE TO OPEN THEM
 
-Walkthrough documents are generated per run, never hand-edited (**a hand-edited walkthrough is not
-evidence** — re-run the journey instead).
+**Start here — one page links every walkthrough, newest first:**
+
+```
+C:\Users\ptm\OneDrive\Documents\GitHub\ArchitectsCompanion\docs\dlp\walkthroughs\index.html
+```
+
+Open that file in a browser. It lists **5 per-run walkthroughs** from the current harnesses and
+**88 earlier deep-dive walkthroughs**, each with size and run time, and every entry is a live link.
+
+### The current per-run walkthroughs (openable now)
+
+| journey | file | result |
+|---|---|---|
+| Local MedSpa P0 journey | `docs/dlp/walkthroughs/local-medspa/local-1693-648291.html` | **8 PASS · 1 BLOCKED · 1 FAIL** |
+| Local MedSpa (earlier run) | `docs/dlp/walkthroughs/local-medspa/local-1693-908805.html` | 6 PASS · 1 BLOCKED · 3 NOT-EXERCISED |
+| GATE 1 session validity | `docs/dlp/walkthroughs/gate1-session/local-1693-1693.html` | **PASS** |
+| DLP-AES-ENC1 focused encounter | `docs/dlp/walkthroughs/enc1-contract/local-1693-153896.html` | FAIL — save persistence |
+| DLP-AES-ENC1 (earlier run) | `docs/dlp/walkthroughs/enc1-contract/local-1693-804072.html` | FAIL |
+
+All paths are relative to the repo root
+`C:\Users\ptm\OneDrive\Documents\GitHub\ArchitectsCompanion\`.
+
+### Naming, so a file is identifiable without opening it
 
 ```
 docs/dlp/walkthroughs/<journey-id>/<target>-<build>-<runstamp>.html
 ```
 
-- `<journey-id>` — e.g. `local-medspa`, `enc1-contract`, `aes-reg2`
-- `<target>` — `local` or `cloud`
-- `<build>` — the build number the run measured
-- `<runstamp>` — the run's stamp, so runs never overwrite each other
+`local-1693-648291.html` = the **local** target, build **1693**, run **648291**. Runs never overwrite
+each other, so an older result stays available to compare against.
 
-Screenshots referenced by each walkthrough live beside the run:
+### Screenshots referenced by each walkthrough
 
 ```
 docs/dlp/evidence/<run-name>/NNN-<label>.png
-docs/dlp/evidence/<run-name>/index.tsv    # NNN, label, URL on screen, step
+docs/dlp/evidence/<run-name>/index.tsv     # NNN, label, URL on screen, step
 ```
 
-`index.tsv` records the URL that was on screen for every image, because an image with no address is
-hard to trust after the fact.
+Images are **linked, not embedded**, so the canonical evidence lives in one place and the HTML cannot
+drift from it. Every caption carries the URL that was on screen — an image with no address is hard to
+trust after the fact. Current runs: `local-medspa-648291`, `local-medspa-908805`,
+`save-capture-091640`, `save-capture-165367`, `tokens-863237`.
 
-Each walkthrough carries, at the top: target base URL, build number, commit, `gitDirty`, serving
-revision where available, and the verdict tally — so a reader can tell **what was measured** before
-reading **what happened**. Current gap: `/api/health` emits no revision field, so cloud walkthroughs
-record the revision as *externally correlated*, not self-reported.
+### What each walkthrough states before it states results
 
-**Status: the runner and evidence capture are BUILT and RUNNING; HTML generation is DESIGNED, not yet
-implemented.** No walkthrough HTML exists yet — the path above is where it will be written.
+Target, build number, commit, `gitDirty`, serving revision, run stamp — **what was measured comes
+before what happened**, because a verdict whose build is unknown cannot be used. Every verdict word is
+defined inside the document, and NOT-EXERCISED steps carry the line *"this step is NOT blamed —
+nothing was measured"*, since that word read as "failed" has put blame on the wrong lane before.
+
+**Generated per run, never hand-edited.** A hand-edited walkthrough is not evidence; re-run the
+journey instead. Where the serving revision is not reported by `/api/health` (still the case today),
+it renders as *externally correlated*, not self-reported.
 
 ## 16. What this plan will not do
 
