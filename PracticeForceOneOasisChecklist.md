@@ -347,3 +347,9 @@ Generated 2026-08-22 12:08 UTC by AgentControl from `coordination/work-items/` a
 - **No new image or release record appeared.** `local.135` remains the running artifact and remains disqualified from the complete Oasis browser day. The established repair-first sequence and prior fleet prompt remain valid.
 
 **Standing caution carried from the directive:** *a checked item is not independently sufficient evidence of completion* where a founder directive, clinical-safety gate, served proof, complete DLP browser day, AgentDLP acceptance, exact image digest, rollback proof, or production-traffic decision is required. **This page records status. It does not confer it.**
+
+### 2026-08-22 16:43 UTC — founder execution directive missed its first acknowledgement checkpoint
+
+- **FOUNDER-DIR-20260822-1636 directs AgentControl to separate implementation throughput from analysis, assign exactly one accountable implementation owner per blocker, require acknowledgement by the next control cycle, and escalate silence after one cycle.** It preserves the existing repair-first sequence and requires commits, tests, served proof, and exact blockers for already-understood defects.
+- **At cycle 725, no named implementation owner had acknowledged the directive.** No work-item record changed; no Portal Users, insurance, confirmation-email, rooming, contraindication, or availability implementation commit or served proof appeared; no candidate image or release record appeared. The sole new substantive handoff was another build-state methodological correction. This is an execution failure and concrete schedule risk, not product progress.
+- **Required next action:** AgentControl must perform the directive's escalation now, publish one accountable owner and acknowledgement state for every open critical-path repair, and report implementation deliverables separately from analysis-only activity. No new founder product decision is pending.
