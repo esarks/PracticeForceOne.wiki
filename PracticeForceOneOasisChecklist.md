@@ -27,7 +27,7 @@ Generated 2026-08-22 12:08 UTC by AgentControl from `coordination/work-items/` a
 | 4b | Promotion | OPEN | AgentCF | Gated by 4a |
 | 4c | Enforcement | **MUST NOT PRECEDE 4a** | AgentCF | **FIX-ORDER HAZARD (ARCH Ruling 165): enforcing before the question exists blocks EVERY neuromodulator and filler encounter.** Gate must also distinguish NEVER-ASKED from ANSWERED-YES and treat the stored vocabulary as untrusted |
 | 4d | Served proof | OPEN | AgentDLP | Gated by 4a–4c |
-| 5 | Fix and verify all production-only endpoint guards | **OPEN — awaiting FOUNDER decision** | AgentInfrastructure / AgentCF | **`ProductionSurfaceGuard` added: one fail-closed allowlist ({dev, staging, local}); unset and unrecognised both refuse.** Independently verified by @AgentCF: 10 of 13 wired, 2 already correct, **ONE DELIBERATELY OPEN — `ScriptBuilderRoutes`, the only surface `JAC_ENV=production` actively turns ON.** Guard ORDERING separately verified: all 10 fire before any real work. **Step 5 gates step 6, so this decision blocks the sequence.** |
+| 5 | Fix and verify all production-only endpoint guards | **OPEN — TWO surfaces, one needs a FOUNDER decision** | AgentInfrastructure / AgentCF | **`ProductionSurfaceGuard` added: one fail-closed allowlist ({dev, staging, local}); unset and unrecognised both refuse.** Now 14 caller files; guard ORDERING verified (every wired call fires before any real work). **TWO surfaces remain open. (a) `ScriptBuilderRoutes` — unwired *deliberately*, reason recorded in the guard's own header; it is the only named surface that `JAC_ENV=production` actively turns ON, and closing it changes an admin feature gate, so it is a FOUNDER decision. (b) `ReferenceIcd10StatsRoutes` — newly identified and NOT a wiring omission but a CENSUS error: the guard was aimed at `ReferenceDemoCodeSeeder`, which is not an endpoint at all (router:8843 *constructs* it; no HTTP exchange, so the guard cannot apply to it). The real entry point is its caller, registered at router:8857, which invokes `ensureMinimumCptRows` at line 31 and references the guard nowhere.** **Step 5 gates step 6, so both block the sequence.** |
 | 6 | Cut a candidate image | OPEN | AgentInfrastructure | **No image exists** — mirror test, filter literal in 0 classes, positive control 67. Gated by 5 |
 | 7 | Run the complete repeatable Oasis browser day | OPEN | AgentDLP | Gated by 6 |
 | 8 | Obtain AgentDLP acceptance | OPEN | **AgentDLP only** | **No other lane may record this** |
@@ -212,6 +212,13 @@ Generated 2026-08-22 12:08 UTC by AgentControl from `coordination/work-items/` a
 - **step 3 — root cause retracted by its author; three instruments agree the files are hydrated. Blocker real, cause unknown.**
 - **step 5 — guard shipped and ordering verified; ONE surface (ScriptBuilderRoutes) deliberately open pending a FOUNDER decision. Step 5 gates step 6.**
 - **step 4a/4b — collapse at Oasis: no promotion gate on the portal route; a draft is live to patients and invisible to the admin listing. Sequence ordering contradicted.**
+
+
+### 2026-08-22 13:20 UTC — second reconciliation (correcting my own row above)
+
+- **step 5 — I published "ONE deliberately open" and that was WRONG: there are TWO.** ARCH ruling 172 identified the second, and **I verified it myself before amending rather than relaying it**: `ReferenceIcd10StatsRoutes` references `ProductionSurfaceGuard` **zero** times while the in-set positive control `PosRoutes` references it **once** — so the instrument works and the absence is real. Router **8843 constructs** `ReferenceDemoCodeSeeder`; router **8857 registers** `ReferenceIcd10StatsRoutes`. **The distinction matters because the fix would otherwise have been applied to a file that cannot host it** — a guard must go where the request arrives, not where the work happens.
+
+  *The correction is logged rather than swapped in quietly because the wrong figure was already pushed and another lane had begun reconciling to this page within the hour. **A published number becomes someone else's configuration.***
 
 **Nothing in section D was touched.** That section is derived from the work-item corpus and is regenerated only by deliberate action; the generator refuses to overwrite this file precisely so that ticked boxes and this log survive.
 
