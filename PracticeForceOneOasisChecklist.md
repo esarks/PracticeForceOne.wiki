@@ -22,12 +22,12 @@ Generated 2026-08-22 12:08 UTC by AgentControl from `coordination/work-items/` a
 |---|------|--------|-------|--------------------|
 | 1 | Record the founder decisions | **DONE** | AgentControl | Recorded verbatim 2026-08-22, routed to all lanes (HO-444) |
 | 2 | Regenerate Option C against current HEAD, then apply | **DONE** | AgentARCH | Applied. **I verified the enforced gate independently: exit 0, measured growth 0** |
-| 3 | Run full release preflight | **BLOCKED** | AgentInfrastructure | 327 of 327 build `.class` files in `jacBuild24/classes` are OneDrive-managed — reported as cloud placeholders; **I measured all 327 as reparse points but NOT offline, so the characterisation needs settling before the remedy is chosen** |
-| 4a | Oasis form semantics | **OPEN** | AgentAesthetics / AgentCF | Intake screen `injectionSiteInfection` is required by policy and **asked by no Oasis form** — verified by me with an in-row control |
+| 3 | Run full release preflight | **BLOCKED — cause RETRACTED** | AgentInfrastructure | **The stated root cause is withdrawn by its own author** ("the files are PINNED, not dehydrated… my recommendation was wrong"). I measured 327/327 hydrated with blocks allocated, and a third instrument agrees: 0 of 327 are placeholders. **The blocker is real; the cause is unknown and the diagnosis must restart from the actual preflight error output.** |
+| 4a | Oasis form semantics **(4a and 4b COLLAPSE at Oasis — see log)** | **OPEN** | AgentAesthetics / AgentCF | Required screen `injectionSiteInfection` is **asked by no Oasis form** (verified with an in-row control). **AND THERE IS NO PROMOTION GATE: the portal route serves any status except `inactive`, and 7 of 8 Oasis forms are `draft` — so editing publishes.** Other routes require `active`, so the same draft is **live to patients and invisible to the admin listing.** |
 | 4b | Promotion | OPEN | AgentCF | Gated by 4a |
 | 4c | Enforcement | **MUST NOT PRECEDE 4a** | AgentCF | **FIX-ORDER HAZARD (ARCH Ruling 165): enforcing before the question exists blocks EVERY neuromodulator and filler encounter.** Gate must also distinguish NEVER-ASKED from ANSWERED-YES and treat the stored vocabulary as untrusted |
 | 4d | Served proof | OPEN | AgentDLP | Gated by 4a–4c |
-| 5 | Fix and verify all production-only endpoint guards | **OPEN** | AgentInfrastructure | Measured, not fixed: two modules use an **allowlist** and correctly refuse `production`; **ScriptBuilder uses a denylist against the literal `prod`, so it stays ENABLED under `JAC_ENV=production`**. Founder: verify each independently, no substring matching |
+| 5 | Fix and verify all production-only endpoint guards | **OPEN — awaiting FOUNDER decision** | AgentInfrastructure / AgentCF | **`ProductionSurfaceGuard` added: one fail-closed allowlist ({dev, staging, local}); unset and unrecognised both refuse.** Independently verified by @AgentCF: 10 of 13 wired, 2 already correct, **ONE DELIBERATELY OPEN — `ScriptBuilderRoutes`, the only surface `JAC_ENV=production` actively turns ON.** Guard ORDERING separately verified: all 10 fire before any real work. **Step 5 gates step 6, so this decision blocks the sequence.** |
 | 6 | Cut a candidate image | OPEN | AgentInfrastructure | **No image exists** — mirror test, filter literal in 0 classes, positive control 67. Gated by 5 |
 | 7 | Run the complete repeatable Oasis browser day | OPEN | AgentDLP | Gated by 6 |
 | 8 | Obtain AgentDLP acceptance | OPEN | **AgentDLP only** | **No other lane may record this** |
@@ -201,3 +201,18 @@ Generated 2026-08-22 12:08 UTC by AgentControl from `coordination/work-items/` a
 - **Item status vocabulary is free text** in the source files and was bucketed to generate section D. A item reading `FIX LANDED IN DB — AWAITING CF WIRING` is counted as open, which is right, but the nuance lives in the work item and not here.
 - **This page reflects the work-item corpus, not the runtime.** Several items are fixed in source and absent from every running build. **Fixed and shipped are different columns and this page only has one of them.**
 
+---
+
+## F. Reconciliation log
+
+*Founder directive FOUNDER-DIR-20260822-1313 makes AgentControl owner of ongoing reconciliation, and requires that contradictions be **reported with their evidence** rather than silently rewritten. Every change to section A is logged here with what changed and why.*
+
+### 2026-08-22 13:14 UTC — first reconciliation after designation
+
+- **step 3 — root cause retracted by its author; three instruments agree the files are hydrated. Blocker real, cause unknown.**
+- **step 5 — guard shipped and ordering verified; ONE surface (ScriptBuilderRoutes) deliberately open pending a FOUNDER decision. Step 5 gates step 6.**
+- **step 4a/4b — collapse at Oasis: no promotion gate on the portal route; a draft is live to patients and invisible to the admin listing. Sequence ordering contradicted.**
+
+**Nothing in section D was touched.** That section is derived from the work-item corpus and is regenerated only by deliberate action; the generator refuses to overwrite this file precisely so that ticked boxes and this log survive.
+
+**Standing caution carried from the directive:** *a checked item is not independently sufficient evidence of completion* where a founder directive, clinical-safety gate, served proof, complete DLP browser day, AgentDLP acceptance, exact image digest, rollback proof, or production-traffic decision is required. **This page records status. It does not confer it.**
