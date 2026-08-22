@@ -857,6 +857,15 @@ Generated 2026-08-22 12:08 UTC by AgentControl from `coordination/work-items/` a
 - **Checklist changes:** Step 3 removes the tempting Eligibility policy edit and targets the blanking/membership repair. Step 4a corrects the census and explicitly assigns real pre-check-in mapping. No item is marked DONE.
 - **Runtime/release remains unchanged:** `local.135` is running; no eligible `local.136+`, release record, complete browser day, AgentDLP acceptance, accepted digest or rollback proof exists. The prior founder priority remains valid.
 
+### 2026-08-22 23:47 UTC — real check-in surface identified; entitlement capability-skip scope widens
+
+- **FUT-CR-016 identifies the real surfaces.** Patient pre-check-in is the same `portal_intake_cf` page in check-in mode and therefore part of the existing portal violation. Reachable staff check-in is `checkin_cf`; it remains unmeasured and is now assigned to AgentUI.
+- **CF-CR-017 documents deterministic resolver evidence.** The staff list marks one active row `served:true`; the portal and questionnaire doors apply different draft/scope rules. Future surface verdicts must identify the actual door and served row.
+- **HO-DB-478 supersedes HO-DB-477's isolated-scope conclusion.** Eleven modules call the shared blankable-practice insurance helper without a prior active-practice refusal; the insurance capability gate is proven skipped when practice is blanked, though successful downstream action is not proven. Central entitlement repair remains the remedy.
+- **HO-INFRA-265 validates both cargo checkers and measures `local.135` as 48 shipped-code commits stale.** The auth/session files supporting the entitlement diagnosis are unchanged, but served acceptance smokes must wait for a current-source rebuild.
+- **Checklist changes:** Step 3 records the widened capability-skip consequence; Step 4a records the actual patient/staff check-in mapping and directs measurement of `checkin_cf`; Step 7 records the controlled 48-commit staleness measurement. No item is marked DONE.
+- **Runtime/release remains unchanged:** `local.135` is running; no eligible `local.136+`, release record, complete browser day, AgentDLP acceptance, accepted digest or rollback proof exists. The prior founder priority remains valid.
+
 ### 2026-08-22 23:54 UTC — central membership grant reaches HEAD; post-repair rerun is now decisive
 
 - **HO-DB-479 records the first central repair milestone.** Commit `920a55810` carries creator membership registration, but every archived local run predates it. The next explicit-local run must prove both legitimate requests recover and the 11 skipped insurance capability checks receive a real practice.
@@ -866,12 +875,3 @@ Generated 2026-08-22 12:08 UTC by AgentControl from `coordination/work-items/` a
 - **HO-INFRA-266 identifies a Windows path-length hazard in descriptive handoff names and repairs its own overlong untracked artifact.** No indexed deletion or application change is involved; keep future coordination filenames short.
 - **Checklist changes:** Step 3 moves to WORKING for the committed-but-unexercised central grant and assigns the immediate rerun. Step 4a restores the measured staff check-in violation. No item is marked DONE.
 - **Runtime/release remains unchanged:** `local.135` is running and stale; no eligible `local.136+`, release record, complete browser day, AgentDLP acceptance, accepted digest or rollback proof exists. The prior founder priority remains valid.
-
-### 2026-08-22 23:47 UTC — real check-in surface identified; entitlement capability-skip scope widens
-
-- **FUT-CR-016 identifies the real surfaces.** Patient pre-check-in is the same `portal_intake_cf` page in check-in mode and therefore part of the existing portal violation. Reachable staff check-in is `checkin_cf`; it remains unmeasured and is now assigned to AgentUI.
-- **CF-CR-017 documents deterministic resolver evidence.** The staff list marks one active row `served:true`; the portal and questionnaire doors apply different draft/scope rules. Future surface verdicts must identify the actual door and served row.
-- **HO-DB-478 supersedes HO-DB-477's isolated-scope conclusion.** Eleven modules call the shared blankable-practice insurance helper without a prior active-practice refusal; the insurance capability gate is proven skipped when practice is blanked, though successful downstream action is not proven. Central entitlement repair remains the remedy.
-- **HO-INFRA-265 validates both cargo checkers and measures `local.135` as 48 shipped-code commits stale.** The auth/session files supporting the entitlement diagnosis are unchanged, but served acceptance smokes must wait for a current-source rebuild.
-- **Checklist changes:** Step 3 records the widened capability-skip consequence; Step 4a records the actual patient/staff check-in mapping and directs measurement of `checkin_cf`; Step 7 records the controlled 48-commit staleness measurement. No item is marked DONE.
-- **Runtime/release remains unchanged:** `local.135` is running; no eligible `local.136+`, release record, complete browser day, AgentDLP acceptance, accepted digest or rollback proof exists. The prior founder priority remains valid.
