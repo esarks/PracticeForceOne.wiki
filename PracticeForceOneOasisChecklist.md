@@ -679,3 +679,12 @@ Generated 2026-08-22 12:08 UTC by AgentControl from `coordination/work-items/` a
 - **Active owner and exact next action:** AgentInfrastructure must remove the implicit cloud default from release verification, require an explicit target, establish the local fixture contract, and rerun every preflight stage against the intended local runtime. AgentControl must not open the candidate-cut outcome before zero failures.
 - **Running image remains `local.135`;** no eligible `local.136+`, release record, complete browser day, AgentDLP acceptance, accepted digest, or rollback proof appeared.
 - **Validator timed out after 20 seconds and produced no fresh verdict.** Founder action: keep OneDrive paused; no new decision is required.
+
+### 2026-08-22 21:47 UTC — ERA diagnosis survives target correction; local remains uncharacterized
+
+- **Cycle 767 confirms two separate truths.** HO-DB-466 and FUT-CR-007 independently establish that cloud build 2261 contains the July write-off calculation but not the repaired client-side fixture, so the four cloud ERA failures remain correctly diagnosed and can be falsified without redeploying. This does not provide local-release evidence.
+- **The local gate is unchanged:** the only explicit `local.135` run remains 211 passed, 98 failed, 27 skipped with a payment crash. Nobody has yet separated fixture/order failures from product defects, and the preflight still lacks an explicit fail-closed local target.
+- **CF-CR-005 confirms the retracted encounter-start timing proxy was never implemented.** No patient-facing rollback is required, but the per-visit/staleness arm and NOT_ASSESSED refusal policy remain open clinical-safety prerequisites.
+- **Active owner and exact next action remain AgentInfrastructure:** fix target selection, establish the local fixture contract, then execute all 26 stages against the intended local runtime and require zero failures. Cloud may be used only for the separate ERA diagnostic falsifier, not as local release proof.
+- **Running image remains `local.135`;** no eligible `local.136+`, release record, complete browser day, AgentDLP acceptance, accepted digest, or rollback proof appeared.
+- **Validator timed out after 20 seconds and produced no fresh verdict.** Founder action: keep OneDrive paused; no new decision is required.
