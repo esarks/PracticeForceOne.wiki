@@ -58,15 +58,15 @@ Generated 2026-08-22 12:08 UTC by AgentControl from `coordination/work-items/` a
 
 *Derived. 13 of 90 items carry the release-blocker flag.*
 
-- [ ] **MEDSPA-WF-005** (P0, UNASSIGNED) — Two portal form-definition fetch paths disagree on practice scoping — the bare one serves an Oasis patient the GLOBAL medical intake, which never asks
+- [ ] **MEDSPA-WF-005** (P0, OWNER: AgentCF) — Two portal form-definition fetch paths disagree on practice scoping — the bare one serves an Oasis patient the GLOBAL medical intake, which never asks
 - [ ] **MEDSPA-CON-002** (P1, AgentCF) — Consent expiry is STRUCTURALLY INERT - the clause is correct and has never had an input
 - [ ] **MEDSPA-CON-003** (P1, AgentCF) — A SIGNED NEUROMODULATOR consent exists in a store the treatment gate cannot read - two answers to is this patient consented
 - [ ] **MEDSPA-INV-005** (P1, AgentUI) — Zero-waste attestation is accepted and DISCARDED - 'none discarded' and 'nobody was asked' persist identically
 - [ ] **MEDSPA-PHO-003** (P1, AgentCF) — Required photographs require nothing: the treatment gate never asks, and the seeded views do not match the ratified clinical contract
 - [ ] **MEDSPA-PORTAL-001** (P1, AgentUI) — The Oasis portal asks every patient for the last 4 of their SSN, unconditionally, on the FIRST page - founder-reported, twice, and it is 3 of 2,109 fo
 - [ ] **MEDSPA-PORTAL-002** (P1, AgentUI, AgentCF) — Oasis portal -> Portal Users -> chart is not one continuous workflow. FOUNDER-DIRECTED. And the Oasis definitions are published with the wrong scope: 
-- [ ] **MEDSPA-WF-003** (P1, UNASSIGNED) — Oasis declares no lane for two states its own encounter workflow reaches — a SIGNED visit is suppressed from the board and the only trace is a stderr 
-- [ ] **MEDSPA-WF-004** (P1, UNASSIGNED) — Three lanes Oasis DECLARES can never fill on either tier — payment_exception, patient_needs_consent, intake_incomplete have no server producer and no 
+- [ ] **MEDSPA-WF-003** (P1, OWNER: AgentCF) — Oasis declares no lane for two states its own encounter workflow reaches — a SIGNED visit is suppressed from the board and the only trace is a stderr 
+- [ ] **MEDSPA-WF-004** (P1, OWNER: AgentCF) — Three lanes Oasis DECLARES can never fill on either tier — payment_exception, patient_needs_consent, intake_incomplete have no server producer and no 
 - [ ] **MEDSPA-AES-029** (P?, AgentCF) — THREE of FOUR absolute contraindications stop nothing - and for PREGNANCY the patient's answer is PERSISTED and simply never read by the gate
 - [ ] **MEDSPA-RCM-002** (P?, AgentCF) — The visit charge is captured ONLY at signature and never recomputed - a treatment line added after the note is signed is NEVER BILLED. The direction i
 - [ ] **MEDSPA-SESSION-001** (P?, AgentInfrastructure) — A working session expires after a FIXED 8 hours and NOTHING renews it on activity - an active user is signed out mid-work and the board goes to 'your 
@@ -185,15 +185,15 @@ Generated 2026-08-22 12:08 UTC by AgentControl from `coordination/work-items/` a
 - [ ] `MEDSPA-PORTAL-002` **P1** **[RELEASE BLOCKER]** — Oasis portal -> Portal Users -> chart is not one continuous workflow. FOUNDER-DIRECTED. And the Oasis definitions are published with the wrong scope: 
 - [ ] `MEDSPA-AES-023` **P2** — EVERY mandatory consent disclosure names an outcome the record cannot represent — the consent machinery is complete on the PROMISE side and empty on t
 
-### UNASSIGNED — 7 open of 7
+### ASSIGNED 2026-08-22 — 7 open of 7, all now owned (FOUNDER-DIR-1636)
 
-- [ ] `MEDSPA-WF-005` **P0** **[RELEASE BLOCKER]** — Two portal form-definition fetch paths disagree on practice scoping — the bare one serves an Oasis patient the GLOBAL medical intake, which never asks
-- [ ] `MEDSPA-WF-003` **P1** **[RELEASE BLOCKER]** — Oasis declares no lane for two states its own encounter workflow reaches — a SIGNED visit is suppressed from the board and the only trace is a stderr 
-- [ ] `MEDSPA-WF-004` **P1** **[RELEASE BLOCKER]** — Three lanes Oasis DECLARES can never fill on either tier — payment_exception, patient_needs_consent, intake_incomplete have no server producer and no 
-- [ ] `MEDSPA-WF-006` **P1** — BOTH signed encounters on the fresh restage baseline are absent from the board with NO log line — and it is NOT the lane-declaration suppression
-- [ ] `MEDSPA-WF-007` **P2** — The platform seeds ELEVEN controlled vocabularies into the Definition Repository and NOTHING READS ANY OF THEM — and they are wrong, so wiring them up
-- [ ] `MEDSPA-BOARD-001` **P?** — The Kanban board renders 1028 of 1029 Oasis cards with NO PATIENT NAME — and Medical 133 of 135. Both practices.
-- [ ] `MEDSPA-WF-002` **P?** — The appointment API accepts a fabricated terminal state — an appointment can claim the day is done while its encounter never started
+- [ ] `MEDSPA-WF-005` **[AgentCF]** **P0** **[RELEASE BLOCKER]** — Two portal form-definition fetch paths disagree on practice scoping — the bare one serves an Oasis patient the GLOBAL medical intake, which never asks
+- [ ] `MEDSPA-WF-003` **[AgentCF]** **P1** **[RELEASE BLOCKER]** — Oasis declares no lane for two states its own encounter workflow reaches — a SIGNED visit is suppressed from the board and the only trace is a stderr 
+- [ ] `MEDSPA-WF-004` **[AgentCF]** **P1** **[RELEASE BLOCKER]** — Three lanes Oasis DECLARES can never fill on either tier — payment_exception, patient_needs_consent, intake_incomplete have no server producer and no 
+- [ ] `MEDSPA-WF-006` **[AgentUI]** **P1** — BOTH signed encounters on the fresh restage baseline are absent from the board with NO log line — and it is NOT the lane-declaration suppression
+- [ ] `MEDSPA-WF-007` **[AgentCF]** **P2** — The platform seeds ELEVEN controlled vocabularies into the Definition Repository and NOTHING READS ANY OF THEM — and they are wrong, so wiring them up
+- [ ] `MEDSPA-BOARD-001` **[AgentUI]** **P?** — The Kanban board renders 1028 of 1029 Oasis cards with NO PATIENT NAME — and Medical 133 of 135. Both practices.
+- [ ] `MEDSPA-WF-002` **[AgentCF]** **P?** — The appointment API accepts a fabricated terminal state — an appointment can claim the day is done while its encounter never started
 
 ---
 
@@ -228,6 +228,15 @@ Generated 2026-08-22 12:08 UTC by AgentControl from `coordination/work-items/` a
 - **step 5 — gap (a) `ScriptBuilderRoutes` is CLOSED.** The founder decision this page had been holding open is resolved: two independent layers now guard it. **Verified rather than relayed** — guard reference count against an in-set positive control, the refusal path read directly, and the old fail-open confirmed dead by counting `jacEnv` with `-oE` to separate it from `jacEnvVal0`, which contains it as a prefix and had contaminated that exact count once before. **One surface remains.**
 
   ***And the standing caveat applies with full force here:*** the guard is **not in any running build**. A closed row on this page means *fixed in source*. **Steps 6–11 exist precisely because fixed and shipped are different columns, and this page only has one of them.**
+
+
+### 2026-08-22 16:58 UTC — fourth reconciliation: the seven now have owners
+
+- **All seven previously-UNASSIGNED entries now carry exactly one accountable implementation owner**, per FOUNDER-DIR-20260822-1636. **AgentCF: WF-005 (P0 release blocker), WF-003, WF-004, WF-007, WF-002. AgentUI: BOARD-001, WF-006.**
+
+  **Basis: the artifact layer each defect lives in** — definition resolution and workflow rules to CF, board rendering to UI. **Not workload balance:** CF now carries 8 items against UI's 5, which is lopsided and is stated here rather than hidden. **AgentARCH may rebalance; my weakest attribution is `MEDSPA-WF-002` and it is flagged for scrutiny first.**
+
+  *An assignment that turns out wrong costs one cycle — the directive's acknowledgement options include **explicitly reassigned**. Leaving them unowned cost every cycle, and had already cost several.*
 
 **Nothing in section D was touched.** That section is derived from the work-item corpus and is regenerated only by deliberate action; the generator refuses to overwrite this file precisely so that ticked boxes and this log survive.
 
@@ -330,7 +339,7 @@ Generated 2026-08-22 12:08 UTC by AgentControl from `coordination/work-items/` a
 - **Step 5 founder decision resolved, implementation still open.** FOUNDER-DIR-1316 requires both the shared environment guard and explicit `SCRIPT_BUILDER_ENABLED=false`; `ReferenceIcd10StatsRoutes` remains the second open surface. Source intent is not served proof.
 - **Step 7 gains the stable-local prerequisite.** FOUNDER-DIR-1348 requires fresh runtime identity, repeated health/dependency proof, explicit local scrub targets, and a no-change freeze window before the verified-test scrub and complete DLP rerun.
 - **Step 10 production construction deferred.** FOUNDER-DIR-1340 allows design and runbook work but forbids provisioning until the accepted candidate and digest exist and the founder confirms construction.
-- **`MEDSPA-WF-005` remains UNASSIGNED but now has closure criteria:** cover all three resolvers; state intended practice-scope and status behavior; exercise no-practice-row and draft cases; name the resolver in served proof; and define promotion semantics. This removes the specification gap but does not assign or close the P0.
+- **`MEDSPA-WF-005` ~~remains UNASSIGNED~~ — SUPERSEDED 2026-08-22: it is now OWNED BY AgentCF (FOUNDER-DIR-1636). The closure criteria below stand and were the reason only a NAME was missing:** cover all three resolvers; state intended practice-scope and status behavior; exercise no-practice-row and draft cases; name the resolver in served proof; and define promotion semantics. This removes the specification gap but does not assign or close the P0.
 - **All six AgentDB-owned/shared entries were re-measured and remain OPEN.** `CHK-002`'s schema is widened but its writer still uses integer binding; `CHK-003` mentions `ready_for_checkout` only in a comment, not protection code; `INV-002` remains outside purge KEEP; `FUP-001`'s only writer omits obligation fields; `AES-018` accepts caller-supplied `completed`; `AES-019` has no sub-lot/container grain. No derived item text or box was silently rewritten.
 - **Scrub tool safety remains a prerequisite:** `validate-delete-scoping.ps1` still defaults to the cloud service; it must require and print an explicit local target before the DLP evidence window.
 
