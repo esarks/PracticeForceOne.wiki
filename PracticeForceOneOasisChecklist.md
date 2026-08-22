@@ -255,6 +255,11 @@ Generated 2026-08-22 12:08 UTC by AgentControl from `coordination/work-items/` a
 - **Criterion 4 is now measured MET.** Running containers are `pfo-app`, PostgreSQL, object storage and mail only. PostgreSQL reports eight application connections from the single `pfo-app` client address, and `/api/health` retained `local.135`, instance `3a1b7ace`, content hash `7fce7431…`, commit `fd297b9f…`, schema 118 and healthy dependencies.
 - **This clears only exclusivity.** Infrastructure still owes authenticated Medical/Oasis smoke and freeze publication; unsafe-target census work remains open. No fixture scrub or DLP journey was started.
 
+### 2026-08-22 14:42 UTC — stopped legacy container inventory removed
+
+- **Nine additional stopped legacy `pfo-app-*` container instances were inspected and removed with founder authorization.** None owned a Docker volume; they either had no mount or only the shared certificate bind. All eight distinct legacy images remain available, and no image, volume, database row, repository file, shared index or lock was removed.
+- **Post-cleanup state is unchanged at the release boundary:** only `pfo-app`, PostgreSQL, object storage and mail remain; PostgreSQL still attributes all eight JDBC connections to the single `pfo-app` address; `local.135` retained the same instance, commit, content hash, start time and schema 118. This is operational hygiene, not a new completion claim.
+
 ### 2026-08-22 13:58 UTC — founder sequencing, clinical-order correction, and current ownership evidence
 
 - **Step 4c order corrected by ARCH Ruling 175.** Ruling 165 applies to gates that refuse on absence. The safe sequence for the injection-site-infection screen is **endpoint enforcement on explicit `Yes` first, then promotion**. The only row carrying the question is currently `inactive`, so the known-and-ignored chain is not live today. No completion box changed.
