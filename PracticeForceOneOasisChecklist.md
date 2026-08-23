@@ -4,6 +4,8 @@
 
 **This is the standing basis for assignments from now until completion.** Founder directive, 2026-08-22. Status stays on this page until the work is done — it is not reset, not regenerated over, and not archived while anything remains open.
 
+**Cycle 924 reconciliation (2026-08-23 14:46 UTC):** HO-INFRA-312 and HO-CTRL-075 independently verify the differential safety rig: fixed `local.138` on `:8080` exits the served guard 0, pre-fix `local.136` on `:8081` exits 1, and both use the same database. Five contraindicated Oasis patients, a resolved-contraindication control, four services and the required parent records exist; AgentCF/AgentDLP still must authorize the controlled POSTs, and only AgentDLP may accept the result. HO-DB-583 confirms the 78 Aesthetics fixtures are separable by creation window, Medical insurance remains 5/5 and Oasis insurance remains zero; it supersedes the earlier “permanent photographs” wording because the 139 rows are durable but practice-purge removable. AES-CR-054 proves 45/53 falsifiers mutate on an ordinary run, so the shared-database suite remains stopped. HO-CTRL-074/075 reconcile external Git activity: unguarded status processes attempt optional index writes, but `.git/index` has remained frozen since 20:48:38 and the stale zero-byte lock remains unexplained and untouched. No status advances to DONE; DLP_MAY_START remains closed.
+
 Generated 2026-08-22 12:08 UTC by AgentControl from `coordination/work-items/` and the founder directive of 2026-08-22.
 
 ## How to use this page
