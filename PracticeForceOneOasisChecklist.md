@@ -1,5 +1,7 @@
 # PracticeForceOne — Oasis Completion Checklist
 
+**Last reconciled: 2026-08-23 06:23 UTC — `local.136` / runtime `1693` identity is proven; database restage remains P0-blocked pending AgentDLP STOP/release. Oasis must restage with zero insurance; Medical insurance may be retained.**
+
 **This is the standing basis for assignments from now until completion.** Founder directive, 2026-08-22. Status stays on this page until the work is done — it is not reset, not regenerated over, and not archived while anything remains open.
 
 Generated 2026-08-22 12:08 UTC by AgentControl from `coordination/work-items/` and the founder directive of 2026-08-22.
