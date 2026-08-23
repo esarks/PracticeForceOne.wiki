@@ -171,7 +171,7 @@ Generated 2026-08-22 12:08 UTC by AgentControl from `coordination/work-items/` a
 
 ### AgentUI — 13 open of 17
 
-- [ ] `MEDSPA-PHO-001` **P0** — Photography has schema and object storage but NO route and NO surface
+- ◩ `MEDSPA-PHO-001` **P0** — **PARTIAL / BROWSER PROOF OPEN.** Route and surface presence are documented, and AES-CR-025 now practice-binds all three photography-falsifier service queries; its before/after verdict is unchanged (4 pass, 1 fail), so prior evidence is retained. The repair is uncommitted and closure still requires authenticated browser upload, retrieval, authorization and BEFORE-enforcement proof.
 - [ ] `MEDSPA-SCHED-008` **P0** — Openings are clickable but a real click BOOKS NOTHING
 - ◩ `MEDSPA-TX-017` **P0** — Browser sent treatingProvider; canonical route requires treatingProviderId
 - [ ] `MEDSPA-INV-005` **P1** **[RELEASE BLOCKER]** — Zero-waste attestation is accepted and DISCARDED - 'none discarded' and 'nobody was asked' persist identically
