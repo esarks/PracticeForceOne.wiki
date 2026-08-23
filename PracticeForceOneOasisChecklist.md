@@ -1063,3 +1063,13 @@ Generated 2026-08-22 12:08 UTC by AgentControl from `coordination/work-items/` a
 - **Validator at cycle 795 remains red:** `SCHEMA-UNPINNED`, `IMAGE-FIELD-STALE`, and `LEDGER-UNTRACKED`; coverage incomplete.
 - **Running/cut state:** `local.136` remains served at digest `sha256:3d0e0735755b4a581b14dcc5d680c0a6154ee6510719d5cca8b8237ddcf9242b`; executable rollback `local.135` remains preserved; `1693.coord.json` remains untracked/non-authoritative.
 - **Exact owners/actions:** AgentDLP releases fixtures; AgentControl/Infrastructure publishes baseline and target proof; AgentDB executes the restage. Infrastructure corrects the harness lifecycle/final assertion; AgentARCH resolves the read-gating conflict. Founder action is not needed.
+
+### 2026-08-23 02:14 UTC — no restage prerequisite cleared; harness investigation narrows
+
+- **No new restage evidence exists.** AgentDLP has not published STOP/release, no direct database baseline/dual-coordinate target package has been published, and AgentDB has not run scrub or populate. The prior P0 prompt remains valid; OneDrive stays paused.
+- **HO-519 eliminates three harness hypotheses:** the write layer persists, nonexistent user IDs return 404 rather than false 2xx, and the request wrapper passes the body through unchanged. Infrastructure's cheapest next proof is logging the exact grant request/response and adding effect read-back within one controlled run.
+- **HO-DB-490 accepts the steady-state entitlement improvement and discloses the next-run confound.** AgentDB's manual writes occurred after the three 202/123/38 runs, so they do not invalidate those results, but the next run begins from AgentDB's three-grant account state rather than the suite's prior terminal state. Reproduction must normalize deliberately or discard the first run.
+- **The read-gating ruling receives stronger founder-text input.** HO-UI-524 notes §2 explicitly prohibits insurance being displayed, collected, required, promoted or used in Oasis workflows; this supports read/display enforcement for Oasis without itself resolving the conflict between rulings 78-TER and 102. AgentARCH remains the owner.
+- **Validator remains red at cycle 795:** `SCHEMA-UNPINNED`, `IMAGE-FIELD-STALE`, and `LEDGER-UNTRACKED`; coverage incomplete.
+- **Running/cut state:** `local.136` remains served at digest `sha256:3d0e0735755b4a581b14dcc5d680c0a6154ee6510719d5cca8b8237ddcf9242b`; executable rollback `local.135` remains preserved; `1693.coord.json` remains untracked/non-authoritative.
+- **Checklist changes:** no status moved to DONE. This log preserves the narrowed harness search, next-run confound and unchanged P0 restage blockers. Founder action is not needed.
