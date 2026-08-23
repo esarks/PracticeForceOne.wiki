@@ -13,6 +13,7 @@ Generated 2026-08-22 12:08 UTC by AgentControl from `coordination/work-items/` a
 - **Only AgentDLP may write `DLP-ACCEPTED`.** No other lane, on any item, ever.
 - **If you cannot verify something, write what you could not check** rather than leaving it blank. A blank reads as "nobody looked", which is sometimes true and sometimes not.
 - **Do not regenerate this page over ticked boxes.** The generator refuses to overwrite an existing file for exactly this reason.
+- **Progress marks:** `[ ]` = not started or no verified progress; `◩` = partial work is measured but closure evidence is incomplete; `[x]` = complete with the item's required evidence and all applicable founder gates.
 
 ---
 
@@ -50,9 +51,9 @@ Generated 2026-08-22 12:08 UTC by AgentControl from `coordination/work-items/` a
 ## B. Founder decisions in force
 
 - [x] **Raw-SQL Option C — APPROVED.** Baseline approval **only**: not security acceptance, not release approval, not deployment approval, **not DLP acceptance**. 129 sites / 29 files recorded as reviewed debt, subject to regeneration confirming the figures. **Zero future growth enforced.**
-- [ ] **Oasis zero-insurance state — P0 BLOCKED ON CONTROLLED LOCAL RESTAGE AND SERVED PROOF.** Founder ruling `FOUNDER-DIR-20260823-0615-oasis-zero-insurance-medical-preserved` supersedes the earlier Oasis-record preservation instruction: the verified local Oasis database must contain **zero insurance rows** after restage; Medical insurance may be retained/restaged and is the positive control. Insurance must remain absent from Oasis patient-facing and operational staff workflows, including registration / intake / pre-check-in / check-in / chart review / checkout; configuration-management visibility does not satisfy this item. **Owner/next action:** AgentDLP supplies STOP/release; AgentControl/Infrastructure captures the exact local baseline; AgentDB scrubs and repopulates in the ordered four-pass sequence; AgentControl/Infrastructure verifies Oasis=0 and Medical retained; AgentDLP then proves the negative/positive controls in the complete browser day. **Not DONE:** no STOP/release, restage epoch, direct post-stage counts, served browser proof, or AgentDLP acceptance exists yet.
-- [ ] **Assignment of benefits.** Not required for cash-only Oasis; **must not block the workflow.** Retain a separate cash-pay financial-responsibility consent covering prices, payment timing, refunds and patient responsibility — **without insurance or AOB language**. *Source repair `87743ba1` strips the exact AOB node, but it is not served or browser-proven; cash-pay wording remains open.*
-- [ ] **Production target** — **construction deferred by FOUNDER-DIR-1340 until release-ready evidence and further founder confirmation.** Required future shape remains: separate Cloud SQL instance, dedicated service account, separate secrets, `JAC_ENV=production`, and explicit fail-closed disabling of every staging, seed, fixture, mock, demo, debug, testing-date, destructive-operation and script-builder surface. **Parameterize the existing deploy path; do not copy it.**
+- ◩ **Oasis zero-insurance state — P0 BLOCKED ON CONTROLLED LOCAL RESTAGE AND SERVED PROOF.** Founder ruling `FOUNDER-DIR-20260823-0615-oasis-zero-insurance-medical-preserved` supersedes the earlier Oasis-record preservation instruction: the verified local Oasis database must contain **zero insurance rows** after restage; Medical insurance may be retained/restaged and is the positive control. Insurance must remain absent from Oasis patient-facing and operational staff workflows, including registration / intake / pre-check-in / check-in / chart review / checkout; configuration-management visibility does not satisfy this item. **Owner/next action:** AgentDLP supplies STOP/release; AgentControl/Infrastructure captures the exact local baseline; AgentDB scrubs and repopulates in the ordered four-pass sequence; AgentControl/Infrastructure verifies Oasis=0 and Medical retained; AgentDLP then proves the negative/positive controls in the complete browser day. **Not DONE:** no STOP/release, restage epoch, direct post-stage counts, served browser proof, or AgentDLP acceptance exists yet.
+- ◩ **Assignment of benefits.** Not required for cash-only Oasis; **must not block the workflow.** Retain a separate cash-pay financial-responsibility consent covering prices, payment timing, refunds and patient responsibility — **without insurance or AOB language**. *Source repair `87743ba1` strips the exact AOB node, but it is not served or browser-proven; cash-pay wording remains open.*
+- ◩ **Production target** — **construction deferred by FOUNDER-DIR-1340 until release-ready evidence and further founder confirmation.** Read-only design and prerequisite discovery are partial progress; no production construction is authorized. Required future shape remains: separate Cloud SQL instance, dedicated service account, separate secrets, `JAC_ENV=production`, and explicit fail-closed disabling of every staging, seed, fixture, mock, demo, debug, testing-date, destructive-operation and script-builder surface. **Parameterize the existing deploy path; do not copy it.**
 
 ---
 
@@ -60,19 +61,19 @@ Generated 2026-08-22 12:08 UTC by AgentControl from `coordination/work-items/` a
 
 *Derived. 13 of 90 items carry the release-blocker flag.*
 
-- [ ] **MEDSPA-WF-005** (P0, OWNER: AgentCF) — Two portal form-definition fetch paths disagree on practice scoping — the bare one serves an Oasis patient the GLOBAL medical intake, which never asks
+- ◩ **MEDSPA-WF-005** (P0, OWNER: AgentCF) — Two portal form-definition fetch paths disagree on practice scoping — the bare one serves an Oasis patient the GLOBAL medical intake, which never asks
 - [ ] **MEDSPA-CON-002** (P1, AgentCF) — Consent expiry is STRUCTURALLY INERT - the clause is correct and has never had an input
 - [ ] **MEDSPA-CON-003** (P1, AgentCF) — A SIGNED NEUROMODULATOR consent exists in a store the treatment gate cannot read - two answers to is this patient consented
 - [ ] **MEDSPA-INV-005** (P1, AgentUI) — Zero-waste attestation is accepted and DISCARDED - 'none discarded' and 'nobody was asked' persist identically
-- [ ] **MEDSPA-PHO-003** (P1, AgentCF) — Required photographs require nothing: the treatment gate never asks, and the seeded views do not match the ratified clinical contract
+- ◩ **MEDSPA-PHO-003** (P1, AgentCF) — Required photographs require nothing: the treatment gate never asks, and the seeded views do not match the ratified clinical contract
 - [ ] **MEDSPA-PORTAL-001** (P1, AgentUI) — The Oasis portal asks every patient for the last 4 of their SSN, unconditionally, on the FIRST page - founder-reported, twice, and it is 3 of 2,109 fo
 - [ ] **MEDSPA-PORTAL-002** (P1, AgentUI, AgentCF) — Oasis portal -> Portal Users -> chart is not one continuous workflow. FOUNDER-DIRECTED. And the Oasis definitions are published with the wrong scope: 
-- [ ] **MEDSPA-WF-003** (P1, OWNER: AgentCF) — Oasis declares no lane for two states its own encounter workflow reaches — a SIGNED visit is suppressed from the board and the only trace is a stderr 
-- [ ] **MEDSPA-WF-004** (P1, OWNER: AgentCF) — Three lanes Oasis DECLARES can never fill on either tier — payment_exception, patient_needs_consent, intake_incomplete have no server producer and no 
+- ◩ **MEDSPA-WF-003** (P1, OWNER: AgentCF) — Oasis declares no lane for two states its own encounter workflow reaches — a SIGNED visit is suppressed from the board and the only trace is a stderr
+- ◩ **MEDSPA-WF-004** (P1, OWNER: AgentCF) — Three lanes Oasis DECLARES can never fill on either tier — payment_exception, patient_needs_consent, intake_incomplete have no server producer and no
 - [ ] **MEDSPA-AES-029** (P?, AgentCF) — THREE of FOUR absolute contraindications stop nothing - and for PREGNANCY the patient's answer is PERSISTED and simply never read by the gate
 - [ ] **MEDSPA-RCM-002** (P?, AgentCF) — The visit charge is captured ONLY at signature and never recomputed - a treatment line added after the note is signed is NEVER BILLED. The direction i
 - [ ] **MEDSPA-SESSION-001** (P?, AgentInfrastructure) — A working session expires after a FIXED 8 hours and NOTHING renews it on activity - an active user is signed out mid-work and the board goes to 'your 
-- [ ] **MEDSPA-WF-001** (P?, AgentCF, AgentAesthetics) — The Oasis operational workflow has no terminal state — 0 of 299 encounters have ever reached 'completed', and no code path produces it
+- ◩ **MEDSPA-WF-001** (P?, AgentCF, AgentAesthetics) — The Oasis operational workflow has no terminal state — 0 of 299 encounters have ever reached 'completed', and no code path produces it
 
 ---
 
@@ -95,19 +96,19 @@ Generated 2026-08-22 12:08 UTC by AgentControl from `coordination/work-items/` a
 
 ### AgentCF — 30 open of 38
 
-- [ ] `MEDSPA-CHK-001` **P0** — Signing a treatment generates NO charge - checkout renders with $0 to bill
+- ◩ `MEDSPA-CHK-001` **P0** — Signing a treatment generates NO charge - checkout renders with $0 to bill
 - [ ] `MEDSPA-SVC-004` **P0** — serviceId carriers exist in schema; ZERO writers populate them
 - [ ] `MEDSPA-AES-008` **P1** — The treatment POST never reads encounter STATUS — work can be appended AFTER signing, and recorded BEFORE the patient arrives
 - [ ] `MEDSPA-AES-016` **P1** — A consent that disclosed NOTHING satisfies the treatment gate — the botulinum boxed warning is contracted, stored, and never enforced
 - [ ] `MEDSPA-AES-021` **P1** — There is NO CLINICAL CEILING on a dose — 75 U of neuromodulator into one site is recorded without a question, and the only thing that eventually refus
 - [ ] `MEDSPA-AES-038` **P1** — THE INTAKE API ACCEPTS TWO ABSOLUTE-CONTRAINDICATION ANSWERS AND SILENTLY DISCARDS THEM. injectionSiteInfection and neuromuscularDisorder can be SENT,
-- [ ] `MEDSPA-CON-001` **P1** — Consent enforced and canonical at the API; browser lifecycle not yet exercised
+- ◩ `MEDSPA-CON-001` **P1** — Consent enforced and canonical at the API; browser lifecycle not yet exercised
 - [ ] `MEDSPA-CON-002` **P1** **[RELEASE BLOCKER]** — Consent expiry is STRUCTURALLY INERT - the clause is correct and has never had an input
 - [ ] `MEDSPA-CON-003` **P1** **[RELEASE BLOCKER]** — A SIGNED NEUROMODULATOR consent exists in a store the treatment gate cannot read - two answers to is this patient consented
-- [ ] `MEDSPA-PHO-003` **P1** **[RELEASE BLOCKER]** — Required photographs require nothing: the treatment gate never asks, and the seeded views do not match the ratified clinical contract
+- ◩ `MEDSPA-PHO-003` **P1** **[RELEASE BLOCKER]** — Required photographs require nothing: the treatment gate never asks, and the seeded views do not match the ratified clinical contract
 - [ ] `MEDSPA-TX-021` **P1** — The named injector is silently discarded and the visit provider is substituted
 - [ ] `MEDSPA-AES-006` **P2** — The encounter's serviceId is STORED and READ BY THE PHOTOGRAPH RESOLVER, but NEITHER encounter reader exposes it — a surface asking 'what visit is thi
-- [ ] `MEDSPA-AES-007` **P2** — A photo requirement CANNOT be made conditional on what is being treated — the schema stores treatment_area, the evaluator never receives an encounter,
+- ◩ `MEDSPA-AES-007` **P2** — A photo requirement CANNOT be made conditional on what is being treated — the schema stores treatment_area, the evaluator never receives an encounter,
 - [ ] `MEDSPA-AES-009` **P2** — There is NO sanctioned retake — and the refusal instructs the clinician to do exactly that. A blurry BEFORE photograph permanently satisfies the gate.
 - [ ] `MEDSPA-AES-010` **P2** — Consent never expires in practice — the clause is correct and has never been given an input. The periods are now RATIFIED; this is the ask to supply t
 - [ ] `MEDSPA-AES-012` **P2** — Stock can be CONSUMED correctly but not MANAGED — a lot cannot be RECEIVED, RECALLED or QUARANTINED through the product
@@ -128,7 +129,7 @@ Generated 2026-08-22 12:08 UTC by AgentControl from `coordination/work-items/` a
 
 ### AgentCF, AgentAesthetics — 1 open of 1
 
-- [ ] `MEDSPA-WF-001` **P?** **[RELEASE BLOCKER]** — The Oasis operational workflow has no terminal state — 0 of 299 encounters have ever reached 'completed', and no code path produces it
+- ◩ `MEDSPA-WF-001` **P?** **[RELEASE BLOCKER]** — The Oasis operational workflow has no terminal state — 0 of 299 encounters have ever reached 'completed', and no code path produces it
 
 ### AgentCF, AgentDB — 1 open of 1
 
@@ -140,10 +141,10 @@ Generated 2026-08-22 12:08 UTC by AgentControl from `coordination/work-items/` a
 
 ### AgentDB — 4 open of 9
 
-- [ ] `MEDSPA-FUP-001` **P0** — Follow-up obligations cannot express WHEN or OUTSTANDING; the commercial rebook OVERWRITES the clinical assessment
-- [ ] `MEDSPA-CHK-002` **P1** — pos_order_lines.qty is INTEGER - a 0.5 mL filler dose cannot be billed without rounding
-- [ ] `MEDSPA-CHK-003` **P1** — 082 protects five statuses and NOT ready_for_checkout - the state sign actually produces
-- [ ] `MEDSPA-INV-002` **P2** — Recall-traceability fixture evaporates on every restage, silently disarming the control
+- ◩ `MEDSPA-FUP-001` **P0** — Follow-up obligations cannot express WHEN or OUTSTANDING; the commercial rebook OVERWRITES the clinical assessment
+- ◩ `MEDSPA-CHK-002` **P1** — pos_order_lines.qty is INTEGER - a 0.5 mL filler dose cannot be billed without rounding
+- ◩ `MEDSPA-CHK-003` **P1** — 082 protects five statuses and NOT ready_for_checkout - the state sign actually produces
+- ◩ `MEDSPA-INV-002` **P2** — Recall-traceability fixture evaporates on every restage, silently disarming the control
 
 ### AgentDB, AgentCF — 1 open of 1
 
@@ -159,7 +160,7 @@ Generated 2026-08-22 12:08 UTC by AgentControl from `coordination/work-items/` a
 
 ### AgentFuture — 1 open of 1
 
-- [ ] `WI-FUTURE-oasis-operational-workflow` **P?** — Finish the Oasis operational workflow (11 MedSpa lanes)
+- ◩ `WI-FUTURE-oasis-operational-workflow` **P?** — Finish the Oasis operational workflow (11 MedSpa lanes)
 
 ### AgentInfrastructure — 2 open of 2
 
@@ -170,16 +171,16 @@ Generated 2026-08-22 12:08 UTC by AgentControl from `coordination/work-items/` a
 
 - [ ] `MEDSPA-PHO-001` **P0** — Photography has schema and object storage but NO route and NO surface
 - [ ] `MEDSPA-SCHED-008` **P0** — Openings are clickable but a real click BOOKS NOTHING
-- [ ] `MEDSPA-TX-017` **P0** — Browser sent treatingProvider; canonical route requires treatingProviderId
+- ◩ `MEDSPA-TX-017` **P0** — Browser sent treatingProvider; canonical route requires treatingProviderId
 - [ ] `MEDSPA-INV-005` **P1** **[RELEASE BLOCKER]** — Zero-waste attestation is accepted and DISCARDED - 'none discarded' and 'nobody was asked' persist identically
 - [ ] `MEDSPA-JRN-001` **P1** — Four locked journey steps were absent from the control plane entirely
 - [ ] `MEDSPA-PORTAL-001` **P1** **[RELEASE BLOCKER]** — The Oasis portal asks every patient for the last 4 of their SSN, unconditionally, on the FIRST page - founder-reported, twice, and it is 3 of 2,109 fo
-- [ ] `MEDSPA-SCHED-007` **P1** — Service-derived appointment duration not proven (filler = 45 minutes)
+- ◩ `MEDSPA-SCHED-007` **P1** — Service-derived appointment duration not proven (filler = 45 minutes)
 - [ ] `MEDSPA-AES-005` **P2** — The capture surface takes viewCode as FREE TEXT — a mistyped view stores a real photograph that satisfies nothing, and once blocking is on the clinici
 - [ ] `MEDSPA-AES-011` **P2** — The OUTCOME photograph is required, reportable and satisfiable — and has NEVER been captured. 697 BEFORE, zero OUTCOME. No surface ever asks.
-- [ ] `WI-UI-005` **P?** — Consent presentation and signature UI inside the encounter
-- [ ] `WI-UI-006` **P?** — Provider treatment surface inside the encounter
-- [ ] `WI-UI-007` **P?** — Checkout / payment presentation surface
+- ◩ `WI-UI-005` **P?** — Consent presentation and signature UI inside the encounter
+- ◩ `WI-UI-006` **P?** — Provider treatment surface inside the encounter
+- ◩ `WI-UI-007` **P?** — Checkout / payment presentation surface
 - [ ] `WI-UI-008` **P?** — Clinical photograph capture surface inside the encounter
 
 ### AgentUI, AgentCF — 2 open of 2
@@ -189,13 +190,13 @@ Generated 2026-08-22 12:08 UTC by AgentControl from `coordination/work-items/` a
 
 ### ASSIGNED 2026-08-22 — 7 open of 7, all now owned (FOUNDER-DIR-1636)
 
-- [ ] `MEDSPA-WF-005` **[AgentCF]** **P0** **[RELEASE BLOCKER]** — Two portal form-definition fetch paths disagree on practice scoping — the bare one serves an Oasis patient the GLOBAL medical intake, which never asks
-- [ ] `MEDSPA-WF-003` **[AgentCF]** **P1** **[RELEASE BLOCKER]** — Oasis declares no lane for two states its own encounter workflow reaches — a SIGNED visit is suppressed from the board and the only trace is a stderr 
-- [ ] `MEDSPA-WF-004` **[AgentCF]** **P1** **[RELEASE BLOCKER]** — Three lanes Oasis DECLARES can never fill on either tier — payment_exception, patient_needs_consent, intake_incomplete have no server producer and no 
-- [ ] `MEDSPA-WF-006` **[AgentUI]** **P1** — BOTH signed encounters on the fresh restage baseline are absent from the board with NO log line — and it is NOT the lane-declaration suppression
-- [ ] `MEDSPA-WF-007` **[AgentCF]** **P2** — The platform seeds ELEVEN controlled vocabularies into the Definition Repository and NOTHING READS ANY OF THEM — and they are wrong, so wiring them up
+- ◩ `MEDSPA-WF-005` **[AgentCF]** **P0** **[RELEASE BLOCKER]** — Two portal form-definition fetch paths disagree on practice scoping — the bare one serves an Oasis patient the GLOBAL medical intake, which never asks
+- ◩ `MEDSPA-WF-003` **[AgentCF]** **P1** **[RELEASE BLOCKER]** — Oasis declares no lane for two states its own encounter workflow reaches — a SIGNED visit is suppressed from the board and the only trace is a stderr
+- ◩ `MEDSPA-WF-004` **[AgentCF]** **P1** **[RELEASE BLOCKER]** — Three lanes Oasis DECLARES can never fill on either tier — payment_exception, patient_needs_consent, intake_incomplete have no server producer and no
+- ◩ `MEDSPA-WF-006` **[AgentUI]** **P1** — BOTH signed encounters on the fresh restage baseline are absent from the board with NO log line — and it is NOT the lane-declaration suppression
+- ◩ `MEDSPA-WF-007` **[AgentCF]** **P2** — The platform seeds ELEVEN controlled vocabularies into the Definition Repository and NOTHING READS ANY OF THEM — and they are wrong, so wiring them up
 - [ ] `MEDSPA-BOARD-001` **[AgentUI]** **P?** — The Kanban board renders 1028 of 1029 Oasis cards with NO PATIENT NAME — and Medical 133 of 135. Both practices.
-- [ ] `MEDSPA-WF-002` **[AgentCF]** **P?** — The appointment API accepts a fabricated terminal state — an appointment can claim the day is done while its encounter never started
+- ◩ `MEDSPA-WF-002` **[AgentCF]** **P?** — The appointment API accepts a fabricated terminal state — an appointment can claim the day is done while its encounter never started
 
 ---
 
