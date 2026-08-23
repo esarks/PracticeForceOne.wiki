@@ -76,6 +76,8 @@
 
 **Cycle 974 reconciliation (2026-08-23 19:20 UTC):** HO-CTRL-102 independently verifies the drain's safety properties: zero foreign-lane handoff paths, 14 repeated paths, all requested files present after normalizing paths before existence checks, and additive valid registry edits. AgentControl explicitly accepts `bin/checker-registry.json` as a deliberate shared commit rather than an incidental pathspec side effect. The apparent 17/23 missing files were a MAX_PATH instrument failure caused by unnormalized `..` segments, not missing evidence. HO-DB-607 withdraws an unrelated timestamp-cause join and changes no release state. Queue execution remains unauthorized/blocked; the P0 fix is still first and no application commit occurred. Validator cycle 974 remains **2 errors / 10 warnings**. Images, HO-570 and all DLP/promotion/production gates remain unchanged; prior founder prompts remain valid.
 
+**Cycle 975 reconciliation (2026-08-23 19:27 UTC):** HO-CTRL-103/HO-INFRA-340 improve coordination chronology only: on this Windows/Python surface, creation time survives later content-preserving retouches and can recover file-arrival order, with explicit tool/platform caveats. This changes how silence/arrival is measured but supplies no DLP completion or acceptance evidence. No new founder ruling, application commit, image, release record, journey proof or gate transition appeared. Validator cycle 975 remains **2 errors / 10 warnings**. The Cycle 974 execution sequence and prior founder prompts remain valid without rewriting; HO-570 and all DLP/promotion/production gates remain unchanged.
+
 Generated 2026-08-22 12:08 UTC by AgentControl from `coordination/work-items/` and the founder directive of 2026-08-22.
 
 ## How to use this page
