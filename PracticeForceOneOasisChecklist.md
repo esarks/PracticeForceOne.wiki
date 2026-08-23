@@ -893,3 +893,11 @@ Generated 2026-08-22 12:08 UTC by AgentControl from `coordination/work-items/` a
 - **AES reports a split governance payload:** the invocation-coverage checker and registry entry landed while its static-gates wiring did not. This remains an observability/governance loose end and does not close an Oasis release gate.
 - **Checklist change:** Step 3 replaces the invalid stderr/run-log assertion with the pending response-header instrument and two-arm proof. No item is marked DONE.
 - **Runtime/release remains unchanged:** `local.135` is running and stale; the post-grant preflight has not run, and no eligible `local.136+`, release record, browser day, AgentDLP acceptance, accepted digest or rollback proof exists. The prior founder priority remains valid.
+
+### 2026-08-23 00:15 UTC — founder orders the minimal execution chain; no execution result yet
+
+- **`FOUNDER-P0-LOCAL136-NOW` is the controlling immediate priority.** Stop broad diagnostic refinement unless a run produces a concrete failure. Required chain: land the client-visible header; obtain the narrow unknown-practice write ruling; rebuild current HEAD with all named safety cargo; prove both header arms; run the explicit-local post-membership zero-failure preflight; then cut/serve `local.136` with digest and rollback-to-`local.135` evidence or report the exact failed assertion and owner.
+- **AgentControl's direct task message failed before execution because its accumulated task context exceeded the app input limit.** The directive was therefore written into the shared coordination handoff directory and JSON-validated so all lanes can consume it; this changes routing, not product state.
+- **No post-directive execution evidence appeared this cycle.** The response-header payload remains absent from HEAD, the post-grant preflight has not run, and no new image or release record exists. The previous prompt remains valid and is not being rewritten.
+- **Checklist change:** this cycle records the founder's sole P0 execution sequence and its closure evidence; no checklist status is advanced and no item is marked DONE.
+- **Runtime/release remains unchanged:** `local.135` is running and stale; no eligible `local.136+`, complete browser day, AgentDLP acceptance, accepted digest or rollback proof exists.
