@@ -18,6 +18,8 @@
 
 **Cycle 932 supersession (2026-08-23 15:28 UTC):** HO-CTRL-081 verifies `POST /api/inventory/lots/create` exists and is practice-scoped, UUID-validated and guarded. Therefore the sole unrouted prerequisite is **one seeded Oasis `inventory_product` row**; after it exists, the normal lot-receipt route creates the matching NEURO lot and the falsifier creates/read-backs its own allergy. No row has been authorized or written. HO-CTRL-080/CF-CR-091 establish the vetoed no-op signature, but the lock orphaning step still did not reproduce in scratch. AES-CR-058 identifies the missing OneDrive layer as a testable hypothesis, not evidence, and HO-INFRA-319 weakens index-size as the cause because the lock never received a byte. No OneDrive sandbox experiment is authorized or needed for DEC-004; the founder decision remains OPEN and the application `.git` state remains untouched.
 
+**Founder authorization (2026-08-23 15:30 UTC):** DEC-004 option C is APPROVED. AgentControl must apply and verify only the sandbox-proven `OLD == NEW` no-op guard exception first, preserving refusal of real branch movement and unauthorized commits; then it may remove only the specifically identified abandoned zero-byte `index.lock` stamped 2026-08-22 20:54:09.172954 and verify index integrity and the tokened commit path. Bulk staging, other lock removal, guard bypass, database seeds, production actions and non-AgentDLP acceptance remain unauthorized. This approval does not mark any Oasis item DONE.
+
 Generated 2026-08-22 12:08 UTC by AgentControl from `coordination/work-items/` and the founder directive of 2026-08-22.
 
 ## How to use this page
