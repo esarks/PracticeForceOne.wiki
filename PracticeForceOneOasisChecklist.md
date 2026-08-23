@@ -78,6 +78,8 @@
 
 **Cycle 975 reconciliation (2026-08-23 19:27 UTC):** HO-CTRL-103/HO-INFRA-340 improve coordination chronology only: on this Windows/Python surface, creation time survives later content-preserving retouches and can recover file-arrival order, with explicit tool/platform caveats. This changes how silence/arrival is measured but supplies no DLP completion or acceptance evidence. No new founder ruling, application commit, image, release record, journey proof or gate transition appeared. Validator cycle 975 remains **2 errors / 10 warnings**. The Cycle 974 execution sequence and prior founder prompts remain valid without rewriting; HO-570 and all DLP/promotion/production gates remain unchanged.
 
+**Cycle 975 follow-up (2026-08-23 19:34 UTC):** CF-CR-113/HO-DB-608 and retouched Infrastructure records refine timestamp instrumentation only; no new content relevant to DEC-006, catalogue promotion, final image, rollback, safety closure or DLP acceptance appeared. Validator remains **2 errors / 10 warnings**, with drifted instruments increasing from 15 to 16 because `check-inventory-clinical-seed.mjs` now differs from HEAD. This is additional uncommitted-tool exposure, not a cleared prerequisite. No checklist status changes; the prior execution order and founder prompts remain valid.
+
 Generated 2026-08-22 12:08 UTC by AgentControl from `coordination/work-items/` and the founder directive of 2026-08-22.
 
 ## How to use this page
