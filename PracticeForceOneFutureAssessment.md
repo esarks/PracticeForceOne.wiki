@@ -604,6 +604,35 @@ is documented in §3.2.
 **Legend — DB/DLP authority:** `RO` read-only DB · `MIG` requires a migration · `DLP` requires a browser/DLP
 run token · `NONE` no data authority needed.
 
+> ### ⛔ Read this before creating any ticket below
+>
+> **Most of this section describes work other lanes already own.** When the founder asked me to prepare the
+> backlog as tickets, I checked each candidate for an existing owner first. The result:
+>
+> | Candidate | Artifacts by **others** | Mine |
+> |---|---:|---:|
+> | `ready_for_checkout` (B1) | **298** | 76 |
+> | `payment_exception` (A4) | **102** | 45 |
+> | `DocumentationRecommendations` (E4t) | **95** | 6 |
+> | MEDSPA-PHO (D2t) | **141** | 2 |
+> | MEDSPA-CON (D1t) | **45** | 2 |
+> | MEDSPA-RCM (E2) | **30** | 0 |
+> | MEDSPA-PORTAL (E1) | **25** | 1 |
+> | MEDSPA-AES-035 / 036 (C1, C2) | **23 / 20** | **0 / 0** |
+>
+> **Only ~7 of the ~30 tickets proposed here were genuinely unrepresented.** Those are filed
+> (**9003–9009**). **Everything else in §8 should be treated as a DESCRIPTION of owned work, not as a
+> licence to create a parallel ticket for it.**
+>
+> ⚠ **Stated precisely, because the distinction matters:** a high artifact count proves the **topic** is
+> worked, **not** that a specific ticket is owned — *topic ownership is not edit authorship.* Combined with
+> the gate rows, which name owners and cite live work, the direction is unambiguous, but **the per-item check
+> still has to be done.** ⇒ **that check is OAS-TKT-9008's job, and it must precede ticket creation, not
+> follow it.**
+>
+> **This is the honest consequence of a §8 written from my own measurements rather than from the fleet's:
+> I re-described a great deal of work that was already someone's.**
+
 ### Workflow A — Cash-pay financial close *(the largest functional gap)*
 
 | Ticket | Scope | Owner skill | Reviewer | Depends on | Acceptance evidence | Authority | Effort |
