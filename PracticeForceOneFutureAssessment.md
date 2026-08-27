@@ -370,10 +370,34 @@ item in this document.*
 | **C3** | **MEDSPA-AES-039** — global expiry→`NOT_ASSESSED` is a **safety regression** while `NOT_ASSESSED_BLOCKS_TREATMENT=false`; it would release four currently-blocked patients | Backend + clinical | **Founder/clinical** | D3 | Flag armed *before* migration; no patient released | **MIG + DLP** | **2–4** |
 | **C4** | **MEDSPA-AES-031** — three disjoint protocol vocabularies: 8 ratified codes, 4 in runtime, **only `FRONTAL_DYNAMIC` shared** | Clinical + backend | Clinical lead | D4 | One vocabulary; mapping written | MIG | **2–3** |
 | **C5** | **MEDSPA-AES-032** — zero-waste capture path built, but the reachable client invokes the wrong movement | Frontend + backend | Backend | — | Client invokes correct movement; waste recorded | RO | **1–2** |
-| **C6** | **Migration 123 + its paired query land as one unit** — the straddled-file hazard. Landing either half alone selects non-existent columns. | Backend + DB | **AgentControl** | — | Both land together, or neither; compile + query proven | **MIG** | **0.5–1** |
+| **C6** | **RE-SCOPED — see §8.1. The baseline already withdrew both halves; the risk is now that a naive drain of the ArchitectsCompanion checkout re-introduces them.** | Backend + DB | **AgentControl** | — | Drain of this checkout does not resurrect 121/123/PENDING_122 | **MIG** | **0.5** |
 | **C7** | Resolve the two tables naming the same quantity with **no FK, no CHECK, no join path** (`inventory_unit`=`U` vs `base_unit`=`unit`) | DB + architecture | Architecture | — | A join path exists, or one is retired | MIG | **2–4** |
 
 **Subtotal 11.5–20 ed.**
+
+#### 8.1 C6 re-scoped after re-measurement — the hazard inverted
+
+I first published C6 as *"bind migration 123 to its paired query, they land together or not at all."* **That
+description was already stale when I wrote it, and the correction runs the other way.** Re-measured on the
+`oasis-ticketing` branch of the integration checkout:
+
+- **`INTEGRATE 6/N` (`ac03731b6`) withdrew migrations 121, 123 and `PENDING_122` from the servable baseline —
+  339 deletions across the three files.**
+- **`WorkflowBoardRoutes.script` on that branch reads the view columns `effective_expires_on` /
+  `expiry_is_derived` exactly ZERO times.**
+
+**Both halves were withdrawn together — precisely the disposition AgentDB specified. In the baseline that
+ships, the straddle is resolved and no action is needed.**
+
+**But it is still live in the ArchitectsCompanion checkout**, where `WorkflowBoardRoutes.script` remains dirty
+with **3** view-column reads and all three migration files sit **untracked**. **The risk is therefore the
+inverse of what I published: a naive drain of that checkout would resurrect migrations the baseline
+deliberately withdrew, and re-introduce a query whose columns do not exist.** C6 is now a *drain-hygiene*
+check, not an integration task — cheaper, but pointed at the opposite failure.
+
+**The generalisable error:** I described a shared file's state from the checkout I happened to be sitting in,
+and called it the state of the system. **A straddled file has a different answer per checkout, and the one
+that matters is the servable baseline's.**
 
 ### Workflow D — Consent, photography, record integrity
 
@@ -562,6 +586,23 @@ before PLAT-02; any cloud estimate; the 5-of-18 figure I could not substantiate.
 **Corrected in §6.1 after publication:** my activity classification was **`master`-scoped and did not report
 that denominator**. The `oasis-control-board` integration branch adds 89 commits. The correction makes the
 governance ratio worse (19:1 → ~19.5:1), not better.
+
+**⚠ My evidence is stated against `local.159`, which is no longer the frontier.** The integration branch has
+reached **`local.161`** (`INTEGRATE 7/N`), while the newest release record in the ArchitectsCompanion checkout
+is `local.159`. **The cargo GREEN (581/581) and the WF-003 invariant are proven on `local.159` and are not
+claims about `local.161`.** Both must be re-run against the current baseline before anyone cites them as
+current. I did not re-run them here: that is DLP/execution work, which the freeze and the ticket directive
+both put outside my authority.
+
+**⚠ A P0 founder directive supersedes how §8 should be used.**
+`FOUNDER-DIRECTION-20260827-TICKET-SYSTEM-IS-MANDATORY` (2026-08-27T14:38Z, addressed to all nine agents
+including me) states: **"The canonical ticket record and generated board are the authoritative execution
+queue. Free-form work outside an assigned ticket is not authorized."** The ticket-control system itself was
+built under **OAS-TKT-0001** (schemas, validator, deterministic board) with a **17-case calibrated acceptance
+suite**. ⇒ **The §8 tickets must be submitted to AgentControl as candidate OAS-TKT records for the existing
+board. They must not be created as a parallel id space.** Effort estimates, dependencies and acceptance
+evidence in §8 carry over unchanged; only the register they land in changes. **I hold no assigned ticket, so
+I am not authorized to create them myself.**
 
 **One structural caveat about the ticket backlog in §8.** A parallel `OAS-TKT-####` ticket system is already
 running in the coordination channel and the integration checkout (0002, 0005, 0007, 0011 have live traffic;
