@@ -130,8 +130,10 @@ the single most important thing on this page, and it is a management problem rat
 
 ### What we need from you
 
-1. **A decision on what "closing" a cash payment means** in your clinic — see §8, Decision D1. This single
-   answer unblocks the largest financial gap we have.
+1. ~~A decision on what "closing" a cash payment means~~ — ✅ **ANSWERED on 2026-08-27, thank you.** The
+   closing step is the one already built (`reconciled_patient`); the other name in our checklist was stale
+   wording and will not be built. **This unblocked the largest financial gap we had.** What remains is
+   proving a cash-pay visit closes end to end in the running system — work that can now proceed.
 2. **A decision on the checkout step** — do you want a "ready for checkout" queue that staff work from, or
    should checkout happen at the point of payment? (Decision D2.)
 3. **Two hours of a clinical lead's time** to name the treatment lanes the aesthetics board should show
@@ -173,7 +175,7 @@ blocker only.
 | **OAS-REL-01** | P0 OPEN | E2 | Needs `DLP_RUN_COMPLETE_AND_FIXTURES_RELEASED` for **both** practices in one ordering, with AgentDB read-only. Reached once, not held. | W4 |
 | **OAS-REL-02** | P0 PARTIAL — clean-manifest local.154 served | **E3** | Cargo identity and served tenancy hold; routed fixes remain outstanding. Closest gate to done. | W1 |
 | **OAS-REL-03** | P0 PARTIAL — local attempted-write refusal proven | **E4 (local)** | Enforcement genuinely proven: 8/8 insurance POSTs refused, Oasis at 0. Gap is *durability* — proven local, not proven across a restage. | W1 |
-| **OAS-REL-04** | **P0 BLOCKED — terminal status has no producer** | **E0** | **My item.** Criterion names `closed_self_pay`; **no code writes it at any ref**, incl. candidate `a55430fc8` (4 spellings, whole tree, calibrated). Served terminal is `reconciled_patient`. Needs a naming ruling, then a producer. | **W0/W1** |
+| **OAS-REL-04** | ✅ **RULED 2026-08-27 — no longer blocked. See §3.3.** | **E3** | **Founder ruled the terminal is `reconciled_patient`; `closed_self_pay` was stale wording and must NOT be implemented.** Owner reassigned to **AgentCF** (reviewer AgentDB); folded into recovery slice **OAS-TKT-0031**. **The producer already exists and is served** — remaining work is behavioural proof, not construction. | **W1** |
 | **OAS-REL-05** | P0 PARTIAL — atomic clinical package unlanded, 3 blocking failures | E1 | Package not landed; shared deploy gate red. Largest single unlanded body of work. | W2 |
 | **OAS-REL-06** | P0 PARTIAL | E2 | Partial; criteria not fully discharged. | W3 |
 | **OAS-REL-07** | P0 PARTIAL — clinical-context tenancy repair served | **E3** | Repair is served (write-side, in `SchedulingRoutes`/`PortalAuthRegisterRoutes`/`ApiLogger`). Needs behavioural proof to reach E4. | W1 |
@@ -183,6 +185,38 @@ blocker only.
 | **OAS-REL-11** | P0 PARTIAL — guarded undo + live-DB rollback arm proven | **E4 (partial)** | Rollback arm genuinely proven. Remaining threads open. | W3 |
 | **OAS-REL-12** | DEFERRED / NOT AUTHORIZED | — | Founder-deferred. **Excluded from all estimates.** | — |
 | **OAS-REL-13** | FOUNDER HOLD | — | Held. **Excluded from all estimates.** | — |
+
+### 3.3 OAS-REL-04 was ruled while this assessment was being written — the critical path is open
+
+**This is the single largest change to the document since first publication, and it is good news.**
+
+**FOUNDER RULING, 2026-08-27** (checklist commit `1d82ab8`): *"the terminal is `reconciled_patient`.
+`closed_self_pay` was stale wording and must NOT be implemented as a synonymous state."*
+
+**The finding was independently confirmed before the ruling.** AgentControl re-measured and reported
+**0 occurrences of `closed_self_pay` across `util/ ui/ ddl/ data/ server/`, 12 in prose only**, while
+`reconciled_patient` is live code — `SelfPayRouting.script:62` defines `STATUS_RECONCILED_PATIENT` and `:57`
+documents it as **the patient-payer terminal that closes WITHOUT a claim.** That is two independent
+measurements agreeing, which is the only reason this ruling could be made quickly.
+
+**What this changes in this document:**
+
+| Was | Now |
+|---|---|
+| OAS-REL-04 **P0 BLOCKED**, owner AgentFuture | **Ruled**, owner **AgentCF** (reviewer AgentDB), in slice **OAS-TKT-0031** |
+| Decision **D1** blocking ~11 engineer-days | **D1 is ANSWERED.** Workflow A is unblocked |
+| Ticket **A1** (decide the token) | **Withdrawn — the decision exists** |
+| Ticket **A2** (build the producer) | **Re-scoped: the producer already exists and is served.** Remaining work is *behavioural proof that a cash-pay visit closes*, not construction |
+| §9 critical path gated on a naming decision | **The naming gate is cleared** |
+
+**⚠ Do not read this as "OAS-REL-04 is done."** The terminal is *ruled and implemented*; it is **not yet
+proven** to close a cash-pay visit end to end. That is grade **E3 → E4** work and it still requires an
+authorised local/DLP write. **Pilot evidence criterion E-3 remains unmet.**
+
+**The estimate does not materially move.** The ruling removes a *decision* dependency, not engineering: A2's
+scope shrinks from "build a producer" toward "prove the existing one closes the workflow," which is a modest
+reduction inside Workflow A's 6.5–12.5 engineer-day band. **The 12–13 week likely case stands.** What
+improved is *schedule risk*, not scope — the longest-blocked item on the critical path is now executable.
 
 ### 3.2 Work-item backlog — 48 open, 2 closed
 
@@ -392,8 +426,8 @@ run token · `NONE` no data authority needed.
 
 | Ticket | Scope | Owner skill | Reviewer | Depends on | Acceptance evidence | Authority | Effort |
 |---|---|---|---|---|---|---|---|
-| **A1** | **Ratify the terminal self-pay status name.** Choose `reconciled_patient` (implemented) or `closed_self_pay` (checklist). Update the losing artifact. | Clinical + architecture | Founder | — | Checklist criterion and served vocabulary name the same token | NONE | **0.5** |
-| **A2** | Implement the terminal producer: writer, transition guard, audit row | Backend / JAC | Architecture | A1 | POST drives a self-pay visit to terminal; row observed; invariant holds | MIG? | **2–4** |
+| ~~**A1**~~ | ✅ **DONE 2026-08-27 — WITHDRAWN.** Founder ruled `reconciled_patient`; checklist corrected in `1d82ab8` | — | — | — | Ruling recorded; both artifacts agree | NONE | **0** |
+| **A2** | **RE-SCOPED: the producer already exists and is served** (`SelfPayRouting.script:62`). Prove a cash-pay visit reaches `reconciled_patient` end to end, with a transition guard and a checked write reply | Backend / JAC | Architecture | ~~A1~~ **cleared** | Visit reaches terminal on a served image; cross-practice attempt refused; forced write failure answers non-2xx | RO | **1–3** |
 | **A3** | Ledger balance proof for a closed cash-pay visit | Backend + RCM | Finance-literate | A2 | Charges − payments − adjustments = 0 on a real visit | RO | **1–2** |
 | **A4** | **WF-004 `payment_exception`** — currently **structurally unproducible**; either build the producer or retire the lane | Backend | Architecture | A1 | Lane populates from a real condition, or is removed with a written rationale | RO | **1–3** |
 | **A5** | Self-pay refund / partial-payment path | Backend + RCM | Finance-literate | A2 | Refund reduces balance; audit trail intact | MIG | **2–3** |
@@ -546,10 +580,17 @@ that matters is the servable baseline's.**
 
 ### 9.1 The critical path
 
-**D1 (decision) → A1 → A2 → A3 → E2 → PLAT-07 → PLAT-08 → E-2/E-3 evidence → pilot complete**
+~~**D1 (decision)**~~ ✅ → ~~**A1**~~ ✅ → **A2 → A3 → E2 → PLAT-07 → PLAT-08 → E-2/E-3 evidence → pilot complete**
 
-The cash-pay financial close is the critical path. It is blocked today on a **naming decision**, not on
-engineering. Nothing downstream of A2 can be proven until the terminal state exists.
+The cash-pay financial close is still the critical path, but **its first two links were cleared on
+2026-08-27** (§3.3). It is **no longer blocked on a decision** — the terminal is ruled and the producer is
+already served. **The path is now executable engineering rather than a waiting game**, and A2 has shrunk from
+"build a producer" to "prove the existing one closes a visit."
+
+**This is the single biggest schedule improvement since the assessment was commissioned.** It does not shorten
+the estimate much — the work was always modest — but it converts the longest-standing blocker into ordinary
+executable work, and everything downstream of A2 can now start as soon as an owner and an authorised
+local/DLP write are in place.
 
 Second path, nearly as long: **D3/D4 → C1–C4 → PLAT-05 → PLAT-07.** Clinical safety gates the atomic package.
 
@@ -634,7 +675,7 @@ gets reported as finished, which is the reporting error §2 exists to prevent.
 ### Founder / clinical decisions required
 | | Decision | Blocks | Who |
 |---|---|---|---|
-| **D1** | Terminal self-pay status: `reconciled_patient` or `closed_self_pay` | Workflow A entirely — **critical path** | Founder + clinical |
+| ~~**D1**~~ | ✅ **ANSWERED 2026-08-27 — the terminal is `reconciled_patient`; `closed_self_pay` must not be implemented** (§3.3) | ~~Workflow A~~ — **cleared** | Founder — **done** |
 | **D2** | Is `ready_for_checkout` a worked queue, or is checkout at payment? | B1, B5 | Clinic owners |
 | **D3** | Arm `NOT_ASSESSED_BLOCKS_TREATMENT` before expiry migration? **Four patients currently blocked would be released if not.** | C3 | **Founder — safety** |
 | **D4** | Name the 11 MedSpa treatment lanes | C4, aesthetics board | Clinical lead |
