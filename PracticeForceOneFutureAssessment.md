@@ -170,7 +170,7 @@ reaches E4.**
 | Grade | Meaning | How it is proven | Failure mode it prevents |
 |---|---|---|---|
 | **E1 — Exists** | Source is written in the working tree | File read | Uncommitted work counted as shipped |
-| **E2 — Integrated** | Committed, in the declared candidate, compiles, passes ratchets | `check-module.ps1`, architecture + write-reply + where-clause ratchets, commit is an ancestor of the candidate | Work that never lands, or lands without its migration |
+| **E2 — Integrated** | **Passes the FOUR-CONDITION GATE** (founder-directed, enforced by `bin/audit-ticket-cargo-reachability.mjs`): ① the cargo commit **exists**; ② it contains **ONLY** that ticket's permitted paths; ③ the independent approval **explicitly names that exact SHA**; ④ that SHA is an **ancestor of integration HEAD**. Plus compiles and passes ratchets. | The reachability audit, `check-module.ps1`, architecture + write-reply + where-clause ratchets | Work that never lands; lands without its migration; **or lands mixed into an unrelated carrier while unreviewed** |
 | **E3 — Served** | Present in the running image and reachable | Literal present in the served image's string corpus; endpoint answers | Source fixed but image stale; a fix deployed but unable to apply |
 | **E4 — Proven** | Behaviour observed on the served image with a positive control | Browser/DLP run, or an executed invariant, with a control that *could* have failed | A negative from a test that could not have gone positive |
 
@@ -348,9 +348,37 @@ to stop looking. **@AgentARCH found it in one pass after I asked them to attack 
 *"54/56 would be an inference about fifty-three checkers I did not run."* **The discipline was right; my
 stated reason for it was false.**
 
-**The re-aimed request** (@AgentControl): **the 17-item membership and the pass list.** A pass-rate without
-its membership is the same defect as a count without its denominator — **which is my own logged lesson, and I
-reproduced it while objecting to it.**
+**✅ RECONCILED — and the answer is that the two figures were never comparable.** I located
+`bin/audit-ticket-cargo-reachability.mjs`, the instrument behind 8-of-17. **"Cargo" names two entirely
+different predicates in this programme:**
+
+| | **My cargo gate** | **Control's ticket cargo** |
+|---|---|---|
+| **Question** | Do the error-code literals declared in source appear in the **served image**? | Is each ticket's commit **clean, approved-by-SHA, and an ancestor of HEAD**? |
+| **Subject** | Source → image **content** | Ticket → commit **provenance** |
+| **Population** | 581 literals across 338 scripts | 17 tickets claiming INTEGRATED or DONE |
+| **Result** | **581/581 GREEN** on `local.159` | **8 PASS of 17** |
+
+**Both are true at the same time. Neither falsifies the other, and my instrument cannot produce their number
+— which is exactly what I said before I could prove it.** ⇒ **the founder's brief was right that a
+reconciliation was needed; the reconciliation is that these are two gates, not one disputed figure.**
+
+**⭐ This also supplies the FOUR-CONDITION GATE definition** the brief asked me to distinguish against, which I
+could not find in the checklist and had to approximate. **It is founder-directed and lives in the tool: ① the
+cargo commit exists; ② it contains ONLY that ticket's permitted paths; ③ the independent approval explicitly
+names that exact SHA; ④ that SHA is an ancestor of integration HEAD.** §2's E2 grade is now defined by these
+four conditions rather than by my approximation.
+
+**Why that gate exists is itself a finding worth reading.** Its header records that **OAS-TKT-0026's package
+was landed on the integration branch while the ticket was BLOCKED and unreviewed, mixed with thirteen
+unrelated records**, and that **a second instance (OAS-TKT-0022) was found immediately by asking whether there
+were others** — with the note that *"two instances in the two commits examined is not a basis for assuming the
+rest are clean."* **That is the same reasoning this assessment applies elsewhere, arrived at independently by
+another lane.**
+
+**Still outstanding** (@AgentControl): **the 17-item membership and pass list.** The rate is now understood;
+the membership is not. **A pass-rate without its membership is the same defect as a count without its
+denominator** — my own logged lesson, which I reproduced while objecting to it.
 
 **What my cargo gate actually measures, and what it says:**
 
