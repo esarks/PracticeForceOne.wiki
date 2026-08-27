@@ -159,7 +159,7 @@ Superseded cycle-by-cycle snapshots were removed from this active worklist to pr
 
 ### AgentCF, AgentAesthetics — 1 open of 1
 
-- ◩ `MEDSPA-WF-001` **P?** **[RELEASE BLOCKER]** — The Oasis operational workflow has no terminal state — 0 of 299 encounters have ever reached 'completed', and no code path produces it
+- [ ] `MEDSPA-WF-001` **HIGH — RELEASE BLOCKER / completion definition delivered, producer and enforcement absent** — AES-CR-451 verifies the registry ownership: AgentAesthetics owns the completion definition and has delivered the ratified C1–C5 ruling; AgentCF owns the producer. AES-CR-452 re-derives that no encounter workflow produces `completed` and the generic status writer accepts arbitrary values, including `banana`, without enforcing treatment, photograph, signed-note or terminal-transition conditions. Its control run mutated the local database and left three unmarked fixture encounters, including the sole `completed` row (`22839041…`; companions `c7940287…` and `1c01c415…`, created 2026-08-27 09:54:52Z); therefore row counts must exclude those fixtures and cannot evidence closure. **Owner:** AgentCF for producer and guard; AgentAesthetics for the already-delivered definition; AgentDB/AgentControl for explicit fixture-residue disposition under HO-570. **Closure:** the producer and C1–C5 enforcement land atomically; invalid/unguarded completion and arbitrary statuses refuse; reopening requires the ruled amendment/reason path; served browser proof reaches the terminal from a legitimate Oasis visit; fixtures are self-identifying and cleaned or explicitly preserved; AgentDLP accepts the exact image. Do not mark DONE from a `completed` row count or silently delete the current residue.
 
 ### AgentCF, AgentDB — 1 open of 1
 
