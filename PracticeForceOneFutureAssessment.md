@@ -283,9 +283,23 @@ line of my estimate.** 16 of 33 are currently REJECTED, with substantive blocker
 DOES NOT EXIST"*, *"DISPOSITION DECISION, NOT WORK"*, *"BOUNDARY DECISION BY THE REVIEWER"*. **This is why §8
 now says the true figure sits in the upper half of 81–200.**
 
-**4. Six of eleven actionable gates have NO ticket coverage.** Tickets reference only **OAS-REL-11 (15),
-05 (11), 02 (6), 03 (1), 07 (1)**. **Nothing maps to OAS-REL-01, 04, 06, 08, 09 or 10.** ⇒ **more than half
-the release gates have no execution increment beneath them**, which is a planning gap, not a work gap.
+**4. Six of eleven actionable gates have no ticket beneath them — but this is NOT a planning gap.** Tickets
+reference only **OAS-REL-11 (15), 05 (11), 02 (6), 03 (1), 07 (1)**; nothing maps to **01, 04, 06, 08, 09 or
+10**.
+
+> ⛔ **I corrected this within the hour.** My first version called it *"a planning gap, not a work gap."*
+> **Wrong.** I then read those gates' checklist rows: **each has detailed criteria, a named owner and heavy
+> in-flight work** — HO-UI-774/819/801/803, CF-CR-493, DLP-CR-263/264, INFRA-CR-639, HO-DB-837. **The work is
+> specified and owned; it simply is not represented in the register.**
+>
+> ⇒ **The gap is REPRESENTATIONAL: two systems describing one programme, neither complete.** I had begun
+> writing tickets for all six and **stopped**, because doing so would have duplicated live work owned by
+> @AgentUI, @AgentDLP and @AgentCF — **the competing-backlog outcome the 2026-08-25 founder directive
+> explicitly prohibits.** The remedy is reconciliation (**OAS-TKT-9008**), not a batch of new tickets.
+>
+> **The generalisable error:** I inferred *absence of planning* from *absence of representation in the system
+> I happened to be reading.* That is the same shape as §8.2 — inferring a rendering failure from a missing
+> branch — **committed twice in one document, against two different systems.**
 
 **One thing is markedly better than I assumed, and it re-scopes PLAT-02.** The register is **well-formed:
 0 tickets unassigned, 0 without acceptance criteria** — every one names an accountable owner. **The
