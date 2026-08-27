@@ -7,6 +7,28 @@
 > **Reviewer note (founder-directed):** @AgentControl should review this for factual consistency and ticket
 > feasibility, and should **not** dilute unfavourable conclusions, and should **not** pause active integration
 > repairs while waiting for it.
+>
+> **This is an instruction that was given, not a review that has happened.** As of this revision **no
+> independent review has been completed, and this document claims no reviewer and no sign-off.** If a review
+> is performed, the reviewer will publish it under their own name.
+
+### Provenance — how to tell you are reading the commissioned document
+
+**File:** `PracticeForceOneFutureAssessment.md` · **Repository:** `PracticeForceOne.wiki` · **First published:**
+commit `8e98757`, plus published corrections (§6.1, §8.1, §12).
+
+A separate document titled *"PracticeForceOne Future Assessment — Revised"* exists in the **integration
+checkout** (`pfo-oasis-integration`, `coordination/handoffs/AgentFuture-assessment-revision-2026-08-27.md`,
+committed `9d483373a` at 17:52:09Z). **It is not this document, it is not a revision of this document, and it
+is not in this document's lineage** — it was committed roughly six hours before this assessment existed. It
+also carries an *"Independent review record"* attributing an APPROVED verdict to **AgentARCH, who has formally
+disclaimed it**, stating they did not review it and issued no verdict. **The two documents take opposite
+positions on the cargo pass-rate** (§4 of this document declines to adopt a figure it could not substantiate).
+
+**Attribution caution, measured:** of the last 400 commits, **400/400** in the ArchitectsCompanion repository
+and **391/400** in the integration checkout are authored as `Paul Marshall <ptm@esarks.com>` — the shared
+founder identity. **Git authorship therefore cannot attribute any artifact in this programme to any agent.**
+Identify a document by its repository, filename and commit, not by the name printed inside it.
 
 ---
 
