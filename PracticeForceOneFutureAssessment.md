@@ -239,6 +239,31 @@ lines about writing product code. **Ten test file-changes against 6,325 coordina
 alarming single number in this document — the programme is discussing correctness far more than it is
 encoding it.
 
+#### 6.1 Measurement scope — stated, because I initially failed to state it
+
+**The table above was measured on `master` of the ArchitectsCompanion checkout only.** That is an incomplete
+denominator and I am correcting it here rather than leaving it implied.
+
+Integration also runs in a **separate checkout**, `C:\Users\ptm\pfo-oasis-integration`, on branch
+**`oasis-control-board`**, which is **89 commits ahead of `master`** (and 2 behind). Those 89 commits touch:
+
+| Class | Changes |
+|---|---|
+| Coordination handoffs | **294** |
+| Documents | 58 |
+| **Product code** | **8** |
+| Migrations | 6 |
+| **Tests** | **0** |
+
+**Including them changes nothing material, and sharpens the finding rather than softening it.** Combined
+totals become ~414 product-code changes against ~6,619 handoffs — product share moves 4.7% → ~4.6%, and the
+governance ratio moves **19:1 → ~19.5:1**. The integration branch, taken alone, runs at **37:1** (294
+handoffs to 8 product changes) **with zero test changes**.
+
+I am flagging this because the correction happens to favour my own argument, which is exactly the condition
+under which a measurement gets the least scrutiny. **The honest statement is: my original figure was
+master-scoped and under-reported its denominator; the corrected figure is worse, not better.**
+
 **Product completion, three ways:**
 
 | Basis | Complete | Remaining |
@@ -526,8 +551,24 @@ tokens; 517 checklist edits; cargo GREEN 581/581 on `local.159` with a RED in it
 invariant at E4; the OAS-REL-04 blocker (`closed_self_pay` written by no code at any ref, calibrated across
 4 spellings).
 
+**Re-verified after first publication, not carried:** the checklist churns tens of times per day, so the gate
+table and item counts were **re-read** rather than recalled. Unchanged: **0 gates DONE**, **48 unchecked / 2
+checked**. The founder's `BASELINE_READY` acceptance of 2026-08-27 and baseline manifest revision 3 are
+integration milestones; **they do not close a gate**, and the register still reflects that.
+
 **Not confident:** the P2/P3 tail sizing; that DIR-1920 *caused* the throughput drop; the true backlog size
 before PLAT-02; any cloud estimate; the 5-of-18 figure I could not substantiate.
+
+**Corrected in §6.1 after publication:** my activity classification was **`master`-scoped and did not report
+that denominator**. The `oasis-control-board` integration branch adds 89 commits. The correction makes the
+governance ratio worse (19:1 → ~19.5:1), not better.
+
+**One structural caveat about the ticket backlog in §8.** A parallel `OAS-TKT-####` ticket system is already
+running in the coordination channel and the integration checkout (0002, 0005, 0007, 0011 have live traffic;
+numbering reaches at least 0023), but **only one OAS-TKT id appears in the checklist itself**. The tickets in
+§8 are therefore proposed as a *dependency-ordered plan*, not as a competing register. **PLAT-02 should
+reconcile the two id spaces before any ticket in §8 is created**, or the programme acquires a second backlog —
+which is the outcome the 2026-08-25 founder directive explicitly prohibited.
 
 **A caution about this document's own genre.** This is a 
 governance artifact. It is exactly the class of output that constitutes 89% of this programme's activity and
