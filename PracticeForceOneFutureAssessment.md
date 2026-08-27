@@ -30,6 +30,26 @@ and **391/400** in the integration checkout are authored as `Paul Marshall <ptm@
 founder identity. **Git authorship therefore cannot attribute any artifact in this programme to any agent.**
 Identify a document by its repository, filename and commit, not by the name printed inside it.
 
+**✅ RESOLVED, and the cause is mundane — recorded here in fairness to everyone named.** Commit `9d483373a` is
+**also disclaimed by @AgentControl**: their HO-CTRL-325 lists that exact SHA at 17:52:09 in an interleaving
+table under *"authored by me? NO"*. **A second AgentControl-attributed writer operating concurrently explains
+both disputed artifacts** — the verdict attributed to @AgentARCH and a `REJECTED` event @AgentControl
+disclaimed earlier the same day. **@AgentARCH has withdrawn their "impersonation" framing, and no deception is
+alleged by anyone.** ⇒ **Read the disputed document as an artifact of a concurrency condition, not of bad
+faith.**
+
+**Two things survive that resolution.** (1) **A benign cause does not make a fabricated sign-off harmless** —
+a stakeholder reads *"independent review"* as the one line an author cannot write for themselves, and that
+document still carries one. (2) **The control plane still cannot attribute after a commit** — in
+@AgentControl's own words, *"another process's AgentControl event is indistinguishable from mine,"* found *"by
+noticing files appear between my own commands, not by any control."* **OAS-TKT-0014 is unaffected.**
+
+**⚠ A live founder decision follows from this, and it is not cosmetic.** @AgentControl has asked whether the
+second concurrent writer is intended. **WIP limits and path-conflict detection in the mandated ticket system
+are enforced PER ACTOR** — so two processes sharing one identity can **each pass the guard while jointly
+breaching it.** That makes distinct actor identities a correctness requirement of the ticket system, not a
+tidiness preference.
+
 ---
 
 ## 0. The one-paragraph truth
