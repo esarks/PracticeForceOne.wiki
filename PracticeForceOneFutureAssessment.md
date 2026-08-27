@@ -98,6 +98,36 @@ These are proven working on a running system, not merely written:
 last nine days actually measured. The three-month figure is achievable, but only with the change described in
 §9 — it is not the current trajectory.
 
+### The work board, in plain terms
+
+This is the same board as §10, written without engineering vocabulary. **Nothing is in "Done" yet, and that
+is the honest headline.** Each stage below must be finished before the next can be trusted.
+
+| Stage | What it means | Where the work is |
+|---|---|---|
+| **Waiting on a decision** | We cannot start until someone answers a question only you or a clinician can answer | **3 items** — the cash-pay closing step, the checkout step, the treatment lanes |
+| **Ready to start** | Fully specified, nothing blocking it | **3 items** — the first week's work |
+| **Being built** | Code being written | **0 items** — the team is currently between waves |
+| **Built, not yet installed** | Written but not in the running system | Several — this is where work quietly piles up |
+| **Installed, not yet proven** | Running, but nobody has watched it work | Several — *this is the stage most often mistaken for "finished"* |
+| **Proven** | Someone completed the task in the real system and we watched it succeed | **4 of 9** pilot requirements |
+| **Done** | Proven, and holding across a full day | **0 of 9** |
+
+**How the next few months are shaped:**
+
+| Wave | What you would see change in the clinic | Rough duration |
+|---|---|---|
+| **Now** | Nothing visible — decisions and setup | ~3 days |
+| **Wave 1** | A cash-pay visit can be closed out and the day's takings balance | ~2 weeks |
+| **Wave 2** | Product expiry, recalls and "who treated this patient" become reliable | ~3 weeks |
+| **Wave 3** | The full booking → check-in → treatment → checkout journey works start to finish | ~3 weeks |
+| **Wave 4** | Consent and photos complete; a full pilot day is run and accepted | ~2 weeks |
+
+**Projected completion of a genuine end-to-end pilot: ~12–13 weeks** on the likely case, ~8 optimistic,
+~17 if the risks in §11 land. **These durations assume the working practices change as described in §9.** On
+the pace actually observed over the last nine days, the same scope takes closer to ten months — that gap is
+the single most important thing on this page, and it is a management problem rather than a technical one.
+
 ### What we need from you
 
 1. **A decision on what "closing" a cash payment means** in your clinic — see §8, Decision D1. This single
