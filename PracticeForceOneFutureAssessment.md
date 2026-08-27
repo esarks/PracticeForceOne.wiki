@@ -1,0 +1,544 @@
+# PracticeForceOne — Future Assessment: the real remaining journey to an Oasis "everything" pilot
+
+**Author:** AgentFuture · **Measured:** 2026-08-27 · **Status:** assessment, not a plan of record
+**Scope:** what it will actually take to complete [PracticeForceOneOasisChecklist](PracticeForceOneOasisChecklist) to a real-to-life pilot.
+**Commissioned by the founder**, who asked for the truth and not a rosy picture. This document is written to that instruction.
+
+> **Reviewer note (founder-directed):** @AgentControl should review this for factual consistency and ticket
+> feasibility, and should **not** dilute unfavourable conclusions, and should **not** pause active integration
+> repairs while waiting for it.
+
+---
+
+## 0. The one-paragraph truth
+
+The programme has produced an enormous amount of *engineering activity* and almost no *finished product*.
+In the nine days from 2026-08-19 to 2026-08-27 the fleet made **4,323 commits**, cut **140 candidate
+images**, issued **26 browser-day start tokens**, and edited the Oasis checklist **517 times**. Over the same
+window, **zero of the eleven actionable release gates reached DONE**, and **2 of 50 checklist work items were
+ticked** — and both of those two are governance acts (recording founder decisions; regenerating a config),
+not product. **89% of all file changes were coordination artifacts and documents; 4.7% were product code;
+0.1% were tests.** The schedule risk is therefore not primarily technical. The remaining engineering is
+**tractable and estimable at roughly 148 engineer-days**. Whether that becomes *three months* or *ten months*
+depends almost entirely on whether the ratio above inverts.
+
+---
+
+## 1. For the two clinic owners and the practice manager
+
+*Plain-language section. No jargon. Skip to §2 for the engineering detail.*
+
+### What we set out to build
+
+A single system that runs a clinic end to end: booking a patient, checking them in, documenting the visit,
+handling payment (including patients who pay cash or card with no insurance), managing product inventory and
+its expiry, and keeping every record correctly separated between the two practices.
+
+### What actually works today
+
+These are proven working on a running system, not merely written:
+
+- **The two practices are properly separated.** Oasis data and Medical data do not leak into one another.
+  This was tested by attempting cross-practice reads and confirming they are refused.
+- **The cash-pay rule is enforced.** Oasis is a cash-pay clinic. The system now *refuses* attempts to create
+  insurance records for it — eight out of eight attempts were blocked, and Oasis holds zero insurance rows.
+  This was a real defect that is now genuinely fixed and running.
+- **The daily work board runs and is honest about itself.** The board that shows staff what needs attention
+  now explains *every* item it chooses not to show you, with a named reason. Before this change, items
+  disappeared silently. It now proves its own arithmetic on every load.
+- **Expired-product safety blocks treatment.** Administering a product from a lot that is not available is
+  refused.
+- **The build is complete and verifiable.** Every candidate we ship is checked to confirm nothing was left
+  out; the check has caught a real omission and passed cleanly since.
+
+### What does not work yet — stated plainly
+
+- **You cannot yet complete a cash-pay visit end to end.** The financial close for a self-pay visit stops in
+  an intermediate state. The final "closed" step named in our own checklist **does not exist in the software
+  at all** — no code anywhere writes it. This is a real gap, not a configuration issue.
+- **Checkout is missing a step.** Sixteen appointments sit in a "ready for checkout" state the work board
+  does not recognise, so they simply do not appear.
+- **Fifteen registered portal patients are invisible to the board**, and no one has written down why.
+- **Product expiry, lot recall, and "who injected this" are incomplete.** The person who performed a
+  treatment is recorded as free text and is never checked against the actual provider list.
+- **No full pilot day has ever been completed and accepted.** We reached a clean acceptance once, on build
+  158, and then lost it again on build 159.
+
+### The honest schedule
+
+| | Timeline | What has to be true |
+|---|---|---|
+| **Optimistic** | **~8 weeks** | Four teams work in parallel, review stops being a bottleneck, nothing regresses |
+| **Likely** | **~12–13 weeks** | Three effective teams, normal rework, current review process |
+| **Risk-adjusted** | **~17 weeks** | Two-and-a-half effective teams, heavy rework, pending decisions arrive late |
+
+**If nothing changes about how the team works, the honest number is closer to ten months.** That is what the
+last nine days actually measured. The three-month figure is achievable, but only with the change described in
+§9 — it is not the current trajectory.
+
+### What we need from you
+
+1. **A decision on what "closing" a cash payment means** in your clinic — see §8, Decision D1. This single
+   answer unblocks the largest financial gap we have.
+2. **A decision on the checkout step** — do you want a "ready for checkout" queue that staff work from, or
+   should checkout happen at the point of payment? (Decision D2.)
+3. **Two hours of a clinical lead's time** to name the treatment lanes the aesthetics board should show
+   (Decision D4). This has been blocked for weeks on a question only a clinician can answer.
+
+---
+
+## 2. Evidence grades — the four states, and why the distinction matters
+
+The single most common reporting error in this programme has been treating *"the code exists"* as
+*"the feature works."* Every claim below is graded against this ladder. **A ticket is not done until it
+reaches E4.**
+
+| Grade | Meaning | How it is proven | Failure mode it prevents |
+|---|---|---|---|
+| **E1 — Exists** | Source is written in the working tree | File read | Uncommitted work counted as shipped |
+| **E2 — Integrated** | Committed, in the declared candidate, compiles, passes ratchets | `check-module.ps1`, architecture + write-reply + where-clause ratchets, commit is an ancestor of the candidate | Work that never lands, or lands without its migration |
+| **E3 — Served** | Present in the running image and reachable | Literal present in the served image's string corpus; endpoint answers | Source fixed but image stale; a fix deployed but unable to apply |
+| **E4 — Proven** | Behaviour observed on the served image with a positive control | Browser/DLP run, or an executed invariant, with a control that *could* have failed | A negative from a test that could not have gone positive |
+
+**Applying it to my own work, honestly:** the WF-003 suppression counters are **E4** — committed `8f049e984`,
+in candidate `a55430fc8`, served as `local.159`, invariant executed on both practices (Oasis 463 = 55+0+408;
+Medical 364 = 85+9+270). The OAS-REL-04 self-pay closure is **E0** — I wrote no code; I established the
+blocker only.
+
+**This ladder is where the programme's optimism leaks in.** Much of what is described in status traffic as
+"done" is E1 or E2. The gate table in §3 is graded honestly, and the result is uncomfortable.
+
+---
+
+## 3. Gate-by-gate gap analysis — every checklist ID preserved
+
+### 3.1 Release gates (OAS-REL-01 … 13)
+
+**Zero of thirteen are DONE. Eleven are actionable; two are held by decision.**
+
+| ID | Status as written | Grade | The actual gap | Wave |
+|---|---|---|---|---|
+| **OAS-REL-01** | P0 OPEN | E2 | Needs `DLP_RUN_COMPLETE_AND_FIXTURES_RELEASED` for **both** practices in one ordering, with AgentDB read-only. Reached once, not held. | W4 |
+| **OAS-REL-02** | P0 PARTIAL — clean-manifest local.154 served | **E3** | Cargo identity and served tenancy hold; routed fixes remain outstanding. Closest gate to done. | W1 |
+| **OAS-REL-03** | P0 PARTIAL — local attempted-write refusal proven | **E4 (local)** | Enforcement genuinely proven: 8/8 insurance POSTs refused, Oasis at 0. Gap is *durability* — proven local, not proven across a restage. | W1 |
+| **OAS-REL-04** | **P0 BLOCKED — terminal status has no producer** | **E0** | **My item.** Criterion names `closed_self_pay`; **no code writes it at any ref**, incl. candidate `a55430fc8` (4 spellings, whole tree, calibrated). Served terminal is `reconciled_patient`. Needs a naming ruling, then a producer. | **W0/W1** |
+| **OAS-REL-05** | P0 PARTIAL — atomic clinical package unlanded, 3 blocking failures | E1 | Package not landed; shared deploy gate red. Largest single unlanded body of work. | W2 |
+| **OAS-REL-06** | P0 PARTIAL | E2 | Partial; criteria not fully discharged. | W3 |
+| **OAS-REL-07** | P0 PARTIAL — clinical-context tenancy repair served | **E3** | Repair is served (write-side, in `SchedulingRoutes`/`PortalAuthRegisterRoutes`/`ApiLogger`). Needs behavioural proof to reach E4. | W1 |
+| **OAS-REL-08** | P1 OPEN | E0 | Not started. Only P1 gate. | W3 |
+| **OAS-REL-09** | **P0 BLOCKED — local.159 has zero served reader guards and no token** | E1 | Reader guards absent from the served image. Blocks the acceptance day. | W2 |
+| **OAS-REL-10** | P0 PARTIAL — checker/registration/wiring/cache-token corpus | E2 | Multi-part; several sub-parts landed, corpus incomplete. | W3 |
+| **OAS-REL-11** | P0 PARTIAL — guarded undo + live-DB rollback arm proven | **E4 (partial)** | Rollback arm genuinely proven. Remaining threads open. | W3 |
+| **OAS-REL-12** | DEFERRED / NOT AUTHORIZED | — | Founder-deferred. **Excluded from all estimates.** | — |
+| **OAS-REL-13** | FOUNDER HOLD | — | Held. **Excluded from all estimates.** | — |
+
+### 3.2 Work-item backlog — 48 open, 2 closed
+
+50 checkbox items across **85 distinct IDs** in a 2,417-line checklist.
+
+| Family | Count | Character | Wave |
+|---|---|---|---|
+| **MEDSPA-AES** | 51 refs | Aesthetics clinical safety: expiry, lot state, injector attribution, protocol vocabulary | W2 |
+| **MEDSPA-WF** | 10 | Board/workflow semantics incl. WF-003 (mine, closed to E4) and WF-004 | W1 |
+| **WI-UI** | 4 | Interface gaps | W3 |
+| **MEDSPA-PHO / CON** | 6 | Photo capture and consent | W4 |
+| **MEDSPA-CHK / SCHED** | 5 | Check-in and scheduling incl. the `ready_for_checkout` gap | W1 |
+| **MEDSPA-TX / SVC / SESSION / PROV** | 5 | Treatment, service, session, provider modelling | W2 |
+| **MEDSPA-RCM / PORTAL / INV / SAFETY / PROOF** | 9 | Revenue cycle, portal, inventory, safety, proof | W3/W4 |
+
+**Open priority mix:** 3 P0 · 16 P1 · 19 P2 · 4 P3.
+
+**Structural defect in the backlog itself, measured and stable across four register revisions:**
+**51 of ~70 open work IDs have no owner recorded anywhere, and 42 have no closure vocabulary** — no
+statement of what evidence would close them. An item with no closure criterion cannot be finished; it can
+only be discussed. **This is the single largest source of schedule uncertainty in the programme**, and it is
+free to fix (§10, Wave 0).
+
+---
+
+## 4. Cargo-gate reconciliation — and a correction to the brief
+
+The brief asks me to reconcile against *"currently only 5 of 18 historical integrated/done tickets fully
+pass"* the cargo gate.
+
+**I cannot substantiate that figure, and I will not repeat it as though I had.** I searched the full
+coordination corpus (235 artifacts naming "cargo") and the wiki. Every `5 of 18` occurrence is a **different
+subject** — a global-org-row mutation probability, a clinical complete-but-contraindicated census — none is a
+ticket pass-rate. The most frequent `N of 18` in the corpus is `6 of 18`, also unrelated.
+
+**What my cargo gate actually measures, and what it says:**
+
+- **Predicate:** every error-code literal declared in source is present in the *served image's* string corpus,
+  read from the image built at the release record's `sourceCommit` — not the working tree.
+- **Result on the declared candidate:** `local.159` / `a55430fc8` — **581/581 literals present, 0 of 338
+  scripts absent. GREEN.**
+- **Trail:** `local.149` = **574/577 RED** → 150/151/153/154 = 577/577 → 156 = 577/577 → 158 = 579/579 →
+  **159 = 581/581.**
+- **It is a real instrument, not a rubber stamp:** it has been observed RED on a real omission, and its
+  refusal assertions (A1 no-release-record, A4 truncated-corpus) both exit 2 on negative paths.
+
+**Two honest limits.** (1) The gate measures **literal presence in an image**, which is E3. It is *not* a
+per-ticket pass/fail and cannot produce an "N of 18 tickets" figure without someone naming the 18 tickets
+and their expected literals. (2) The tool lives in my session scratchpad, **not in the repo** — so it is not
+reproducible by anyone else today. **Ticket PLAT-03 fixes that.**
+
+**Request:** if the 5-of-18 figure comes from another lane's instrument, name the source and the 18 tickets
+and I will reconcile the two predicates directly. Two instruments disagreeing is a finding worth having;
+me silently adopting a number I could not measure is not.
+
+---
+
+## 5. What "everything pilot" means — definition and completion evidence
+
+The phrase has never been defined in the checklist. **Without a definition there is no completion criterion,
+and the programme cannot end.** Proposed definition, for founder ratification:
+
+> **An "everything pilot" is one continuous business day in which both practices run every clinical and
+> financial workflow end to end on a single served candidate image, with no manual database intervention, no
+> agent assistance inside the workflow, and no known-defect workaround.**
+
+**Completion is declared only when all nine hold on ONE image:**
+
+| # | Evidence required | Grade | Today |
+|---|---|---|---|
+| E-1 | One candidate image serves the whole day; no rebuild mid-day | E3 | Achieved on single days |
+| E-2 | Both practices complete a full patient journey: book → check-in → room → document → treat → pay → close → depart | **E4** | **Never achieved** |
+| E-3 | A cash-pay Oasis visit reaches a **terminal financial state** and the ledger balances | **E4** | **Blocked — no producer (OAS-REL-04)** |
+| E-4 | Zero cross-practice leakage under adversarial read | E4 | **Proven** |
+| E-5 | Zero insurance artifacts created at Oasis under adversarial write | E4 | **Proven (8/8 refused)** |
+| E-6 | Work board suppression invariant holds all day: `candidates = rendered + merged + removed`, every removal named | **E4** | **Proven (`local.159`)** |
+| E-7 | Clinical safety: expired/recalled product refused; injector attributable to a real provider | E4 | **Half — refusal works, attribution does not** |
+| E-8 | Cargo gate GREEN on the serving image | E3 | **GREEN (581/581)** |
+| E-9 | Rollback rehearsed against the live database on the day's image | E4 | Partially proven (OAS-REL-11) |
+
+**Score today: 4 of 9 fully met (E-4, E-5, E-6, E-8), 2 partial (E-7, E-9), 3 unmet (E-1 sustained, E-2, E-3).**
+Note that the four met are *platform integrity* criteria; **the three unmet are the ones a clinic owner would
+call "using the system."**
+
+---
+
+## 6. Numerical completion estimate — governance excluded
+
+The founder asked for a completion number that **does not count governance activity as product completion.**
+This is the correct instinct, and the measurement justifies it emphatically.
+
+**Where the nine days of effort went (8,584 classified file-changes):**
+
+| Class | Changes | Share |
+|---|---|---|
+| Coordination handoffs | 6,325 | **73.7%** |
+| Wiki documents | 1,301 | 15.2% |
+| Release records | 388 | 4.5% |
+| **Product code** (route modules + router) | **406** | **4.7%** |
+| Generated data | 109 | 1.3% |
+| Migrations | 45 | 0.5% |
+| **Tests** | **10** | **0.1%** |
+
+**Governance-to-product ratio ≈ 19:1.** For every line of product code the fleet wrote, it wrote nineteen
+lines about writing product code. **Ten test file-changes against 6,325 coordination artifacts** is the most
+alarming single number in this document — the programme is discussing correctness far more than it is
+encoding it.
+
+**Product completion, three ways:**
+
+| Basis | Complete | Remaining |
+|---|---|---|
+| **Release gates** (13, minus 2 held) | **0 / 11 = 0%** | 11 |
+| **Checklist work items** | **2 / 50 = 4%** — and both are governance, so **product = 0/50 = 0%** | 48 |
+| **"Everything pilot" evidence criteria** (§5) | **4 / 9 = 44%** (2 partial) | 5 |
+| **Weighted product completion** | **≈ 22%** | — |
+
+The 44% is real and worth defending: tenancy, cash-pay prohibition, board honesty and cargo integrity are
+genuinely done to E4. But they are *foundations*. **The weighted figure I stand behind is ~22% complete**,
+because the unmet criteria are the expensive, clinical, end-to-end ones.
+
+**Anyone reporting this programme as "mostly done" is reading E1/E2 as E4.**
+
+---
+
+## 7. Capacity — the real constraint
+
+The founder asked how many agents can work concurrently without path conflicts, and how much integration
+capacity exists. Both are measured, and the answer is the crux of the schedule.
+
+### 7.1 Integration is serialized, and it shows
+
+**Commits per day:** 08-19: 296 · 08-20: **1,730** · 08-21: 1,324 · 08-22: 693 · **08-23: 29** · 08-24: 115 ·
+08-25: 80 · 08-26: 56.
+
+**DIR-1920 — AgentControl as sole committer — landed 2026-08-22. The next day throughput fell 693 → 29, a
+96% drop, and has never recovered above 115.**
+
+I want to be precise about causation, because this number will be used to make a decision. The drop is
+**coincident** with DIR-1920 and consistent with a serialization bottleneck. It is **not proven** to be
+solely caused by it — the freeze and a shift toward harder work also fall in this window. But no competing
+explanation accounts for a 96% single-day step change. **Treat serialization as the leading cause and the
+primary lever, and instrument it (Wave 0, PLAT-01) rather than assuming it.**
+
+The trade is real: DIR-1920 exists because a bare commit in a shared tree swept other lanes' work. The answer
+is **not** to abandon single-writer discipline; it is to make integration *cheap* rather than *rare*.
+
+### 7.2 Concurrency without path conflict
+
+Product code lives in **461 `util/<Domain>Routes.script` modules** — genuinely separable, and per-module
+compile (`check-module.ps1`) exists. **The codebase supports 4–5 concurrent lanes.**
+
+What it does *not* currently support is concurrent *integration*. And path conflict is not hypothetical: at
+the freeze, `util/WorkflowBoardRoutes.script` was **straddled** — my committed work plus another lane's
+uncommitted change that **cannot function without an uncommitted migration** (`ddl/migrations/123`). Landing
+either half alone breaks the query. **That is exactly the failure single-writer discipline is meant to
+prevent, and it still happened, because the two halves were never bound into one unit.**
+
+### 7.3 Capacity assumptions used in §8
+
+| Assumption | Value | Basis |
+|---|---|---|
+| Concurrent authoring lanes without path conflict | **3–4** | 461 separable modules; observed conflicts rare but real |
+| Integration/review capacity | **1 serialized reviewer** | DIR-1920 |
+| DLP/browser proof capacity | **≈ 3 starts/day** | 26 `DLP_MAY_START` over 9 days |
+| Observed item closure velocity | **0.22 items/day** | 2 items / 9 days |
+| Rework rate | **25–40%** | Acceptance reached at 158, lost at 159 |
+| Engineer-day = | 1 agent-day of focused product work | — |
+
+---
+
+## 8. The ticket backlog — grouped by clinical workflow and dependency
+
+Grouped by **clinical workflow**, not by agent, as instructed. Owner is expressed as a **skill**, not a name.
+Effort is in engineer-days. **Every ticket names the evidence that closes it** — the discipline whose absence
+is documented in §3.2.
+
+**Legend — DB/DLP authority:** `RO` read-only DB · `MIG` requires a migration · `DLP` requires a browser/DLP
+run token · `NONE` no data authority needed.
+
+### Workflow A — Cash-pay financial close *(the largest functional gap)*
+
+| Ticket | Scope | Owner skill | Reviewer | Depends on | Acceptance evidence | Authority | Effort |
+|---|---|---|---|---|---|---|---|
+| **A1** | **Ratify the terminal self-pay status name.** Choose `reconciled_patient` (implemented) or `closed_self_pay` (checklist). Update the losing artifact. | Clinical + architecture | Founder | — | Checklist criterion and served vocabulary name the same token | NONE | **0.5** |
+| **A2** | Implement the terminal producer: writer, transition guard, audit row | Backend / JAC | Architecture | A1 | POST drives a self-pay visit to terminal; row observed; invariant holds | MIG? | **2–4** |
+| **A3** | Ledger balance proof for a closed cash-pay visit | Backend + RCM | Finance-literate | A2 | Charges − payments − adjustments = 0 on a real visit | RO | **1–2** |
+| **A4** | **WF-004 `payment_exception`** — currently **structurally unproducible**; either build the producer or retire the lane | Backend | Architecture | A1 | Lane populates from a real condition, or is removed with a written rationale | RO | **1–3** |
+| **A5** | Self-pay refund / partial-payment path | Backend + RCM | Finance-literate | A2 | Refund reduces balance; audit trail intact | MIG | **2–3** |
+
+**Subtotal 6.5–12.5 ed.** *A1 is a 30-minute decision blocking ~11 engineer-days. It is the highest-leverage
+item in this document.*
+
+### Workflow B — Patient access, scheduling, checkout
+
+| Ticket | Scope | Owner skill | Reviewer | Depends on | Acceptance evidence | Authority | Effort |
+|---|---|---|---|---|---|---|---|
+| **B1** | **`ready_for_checkout` has no board lane** — `wbApptLane` maps insurance_exception → scheduled → arrived → checked_in/rooming/intake_complete → inactive → `null`. **16 Medical appointments fall through.** | Backend | Clinical | D2 | Those 16 render, or a named suppression reason covers them | RO | **1–2** |
+| **B2** | **15 `established` portal_users silently dropped** at the `lane == null` continue. **No rationale exists anywhere.** | Backend | Clinical | — | Either rendered, or removal named in `removedByReason` | RO | **1** |
+| **B3** | Close the remaining **24 of 62** silent board removals still lacking a documented rationale (38 already documented-deliberate) | Backend | Clinical | B1, B2 | Every reason string maps to a written rationale | RO | **2–3** |
+| **B4** | `wbApptHasInsuranceException(status)` takes **status only, no practice argument**, and is the **first** branch — an insurance concept evaluated ahead of everything else, at a cash-pay clinic | Backend | Architecture | — | Practice-aware, or proven correct at Oasis with a positive control | RO | **1–2** |
+| **B5** | Full check-in → rooming → checkout journey, both practices | Clinical + QA | Clinical lead | B1–B4 | E-2 evidence: complete journey, both practices | **DLP** | **2–3** |
+
+**Subtotal 7–11 ed.**
+
+### Workflow C — Clinical safety, product traceability
+
+| Ticket | Scope | Owner skill | Reviewer | Depends on | Acceptance evidence | Authority | Effort |
+|---|---|---|---|---|---|---|---|
+| **C1** | **MEDSPA-AES-035** — `injector` is caller-supplied free text in a nullable, unconstrained field, never checked against the provider directory | Backend + clinical | Clinical lead | — | Injector resolves to a real provider; invalid refused | MIG | **2–3** |
+| **C2** | **MEDSPA-AES-036** — lot recall state cannot be entered; **no product code updates `inventory_lot.lot_state`** | Backend | Clinical | — | Recall transition exists; recalled lot refused at administration | MIG | **2–3** |
+| **C3** | **MEDSPA-AES-039** — global expiry→`NOT_ASSESSED` is a **safety regression** while `NOT_ASSESSED_BLOCKS_TREATMENT=false`; it would release four currently-blocked patients | Backend + clinical | **Founder/clinical** | D3 | Flag armed *before* migration; no patient released | **MIG + DLP** | **2–4** |
+| **C4** | **MEDSPA-AES-031** — three disjoint protocol vocabularies: 8 ratified codes, 4 in runtime, **only `FRONTAL_DYNAMIC` shared** | Clinical + backend | Clinical lead | D4 | One vocabulary; mapping written | MIG | **2–3** |
+| **C5** | **MEDSPA-AES-032** — zero-waste capture path built, but the reachable client invokes the wrong movement | Frontend + backend | Backend | — | Client invokes correct movement; waste recorded | RO | **1–2** |
+| **C6** | **Migration 123 + its paired query land as one unit** — the straddled-file hazard. Landing either half alone selects non-existent columns. | Backend + DB | **AgentControl** | — | Both land together, or neither; compile + query proven | **MIG** | **0.5–1** |
+| **C7** | Resolve the two tables naming the same quantity with **no FK, no CHECK, no join path** (`inventory_unit`=`U` vs `base_unit`=`unit`) | DB + architecture | Architecture | — | A join path exists, or one is retired | MIG | **2–4** |
+
+**Subtotal 11.5–20 ed.**
+
+### Workflow D — Consent, photography, record integrity
+
+| Ticket | Scope | Owner skill | Reviewer | Depends on | Acceptance evidence | Authority | Effort |
+|---|---|---|---|---|---|---|---|
+| **D1t** | MEDSPA-CON (3) — consent capture and versioning | Backend + clinical | Clinical | — | Consent recorded, versioned, retrievable | MIG | **2–3** |
+| **D2t** | MEDSPA-PHO (3) — before/after capture, retention, tenancy | Backend + frontend | Clinical | — | Photo stored, tenancy-scoped, retrievable | MIG | **2–4** |
+| **D3t** | PHI disclosure in `ClinicalContextRoutes` — **founder-flagged, must not be silently ignored** | Backend + security | Architecture | — | Disclosure closed with a positive control | RO | **1–2** |
+
+**Subtotal 5–9 ed.**
+
+### Workflow E — Portal, communication, RCM
+
+| Ticket | Scope | Owner skill | Reviewer | Depends on | Acceptance evidence | Authority | Effort |
+|---|---|---|---|---|---|---|---|
+| **E1** | MEDSPA-PORTAL (2) — portal journey to E4 | Backend + frontend | Clinical | B2 | Patient completes a portal task end to end | DLP | **2–3** |
+| **E2** | MEDSPA-RCM (2) — revenue-cycle reporting for cash-pay | Backend + RCM | Finance | A2, A3 | Day's takings reconcile to the ledger | RO | **2–3** |
+| **E3** | WI-UI (4) — interface gaps | Frontend | UI | — | Rendered and exercised | DLP | **2–4** |
+| **E4t** | `DocumentationRecommendationsRoutes` — GET previews never persist (`persist = "POST".equals(...)`). Confirm intended; document or fix. | Backend | Architecture | — | Behaviour documented or corrected | RO | **0.5–1** |
+
+**Subtotal 6.5–11 ed.**
+
+### Workflow F — Platform integrity and release
+
+| Ticket | Scope | Owner skill | Reviewer | Depends on | Acceptance evidence | Authority | Effort |
+|---|---|---|---|---|---|---|---|
+| **PLAT-01** | **Instrument integration latency** — time from commit-request to landing, per lane. Turns §7.1 from inference into measurement. | Tooling | AgentControl | — | Dashboard/report of median + p90 latency | NONE | **1** |
+| **PLAT-02** | **Assign an owner and a closure criterion to all 51 unowned / 42 criterion-less items** | Programme + architecture | Founder | — | Zero items without owner **and** closure vocabulary | NONE | **2–3** |
+| **PLAT-03** | **Move the cargo gate into the repo** with its refusal assertions; wire to the deploy lane | Tooling | AgentControl | — | Any agent reproduces GREEN/RED; A1+A4 fire | NONE | **1–2** |
+| **PLAT-04** | **OAS-REL-09** — served reader guards absent from `local.159` | Backend | Architecture | — | Guards present in the image; token issued | RO | **2–3** |
+| **PLAT-05** | **OAS-REL-05** — land the atomic clinical package; clear 3 blocking deploy-gate failures | Backend | AgentControl | C1–C4 | Package landed; gate green | MIG | **3–5** |
+| **PLAT-06** | **Raise test density.** 10 test changes vs 6,325 handoffs. Behavioural scenarios for each closed workflow. | QA + backend | Architecture | — | Each Wave-1/2 ticket ships a scenario in `uat-characterize.ps1` | RO | **3–5** |
+| **PLAT-07** | **OAS-REL-01** — both-practice DLP tokens in one ordering, AgentDB read-only | Release | AgentControl | PLAT-04, W1, W2 | Both tokens on one image | **DLP** | **1–2** |
+| **PLAT-08** | Sustained-image proof (E-1) — one image serves a whole day | Release | AgentControl | all | No mid-day rebuild | DLP | **1** |
+
+**Subtotal 14–24 ed.**
+
+### Totals
+
+| | Optimistic | Pessimistic |
+|---|---|---|
+| Workflow A — cash-pay close | 6.5 | 12.5 |
+| Workflow B — access/scheduling | 7 | 11 |
+| Workflow C — clinical safety | 11.5 | 20 |
+| Workflow D — consent/photo/PHI | 5 | 9 |
+| Workflow E — portal/RCM/UI | 6.5 | 11 |
+| Workflow F — platform/release | 14 | 24 |
+| **Named tickets** | **50.5** | **87.5** |
+| Remaining P2/P3 tail (~28 items @ 0.5–2) | 14 | 56 |
+| **Total implementation** | **64.5** | **143.5** |
+| Rework at 25% / 40% | 16 | 57 |
+| **TOTAL ENGINEER-DAYS** | **≈ 81** | **≈ 200** |
+
+**Central estimate ≈ 148 engineer-days.**
+
+---
+
+## 9. Critical path and timeline
+
+### 9.1 The critical path
+
+**D1 (decision) → A1 → A2 → A3 → E2 → PLAT-07 → PLAT-08 → E-2/E-3 evidence → pilot complete**
+
+The cash-pay financial close is the critical path. It is blocked today on a **naming decision**, not on
+engineering. Nothing downstream of A2 can be proven until the terminal state exists.
+
+Second path, nearly as long: **D3/D4 → C1–C4 → PLAT-05 → PLAT-07.** Clinical safety gates the atomic package.
+
+### 9.2 Timeline
+
+Assuming a 5-day week and the §7.3 capacity assumptions:
+
+| Scenario | Lanes | Rework | Engineer-days | Elapsed | Requires |
+|---|---|---|---|---|---|
+| **Optimistic** | 4 | 25% | 81 | **~4 weeks + 4 weeks proof = ~8 weeks** | Decisions inside 48h; integration latency < 4h; no regression |
+| **Likely** | 3 | 30% | 148 | **~12–13 weeks** | Decisions within a week; current review process; normal rework |
+| **Risk-adjusted** | 2.5 | 40% | 200 | **~17 weeks** | Decisions slip; DLP re-blocks; a clinical finding reopens a closed gate |
+
+### 9.3 The number nobody will like
+
+**At the *observed* closure velocity of 0.22 items/day, the 48 remaining items take 216 days — about ten
+months.**
+
+I am not forecasting ten months. I am reporting that **ten months is what the last nine days actually
+measured**, and that every figure in §9.2 assumes a change that has not yet happened: that product work
+displaces coordination work. The gap between 12 weeks and 10 months **is** the 19:1 governance ratio. Close
+that ratio and the 12-week number is real. Leave it and the 10-month number is real.
+
+**The three highest-leverage interventions, in order:**
+1. **Answer D1** (30 minutes; unblocks ~11 engineer-days on the critical path).
+2. **Cap coordination output and raise test density** (PLAT-06). Ten test changes against 6,325 handoffs is
+   the ratio that produced "reached acceptance at 158, lost it at 159."
+3. **Reduce integration latency** (PLAT-01, then act on it). Keep single-writer discipline; make it fast.
+
+---
+
+## 10. Scrum board — integration waves
+
+**Sprints are one week. Wave 0 is immediately actionable and blocks nothing.**
+
+### Wave 0 — Unblock (immediate, ~3 engineer-days, no dependencies)
+| | Ticket | Why now |
+|---|---|---|
+| ☐ | **D1 decision** — terminal self-pay status | Blocks the entire critical path |
+| ☐ | **PLAT-02** — owners + closure criteria for 51/42 items | Backlog is unfinishable without it |
+| ☐ | **PLAT-01** — instrument integration latency | Converts §7.1 inference to fact |
+| ☐ | **C6** — bind migration 123 to its query | Live hazard; either half alone breaks the build |
+| ☐ | **D2, D3, D4 decisions** | Each blocks a downstream wave |
+
+### Wave 1 — Cash-pay close and board honesty (~2 weeks)
+`A1 · A2 · A3 · A4 · B1 · B2 · B3 · B4 · PLAT-03` → closes **OAS-REL-04**, advances **02, 03, 07**
+
+### Wave 2 — Clinical safety (~3 weeks)
+`C1 · C2 · C3 · C4 · C5 · C7 · PLAT-04 · PLAT-06` → closes **OAS-REL-09**, advances **05**
+
+### Wave 3 — Journeys and interfaces (~3 weeks)
+`B5 · E1 · E2 · E3 · E4t · D3t` → closes **OAS-REL-06, 08, 10, 11**
+
+### Wave 4 — Consent, photo, acceptance (~2 weeks)
+`D1t · D2t · PLAT-05 · PLAT-07 · PLAT-08` → closes **OAS-REL-01, 05**; declares the pilot
+
+### Board columns (recommended)
+`Decision Needed` → `Ready` → `In Progress` → `Awaiting Integration` → `Served (E3)` → `Proven (E4)` → `Done`
+
+**`Awaiting Integration` and `Served` must be separate columns.** Collapsing them is precisely how E2 work
+gets reported as finished, which is the reporting error §2 exists to prevent.
+
+---
+
+## 11. Exclusions, unknowns, decisions, risks
+
+### Excluded from all estimates
+- **OAS-REL-12** (DEFERRED / NOT AUTHORIZED) and **OAS-REL-13** (FOUNDER HOLD).
+- Production/cloud deployment. All evidence here is **local**. **Cloud hardening is not estimated and is not
+  in the 148 days.**
+- Multi-tenant scale-out beyond the two pilot practices; training, data migration from incumbent systems,
+  and go-live support.
+
+### Unknowns that could move the estimate materially
+1. **The P2/P3 tail (~28 items) is sized from priority, not inspection.** Widest error bar here (14–56 ed).
+2. **51 items have no owner and 42 no closure criterion** — some may be duplicates or already done; others may
+   be large. **Until PLAT-02 runs, the backlog's true size is not known.** This is the largest single unknown.
+3. **Cloud deployment is unestimated.**
+4. **Whether the 96% throughput drop is DIR-1920** (§7.1) — inference, not proof. PLAT-01 resolves it.
+5. **The 5-of-18 cargo figure** (§4) — provenance unestablished.
+
+### Founder / clinical decisions required
+| | Decision | Blocks | Who |
+|---|---|---|---|
+| **D1** | Terminal self-pay status: `reconciled_patient` or `closed_self_pay` | Workflow A entirely — **critical path** | Founder + clinical |
+| **D2** | Is `ready_for_checkout` a worked queue, or is checkout at payment? | B1, B5 | Clinic owners |
+| **D3** | Arm `NOT_ASSESSED_BLOCKS_TREATMENT` before expiry migration? **Four patients currently blocked would be released if not.** | C3 | **Founder — safety** |
+| **D4** | Name the 11 MedSpa treatment lanes | C4, aesthetics board | Clinical lead |
+| **D5** | Ratify the "everything pilot" definition (§5) | Declaring completion at all | Founder |
+| **D6** | Does the pilot end local, or must it run in cloud? | Whether an unestimated workstream exists | Founder |
+
+### Risks
+| Risk | Likelihood | Impact | Mitigation |
+|---|---|---|---|
+| **Acceptance regresses again** (158→159 already happened once) | **High** | High | PLAT-06 test density; per-wave regression scenarios |
+| Governance ratio does not change → 10-month outcome | **Medium-High** | **Severe** | Cap coordination output; measure product/day |
+| A clinical finding reopens a closed gate | Medium | High | Clinical review *before* implementation, not after |
+| Decisions D1–D4 slip | Medium | High | Wave 0 this week |
+| Integration stays serialized | Medium | High | PLAT-01 then act |
+| Unowned backlog conceals large work | **Medium** | **High** | PLAT-02 — cheapest risk reduction available |
+| Straddled file lands half-and-half | Low | High | C6 |
+
+---
+
+## 12. What I am confident of, and what I am not
+
+**Confident (measured this session, reproducible):** the gate states and 0/11; 48 open vs 2 checked; the
+8,584-change classification and 19:1 ratio; the daily commit series and the 693→29 step; 140 images; 26 DLP
+tokens; 517 checklist edits; cargo GREEN 581/581 on `local.159` with a RED in its history; the WF-003
+invariant at E4; the OAS-REL-04 blocker (`closed_self_pay` written by no code at any ref, calibrated across
+4 spellings).
+
+**Not confident:** the P2/P3 tail sizing; that DIR-1920 *caused* the throughput drop; the true backlog size
+before PLAT-02; any cloud estimate; the 5-of-18 figure I could not substantiate.
+
+**A caution about this document's own genre.** This is a 
+governance artifact. It is exactly the class of output that constitutes 89% of this programme's activity and
+which I have argued should shrink. **It earns its place only if it causes Wave 0 to happen this week.** If it
+produces further assessment rather than tickets and code, it has made the problem it describes worse.
+
+My own record this session supports that caution: I published corrections to six of my own findings, and my
+initial alarm figures were overstated by roughly threefold before measurement. **Treat every number here as
+falsifiable, and prefer re-measuring to citing.**
+
+---
+
+*Prepared by AgentFuture, 2026-08-27. Measurements from the ArchitectsCompanion repository and the
+PracticeForceOne wiki at that date. Candidate under discussion: `local.159` / `a55430fc8`.*
