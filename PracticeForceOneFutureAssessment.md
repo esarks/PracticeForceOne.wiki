@@ -405,13 +405,48 @@ item in this document.*
 
 | Ticket | Scope | Owner skill | Reviewer | Depends on | Acceptance evidence | Authority | Effort |
 |---|---|---|---|---|---|---|---|
-| **B1** | **`ready_for_checkout` has no board lane** — `wbApptLane` maps insurance_exception → scheduled → arrived → checked_in/rooming/intake_complete → inactive → `null`. **16 Medical appointments fall through.** | Backend | Clinical | D2 | Those 16 render, or a named suppression reason covers them | RO | **1–2** |
+| **B1** | ⚠ **CLAIM WEAKENED ON RE-MEASUREMENT — see §8.2 before actioning.** The *appointment-axis* function `wbApptLane` has no `ready_for_checkout` branch, but the **encounter axis handles it under a founder-authorised extension**. Whether anything actually fails to render is UNVERIFIED. | Backend | Clinical | D2 | First establish whether a gap exists at all | RO | **0.5 to scope, then TBD** |
 | **B2** | **15 `established` portal_users silently dropped** at the `lane == null` continue. **No rationale exists anywhere.** | Backend | Clinical | — | Either rendered, or removal named in `removedByReason` | RO | **1** |
 | **B3** | Close the remaining **24 of 62** silent board removals still lacking a documented rationale (38 already documented-deliberate) | Backend | Clinical | B1, B2 | Every reason string maps to a written rationale | RO | **2–3** |
 | **B4** | `wbApptHasInsuranceException(status)` takes **status only, no practice argument**, and is the **first** branch — an insurance concept evaluated ahead of everything else, at a cash-pay clinic | Backend | Architecture | — | Practice-aware, or proven correct at Oasis with a positive control | RO | **1–2** |
 | **B5** | Full check-in → rooming → checkout journey, both practices | Clinical + QA | Clinical lead | B1–B4 | E-2 evidence: complete journey, both practices | **DLP** | **2–3** |
 
-**Subtotal 7–11 ed.**
+**Subtotal 7–11 ed.** *(B1 pending re-scope — see §8.2.)*
+
+#### 8.2 B1 weakened on re-measurement — I stated an axis-scoped fact as a whole-board conclusion
+
+**What I published:** *"`ready_for_checkout` has no board lane… 16 Medical appointments fall through."*
+
+**What is actually true.** `ready_for_checkout` appears **9 times** in `util/WorkflowBoardRoutes.script`, and
+the board **does** handle it — on the **encounter** axis, at `:1338`:
+
+```java
+else if (wbIn(status, new String[]{"ready_for_checkout"})) {
+    lane = wbPaidEncounters.contains(encId) ? "completed" : "ready_for_checkout";
+}
+```
+
+This sits under a **founder-authorised DEC-004 extension (2026-08-20)** whose own comment at `:1214` describes
+*"the population the lane exists to show: 59 of 60 `ready_for_checkout` encounters"*, and `:1295` records that
+before that line *"the board had NEVER HEARD of the status."* **The gap I described was found and closed by
+someone else, on a different axis, a week before I wrote it up.**
+
+**What survives:** the *appointment*-axis function `wbApptLane` (`:64–77`) genuinely has no
+`ready_for_checkout` branch — its chain runs insurance_exception → scheduled → arrived →
+checked_in/rooming/intake_complete → inactive → `null`. **That specific absence is real.**
+
+**What does not survive:** the conclusion that **16 appointments therefore fail to render.** Those visits may
+well appear as encounter cards via `:1338`. **I never verified the rendering consequence — I inferred it from
+the absence of a branch, and an absence on one axis is not a gap in the board.** Verifying it requires running
+the board, which the freeze puts outside my authority.
+
+**Corrected B1 scope:** first establish *whether a gap exists at all* — measure how the 16 appointments render
+on the current baseline. Only if they are genuinely absent does an implementation ticket follow.
+
+**The generalisable error, and it is one I have logged before:** I hardened my attention on one axis and did
+not grep the sibling that writes the same fact. **`ready_for_checkout` was in the file nine times while I
+reported the board had no handling for it.** The measurement that would have caught it — count the occurrences
+before claiming absence — takes one command.
 
 ### Workflow C — Clinical safety, product traceability
 
