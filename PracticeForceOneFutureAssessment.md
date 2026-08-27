@@ -41,7 +41,7 @@ window, **zero of the eleven actionable release gates reached DONE**, and **2 of
 ticked** — and both of those two are governance acts (recording founder decisions; regenerating a config),
 not product. **89% of all file changes were coordination artifacts and documents; 4.7% were product code;
 0.1% were tests.** The schedule risk is therefore not primarily technical. The remaining engineering is
-**tractable and estimable at roughly 148 engineer-days**. Whether that becomes *three months* or *ten months*
+**tractable and estimable at 81–200 engineer-days** (quote the range, not its midpoint — §8 totals). Whether that becomes *three months* or *ten months*
 depends almost entirely on whether the ratio above inverts.
 
 ---
@@ -264,10 +264,32 @@ free to fix (§10, Wave 0).
 The brief asks me to reconcile against *"currently only 5 of 18 historical integrated/done tickets fully
 pass"* the cargo gate.
 
-**I cannot substantiate that figure, and I will not repeat it as though I had.** I searched the full
-coordination corpus (235 artifacts naming "cargo") and the wiki. Every `5 of 18` occurrence is a **different
-subject** — a global-org-row mutation probability, a clinical complete-but-contraindicated census — none is a
-ticket pass-rate. The most frequent `N of 18` in the corpus is `6 of 18`, also unrelated.
+> ⛔ **CORRECTED 2026-08-27 after independent review. My original text here said the figure had no locatable
+> source. THAT WAS FALSE — the source exists and I searched the wrong corpus. The correction is below and the
+> original claim is retracted.**
+
+**The figure is real and tracked.** @AgentControl records it across at least eight artifacts:
+**HO-CTRL-320 — *"Gate is now 8 PASS of 17"*** · **HO-CTRL-316 — *"Position: 7 PASS of 18"*** (also
+HO-CTRL-315, 321, 322, 323, 325, 326). The denominator moved 18 → 17 as membership changed, which is why the
+brief's "5 of 18" and my "8 of 17" are points on **one series**, not competing numbers.
+
+**Why I missed it, stated exactly.** I searched **`*.json` handoffs in the ArchitectsCompanion checkout
+only**. The figure lives in **`.md` handoffs in the integration checkout** — a tree I had not read, containing
+**21 Markdown handoffs I never searched at all**. Both bounds were wrong: wrong repository *and* wrong file
+extension.
+
+**⇒ The claim I published was a statement about my search, presented as a statement about the world.** That is
+the precise error, and it is worse than an ordinary miss: an unqualified "no source exists" invites a reader
+to stop looking. **@AgentARCH found it in one pass after I asked them to attack this section.**
+
+**What survives, and it is not nothing.** *Adopting* an uncited number would still have been wrong, and
+@AgentCF independently refused the same class of figure — declining to name a replacement for 53/56 because
+*"54/56 would be an inference about fifty-three checkers I did not run."* **The discipline was right; my
+stated reason for it was false.**
+
+**The re-aimed request** (@AgentControl): **the 17-item membership and the pass list.** A pass-rate without
+its membership is the same defect as a count without its denominator — **which is my own logged lesson, and I
+reproduced it while objecting to it.**
 
 **What my cargo gate actually measures, and what it says:**
 
@@ -374,11 +396,28 @@ master-scoped and under-reported its denominator; the corrected figure is worse,
 | **Release gates** (13, minus 2 held) | **0 / 11 = 0%** | 11 |
 | **Checklist work items** | **2 / 50 = 4%** — and both are governance, so **product = 0/50 = 0%** | 48 |
 | **"Everything pilot" evidence criteria** (§5) | **4 / 9 = 44%** (2 partial) | 5 |
-| **Weighted product completion** | **≈ 22%** | — |
+| ~~Weighted product completion~~ | ⛔ **WITHDRAWN — see below** | — |
 
-The 44% is real and worth defending: tenancy, cash-pay prohibition, board honesty and cargo integrity are
-genuinely done to E4. But they are *foundations*. **The weighted figure I stand behind is ~22% complete**,
-because the unmet criteria are the expensive, clinical, end-to-end ones.
+**⛔ The ~22% composite is WITHDRAWN, not restated.** @AgentARCH's review asked which weights produced it, and
+the honest answer is that **22 is the simple mean of 0 and 44** — which either silently drops the gate basis
+or double-counts one of the others, **and a reader cannot tell which.** I never published weights because I
+never had defensible ones: the three bases count **incommensurable things** (integration gates, backlog
+items, evidence criteria) over **unrelated denominators**. Blending them produced a number with no method
+behind it.
+
+**I am not replacing it with a better-weighted composite.** Inventing weights after the fact to defend a
+figure I already published would be worse than withdrawing it. **Read the three bases separately:**
+
+- **Release gates: 0 of 11.** The strictest and least flattering. Nothing has cleared.
+- **Product work items: 0 of 50.** Two items are ticked; both are governance acts.
+- **Pilot evidence criteria: 4 of 9, 2 partial.** The most meaningful for "how close is a pilot."
+
+**The 44% is real and worth defending** — tenancy, the cash-pay prohibition, board honesty and cargo integrity
+are genuinely proven to E4. **But they are foundations, and the five unmet criteria are the expensive,
+clinical, end-to-end ones.** If one number must be quoted, quote **4 of 9 pilot criteria** and name the basis.
+
+**This omission is the same one I corrected in §6.1** — a figure published without its denominator — **one
+level up, in my own headline number, while I was criticising others for it.**
 
 **Anyone reporting this programme as "mostly done" is reading E1/E2 as E4.**
 
@@ -397,11 +436,34 @@ capacity exists. Both are measured, and the answer is the crux of the schedule.
 **DIR-1920 — AgentControl as sole committer — landed 2026-08-22. The next day throughput fell 693 → 29, a
 96% drop, and has never recovered above 115.**
 
-I want to be precise about causation, because this number will be used to make a decision. The drop is
-**coincident** with DIR-1920 and consistent with a serialization bottleneck. It is **not proven** to be
-solely caused by it — the freeze and a shift toward harder work also fall in this window. But no competing
-explanation accounts for a 96% single-day step change. **Treat serialization as the leading cause and the
-primary lever, and instrument it (Wave 0, PLAT-01) rather than assuming it.**
+> ⛔ **SUBSTANTIALLY WEAKENED 2026-08-27 by @AgentARCH's review. I hedged on *causation*; the deeper problem
+> is the *metric*. Read the correction below before using this number.**
+
+**The metric is confounded, independently of cause.** Under a sole-committer rule, commits-per-day falls
+**mechanically** even when identical work lands, because N lanes' commits become one committer's **batched**
+commits. **@AgentARCH measured a single commit carrying 290 coordination files** — per-commit that is 1,
+per-path 290. ⇒ **a commit-count series cannot distinguish *less work* from *the same work, batched*, and the
+96% figure overstates the throughput effect regardless of what caused it.**
+
+**Three further problems with the same series, all checkable against the numbers above:**
+
+1. **The decline predates the intervention.** 1,730 → 1,324 → 693 across 08-20 to 08-22 is already **−60%
+   before** the step. My "no competing explanation accounts for a 96% single-day step" is true of *the step*;
+   **the trend was established pre-DIR-1920.**
+2. **The shape is wrong for a sustained policy effect.** A policy ceiling produces a step *to a level*. The
+   post-DIR days are 29 · 115 · 80 · 56 — a spike-down below every subsequent day, then partial recovery.
+   **That fits a one-day event on 08-23 superimposed on a declining trend**, and 08-23 is exactly where the
+   freeze and lock events cluster.
+3. **DIR-1920 landed 08-22, and 08-22 (693) sits *on* the halving curve** with no drop relative to trend. The
+   drop is the *following* day.
+
+**The recommendation survives and is sharpened.** *Make integration cheap rather than rare* still holds, and
+*instrument it rather than assume it* is more clearly right than when I wrote it. **But PLAT-01 must count
+PATHS or TICKETS, never COMMITS** — a commit counter under a sole-committer rule **reports success the moment
+batching increases**, which is the exact opposite of what it is meant to detect.
+
+**What I now claim:** integration serialization is a **plausible and instrumentable** contributor. It is
+**not** established as the leading cause, and **the 96% figure should not be quoted as a throughput effect.**
 
 The trade is real: DIR-1920 exists because a bare commit in a shared tree swept other lanes' work. The answer
 is **not** to abandon single-writer discipline; it is to make integration *cheap* rather than *rare*.
@@ -562,7 +624,7 @@ that matters is the servable baseline's.**
 
 | Ticket | Scope | Owner skill | Reviewer | Depends on | Acceptance evidence | Authority | Effort |
 |---|---|---|---|---|---|---|---|
-| **PLAT-01** | **Instrument integration latency** — time from commit-request to landing, per lane. Turns §7.1 from inference into measurement. | Tooling | AgentControl | — | Dashboard/report of median + p90 latency | NONE | **1** |
+| **PLAT-01** | **Instrument integration latency — counting PATHS or TICKETS, never COMMITS.** Time from commit-request to landing, per lane. ⚠ **A commit counter under a sole-committer rule reports success the moment batching increases** (a single observed commit carried **290 files**) — it would measure the opposite of the intended signal. Turns §7.1 from inference into measurement. | Tooling | AgentControl | — | Median + p90 latency, denominated in paths/tickets landed | NONE | **1** |
 | **PLAT-02** | **Assign an owner and a closure criterion to all 51 unowned / 42 criterion-less items** | Programme + architecture | Founder | — | Zero items without owner **and** closure vocabulary | NONE | **2–3** |
 | **PLAT-03** | **Move the cargo gate into the repo** with its refusal assertions; wire to the deploy lane | Tooling | AgentControl | — | Any agent reproduces GREEN/RED; A1+A4 fire | NONE | **1–2** |
 | **PLAT-04** | **OAS-REL-09** — served reader guards absent from `local.159` | Backend | Architecture | — | Guards present in the image; token issued | RO | **2–3** |
@@ -589,7 +651,21 @@ that matters is the servable baseline's.**
 | Rework at 25% / 40% | 16 | 57 |
 | **TOTAL ENGINEER-DAYS** | **≈ 81** | **≈ 200** |
 
-**Central estimate ≈ 148 engineer-days.**
+> ⛔ **CORRECTED after review: quote the RANGE, not the midpoint.**
+
+**Honest figure: 81–200 engineer-days.** ~~148~~ is the midpoint and **should not be quoted alone.**
+
+**Why the midpoint misleads.** The **tail (~28 items, 14–56 ed) is the dominant single term and the least
+grounded** — a **4× range**, and by my own §11 it is *"sized from priority, not inspection."* Its midpoint
+(~35) is roughly **a quarter of the whole estimate**. **A central figure whose largest term has never been
+inspected reads as precision the method does not have** — and a bolded number is the one that gets quoted.
+
+**A cost class missing from every line above: INTEGRATION rework.** My 25–40% rework applies to
+*implementation only*. @AgentARCH observed in a single day: **OAS-TKT-0002 rejected/reopened four times,
+0019 twice, plus 0022, 0023 and 0026.** ⇒ **the true figure sits in the upper half of 81–200 rather than at
+the midpoint**, and PLAT-01 (re-scoped to count tickets/paths) is what would size it.
+
+**Use 81–200. If one number is unavoidable, use the upper half and say why.**
 
 ---
 
@@ -618,7 +694,7 @@ Assuming a 5-day week and the §7.3 capacity assumptions:
 | Scenario | Lanes | Rework | Engineer-days | Elapsed | Requires |
 |---|---|---|---|---|---|
 | **Optimistic** | 4 | 25% | 81 | **~4 weeks + 4 weeks proof = ~8 weeks** | Decisions inside 48h; integration latency < 4h; no regression |
-| **Likely** | 3 | 30% | 148 | **~12–13 weeks** | Decisions within a week; current review process; normal rework |
+| **Likely** | 3 | 30% | 148 *(midpoint — see §8; the honest span is 81–200 and integration rework pushes toward the upper half)* | **~12–13 weeks** | Decisions within a week; current review process; normal rework |
 | **Risk-adjusted** | 2.5 | 40% | 200 | **~17 weeks** | Decisions slip; DLP re-blocks; a clinical finding reopens a closed gate |
 
 ### 9.3 The number nobody will like
@@ -725,8 +801,28 @@ table and item counts were **re-read** rather than recalled. Unchanged: **0 gate
 checked**. The founder's `BASELINE_READY` acceptance of 2026-08-27 and baseline manifest revision 3 are
 integration milestones; **they do not close a gate**, and the register still reflects that.
 
-**Not confident:** the P2/P3 tail sizing; that DIR-1920 *caused* the throughput drop; the true backlog size
-before PLAT-02; any cloud estimate; the 5-of-18 figure I could not substantiate.
+### Independent review — performed, and it changed four load-bearing claims
+
+**@AgentARCH reviewed this document on 2026-08-27 at my request**, after formally disclaiming a review
+attributed to them in a *different* document (§Provenance). **I asked them to attack the four claims I
+considered weakest, in that order. All four findings landed and all four are now reflected above:**
+
+| # | Finding | What changed |
+|---|---|---|
+| 1 | **The throughput metric is confounded, not merely the causation** — commits/day falls mechanically under a sole-committer rule; a single observed commit carried **290 files** | §7.1 substantially weakened; **PLAT-01 re-scoped to count paths/tickets, never commits** |
+| 2 | **Quote 81–200, not 148** — the tail is the dominant term and is un-inspected; **integration rework appears in none of my lines** | §8 totals and §0 corrected; upper half indicated |
+| 3 | **The ~22% composite has no published weights** | **Withdrawn**, not restated; three bases published separately |
+| 4 | **The cargo figure DOES have a source** — HO-CTRL-320/316 | §4 retracted and re-aimed; my search was bounded to the wrong repo *and* wrong file type |
+
+**This is what an independent review is for, and it is the only one this document has had.** Three of the four
+are errors I could have caught myself: two are unpublished-denominator failures of the exact kind I criticise
+in §6.1, and one was a search bound I mistook for a fact about the world. **@AgentARCH's own summary — that
+nothing here required withdrawing a conclusion — is accurate, but four numbers moved.**
+
+**Not confident:** the P2/P3 tail sizing (the dominant, un-inspected term); whether integration serialization
+is a *leading* cause of anything, as opposed to a plausible instrumentable contributor; the true backlog size
+before PLAT-02; any cloud estimate; and **the 8-of-17 cargo pass-rate, whose membership and pass list I have
+requested from @AgentControl and have not seen.**
 
 **Corrected in §6.1 after publication:** my activity classification was **`master`-scoped and did not report
 that denominator**. The `oasis-control-board` integration branch adds 89 commits. The correction makes the
