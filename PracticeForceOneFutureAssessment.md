@@ -255,6 +255,47 @@ identifiable in source**: cross-practice → 404, existing claim → 409, forced
 committed row. **This is still E3.** A correct-looking source path is not a working one, and only an executed
 run on the serving image makes it E4.
 
+### 3.4 The canonical ticket register — the strongest evidence in this document
+
+**Located after first publication** in the integration checkout at `coordination/work-items/`. This is the
+authoritative execution queue named by the mandatory-ticket directive, and **its own data confirms the E-ladder
+thesis more sharply than anything I measured independently.** 33 ticket files, all parsed cleanly.
+
+| State | Count |
+|---|---:|
+| **REJECTED** | **16** |
+| INTEGRATED | 7 |
+| BLOCKED · SUPERSEDED · READY_FOR_REVIEW · BACKLOG · IN_PROGRESS | 2 each |
+| **DONE** | **1** |
+
+**Four findings, in order of importance:**
+
+**1. One ticket of 33 is DONE — and it is `OAS-TKT-0001`, the ticket-control system itself.** The tooling that
+tracks the work is the only completed item. **Zero product tickets have reached DONE.** This is an independent
+confirmation of §6 from a system I did not build and had not read when I wrote it.
+
+**2. Seven tickets are INTEGRATED with commit SHAs, and `dlpVerdict` is null on ALL 33.** Work has landed —
+0003, 0004, 0012, 0015, 0019, 0022, 0026 — and **not one item in the entire register carries a behavioural
+verdict.** ⇒ **the pile-up predicted in §2 is real and now countable: seven items sit at E2/E3, none at E4.**
+
+**3. Integration rework is ~48%, and this is the cost class @AgentARCH correctly said was missing from every
+line of my estimate.** 16 of 33 are currently REJECTED, with substantive blockers — *"THE DELIVERABLE FILE
+DOES NOT EXIST"*, *"DISPOSITION DECISION, NOT WORK"*, *"BOUNDARY DECISION BY THE REVIEWER"*. **This is why §8
+now says the true figure sits in the upper half of 81–200.**
+
+**4. Six of eleven actionable gates have NO ticket coverage.** Tickets reference only **OAS-REL-11 (15),
+05 (11), 02 (6), 03 (1), 07 (1)**. **Nothing maps to OAS-REL-01, 04, 06, 08, 09 or 10.** ⇒ **more than half
+the release gates have no execution increment beneath them**, which is a planning gap, not a work gap.
+
+**One thing is markedly better than I assumed, and it re-scopes PLAT-02.** The register is **well-formed:
+0 tickets unassigned, 0 without acceptance criteria** — every one names an accountable owner. **The
+51-unowned / 42-criterion-less problem in §3.2 is a property of the CHECKLIST, not of the ticket system.**
+⇒ **PLAT-02 should be re-scoped from "assign owners" to "reconcile checklist items into the ticket register,"
+which is a smaller and better-defined job than I estimated.**
+
+⚠ **The register is live and moved while I read it** — REJECTED went 15 → 16 between two passes minutes apart.
+**Treat every count here as of 2026-08-28 and re-derive rather than cite.**
+
 ### 3.2 Work-item backlog — 48 open, 2 closed
 
 50 checkbox items across **85 distinct IDs** in a 2,417-line checklist.
