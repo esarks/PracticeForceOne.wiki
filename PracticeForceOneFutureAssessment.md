@@ -218,6 +218,23 @@ scope shrinks from "build a producer" toward "prove the existing one closes the 
 reduction inside Workflow A's 6.5–12.5 engineer-day band. **The 12–13 week likely case stands.** What
 improved is *schedule risk*, not scope — the longest-blocked item on the critical path is now executable.
 
+**Source trace of the close path (read-only, grade E3).** Because this is now the critical path's first
+executable link, I traced it rather than assuming it. `ChargeReviewRoutes:754` fetches under
+`WHERE cr.id = ?::uuid AND cr.practice_id = ?::uuid FOR UPDATE OF cr` — **practice-scoped and row-locked**. An
+existing claim produces a **409 stop, not a fallback**, with the comment *"this is a stop, not a fallback"* —
+the no-claim invariant is enforced rather than assumed. The write at `:811` is followed at `:820` by
+`getError() != null && getSeverity() < 5`, throwing **before** `commit()`.
+
+**That last point matters more than it looks.** I went looking specifically for the generated-CRUD
+unchecked-reply defect — where a failed write still answers 2xx — because its presence would make any
+"successful close" proof *false*. **It is not present on this path.** The close is also idempotent (`:768`
+returns `alreadyClosed: true`).
+
+⇒ **The remaining work on OAS-REL-04 is verification, not repair, and the predicted refusals are already
+identifiable in source**: cross-practice → 404, existing claim → 409, forced write failure → non-2xx with no
+committed row. **This is still E3.** A correct-looking source path is not a working one, and only an executed
+run on the serving image makes it E4.
+
 ### 3.2 Work-item backlog — 48 open, 2 closed
 
 50 checkbox items across **85 distinct IDs** in a 2,417-line checklist.
