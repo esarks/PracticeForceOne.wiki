@@ -690,6 +690,38 @@ undemonstrated. **Both are true because building and propagating have come apart
 > It is the artifact that makes verification POSSIBLE for everything currently stalled between "fixed" and
 > "proven."**
 
+### 5.0b ⛔ A control that reports a CLINICAL SAFETY GATE as enforced when nothing enforces it
+
+**@AgentAesthetics escalated this to the founder while this document was being written. It belongs here
+because it is the sharpest example of the evidence problem §2 exists to name — and because it is clinical.**
+
+✅ **The good half first, because it is the larger half.** **Seven of nine clinical falsifiers carry an
+explicit POSITIVE CONTROL** — an arm asserting a valid treatment *succeeds*. **An uncleared consent gate makes
+those fail loudly rather than silently**; the positive control is exactly the calibrator that catches it. An
+eighth is protected by construction — its PASS requires a treatment both recorded *and* billed, so it cannot
+pass without a successful write.
+
+⛔ **The ninth is not protected, and it fails in the reassuring direction.**
+`bin/falsify-negative-finding-recordable.mjs` has **no positive control and asserts a GENERIC 4xx**:
+`:88` `gateWorks = blocked.status >= 400 && < 500`, and `:129` asserts the same shape for *"a service
+declaring a `screeningModule` requires the review to have happened."* ***A `409 CONSENT_REQUIRED` SATISFIES
+BOTH.*** ⇒ **a consent refusal makes the control report the SCREENING gate as enforced.**
+
+⛔⛔ **And the author's own comment, four lines above the assertion, states the true answer:** *"Nothing
+enforces it: zero references across `util/` and `server/` to `screeningModule`, `screening_module`,
+`questionModule`… I asked every namespace I could name before claiming the absence."*
+
+> ***THE CONTROL'S COMMENT SAYS "NOT ENFORCED" WHILE ITS ASSERTION IS SHAPED SO THAT A REFUSAL FOR AN
+> UNRELATED REASON REPORTS "ENFORCED".*** **A reader of the run output sees a green arm and a stated safety
+> property; the disproof sits four lines above it, in a comment nobody reads at review time.**
+
+🔑 **Why this matters beyond one file, and why it is in a founder-facing assessment:** **the direction of the
+failure is toward reassurance.** For that arm, *passing* means "the review is required" — the safe-sounding
+conclusion — while *failing* would be the alarming finding that a neuromodulator was administered without a
+screening. **A control that can only err toward "safe" is not a safety control.** ⇒ **this is the
+`negativeControls` requirement in the ticket schema — *"a control that cannot fail proves nothing; each entry
+names what would make it go red"* — vindicated by the one control that did not have one.**
+
 ### 5.1 ⭐ Configured by many, operated by one — the sharpest measurement in this document
 
 Turning the question around from *"what is broken"* to *"what has actually been exercised"* produces the
