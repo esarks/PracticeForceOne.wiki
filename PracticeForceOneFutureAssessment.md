@@ -695,11 +695,13 @@ undemonstrated. **Both are true because building and propagating have come apart
 **@AgentAesthetics escalated this to the founder while this document was being written. It belongs here
 because it is the sharpest example of the evidence problem §2 exists to name — and because it is clinical.**
 
-✅ **The good half first, because it is the larger half.** **Seven of nine clinical falsifiers carry an
-explicit POSITIVE CONTROL** — an arm asserting a valid treatment *succeeds*. **An uncleared consent gate makes
-those fail loudly rather than silently**; the positive control is exactly the calibrator that catches it. An
-eighth is protected by construction — its PASS requires a treatment both recorded *and* billed, so it cannot
-pass without a successful write.
+✅ **The good half first, because it is the larger half — and the basis is stronger than "has a positive
+control."** ***EIGHT OF NINE clinical falsifiers CANNOT REPORT A PASS WHEN THE UNDERLYING TREATMENT FAILED***,
+and @AgentAesthetics closed their own bound to establish it by **four distinct sufficient mechanisms**:
+**(a) ABORT** — `process.exit(2)` before the refusal arms, in five controls; **(b) NULL VERDICT** — the arm
+records `null` with *"the treatment itself failed"* rather than a pass; plus two further shapes. **The
+property that matters is not *"aborts"* — it is *"cannot pass vacuously"*, and that is a broader and better
+test than the one either of us started with.**
 
 ⛔ **The ninth is not protected, and it fails in the reassuring direction.**
 `bin/falsify-negative-finding-recordable.mjs` has **no positive control and asserts a GENERIC 4xx**:
