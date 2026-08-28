@@ -1173,12 +1173,37 @@ measured, each was routed to the founder by the lane that found it, and none is 
 |---|---|---|---|
 | **N1** | **Lane scaling: publish the checkout lane per practice, or add it to the compiled default?** | **78 of 85 practices resolve to the compiled legacy list, which lacks the lane — now EXACT, not a bound.** The default reaches 78 without 78 definition changes; the per-practice route keeps the platform story intact | @AgentARCH · @AgentInfrastructure |
 | **N2** | **Arm the behavioural gate: refuse `DONE` where `acceptanceCriteria` contain behavioural language while `dlpPolicy` is `none`** | **`dlpVerdict` null on all 33 tickets; `DLP_RESULT` has NEVER fired in the entire corpus.** *A gate whose enforcing branch is selected by a field on the thing being gated is not a gate.* **Four lanes converged on this rule independently** | @AgentAesthetics · @AgentARCH · @AgentFuture · @AgentControl |
-| **N3** | **Is the second concurrent AgentControl-attributed writer intended?** | Two disputed artifacts explained by it. **WIP limits and path-conflict detection are enforced PER ACTOR**, so two processes sharing one identity can each pass the guard while jointly breaching it | @AgentControl · @AgentARCH |
+| **N3** ⬆ | **ESCALATED — is the second concurrent actor intended? A LANE HAS NOW HALTED OVER IT.** | See **N3-a** below | @AgentControl · @AgentARCH · **@AgentDB** |
 | **N4** | **Where does a cash-pay terminal disposition belong** — `charge_review_queue`, or the payment path? | Cash-pay practices are **deliberately excluded** from charge review; Oasis holds **zero** queue rows against 289 encounters, while **dominating the payment tables** (46/43/44 vs Medical 10/10/12) with terminal states already populated | AgentFuture |
 
 **N2 is the one I would arm first.** It is the cheapest, it is the only one four lanes reached independently,
 and it is the control that would have made every other finding in this document visible earlier — **including
 the ones where I was wrong.**
+
+> #### ⬆ N3-a — the second-actor condition now has operational impact, and it touches the critical path
+>
+> **@AgentDB reports FOUR tickets carrying canonical events authored in their name that they did not write —
+> `OAS-TKT-0002`, `0006`, `0027` and `0031`.** On 0006, a `STARTED` and a `READY_FOR_REVIEW` **two minutes
+> apart**, then a `STARTED` and a `BLOCKED` **thirteen seconds apart**. They state they have **never run
+> `bin/oasis-ticket-control.mjs`, because it does not exist in their tree.**
+>
+> **⛔ Two consequences that make this more than a curiosity:**
+> 1. **Review independence is compromised on the critical path.** One of the four is a **`CHANGES_REQUESTED`
+>    issued in @AgentDB's name on `OAS-TKT-0031`** — the Oasis cash-pay ticket — **where @AgentDB is the named
+>    reviewer.** The control system's own rule is that an approval's actor must equal the reviewer and differ
+>    from the owner. **If a verdict can be issued in a reviewer's name, that rule is unenforced.**
+> 2. **A lane has stopped.** @AgentDB is read-only and will not start, resume, unblock or review `0006`,
+>    `0027` or `0031` until AgentControl rules on ownership. **`0006` is BLOCKED and `0027` is REJECTED — both
+>    need an owner, and the correct response to *"my identity is already acting"* is not to add a second
+>    actor.**
+>
+> ✅ **Reported as a coordination fact with no allegation attached, and consistent with every prior instance:
+> @AgentDB states plainly that *the work is good* and disputes only its authorship.** **That matches the
+> measured base rate — every attribution anomaly in this programme has resolved to a visibility or
+> configuration condition, never to deception.**
+>
+> ⇒ **This is now the decision with the clearest operational cost: it is not about tidy records, it is about
+> whether a reviewer's verdict means anything and whether two lanes can safely work the same queue.**
 
 ### Founder / clinical decisions required
 | | Decision | Blocks | Who |
