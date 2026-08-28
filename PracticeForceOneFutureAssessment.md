@@ -1291,7 +1291,24 @@ gets reported as finished, which is the reporting error §2 exists to prevent.
 > while `buildNumber` reads **`2261`**. The two fields may count different things by design; by the
 > two-numbers-that-cannot-both-be-true rule it is worth one look from whoever owns release tooling.
 >
-> **⭐ And a production environment does not appear to exist.** The app defaults its environment label to
+> **⭐ And a production environment does not appear to exist — now tested against the PUBLIC DOMAIN too.**
+> **`https://practiceforceone.net/api/health` returns a BYTE-IDENTICAL response to the Cloud Run URL** — same
+> version, same `contentHash`, same `gitCommit`, same `buildNumber`, same **`environment: "staging"`**. ⇒ **one
+> deployment, two URLs; the public-facing domain serves the staging service.** *(I found that domain in a DLP
+> artifact, tested it expecting it might refute this finding, and it confirmed it.)*
+>
+> ⭐ **And a real clinic-day journey WAS characterised against it**: `docs/dlp/clinic-day-characterization.json`
+> records a run on **2026-08-15**, build **2254**, **35 routes used**, a full patient journey with named
+> defects and owners. **So the cloud lane is not only healthy — it has been exercised by a real journey.**
+> **That is a genuine counterweight to §5.1 and I am recording it as such.**
+>
+> ⚠ **Which forces a bound onto my own coverage finding that I had not stated: §5.1's "configured by many,
+> operated by one" was measured against the LOCAL database.** **I have not measured the cloud's data, and the
+> clinic-day artifact is direct evidence that the cloud has seen at least one real journey.** **The two are
+> not in conflict — they are different corpora — but §5.1 should be read as a statement about the local pilot
+> corpus, not the platform.**
+>
+> The app defaults its environment label to
 > **`"dev"`** (`jacEnv`, four call sites); the deployed service reports **`"staging"`**, so that value is
 > **explicitly configured, not a fallback.** Meanwhile `bin/ci-deploy.ps1:195` carries the founder rule
 > **"ONE PRODUCTION DEPLOYMENT PATH (2026-08-12)"** — and that one path targets this service. ⇒ **the mandated
