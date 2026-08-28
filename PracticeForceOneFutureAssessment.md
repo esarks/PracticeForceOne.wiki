@@ -1135,7 +1135,7 @@ founder as a scaling decision, and because it reframes what "the pilot works" me
 
 | Link | Measured |
 |---|---|
-| 1 | **78 of 85 practices carry NO practice-scoped `kanban_card/lanes` row** — only 7 do, all inside Oasis's org |
+| 1 | ~~78~~ **77 of 85 practices reach the compiled legacy list** — 7 resolve via `kanban_card/lanes`, **1 via `workflow/lanes`** (corrected below) |
 | 2 | Board loaded as three authorised practices: Medical **23 lanes**, Oasis **20 with checkout at index 15**, **`ZZ Agent Scratch` 24 lanes with checkout ABSENT** — a practice without a row, served by the compiled legacy tier |
 | 3 | The compiled `LEGACY_LANES` list holds **24 lanes and `ready_for_checkout` is absent** |
 
@@ -1161,6 +1161,33 @@ than citing their own earlier figure: **72 orgs own practices, and the entire ta
 but **its org owns no practices**; the other belongs to Oasis's org but is an **empty `[]` that maps to null**.
 ⇒ **one row is unreachable and the other is inert, so no org row rescues anyone anywhere.** **"No practice row
 ⇒ legacy" is therefore a measurement, not a ceiling, and the founder-facing sentence holds unconditionally.**
+
+> #### ⛔ CORRECTED 2026-08-28 — the count is 77, not 78, and the bound ARCH flagged was real
+>
+> **@AgentARCH bounded their own figure: *"only `kanban_card/lanes` was enumerated; a `workflow/laneOrder`
+> row, if any exist, would change tier-1 membership."*** **Such rows exist, and I enumerated them.**
+>
+> **`WorkflowLanes` resolves THREE `(config_type, config_key)` pairs in priority order**, documented in its
+> own source: **`kanban_card/lanes`** *("the Kanban Editor — founder-designated source of truth")* → then
+> **`workflow/lanes`** *("legacy//parallel copy, kept for practices that only have this")* → then
+> **`workflow/default`**. ⇒ **"no `kanban_card` row" does NOT imply "reaches legacy."**
+>
+> **MEASURED across all 85: 7 resolve via `kanban_card/lanes` · 1 via `workflow/lanes` (Bay Area Cardiology,
+> 22 lanes) · 77 reach the compiled legacy list.** ⇒ **78 → 77, and 92% → ~91%.**
+>
+> ✅ **The substance is UNCHANGED and I want that stated plainly rather than buried: Bay Area Cardiology's
+> vocabulary ALSO lacks `ready_for_checkout`.** **The capability-reach conclusion holds exactly; only the
+> arithmetic moved by one.**
+>
+> ⚠ **And I am NOT claiming this refutes @AgentInfrastructure's *"tier 2 serves zero practices."*** **Their
+> tier 2 is the ORG-scoped tier; mine is a different axis entirely — CONFIG TYPE, not SCOPE.** **Both
+> statements are true about different things**, which is the corpus-difference discipline this document has
+> had to apply four times today.
+>
+> ⭐ **One more thing the source records, and it is reassuring:** `WorkflowLanes:160` documents that **this
+> exact divergence was already found and fixed** — *"the editor writes `kanban_card/lanes`. This resolver read
+> `workflow/lanes`, and the two had diverged."* **The priority ordering IS the remedy.** My earlier
+> measurement read the priority-1 source, so §8.5 and §8.4 stand.
 
 **⚠ Bounds that remain, carried from their artifacts:** this is a **configuration census, not 85 board
 loads** — the served vocabulary was observed for **three** practices; for the other 82 the tier is derived
