@@ -1190,8 +1190,19 @@ gets reported as finished, which is the reporting error §2 exists to prevent.
 > while `buildNumber` reads **`2261`**. The two fields may count different things by design; by the
 > two-numbers-that-cannot-both-be-true rule it is worth one look from whoever owns release tooling.
 >
+> **⭐ And a production environment does not appear to exist.** The app defaults its environment label to
+> **`"dev"`** (`jacEnv`, four call sites); the deployed service reports **`"staging"`**, so that value is
+> **explicitly configured, not a fallback.** Meanwhile `bin/ci-deploy.ps1:195` carries the founder rule
+> **"ONE PRODUCTION DEPLOYMENT PATH (2026-08-12)"** — and that one path targets this service. ⇒ **the mandated
+> production lane deploys to something deliberately configured as staging.** **Either the label is wrong on
+> the real production system, or there is no production environment yet — and both are things to know before
+> promising a clinic a date.**
+>
 > **Bounds: ONE endpoint, ONE request, at 16:05Z.** I did not deploy, authenticate, enumerate other
 > environments, or examine the pipeline. **The 4,801 is exact; what that gap CONTAINS is entirely unexamined.**
+> ⚠ **I did NOT read the Cloud Run service configuration** — I inferred "explicitly configured" from the app's
+> `"dev"` default versus the observed `"staging"`, which is sound but is not the same as reading the setting.
+> **Another service I did not enumerate could be production.**
 - Multi-tenant scale-out beyond the two pilot practices; training, data migration from incumbent systems,
   and go-live support.
 
