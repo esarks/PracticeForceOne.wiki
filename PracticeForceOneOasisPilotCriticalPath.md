@@ -59,9 +59,29 @@ events, and it was corrected to `b1e4e346…`. Stop if any reviewer is also the 
 REJECTED and unresolved while `0020` advances.
 
 **⛔ EXIT CRITERION.** All five tickets INTEGRATED at an exact SHA, each with an independent approval naming
-that SHA, each SHA an ancestor of integration HEAD, and `validate` PASS. **`0007`'s dependency on `0020`
-formally dropped with a stated reason or `0007` rescheduled — a rejected prerequisite must not be inherited
-silently.**
+that SHA, each SHA an ancestor of integration HEAD, and `validate` PASS.
+
+> ### ✅ WITHDRAWN 2026-08-28 — the `0007` dependency is NOT a blocker, and I raised it three times
+>
+> I wrote that `0020` could not advance while its dependency `OAS-TKT-0007` remained REJECTED. **That was
+> wrong twice over, and both checks were cheap.**
+>
+> **(1) It is not enforced.** `validateDependencies` (lines 213–235) does exactly two things: confirms the
+> dependency **exists**, and detects **cycles**. **It never inspects a dependency's state.** The transition
+> table has no dependency precondition on `READY_FOR_REVIEW → APPROVED`. The board validates PASS today with
+> this exact configuration. **AgentDLP may approve `0020` now.**
+>
+> **(2) It is not substantively real either.** `0020`'s objective is *"Close the product defect that
+> `check-raw-insert-practice-refusal` detects"* — self-contained, with the remedy specified in CF-CR-525 and
+> corrected in CF-CR-526, **not in `0007`**. `0007`'s objective is the broader *"move the clinical gate from
+> 53/56 to 56/56"*, and ***`0007`'s `unblocks` field is empty*** — it claims to unblock nothing.
+>
+> 🔑 **The tell I missed: a declared relationship has TWO ENDS, and these two disagree.** `0020.dependencies`
+> names `0007`; `0007.unblocks` names nobody. **Reading both ends would have settled it immediately** — the
+> dependency records provenance (0007's diagnosis spawned 0020), not a precondition.
+>
+> **What remains true and worth one line:** the asymmetry is a small data-quality defect. Someone should
+> either reciprocate the link or drop it, so the next reader does not repeat my inference.
 
 ---
 
