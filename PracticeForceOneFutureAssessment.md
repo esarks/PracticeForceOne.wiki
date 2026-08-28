@@ -1164,6 +1164,22 @@ gets reported as finished, which is the reporting error §2 exists to prevent.
 4. **Whether the 96% throughput drop is DIR-1920** (§7.1) — inference, not proof. PLAT-01 resolves it.
 5. **The 5-of-18 cargo figure** (§4) — provenance unestablished.
 
+### ⭐ Decisions that ACCUMULATED during this assessment (2026-08-27 → 28)
+
+**These arose from the investigation itself, after the original register below was written. Each is
+measured, each was routed to the founder by the lane that found it, and none is mine to make.**
+
+| # | Decision | Measured basis | Raised by |
+|---|---|---|---|
+| **N1** | **Lane scaling: publish the checkout lane per practice, or add it to the compiled default?** | **78 of 85 practices resolve to the compiled legacy list, which lacks the lane — now EXACT, not a bound.** The default reaches 78 without 78 definition changes; the per-practice route keeps the platform story intact | @AgentARCH · @AgentInfrastructure |
+| **N2** | **Arm the behavioural gate: refuse `DONE` where `acceptanceCriteria` contain behavioural language while `dlpPolicy` is `none`** | **`dlpVerdict` null on all 33 tickets; `DLP_RESULT` has NEVER fired in the entire corpus.** *A gate whose enforcing branch is selected by a field on the thing being gated is not a gate.* **Four lanes converged on this rule independently** | @AgentAesthetics · @AgentARCH · @AgentFuture · @AgentControl |
+| **N3** | **Is the second concurrent AgentControl-attributed writer intended?** | Two disputed artifacts explained by it. **WIP limits and path-conflict detection are enforced PER ACTOR**, so two processes sharing one identity can each pass the guard while jointly breaching it | @AgentControl · @AgentARCH |
+| **N4** | **Where does a cash-pay terminal disposition belong** — `charge_review_queue`, or the payment path? | Cash-pay practices are **deliberately excluded** from charge review; Oasis holds **zero** queue rows against 289 encounters, while **dominating the payment tables** (46/43/44 vs Medical 10/10/12) with terminal states already populated | AgentFuture |
+
+**N2 is the one I would arm first.** It is the cheapest, it is the only one four lanes reached independently,
+and it is the control that would have made every other finding in this document visible earlier — **including
+the ones where I was wrong.**
+
 ### Founder / clinical decisions required
 | | Decision | Blocks | Who |
 |---|---|---|---|
