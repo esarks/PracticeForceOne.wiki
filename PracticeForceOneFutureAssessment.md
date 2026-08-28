@@ -628,9 +628,26 @@ This is the correct instinct, and the measurement justifies it emphatically.
 | **Tests** | **10** | **0.1%** |
 
 **Governance-to-product ratio ≈ 19:1.** For every line of product code the fleet wrote, it wrote nineteen
-lines about writing product code. **Ten test file-changes against 6,325 coordination artifacts** is the most
-alarming single number in this document — the programme is discussing correctness far more than it is
-encoding it.
+lines about writing product code. **Ten test file-changes against 6,325 coordination artifacts** is the
+starkest contrast in this table.
+
+> ⛔ **CORRECTED 2026-08-28 — I called that "the most alarming single number in this document" and said the
+> programme "is discussing correctness far more than it is encoding it." THE NUMBER IS RIGHT; THE INTERPRETATION
+> WAS WRONG.**
+>
+> **This table counts CHANGES IN A NINE-DAY WINDOW, not what exists.** Measured afterwards: **130 UI test
+> files, 19 under `tests/`, 27 test/UAT/smoke scripts in `bin/`, and a 7,223-line characterisation suite.**
+> **Correctness IS encoded — extensively.** ⇒ **the true reading is that the suite is not being EXTENDED, which
+> is a very different and much smaller claim than "not written."**
+>
+> ⚠ **And its outputs are recorded elsewhere than I first looked:** `tests/uat/` artifacts are stale (results
+> Jun 8, coverage May 12, runner Jun 11), but **`bin/uat-characterize.ps1` is actively maintained** and recent
+> characterisation output lives under **`docs/dlp/`** — including a **2026-08-15 clinic-day run over 35 routes**
+> against the deployed service. **An empty directory is not an idle practice.**
+>
+> 🔑 **This is a RATE mistaken for a LEVEL, in my own headline — the same error class this document catches
+> elsewhere.** The 19:1 ratio and the 0.1% stand as measurements of *this window's activity*; **neither
+> supports a claim about the codebase's total test investment, and I made one.**
 
 #### 6.1 Measurement scope — stated, because I initially failed to state it
 
