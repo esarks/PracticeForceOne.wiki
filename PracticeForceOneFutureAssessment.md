@@ -73,6 +73,12 @@ These are proven working on a running system, not merely written:
   refused.
 - **The build is complete and verifiable.** Every candidate we ship is checked to confirm nothing was left
   out; the check has caught a real omission and passed cleanly since.
+- **Five more pieces of work were confirmed working on the running system on 26 August** *(added 2026-08-28)*,
+  including **appointment durations that follow the service booked** rather than a fixed 45-minute filler, and
+  **the provider's treatment screen inside the visit.** These were checked in the strongest way we have: the
+  team fetched the actual pages from the running system and inspected what a browser would receive, rather
+  than trusting what was written in the code. **A browser walkthrough by an independent checker is still
+  outstanding for these five.**
 
 ### What does not work yet — stated plainly
 
@@ -100,8 +106,21 @@ These are proven working on a running system, not merely written:
 - **Fifteen registered portal patients are invisible to the board**, and no one has written down why.
 - **Product expiry, lot recall, and "who injected this" are incomplete.** The person who performed a
   treatment is recorded as free text and is never checked against the actual provider list.
+- **The portal still asks every patient for the last four digits of their Social Security number**, on the
+  first page, without asking whether it is needed. *(Added 2026-08-28.)* **The important part is
+  reassuring: none of it has ever been stored.** Every one of 2,575 patient records was checked — **not one
+  holds an SSN value**, and none of the 2,345 Oasis patients do. **There is nothing to clean up and no
+  disclosure to make.** What remains is that the question is still being asked and the system is still
+  writing the (empty) field on every registration, **so the first patient who types four digits would be the
+  first one stored.** The fix is known, specific, and small; it has been open since 20 August.
 - **No full pilot day has ever been completed and accepted.** We reached a clean acceptance once, on build
   158, and then lost it again on build 159.
+- **We cannot currently give you a single clean "percent complete" figure, and that is a bookkeeping problem
+  rather than an engineering one.** *(Added 2026-08-28.)* The team tracks work in two lists. One has 33 items
+  with proper, countable statuses. The other has 90 items whose status is written as free text — **eleven
+  different people each invented their own phrase for "this is built but hasn't reached the live system
+  yet"**, because the list had no such option. **The work is real and much of it is done; the list simply
+  cannot be added up.** Fixing this is an afternoon's work and is the first thing recommended in the plan.
 
 ### The honest schedule
 
@@ -117,8 +136,16 @@ last nine days actually measured. The three-month figure is achievable, but only
 
 ### The work board, in plain terms
 
-This is the same board as §10, written without engineering vocabulary. **Nothing is in "Done" yet, and that
-is the honest headline.** Each stage below must be finished before the next can be trusted.
+This is the same board as §10, written without engineering vocabulary. Each stage below must be finished
+before the next can be trusted.
+
+> ⚠ **Corrected 2026-08-28.** This previously read *"Nothing is in 'Done' yet, and that is the honest
+> headline."* **That was too bleak and is no longer accurate.** On the formal 33-item list, 2 items are at
+> Done; on the 90-item list, **18 are closed and 5 more were confirmed working on the running system on 26
+> August.** **What is true, and is the real headline, is narrower: no complete pilot day has been run and
+> accepted end to end.** Individual pieces are finishing; **the whole has not yet been demonstrated in one
+> sitting.** That distinction is the difference between "nothing works" and "the parts work and have not been
+> shown to work together" — **the second is where you actually are.**
 
 | Stage | What it means | Where the work is |
 |---|---|---|
