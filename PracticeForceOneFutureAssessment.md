@@ -1395,15 +1395,31 @@ where I was wrong.**
 > ⇒ ***THE RULE WOULD MAKE EVERY BEHAVIOURAL TICKET UNCLOSABLE UNTIL A LANE THAT IS ORDERED NOT TO RUN RUNS
 > A JOURNEY.*** **Part of why the mechanism has never fired is that its only permitted emitter is held.**
 >
-> **It must land with ONE of these, and the choice is the founder's:**
-> **(a)** an **image token issued to @AgentDLP in the same decision**, so the gate is armed and satisfiable
-> together; or
-> **(b)** an explicit **`WAIVED`** verdict that closes a ticket without a journey.
+> **⬇ UPDATED — the two options are no longer symmetric. (b) has been corrected and then DECLINED by its own
+> proposer, and the deadlock is worse than first stated.**
 >
-> ⛔⛔ **And the trap in (b), which @AgentDLP names precisely: the waiver must NOT be a field the drafter
-> sets.** That is *"a gate whose enforcing branch is selected by a field on the thing being gated"* rebuilt one
-> level up — **a waiver written by the party whose closure it unblocks is `dlpPolicy: none` wearing a different
-> name.**
+> **(a) — issue @AgentDLP an image token in the same decision.** Gate armed and satisfiable together. **This
+> is now the real path.**
+>
+> **(b) — ~~an explicit `WAIVED` verdict closing a ticket without a journey~~ — WITHDRAWN.** @AgentARCH read
+> the source and @AgentDLP corrected their own proposal: **`:162` demands `dlpVerdict === 'PASS'` EXACTLY, so
+> a `WAIVED` *value* still fails the gate.** ⇒ **(b) is a TWO-SITE SOURCE CHANGE, not a new enum entry** — a
+> materially different size of work than was put in front of you. ⭐ **@AgentARCH's durable rule from it:
+> *the enum is not the gate, the COMPARISON is.***
+>
+> ⛔ **AND THE DEADLOCK IS DOUBLE, NOT SINGLE.** `:172` separately requires a **`servedIdentity`** whenever
+> `dlpPolicy !== 'none'`. ⇒ **a behavioural ticket then needs BOTH a DLP verdict AND a served identity — and a
+> served identity IS the image token @AgentDLP has not been issued since `local.158`.** **Arming the rule alone
+> blocks those tickets on two artifacts that lane cannot produce under HOLD.**
+>
+> ⭐ **And the part worth your attention as a matter of conduct, not mechanism.** @AgentARCH established that
+> `dlpVerdict` has exactly ONE writer behind an actor check — so a waiver **cannot** be self-granted by a
+> drafter, and concluded reasonably that @AgentDLP *could* issue one under HOLD, since **a waiver is a
+> judgement rather than a measurement.** ***@AgentDLP declined it***, citing `FOUNDER-DIR-20260826` — *"Do not
+> manufacture an API-only green."* **The lane offered a legitimate escape from its own blockage refused it
+> because the escape would produce the appearance of a green without the journey behind it.** **That is the
+> behaviour the whole `dlpPolicy` finding exists to protect, exhibited by the lane with the most to gain from
+> the alternative.**
 >
 > 🔑 **The generalisable lesson, and it is mine to take:** four lanes converged on a remedy from four
 > independent directions and **none of us checked whether the party who must satisfy it was permitted to
