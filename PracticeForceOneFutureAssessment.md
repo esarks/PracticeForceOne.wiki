@@ -62,11 +62,17 @@ These are proven working on a running system, not merely written:
 
 ### What does not work yet — stated plainly
 
-- **You cannot yet complete a cash-pay visit end to end.** The financial close for a self-pay visit stops in
-  an intermediate state. The final "closed" step named in our own checklist **does not exist in the software
-  at all** — no code anywhere writes it. This is a real gap, not a configuration issue.
-- **Checkout is missing a step.** Sixteen appointments sit in a "ready for checkout" state the work board
-  does not recognise, so they simply do not appear.
+- **No-one has yet completed a cash-pay visit end to end and proved it.** *(Updated 2026-08-28 — this was
+  previously written as "the closing step does not exist in the software at all." **That is no longer
+  accurate and the correction is good news.** The founder ruled that the closing step is the one already
+  built; the other name in our checklist was stale wording. Payments, card transactions and till orders all
+  record a finished state today, and **Oasis accounts for more of them than the medical practice does.**)*
+  **What remains is that nobody has driven one visit through the whole sequence and watched it balance.**
+- ~~**Checkout is missing a step.**~~ ✅ **FIXED 2026-08-27/28.** Patients waiting to check out were not
+  appearing on the work board; that has been corrected and **six who were invisible are now visible.**
+  ⚠ **One caveat your team should know: the fix works for Oasis because Oasis has its own board
+  configuration. A second clinic adopting the product today would not get that lane** — see §8.5. **It is a
+  reach problem, not a broken fix.**
 - **Fifteen registered portal patients are invisible to the board**, and no one has written down why.
 - **Product expiry, lot recall, and "who injected this" are incomplete.** The person who performed a
   treatment is recorded as free text and is never checked against the actual provider list.
@@ -92,7 +98,7 @@ is the honest headline.** Each stage below must be finished before the next can 
 
 | Stage | What it means | Where the work is |
 |---|---|---|
-| **Waiting on a decision** | We cannot start until someone answers a question only you or a clinician can answer | **3 items** — the cash-pay closing step, the checkout step, the treatment lanes |
+| **Waiting on a decision** | We cannot start until someone answers a question only you or a clinician can answer | **2 items** — the checkout step, the treatment lanes. *(The cash-pay closing step was **answered on 2026-08-27** and is no longer waiting.)* |
 | **Ready to start** | Fully specified, nothing blocking it | **3 items** — the first week's work |
 | **Being built** | Code being written | **0 items** — the team is currently between waves |
 | **Built, not yet installed** | Written but not in the running system | Several — this is where work quietly piles up |
