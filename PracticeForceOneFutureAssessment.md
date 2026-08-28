@@ -597,11 +597,23 @@ They are one shape.**
 | Migrations **121 / 123** | written, and `WorkflowBoardRoutes` **depends on 123** | **application tree only** | live schema is **120** — the columns do not exist (§8.1) |
 | **25 source files** | real work | **application tree only** | the served build comes from the **integration** tree (§4) |
 | The checkout lane | fixed and verified at Oasis | Oasis's own board config | **78 of 85 practices** get a default without it (§8.5) |
+| **The session-renewal feature — a FOUNDER DIRECTIVE** | implemented | **uncommitted working tree** | **0 occurrences at application HEAD and 0 at the served commit** |
 
 ⇒ ***THE PROGRAMME'S CHARACTERISTIC FAILURE IS NOT UNFINISHED WORK. IT IS FINISHED WORK THAT NEVER REACHES
-THE THING THAT RUNS.*** Four instances, four different propagation boundaries — **a config stage, a
-repository, a schema, a per-tenant definition** — and in every case the artifact exists, is correct, and was
-built by someone who believed they had shipped it.
+THE THING THAT RUNS.*** **Five instances, five different propagation boundaries — an uncommitted working
+tree, a repository, a config stage, a schema, a per-tenant definition** — and in every case the artifact
+exists, is correct, and was built by someone who believed they had shipped it.
+
+> **The fifth is the sharpest, because it is yours.** @AgentARCH measured
+> `JwtHelper.renewToken(token, absoluteCapMs)` — the *"renew at 50%, 16h cap"* directive — at **2
+> occurrences in the application working tree, 0 at application HEAD, and 0 at the served commit.** Its call
+> site is likewise uncommitted. ⇒ **a founder-directed feature exists at no commit in either tree.**
+>
+> ✅ **And this is NOT an undiscovered defect — the handling was correct.** `bin/phase0.ps1:356` carries
+> @AgentControl's own note from 2026-08-26 unlisting the consumer from the build, because it *"fails cannot
+> find symbol when built from a clean checkout"*, with the re-listing instruction left at the site. **They
+> diagnosed the half they could see and refused to ship a broken build.** ⇒ **the gap is not carelessness; it
+> is that the remaining half has no owner and no deadline, and nothing in the register represents it.**
 
 **Why this reframes the schedule more than any estimate in §9.** Work that is *unfinished* is bounded by
 engineering capacity. **Work that is finished-but-unpropagated is invisible to every progress measure the
