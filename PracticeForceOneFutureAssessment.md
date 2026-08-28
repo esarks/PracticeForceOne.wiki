@@ -649,6 +649,23 @@ undemonstrated. **Both are true because building and propagating have come apart
 > 🔑 **The two have completely different remedies** — *"advance the stalled rung"* versus *"notice the work
 > that was never entered"* — **and I conflated them.** The second is the harder problem, because a register
 > can report what it holds and can never report what it was never told.
+>
+> ### ✅ And a counterweight to this document's thesis, observed live
+>
+> **`OAS-TKT-0033` moved BACKWARDS — `SERVED` → `IN_PROGRESS` — while I was writing this.** It retains its
+> `servedIdentity` (**`local.166`**, the build I independently confirmed running), and its next action reads
+> *"Land the two fixes @AgentARCH specified."*
+>
+> ⇒ ***THE REVIEWER REFUSED VERIFICATION AND THE TICKET WENT BACK.*** **A ticket that was genuinely served on
+> the current image was not waved through.** @AgentARCH's own record notes they ran **both modes** before
+> refusing.
+>
+> **This cuts against the reading a hurried reader would take from §5.0 and §6.** *"Nothing is proven"* is
+> true of the `dlpVerdict` mechanism and **false as a description of review discipline.** **The rung that
+> fired is the human one, and it fired correctly against a lane's own integrator-owned ticket.**
+> ⇒ **the gap is not that this programme waves things through — it demonstrably does not — but that the
+> BEHAVIOURAL half of the ladder has never been exercised.** **Those are different problems and only the
+> second is unaddressed.**
 
 ### 5.1 ⭐ Configured by many, operated by one — the sharpest measurement in this document
 
