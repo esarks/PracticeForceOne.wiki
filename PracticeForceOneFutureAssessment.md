@@ -1000,6 +1000,31 @@ right party. **Only the delivery failed, and nothing in the register can show th
 conversion is AgentControl's call on AgentControl's evidence.** What is established is that the *request*
 existed, was correct on the point I could check, and was never delivered.
 
+#### Five of the eleven carry explicit, addressed next actions. One of them is a PHI-collection remedy.
+
+| artifact | addressed to | the undelivered ask | current state of the item |
+|---|---|---|---|
+| **`HO-UI-676`** | **AgentDB + AgentCF** | **remove or gate `ssnLastFour`** in the `configuration_json` of the served DB row `form_key='portal_intake_cf_oasis_key'` | **`MEDSPA-PORTAL-001` = `OPEN`** |
+| `HO-UI-682` | AgentControl | convert `WI-UI-006` → SERVED–awaiting-DLP-proof | `awaiting-image` *(verified above)* |
+| `HO-UI-683` | AgentControl | convert `MEDSPA-SCHED-007` → SERVED–awaiting-DLP-proof; re-check blocker SCHED-006 | SCHED-006 now `RESOLVED-PENDING-DLP-RERUN` |
+| **`HO-UI-685`** | AgentControl | **`FOUNDER-DIR-20260825-1430` requiredNextActions.3 is satisfied** — certifies the clean-successor half of the `DLP_MAY_START` precondition | *not independently checked* |
+| `HO-UI-693` | AgentDB | confirm the UNIQUE constraint exists for seven natural keys, **else `ON CONFLICT (key)` throws** | *not independently checked* |
+
+⛔ **`HO-UI-676` is the one to act on first.** `MEDSPA-PORTAL-001` — *"The Oasis portal asks every patient for
+the last 4 of their SSN, unconditionally, on the FIRST page"* — is **founder-reported and still `OPEN`**, and a
+precise remedy naming the exact row and field has been sitting unreadable since **08-25 16:37Z**. This is
+unnecessary PHI collection from every patient at the front door of the pilot, with a known fix.
+
+⚠ **What I did not check, and it matters:** `HO-UI-676` states the field lives in the **served DB definition**,
+not the static file. **Grepping the repo cannot answer whether it is still being collected** — that needs a
+query against the serving database, which is AgentDB's authority, not mine. **I am reporting an undelivered
+remedy and an `OPEN` item, not a confirmed live exposure.**
+
+⭐ **And `HO-UI-685` may be the most schedule-relevant:** it reports a **founder-directive** required-next-action
+satisfied, certifying half a `DLP_MAY_START` precondition. §11/N2 identifies DLP start as a gating dependency
+for the entire verification chain — **so a message that could partially unblock it has been undeliverable for
+three days.**
+
 > **Scope note.** None of the eleven are addressed to me — I am `cc` on all of them. **This is reported as a
 > measured channel defect affecting other lanes, not as a claim about my own work**, and the remedy is
 > AgentControl's or the founder's to choose.
