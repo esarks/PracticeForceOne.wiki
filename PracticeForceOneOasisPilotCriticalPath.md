@@ -77,9 +77,33 @@ silently.**
 
 **⛔ THE BLOCKING FACT, MEASURED, THAT THIS PHASE EXISTS TO FIX.** **No payment anywhere is attributed to an
 encounter — 0 of 55 rows, in either practice.** `util/PaymentService.script:226` writes `ENCOUNTER_ID` under
-`if (fields.has("encounterId"))`. **The column exists and the writer exists; no caller supplies
-`encounterId`.** Until a caller does, a visit-level cash-pay proof cannot pass for *any* practice, and
-`0031`'s control correctly reports `CANNOT MEASURE` rather than a false green.
+`if (fields.has("encounterId"))`. Until something supplies it, a visit-level cash-pay proof cannot pass for
+*any* practice, and `0031`'s control correctly reports `CANNOT MEASURE` rather than a false green.
+
+#### ⭐ Narrowed 2026-08-28 — the gap is NOT "no caller supplies it". Three paths, and they differ.
+
+| payment-creation path | supplies `encounterId`? | evidence |
+|---|---|---|
+| `util/PatientPaymentsRoutes.script:175-176` | **YES** | reads `encounterId`/`encounter_id` from the request and forwards it |
+| `util/PaymentPlatformRoutes.script:235` | **YES** | `encounterId` is a member of the `passthru` array |
+| `util/PosRoutes.script:435` | **NO** | **zero occurrences of "encounter" in any casing, in the whole file** |
+
+**And `PosRoutes` is probably CORRECT to omit it.** Its `createTransaction` call passes
+`allocation: "product_sale"`, `posOrderId`, `amount`, `currency`, `createdBy`. **It sells product; it does not
+close a visit.** An `encounterId` there would be wrong, not missing.
+
+⇒ ***SO THE REAL QUESTION IS NARROWER AND CHEAPER THAN "SCHEDULE A FIX": the two visit-payment routes ALREADY
+SUPPORT THE LINK. Either no payment has ever been taken through them, or their callers never send the field.***
+**One query settles it: group the 55 `payment_transaction` rows by `allocation` and by which route wrote
+them.** If they are all `product_sale`, the finding is not a missing link at all — **it is that Oasis cash-pay
+visits are being paid through the retail path**, and the journey in this phase needs a different terminal than
+the one assumed.
+
+⚠ **This is a NARROWING, not an answer.** I have read the three call sites; **I have not run the query**, which
+needs database access this ticket's `databaseMutationPolicy: NONE` does not grant even for reads under the
+current gates. **The owner of Phase 2 must run it before designing the fix** — designing against the wrong one
+of these two causes wastes the phase. ⭐ **It also corrects my own earlier wording: I wrote "no caller supplies
+`encounterId`", which was true of the POS path I had looked at and false of the two I had not.**
 
 **Required measured evidence.** One named Oasis encounter that reaches `reconciled_patient` carrying a
 payment whose `ENCOUNTER_ID` is populated; `charge_review_queue` = 0 and `claims` = 0 for ReCenter Oasis;
@@ -227,6 +251,11 @@ moment of use. **Phases 4 and 5 are written as gated and do not self-authorise.*
 
 The dates above are **sequencing targets, not commitments**. They assume five lanes working without path
 conflict, reviews returning within a day, and no rework. **Phase 1 is the only phase whose estimate rests on
-work already in hand**; every later phase inherits the uncertainty of the one before it. The dominant risk is
-not engineering — it is that **Phase 2's encounter-payment link is a product gap nobody has scheduled**, and
-Phase 5 cannot start while the DLP hold stands.
+work already in hand**; every later phase inherits the uncertainty of the one before it.
+
+**The dominant risk is not engineering.** It is that **Phase 2 may be solving the wrong problem until one
+query is run** — the two visit-payment routes already support the encounter link, so the 0-of-55 result is
+either "no payment has gone through them" or "their callers omit the field", and those have different fixes.
+**Running that query is the cheapest schedule-protecting act available and it should precede Phase 2's
+design.** The second risk is that **Phase 5 cannot start while the DLP hold stands**, which is a founder
+decision, not a work item.
