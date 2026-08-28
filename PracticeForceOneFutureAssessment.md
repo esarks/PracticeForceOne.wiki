@@ -329,17 +329,24 @@ which is a smaller and better-defined job than I estimated.**
 | 1 | 1 | 7 | 16 | READY_FOR_REVIEW 2 · IN_PROGRESS 2 | **0** |
 | 2 | 1 | 8 | 15 | READY_FOR_REVIEW 1 · IN_PROGRESS 2 | **0** |
 | 3 | 1 | 8 | 15 | READY_FOR_REVIEW 2 · **APPROVED 1** · IN_PROGRESS 0 | **0** |
+| 4 | 1 | **9** | 15 | READY_FOR_REVIEW 1 · IN_PROGRESS 1 | **0** |
 
 **Individual counts churn — treat them as of 2026-08-28 and re-derive rather than cite.** ⭐ **But two things
 held across every reading while everything around them moved: DONE stayed at 1 (the tooling), and NOT ONE of
 the 33 tickets acquired a behavioural verdict.** Work advanced through IN_PROGRESS → READY_FOR_REVIEW →
 APPROVED → INTEGRATED during the observation window; **nothing crossed into proven.**
 
-**Stated with its limit:** three readings over one hour is a small window and **this is not a rate** — I
-cannot attribute the movement, and my own instruments are readers, not a controlled measurement. **What it
-does support is narrower and still useful: the zero held while the states around it churned**, which is
-stronger evidence for the §2 pile-up than a single snapshot, and weaker than a trend. **The cheap way to
-settle it is OAS-TKT-9007, denominated in tickets rather than commits.**
+**⭐ Across four readings the INTEGRATED count rose 7 → 8 → 8 → 9 while the proven count stayed at 0 in every
+one.** ⇒ **the gap is not static, it is WIDENING**: over ~1.5 hours the programme added **+2 integrated and
++0 proven.** **That changes the character of the finding — this is not a backlog at the proof stage, it is a
+backlog that is growing at the proof stage**, which is the strongest available argument for prioritising
+**OAS-TKT-9009** (behavioural test density) ahead of further integration throughput.
+
+**Stated with its limit:** four readings over ~1.5 hours is a small window and **this is still not a rate** —
+I cannot attribute the movement, and my own instruments are readers rather than a controlled measurement. **A
++2/+0 delta over 90 minutes could be ordinary batching.** What it does support is narrower and still useful:
+**the zero held through every state transition observed, while the stage feeding it grew monotonically.**
+**The cheap way to settle it properly is OAS-TKT-9007, denominated in tickets rather than commits.**
 
 ### 3.2 Work-item backlog — 48 open, 2 closed
 
