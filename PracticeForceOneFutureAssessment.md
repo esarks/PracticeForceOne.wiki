@@ -855,6 +855,35 @@ I am flagging this because the correction happens to favour my own argument, whi
 under which a measurement gets the least scrutiny. **The honest statement is: my original figure was
 master-scoped and under-reported its denominator; the corrected figure is worse, not better.**
 
+### ⛔ Why a single completion number is hard to produce here: 73% of tracked work has no state machine
+
+**Measured 2026-08-28 over all 123 files in `coordination/work-items/`.**
+
+| tracker | items | distinct status strings |
+|---|---|---|
+| **`OAS-TKT` register** | 33 | **8** — `BACKLOG` `BLOCKED` `DONE` `INTEGRATED` `IN_PROGRESS` `READY_FOR_REVIEW` `REJECTED` `SUPERSEDED` |
+| **`MEDSPA-*` / `WI-*` work items** | **90** | **38, of which 35 (92%) are used exactly once** |
+
+**Examples of actual `status` values in the second group:** `OPEN — measured on local.126, 2026…` ·
+`CLOSED — VERIFIED 2026-08-21 on local.66` · `FIX LANDED IN DB — AWAITING CF WIRING` ·
+`B-CLOSED-A-STILL-OPEN` · `CLOSED - RULED. A signature is NOT reversible; my 103 opening RETIRED in 106.`
+**`MEDSPA-WF` has 7 items, all conceptually OPEN, under 7 different status strings.**
+
+🔑 ***A STATUS FIELD IN WHICH 92% OF VALUES OCCUR ONCE IS NOT A STATE MACHINE — IT IS A FREE-TEXT NOTE.***
+Each of those strings is a *true and useful observation*. **None of them can be counted.** ⇒ **the honest
+reason §6 keys its estimate to the 33-item `OAS-TKT` register is not that the other 90 items are unimportant
+— it is that `OAS-TKT` is the only register in this programme whose completion can be computed at all.**
+
+⚠ **This reframes the "two trackers disagree" observation I made earlier.** They do not disagree.
+**One is countable and one is not**, and the uncountable one holds **73% of the tracked work** — including
+items with genuinely strong served-byte evidence (§7.1b). **Any completion percentage in this document is
+therefore a percentage of the countable quarter**, and that limitation is a property of the bookkeeping, not
+of the engineering.
+
+✅ **It is also the cheapest defect named in this document.** The 38 strings map onto the existing 8-value
+enum with the prose preserved in a `note` field — **an afternoon's work, no product risk, and it makes every
+subsequent completion estimate a query rather than an investigation.** Recommended as a Wave 0 item.
+
 **Product completion, three ways:**
 
 | Basis | Complete | Remaining |
