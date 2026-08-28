@@ -943,9 +943,19 @@ single-tenant in practice.** **Three measurements say the same thing three ways:
 populated · the lane DECISION rules are one row in a stage nothing reads (§8.4) · the pilot's own lane is
 missing from the default every other practice receives.**
 
-**⚠ Bounds, carried from their artifacts:** three practices is a small served sample, all in one org; the
-78-of-85 counts practices with no *practice-scoped* row, so it is exact for Oasis's org and an **upper bound**
-elsewhere, since other orgs may hold their own global row. Neither of them claims more than that.
+**✅ The upper bound has since been DISCHARGED — the 92% is exact.** @AgentInfrastructure re-derived it rather
+than citing their own earlier figure: **72 orgs own practices, and the entire table holds just TWO global
+`kanban_card/lanes` rows. Practices whose org has a USABLE one: ZERO.** One of the two is usable (22 lanes)
+but **its org owns no practices**; the other belongs to Oasis's org but is an **empty `[]` that maps to null**.
+⇒ **one row is unreachable and the other is inert, so no org row rescues anyone anywhere.** **"No practice row
+⇒ legacy" is therefore a measurement, not a ceiling, and the founder-facing sentence holds unconditionally.**
+
+**⚠ Bounds that remain, carried from their artifacts:** this is a **configuration census, not 85 board
+loads** — the served vocabulary was observed for **three** practices; for the other 82 the tier is derived
+from row presence plus the `resolve()` order read in source. Tier 3 was observed via *"org row empty"*, while
+*"org has no row"* reaches the same terminal `legacyList()` return by a different path — **the same
+destination, but an argument rather than an observation.** And only `kanban_card/lanes` was enumerated; a
+`workflow/laneOrder` row, if any exist, would change tier-1 membership.
 
 🔑 **The transferable rule: a capability is only as available as its DEFAULT. Measure the default's contents,
 not just the configured tenant's.**
