@@ -1160,7 +1160,38 @@ gets reported as finished, which is the reporting error §2 exists to prevent.
 ### Excluded from all estimates
 - **OAS-REL-12** (DEFERRED / NOT AUTHORIZED) and **OAS-REL-13** (FOUNDER HOLD).
 - Production/cloud deployment. All evidence here is **local**. **Cloud hardening is not estimated and is not
-  inside the 81–200 engineer-day range.**
+  inside the 81–200 engineer-day range.** ⬇ **Now MEASURED rather than merely excluded — see below.**
+
+> ### ⭐ The excluded work, quantified 2026-08-28 — the pilot and the deployed system are two different artifacts
+>
+> **I flagged this exclusion and never filled it. One `GET /api/health` fills it.**
+>
+> **✅ The cloud lane WORKS, and that is the first thing to say:** `status: healthy` · `ready: true` ·
+> `db: healthy` at **6 ms** · `schemaPhase: ready`. It is neither broken nor abandoned.
+>
+> | | Measured |
+> |---|---|
+> | Deployed commit | **`4a6d2a685`, dated 2026-08-16** — *"regression-prove the runway classifier"* |
+> | Distance to the Oasis candidate `a55430fc8` | **4,801 commits** (clean lineage — the deployed commit *is* an ancestor) |
+> | Environment | **`staging`** — not production |
+> | Build provenance | **`gitDirty: true`** — cut from an uncommitted tree |
+>
+> ⇒ ***NONE OF THE OASIS PILOT WORK EXISTS ANYWHERE BUT LOCALLY.*** Not the cash-pay insurance prohibition,
+> not the board suppression counters, not the tenancy repair, not `OAS-TKT-0032`'s checkout fix. **Every gate,
+> proof and measurement in this document — mine included — describes the local artifact.**
+>
+> **What it means for the schedule:** the 81–200 engineer-day range reaches a **proven local pilot**. There is
+> a **second, unestimated body of work** between that and anything a clinic touches — closing a 4,801-commit
+> gap through a pipeline whose current output is staging, cut from a dirty tree. ⛔ **I am NOT estimating it:
+> I have not examined the deploy path, its gates, or what breaks across those commits, and a number produced
+> without that would be worthless. What I can say is that it is not zero and not inside the published range.**
+>
+> ⚠ **One provenance oddity, flagged not alleged:** the same block reads `version: 3.1.448+build.`**`2263`**
+> while `buildNumber` reads **`2261`**. The two fields may count different things by design; by the
+> two-numbers-that-cannot-both-be-true rule it is worth one look from whoever owns release tooling.
+>
+> **Bounds: ONE endpoint, ONE request, at 16:05Z.** I did not deploy, authenticate, enumerate other
+> environments, or examine the pipeline. **The 4,801 is exact; what that gap CONTAINS is entirely unexamined.**
 - Multi-tenant scale-out beyond the two pilot practices; training, data migration from incumbent systems,
   and go-live support.
 
