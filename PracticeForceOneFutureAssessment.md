@@ -586,6 +586,32 @@ and the programme cannot end.** Proposed definition, for founder ratification:
 > proves a broken path than a populated one proves a working path. I published a finding built on exactly
 > that error and retracted it the same day.
 
+### 5.0 ⭐ THE PATTERN UNDER EVERYTHING ELSE — completed work that never reaches what runs
+
+**Three findings in this document were investigated separately, by different lanes, on different substrates.
+They are one shape.**
+
+| Work | Completed | Where it sits | What runs |
+|---|---|---|---|
+| The `laneRules` metadata rule | authored **2026-08-20**, correct | stage **`preprod`** | the board resolves at **`prod`** — rule never consulted (§8.4) |
+| Migrations **121 / 123** | written, and `WorkflowBoardRoutes` **depends on 123** | **application tree only** | live schema is **120** — the columns do not exist (§8.1) |
+| **25 source files** | real work | **application tree only** | the served build comes from the **integration** tree (§4) |
+| The checkout lane | fixed and verified at Oasis | Oasis's own board config | **78 of 85 practices** get a default without it (§8.5) |
+
+⇒ ***THE PROGRAMME'S CHARACTERISTIC FAILURE IS NOT UNFINISHED WORK. IT IS FINISHED WORK THAT NEVER REACHES
+THE THING THAT RUNS.*** Four instances, four different propagation boundaries — **a config stage, a
+repository, a schema, a per-tenant definition** — and in every case the artifact exists, is correct, and was
+built by someone who believed they had shipped it.
+
+**Why this reframes the schedule more than any estimate in §9.** Work that is *unfinished* is bounded by
+engineering capacity. **Work that is finished-but-unpropagated is invisible to every progress measure the
+programme has** — it looks done in the register, done in the commit history, and done to its author. **It is
+only detectable by asking what the RUNNING system actually has**, which is exactly the question the
+`dlpVerdict` gate exists to force and which has never once been answered.
+
+⭐ **And it explains the document's central paradox:** the platform is genuinely well-built and genuinely
+undemonstrated. **Both are true because building and propagating have come apart.**
+
 ### 5.1 ⭐ Configured by many, operated by one — the sharpest measurement in this document
 
 Turning the question around from *"what is broken"* to *"what has actually been exercised"* produces the
