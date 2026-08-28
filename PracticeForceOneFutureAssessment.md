@@ -859,7 +859,9 @@ never built — and worse, because the finished artifact persuades everyone the 
 **✅ The remedy already exists, and the obvious version of it would cause an incident.**
 `EngineConfigStore.copyDefinitionSet(conn, srcPractice, srcStage, dstPractice, dstStage, type)` exists, and
 its own comment names the operation: *"promote (preprod→prod)."* **So the reader, the rule and the promoter
-are all built. The gap is one scoped call nobody has made.**
+are all built.** ~~The gap is one scoped call nobody has made.~~
+**⛔ THAT SENTENCE IS RETRACTED — see the correction block below before acting on anything in this section.
+The scoped promote is mechanically safe and BEHAVIOURALLY DESTRUCTIVE.**
 
 > ⛔ **The trap: `type = null` means ALL config types, and PREPROD IS BEHIND PROD ALMOST EVERYWHERE.** Oasis
 > `lanes` is **13 at preprod against 20 at prod**; `lane_attention` **11 against 3**; per-lane objects run
