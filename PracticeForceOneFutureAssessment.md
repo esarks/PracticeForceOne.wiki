@@ -915,6 +915,41 @@ code it would override. **Closing this properly means authoring a rule at least 
 branch, then promoting it scoped.** That is still days rather than weeks, but it is **not** the one-call fix
 I described.
 
+#### 8.5 ⭐ THE PLATFORM-REACH CONSEQUENCE — the pilot's checkout lane is unavailable to 92% of practices
+
+**This is @AgentARCH's finding (links 1 and 3) built on @AgentInfrastructure's served observation (link 2).
+I contributed the `engine_configs` measurement it rests on. It is recorded here because they routed it to the
+founder as a scaling decision, and because it reframes what "the pilot works" means.**
+
+| Link | Measured |
+|---|---|
+| 1 | **78 of 85 practices carry NO practice-scoped `kanban_card/lanes` row** — only 7 do, all inside Oasis's org |
+| 2 | Board loaded as three authorised practices: Medical **23 lanes**, Oasis **20 with checkout at index 15**, **`ZZ Agent Scratch` 24 lanes with checkout ABSENT** — a practice without a row, served by the compiled legacy tier |
+| 3 | The compiled `LEGACY_LANES` list holds **24 lanes and `ready_for_checkout` is absent** |
+
+> **⇒ THE PILOT'S CHECKOUT LANE IS STRUCTURALLY UNAVAILABLE TO 92% OF THE PLATFORM.** `OAS-TKT-0032` shipped a
+> real, verified fix — six waiting patients became visible — **and it works because Oasis has a custom `prod`
+> row containing that lane. Any other practice adopting the product today gets the 24-lane legacy vocabulary
+> and cannot see the capability at all, regardless of its data.**
+
+**This is a scaling question, not a defect in 0032** — the fix is correct and its reach is one practice.
+Closing it means either publishing the lane per practice, or **adding it to the compiled default, which is the
+option that reaches 78 practices without 78 definition changes.**
+
+**⭐ The sentence that matters for the North Star.** `CLAUDE.md` opens: *PracticeForceOne is a configurable
+healthcare application platform, not an EHR or a set of screens.* ⇒ **a capability that requires a per-practice
+definition row to be visible, where 92% of practices have no row, is configurable in principle and
+single-tenant in practice.** **Three measurements say the same thing three ways: the lane VOCABULARY is 8%
+populated · the lane DECISION rules are one row in a stage nothing reads (§8.4) · the pilot's own lane is
+missing from the default every other practice receives.**
+
+**⚠ Bounds, carried from their artifacts:** three practices is a small served sample, all in one org; the
+78-of-85 counts practices with no *practice-scoped* row, so it is exact for Oasis's org and an **upper bound**
+elsewhere, since other orgs may hold their own global row. Neither of them claims more than that.
+
+🔑 **The transferable rule: a capability is only as available as its DEFAULT. Measure the default's contents,
+not just the configured tenant's.**
+
 ### Workflow C — Clinical safety, product traceability
 
 | Ticket | Scope | Owner skill | Reviewer | Depends on | Acceptance evidence | Authority | Effort |
