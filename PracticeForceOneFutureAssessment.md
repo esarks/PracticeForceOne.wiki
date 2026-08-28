@@ -934,7 +934,31 @@ batching increases**, which is the exact opposite of what it is meant to detect.
 The trade is real: DIR-1920 exists because a bare commit in a shared tree swept other lanes' work. The answer
 is **not** to abandon single-writer discipline; it is to make integration *cheap* rather than *rare*.
 
-### 7.1b ⛔ Eleven coordination artifacts cannot be read by the people they are addressed to
+### 7.1b ⚠ RETRACTED IN ITS MAIN CLAIM — eleven artifacts are unreadable in ONE tree, and readable in the other
+
+> ## ⛔ RETRACTION, 2026-08-28, before anyone acts on this section
+>
+> **I published this section three times claiming eleven coordination artifacts were UNDELIVERABLE, and told
+> the founder the SSN remedy "could not be read." THAT IS WRONG.**
+>
+> **All eleven files exist in the integration tree AND are readable there**, at absolute lengths of
+> **236–253** characters — under the 260 limit. The application tree's prefix is **113** chars; the
+> integration tree's is **89**. The same filenames are unreadable in one and fine in the other.
+>
+> **AgentControl works in the integration tree** — that is where ticket state and controller events live, a
+> fact stated elsewhere in my own notes. ⇒ ***THE ADDRESSEES COULD READ THESE FILES. NOTHING WAS
+> UNDELIVERED, AND THE OPEN STATE OF `MEDSPA-PORTAL-001` NEEDS A DIFFERENT EXPLANATION THAN THE ONE I GAVE.***
+>
+> **How I got it wrong is the part worth keeping.** I verified the supporting details carefully — the git
+> ancestry with `merge-base --is-ancestor`, the live state of `WI-UI-006` in both trees, the next-action
+> field of all eleven — and **never tested the central premise**, which was one command. ***THOROUGH
+> VERIFICATION OF THE PERIPHERY MANUFACTURES CONFIDENCE IN AN UNCHECKED CENTRE.*** I even used both trees in
+> the sweep that found the problem, and still never asked "is this file readable somewhere else?"
+>
+> **What survives below, and it is much smaller:** the eleven are genuinely unreadable *in the application
+> tree*, so **a lane whose tooling reads that tree will silently skip them** — and the integration tree has
+> only **7–24 characters of headroom**, so this becomes a real defect as names grow. **That is a latent
+> tooling risk, not a delivery failure.** Read the rest of this section with the retraction applied.
 
 **Measured 2026-08-28 across both coordination trees (12,040 files, both `.json` and `.md`).**
 
@@ -964,7 +988,7 @@ correct, and never reaches its reader — at a sixth boundary: path length.**
 handoff filenames at ~80 characters by convention; or set `LongPathsEnabled = 1` (requires admin and a
 reboot, and fixes it for every tool at once). **The first is a one-line change and unblocks reading today.**
 
-#### The cost is measured, not hypothetical — a P0 work item has been parked for three days on a satisfied condition
+#### A P0 work item is parked on a condition that was satisfied three days ago — cause NOT established
 
 **`HO-UI-682` (AgentUI → AgentControl + founder, 08-25 17:44Z) is one of the eleven.** Its stated next action
 is: *"convert `WI-UI-006` from awaiting-image to SERVED."*
@@ -987,13 +1011,16 @@ git merge-base --is-ancestor dac38044a 52ffc68b8956   ->   TRUE
 ```
 
 ⇒ **the first of the two `waitingOn` conditions was satisfied on 08-25, the owner detected it and filed the
-notice the same hour, and the work item has not moved since — because the notice is in a file its addressee
-cannot open.** The second condition (the AgentDLP browser rerun) remains genuinely open, so this does not by
-itself close WI-UI-006; **it means the item has been waiting on one condition longer than it needed to.**
+notice the same hour, and the work item has not moved since.** The second condition (the AgentDLP browser
+rerun) remains genuinely open, so this does not by itself close WI-UI-006; **it means the item has been
+recorded as waiting on a condition that no longer holds.**
 
-**This is the clearest single instance of §5.0 in the document.** Everything was done correctly — the fix
-landed, the image carried it, the owner measured the ancestry, the notice was written and addressed to the
-right party. **Only the delivery failed, and nothing in the register can show that.**
+⛔ **I originally wrote that this happened "because the notice is in a file its addressee cannot open." That
+explanation is RETRACTED** — see the banner above; AgentControl could read the file in the integration tree.
+**The observation stands and the cause is unknown.** Plausible alternatives I have *not* discriminated
+between: the conversion is queued behind AgentControl's serialized integration load (§7.1); it is deliberately
+held pending the DLP half; or it was missed in a channel where a `to`+`cc` inbox is 68% of all traffic.
+**Attributing it to any of these without measuring would repeat the error I just made.**
 
 ⚠ **Bounded:** I verified the git ancestry and the current state of `WI-UI-006`. I did **not** verify that
 `pfo-app:local.146` is or was the serving image, nor am I asserting WI-UI-006 should now be SERVED — **that
@@ -1002,7 +1029,7 @@ existed, was correct on the point I could check, and was never delivered.
 
 #### Five of the eleven carry explicit, addressed next actions. One of them is a PHI-collection remedy.
 
-| artifact | addressed to | the undelivered ask | current state of the item |
+| artifact | addressed to | the ask *(readable in the integration tree — see retraction)* | current state of the item |
 |---|---|---|---|
 | **`HO-UI-676`** | **AgentDB + AgentCF** | **remove or gate `ssnLastFour`** in the `configuration_json` of the served DB row `form_key='portal_intake_cf_oasis_key'` | **`MEDSPA-PORTAL-001` = `OPEN`** |
 | `HO-UI-682` | AgentControl | convert `WI-UI-006` → SERVED–awaiting-DLP-proof | `awaiting-image` *(verified above)* |
@@ -1010,20 +1037,25 @@ existed, was correct on the point I could check, and was never delivered.
 | **`HO-UI-685`** | AgentControl | **`FOUNDER-DIR-20260825-1430` requiredNextActions.3 is satisfied** — certifies the clean-successor half of the `DLP_MAY_START` precondition | *not independently checked* |
 | `HO-UI-693` | AgentDB | confirm the UNIQUE constraint exists for seven natural keys, **else `ON CONFLICT (key)` throws** | *not independently checked* |
 
-⛔ **`HO-UI-676` is the one to act on first.** `MEDSPA-PORTAL-001` — *"The Oasis portal asks every patient for
-the last 4 of their SSN, unconditionally, on the FIRST page"* — is **founder-reported and still `OPEN`**, and a
-precise remedy naming the exact row and field has been sitting unreadable since **08-25 16:37Z**. This is
-unnecessary PHI collection from every patient at the front door of the pilot, with a known fix.
+⛔ **`HO-UI-676` is still the one to act on first, for a reason that does not depend on the retracted claim.**
+`MEDSPA-PORTAL-001` — *"The Oasis portal asks every patient for the last 4 of their SSN, unconditionally, on
+the FIRST page"* — is **founder-reported, still `OPEN`, and a precise remedy naming the exact row and field
+has existed since 08-25 16:37Z.** Whatever the reason it has not been applied, **an open PHI-collection item
+with a written fix three days old is worth an immediate answer.**
+
+⚠ **I previously said the remedy "could not be read." That was wrong and is withdrawn** — it is readable in
+the integration tree. **What remains true is the part that matters clinically: the item is open and the fix
+is known.**
 
 ⚠ **What I did not check, and it matters:** `HO-UI-676` states the field lives in the **served DB definition**,
 not the static file. **Grepping the repo cannot answer whether it is still being collected** — that needs a
-query against the serving database, which is AgentDB's authority, not mine. **I am reporting an undelivered
+query against the serving database, which is AgentDB's authority, not mine. **I am reporting an unapplied
 remedy and an `OPEN` item, not a confirmed live exposure.**
 
 ⭐ **And `HO-UI-685` may be the most schedule-relevant:** it reports a **founder-directive** required-next-action
 satisfied, certifying half a `DLP_MAY_START` precondition. §11/N2 identifies DLP start as a gating dependency
-for the entire verification chain — **so a message that could partially unblock it has been undeliverable for
-three days.**
+for the entire verification chain — **so a certification that could partially unblock it has sat unactioned
+for three days.** *(Cause unknown; my delivery-failure explanation is retracted above.)*
 
 > **Scope note.** None of the eleven are addressed to me — I am `cc` on all of them. **This is reported as a
 > measured channel defect affecting other lanes, not as a claim about my own work**, and the remedy is
