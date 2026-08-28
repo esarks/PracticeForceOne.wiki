@@ -68,11 +68,21 @@ These are proven working on a running system, not merely written:
   built; the other name in our checklist was stale wording. Payments, card transactions and till orders all
   record a finished state today, and **Oasis accounts for more of them than the medical practice does.**)*
   **What remains is that nobody has driven one visit through the whole sequence and watched it balance.**
-- ~~**Checkout is missing a step.**~~ ✅ **FIXED 2026-08-27/28.** Patients waiting to check out were not
-  appearing on the work board; that has been corrected and **six who were invisible are now visible.**
-  ⚠ **One caveat your team should know: the fix works for Oasis because Oasis has its own board
-  configuration. A second clinic adopting the product today would not get that lane** — see §8.5. **It is a
-  reach problem, not a broken fix.**
+- ~~**Checkout is missing a step.**~~ ✅ **FIXED AT OASIS 2026-08-27/28.** Patients waiting to check out were
+  not appearing on the work board; that has been corrected and **six who were invisible are now visible.**
+  > ⚠ **But it has only been shown to work at Oasis, and this matters for the second practice.** **ReCenter
+  > Medical has its own board configuration — 23 lanes — and the checkout lane is NOT among them, while
+  > **14 Medical visits currently sit in that status.** *(Oasis has 20 lanes, checkout included, and 53 such
+  > visits.)* ⇒ **the two pilot practices' boards disagree about whether a checkout lane exists.**
+  >
+  > **What we do NOT yet know:** whether those 14 are actually missing from the Medical board. A card can be
+  > given a lane the board does not list, and we have not loaded the Medical board to see what it does with
+  > one. **That check is quick and is with the team who has the tooling.** **I am reporting a configuration
+  > mismatch, not fourteen invisible patients** — the difference matters and I would rather tell you the
+  > smaller true thing.
+
+  **And separately, a wider reach problem:** a *new* clinic adopting the product today would get the standard
+  configuration, which also has no checkout lane — see §8.5.
 - **Fifteen registered portal patients are invisible to the board**, and no one has written down why.
 - **Product expiry, lot recall, and "who injected this" are incomplete.** The person who performed a
   treatment is recorded as free text and is never checked against the actual provider list.
