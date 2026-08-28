@@ -430,6 +430,30 @@ and the programme cannot end.** Proposed definition, for founder ratification:
 | E-9 | Rollback rehearsed against the live database on the day's image | E4 | Partially proven (OAS-REL-11) |
 
 **Score today: 4 of 9 fully met (E-4, E-5, E-6, E-8), 2 partial (E-7, E-9), 3 unmet (E-1 sustained, E-2, E-3).**
+
+> ### ⚠ What that evidence was measured against — an honest bound added 2026-08-28
+>
+> **The clinical dataset is effectively single-producer.** Measured directly: `encounters` **451 rows, ONE
+> distinct `created_by`** · `appointments` **280, ONE** · `patient_problems` **988, ONE** · `patient_allergies`
+> **321, ONE** · `patient_medications` **511, ONE** — all created inside 2026-08-22 → 08-27. Only `patients`
+> shows genuine variety (**529 rows, 39 distinct creators**, consistent with real registration runs).
+>
+> **This does NOT weaken the four met criteria, and here is the precise reason.** E-4 and E-5 are **refusal**
+> properties — a cross-practice read is refused, and 8 of 8 insurance writes at Oasis are refused. *Refusal
+> behaviour is a property of the code, not of who created the row it was tested against.* E-6 is an
+> **arithmetic invariant** (`candidates = rendered + merged + removed`) that holds over whatever data exists.
+> E-8 is a property of the **served image**. **All four remain valid.**
+>
+> ⛔ **What it DOES bound: every distribution, volume and workflow-state measurement in this document
+> describes FIXTURES, not clinical behaviour.** Lane counts, card populations, and "N encounters in state X"
+> are statements about a seeded corpus. **They are correct as measurements and must not be read as evidence
+> that a clinician's path through the system works.**
+>
+> 🔑 **The general rule, learned the expensive way today:** before drawing any inference from a column's fill
+> rate or a state's population, run `count(distinct created_by)` and `min/max(created_at)`. **When one
+> producer wrote everything, the inference is unavailable in BOTH directions** — an empty column no more
+> proves a broken path than a populated one proves a working path. I published a finding built on exactly
+> that error and retracted it the same day.
 Note that the four met are *platform integrity* criteria; **the three unmet are the ones a clinic owner would
 call "using the system."**
 
