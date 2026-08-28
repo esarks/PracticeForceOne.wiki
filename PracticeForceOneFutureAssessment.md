@@ -624,6 +624,32 @@ only detectable by asking what the RUNNING system actually has**, which is exact
 ⭐ **And it explains the document's central paradox:** the platform is genuinely well-built and genuinely
 undemonstrated. **Both are true because building and propagating have come apart.**
 
+> #### ⛔ A correction I owe on this section — the register DOES model propagation
+>
+> **I was about to conclude that the ticket register has no state for "complete but unpropagated." That is
+> FALSE, and checking took one query.** The schema carries a **five-rung propagation ladder**, each rung gated
+> on a concrete artifact and each requiring @AgentControl as actor:
+>
+> | State | Gate | Tickets today |
+> |---|---|---:|
+> | `INTEGRATED` | `commitSha` set | **7** |
+> | `IMAGED` | `imageIdentity` set | **0** |
+> | `SERVED` | `servedIdentity` set | **1** |
+> | `VERIFIED` | — | **0** |
+> | `DONE` | closure evidence + verdict | 2 |
+>
+> ⇒ **The instrument is well-designed. The true finding is that work is PILING UP ON ITS FIRST RUNG — seven
+> tickets INTEGRATED, ZERO ever IMAGED.** That is a sharper and more actionable observation than the one I
+> nearly published.
+>
+> ⛔ **And the five instances above were invisible for a DIFFERENT reason: they were never ticketed at all.**
+> Session renewal, migrations 121/123, the `laneRules` row, the 25 application-only files — **none is in the
+> register.** They are not work stuck in a state; **they are work that never entered the system.**
+>
+> 🔑 **The two have completely different remedies** — *"advance the stalled rung"* versus *"notice the work
+> that was never entered"* — **and I conflated them.** The second is the harder problem, because a register
+> can report what it holds and can never report what it was never told.
+
 ### 5.1 ⭐ Configured by many, operated by one — the sharpest measurement in this document
 
 Turning the question around from *"what is broken"* to *"what has actually been exercised"* produces the
