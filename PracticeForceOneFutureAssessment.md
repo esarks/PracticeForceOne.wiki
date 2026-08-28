@@ -454,6 +454,45 @@ and the programme cannot end.** Proposed definition, for founder ratification:
 > producer wrote everything, the inference is unavailable in BOTH directions** — an empty column no more
 > proves a broken path than a populated one proves a working path. I published a finding built on exactly
 > that error and retracted it the same day.
+
+### 5.1 ⭐ Configured by many, operated by one — the sharpest measurement in this document
+
+Turning the question around from *"what is broken"* to *"what has actually been exercised"* produces the
+cleanest boundary I have found. Counting **distinct `created_by` per table**:
+
+| **Exercised by many — SETUP** | rows / creators | | **Exercised by one — CLINICAL WORKFLOW** | rows / creators |
+|---|---|---|---|---|
+| `practices` | 85 / **72** | | `patient_problems` | 988 / **1** |
+| `patients` | 530 / **39** | | `patient_medications` | 511 / **1** |
+| `providers` | 134 / **38** | | `encounters` | 451 / **1** |
+| `coding_suggestions` | 13 / **13** | | `patient_allergies` | 321 / **1** |
+| `document_versions` | 13 / **13** | | `appointments` | 280 / **1** |
+| `authorizations` | 24 / **8** | | `encounter_notes` · `encounter_vitals` | 147 · 177 / **1** |
+| `charge_master` | 311 / 2 | | `payment_transaction` · `pos_orders` | 55 · 56 / **1** |
+
+**The boundary falls exactly between configuring the system and running a clinic.** And the single producer is
+the same identity in every clinical table: **`uat-harness@esarks.com`, role `admin`** — 439 of 451 encounters,
+274 of 280 appointments, 147 of 147 notes, 988 of 988 problems.
+
+> **⇒ THE SYSTEM HAS BEEN CONFIGURED BY MANY AND OPERATED BY ONE — a test harness authenticating as an
+> administrator.**
+
+**A second measurement sharpens it into a question for the founder.** The `users` table holds **140 accounts
+across exactly five roles: `admin` (103), `org_admin` (28), `viewer` (5), `front_desk` (3), `biller` (1).**
+**There is no clinical role.** And `providers` (134 rows) has **no user-link column at all** — providers are
+directory entries, not accounts.
+
+**⚠ I am NOT calling this a defect.** Small practices commonly run clinicians as admins, and the role model
+may be deliberate. **The question it raises is a pilot-readiness one and it belongs to the founder and the
+clinical lead:** *which account does a clinician actually use during the pilot?* **What I can state as
+measured is the second half: whatever that account is, it has never created a clinical record.**
+
+**Why this belongs next to the 4-of-9 score.** It explains the shape of everything else in this document
+without contradicting any of it — the enforcement criteria pass because refusal logic is real and tested;
+the journey criteria are unmet because **no journey has ever been run by a non-harness caller.** It converges
+with the register from an unrelated direction (`dlpVerdict` null on all 33 tickets) and with §8.2 (clinical
+routes with complete write paths that nothing populates). **Three independent measurements, one conclusion:
+the platform is well-enforced and largely unexercised.**
 Note that the four met are *platform integrity* criteria; **the three unmet are the ones a clinic owner would
 call "using the system."**
 
