@@ -1180,11 +1180,32 @@ gets reported as finished, which is the reporting error §2 exists to prevent.
 > not the board suppression counters, not the tenancy repair, not `OAS-TKT-0032`'s checkout fix. **Every gate,
 > proof and measurement in this document — mine included — describes the local artifact.**
 >
+> **⭐ But "4,801 commits" is the wrong unit, and measuring the right one shrinks the problem substantially.**
+> Classified, the gap is **~90% coordination artifacts, documents and tooling** — 6,338 handoff changes, 1,897
+> doc, 1,595 tooling. **Product code is 4.1%.** And counting *distinct files that actually differ* rather than
+> changes:
+>
+> | Distinct files differing, deployed → candidate | |
+> |---|---:|
+> | **Product route modules** | **202** |
+> | Router | **1** |
+> | **Migrations** | **63** |
+> | Generated CRUD | 109 |
+> | Tests | 109 |
+> | **Product-only total** | **267** |
+>
+> ⇒ **The deployable delta is 267 distinct product files and 63 migrations — not 4,801 of anything.** That is
+> a real body of work and a countable one, and it is far more tractable than the commit count implies.
+>
+> **⚠ The 63 migrations are the schedule risk, not the 202 files.** Route modules are replaced wholesale by a
+> build; **ordered schema evolution applied against a live database is where long-gap deployments actually
+> fail**, and this programme has already had migrations withdrawn from a baseline once (§8.4).
+>
 > **What it means for the schedule:** the 81–200 engineer-day range reaches a **proven local pilot**. There is
-> a **second, unestimated body of work** between that and anything a clinic touches — closing a 4,801-commit
-> gap through a pipeline whose current output is staging, cut from a dirty tree. ⛔ **I am NOT estimating it:
-> I have not examined the deploy path, its gates, or what breaks across those commits, and a number produced
-> without that would be worthless. What I can say is that it is not zero and not inside the published range.**
+> a **second body of work** between that and anything a clinic touches. ⛔ **I am still NOT estimating it — I
+> have not examined the deploy path, its gates, or what breaks across those 63 migrations.** **But it is now
+> bounded and countable rather than unknown, and the honest headline is "267 product files and 63 migrations
+> behind," not "4,801 commits behind."**
 >
 > ⚠ **One provenance oddity, flagged not alleged:** the same block reads `version: 3.1.448+build.`**`2263`**
 > while `buildNumber` reads **`2261`**. The two fields may count different things by design; by the
