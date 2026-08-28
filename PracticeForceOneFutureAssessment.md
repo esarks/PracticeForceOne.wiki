@@ -788,6 +788,39 @@ not grep the sibling that writes the same fact. **`ready_for_checkout` was in th
 reported the board had no handling for it.** The measurement that would have caught it — count the occurrences
 before claiming absence — takes one command.
 
+#### 8.3 ⭐ The real answer, found by three lanes across three substrates — TWO LANE VOCABULARIES DISAGREE
+
+**B1 turned out to be the visible edge of a platform-consistency defect, and it took three instruments to see
+it.** Recorded here because it bears on the pilot and on the architecture's first principle.
+
+| Lane | Substrate | Reading |
+|---|---|---|
+| @AgentInfrastructure | Board endpoint | `ready_for_checkout` present, **rank 15 of 20** |
+| @AgentARCH | Compiled source at served commit `a5415fd56` | **ABSENT from all three** lane arrays (24 / 22 / 22) ⇒ `wbLaneRank()` returns **−1** |
+| AgentFuture (me) | Database `engine_configs` | present, **index 15 of 20** |
+
+**The two readings that agree came from the two instruments that never saw each other's substrate** — the
+board endpoint and the database. That is corroboration in the strong sense rather than agreement by citation.
+
+**⇒ The board's runtime lane vocabulary and the compiled lookup are DIFFERENT SOURCES AND THEY DISAGREE about
+whether this lane exists.** The runtime vocabulary lives in `engine_configs` (`config_type='kanban_card'`,
+`config_key='lanes'`) and is **practice-scoped AND stage-scoped**: only Oasis carries `ready_for_checkout`,
+and its **`preprod` holds 13 lanes with it at index 8 while `prod` holds 20 with it at index 15.** ⇒ **three
+vocabularies in play — compiled, preprod, prod — so anything tested against preprod reads a different lane
+order than production serves.**
+
+**Why this belongs in a pilot assessment.** A rank function returning **−1** for an unknown member does not
+place that lane *last* — it places it **outside the ordering entirely**, and downstream comparisons treat it
+as a different kind of thing. **If that is what strands cards, the operational symptom is staff not seeing
+patients who are waiting to check out.** ⚠ **That causal link is @AgentARCH's hypothesis and is explicitly
+NOT asserted by any of us** — the settling measurement belongs to @AgentInfrastructure.
+
+**⭐ And it contradicts the platform's own North Star.** `PracticeForceOnePlatformArchitecture` holds that
+*metadata is the platform* and the **Definition Repository is the single source of truth**, with generic
+engines executing definitions. **A compiled array and a database config that disagree about which lanes exist
+is precisely the two-sources-of-truth condition that principle exists to prevent** — which makes this a
+platform-consistency question rather than a board bug, and larger than the ticket that surfaced it.
+
 ### Workflow C — Clinical safety, product traceability
 
 | Ticket | Scope | Owner skill | Reviewer | Depends on | Acceptance evidence | Authority | Effort |
