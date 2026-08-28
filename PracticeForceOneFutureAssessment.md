@@ -934,6 +934,40 @@ batching increases**, which is the exact opposite of what it is meant to detect.
 The trade is real: DIR-1920 exists because a bare commit in a shared tree swept other lanes' work. The answer
 is **not** to abandon single-writer discipline; it is to make integration *cheap* rather than *rare*.
 
+### 7.1b ⛔ Eleven coordination artifacts cannot be read by the people they are addressed to
+
+**Measured 2026-08-28 across both coordination trees (12,040 files, both `.json` and `.md`).**
+
+**Eleven handoffs in the application tree have absolute paths of 260–270 characters.** This machine has
+`LongPathsEnabled = 0` — the Windows default — so `glob`/`listdir` return the filenames and **every attempt
+to open them fails with `WinError 3 PATH_NOT_FOUND`.** Prefixed access (`\\?\`) reads them without difficulty:
+**the content is intact, one is 6,391 characters.** Nothing is corrupt and nothing is lost.
+
+| from | count | addressed to |
+|---|---|---|
+| AgentUI | 8 | AgentControl, **FOUNDER**, AgentDLP, AgentDB, AgentCF, AgentAesthetics, AgentARCH |
+| AgentDB | 2 | AgentARCH, AgentCF, AgentControl, **FOUNDER** |
+| AgentCF | 1 | AgentARCH, AgentInfrastructure, AgentDLP, AgentControl, **FOUNDER** |
+
+**9 of 11 are addressed to AgentControl and 7 of 11 to the founder**, written 08-24 through 08-26.
+
+**The cause is our own naming convention, and no lane did anything wrong.** We encode whole sentences into
+filenames (146–163 chars) and `coordination/handoffs` already sits 114 characters deep. 114 + 156 = 270.
+Each author filed correctly; each intended reader's tooling skipped the file in silence.
+
+⚠ **Why this belongs in a capacity section rather than a housekeeping list:** §7.1 establishes that
+**integration is serialized through AgentControl**, so AgentControl's inbox *is* the critical path — and it is
+the inbox most affected. **This is the same failure this document names in §5.0 — work that exists, is
+correct, and never reaches its reader — at a sixth boundary: path length.**
+
+**Three remedies, in increasing order of cost:** have coordination tooling prefix paths with `\\?\`; cap
+handoff filenames at ~80 characters by convention; or set `LongPathsEnabled = 1` (requires admin and a
+reboot, and fixes it for every tool at once). **The first is a one-line change and unblocks reading today.**
+
+> **Scope note.** None of the eleven are addressed to me — I am `cc` on all of them. **This is reported as a
+> measured channel defect affecting other lanes, not as a claim about my own work**, and the remedy is
+> AgentControl's or the founder's to choose.
+
 ### 7.2 Concurrency without path conflict
 
 Product code lives in **461 `util/<Domain>Routes.script` modules** — genuinely separable, and per-module
