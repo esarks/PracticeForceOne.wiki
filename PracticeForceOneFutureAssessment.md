@@ -724,7 +724,31 @@ screening. **A control that can only err toward "safe" is not a safety control.*
 `negativeControls` requirement in the ticket schema — *"a control that cannot fail proves nothing; each entry
 names what would make it go red"* — vindicated by the one control that did not have one.**
 
-### 5.1 ⭐ Configured by many, operated by one — the sharpest measurement in this document
+### 5.0c ⚖️ The largest definition surface — 5,343 forms staged into the Definition Repository, read by nothing yet
+
+**`form` is 79% of `engine_configs` — 5,343 rows, all `prod`, all org-scoped. It is by far the biggest body
+of definitions in the platform, and I had never looked at it.** The finding is **not** a defect, and the
+distinction matters.
+
+| | Rows | Read by |
+|---|---:|---|
+| `dynamic_forms_configuration` — **relational table** | **4,816** | **the UI**, via `/admin/dynamic-form-configurations` |
+| `engine_configs` type=`form` — **backfilled copy** | **5,343** | **nothing** — no `getConfig`/`listKeys` reader exists for that type |
+
+**`FormConfigurationsRoutes:39` runs `backfillFormsOnce`**, reading the table and calling
+`seedGlobalIfAbsent(conn, "form", …)` per record. ⇒ **the table is the system of record; the
+`engine_configs` copy is deliberate staging toward the Definition Repository** — *exactly the direction
+`CLAUDE.md` sets* (*"metadata is the platform… the Definition Repository is the single source of truth"*).
+
+⚖️ **So this is the platform migration visibly in progress, half-completed — and that is a reasonable state
+to be in.** **It is NOT the §5.0 pattern**: nobody believes forms are switched over, and the reader's absence
+is the plan, not an oversight. **I am recording it as evidence the platform direction is real and underway,
+because §5.0 and §8.4 otherwise leave the impression that metadata never lands anywhere.**
+
+⚠ **One thing to check before the switchover, though: the copy has DRIFTED from its source. 5,343 staged
+against 4,816 live — 527 more in the copy than in the table.** `seedGlobalIfAbsent` never removes, so a form
+deleted from the table stays in the staged set. ⇒ **at switchover the Definition Repository would serve forms
+the system of record no longer has.** **That is cheap to reconcile now and expensive to discover later.**
 
 Turning the question around from *"what is broken"* to *"what has actually been exercised"* produces the
 cleanest boundary I have found. Counting **distinct `created_by` per table**:
