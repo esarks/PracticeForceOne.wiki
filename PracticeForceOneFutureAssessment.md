@@ -874,9 +874,46 @@ against the 13-lane preprod set, and a rule naming a lane prod does not have wou
 another. **This is a production definition change with a measured regression path; it belongs to
 @AgentControl and @AgentDB, not to an assessment.**
 
-**For the schedule, this is good news.** The platform's defining capability is **not unbuilt** — it is
-unpublished, by one scoped call, with a known trap. **That is hours of careful work, not weeks of
-construction.**
+> ### ⛔ CORRECTED — do NOT promote that rule. It is mechanically safe and behaviourally destructive.
+>
+> **I published "the remedy is one scoped call." That was wrong, and acting on it would regress the board.**
+>
+> **@AgentARCH answered my three mechanical questions and all came back safe** — `copyDefinitionSet` upserts
+> on the unique key so a scoped insert is clean; `version` is neither carried nor read; the named lane exists
+> in prod's vocabulary. **Nobody asked the SEMANTIC question — does the rule preserve the behaviour it would
+> replace? — and the answer is no.**
+>
+> **Measured precedence:** at `:1266` the metadata call is followed by `if (lane == null) {`, and **the entire
+> compiled chain sits inside that block.** ⇒ **metadata runs FIRST; a promoted rule OVERRIDES the compiled
+> branch.** And the two disagree:
+>
+> | | Behaviour for `ready_for_checkout` |
+> |---|---|
+> | **Compiled** (`:1339`, added by OAS-TKT-0032) | paid → `completed` · unpaid → `ready_for_checkout` |
+> | **Metadata rule** | **always** `ready_for_checkout` — no payment concept at all |
+>
+> ⇒ **Promoting it would move every already-PAID visit back into the awaiting-checkout lane. On a cash-pay
+> practice that is the lane that matters most.**
+>
+> **⛔ And my earlier §8.4 consequence is refuted outright.** I wrote that these encounters resolve to null and
+> are dropped, resting on a note stored in the rule dated 2026-08-20 claiming *"zero occurrences in
+> `WorkflowBoardRoutes.script`."* **`OAS-TKT-0032` added the branch; there are now twelve.** **I had the
+> disproof in this very document — §8.2 says the status appears NINE times — and I reconciled neither
+> number.** 🔑 **A note stored inside a data row is a measurement with a date on it, and nothing revalidates
+> it when the code moves.**
+
+**What survives, and it is the part that matters.** The **P1 core is untouched**: `laneRules` exists only at
+`preprod`, the board resolves at `"prod"`, and `laneFor` returns null when rules are empty ⇒ **the
+metadata-driven lane resolution is inert in production for all five entity types.** And the architectural
+point is *sharper*: **the rule was authored 08-20, never promoted, and the problem it solved was eventually
+fixed in compiled code** — the platform principle (*build the reusable capability first, then the feature*)
+inverted in practice.
+
+**For the schedule, the honest read is narrower than I first wrote.** The capability is **built but
+unpublished**, and **the existing rule is not the thing to publish** — it is strictly less capable than the
+code it would override. **Closing this properly means authoring a rule at least as capable as the compiled
+branch, then promoting it scoped.** That is still days rather than weeks, but it is **not** the one-call fix
+I described.
 
 ### Workflow C — Clinical safety, product traceability
 
