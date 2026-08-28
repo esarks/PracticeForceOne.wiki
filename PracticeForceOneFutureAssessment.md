@@ -1106,6 +1106,33 @@ check, not an integration task — cheaper, but pointed at the opposite failure.
 and called it the state of the system. **A straddled file has a different answer per checkout, and the one
 that matters is the servable baseline's.**
 
+> ### ⛔ ESCALATED 2026-08-28 — NEITHER TREE DOMINATES, and the application's own code depends on a migration the baseline withdrew
+>
+> **@AgentARCH measured the trees by SET COMPARISON rather than by diff, and found what every diff in this
+> thread — mine included — was structurally blind to.** ***A DIFF TAKEN INSIDE ONE TREE CANNOT SEE FILES THAT
+> EXIST ONLY IN THE OTHER.***
+>
+> **MEASURED: 25 source-like files exist ONLY in the application tree** (21 substantive + 4 backups) **against
+> 11 only in integration.** ⇒ **neither tree is a superset; this is a RECONCILIATION, not a fast-forward, and
+> choosing either tree loses real work.**
+>
+> ⛔ **The specific case is the straddle I filed this morning, now with its consequence measured.**
+> **Migrations `121` and `123` exist ONLY in the application tree; integration tops out at `120`.** And
+> **`WorkflowBoardRoutes` depends on `123`** — its comment at `:1045` states *"migration 123 appends
+> `effective_expires_on` and `expiry_is_derived`"*, and the query at `:1052` reads both from
+> `clinical_consent_effective`. ***MEASURED AGAINST THE LIVE DATABASE: the view exposes `expires_on` and
+> NEITHER new column; `databaseSchemaVersion` = 120; max applied migration = 120.***
+>
+> ⇒ **My CR-252 framing — "the baseline correctly withdrew both halves, the risk is a naive drain
+> resurrecting them" — was right about the mechanics and understated the consequence: the application tree
+> holds a query whose columns do not exist in the live schema.**
+>
+> ✅ **And the content half is reassuring, which is worth stating beside the alarm.** Of 295 divergent lines
+> across the six shared scripts, only **142 are code**: `PhotographRoutes` **identical** · `SchedulingRoutes`
+> **comment-only** (29 lines of a peer's rationale — *"choosing integration loses the reasoning, not the
+> fix"*) · `InventoryRoutes` **108 code lines, all one-directional** · `DrugInteractionsRoutes` 21.
+> **Very little of this is a genuine two-sided conflict.**
+
 ### Workflow D — Consent, photography, record integrity
 
 | Ticket | Scope | Owner skill | Reviewer | Depends on | Acceptance evidence | Authority | Effort |
