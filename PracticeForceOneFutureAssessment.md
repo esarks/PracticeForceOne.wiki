@@ -28,10 +28,31 @@ with when this document was commissioned.
 **Three measurements, taken from three different substrates, say the same thing.** *(1)* **Every clinical
 workflow table has exactly ONE distinct creator — `uat-harness@esarks.com`, an admin test harness — while
 setup tables have 39, 38, 72.** The system has been **configured by many and operated by one**. *(2)*
-**`dlpVerdict` is null on all 33 tickets and the behavioural-proof event has never fired once in the
-programme's history** — so nothing has been *proven*, only landed. *(3)* **The pilot's checkout lane is
+**`dlpVerdict` is null on all 33 tickets and the ticket register has never recorded a behavioural verdict** —
+**⚠ but see the correction below: "so nothing has been *proven*, only landed" was too strong and is
+withdrawn.** *(3)* **The pilot's checkout lane is
 absent from the default 78 of 85 practices receive, and absent from the second pilot practice's own
-configuration.** ⇒ **the enforcement is real; the exercising has not happened.**
+configuration.** ⇒ **the enforcement is real; the exercising is far thinner than it should be.**
+
+> ### ⚠ CORRECTION 2026-08-28 — measurement (2) overstated its conclusion, and this is the document's headline
+>
+> **`dlpVerdict` non-null on 0 of 33 `OAS-TKT` tickets: RE-VERIFIED, still exactly true.** What does not
+> follow is *"nothing has been proven."* **Behavioural proof HAS occurred, and is recorded where the ticket
+> register cannot see it:**
+>
+> - **`WI-UI-005`** — *Consent presentation and signature UI inside the encounter* — status
+>   **`DLP-PASSED-BROWSER-LIFECYCLE`**, `evidenceTier: **BEHAVIORALLY-PROVEN**`
+> - **`MEDSPA-TEN-001`** and **`MEDSPA-TEN-002`** — both **release blockers** on cross-practice writes —
+>   **`VERIFIED-CLOSED-BY-DLP`**
+>
+> 🔑 ***I READ A NULL FIELD IN THE ONE REGISTER I COULD QUERY AND CONCLUDED THE ACTIVITY HAD NEVER HAPPENED
+> ANYWHERE.*** With **73% of tracked work in a register that cannot be queried** (§6), a null in the other
+> quarter is **absence of evidence in my instrument, not evidence of absence in the programme.**
+>
+> **What survives, and it is still the finding:** **1 item of 123 carries `BEHAVIORALLY-PROVEN`**, and only 4
+> carry an `evidenceTier` at all. **The exercising is genuinely thin — it is not zero, and "zero" was a
+> statement about my instrument.** The `OAS-TKT` ladder remains the gate, and it has never recorded a verdict;
+> that fact is unchanged and still matters.
 
 **The activity picture that produced the original headline still holds.** In the nine days from 2026-08-19 to
 2026-08-27 the fleet made **4,323 commits**, cut **140 candidate images**, issued **26 browser-day start
@@ -646,7 +667,13 @@ exists, is correct, and was built by someone who believed they had shipped it.
 engineering capacity. **Work that is finished-but-unpropagated is invisible to every progress measure the
 programme has** — it looks done in the register, done in the commit history, and done to its author. **It is
 only detectable by asking what the RUNNING system actually has**, which is exactly the question the
-`dlpVerdict` gate exists to force and which has never once been answered.
+`dlpVerdict` gate exists to force, **and which that gate has never once recorded an answer to.**
+
+> ⚠ **Precision added 2026-08-28.** *The gate* has never recorded an answer — 0 non-null of 33, re-verified.
+> **But the QUESTION has been answered several times outside it**: `HO-UI-707` fetched five assets from the
+> running image and inspected the bytes a browser receives; `WI-UI-005` passed a DLP browser lifecycle and is
+> `BEHAVIORALLY-PROVEN`. ⇒ **the defect is that the gate does not CAPTURE the proving that happens, not that
+> no proving happens.** That is a smaller and much cheaper problem than the one this paragraph implied.
 
 ⭐ **And it explains the document's central paradox:** the platform is genuinely well-built and genuinely
 undemonstrated. **Both are true because building and propagating have come apart.**
