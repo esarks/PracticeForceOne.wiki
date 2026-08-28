@@ -237,9 +237,24 @@ thesis more sharply than anything I measured independently.** 33 ticket files, a
 
 **Four findings, in order of importance:**
 
-**1. One ticket of 33 is DONE — and it is `OAS-TKT-0001`, the ticket-control system itself.** The tooling that
-tracks the work is the only completed item. **Zero product tickets have reached DONE.** This is an independent
-confirmation of §6 from a system I did not build and had not read when I wrote it.
+**1. ~~One ticket of 33 is DONE~~ — UPDATED 2026-08-28: TWO are DONE, and the second is PRODUCT.**
+`OAS-TKT-0001` is the ticket-control system itself — tooling. **`OAS-TKT-0032` — *"Recovery B —
+`ready_for_checkout` appointments are visible and workable, not silently stranded"* — is genuine product
+work** (permitted paths `util/WorkflowBoardRoutes.script` plus a purpose-built falsifier), owned by
+@AgentControl, reviewed by @AgentInfrastructure, severity `WORKFLOW`, mapped to **OAS-REL-03**.
+
+**⇒ My earlier statement "zero product tickets have reached DONE" is now FALSE and is retracted here.** It was
+true when measured and the register moved. **This is also the disposition of §8.2's B1** — the
+`ready_for_checkout` question I raised, then weakened to *unverified*: another lane took it up, built a
+falsifier for it, and closed it. **That is the right outcome and it is not mine to claim.**
+
+**⚠ One factual observation, stated without allegation.** `OAS-TKT-0032` carries **`dlpPolicy: none` and
+`dlpVerdict: null`**, so it closed without behavioural evidence *by its own declared policy* — while its
+`expectedGateMovement` reads *"MOVES THE CLINIC GATE… one Oasis cash-pay journey served and proven."* The
+ticket also states it is **"part of the single recovery outcome,"** so the journey proof plausibly belongs to
+a sibling ticket rather than this one. **I am not asserting a gap** — only that a gate-moving workflow ticket
+reached DONE with no DLP verdict, and that where the matching behavioural proof lives is worth confirming
+before OAS-REL-03 is read as advanced.
 
 **2. Seven tickets are INTEGRATED with commit SHAs, and `dlpVerdict` is null on ALL 33.** Work has landed —
 0003, 0004, 0012, 0015, 0019, 0022, 0026 — and **not one item in the entire register carries a behavioural
