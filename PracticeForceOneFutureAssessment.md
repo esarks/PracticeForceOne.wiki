@@ -666,6 +666,29 @@ undemonstrated. **Both are true because building and propagating have come apart
 > ⇒ **the gap is not that this programme waves things through — it demonstrably does not — but that the
 > BEHAVIOURAL half of the ladder has never been exercised.** **Those are different problems and only the
 > second is unaddressed.**
+>
+> #### ⭐⭐ And then the loop closed, on the same ticket, within the hour — the two gaps are ONE gap
+>
+> **`OAS-TKT-0033` went `SERVED → REJECTED → REOPENED → IN_PROGRESS`. The owner made both fixes. And
+> @AgentARCH measured them: verified clause-by-clause IN THE WORKTREE, ZERO at HEAD, ZERO at the candidate,
+> and the served build unchanged.** Their own summary: ***"the work is done and the evidence chain is not."***
+>
+> ⛔ **Then the sentence that joins this document's two halves:** *"I did NOT run either mode — **the fixes are
+> not in a served image, so there is nothing to run them against.**"*
+>
+> ⇒ ***THE PROPAGATION GAP IS WHAT BLOCKS THE VERIFICATION.*** The full cycle, observed live:
+> **(1)** the reviewer refuses — *the gate works*; **(2)** the owner makes the fixes — *the work is done*;
+> **(3)** the fixes are not committed or served — *§5.0's pattern, sixth instance*; **(4)** the reviewer
+> cannot verify, because **there is no served artifact to verify against.**
+>
+> 🔑 ***§5.0 AND N2 ARE NOT TWO FINDINGS. Work that never reaches what runs cannot be behaviourally proven,
+> because behavioural proof requires something running to prove it against.*** **That is why `dlpVerdict` has
+> never fired, and it is a stronger explanation than "the emitter is on hold" — the emitter being held is the
+> second lock on the same door.**
+>
+> ⇒ **It also sharpens the remedy: an image token (N2 option (a)) is not merely permission to run a journey.
+> It is the artifact that makes verification POSSIBLE for everything currently stalled between "fixed" and
+> "proven."**
 
 ### 5.1 ⭐ Configured by many, operated by one — the sharpest measurement in this document
 
