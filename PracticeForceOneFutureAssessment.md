@@ -1197,9 +1197,25 @@ gets reported as finished, which is the reporting error §2 exists to prevent.
 > ⇒ **The deployable delta is 267 distinct product files and 63 migrations — not 4,801 of anything.** That is
 > a real body of work and a countable one, and it is far more tractable than the commit count implies.
 >
-> **⚠ The 63 migrations are the schedule risk, not the 202 files.** Route modules are replaced wholesale by a
-> build; **ordered schema evolution applied against a live database is where long-gap deployments actually
-> fail**, and this programme has already had migrations withdrawn from a baseline once (§8.4).
+> **⚠ I called the 63 migrations "the schedule risk." Inspected, they are the SAFEST part of the gap.**
+>
+> | Property | Measured |
+> |---|---|
+> | Numbering | **058 → 120, all 63 numbered, CONTIGUOUS** (120−58+1 = 63 — no gaps, no duplicates) |
+> | Applied-migration tracking | **Exists** (`schema_migrations`, established at `008`) |
+> | Genuinely destructive operations | **ONE** — `092`, a guarded `DROP COLUMN IF EXISTS` retiring a superseded conversion field |
+>
+> ⛔ **My destructive-operation grep was mostly false positives, and the direction is instructive.** The three
+> `TRUNCATE` hits are: `079`, the English word *"truncates"* about **numeric precision**; and **`117` and
+> `118`, which are migrations that REFUSE truncate — they ADD immutability guards to append-only and audit
+> tables.** ⇒ **two of my three "destructive" hits were protections against destruction.** `062`'s "DROP
+> TABLE." is prose; `083`'s is a comment explaining why a column *cannot* be dropped. **The "43 files with NOT
+> NULL" are `CREATE TABLE` column definitions, which are harmless.**
+>
+> ⇒ **An ordered, contiguous, tracked migration set with one guarded drop is close to the best case for a
+> long-gap deployment.** Route modules are replaced wholesale by a build; **the schema path is the part I would
+> now worry about least.** ⚠ **Bound: I classified by grep and inspected the hits, but I did not read all 63
+> migrations end to end, and I did not attempt to apply them to anything.**
 >
 > **What it means for the schedule:** the 81–200 engineer-day range reaches a **proven local pilot**. There is
 > a **second body of work** between that and anything a clinic touches. ⛔ **I am still NOT estimating it — I
