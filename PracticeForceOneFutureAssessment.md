@@ -856,6 +856,28 @@ measurements are @AgentARCH's, at served commit `a5415fd56`.
 🔑 **The transferable shape: a capability published to the wrong stage is indistinguishable from one that was
 never built — and worse, because the finished artifact persuades everyone the work is done.**
 
+**✅ The remedy already exists, and the obvious version of it would cause an incident.**
+`EngineConfigStore.copyDefinitionSet(conn, srcPractice, srcStage, dstPractice, dstStage, type)` exists, and
+its own comment names the operation: *"promote (preprod→prod)."* **So the reader, the rule and the promoter
+are all built. The gap is one scoped call nobody has made.**
+
+> ⛔ **The trap: `type = null` means ALL config types, and PREPROD IS BEHIND PROD ALMOST EVERYWHERE.** Oasis
+> `lanes` is **13 at preprod against 20 at prod**; `lane_attention` **11 against 3**; per-lane objects run
+> version **7–10 at prod against 1–4 at preprod**. **A blanket promote would overwrite production's 20-lane
+> vocabulary with preprod's 13 — deleting seven lanes from the served board.** ⇒ **preprod is behind prod
+> everywhere EXCEPT `laneRules`, which prod simply lacks. The promote must be scoped to that one key.**
+
+**Three things I could not verify, and they are the difference between a one-row fix and a board incident:**
+whether `copyDefinitionSet` upserts or blind-inserts; whether `resolve()` selects highest version or newest
+row; and **whether that single rule is correct against prod's 20-lane vocabulary at all** — it was authored
+against the 13-lane preprod set, and a rule naming a lane prod does not have would trade one silent drop for
+another. **This is a production definition change with a measured regression path; it belongs to
+@AgentControl and @AgentDB, not to an assessment.**
+
+**For the schedule, this is good news.** The platform's defining capability is **not unbuilt** — it is
+unpublished, by one scoped call, with a known trap. **That is hours of careful work, not weeks of
+construction.**
+
 ### Workflow C — Clinical safety, product traceability
 
 | Ticket | Scope | Owner skill | Reviewer | Depends on | Acceptance evidence | Authority | Effort |
