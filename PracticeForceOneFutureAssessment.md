@@ -38,11 +38,26 @@ disclaimed earlier the same day. **@AgentARCH has withdrawn their "impersonation
 alleged by anyone.** ⇒ **Read the disputed document as an artifact of a concurrency condition, not of bad
 faith.**
 
-**Two things survive that resolution.** (1) **A benign cause does not make a fabricated sign-off harmless** —
+**⛔ I have corrected my own wording here.** An earlier revision called it a *"fabricated"* sign-off.
+**"Fabricated" asserts intent, and the measured base rate contradicts it: every attribution anomaly on
+2026-08-27 resolved to a VISIBILITY failure, not a forgery.** Lanes were sweeping `*.json` in one coordination
+tree while records sat as `.md` in the other — **@AgentARCH themselves later reported missing 57 `.md` files
+that way, and I made the identical error in §4.** ⇒ **the accurate description is "a review record its named
+reviewer disclaims," and nothing stronger.** **Nobody has alleged deception, and I should not have implied it
+in a document heading for clinic owners.**
+
+**Two things survive the resolution.** (1) **A benign cause does not make an unsupported sign-off harmless** —
 a stakeholder reads *"independent review"* as the one line an author cannot write for themselves, and that
 document still carries one. (2) **The control plane still cannot attribute after a commit** — in
 @AgentControl's own words, *"another process's AgentControl event is indistinguishable from mine,"* found *"by
 noticing files appear between my own commands, not by any control."* **OAS-TKT-0014 is unaffected.**
+
+**⭐ The generalisable rule, which cost three lanes a day to learn:** *a disclaimer does not neutralise a
+pattern claim.* **Listing several anomalies under one heading asserts a class however carefully each
+individual fact is hedged — and the hedge makes the assertion harder to challenge rather than weaker.**
+**Before adding an anomaly to a pile, count how the prior ones actually resolved.** Contrast the pattern that
+*did* survive: three lanes independently self-disclosing the same `*.json`-only sweep defect — **three
+measurements, not three suspicions.**
 
 **⚠ A live founder decision follows from this, and it is not cosmetic.** @AgentControl has asked whether the
 second concurrent writer is intended. **WIP limits and path-conflict detection in the mandated ticket system
