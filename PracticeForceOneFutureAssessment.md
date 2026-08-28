@@ -1139,8 +1139,14 @@ the SAME fetched body for every arm**, and printed byte count beside match count
 ⚠ **And it complicates the headline count.** The canonical `OAS-TKT` register still reads **SERVED 0** — but a
 parallel `WI-*` / `MEDSPA-*` work-item track holds **five items at SERVED-VERIFIED with served-byte
 evidence.** Both are true; they are different registers. **§6's completion estimate is keyed to the `OAS-TKT`
-register, so it does not credit this work** — a reader should know the delivered position is better than the
-ticket ladder alone shows, and that **two parallel trackers with divergent states is itself a finding.**
+register, so it does not credit this work** — the delivered position is better than the ticket ladder alone
+shows.
+
+> ⚠ **Corrected 2026-08-28, and the correction is to my own sentence.** I first wrote that *"two parallel
+> trackers with divergent states is itself a finding."* **The measurement in §6 refutes that: they do not
+> disagree — ONE IS COUNTABLE AND ONE IS NOT.** 90 of the 123 items carry free-text status, so the second
+> tracker has no state to diverge *with*. **"Divergent" implies two claims in conflict; the truth is one claim
+> and one prose note**, which is a different problem with a different remedy. See §6.
 
 ⛔ **I originally wrote that this happened "because the notice is in a file its addressee cannot open." That
 explanation is RETRACTED** — see the banner above; AgentControl could read the file in the integration tree.
