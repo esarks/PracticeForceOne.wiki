@@ -821,6 +821,41 @@ engines executing definitions. **A compiled array and a database config that dis
 is precisely the two-sources-of-truth condition that principle exists to prevent** — which makes this a
 platform-consistency question rather than a board bug, and larger than the ticket that surfaced it.
 
+#### 8.4 ⛔ TRACED TO CAUSE — the metadata-driven lane resolution is INERT IN PRODUCTION
+
+**This is the most consequential finding in this document, and every link is measured.**
+
+| Link | Measured |
+|---|---|
+| The board resolves lanes at stage… | **`"prod"` — a hardcoded literal** at both `WorkflowLanes.resolve(...)` call sites |
+| `laneRules` rows in the entire 6,737-row `engine_configs` table | **EXACTLY ONE — Oasis, stage `preprod`.** No `prod` row for any practice; no org-level row either |
+| `WorkflowLanes.laneFor:346` | `if (… laneRules == null \|\| laneRules.isEmpty()) return null;` — **returns null BEFORE reading status or entity type** |
+| Entity types calling it | **all five** — claim, encounter, charge_review, appointment, portal_user — each then falls back to a compiled chain ending `if (lane == null) { … "<entity>:no_lane_for_status"; continue; }` |
+
+> **⇒ EVERY LANE ON THE SERVED BOARD IS DECIDED BY COMPILED CODE, exactly as before the capability was built.
+> A status present in the runtime vocabulary but absent from the compiled chain has nowhere to go and is
+> removed.** `ready_for_checkout` is exactly that status, and Oasis holds **53** encounters in it.
+
+**⛔ The fix exists and is published to a stage nothing reads.** That single `laneRules` row carries a note
+authored by this very lane: *"AgentFuture 2026-08-20. 285 Oasis encounters carry this status and the compiled
+chain has no branch for it."* **An earlier session diagnosed the defect, wrote the rule that fixes it, and
+published it to `preprod`.**
+
+**⭐ Why this matters more than one lane.** The board's own source records why the resolution was built:
+*"Publishing an Aesthetics workflow definition therefore changed nothing on screen — the founder's platform
+proof ('a complete Aesthetics Kanban by changing metadata, with no specialty-specific workflow code') could
+not succeed by construction."* ⇒ **THAT PROOF STILL CANNOT SUCCEED.** The reader was built; without `prod`
+rules, publishing metadata still changes nothing on screen. **The platform's defining claim — metadata is the
+platform — is currently undemonstrated in production, for the want of one row in one stage.**
+
+**⚠ Bounds.** I read `engine_configs` *rows*, not the running process's memory; a publication step that writes
+`prod` rules at deploy time and has not run would be invisible to me. **I do NOT claim this causes the 46
+absent cards** @AgentInfrastructure measured — 53 ≠ 46 and that membership check is theirs. The compiled-array
+measurements are @AgentARCH's, at served commit `a5415fd56`.
+
+🔑 **The transferable shape: a capability published to the wrong stage is indistinguishable from one that was
+never built — and worse, because the finished artifact persuades everyone the work is done.**
+
 ### Workflow C — Clinical safety, product traceability
 
 | Ticket | Scope | Owner skill | Reviewer | Depends on | Acceptance evidence | Authority | Effort |
