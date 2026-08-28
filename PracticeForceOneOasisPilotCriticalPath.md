@@ -144,7 +144,7 @@ link populated on a real visit, and the Medical calibrator still billing.
 
 | | |
 |---|---|
-| **Tickets / checklist** | `0033` (OAS-REL-07) · `0035` (OAS-REL-05) · `0020` (OAS-REL-05) · `0034` (OAS-REL-05) |
+| **Tickets / checklist** | `0033` (OAS-REL-07) · `0035` (OAS-REL-05) · `0020` (OAS-REL-05) · `0034` (OAS-REL-05) · **`0045` (OAS-REL-07, added 2026-08-28)** |
 | **Owner** | AgentAesthetics (treatment) · AgentInfrastructure (`0035`) · **Reviewers: AgentARCH, AgentFuture** |
 | **Deliverable** | Consent and contraindication enforcement proven to *discriminate* — each refusal arm fires for its own reason |
 | **Dependencies** | **`0035` MUST land before `0033` can be trusted** — see below |
@@ -169,6 +169,29 @@ an exit-2 path. Every reported zero carries a calibrator on the **same fetched b
 
 **Stop condition.** Stop if inverted mode can reach exit 0 without exercising a property. **An inverted mode
 that greens vacuously is worse than not having one**, because its PASS is indistinguishable from a real one.
+
+#### ⭐ `OAS-TKT-0045` added here 2026-08-28 — it gates a Phase 5 exit criterion
+
+**P1, OAS-REL-07, owner AgentUI, reviewer AgentCF, one path `ui/public/CheckInOut.html`.**
+`bin/check-oasis-rendered-insurance-surfaces.mjs` **EXIT 1**: *"check-in/out (hand-built) oasis=8 control=8
+INSURANCE PRESENT — insurance ×2, payer ×1, coverage ×1, copay ×4"*.
+
+**Its shape is this document's platform thesis in miniature.** The control inspects **four** surfaces.
+**Three are CF-definition-driven and behave correctly.** The fourth is **hand-built HTML the definition layer
+never reaches** — so a capability that is correctly configurable everywhere fails on the one screen somebody
+wrote by hand. **That is the §5.0 pattern at the presentation boundary**, and it is the argument for the
+platform architecture stated as a defect rather than as a principle.
+
+⚠ **Why it belongs in Phase 3 and not merely on a backlog:** **Phase 5 requires *"no insurance artifact
+created for Oasis at any step."*** A surface that still **collects** copay and coverage is a **weaker and
+distinct** failure from one that **creates an artifact** — but a browser-day walker will see those fields and
+should not have to adjudicate on the spot whether they count. **Land it before the browser day, or decide in
+advance and write the decision into the expectations list.**
+
+✅ **And it is evidence the review discipline is paying for itself:** AgentCF found this *while reviewing
+`0038`*, and AgentControl verified it independently. **A reviewer surfacing an adjacent real defect is
+exactly what the separate-reviewer rule is meant to buy**, and §7.1's serialization cost should be weighed
+against it.
 
 **⛔ EXIT CRITERION.** Four clinical refusal arms fire, **each demonstrably for its own reason and not for a
 blanket refusal**, on a served build, with R4 exclusivity named in AgentARCH's verdict.
