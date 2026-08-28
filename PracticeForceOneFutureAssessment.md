@@ -870,9 +870,49 @@ master-scoped and under-reported its denominator; the corrected figure is worse,
 **`MEDSPA-WF` has 7 items, all conceptually OPEN, under 7 different status strings.**
 
 🔑 ***A STATUS FIELD IN WHICH 92% OF VALUES OCCUR ONCE IS NOT A STATE MACHINE — IT IS A FREE-TEXT NOTE.***
-Each of those strings is a *true and useful observation*. **None of them can be counted.** ⇒ **the honest
-reason §6 keys its estimate to the 33-item `OAS-TKT` register is not that the other 90 items are unimportant
-— it is that `OAS-TKT` is the only register in this programme whose completion can be computed at all.**
+Each of those strings is a *true and useful observation*. **None of them can be counted as written.** ⇒ **the
+honest reason §6 keys its estimate to the 33-item `OAS-TKT` register is not that the other 90 items are
+unimportant — it is that `OAS-TKT` is the only register whose completion can be computed without judgement.**
+
+#### ⚠ …but "92% of values occur once" overstates the disorder, and I should not have stopped there
+
+**Classifying the 90 items rather than the 38 strings:**
+
+| classification against the existing 8-value enum | items | share |
+|---|---|---|
+| **OPEN / BACKLOG** | **58** | 64% |
+| **DONE / closed** | **18** | 20% |
+| **residue — "the fix exists but has not propagated"** | **11** | 12% |
+| SUPERSEDED · partially-closed · unclassified | 3 | 3% |
+
+⇒ ***86% MAP CLEANLY. The vocabulary is disorderly; the WORK is not.*** 🔑 **A distinct-value count is a
+property of the vocabulary and weights every rare string equally with `OPEN`, which occurs 47 times. It is
+the wrong instrument for asking how orderly a corpus is** — the right one is *what share of ITEMS falls in a
+known bucket*, and I published the first before computing the second.
+
+#### ⭐ The residue is not a vocabulary problem. It is §5.0, showing up in the status field.
+
+**All eleven residue values name ONE missing state:**
+
+```
+awaiting-image · FIX-IN-REPO-AWAITING-IMAGE · FIXED-AWAITING-IMAGE-AND-DLP
+AWAITING-DLP · RUNNING-LOCALLY awaiting browser proof · RESOLVED-PENDING-DLP-RERUN
+PAYMENT-CAPTURE-VERIFIED-AWAITING-DLP · SCHEMA IN DB (090/092) - AWAITING BEHAVIOURAL PROOF
+SCHEMA READY - AWAITING CF WRITES · FIX LANDED IN DB - AWAITING CF WIRING
+GUARD DELIVERED - SEEDING STAYS WITH AESTHETICS
+```
+
+***ELEVEN AUTHORS INDEPENDENTLY COINED A STATUS MEANING "DONE BUT NOT PROPAGATED", BECAUSE THEIR TRACKER HAD
+NO WORD FOR IT.*** **This is the §5.0 thesis arriving from a completely independent direction — not from
+inspecting artifacts, but from the vocabulary people reached for when the schema failed them.** Independent
+method, same finding.
+
+✅ **And it makes the remedy nearly free, so I withdraw my "this needs a conversation" caveat.** The target
+vocabulary **already exists in the same directory**: the `OAS-TKT` propagation ladder
+`INTEGRATED → IMAGED → SERVED → VERIFIED → DONE`. Every one of the eleven names a rung on it — the
+image-awaiting three sit between `INTEGRATED` and `IMAGED`; the DLP-awaiting five between `SERVED` and
+`VERIFIED`; the three awaiting another lane are `BLOCKED` with an owner. **Only `B-CLOSED-A-STILL-OPEN`
+genuinely resists, and it resists because it is two work items in one record.**
 
 ⚠ **This reframes the "two trackers disagree" observation I made earlier.** They do not disagree.
 **One is countable and one is not**, and the uncountable one holds **73% of the tracked work** — including
@@ -880,9 +920,17 @@ items with genuinely strong served-byte evidence (§7.1b). **Any completion perc
 therefore a percentage of the countable quarter**, and that limitation is a property of the bookkeeping, not
 of the engineering.
 
-✅ **It is also the cheapest defect named in this document.** The 38 strings map onto the existing 8-value
-enum with the prose preserved in a `note` field — **an afternoon's work, no product risk, and it makes every
-subsequent completion estimate a query rather than an investigation.** Recommended as a Wave 0 item.
+✅ **It is the cheapest defect named in this document, and the measurement above makes it cheaper still.**
+**77 of 90 items map to the existing enum mechanically; 11 map to named rungs of the propagation ladder that
+`OAS-TKT` already uses; 1 needs splitting; 1 needs a look.** Preserve every original string verbatim in a
+`note` field, so nothing an author measured is lost. **An afternoon's work, no product risk, no schema
+change, nothing to deploy — and afterwards "how much is done" is a query rather than an investigation**,
+including for the clinic-owner updates in §1. Recommended as a **Wave 0** item.
+
+⚠ **One thing the remedy must NOT do.** The eleven residue strings are the only place in the register where
+the propagation gap is currently visible at all. **Collapsing them into `IN_PROGRESS` would erase the
+programme's single best signal for §5.0.** They must land on the *ladder rungs*, which preserve the
+distinction between *not built*, *built but not imaged*, *served but not proven*, and *done*.
 
 **Product completion, three ways:**
 
