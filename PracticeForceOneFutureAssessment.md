@@ -21,15 +21,29 @@
 
 ## 0. The one-paragraph truth
 
-The programme has produced an enormous amount of *engineering activity* and almost no *finished product*.
-In the nine days from 2026-08-19 to 2026-08-27 the fleet made **4,323 commits**, cut **140 candidate
-images**, issued **26 browser-day start tokens**, and edited the Oasis checklist **517 times**. Over the same
-window, **zero of the eleven actionable release gates reached DONE**, and **2 of 50 checklist work items were
-ticked** — and both of those two are governance acts (recording founder decisions; regenerating a config),
-not product. **89% of all file changes were coordination artifacts and documents; 4.7% were product code;
-0.1% were tests.** The schedule risk is therefore not primarily technical. The remaining engineering is
-**tractable and estimable at 81–200 engineer-days** (quote the range, not its midpoint — §8 totals). Whether that becomes *three months* or *ten months*
-depends almost entirely on whether the ratio above inverts.
+**The platform is well-enforced and largely unexercised, and almost nothing that makes the pilot work would
+travel to a second clinic today.** That is the finding, and it is sharper than the activity ratio I opened
+with when this document was commissioned.
+
+**Three measurements, taken from three different substrates, say the same thing.** *(1)* **Every clinical
+workflow table has exactly ONE distinct creator — `uat-harness@esarks.com`, an admin test harness — while
+setup tables have 39, 38, 72.** The system has been **configured by many and operated by one**. *(2)*
+**`dlpVerdict` is null on all 33 tickets and the behavioural-proof event has never fired once in the
+programme's history** — so nothing has been *proven*, only landed. *(3)* **The pilot's checkout lane is
+absent from the default 78 of 85 practices receive, and absent from the second pilot practice's own
+configuration.** ⇒ **the enforcement is real; the exercising has not happened.**
+
+**The activity picture that produced the original headline still holds.** In the nine days from 2026-08-19 to
+2026-08-27 the fleet made **4,323 commits**, cut **140 candidate images**, issued **26 browser-day start
+tokens**, and edited the Oasis checklist **517 times** — while **zero of the eleven actionable release gates
+reached DONE** and **2 of 50 checklist items were ticked, both governance acts.** **89% of file changes were
+coordination artifacts and documents; 4.7% product code; 0.1% tests.**
+
+**The remaining engineering is tractable: 81–200 engineer-days** (quote the range, not its midpoint — §8),
+**plus a separate, smaller-than-it-sounds deployment gap of 267 product files and 63 contiguous migrations**
+(§11). **The work is not the hard part.** Whether this takes *three months* or *ten* depends on whether
+proving replaces producing — **and the single number that will show it moving is the first non-null
+`dlpVerdict`, which has read zero all day.**
 
 ---
 
