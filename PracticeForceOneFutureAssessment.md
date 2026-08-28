@@ -458,6 +458,25 @@ per-ticket pass/fail and cannot produce an "N of 18 tickets" figure without some
 and their expected literals. (2) The tool lives in my session scratchpad, **not in the repo** — so it is not
 reproducible by anyone else today. **Ticket PLAT-03 fixes that.**
 
+> ### ⚠ Added 2026-08-28 — the served build's source commit does not exist in the application repository
+>
+> **The candidate has advanced `local.159` → `local.166` and the reference in this document is superseded.**
+> `local.166` was built from **`a5415fd56`** (*"integrator ruling: databaseMutationPolicy scopes the
+> DELIVERABLE, not the harness"*, 2026-08-27T21:31) — **`sourceDirty: false`**, so a clean cut.
+>
+> ⛔ **MEASURED: `a5415fd56` is *"not a valid object name"* in the ArchitectsCompanion repository.** It exists
+> **only** in the integration checkout, on branch `oasis-control-board`. *(My earlier candidate `a55430fc8`
+> exists in both.)*
+>
+> ⇒ ***PROVENANCE VERIFICATION OF THE CURRENT SERVED BUILD IS POSSIBLE ONLY FROM THE INTEGRATION CHECKOUT.***
+> Anyone working in the application repo — where most lanes and most of this assessment's measurements
+> live — **cannot resolve the commit their running system was built from.**
+>
+> ✅ **This is also the cargo gate's `A2` assertion working as designed:** run against `local.166` from the
+> application repo it would **refuse** with *"commit is not resolvable in this repo"* rather than report a
+> misleading pass. **A gate that refuses on an unresolvable source is worth more than one that measures
+> whatever it can reach** — which is precisely the defect that produced my own false RED at `local.149`.
+
 **Request:** if the 5-of-18 figure comes from another lane's instrument, name the source and the 18 tickets
 and I will reconcile the two predicates directly. Two instruments disagreeing is a finding worth having;
 me silently adopting a number I could not measure is not.
