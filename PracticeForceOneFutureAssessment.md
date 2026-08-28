@@ -307,8 +307,24 @@ reference only **OAS-REL-11 (15), 05 (11), 02 (6), 03 (1), 07 (1)**; nothing map
 ⇒ **PLAT-02 should be re-scoped from "assign owners" to "reconcile checklist items into the ticket register,"
 which is a smaller and better-defined job than I estimated.**
 
-⚠ **The register is live and moved while I read it** — REJECTED went 15 → 16 between two passes minutes apart.
-**Treat every count here as of 2026-08-28 and re-derive rather than cite.**
+⚠ **The register is live and moved while I read it.** Three readings over roughly an hour on 2026-08-28:
+
+| Reading | DONE | INTEGRATED | REJECTED | Other states | **`dlpVerdict` set** |
+|---|---:|---:|---:|---|---:|
+| 1 | 1 | 7 | 16 | READY_FOR_REVIEW 2 · IN_PROGRESS 2 | **0** |
+| 2 | 1 | 8 | 15 | READY_FOR_REVIEW 1 · IN_PROGRESS 2 | **0** |
+| 3 | 1 | 8 | 15 | READY_FOR_REVIEW 2 · **APPROVED 1** · IN_PROGRESS 0 | **0** |
+
+**Individual counts churn — treat them as of 2026-08-28 and re-derive rather than cite.** ⭐ **But two things
+held across every reading while everything around them moved: DONE stayed at 1 (the tooling), and NOT ONE of
+the 33 tickets acquired a behavioural verdict.** Work advanced through IN_PROGRESS → READY_FOR_REVIEW →
+APPROVED → INTEGRATED during the observation window; **nothing crossed into proven.**
+
+**Stated with its limit:** three readings over one hour is a small window and **this is not a rate** — I
+cannot attribute the movement, and my own instruments are readers, not a controlled measurement. **What it
+does support is narrower and still useful: the zero held while the states around it churned**, which is
+stronger evidence for the §2 pile-up than a single snapshot, and weaker than a trend. **The cheap way to
+settle it is OAS-TKT-9007, denominated in tickets rather than commits.**
 
 ### 3.2 Work-item backlog — 48 open, 2 closed
 
