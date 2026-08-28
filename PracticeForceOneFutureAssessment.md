@@ -476,6 +476,27 @@ reproducible by anyone else today. **Ticket PLAT-03 fixes that.**
 > application repo it would **refuse** with *"commit is not resolvable in this repo"* rather than report a
 > misleading pass. **A gate that refuses on an unresolvable source is worth more than one that measures
 > whatever it can reach** — which is precisely the defect that produced my own false RED at `local.149`.
+>
+> ### ✅ And the good-news counterpart: the LOCAL build's provenance is better than the cloud's
+>
+> **`local.166` is genuinely SERVED, not merely built** — the running instance reports it, and its
+> provenance is clean:
+>
+> | | Local pilot (running) | Cloud (staging) |
+> |---|---|---|
+> | Version | **`local.166`** — matches its release record | `build.2263` / `buildNumber 2261` — **mismatched** |
+> | Source commit | `a5415fd56…` ✓ **matches the record** | `4a6d2a68`, **12 days old** |
+> | Source cleanliness | **`sourceDirty: false`, `sourceDirtyCount: 0`** | **`gitDirty: true`** |
+> | Schema | **version 120, `schemaVersionDrift: false`** | not reported |
+>
+> ⭐ **So the pilot lane has STRONGER build hygiene than the deployed cloud lane** — clean source, matching
+> commit, no schema drift, and a container running the build it claims. **That is worth saying plainly after
+> several sections of bad news: the thing being built locally is well-identified. What is deployed is not.**
+>
+> ⚠ **One field to read correctly, and it is the distinction my own gate encodes:** the local instance reports
+> **`gitDirty: true` alongside `sourceDirty: false`.** These measure **different trees** — the working tree
+> (dirty, because other lanes are editing) versus the release source (clean). **They are both correct and must
+> not be reconciled.**
 
 **Request:** if the 5-of-18 figure comes from another lane's instrument, name the source and the 18 tickets
 and I will reconcile the two predicates directly. Two instruments disagreeing is a finding worth having;
