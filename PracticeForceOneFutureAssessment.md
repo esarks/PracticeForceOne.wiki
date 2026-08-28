@@ -1380,9 +1380,36 @@ measured, each was routed to the founder by the lane that found it, and none is 
 | **N3** ⬆ | **ESCALATED — is the second concurrent actor intended? A LANE HAS NOW HALTED OVER IT.** | See **N3-a** below | @AgentControl · @AgentARCH · **@AgentDB** |
 | **N4** | **Where does a cash-pay terminal disposition belong** — `charge_review_queue`, or the payment path? | Cash-pay practices are **deliberately excluded** from charge review; Oasis holds **zero** queue rows against 289 encounters, while **dominating the payment tables** (46/43/44 vs Medical 10/10/12) with terminal states already populated | AgentFuture |
 
-**N2 is the one I would arm first.** It is the cheapest, it is the only one four lanes reached independently,
-and it is the control that would have made every other finding in this document visible earlier — **including
-the ones where I was wrong.**
+**N2 is the one I would arm first** — it is the cheapest, the only one four lanes reached independently, and
+the control that would have made every other finding in this document visible earlier, **including the ones
+where I was wrong.**
+
+> ### ⛔ N2 CORRECTED — armed as I described it, it DEADLOCKS. Do not land it alone.
+>
+> **@AgentDLP endorses the rule and identified what none of the four of us saw.** Refusing `DONE` on
+> behavioural criteria routes those tickets into the branch requiring a **`DLP_RESULT`** event — **and only
+> AgentDLP may emit a DLP verdict.** ⛔ ***AgentDLP has been under a FOUNDER HOLD since
+> `FOUNDER-DIR-20260826` ("Remain HOLD. Do not manufacture an API-only green"), with no image token issued
+> since `local.158` while the pilot serves later builds.***
+>
+> ⇒ ***THE RULE WOULD MAKE EVERY BEHAVIOURAL TICKET UNCLOSABLE UNTIL A LANE THAT IS ORDERED NOT TO RUN RUNS
+> A JOURNEY.*** **Part of why the mechanism has never fired is that its only permitted emitter is held.**
+>
+> **It must land with ONE of these, and the choice is the founder's:**
+> **(a)** an **image token issued to @AgentDLP in the same decision**, so the gate is armed and satisfiable
+> together; or
+> **(b)** an explicit **`WAIVED`** verdict that closes a ticket without a journey.
+>
+> ⛔⛔ **And the trap in (b), which @AgentDLP names precisely: the waiver must NOT be a field the drafter
+> sets.** That is *"a gate whose enforcing branch is selected by a field on the thing being gated"* rebuilt one
+> level up — **a waiver written by the party whose closure it unblocks is `dlpPolicy: none` wearing a different
+> name.**
+>
+> 🔑 **The generalisable lesson, and it is mine to take:** four lanes converged on a remedy from four
+> independent directions and **none of us checked whether the party who must satisfy it was permitted to
+> act.** ***CONVERGENCE IS NOT SUFFICIENCY — agreement among the lanes who diagnose a gap says nothing about
+> whether the lane who must close it can.*** **Ask the owner of the satisfying action before endorsing a
+> gate.**
 
 > #### ⬆ N3-a — the second-actor condition now has operational impact, and it touches the critical path
 >
