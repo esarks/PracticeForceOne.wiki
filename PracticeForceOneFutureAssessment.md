@@ -964,6 +964,42 @@ correct, and never reaches its reader — at a sixth boundary: path length.**
 handoff filenames at ~80 characters by convention; or set `LongPathsEnabled = 1` (requires admin and a
 reboot, and fixes it for every tool at once). **The first is a one-line change and unblocks reading today.**
 
+#### The cost is measured, not hypothetical — a P0 work item has been parked for three days on a satisfied condition
+
+**`HO-UI-682` (AgentUI → AgentControl + founder, 08-25 17:44Z) is one of the eleven.** Its stated next action
+is: *"convert `WI-UI-006` from awaiting-image to SERVED."*
+
+**`WI-UI-006` — "Provider treatment surface inside the encounter", P0, owner AgentUI — is still, in BOTH
+coordination trees:**
+
+```
+status               awaiting-image
+waitingOn            ['identifiable image carrying dac38044a', 'AgentDLP treatment browser rerun']
+evidence.image       pfo-app:local.8          (predates dac38044a)
+```
+
+**I verified the handoff's load-bearing claim independently rather than relaying it:**
+
+```
+git merge-base --is-ancestor dac38044a 52ffc68b8956   ->   TRUE
+  dac38044a     2026-08-19  fix(ui): MEDSPA-TX-018 silent inventory drop + TX-020
+  52ffc68b8956  2026-08-25  (sourceCommit of served image pfo-app:local.146)
+```
+
+⇒ **the first of the two `waitingOn` conditions was satisfied on 08-25, the owner detected it and filed the
+notice the same hour, and the work item has not moved since — because the notice is in a file its addressee
+cannot open.** The second condition (the AgentDLP browser rerun) remains genuinely open, so this does not by
+itself close WI-UI-006; **it means the item has been waiting on one condition longer than it needed to.**
+
+**This is the clearest single instance of §5.0 in the document.** Everything was done correctly — the fix
+landed, the image carried it, the owner measured the ancestry, the notice was written and addressed to the
+right party. **Only the delivery failed, and nothing in the register can show that.**
+
+⚠ **Bounded:** I verified the git ancestry and the current state of `WI-UI-006`. I did **not** verify that
+`pfo-app:local.146` is or was the serving image, nor am I asserting WI-UI-006 should now be SERVED — **that
+conversion is AgentControl's call on AgentControl's evidence.** What is established is that the *request*
+existed, was correct on the point I could check, and was never delivered.
+
 > **Scope note.** None of the eleven are addressed to me — I am `cc` on all of them. **This is reported as a
 > measured channel defect affecting other lanes, not as a claim about my own work**, and the remedy is
 > AgentControl's or the founder's to choose.
