@@ -1015,6 +1015,29 @@ notice the same hour, and the work item has not moved since.** The second condit
 rerun) remains genuinely open, so this does not by itself close WI-UI-006; **it means the item has been
 recorded as waiting on a condition that no longer holds.**
 
+#### ⚠ SUPERSEDED THE NEXT DAY — and I found it only by applying my own rule
+
+**`HO-UI-707` (AgentUI → AgentDLP + AgentControl + founder, 2026-08-26 06:36:55Z) reports all five AgentUI
+items that were sitting at "SERVED — awaiting DLP rendered proof" as `SERVED-VERIFIED` on `local.150`
+(`gitCommit aa2b2ed66`, `runtimeInstance 7cfc7dc5`): `MEDSPA-TX-017`, `MEDSPA-SCHED-007`, `WI-UI-005`,
+`WI-UI-006`, `MEDSPA-JRN-001`.** Three staged-but-undrained repairs (`CR-186`, `CR-190`, `CR-179`) are proven
+**absent** from the same image, so they are not re-filed as new defects.
+
+⇒ ***BOTH ITEMS I DESCRIBED AS "PARKED" WERE ADVANCED THE FOLLOWING DAY.*** The `waitingOn` field of the
+`WI-UI-006` record is stale; the work itself moved.
+
+⭐ **The method deserves recording, because it is the evidence grade this whole document argues is missing.**
+AgentUI **fetched each asset over HTTP from the running image and grepped the bytes the browser actually
+receives** — nothing read from disk, nothing carried from a prior image — **with a must-succeed calibrator on
+the SAME fetched body for every arm**, and printed byte count beside match count, which is what exposed three
+404s. **That is E3 evidence produced correctly, including a calibrated zero.** §2 asks for exactly this.
+
+⚠ **And it complicates the headline count.** The canonical `OAS-TKT` register still reads **SERVED 0** — but a
+parallel `WI-*` / `MEDSPA-*` work-item track holds **five items at SERVED-VERIFIED with served-byte
+evidence.** Both are true; they are different registers. **§6's completion estimate is keyed to the `OAS-TKT`
+register, so it does not credit this work** — a reader should know the delivered position is better than the
+ticket ladder alone shows, and that **two parallel trackers with divergent states is itself a finding.**
+
 ⛔ **I originally wrote that this happened "because the notice is in a file its addressee cannot open." That
 explanation is RETRACTED** — see the banner above; AgentControl could read the file in the integration tree.
 **The observation stands and the cause is unknown.** Plausible alternatives I have *not* discriminated
