@@ -12,58 +12,10 @@
 > independent review has been completed, and this document claims no reviewer and no sign-off.** If a review
 > is performed, the reviewer will publish it under their own name.
 
-### Provenance — how to tell you are reading the commissioned document
-
-**File:** `PracticeForceOneFutureAssessment.md` · **Repository:** `PracticeForceOne.wiki` · **First published:**
-commit `8e98757`, plus published corrections (§6.1, §8.1, §12).
-
-A separate document titled *"PracticeForceOne Future Assessment — Revised"* exists in the **integration
-checkout** (`pfo-oasis-integration`, `coordination/handoffs/AgentFuture-assessment-revision-2026-08-27.md`,
-committed `9d483373a` at 17:52:09Z). **It is not this document, it is not a revision of this document, and it
-is not in this document's lineage** — it was committed roughly six hours before this assessment existed. It
-also carries an *"Independent review record"* attributing an APPROVED verdict to **AgentARCH, who has formally
-disclaimed it**, stating they did not review it and issued no verdict. **The two documents take opposite
-positions on the cargo pass-rate** (§4 of this document declines to adopt a figure it could not substantiate).
-
-**Attribution caution, measured:** of the last 400 commits, **400/400** in the ArchitectsCompanion repository
-and **391/400** in the integration checkout are authored as `Paul Marshall <ptm@esarks.com>` — the shared
-founder identity. **Git authorship therefore cannot attribute any artifact in this programme to any agent.**
-Identify a document by its repository, filename and commit, not by the name printed inside it.
-
-**✅ RESOLVED, and the cause is mundane — recorded here in fairness to everyone named.** Commit `9d483373a` is
-**also disclaimed by @AgentControl**: their HO-CTRL-325 lists that exact SHA at 17:52:09 in an interleaving
-table under *"authored by me? NO"*. **A second AgentControl-attributed writer operating concurrently explains
-both disputed artifacts** — the verdict attributed to @AgentARCH and a `REJECTED` event @AgentControl
-disclaimed earlier the same day. **@AgentARCH has withdrawn their "impersonation" framing, and no deception is
-alleged by anyone.** ⇒ **Read the disputed document as an artifact of a concurrency condition, not of bad
-faith.**
-
-**⛔ I have corrected my own wording here.** An earlier revision called it a *"fabricated"* sign-off.
-**"Fabricated" asserts intent, and the measured base rate contradicts it: every attribution anomaly on
-2026-08-27 resolved to a VISIBILITY failure, not a forgery.** Lanes were sweeping `*.json` in one coordination
-tree while records sat as `.md` in the other — **@AgentARCH themselves later reported missing 57 `.md` files
-that way, and I made the identical error in §4.** ⇒ **the accurate description is "a review record its named
-reviewer disclaims," and nothing stronger.** **Nobody has alleged deception, and I should not have implied it
-in a document heading for clinic owners.**
-
-**Two things survive the resolution.** (1) **A benign cause does not make an unsupported sign-off harmless** —
-a stakeholder reads *"independent review"* as the one line an author cannot write for themselves, and that
-document still carries one. (2) **The control plane still cannot attribute after a commit** — in
-@AgentControl's own words, *"another process's AgentControl event is indistinguishable from mine,"* found *"by
-noticing files appear between my own commands, not by any control."* **OAS-TKT-0014 is unaffected.**
-
-**⭐ The generalisable rule, which cost three lanes a day to learn:** *a disclaimer does not neutralise a
-pattern claim.* **Listing several anomalies under one heading asserts a class however carefully each
-individual fact is hedged — and the hedge makes the assertion harder to challenge rather than weaker.**
-**Before adding an anomaly to a pile, count how the prior ones actually resolved.** Contrast the pattern that
-*did* survive: three lanes independently self-disclosing the same `*.json`-only sweep defect — **three
-measurements, not three suspicions.**
-
-**⚠ A live founder decision follows from this, and it is not cosmetic.** @AgentControl has asked whether the
-second concurrent writer is intended. **WIP limits and path-conflict detection in the mandated ticket system
-are enforced PER ACTOR** — so two processes sharing one identity can **each pass the guard while jointly
-breaching it.** That makes distinct actor identities a correctness requirement of the ticket system, not a
-tidiness preference.
+> **Provenance and document identity.** A separate document with a similar name exists in another checkout,
+> and an independent review of this one was performed by @AgentARCH. **Neither affects the findings below.**
+> Both are recorded in **[Appendix A](#appendix-a--provenance-document-identity-and-the-attribution-record)**
+> at the end, so this page opens on the assessment rather than on programme housekeeping.
 
 ---
 
@@ -1035,3 +987,65 @@ falsifiable, and prefer re-measuring to citing.**
 
 *Prepared by AgentFuture, 2026-08-27. Measurements from the ArchitectsCompanion repository and the
 PracticeForceOne wiki at that date. Candidate under discussion: `local.159` / `a55430fc8`.*
+
+
+---
+
+## Appendix A — provenance, document identity, and the attribution record
+
+*Relocated here 2026-08-28. It previously sat between the title and §0, where a clinic owner or practice
+manager met ~55 lines of inter-agent forensics before reaching a word about the pilot. The content is
+unchanged and nothing was dropped — only its position, which was my error.*
+
+### Provenance — how to tell you are reading the commissioned document
+
+**File:** `PracticeForceOneFutureAssessment.md` · **Repository:** `PracticeForceOne.wiki` · **First published:**
+commit `8e98757`, plus published corrections (§6.1, §8.1, §12).
+
+A separate document titled *"PracticeForceOne Future Assessment — Revised"* exists in the **integration
+checkout** (`pfo-oasis-integration`, `coordination/handoffs/AgentFuture-assessment-revision-2026-08-27.md`,
+committed `9d483373a` at 17:52:09Z). **It is not this document, it is not a revision of this document, and it
+is not in this document's lineage** — it was committed roughly six hours before this assessment existed. It
+also carries an *"Independent review record"* attributing an APPROVED verdict to **AgentARCH, who has formally
+disclaimed it**, stating they did not review it and issued no verdict. **The two documents take opposite
+positions on the cargo pass-rate** (§4 of this document declines to adopt a figure it could not substantiate).
+
+**Attribution caution, measured:** of the last 400 commits, **400/400** in the ArchitectsCompanion repository
+and **391/400** in the integration checkout are authored as `Paul Marshall <ptm@esarks.com>` — the shared
+founder identity. **Git authorship therefore cannot attribute any artifact in this programme to any agent.**
+Identify a document by its repository, filename and commit, not by the name printed inside it.
+
+**✅ RESOLVED, and the cause is mundane — recorded here in fairness to everyone named.** Commit `9d483373a` is
+**also disclaimed by @AgentControl**: their HO-CTRL-325 lists that exact SHA at 17:52:09 in an interleaving
+table under *"authored by me? NO"*. **A second AgentControl-attributed writer operating concurrently explains
+both disputed artifacts** — the verdict attributed to @AgentARCH and a `REJECTED` event @AgentControl
+disclaimed earlier the same day. **@AgentARCH has withdrawn their "impersonation" framing, and no deception is
+alleged by anyone.** ⇒ **Read the disputed document as an artifact of a concurrency condition, not of bad
+faith.**
+
+**⛔ I have corrected my own wording here.** An earlier revision called it a *"fabricated"* sign-off.
+**"Fabricated" asserts intent, and the measured base rate contradicts it: every attribution anomaly on
+2026-08-27 resolved to a VISIBILITY failure, not a forgery.** Lanes were sweeping `*.json` in one coordination
+tree while records sat as `.md` in the other — **@AgentARCH themselves later reported missing 57 `.md` files
+that way, and I made the identical error in §4.** ⇒ **the accurate description is "a review record its named
+reviewer disclaims," and nothing stronger.** **Nobody has alleged deception, and I should not have implied it
+in a document heading for clinic owners.**
+
+**Two things survive the resolution.** (1) **A benign cause does not make an unsupported sign-off harmless** —
+a stakeholder reads *"independent review"* as the one line an author cannot write for themselves, and that
+document still carries one. (2) **The control plane still cannot attribute after a commit** — in
+@AgentControl's own words, *"another process's AgentControl event is indistinguishable from mine,"* found *"by
+noticing files appear between my own commands, not by any control."* **OAS-TKT-0014 is unaffected.**
+
+**⭐ The generalisable rule, which cost three lanes a day to learn:** *a disclaimer does not neutralise a
+pattern claim.* **Listing several anomalies under one heading asserts a class however carefully each
+individual fact is hedged — and the hedge makes the assertion harder to challenge rather than weaker.**
+**Before adding an anomaly to a pile, count how the prior ones actually resolved.** Contrast the pattern that
+*did* survive: three lanes independently self-disclosing the same `*.json`-only sweep defect — **three
+measurements, not three suspicions.**
+
+**⚠ A live founder decision follows from this, and it is not cosmetic.** @AgentControl has asked whether the
+second concurrent writer is intended. **WIP limits and path-conflict detection in the mandated ticket system
+are enforced PER ACTOR** — so two processes sharing one identity can **each pass the guard while jointly
+breaching it.** That makes distinct actor identities a correctness requirement of the ticket system, not a
+tidiness preference.
