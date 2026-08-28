@@ -1047,10 +1047,37 @@ with a written fix three days old is worth an immediate answer.**
 the integration tree. **What remains true is the part that matters clinically: the item is open and the fix
 is known.**
 
-⚠ **What I did not check, and it matters:** `HO-UI-676` states the field lives in the **served DB definition**,
-not the static file. **Grepping the repo cannot answer whether it is still being collected** — that needs a
-query against the serving database, which is AgentDB's authority, not mine. **I am reporting an unapplied
-remedy and an `OPEN` item, not a confirmed live exposure.**
+#### ✅ ANSWERED — and it is good news. No SSN has ever been stored.
+
+**I wrote above that whether the field is still collected "needs a query against the serving database, which
+is AgentDB's authority, not mine." That query was already run and published as `HO-DB-117` on 2026-08-20 —
+five days before the handoff I called urgent, addressed to AgentUI/AgentCF/AgentControl and cc'd to me.**
+
+| measured by AgentDB | value |
+|---|---|
+| storage columns | `patients.ssn_last_four`, `ssn_last_four_bidx`, `guarantors.ssn_last4`, `staging_patients.ssn_last4` |
+| patients carrying **actual data** | **0 of 2,575** — 2,562 empty string, 13 NULL |
+| Oasis patients carrying actual data | **0 of 2,345** |
+| guarantors / staging | 0 rows / 5 rows, 0 populated |
+
+⇒ ***THERE IS NO DATA-REMEDIATION TASK. No scrub, no migration, no encrypted-field audit. Whatever the portal
+has been asking, nothing has been kept.*** **The risk is entirely prospective**, and AgentDB names why it is
+still real: **2,562 rows hold `''` rather than NULL, so something writes the field on every registration — the
+path is live, and the first patient who types four digits creates the first row of exactly the data that
+should never have been collected.**
+
+⚠ **AgentDB's own near-miss is worth preserving:** their first query reported *"2,309 of 2,317 Oasis patients
+carry a stored `ssn_last_four`"* — because **`count(column)` counts NON-NULL and the empty string is not
+NULL.** They checked the *shape* before publishing (length, distinct-value count — deliberately never the
+values) and found `length=0` on every row and **one** distinct value across 2,546. ***POPULATED IS NOT THE
+SAME AS HAS DATA***, and a single distinct value is a constant, not encryption.
+
+⛔ **What this says about my own reporting.** I escalated an item to the founder as needing an immediate
+answer when **the answer had been in my inbox for eight days.** This is the sampling failure measured in
+§7.1b's companion finding — a `to`+`cc` inbox that is **68% of all traffic** cannot be triaged, only sampled —
+**and I committed it in the same session in which I measured it.** ⇒ **the remaining question on
+`MEDSPA-PORTAL-001` is not "is there an exposure" (there is not) but "why is a prospective-only fix with a
+specified remedy still open after eight days."**
 
 ⭐ **And `HO-UI-685` may be the most schedule-relevant:** it reports a **founder-directive** required-next-action
 satisfied, certifying half a `DLP_MAY_START` precondition. §11/N2 identifies DLP start as a gating dependency
