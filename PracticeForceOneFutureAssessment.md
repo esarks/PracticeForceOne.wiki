@@ -222,6 +222,33 @@ identifiable in source**: cross-practice → 404, existing claim → 409, forced
 committed row. **This is still E3.** A correct-looking source path is not a working one, and only an executed
 run on the serving image makes it E4.
 
+> ### ⚠ QUALIFIED 2026-08-28 — "verification, not repair" may be too optimistic
+>
+> **The close path is sound. What I did not check was whether anything can ever ENTER it for a cash-pay
+> practice.** Traced afterwards, and the answer is that **charge review is an insurance-billing workflow from
+> which cash-pay practices are deliberately excluded**: `ClinicalRoutes` consults `SelfPayRouting`, skips the
+> enqueue, and logs *"practice … does not bill insurance — charge review NOT enqueued."* The sibling enqueue
+> site consults the same shared decision. **`ChargeReviewRoutes` creates nothing — it only reads and updates
+> existing rows.**
+>
+> **Measured:** `charge_review_queue` holds **Medical 42 rows, scratch 1, Oasis ZERO** — while Oasis has
+> **289 encounters, more than any other practice.** And **`reconciled_patient` has never been written in any
+> practice**; the only statuses present are `approved` (32) and `ready_for_review` (11), both insurance
+> concepts.
+>
+> ⇒ **The ruled terminal lives in a queue that cash-pay practices never populate by design.** ⭐ **This is the
+> `closed_self_pay` shape one level up: the founder's ruling correctly fixed the TOKEN, and the reachability
+> question sits above it — does the cash-pay terminal belong in `charge_review_queue` at all?**
+>
+> **The fork, which is a clinical/architectural call and not mine:** either cash-pay practices must enqueue
+> after all — reversing a deliberate, documented, fail-open-reasoned design — **or** the terminal belongs
+> elsewhere (`patient_payments`, `pos_orders`, the encounter), in which case the criterion needs restating.
+> **Either way this is scoping, not repair, and it is upstream of the proof.**
+>
+> 🔑 **The transferable error is mine and it is small but expensive:** I verified that a path WORKS without
+> checking that anything can REACH it. **A sound close path with no reachable input is E3 evidence for a
+> journey that cannot start.**
+
 ### 3.4 The canonical ticket register — the strongest evidence in this document
 
 **Located after first publication** in the integration checkout at `coordination/work-items/`. This is the
