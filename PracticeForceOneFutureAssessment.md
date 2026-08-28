@@ -875,7 +875,7 @@ gets reported as finished, which is the reporting error §2 exists to prevent.
 ### Excluded from all estimates
 - **OAS-REL-12** (DEFERRED / NOT AUTHORIZED) and **OAS-REL-13** (FOUNDER HOLD).
 - Production/cloud deployment. All evidence here is **local**. **Cloud hardening is not estimated and is not
-  in the 148 days.**
+  inside the 81–200 engineer-day range.**
 - Multi-tenant scale-out beyond the two pilot practices; training, data migration from incumbent systems,
   and go-live support.
 
