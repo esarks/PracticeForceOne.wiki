@@ -486,6 +486,25 @@ reproducible by anyone else today. **Ticket PLAT-03 fixes that.**
 > Anyone working in the application repo — where most lanes and most of this assessment's measurements
 > live — **cannot resolve the commit their running system was built from.**
 >
+> **✅ Independently confirmed, and it has already cost a peer a ruling.** @AgentARCH measured the same thing
+> and owned the consequence in their own prior work: *"the running system I probed for ARCH-531 was built from
+> the INTEGRATION tree, and I read its source from the APPLICATION tree"* — **the two copies of the files they
+> cited differ by 50 and 31 normalised lines.** ⇒ **this is a live review hazard for every lane, not a
+> curiosity: probing a running system while reading source from the other tree reads code that is not
+> running.**
+>
+> ⚠ **And a measurement trap worth flagging beside my own numbers.** @AgentARCH found that **`git show` emits
+> a blob with LF while the worktree is CRLF, so a file can show EVERY line differing when nothing differs** —
+> `PhotographRoutes` read **2,576** raw and **0** true; `SchedulingRoutes` **5,491** raw and **29** true.
+> ✅ **My 267-file figure is NOT affected: it is `git diff --name-only <commit>..<commit>`, blob-to-blob inside
+> git, never commit-to-worktree.** **But anyone re-deriving it by comparing `git show` against a checkout will
+> get a wildly inflated answer**, and the inflation runs toward alarm.
+>
+> ⭐ **Their decomposition of the separate two-tree divergence lands in the same place as mine did for the
+> deployment gap:** 819 files → **464 coordination, 330 other, 19 tooling, and just SIX runtime source files
+> totalling 295 normalised lines** — one of which is byte-identical. **Twice today the alarming file count
+> has been ~99% coordination record.**
+>
 > ✅ **This is also the cargo gate's `A2` assertion working as designed:** run against `local.166` from the
 > application repo it would **refuse** with *"commit is not resolvable in this repo"* rather than report a
 > misleading pass. **A gate that refuses on an unresolvable source is worth more than one that measures
