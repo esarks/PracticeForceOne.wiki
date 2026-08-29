@@ -1,25 +1,59 @@
-# Runbooks
+# Runbook Reintroduction Registry
 
-Operational runbooks for PracticeForceOne and its platform. The master inventory — which runbooks exist, which are needed, priorities, owners, and the authoring template — is [PracticeForceOneRunbook.md](<../PracticeForceOneRunbook.md>) at the wiki root.
+The founder authorized archiving the legacy runbook set on 2026-08-29. The files remain available
+under [`runbooks/archive/`](<archive/README.md>) as historical evidence, but **none is active
+operational authority** merely because it exists there.
 
-Naming convention: `RB-<number>-<short-name>.md` (e.g., `RB-101-db-restore.md`). Each runbook follows the template defined in the inventory. A runbook is not Done until a person who didn't write it has executed it once (the rehearsal rule).
+## Reintroduction rule
 
-## Written runbooks (31)
+An archived runbook may return to the active `runbooks/` directory only when all of these are true:
 
-Full catalog + numbering scheme + the 🔴/🟡/future list: [PracticeForceOneRunbook.md](<../PracticeForceOneRunbook.md>).
+1. A current governed ticket names the exact runbook path, accountable owner, and different reviewer.
+2. The owner reconciles every command, environment name, identity, safety gate, and rollback step
+   against the current system rather than copying the archived text forward.
+3. The reviewer executes or witnesses both the success path and the runbook's decisive refusal or
+   rollback control. A document review alone is insufficient.
+4. The reintroduced file is committed as attributable, path-scoped cargo and linked from the current
+   runbook inventory.
+5. The registry row below is updated with the ticket, review evidence, and reintroduction commit.
 
-**100s — Database & data:** [RB-101](<RB-101-database-restore.md>) restore (🔴 not rehearsed) · [RB-102](<RB-102-uat-account-restore.md>) account restore (rehearsed ×2) · [RB-103](<RB-103-db-access-diagnostics.md>) DB access · [RB-104](<RB-104-schema-migration-apply.md>) migration apply · [RB-105](<RB-105-uat-data-hygiene-sweep.md>) data hygiene · [RB-106](<RB-106-poisoned-connection-recovery.md>) 25P02 recovery · [RB-107](<RB-107-connection-pool-exhaustion.md>) pool exhaustion · [RB-108](<RB-108-demo-staging-reset.md>) reset/reseed
+Until all five conditions are recorded, the disposition remains **ARCHIVED — DO NOT EXECUTE**.
 
-**200s — Deploy & release:** [RB-201](<RB-201-standard-deploy.md>) standard deploy · [RB-202](<RB-202-gate-red-triage.md>) gate-RED triage · [RB-203](<RB-203-queue-runner-wedge-recovery.md>) queue wedge · [RB-204](<RB-204-deploy-forensics-provenance.md>) provenance forensics · [RB-205](<RB-205-rollback-pin-revision.md>) rollback (🔴) · [RB-207](<RB-207-jac-regen-recompile.md>) JAC regen/recompile
+## Registry
 
-**300s — Infrastructure:** [RB-301](<RB-301-dns-ssl-operations.md>) DNS/SSL · [RB-302](<RB-302-marketing-site-redeploy.md>) marketing redeploy · [RB-303](<RB-303-secret-rotation.md>) secret rotation (🔴) · [RB-304](<RB-304-cloud-run-recovery.md>) Cloud Run recovery · [RB-305](<RB-305-gcp-cost-review.md>) cost review · [RB-306](<RB-306-repo-onedrive-hygiene.md>) repo/OneDrive hygiene
+| Archived runbook | Disposition | Reintroduction ticket | Owner | Reviewer | Evidence / commit |
+|---|---|---|---|---|---|
+| [RB-101 database restore](<archive/RB-101-database-restore.md>) | ARCHIVED — DO NOT EXECUTE | — | — | — | — |
+| [RB-102 UAT account restore](<archive/RB-102-uat-account-restore.md>) | ARCHIVED — DO NOT EXECUTE | — | — | — | — |
+| [RB-103 DB access diagnostics](<archive/RB-103-db-access-diagnostics.md>) | ARCHIVED — DO NOT EXECUTE | — | — | — | — |
+| [RB-104 schema migration apply](<archive/RB-104-schema-migration-apply.md>) | ARCHIVED — DO NOT EXECUTE | — | — | — | — |
+| [RB-105 UAT data hygiene sweep](<archive/RB-105-uat-data-hygiene-sweep.md>) | ARCHIVED — DO NOT EXECUTE | — | — | — | — |
+| [RB-106 poisoned connection recovery](<archive/RB-106-poisoned-connection-recovery.md>) | ARCHIVED — DO NOT EXECUTE | — | — | — | — |
+| [RB-107 connection pool exhaustion](<archive/RB-107-connection-pool-exhaustion.md>) | ARCHIVED — DO NOT EXECUTE | — | — | — | — |
+| [RB-108 demo staging reset](<archive/RB-108-demo-staging-reset.md>) | ARCHIVED — DO NOT EXECUTE | — | — | — | — |
+| [RB-116 full system restage](<archive/RB-116-full-system-restage.md>) | ARCHIVED — DO NOT EXECUTE | — | — | — | — |
+| [RB-201 standard deploy](<archive/RB-201-standard-deploy.md>) | ARCHIVED — DO NOT EXECUTE | — | — | — | — |
+| [RB-202 gate-red triage](<archive/RB-202-gate-red-triage.md>) | ARCHIVED — DO NOT EXECUTE | — | — | — | — |
+| [RB-203 queue-runner wedge recovery](<archive/RB-203-queue-runner-wedge-recovery.md>) | ARCHIVED — DO NOT EXECUTE | — | — | — | — |
+| [RB-204 deploy forensics and provenance](<archive/RB-204-deploy-forensics-provenance.md>) | ARCHIVED — DO NOT EXECUTE | — | — | — | — |
+| [RB-205 rollback and pin revision](<archive/RB-205-rollback-pin-revision.md>) | ARCHIVED — DO NOT EXECUTE | — | — | — | — |
+| [RB-207 JAC regeneration and recompile](<archive/RB-207-jac-regen-recompile.md>) | ARCHIVED — DO NOT EXECUTE | — | — | — | — |
+| [RB-301 DNS and SSL operations](<archive/RB-301-dns-ssl-operations.md>) | ARCHIVED — DO NOT EXECUTE | — | — | — | — |
+| [RB-302 marketing-site redeploy](<archive/RB-302-marketing-site-redeploy.md>) | ARCHIVED — DO NOT EXECUTE | — | — | — | — |
+| [RB-303 secret rotation](<archive/RB-303-secret-rotation.md>) | ARCHIVED — DO NOT EXECUTE | — | — | — | — |
+| [RB-304 Cloud Run recovery](<archive/RB-304-cloud-run-recovery.md>) | ARCHIVED — DO NOT EXECUTE | — | — | — | — |
+| [RB-305 GCP cost review](<archive/RB-305-gcp-cost-review.md>) | ARCHIVED — DO NOT EXECUTE | — | — | — | — |
+| [RB-306 repository and OneDrive hygiene](<archive/RB-306-repo-onedrive-hygiene.md>) | ARCHIVED — DO NOT EXECUTE | — | — | — | — |
+| [RB-402 unattributed data modification](<archive/RB-402-unattributed-data-modification.md>) | ARCHIVED — DO NOT EXECUTE | — | — | — | — |
+| [RB-502 portal-user support](<archive/RB-502-portal-user-support.md>) | ARCHIVED — DO NOT EXECUTE | — | — | — | — |
+| [RB-507 wiki index rebuild](<archive/RB-507-wiki-index-rebuild.md>) | ARCHIVED — DO NOT EXECUTE | — | — | — | — |
+| [RB-551 run UAT suite](<archive/RB-551-run-uat-suite.md>) | ARCHIVED — DO NOT EXECUTE | — | — | — | — |
+| [RB-552 focused UAT](<archive/RB-552-run-focused-uat.md>) | ARCHIVED — DO NOT EXECUTE | — | — | — | — |
+| [RB-553 run DLP chain](<archive/RB-553-run-dlp-chain.md>) | ARCHIVED — DO NOT EXECUTE | — | — | — | — |
+| [RB-554 UAT/DLP artifacts report](<archive/RB-554-uat-dlp-artifacts-report.md>) | ARCHIVED — DO NOT EXECUTE | — | — | — | — |
+| [RB-555 author scenario](<archive/RB-555-author-scenario.md>) | ARCHIVED — DO NOT EXECUTE | — | — | — | — |
+| [RB-556 UI/browser smoke](<archive/RB-556-ui-browser-smoke.md>) | ARCHIVED — DO NOT EXECUTE | — | — | — | — |
+| [RB-561 dashboard smoke test](<archive/RB-561-dashboard-smoke-test.md>) | ARCHIVED — DO NOT EXECUTE | — | — | — | — |
 
-**400s — Security:** [RB-402](<RB-402-unattributed-data-modification.md>) data-modification investigation (rehearsed ×3)
-
-**500s — App ops:** [RB-502](<RB-502-portal-user-support.md>) portal support · [RB-507](<RB-507-wiki-index-rebuild.md>) wiki index
-
-**550s — Testing & UAT execution (the tester's desk):** [RB-551](<RB-551-run-uat-suite.md>) run the suite · [RB-552](<RB-552-run-focused-uat.md>) focused domain/scenario · [RB-553](<RB-553-run-dlp-chain.md>) run the DLP chain · [RB-554](<RB-554-uat-dlp-artifacts-report.md>) read/report artifacts · [RB-555](<RB-555-author-scenario.md>) author a scenario · [RB-556](<RB-556-ui-browser-smoke.md>) UI/browser smoke · [RB-561](<RB-561-dashboard-smoke-test.md>) dashboard smoke (🔴)
-
-**Restage:** [RB-116](<RB-116-full-system-restage.md>) full system restage (orchestrates RB-108/102/111)
-
-*🔴 = written but not yet rehearsed (the rehearsal flips it to fully Done).*
+The historical inventory is [PracticeForceOneRunbook.md](<../PracticeForceOneRunbook.md>). Its prior
+status labels describe the archived era and do not reactivate these files.
