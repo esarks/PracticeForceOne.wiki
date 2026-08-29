@@ -1,5 +1,13 @@
 # Runbook Reintroduction Registry
 
+## Active runbooks
+
+| Runbook | Status | Ticket | Owner | Reviewer | Evidence / commit |
+|---|---|---|---|---|---|
+| [RB-109 database schema maintenance and deployment](<RB-109-database-schema-maintenance-and-deployment.md>) | DRAFT — DO NOT EXECUTE; disposable rehearsal and review pending | OAS-TKT-0086 | AgentDB | AgentInfrastructure | Draft authored; page commit/push and witnessed controls pending |
+
+The active table is authoritative only for rows marked **ACTIVE** with review evidence and a pushed commit. A draft link is discoverable documentation, not operational authorization.
+
 The founder authorized archiving the legacy runbook set on 2026-08-29. The files remain available
 under [`runbooks/archive/`](<archive/README.md>) as historical evidence, but **none is active
 operational authority** merely because it exists there.
