@@ -36,7 +36,7 @@ This wiki contains comprehensive documentation for JAC (Java Architects Companio
 - Verdict: structure is clean (0 non-JAC SQL sites, 461/461 router registry, ratchets green); debt is hygiene + metadata purity
 - §5 ranked queue = AgentARCH's work list; §6 records same-day remediation (code fixes, hygiene sweep, build 1975 deploy diagnosis)
 
-### [PracticeForceOneArchitectureAssessment](PracticeForceOneArchitectureAssessment)
+### [PracticeForceOneArchitectureAssessment](Archive/PracticeForceOneArchitectureAssessment)
 **PracticeForceOne - Architecture Assessment** (2026-06-22, superseded by the 7-26 assessment above)
 - Five-dimension graded deep dive from the standpoint of a senior dev new to the app
 - Structure C+ / JAC Compliance B- / Maintainability C+ / Production Readiness C+ / Sustainability C- (overall C+)
@@ -131,7 +131,7 @@ This wiki contains comprehensive documentation for JAC (Java Architects Companio
 - **Multiple databases:** esarks (default) and jac_demo (examples)
 - **Common issues:** Connection refused, authentication errors, permission problems
 
-### ðŸŽ¯ [BuildExamplesPlan.md](BuildExamplesPlan.md)
+### ðŸŽ¯ BuildExamplesPlan.md (NOT IN THIS WIKI)
 **Next-Level Demonstrations Build Plan**
 - **19 comprehensive examples** across JAC Core, ARM Templates, and MIC Framework
 - **JSON Processing:** NEW implementation with parsing, generation, and schema validation
@@ -169,13 +169,13 @@ This wiki contains comprehensive documentation for JAC (Java Architects Companio
 
 ## ðŸ“Š Strategic Analysis
 
-### [PracticeForceOne.md](PracticeForceOne.md)
+### [PracticeForceOne.md](Archive/PracticeForceOne)
 **PracticeForceOne™ Marketing Brochure**
 - Product positioning for PracticeForceOne.
 - Tagline: Every patient. Every task. Every claim. One platform.
 - Platform pillars covering patient command center, calendar, Kanban, portal, chart, coding, revenue cycle, and administration.
 
-### [PracticeForceOnePracticeEHR.md](PracticeForceOnePracticeEHR.md)
+### [PracticeForceOnePracticeEHR.md](Archive/PracticeForceOnePracticeEHR)
 **PracticeForceOne™ Practice EHR Replacement Plan**
 
 ### [PracticeForceOneReCenterKanban.md](PracticeForceOneReCenterKanban)
@@ -203,7 +203,7 @@ This wiki contains comprehensive documentation for JAC (Java Architects Companio
 - Integration plan for scheduling, charting, portal, e-prescribing, labs, and PracticeForceOne™ RCM
 - Phased delivery plan, team/cost estimates, risks, and backlog
 
-### [PracticeForceOneHowToSchedule.md](PracticeForceOneHowToSchedule.md)
+### [PracticeForceOneHowToSchedule.md](Archive/PracticeForceOneHowToSchedule)
 **How Scheduling Works**
 - Practical guide for scheduling from Calendar, Patient Chart, Kanban, and Waitlist Match.
 - Explains how Availability Templates, Provider Calendar, Provider Openings, and Calendar appointment creation fit together.
@@ -216,12 +216,12 @@ Step-by-step teaching walkthroughs — each traces one patient through the whole
 - [PracticeForceOneDLP2DeepDiveWalkthrough.md](PracticeForceOneDLP2DeepDiveWalkthrough) — **DLP2: the Wednesday demonstration, ReCenter Oasis** (Marisol Reyes, 33 — first neurotoxin treatment). Same engine, aesthetics rules: consent, Good Faith Exam, product-lot capture; sign REFUSED until the record is safe.
 - [PracticeForceOneDLP2ADeepDiveWalkthrough.md](PracticeForceOneDLP2ADeepDiveWalkthrough) — **DLP2A: full portal registration → human review, then STOP** (Priya Sundaram, 33, first-time consultation). The aesthetics twin of DLP1A.
 
-### [PracticeForceOneLinkedIn2.md](PracticeForceOneLinkedIn2.md)
+### [PracticeForceOneLinkedIn2.md](Archive/PracticeForceOneLinkedIn2)
 **LinkedIn Series 2: How to Implement Real Agent AIs in a Working Application**
 - Follow-up article plan for practical examples from the PracticeForceOne™ multi-agent workflow
 - Covers startup packets, coordination files, memory, handoffs, definition of done, model fit, browser UAT, and future automation
 
-### [PracticeForceOneEHR.md](PracticeForceOneEHR.md)
+### [PracticeForceOneEHR.md](Archive/PracticeForceOneEHR)
 **PracticeForceOne™ Full EHR + Patient Portal Scoping**
 - Full EHR and patient portal build-vs-layer strategy
 - Clinical, interoperability, regulatory, and patient engagement scope
@@ -234,17 +234,17 @@ Step-by-step teaching walkthroughs — each traces one patient through the whole
 - Per-user resettable counters with baselines; count from any time including all history; staging seed populates back-dated events so demos aren't empty
 - Deep event taxonomy, widget framework (flow + stock), architecture, migration, and an Issues/Open-Questions section
 
-### [PracticeForceOneMR3.md](PracticeForceOneMR3.md)
+### [PracticeForceOneMR3.md](Archive/PracticeForceOneMR3)
 **PracticeForceOne™ Major Release 3 — Competitive Deep Dive & Build Recommendation Ledger**
 - Deep comparison vs eClinicalWorks & Practice Fusion (and Epic/athena/Tebra/AdvancedMD/Waystar generally), with an all-cylinders capability matrix
 - Three strategic axes — ease of use, reduced risk, and **Autopilot** (event-triggered, intent-driven, minimal-prompt automation: "schedule 3 months out, Dr. X, Monday morning" → done in one confirm)
 - 8 build pillars as an approve/hold ledger: Quick Schedule, Kanban automation & notifications, clinical maturity (eRx/EPCS/labs), ease of use, reduced risk, AI, interoperability/specialty, Autopilot Command Deck
 - ~66 individually approvable `MR3-x#` recommendations with ease/risk/effort ratings, sequencing, and success metrics
 
-### [PracticeForceOneMR3Table.md](PracticeForceOneMR3Table.md)
+### [PracticeForceOneMR3Table.md](Archive/PracticeForceOneMR3Table)
 **PracticeForceOne™ MR3 — Approval Table** — the same 75 recommendations as a compact, checkable Approve/Hold table (one row each, by pillar)
 
-### [PracticeForceOneMR3Plan.md](PracticeForceOneMR3Plan.md)
+### [PracticeForceOneMR3Plan.md](Archive/PracticeForceOneMR3Plan)
 **PracticeForceOne™ MR3 — Multi-Agent Coordination Plan** — the single build-coordination doc Agent1/Agent2/Agent3 start from: per-agent backlogs by wave (Agent1 28 / Agent2 31 / Agent3 16), shared foundations, dependency-ordered waves, handoff contracts, hot-file serialization, deploy discipline, and definition of done
 
 ### [PracticeForceOneMR3Backlog.mg](PracticeForceOneMR3Backlog.mg)
@@ -302,7 +302,7 @@ Step-by-step teaching walkthroughs — each traces one patient through the whole
 3. Setup database: [Database-Setup.md](Database-Setup.md) PostgreSQL configuration (20 minutes)
 4. Learn configuration: [jac2024-conf.md](jac2024-conf.md) templates, [jac2024-config.md](jac2024-config.md) runtime (45 minutes)
 5. Run [Demo.md](Demo.md) examples - try advanced demos (1-2 hours)
-6. Review [BuildExamplesPlan.md](BuildExamplesPlan.md) for next-level examples (30 minutes)
+6. ~~Review BuildExamplesPlan.md for next-level examples (30 minutes)~~ — this page is not in the wiki
 7. Deep dive [NEWGEN.md](NEWGEN.md) technical sections (2-3 hours)
 8. Review [Roadmap.md](Roadmap.md) Phase 1-4 deliverables (1 hour)
 
@@ -418,7 +418,7 @@ JAC-NEWGEN is open source (Apache 2.0). Contributions welcome!
 | **How-to-Debug-VC.md** | VS Code debugging guide | 30 pages | Developers, debuggers |
 | **Demo.md** | Demonstrations & examples | 48 pages | Developers, learners, students |
 | **ARM-JAC-MIC.md** | Three-layer architecture | 38 pages | Architects, developers, engineers |
-| **BuildExamplesPlan.md** | Next-level examples plan | 45 pages | Developers, architects, contributors |
+| **BuildExamplesPlan.md** (NOT IN THIS WIKI) | Next-level examples plan | 45 pages | Developers, architects, contributors |
 | **JSON-Implementation.md** | JSON support implementation | 27 pages | Developers, architects |
 | **JSON-Roadmap.md** | JSON 6-week roadmap | 60 pages | Developers, project managers |
 | **jac2024-conf.md** | Build templates & code generation | 50 pages | Developers, build engineers |
