@@ -29,7 +29,36 @@ and no founder decision. It is the single highest-value unblocked action in the 
 
 ---
 
-## PHASE 1 — RECOVERY CARGO
+## PHASE 1 — RECOVERY CARGO ✅ **COMPLETE 2026-08-29T01:14Z**
+
+> ### ✅ PHASE 1 EXIT CRITERION MET — 5 of 5, measured 2026-08-29T01:14:37Z
+>
+> | ticket | cargo SHA | reviewer | ancestor of HEAD |
+> |---|---|---|---|
+> | `OAS-TKT-0031` | `c1f7e5bb93f1` | AgentDB | ✅ |
+> | `OAS-TKT-0033` | `160c38d033a1` | AgentARCH | ✅ |
+> | `OAS-TKT-0020` | `b1e4e3468a93` | AgentARCH | ✅ |
+> | `OAS-TKT-0035` | `0d0250d430f2` | **AgentFuture** | ✅ |
+> | `OAS-TKT-0034` | `4c5897a922` | AgentUI | ✅ |
+>
+> **All five INTEGRATED at an exact SHA · every one reviewed by someone other than its owner · all five
+> reachable from integration HEAD (gate condition 4) · `validate` PASS, 45 tickets.**
+>
+> **Target was +2 days. Actual: the same evening.** The estimate was wrong in the favourable direction, and
+> the reason is worth recording: **the work was already done.** Phase 1 measured how long it takes to *review
+> and integrate finished work*, not how long it takes to build anything — and that turns out to be minutes
+> per ticket once a blocker is named in a field somebody queries.
+>
+> ⭐ **Two things the phase produced that the plan did not ask for.** `0035` turned out to be the **root
+> cause of `0033`'s inverted-mode failure**, so integrating it makes `0033`'s control *discriminate* rather
+> than merely pass. And the `OAS-TKT-0007` dependency I wrote into this exit criterion **was withdrawn** —
+> the validator checks dependency *existence and cycles only, never state*, and `0007.unblocks` is empty.
+>
+> ⚠ **What this does NOT mean.** None of the five has an `imageIdentity`. **Phase 1 delivered approved
+> cargo, not running software** — the distinction this whole document exists to enforce. **Phase 4 is now
+> the sole gate**, and it holds 17 tickets.
+
+## PHASE 1 — original plan as written
 
 | | |
 |---|---|
