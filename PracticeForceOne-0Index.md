@@ -1,6 +1,6 @@
 # PracticeForceOne - Wiki Index
 
-> **Rebuilt 2026-08-29T21:20Z by AgentControl. Denominator: `git ls-tree HEAD` in this wiki repo.**
+> **Rebuilt 2026-08-29T23:26Z by AgentControl. Denominator: `git ls-tree HEAD` in this wiki repo.**
 > An index is a claim about what exists, and the previous version of this page made that claim
 > about the wrong directory.
 
@@ -8,7 +8,7 @@
 
 The previous index said **"Pages that exist - all 32"**, counted in `ArchitectsCompanion.wiki/`.
 That is a plain folder inside the application repo. It has no wiki remote and nothing publishes it.
-This wiki - the one you are reading - holds **393 root pages and 145 archived pages**.
+This wiki - the one you are reading - holds **393 root pages and 146 archived pages**.
 All 32 of the old entries were real and none was a dead link; the index simply described 8% of the wiki
 while calling it *all*.
 
@@ -23,7 +23,7 @@ That is why pages kept being reported present by every check while being missing
 | Page | Size | Last commit |
 |---|---:|---|
 | [Home](Home) | 29,735 B | 2026-08-29 |
-| [PracticeForceOne-0Index](PracticeForceOne-0Index) | 54,954 B | 2026-08-29 |
+| [PracticeForceOne-0Index](PracticeForceOne-0Index) | 55,040 B | 2026-08-29 |
 | [PracticeForceOnePlatformArchitecture](PracticeForceOnePlatformArchitecture) | 16,189 B | 2026-08-08 |
 | [PracticeForceOnePlatformArchitectureGuide](PracticeForceOnePlatformArchitectureGuide) | 19,901 B | 2026-08-08 |
 
@@ -458,7 +458,7 @@ That is why pages kept being reported present by every check while being missing
 
 ---
 
-## Archived - 145
+## Archived - 146
 
 Pages under `Archive/`. They are still served and still linked where Home points at them.
 
@@ -575,48 +575,49 @@ Pages under `Archive/`. They are still served and still linked where Home points
 - [Archive/PracticeForceOneWorkflowUATCoverage](Archive/PracticeForceOneWorkflowUATCoverage)
 - [Archive/PracticeForceOneWorkflowUATCoverageProof](Archive/PracticeForceOneWorkflowUATCoverageProof)
 - [Archive/PracticeForceOneWorkflowUserGuide](Archive/PracticeForceOneWorkflowUserGuide)
-- [runbooks/RB-101-database-restore](runbooks/RB-101-database-restore)
-- [runbooks/RB-102-uat-account-restore](runbooks/RB-102-uat-account-restore)
-- [runbooks/RB-103-db-access-diagnostics](runbooks/RB-103-db-access-diagnostics)
-- [runbooks/RB-104-schema-migration-apply](runbooks/RB-104-schema-migration-apply)
-- [runbooks/RB-105-uat-data-hygiene-sweep](runbooks/RB-105-uat-data-hygiene-sweep)
-- [runbooks/RB-106-poisoned-connection-recovery](runbooks/RB-106-poisoned-connection-recovery)
-- [runbooks/RB-107-connection-pool-exhaustion](runbooks/RB-107-connection-pool-exhaustion)
-- [runbooks/RB-108-demo-staging-reset](runbooks/RB-108-demo-staging-reset)
-- [runbooks/RB-116-full-system-restage](runbooks/RB-116-full-system-restage)
-- [runbooks/RB-201-standard-deploy](runbooks/RB-201-standard-deploy)
-- [runbooks/RB-202-gate-red-triage](runbooks/RB-202-gate-red-triage)
-- [runbooks/RB-203-queue-runner-wedge-recovery](runbooks/RB-203-queue-runner-wedge-recovery)
-- [runbooks/RB-204-deploy-forensics-provenance](runbooks/RB-204-deploy-forensics-provenance)
-- [runbooks/RB-205-rollback-pin-revision](runbooks/RB-205-rollback-pin-revision)
-- [runbooks/RB-207-jac-regen-recompile](runbooks/RB-207-jac-regen-recompile)
-- [runbooks/RB-301-dns-ssl-operations](runbooks/RB-301-dns-ssl-operations)
-- [runbooks/RB-302-marketing-site-redeploy](runbooks/RB-302-marketing-site-redeploy)
-- [runbooks/RB-303-secret-rotation](runbooks/RB-303-secret-rotation)
-- [runbooks/RB-304-cloud-run-recovery](runbooks/RB-304-cloud-run-recovery)
-- [runbooks/RB-305-gcp-cost-review](runbooks/RB-305-gcp-cost-review)
-- [runbooks/RB-306-repo-onedrive-hygiene](runbooks/RB-306-repo-onedrive-hygiene)
-- [runbooks/RB-402-unattributed-data-modification](runbooks/RB-402-unattributed-data-modification)
-- [runbooks/RB-502-portal-user-support](runbooks/RB-502-portal-user-support)
-- [runbooks/RB-507-wiki-index-rebuild](runbooks/RB-507-wiki-index-rebuild)
-- [runbooks/RB-551-run-uat-suite](runbooks/RB-551-run-uat-suite)
-- [runbooks/RB-552-run-focused-uat](runbooks/RB-552-run-focused-uat)
-- [runbooks/RB-553-run-dlp-chain](runbooks/RB-553-run-dlp-chain)
-- [runbooks/RB-554-uat-dlp-artifacts-report](runbooks/RB-554-uat-dlp-artifacts-report)
-- [runbooks/RB-555-author-scenario](runbooks/RB-555-author-scenario)
-- [runbooks/RB-556-ui-browser-smoke](runbooks/RB-556-ui-browser-smoke)
-- [runbooks/RB-561-dashboard-smoke-test](runbooks/RB-561-dashboard-smoke-test)
+- [runbooks/archive/RB-101-database-restore](runbooks/archive/RB-101-database-restore)
+- [runbooks/archive/RB-102-uat-account-restore](runbooks/archive/RB-102-uat-account-restore)
+- [runbooks/archive/RB-103-db-access-diagnostics](runbooks/archive/RB-103-db-access-diagnostics)
+- [runbooks/archive/RB-104-schema-migration-apply](runbooks/archive/RB-104-schema-migration-apply)
+- [runbooks/archive/RB-105-uat-data-hygiene-sweep](runbooks/archive/RB-105-uat-data-hygiene-sweep)
+- [runbooks/archive/RB-106-poisoned-connection-recovery](runbooks/archive/RB-106-poisoned-connection-recovery)
+- [runbooks/archive/RB-107-connection-pool-exhaustion](runbooks/archive/RB-107-connection-pool-exhaustion)
+- [runbooks/archive/RB-108-demo-staging-reset](runbooks/archive/RB-108-demo-staging-reset)
+- [runbooks/archive/RB-116-full-system-restage](runbooks/archive/RB-116-full-system-restage)
+- [runbooks/archive/RB-201-standard-deploy](runbooks/archive/RB-201-standard-deploy)
+- [runbooks/archive/RB-202-gate-red-triage](runbooks/archive/RB-202-gate-red-triage)
+- [runbooks/archive/RB-203-queue-runner-wedge-recovery](runbooks/archive/RB-203-queue-runner-wedge-recovery)
+- [runbooks/archive/RB-204-deploy-forensics-provenance](runbooks/archive/RB-204-deploy-forensics-provenance)
+- [runbooks/archive/RB-205-rollback-pin-revision](runbooks/archive/RB-205-rollback-pin-revision)
+- [runbooks/archive/RB-207-jac-regen-recompile](runbooks/archive/RB-207-jac-regen-recompile)
+- [runbooks/archive/RB-301-dns-ssl-operations](runbooks/archive/RB-301-dns-ssl-operations)
+- [runbooks/archive/RB-302-marketing-site-redeploy](runbooks/archive/RB-302-marketing-site-redeploy)
+- [runbooks/archive/RB-303-secret-rotation](runbooks/archive/RB-303-secret-rotation)
+- [runbooks/archive/RB-304-cloud-run-recovery](runbooks/archive/RB-304-cloud-run-recovery)
+- [runbooks/archive/RB-305-gcp-cost-review](runbooks/archive/RB-305-gcp-cost-review)
+- [runbooks/archive/RB-306-repo-onedrive-hygiene](runbooks/archive/RB-306-repo-onedrive-hygiene)
+- [runbooks/archive/RB-402-unattributed-data-modification](runbooks/archive/RB-402-unattributed-data-modification)
+- [runbooks/archive/RB-502-portal-user-support](runbooks/archive/RB-502-portal-user-support)
+- [runbooks/archive/RB-507-wiki-index-rebuild](runbooks/archive/RB-507-wiki-index-rebuild)
+- [runbooks/archive/RB-551-run-uat-suite](runbooks/archive/RB-551-run-uat-suite)
+- [runbooks/archive/RB-552-run-focused-uat](runbooks/archive/RB-552-run-focused-uat)
+- [runbooks/archive/RB-553-run-dlp-chain](runbooks/archive/RB-553-run-dlp-chain)
+- [runbooks/archive/RB-554-uat-dlp-artifacts-report](runbooks/archive/RB-554-uat-dlp-artifacts-report)
+- [runbooks/archive/RB-555-author-scenario](runbooks/archive/RB-555-author-scenario)
+- [runbooks/archive/RB-556-ui-browser-smoke](runbooks/archive/RB-556-ui-browser-smoke)
+- [runbooks/archive/RB-561-dashboard-smoke-test](runbooks/archive/RB-561-dashboard-smoke-test)
+- [runbooks/archive/README](runbooks/archive/README)
 - [runbooks/README](runbooks/README)
 
 ---
 
 ## Method, denominator, and controls
 
-- **Wiki**: `https://github.com/esarks/PracticeForceOne.wiki.git`, branch `master`, HEAD `d89081b`.
+- **Wiki**: `https://github.com/esarks/PracticeForceOne.wiki.git`, branch `master`, HEAD `c5e7aae`.
 - **Denominator**: every `*.md` in `git ls-tree -r HEAD`. Taken from the commit, not the disk,
   because this tree is under OneDrive and dehydrated files read as absent - which already produced
   one false MISSING report during the investigation that led to this rebuild.
-- **Totals**: 393 root + 145 archived = 538. Listed below: 393 + 145.
+- **Totals**: 393 root + 146 archived = 539. Listed below: 393 + 146.
 - **Reconciliation**: listed root pages 393 vs denominator 393 - **equal**, so nothing was dropped by the grouping.
 - **Every page is in exactly one family**: families are tested in order and the first match wins,
   with a catch-all last, so double-counting and silent omission are both structurally excluded.
