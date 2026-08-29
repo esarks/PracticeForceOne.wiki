@@ -2,16 +2,16 @@
 
 This wiki contains comprehensive documentation for JAC (Java Architects Companion) and the JAC-NEWGEN modernization initiative.
 
-## ðŸ“š Core Documentation
+## 📚 Core Documentation
 
-### ðŸ“˜ [CLAUDE.md](CLAUDE.md)
+### 📘 [CLAUDE.md](CLAUDE.md)
 **JAC Overview & Quick Reference**
 - Core architecture and components
 - Script syntax and XML integration features
 - Project structure and compilation process
 - Getting started guide
 
-### ðŸš€ [NEWGEN.md](NEWGEN.md)
+### 🚀 [NEWGEN.md](NEWGEN.md)
 **JAC-NEWGEN: Next-Generation Platform Vision** (200+ pages)
 - Complete architectural analysis
 - 4GL paradigm and multi-paradigm development
@@ -20,7 +20,7 @@ This wiki contains comprehensive documentation for JAC (Java Architects Companio
 - Enterprise features (logging, observability, security)
 - Deployment architecture and reference implementations
 
-### ðŸ—ºï¸ [Roadmap.md](Roadmap.md)
+### 🗺️ [Roadmap.md](Roadmap.md)
 **JAC-NEWGEN Implementation Roadmap**
 - **12-month phased transformation plan**
 - **Phase 1 (Months 1-3):** Foundation - JIT engine, web server, observability, agents
@@ -45,23 +45,23 @@ This wiki contains comprehensive documentation for JAC (Java Architects Companio
 
 ---
 
-## ðŸ”§ Technical Documentation
+## 🔧 Technical Documentation
 
-### âš™ï¸ [AllPhases.md](AllPhases.md)
+### ⚙️ [AllPhases.md](AllPhases.md)
 **JAC Build System Documentation**
 - **Complete build process explanation** for `allphases.bat`
 - **Two-phase compilation:** Bootstrap + self-compilation
-- **Phase 1:** Compiles 51 Java files â†’ `jac.jar` (580KB)
-- **Phase 2:** JAC self-compiles scripts â†’ `mic.jar` (200KB)
+- **Phase 1:** Compiles 51 Java files → `jac.jar` (580KB)
+- **Phase 2:** JAC self-compiles scripts → `mic.jar` (200KB)
 - Build time: 20-35 seconds (full clean build)
 - Environment configuration and troubleshooting
 - Comparison to Maven/Gradle and modernization roadmap
 - Source file analysis and dependency documentation
 
-### ðŸš€ [Jrun.md](Jrun.md)
+### 🚀 [Jrun.md](Jrun.md)
 **JAC Runtime System: .jrun File Execution**
 - **Double-click to run:** Windows file association launcher
-- **Complete execution flow:** jrundirect.bat â†’ setJrunEnvironment â†’ Jrun.bat â†’ Job.bat â†’ SetJob.bat â†’ Java
+- **Complete execution flow:** jrundirect.bat → setJrunEnvironment → Jrun.bat → Job.bat → SetJob.bat → Java
 - **JIT compilation:** Automatic on-demand script compilation (0.5-1.5 seconds)
 - **Environment setup:** 70+ JARs, comprehensive classpath (Jetty, PostgreSQL, HAPI, Google APIs)
 - **HelloWorld walkthrough:** Complete example from .jrun to output
@@ -69,18 +69,18 @@ This wiki contains comprehensive documentation for JAC (Java Architects Companio
 - **Troubleshooting guide:** Common errors and solutions
 - **File association setup:** Registry configuration for .jrun files
 
-### ðŸ› [How-to-Debug-VC.md](How-to-Debug-VC.md)
+### 🐛 [How-to-Debug-VC.md](How-to-Debug-VC.md)
 **Debugging JAC Applications with Visual Studio Code**
 - **Complete VS Code setup:** Extension installation and workspace configuration
 - **Debugger configuration:** launch.json setup for remote attach on port 8000
-- **Step-by-step debugging workflow:** Enable debug mode â†’ Start .jrun â†’ Set breakpoints â†’ Attach debugger
+- **Step-by-step debugging workflow:** Enable debug mode → Start .jrun → Set breakpoints → Attach debugger
 - **Understanding what you're debugging:** Generated .java files (NOT .script files)
 - **Breakpoint strategies:** Line, conditional, logpoint, and exception breakpoints
 - **Troubleshooting guide:** Connection refused, source not found, breakpoints not working
 - **Advanced debugging:** Multiple scripts, JAC framework internals, remote debugging
 - **Quick reference:** Keyboard shortcuts and common debug commands
 
-### ðŸŽ“ [Demo.md](Demo.md)
+### 🎓 [Demo.md](Demo.md)
 **JAC Demonstrations & Examples**
 - **13 major demonstration categories** covering all JAC features
 - **Basic examples:** HelloWorld, loops, JSON processing, string parsing
@@ -91,7 +91,7 @@ This wiki contains comprehensive documentation for JAC (Java Architects Companio
 - **Performance optimization** tips and best practices
 - **Learning path** from beginner to advanced JAC development
 
-### ðŸ—ï¸ [ARM-JAC-MIC.md](ARM-JAC-MIC.md)
+### 🏗️ [ARM-JAC-MIC.md](ARM-JAC-MIC.md)
 **Three-Layer Architecture Explained**
 - **JAC Engine:** Core compiler & runtime (26 classes, 177 KB jar)
 - **ARM Templates:** Architects Resource Model (19 Java + 62 scripts)
@@ -101,7 +101,7 @@ This wiki contains comprehensive documentation for JAC (Java Architects Companio
 - **File organization:** Complete source and output structure
 - **Class hierarchy:** From JAC engine to user applications
 
-### âš™ï¸ [jac2024-conf.md](jac2024-conf.md)
+### ⚙️ [jac2024-conf.md](jac2024-conf.md)
 **Build Templates & Code Generation (conf/ folder)**
 - **22 template files** controlling how .script files become Java code
 - **Make files:** jac.make, mic.make, micScriptComponent.make (14 templates)
@@ -109,19 +109,19 @@ This wiki contains comprehensive documentation for JAC (Java Architects Companio
 - **Prefix/postfix scripts:** Class structure generation
 - **Template system:** Variables, directives, and substitution
 - **Customization guide:** Adding imports, creating custom templates
-- **Compilation flow:** From .script â†’ .make template â†’ .java â†’ .class
+- **Compilation flow:** From .script → .make template → .java → .class
 
-### ðŸ”§ [jac2024-config.md](jac2024-config.md)
+### 🔧 [jac2024-config.md](jac2024-config.md)
 **Runtime Configuration (config/ folder)**
 - **Properties.xml:** Database connections, type mappings, connection pooling
 - **20 configuration files:** 3 XML + 17 SQL files
-- **Type mappings:** Java â†” SQL type conversion (boolean, int, string, date, etc.)
+- **Type mappings:** Java ↔ SQL type conversion (boolean, int, string, date, etc.)
 - **Database configuration:** PostgreSQL, MySQL, Oracle, SQL Server support
 - **SQL library:** Reusable queries, functions, and DDL statements
 - **Multiple environments:** Dev/test/prod configuration strategies
 - **Connection pooling:** openCount settings for concurrent users
 
-### ðŸ—„ï¸ [Database-Setup.md](Database-Setup.md)
+### 🗄️ [Database-Setup.md](Database-Setup.md)
 **PostgreSQL Database Configuration for JAC**
 - **PostgreSQL 17 setup:** Installation and configuration guide
 - **Database credentials:** postgres superuser password: "esarks"
@@ -131,7 +131,7 @@ This wiki contains comprehensive documentation for JAC (Java Architects Companio
 - **Multiple databases:** esarks (default) and jac_demo (examples)
 - **Common issues:** Connection refused, authentication errors, permission problems
 
-### ðŸŽ¯ BuildExamplesPlan.md (NOT IN THIS WIKI)
+### 🎯 BuildExamplesPlan.md (NOT IN THIS WIKI)
 **Next-Level Demonstrations Build Plan**
 - **19 comprehensive examples** across JAC Core, ARM Templates, and MIC Framework
 - **JSON Processing:** NEW implementation with parsing, generation, and schema validation
@@ -142,7 +142,7 @@ This wiki contains comprehensive documentation for JAC (Java Architects Companio
 - **60-week implementation plan** with priorities and success criteria
 - **Location:** `ArchitectsCompanion/demonstrationNextLevel/`
 
-### ðŸ”§ [JSON-Implementation.md](JSON-Implementation.md)
+### 🔧 [JSON-Implementation.md](JSON-Implementation.md)
 **JSON Support for JAC**
 - **Purpose:** Add native JSON parsing, generation, and validation to JAC
 - **Architecture:** Mirror XML implementation for consistency
@@ -150,10 +150,10 @@ This wiki contains comprehensive documentation for JAC (Java Architects Companio
 - **Files to modify:** ScriptHelper.java, SymbolTable.java, phase1List.txt (~130 lines)
 - **Dependencies:** Gson library (already available)
 - **Property syntax:** `<!json:element!>` and `<![json:element]!>` (same as XML)
-- **Features:** Parse JSON, navigate properties, generate JSON, validate schemas, JSONâ†”XML conversion
+- **Features:** Parse JSON, navigate properties, generate JSON, validate schemas, JSON↔XML conversion
 - **Timeline:** 6 weeks (4 dev + 1 testing + 1 docs)
 
-### ðŸ—ºï¸ [JSON-Roadmap.md](JSON-Roadmap.md)
+### 🗺️ [JSON-Roadmap.md](JSON-Roadmap.md)
 **JSON Implementation Week-by-Week Plan**
 - **6-week detailed implementation roadmap**
 - **Week 1-2:** Core parsing (ParseJson.java) and JAC integration
@@ -167,7 +167,7 @@ This wiki contains comprehensive documentation for JAC (Java Architects Companio
 
 ---
 
-## ðŸ“Š Strategic Analysis
+## 📊 Strategic Analysis
 
 ### [PracticeForceOne.md](Archive/PracticeForceOne)
 **PracticeForceOne™ Marketing Brochure**
@@ -270,7 +270,7 @@ Step-by-step teaching walkthroughs — each traces one patient through the whole
 - Risk assessment and mitigation strategies
 - **Recommendation:** PROCEED with full execution
 
-### ðŸŽ¯ [CompetitiveAnalysis.md](CompetitiveAnalysis.md)
+### 🎯 [CompetitiveAnalysis.md](CompetitiveAnalysis.md)
 **Market Positioning & Competitive Landscape**
 - **Market Size:** $41.5B total, $18.2B addressable
 - **Direct Competitors:** OutSystems, Mendix, Power Apps, Salesforce, Oracle APEX
@@ -283,7 +283,7 @@ Step-by-step teaching walkthroughs — each traces one patient through the whole
 
 ---
 
-## ðŸŽ¯ Quick Start
+## 🎯 Quick Start
 
 **New to JAC?** Start here:
 1. Read [CLAUDE.md](CLAUDE.md) for basic JAC concepts (15 minutes)
@@ -308,21 +308,21 @@ Step-by-step teaching walkthroughs — each traces one patient through the whole
 
 ---
 
-## ðŸŽ¯ Project Goals
+## 🎯 Project Goals
 
 **Transform JAC into JAC-NEWGEN:**
-- âœ… **10x faster development** with zero build step (JIT compilation)
-- âœ… **4GL declarative programming** (JAC-QL query language)
-- âœ… **Production-grade observability** and monitoring (Prometheus, OpenTelemetry)
-- âœ… **Cloud-native deployment** (Docker, Kubernetes, Helm)
-- âœ… **Enterprise security** and compliance (RBAC, sandboxing, audit logs)
-- âœ… **Visual programming** and AI-assisted development (Blockly + future AI)
-- âœ… **Zero vendor lock-in** (open source, standard Java output)
-- âœ… **97% cost savings** vs. commercial low-code platforms
+- ✅ **10x faster development** with zero build step (JIT compilation)
+- ✅ **4GL declarative programming** (JAC-QL query language)
+- ✅ **Production-grade observability** and monitoring (Prometheus, OpenTelemetry)
+- ✅ **Cloud-native deployment** (Docker, Kubernetes, Helm)
+- ✅ **Enterprise security** and compliance (RBAC, sandboxing, audit logs)
+- ✅ **Visual programming** and AI-assisted development (Blockly + future AI)
+- ✅ **Zero vendor lock-in** (open source, standard Java output)
+- ✅ **97% cost savings** vs. commercial low-code platforms
 
 ---
 
-## ðŸ“ˆ Business Value
+## 📈 Business Value
 
 | Metric | Target |
 |--------|--------|
@@ -336,7 +336,7 @@ Step-by-step teaching walkthroughs — each traces one patient through the whole
 
 ---
 
-## ðŸ† Competitive Positioning
+## 🏆 Competitive Positioning
 
 **Market Position:** "Enterprise-grade RAD without the enterprise price tag"
 
@@ -355,11 +355,11 @@ Step-by-step teaching walkthroughs — each traces one patient through the whole
 
 ---
 
-## ðŸ“… Timeline
+## 📅 Timeline
 
 | Phase | Duration | Key Deliverables | Status |
 |-------|----------|------------------|--------|
-| **Phase 1: Foundation** | Months 1-3 | JIT engine, Jetty 12.1.2 âœ…, JSON support âœ…, logging, metrics, agents | Partially Complete |
+| **Phase 1: Foundation** | Months 1-3 | JIT engine, Jetty 12.1.2 ✅, JSON support ✅, logging, metrics, agents | Partially Complete |
 | **Phase 2: Developer Experience** | Months 4-6 | Docs, templates, VS Code extension, Web IDE | Planned |
 | **Phase 3: 4GL Features** | Months 7-9 | JAC-QL, SQL generation, visual programming | Planned |
 | **Phase 4: Production Ready** | Months 10-12 | Tracing, security, Kubernetes, CI/CD | Planned |
@@ -368,7 +368,7 @@ Step-by-step teaching walkthroughs — each traces one patient through the whole
 
 ---
 
-## ðŸ¤ Contributing
+## 🤝 Contributing
 
 JAC-NEWGEN is open source (Apache 2.0). Contributions welcome!
 
@@ -378,35 +378,35 @@ JAC-NEWGEN is open source (Apache 2.0). Contributions welcome!
 
 ---
 
-## ðŸ“ž Contact
+## 📞 Contact
 
 **Owner:** Architects of Software Design, Corp.
 **Documentation Version:** 1.2
 **Last Updated:** 2025-01-21
 
-## âš¡ Recent Updates
+## ⚡ Recent Updates
 
 ### October 2025
-- ðŸŽ‰ **XML to JSON Conversion COMPLETE** - **344 of 355 XML files converted to JSON** (97% success rate) - JAC now has complete dual XML/JSON format support! (Oct 27, 2025)
-- âœ… **All 6 Generators Support JSON** - GenerateDdl, GenerateJeo, GenerateReport, GenerateReportPro, GenerateDtable, and GenerateService fully support both XML and JSON input formats (Oct 27, 2025)
-- âœ… **Major Directories Converted** - com/esarks/examples (40+ files), paul (35+ files), scripts_migrate (131 files), schemas (19 files), EHRM (46 files) (Oct 27, 2025)
-- âœ… **AllowanceAlley System Fully Converted** - 8 database tables + 16 CRUD services + 4 application components now use JSON (Oct 27, 2025)
-- âœ… **Backward Compatibility Maintained** - XML files continue to work, JSON preferred when both formats exist (Oct 27, 2025)
+- 🎉 **XML to JSON Conversion COMPLETE** - **344 of 355 XML files converted to JSON** (97% success rate) - JAC now has complete dual XML/JSON format support! (Oct 27, 2025)
+- ✅ **All 6 Generators Support JSON** - GenerateDdl, GenerateJeo, GenerateReport, GenerateReportPro, GenerateDtable, and GenerateService fully support both XML and JSON input formats (Oct 27, 2025)
+- ✅ **Major Directories Converted** - com/esarks/examples (40+ files), paul (35+ files), scripts_migrate (131 files), schemas (19 files), EHRM (46 files) (Oct 27, 2025)
+- ✅ **AllowanceAlley System Fully Converted** - 8 database tables + 16 CRUD services + 4 application components now use JSON (Oct 27, 2025)
+- ✅ **Backward Compatibility Maintained** - XML files continue to work, JSON preferred when both formats exist (Oct 27, 2025)
 
 ### January 2025
-- âœ… **VS Code Debugging Guide Complete** - Comprehensive How-to-Debug-VC.md with step-by-step setup and troubleshooting (Jan 21, 2025)
-- âœ… **JDK 24 Debug Compatibility** - Updated Job.bat with modern debug flags (-agentlib:jdwp) replacing deprecated -Xdebug/-Xnoagent (Jan 21, 2025)
-- âœ… **Batch File Cleanup** - All 16 batch files updated to v20251021a with consistent logging and versioning (Jan 21, 2025)
-- âœ… **Build System Fully Operational** - All compilation errors resolved, clean build with JDK 24 (Jan 20, 2025)
-- âœ… **Jetty 12.1.2 Migration Complete** - Upgraded from Mortbay Jetty 6.x to Eclipse Jetty 12.1.2 with Jakarta EE 10
-- âœ… **Jakarta Servlet Migration Complete** - All servlet imports migrated from javax.servlet to jakarta.servlet
-- âœ… **JSON Support Implemented** - Full JSON parsing, generation, schema validation, and conversion capabilities added to JAC core
-- âœ… **Deprecation Warnings Suppressed** - Java 24 compatibility warnings resolved with @SuppressWarnings annotations
-- âœ… **Folder Structure Simplified** - Consolidated jac2024/jrun/bin/ into jac2024/bin/ for cleaner organization
+- ✅ **VS Code Debugging Guide Complete** - Comprehensive How-to-Debug-VC.md with step-by-step setup and troubleshooting (Jan 21, 2025)
+- ✅ **JDK 24 Debug Compatibility** - Updated Job.bat with modern debug flags (-agentlib:jdwp) replacing deprecated -Xdebug/-Xnoagent (Jan 21, 2025)
+- ✅ **Batch File Cleanup** - All 16 batch files updated to v20251021a with consistent logging and versioning (Jan 21, 2025)
+- ✅ **Build System Fully Operational** - All compilation errors resolved, clean build with JDK 24 (Jan 20, 2025)
+- ✅ **Jetty 12.1.2 Migration Complete** - Upgraded from Mortbay Jetty 6.x to Eclipse Jetty 12.1.2 with Jakarta EE 10
+- ✅ **Jakarta Servlet Migration Complete** - All servlet imports migrated from javax.servlet to jakarta.servlet
+- ✅ **JSON Support Implemented** - Full JSON parsing, generation, schema validation, and conversion capabilities added to JAC core
+- ✅ **Deprecation Warnings Suppressed** - Java 24 compatibility warnings resolved with @SuppressWarnings annotations
+- ✅ **Folder Structure Simplified** - Consolidated jac2024/jrun/bin/ into jac2024/bin/ for cleaner organization
 
 ---
 
-## ðŸ“– Document Quick Reference
+## 📖 Document Quick Reference
 
 | Document | Purpose | Length | Audience |
 |----------|---------|--------|----------|
