@@ -436,6 +436,7 @@ already existed in this wiki and was reachable from nothing - no link from Home 
 reader landing here could not navigate to any of them. A page nobody can reach is missing in the only
 sense that matters.
 
+- [PracticeForceOneMasterToDo.md](PracticeForceOneMasterToDo) - **Master To-Do: activities toward building a pilot (evergreen tracking list)**
 - [PracticeForceOne-0Index.md](PracticeForceOne-0Index) - the wiki index and pruning queue
 - [PracticeForceOneCFInventory.md](PracticeForceOneCFInventory) - every configuration form, with the active configuration named
 - [PracticeForceOneSystemConfigurationGuide.md](PracticeForceOneSystemConfigurationGuide) - what is configurable, where it lives, how the runtime chooses, who may change it
