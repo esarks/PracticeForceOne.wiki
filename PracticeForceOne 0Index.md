@@ -409,3 +409,55 @@ Reviewed 2026-07-24 as part of a full PracticeForceOne wiki deep-dive truth-pass
 - Updated MR7Table row to "DELIVERED 2026-07-07" and CICDMRTable row to "RETIRED 2026-07-07".
 - Added ~70 pages to the "Pages Added Since 2026-06-23" sub-section: all MR8/MR9/MR10 tables, platform architecture docs, CF catalog docs, dashboard/kanban/workflow editor docs, ECW matrix domain docs (10 matrices), Cerner/Epic parity tables, DLP CF journeys (CF1-CF3, CF11-CF13 + walkthroughs), production/compliance docs (RBAC matrix, ONC certification, confidence attestation, risk register), demo/sales docs (August demo certification, clinic day script, value proposition, revenue activation plan, vendor playbook), and infra docs (deployment model decision, CICD internals, support procedures kit).
 - The MR2-era itemized table (150+ rows, all dated 2026-06-05) remains as the historical baseline; individual page body reviews were conducted separately for the 89 non-archived PracticeForceOne*.md files in this same pass.
+
+---
+
+## Canonical inventory supplement — 2026-08-29
+
+This supplement merges the useful inventory and pruning work from `OAS-TKT-0071` into the existing
+canonical index. It does not replace or rewrite the historical index above. The canonical population
+at measurement time was **526 Markdown pages recursively**: **381 top-level pages** plus pages in three
+subdirectories. The previous 32-page draft was measured in a different wiki repository and is not a
+canonical completeness result.
+
+### System and configuration pages — complete filename-token inventory
+
+Denominator: every canonical Markdown filename containing `system`, `configuration`, or `config`,
+case-insensitive, searched recursively. **8 of 8 are linked below.** This deliberately stated predicate
+makes the completeness claim reproducible without implying that unrelated architecture or workflow
+pages are configuration pages.
+
+| Page | Scope |
+| --- | --- |
+| [build-system-directory-reference-EsarksDell](build-system-directory-reference-EsarksDell) | Alternate build-system directory reference |
+| [build-system-directory-reference](build-system-directory-reference) | Build-system directory reference |
+| [build-system-EsarksDell](build-system-EsarksDell) | Alternate build-system guide |
+| [build-system](build-system) | Build-system guide |
+| [jac2024-config](jac2024-config) | JAC runtime configuration reference |
+| [PracticeForceOneClinicalDocumentationSystem](PracticeForceOneClinicalDocumentationSystem) | Clinical documentation system |
+| [PracticeForceOnePracticeConfiguration](PracticeForceOnePracticeConfiguration) | Practice configuration |
+| [RB-116 full-system-restage](runbooks/RB-116-full-system-restage) | Full-system restage runbook |
+
+### Reconciliation findings
+
+A recursive link reconciliation of the pre-supplement index found **352 unique internal page targets**,
+**211 indexed targets absent from the canonical filesystem**, and **384 present Markdown pages not
+reachable through those targets** (excluding this index page). These figures describe the historical
+index's current drift; they are not deletion instructions. The check was calibrated with a deliberately
+broken target, which correctly failed, and `PracticeForceOneOasisChecklist.md`, which correctly resolved.
+
+Two pages named by the original wrong-repository draft — `PracticeForceOneCFInventory.md` and
+`PracticeForceOneReleaseCoordination.md` — were **absent from the canonical wiki** at measurement time.
+They are not presented here as existing pages. Moving or recreating them requires a separate,
+source-preserving decision.
+
+### Pruning queue — candidates only
+
+Nothing is deleted or archived by this queue.
+
+| Candidate | Reason and required check before action |
+| --- | --- |
+| The 211 historical index targets that no longer resolve | Remove or redirect only after checking rename/history; an absent target is not proof that its content should be forgotten. |
+| `*-EsarksDell` alternate pages with a corresponding base page | Compare content and provenance before selecting a canonical version; filenames alone do not prove duplication. |
+| Retired release and lane tables, including the CICD table | The owning programme may be closed while the page remains useful evidence; prefer archival classification over deletion. |
+| Legacy DLP walkthrough families | **Preserve current edits.** Seventeen walkthrough pages were dirty during this update and were not modified or staged. Review their pending content before any archival decision. |
