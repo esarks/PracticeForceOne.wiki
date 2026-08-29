@@ -318,7 +318,6 @@ That is why pages kept being reported present by every check while being missing
 | [MigrationToGoogleCloud](MigrationToGoogleCloud) | 19,918 B | 2026-06-26 |
 | [MockUpScreens-EsarksDell](MockUpScreens-EsarksDell) | 192,154 B | 2026-06-26 |
 | [MockUpScreens](MockUpScreens) | 192,154 B | 2026-06-26 |
-| [PracticeForceOne 0Index](PracticeForceOne 0Index) | 78,744 B | 2026-08-29 |
 | [PracticeForceOneActionContract](PracticeForceOneActionContract) | 12,422 B | 2026-08-09 |
 | [PracticeForceOneAestheticDocumentation](PracticeForceOneAestheticDocumentation) | 28,591 B | 2026-07-26 |
 | [PracticeForceOneAgentCFConversionPattern](PracticeForceOneAgentCFConversionPattern) | 11,049 B | 2026-07-24 |
@@ -623,4 +622,3 @@ Pages under `Archive/`. They are still served and still linked where Home points
 - **Control**: an invented page name must not appear. `zz-not-a-real-page` is absent from this index.
 - **Known gap**: `PracticeForceOneConfigurationPrecedence` is listed nowhere because it does not
   exist yet. It is `OAS-TKT-0074`, owner AgentARCH. An index that quietly omitted it would hide that.
-

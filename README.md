@@ -97,7 +97,7 @@ This folder IS the project wiki (relocated into the repo 2026-06-12; edit pages 
 | 2026-06-05 | [MockUpScreens-EsarksDell](<MockUpScreens-EsarksDell.md>) |
 | 2026-06-05 | [NEWGEN](<NEWGEN.md>) |
 | 2026-06-05 | [PracticeForceOne](<PracticeForceOne.md>) |
-| 2026-06-05 | [PracticeForceOne 0Index](<PracticeForceOne 0Index.md>) |
+| 2026-08-29 | [PracticeForceOne-0Index](PracticeForceOne-0Index.md) |
 | 2026-06-05 | [PracticeForceOneAgentCoordination](<PracticeForceOneAgentCoordination.md>) |
 | 2026-06-05 | [PracticeForceOneAI](<PracticeForceOneAI.md>) |
 | 2026-06-05 | [PracticeForceOneAIPrompts](<PracticeForceOneAIPrompts.md>) |
@@ -187,7 +187,7 @@ This folder IS the project wiki (relocated into the repo 2026-06-12; edit pages 
 ## Alphabetical - PracticeForceOne
 
 - [PracticeForceOne](<PracticeForceOne.md>) (2026-06-05)
-- [PracticeForceOne 0Index](<PracticeForceOne 0Index.md>) (2026-06-05)
+- [PracticeForceOne-0Index](PracticeForceOne-0Index.md) (2026-08-29)
 - [PracticeForceOneAgentCoordination](<PracticeForceOneAgentCoordination.md>) (2026-06-05)
 - [PracticeForceOneAI](<PracticeForceOneAI.md>) (2026-06-05)
 - [PracticeForceOneAIPrompts](<PracticeForceOneAIPrompts.md>) (2026-06-05)
