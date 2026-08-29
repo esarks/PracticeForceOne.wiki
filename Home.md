@@ -428,3 +428,25 @@ JAC-NEWGEN is open source (Apache 2.0). Contributions welcome!
 | **CompetitiveAnalysis.md** | Market analysis | 45 pages | Business strategists, executives |
 
 **Total Documentation:** 825+ pages of comprehensive planning and analysis
+
+## Configuration and Inventory
+
+Built 2026-08-29/30 under OAS-TKT-0067, 0071, 0072, 0074, 0075, 0081, 0082 and 0083. Every page below
+already existed in this wiki and was reachable from nothing - no link from Home and no _Sidebar - so a
+reader landing here could not navigate to any of them. A page nobody can reach is missing in the only
+sense that matters.
+
+- [PracticeForceOne-0Index.md](PracticeForceOne-0Index) - the wiki index and pruning queue
+- [PracticeForceOneCFInventory.md](PracticeForceOneCFInventory) - every configuration form, with the active configuration named
+- [PracticeForceOneSystemConfigurationGuide.md](PracticeForceOneSystemConfigurationGuide) - what is configurable, where it lives, how the runtime chooses, who may change it
+- [PracticeForceOneConfigurationPromotion.md](PracticeForceOneConfigurationPromotion) - the promotion channel design and the founder decision it carries
+- [PracticeForceOneConfigurationPromotionErrata.md](PracticeForceOneConfigurationPromotionErrata) - corrections to the above
+- [PracticeForceOneMenuScreenInventory.md](PracticeForceOneMenuScreenInventory) - every menu and screen
+- [PracticeForceOneAdminMenuSpec.md](PracticeForceOneAdminMenuSpec) - System Administration and Release Control menus
+- [PracticeForceOneReleaseCoordination.md](PracticeForceOneReleaseCoordination) - synchronising compiled code, schema and DB configuration for a release
+- [PracticeForceOneRequestToTicketAudit.md](PracticeForceOneRequestToTicketAudit) - founder requests mapped to tickets
+- [PracticeForceOnePatientID.md](PracticeForceOnePatientID)
+- [PracticeForceOneMedSpaParityRead.md](PracticeForceOneMedSpaParityRead)
+
+*PracticeForceOneConfigurationPrecedence.md is NOT yet written - it is OAS-TKT-0074, owner AgentARCH.*
+
