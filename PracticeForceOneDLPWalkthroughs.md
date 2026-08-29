@@ -40,8 +40,6 @@ the inference engine said and why, where the patient landed on the Kanban, and t
 
 ### Full clinical day
 
-- `PASS` [DLP1](PracticeForceOneDLP1DeepDiveWalkthrough) — **Eleanor Whitfield (DLP1)**, lands in `signed`. Eleanor Whitfield, 68, arrives short of breath with two weeks of ankle swelling.
-- **`BLOCKED`** [DLP7](PracticeForceOneDLP7DeepDiveWalkthrough) — **Delia Okonkwo (DLP7)**, lands in `signed`. Delia Okonkwo comes in for a skin lesion excision. — _1 of 19 step verbs are not implemented in this engine yet_
 - `PASS` [DLP9](PracticeForceOneDLP9DeepDiveWalkthrough) — **DLP9**, lands in `visit_in_progress`. Eleanor Whitfield returns.
 - `PASS` [DLP9A](PracticeForceOneDLP9ADeepDiveWalkthrough) — **DLP9A**, lands in `visit_in_progress`. Obadiah Stern returns.
 - `PASS` [DLP9B](PracticeForceOneDLP9BDeepDiveWalkthrough) — **DLP9B**, lands in `visit_in_progress`. Arthur returns because the cough did not settle.
@@ -49,12 +47,6 @@ the inference engine said and why, where the patient landed on the Kanban, and t
 - `PASS` [LANE-MED-VISIT-IN-PROGRESS](PracticeForceOneLANE-MED-VISIT-IN-PROGRESSDeepDiveWalkthrough) — **Anneliese Hartmann (LANE-MED)**, lands in `visit_in_progress`. The provider is with her right now.
 - `PASS` [LANE-MED-DOCUMENTATION-INCOMPLETE](PracticeForceOneLANE-MED-DOCUMENTATION-INCOMPLETEDeepDiveWalkthrough) — **Ottilie Rasmussen (LANE-MED)**, lands in `documentation_incomplete`. Her chart genuinely owes documentation: an NSAID and metformin sitting on a stage 3b kidney patient.
 - `PASS` [LANE-MED-READY-TO-SIGN](PracticeForceOneLANE-MED-READY-TO-SIGNDeepDiveWalkthrough) — **Ignatius Farrow (LANE-MED)**, lands in `ready_to_sign`. Documentation is satisfied.
-
-### Point of sale / retail
-
-- `PASS` [DLP5](PracticeForceOneDLP5DeepDiveWalkthrough) — **Nora Feldman (DLP5)**, lands in `pos_retail`. Nora Feldman stops by the front desk between visits to pick up her supplements — no appointment, no encounter, just retail.
-- `PASS` [DLP5A](PracticeForceOneDLP5ADeepDiveWalkthrough) — **Marcus Deluca (DLP5A)**, lands in `pos_retail`. Marcus Deluca picks up two cash-and-carry prescriptions.
-- `PASS` [DLP5B](PracticeForceOneDLP5BDeepDiveWalkthrough) — **Priya Raman (DLP5B)**, lands in `pos_retail`. Priya Raman pays cash prices for her own labs: an A1C, a metabolic panel and a vitamin D, straight from the office testing price list.
 
 ### Registration → human review
 
@@ -81,10 +73,15 @@ the inference engine said and why, where the patient landed on the Kanban, and t
 - `PASS` [DLP3S](PracticeForceOneDLP3SDeepDiveWalkthrough) — **Lionel Ashworth-Pike (DLP3S)**, lands in `clinical_follow_up`. Lionel Ashworth-Pike has been seen and his visit is closed, but his lab result is still outstanding.
 - `PASS` [DLP3T](PracticeForceOneDLP3TDeepDiveWalkthrough) — **Marguerite Sørensen-Bright (DLP3T)**, lands in `payer_response`. Marguerite Sørensen-Bright has a claim sitting with the payer.
 - `PASS` [DLP3U](PracticeForceOneDLP3UDeepDiveWalkthrough) — **Everett Kowalczyk (DLP3U)**, lands in `ar_follow_up`. Everett Kowalczyk was seen six weeks ago and the claim has still not been paid.
+- `PASS` [DLP5](PracticeForceOneDLP5DeepDiveWalkthrough) — **Nora Feldman (DLP5)**, lands in `patient_needs_schedule`. Nora Feldman stops by the front desk between visits to pick up her supplements — no appointment, no encounter, just retail.
+- `PASS` [DLP5A](PracticeForceOneDLP5ADeepDiveWalkthrough) — **Marcus Deluca (DLP5A)**, lands in `patient_needs_schedule`. Marcus Deluca picks up two cash-and-carry prescriptions.
+- `PASS` [DLP5B](PracticeForceOneDLP5BDeepDiveWalkthrough) — **Priya Raman (DLP5B)**, lands in `patient_needs_schedule`. Priya Raman pays cash prices for her own labs: an A1C, a metabolic panel and a vitamin D, straight from the office testing price list.
 
 ### Board progression — one lane per journey
 
+- `PASS` [DLP1](PracticeForceOneDLP1DeepDiveWalkthrough) — **Eleanor Whitfield (DLP1)**, lands in `ready_for_coding`. Eleanor Whitfield, 68, arrives short of breath with two weeks of ankle swelling.
 - `PASS` [PROD-MED-01](PracticeForceOnePROD-MED-01DeepDiveWalkthrough) — **Marguerite Ashford (PROD-MED-01)**, lands in `ready_for_coding`. Marguerite Ashford is 68, on Medicare with a commercial secondary.
+- **`BLOCKED`** [DLP7](PracticeForceOneDLP7DeepDiveWalkthrough) — **Delia Okonkwo (DLP7)**, lands in `ready_for_coding`. Delia Okonkwo comes in for a skin lesion excision. — _1 of 19 step verbs are not implemented in this engine yet_
 - `PASS` [LANE-MED-REVIEW-REGISTRATION](PracticeForceOneLANE-MED-REVIEW-REGISTRATIONDeepDiveWalkthrough) — **Delphine Okonjo (LANE-MED)**, lands in `review_registration`. She registered on the portal last night.
 - `PASS` [LANE-MED-PATIENT-NEEDS-SCHEDULE](PracticeForceOneLANE-MED-PATIENT-NEEDS-SCHEDULEDeepDiveWalkthrough) — **Ambrose Whitlock (LANE-MED)**, lands in `patient_needs_schedule`. His registration was accepted and a chart exists, but no one has booked him.
 - `PASS` [LANE-MED-PATIENT-SCHEDULED](PracticeForceOneLANE-MED-PATIENT-SCHEDULEDDeepDiveWalkthrough) — **Marisol Quintero (LANE-MED)**, lands in `patient_scheduled`. Booked for a future date.
@@ -106,49 +103,38 @@ the inference engine said and why, where the patient landed on the Kanban, and t
 
 ### Full clinical day
 
-- **`BLOCKED`** [PROD-OASIS-01](PracticeForceOnePROD-OASIS-01DeepDiveWalkthrough) — **Sabine Achterberg (PROD-OASIS-01)**, lands in `ready_to_sign`. Sabine Achterberg is 41 and coming to Oasis for her first neurotoxin treatment for frown lines. — _3 of 15 step verbs are not implemented in this engine yet_
-- `PASS` [DLP2](PracticeForceOneDLP2DeepDiveWalkthrough) — **Marisol Reyes (DLP2)**, lands in `signed`. Marisol Reyes, 34, books a neurotoxin appointment at the medspa.
-- **`BLOCKED`** [DLP8](PracticeForceOneDLP8DeepDiveWalkthrough) — **Sabine Toussaint (DLP8)**, lands in `signed`. Sabine Toussaint books a first filler treatment at Oasis. — _1 of 16 step verbs are not implemented in this engine yet_
-- `PASS` [DLP10](PracticeForceOneDLP10DeepDiveWalkthrough) — **DLP10**, lands in `visit_in_progress`. Marisol Reyes returns after treatment.
-- `PASS` [DLP10A](PracticeForceOneDLP10ADeepDiveWalkthrough) — **DLP10A**, lands in `visit_in_progress`. A returning aesthetics client whose first visit is already on the chart.
-- `PASS` [LANE-OAS-VISIT-IN-PROGRESS](PracticeForceOneLANE-OAS-VISIT-IN-PROGRESSDeepDiveWalkthrough) — **Camille Aubert (LANE-OAS)**, lands in `visit_in_progress`. The injector is with her now, mid-treatment.
-- `PASS` [LANE-OAS-DOCUMENTATION-INCOMPLETE](PracticeForceOneLANE-OAS-DOCUMENTATION-INCOMPLETEDeepDiveWalkthrough) — **Noor Haddad (LANE-OAS)**, lands in `documentation_incomplete`. Her treatment record is not complete — the consent and the before photographs this procedure owes are still outstanding.
-- `PASS` [LANE-OAS-READY-TO-SIGN](PracticeForceOneLANE-OAS-READY-TO-SIGNDeepDiveWalkthrough) — **Greta Lindholm (LANE-OAS)**, lands in `ready_to_sign`. Her treatment is finished and the record is waiting on the injector signature.
-
-### Point of sale / retail
-
-- `PASS` [DLP6](PracticeForceOneDLP6DeepDiveWalkthrough) — **Camille Renard (DLP6)**, lands in `pos_retail`. Camille Renard buys skincare at the Oasis front desk — an SPF moisturizer and a vitamin C serum from the aesthetics retail catalog.
-- `PASS` [DLP6A](PracticeForceOneDLP6ADeepDiveWalkthrough) — **Yusuf Adeyemi (DLP6A)**, lands in `pos_retail`. Yusuf Adeyemi tries to buy a retinol night cream and his card is declined.
+- `— not in the last run` [STD-01](PracticeForceOneSTD-01DeepDiveWalkthrough) — **Marisol Reyes (STD-01)**, lands in `signed`. The complete cash-pay day done correctly: portal booking, intake, consent, photographs, and a neurotoxin administered on the SAFETY-GATED route with lot number and supervising provider recorded.
+- `— not in the last run` [STD-02](PracticeForceOneSTD-02DeepDiveWalkthrough) — **Imogen Vasquez (STD-02)**, lands in `signed`. A returning client at her two-week review for a small touch-up.
+- `— not in the last run` [STD-03](PracticeForceOneSTD-03DeepDiveWalkthrough) — **Priya Raghunathan (STD-03)**, lands in `signed`. A consultation with NO treatment.
+- `— not in the last run` [STD-04](PracticeForceOneSTD-04DeepDiveWalkthrough) — **Dorothea Achterberg (STD-04)**, lands in `signed`. Full portal self-registration, email confirmed, appearing at the front desk as pending work, then accepted into a chart.
+- `— not in the last run` [STD-05](PracticeForceOneSTD-05DeepDiveWalkthrough) — **Solveig Marchetti (STD-05)**, lands in `signed`. Rooming done properly: vitals, screenings, and reconciliation of the allergy and medication lists before the provider walks in.
+- `— not in the last run` [STD-06](PracticeForceOneSTD-06DeepDiveWalkthrough) — **Camille Okonkwo (STD-06)**, lands in `signed`. A dermal filler visit rather than a neurotoxin — a different product class with its own consent and its own documentation burden.
+- `— not in the last run` [PAY-01](PracticeForceOnePAY-01DeepDiveWalkthrough) — **Beatriz Salgado (PAY-01)**, lands in `signed`. A CASH sale at the register.
+- `— not in the last run` [PAY-02](PracticeForceOnePAY-02DeepDiveWalkthrough) — **Annika Lindqvist (PAY-02)**, lands in `signed`. A CREDIT CARD sale at the terminal for a CASH-PAY practice.
+- `— not in the last run` [PAY-04](PracticeForceOnePAY-04DeepDiveWalkthrough) — **Marisol Okonkwo-Reyes (PAY-04)**, lands in `signed`. A client pays for retail at the front desk and is handed a receipt.
+- `— not in the last run` [PAY-03](PracticeForceOnePAY-03DeepDiveWalkthrough) — **Csilla Bartholomew (PAY-03)**, lands in `signed`. The card is DECLINED at the register and then recovered.
+- `— not in the last run` [PAY-05](PracticeForceOnePAY-05DeepDiveWalkthrough) — **Delphine Auerbach (PAY-05)**, lands in `signed`. A client returns a retail item the same day and is refunded in full.
+- `— not in the last run` [PAY-06](PracticeForceOnePAY-06DeepDiveWalkthrough) — **Yevgenia Thibodeaux (PAY-06)**, lands in `signed`. Someone attempts to refund more than the client ever paid.
+- `— not in the last run` [RX-01](PracticeForceOneRX-01DeepDiveWalkthrough) — **Marguerite Delacroix (RX-01)**, lands in `signed`. A client on anticoagulant therapy presenting for injectables.
+- `— not in the last run` [RX-02](PracticeForceOneRX-02DeepDiveWalkthrough) — **Halldóra Jónsdóttir (RX-02)**, lands in `signed`. A client on a short, benign medication list.
+- `— not in the last run` [DEV-01](PracticeForceOneDEV-01DeepDiveWalkthrough) — **Delia Kowalczyk (DEV-01)**, lands in `signed`. The client reaches the treatment room but the required consent was never signed.
+- `— not in the last run` [DEV-02](PracticeForceOneDEV-02DeepDiveWalkthrough) — **Rosalind Ferreira (DEV-02)**, lands in `signed`. Consent is signed but the required BEFORE photographs were never taken.
+- `— not in the last run` [DEV-03](PracticeForceOneDEV-03DeepDiveWalkthrough) — **Henrike Vandermolen (DEV-03)**, lands in `signed`. A client offers her insurance card at the front desk.
+- `— not in the last run` [DEV-04](PracticeForceOneDEV-04DeepDiveWalkthrough) — **Ingrid Toussaint (DEV-04)**, lands in `signed`. The injection is documented with NO lot number and NO supervising provider on the legacy path.
+- `— not in the last run` [DEV-05](PracticeForceOneDEV-05DeepDiveWalkthrough) — **Yusra Delgado (DEV-05)**, lands in `signed`. The provider signs while documentation obligations are still open.
+- `— not in the last run` [DEV-06](PracticeForceOneDEV-06DeepDiveWalkthrough) — **Mariana Sandoval (DEV-06)**, lands in `signed`. The client cancels.
+- `— not in the last run` [DEV-08](PracticeForceOneDEV-08DeepDiveWalkthrough) — **Wilhelmina Achebe (DEV-08)**, lands in `signed`. A client with a DOCUMENTED ALLERGY to the product about to be injected.
+- `— not in the last run` [DEV-09](PracticeForceOneDEV-09DeepDiveWalkthrough) — **Rosalind Ashworth (DEV-09)**, lands in `signed`. A client fills in her insurance details on the PATIENT PORTAL registration form and the front desk accepts her registration into a chart.
+- `— not in the last run` [DEV-10](PracticeForceOneDEV-10DeepDiveWalkthrough) — **Aurelia Fontaine (DEV-10)**, lands in `signed`. A client discloses on her aesthetic intake that she is pregnant.
+- `— not in the last run` [DEV-11](PracticeForceOneDEV-11DeepDiveWalkthrough) — **Rosamund Achebe (DEV-11)**, lands in `signed`. A client discloses an active injection-site infection on her aesthetic intake.
+- `— not in the last run` [DEV-12](PracticeForceOneDEV-12DeepDiveWalkthrough) — **Ingeborg Halvorsen (DEV-12)**, lands in `signed`. A client discloses a neuromuscular disorder on her aesthetic intake.
 
 ### Registration → human review
 
-- `PASS` [DLP2A](PracticeForceOneDLP2ADeepDiveWalkthrough) — **Priya Sundaram (DLP2A)**, lands in `review_registration`. Priya Sundaram, 33, has been thinking about a neurotoxin consultation for months.
-- `PASS` [DLP4](PracticeForceOneDLP4DeepDiveWalkthrough) — **Simone Delacroix-Vance (DLP4)**, lands in `review_registration`. Simone Delacroix-Vance has just registered from home and is waiting for the front desk to review the submission.
-- `PASS` [DLP4A](PracticeForceOneDLP4ADeepDiveWalkthrough) — **Anouk Thorvald (DLP4A)**, lands in `patient_needs_schedule`. Anouk Thorvald was reviewed and accepted, and now needs an appointment.
-- `PASS` [DLP4B](PracticeForceOneDLP4BDeepDiveWalkthrough) — **Camille Ibarra (DLP4B)**, lands in `patient_scheduled`. Camille Ibarra is booked for today and expected.
-- `PASS` [DLP4C](PracticeForceOneDLP4CDeepDiveWalkthrough) — **Delphine Okoye (DLP4C)**, lands in `needs_pre_check_in`. Delphine Okoye is booked, but the practice requires a pre-check-in they have not completed.
-- `PASS` [DLP4D](PracticeForceOneDLP4DDeepDiveWalkthrough) — **Esperanza Mikkelsen (DLP4D)**, lands in `patient_arrived`. Esperanza Mikkelsen has walked in and is waiting in reception.
-- `PASS` [DLP4E](PracticeForceOneDLP4EDeepDiveWalkthrough) — **Fiona Castellanos (DLP4E)**, lands in `ready_for_intake`. Fiona Castellanos is checked in and ready to be taken to a room.
-- `PASS` [DLP4F](PracticeForceOneDLP4FDeepDiveWalkthrough) — **Giselle Ravensworth (DLP4F)**, lands in `ready_to_encounter`. Giselle Ravensworth is in a room with intake underway.
-- `PASS` [DLP4G](PracticeForceOneDLP4GDeepDiveWalkthrough) — **Harriet Nakagawa (DLP4G)**, lands in `ready_for_provider`. Harriet Nakagawa has finished intake and is waiting for the provider.
-- `PASS` [DLP4H](PracticeForceOneDLP4HDeepDiveWalkthrough) — **Imogen Vasquez (DLP4H)**, lands in `visit_in_progress`. Imogen Vasquez is with the provider now.
-- `PASS` [DLP4I](PracticeForceOneDLP4IDeepDiveWalkthrough) — **Juno Whitfield-Barre (DLP4I)**, lands in `documentation_incomplete`. Mid-treatment at Oasis with real aesthetic complexity — the engine reads the chart and raises the consent, good-faith exam and product-lot documentation the treatment genuinely owes, so this card sits in Documentation Incomplete because the ENGINE says work is outstanding, not because a status was set.
-- **`FAIL`** [DLP4J](PracticeForceOneDLP4JDeepDiveWalkthrough) — **Katarina Mbeki (DLP4J)**, lands in `ready_to_sign`. Katarina Mbeki has complete documentation — only the signature remains. — _1 step(s) failed_
-- `PASS` [DLP4K](PracticeForceOneDLP4KDeepDiveWalkthrough) — **Lucienne Ferreira (DLP4K)**, lands in `ready_for_coding`. Lucienne Ferreira is signed and handed to coding.
-- `PASS` [DLP4L](PracticeForceOneDLP4LDeepDiveWalkthrough) — **Solveig Marchetti (DLP4L)**, lands in `insurance_exception`. Solveig Marchetti is booked, but her coverage came back with a problem.
-- `PASS` [DLP4M](PracticeForceOneDLP4MDeepDiveWalkthrough) — **Emeric Vandenbosch (DLP4M)**, lands in `blocked_review`. Emeric Vandenbosch never arrived.
-- `PASS` [DLP4N](PracticeForceOneDLP4NDeepDiveWalkthrough) — **Seraphina Delgado-Whitmore (DLP4N)**, lands in `clinical_follow_up`. Seraphina Delgado-Whitmore finished her treatment, but her two-week check has not been booked.
-
-### Board progression — one lane per journey
-
-- `PASS` [LANE-OAS-REVIEW-REGISTRATION](PracticeForceOneLANE-OAS-REVIEW-REGISTRATIONDeepDiveWalkthrough) — **Ilse Vandenberg (LANE-OAS)**, lands in `review_registration`. She booked herself in through the site last night for a first consultation.
-- `PASS` [LANE-OAS-PATIENT-NEEDS-SCHEDULE](PracticeForceOneLANE-OAS-PATIENT-NEEDS-SCHEDULEDeepDiveWalkthrough) — **Solange Petit (LANE-OAS)**, lands in `patient_needs_schedule`. Her enquiry was accepted but no treatment date is booked.
-- `PASS` [LANE-OAS-PATIENT-SCHEDULED](PracticeForceOneLANE-OAS-PATIENT-SCHEDULEDDeepDiveWalkthrough) — **Marnie Okafor (LANE-OAS)**, lands in `patient_scheduled`. Booked for her neurotoxin appointment next week.
-- `PASS` [LANE-OAS-INSURANCE-EXCEPTION](PracticeForceOneLANE-OAS-INSURANCE-EXCEPTIONDeepDiveWalkthrough) — **Delia Kowalczyk (LANE-OAS)**, lands in `insurance_exception`. A medical-necessity element on her file did not verify.
-- `PASS` [LANE-OAS-PATIENT-ARRIVED](PracticeForceOneLANE-OAS-PATIENT-ARRIVEDDeepDiveWalkthrough) — **Yuki Tanaka (LANE-OAS)**, lands in `patient_arrived`. She is here for her filler appointment and has not been taken through yet.
-- `PASS` [LANE-OAS-READY-FOR-INTAKE](PracticeForceOneLANE-OAS-READY-FOR-INTAKEDeepDiveWalkthrough) — **Bettina Rossi (LANE-OAS)**, lands in `ready_for_intake`. Taken through to the room; her aesthetic history and contraindication screen are not finished.
-- `PASS` [LANE-OAS-CLINICAL-FOLLOW-UP](PracticeForceOneLANE-OAS-CLINICAL-FOLLOW-UPDeepDiveWalkthrough) — **Priya Raman (LANE-OAS)**, lands in `clinical_follow_up`. Two weeks after treatment she is owed a review — how the result settled, and whether a top-up is needed.
-- `PASS` [LANE-OAS-BLOCKED-REVIEW](PracticeForceOneLANE-OAS-BLOCKED-REVIEWDeepDiveWalkthrough) — **Astrid Nyberg (LANE-OAS)**, lands in `blocked_review`. She did not come to her appointment.
+- `— not in the last run` [LANE-01](PracticeForceOneLANE-01DeepDiveWalkthrough) — **Tomasz Wisniewski (LANE-01)**, lands in `patient_scheduled`. Booked and waiting for the day of the visit.
+- `— not in the last run` [LANE-02](PracticeForceOneLANE-02DeepDiveWalkthrough) — **Nadia Benkirane (LANE-02)**, lands in `patient_arrived`. In reception.
+- `— not in the last run` [LANE-03](PracticeForceOneLANE-03DeepDiveWalkthrough) — **Elowen Pritchard (LANE-03)**, lands in `ready_for_intake`. Checked in and waiting for intake.
+- `— not in the last run` [LANE-04](PracticeForceOneLANE-04DeepDiveWalkthrough) — **Rafael Contreras (LANE-04)**, lands in `visit_in_progress`. With the provider now.
 
 ---
 
