@@ -218,3 +218,69 @@ All counts measured read-only on `pfo-postgres` / `claimsprocessing`, schema `12
 `information_schema`. **No reference or code table was written to** (OAS-TKT-0090 criterion J).
 Supporting artifacts: `agentarch-741` (inventory, four populations, criterion F) and `agentarch-742`
 (the structural rule, its false positive, and the refinement).
+
+## 13. Operator procedure — AdminCodeTableRoutes
+
+**DRAFT / UNTESTED END TO END.** The procedure below was checked against source, not executed
+against a served image. Earlier compile evidence is not endpoint execution evidence. Documentation
+is not permission to deploy, restage, scrub, run DLP, access cloud, or change configuration/data.
+
+### Purpose, target, and permissions
+
+Inspect candidate code/reference tables, provenance-column availability, and classification gaps.
+This is an administrative diagnostic, not an editor or importer. Owner AgentARCH; reviewer AgentDB;
+AgentControl owns integration/publication and the separate router/menu changes under OAS-TKT-0090.
+
+The intended local API base is `http://127.0.0.1:8080/api`. Before proceeding, the operator must
+verify that this address is the assigned local instance, its served identity and database target
+match the approved ticket, and this module is registered in that image. Do not substitute a cloud
+URL or another database when it is unavailable. Use an existing authorized staff session whose
+role passes `org.settings`. Do not create credentials, weaken permissions, or log authentication tokens.
+
+Inputs are the verified base URL and that authenticated session; these views have no table-name,
+practice-selection, or mutation input. Catalog results describe the connected database's public
+schema, not a practice-filtered clinical record set.
+
+### Effects and steps
+
+The three handlers below issue catalog SELECTs and do not edit reference/code rows. HTTP access
+may produce normal request/audit logs. Do not describe this as a guarantee that nothing anywhere
+is written. No POST, PUT, PATCH, DELETE, migration, import or retirement belongs in this procedure.
+
+1. Confirm the target and served module with the release owner. If registration or deployment is
+   pending, stop and record NOT RUN; do not deploy it to complete the checklist.
+2. In the authorized session issue `GET /api/admin/code-tables`. Expect HTTP 200 with the normal
+   success envelope containing `tables`, `count`, `runbook` and `rule`. Check that `count` equals
+   the returned array length; retain table names and classifications, not just the count.
+3. Issue `GET /api/admin/code-tables/versions`. Expect `tables`, `globalCodeTables` and
+   `cannotRecordAVersion`. `ABSENT` means no supported provenance columns exist. The alternative
+   `recordable - query the columns above for the current value` is NOT a measured code-set edition.
+4. Issue `GET /api/admin/code-tables/reconciliation`. Expect `measuredTables`,
+   `classifiedFromStructure`, `gapUnclassifiable`, `gapMembers` and the candidate-set bound.
+   Verify `classifiedFromStructure + gapUnclassifiable = measuredTables` and the gap member count.
+   Separate requests may see catalog changes; investigate disagreement rather than forcing equality.
+5. Record timestamp, served identity, approved target, HTTP results, membership/count checks and
+   unresolved gaps in ticket evidence. Redact tokens and credentials. A zero gap is not proof of
+   full estate coverage; the name filter and inferred foreign keys remain bounded heuristics.
+
+### Stop, failure, and recovery
+
+Stop on an unexpected target, missing authorization, 401/403, 404, 500, empty/unexpected payload,
+count inconsistency, or a request to change data. A 404 may mean the module is not served; it is not
+an empty inventory. Escalate to AgentControl/AgentDB without retrying against another environment.
+Do not exercise write methods merely to demonstrate a 405. Treat transactional and staging rows
+as diagnostic exclusions, never editable code sets. Review gap members individually: platform role
+tables must not be turned into clinical vocabularies to make a count green.
+
+No data rollback is required for these SELECT-only handlers. Recovery is to stop, preserve redacted
+failure evidence and have the owner correct authorization, registration, or the diagnostic in a
+separately reviewed change. Do not restore a database or alter source rows. Any unexpected data
+change is an incident requiring investigation, not an invitation to repair it from this runbook.
+
+### Discoverability and publication
+
+The existing `runbooks/README.md` RB-111 row links this document. The code-table inventory response
+also names RB-111, but that identifier is not a clickable Tools link. The planned
+`definitions/system-menu-code-tables.json` was absent at this review. AgentControl must coordinate
+its owner, visibility behavior, link and publication without widening this documentation change.
+This procedure remains UNTESTED until the three authorized GET results and checks are witnessed.
