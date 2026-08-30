@@ -449,5 +449,5 @@ sense that matters.
 - [PracticeForceOnePatientID.md](PracticeForceOnePatientID)
 - [PracticeForceOneMedSpaParityRead.md](PracticeForceOneMedSpaParityRead)
 
-*PracticeForceOneConfigurationPrecedence.md is NOT yet written - it is OAS-TKT-0074, owner AgentARCH.*
+- [PracticeForceOneConfigurationPrecedence.md](PracticeForceOneConfigurationPrecedence) - which configuration source wins when two disagree (DRAFT PROPOSAL, OAS-TKT-0074)
 
