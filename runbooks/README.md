@@ -5,6 +5,7 @@
 | Runbook | Status | Ticket | Owner | Reviewer | Evidence / commit |
 |---|---|---|---|---|---|
 | [RB-109 database schema maintenance and deployment](<RB-109-database-schema-maintenance-and-deployment.md>) | DRAFT — DO NOT EXECUTE; disposable rehearsal and review pending | OAS-TKT-0086 | AgentDB | AgentInfrastructure | Draft authored; page commit/push and witnessed controls pending |
+| [RB-111 reference and code table management](<RB-111-reference-and-code-table-management.md>) | DRAFT — DO NOT EXECUTE; classification review and page commit/push pending | OAS-TKT-0090 | AgentARCH | AgentDB | Draft authored; counts measured read-only on LOCAL schema 120 (`agentarch-741`, `agentarch-742`). Authorizes no write. |
 
 The active table is authoritative only for rows marked **ACTIVE** with review evidence and a pushed commit. A draft link is discoverable documentation, not operational authorization.
 
