@@ -52,7 +52,10 @@ and must never be exposed on a code-management surface.
 
 Two measured failures, in **both** directions:
 
-- **Admits non-members:** four `_codes` tables are not vocabularies (two transactional, two staging).
+- **Admits non-members:** **seven** `_codes` tables are not vocabularies — **five transactional**
+  (`portal_kiosk_check_in_codes`, `portal_quick_access_codes`, and the three per-claim `claim_*_codes`)
+  and two staging. *(Was stated as four until 2026-08-30; the three `claim_*_codes` were themselves
+  admitted by name into §6e, which is this failure happening inside the document that documents it.)*
 - **Excludes members:** **`practice_code_sets`** — a genuine practice-scoped code table with the word
   *code* in its name — was missed by a name pattern built around `_codes`, because it ends `_sets`.
 
@@ -108,23 +111,42 @@ patient-scoped. Order lines, invoices and ledger entries all share that shape.
 
 `portal_kiosk_check_in_codes` · `portal_quick_access_codes` — patient-issued, expiring, single-use.
 
+⭐ **Corrected 2026-08-30 — three tables moved here from §6e, and the correction is the runbook's own point
+turned on its author.** `claim_condition_codes`, `claim_occurrence_codes` and `claim_value_codes` are
+**not UB-04 vocabularies**. Each carries `claim_id`, `sequence_number` and a two-character code —
+they record *which code was attached to which claim in which position*, not which codes exist.
+`claim_value_codes` additionally carries `value_amount numeric(12,2)`, a money column, which **test 1
+catches outright**.
+
+> **I classified them by their NAMES** — they read like the CMS/NUBC code sets they reference — **while the
+> structural rule in §5 had already classified them correctly and I overrode it.** §4 of this document
+> tells the reader that the name is not the classifier. It was written before this mistake and did not
+> prevent it.
+
 ### 6d. STAGING — out of scope
 
 `staging_reference_codes` (93,967 rows) · `staging_portal_kiosk_codes`.
 
 ### 6e. UNCLASSIFIABLE FROM STRUCTURE — see §7
 
-`rarc_codes` · `place_of_service_codes` · `modifier_codes` · `adjustment_group_codes` ·
-`claim_condition_codes` · `claim_occurrence_codes` · `claim_value_codes`.
+`rarc_codes` · `place_of_service_codes` · `modifier_codes` · `adjustment_group_codes`.
+
+*(Was seven. The three `claim_*_codes` tables were moved to §6c on 2026-08-30 — they are per-claim
+assignments, not vocabularies. See the correction note there.)*
 
 ---
 
-## 7. Seven external vocabularies cannot report a version (criterion F)
+## 7. Four external vocabularies cannot report a version (criterion F)
 
-**Of 12 global code tables, only 5 carry provenance. Seven carry `source`, `source_version` and
-`effective_date` in none.** Every one of the seven is a standards-body vocabulary — RARC is X12/CAQH,
-place-of-service is CMS-published, modifiers are CPT/HCPCS, adjustment-group is X12 CAGC, and the
-condition/occurrence/value codes are UB-04/NUBC.
+> ⭐ **Corrected 2026-08-30: this section said SEVEN.** Three of the seven —
+> `claim_condition_codes`, `claim_occurrence_codes`, `claim_value_codes` — are not vocabularies at all
+> (§6c). **They were counted here because I read their names instead of their columns.** The remaining
+> four are real and the finding stands, smaller.
+
+**Of 12 global code tables, only 5 carry provenance. Four carry `source`, `source_version` and
+`effective_date` in none** — `rarc_codes`, `place_of_service_codes`, `modifier_codes`,
+`adjustment_group_codes`. Each is a standards-body vocabulary: RARC is X12/CAQH, place-of-service is
+CMS-published, modifiers are CPT/HCPCS, adjustment-group is X12 CAGC.
 
 ⭐ **The sharpest case: `carc_codes` carries `effective_date` and `rarc_codes` carries nothing.** They are
 a *paired* vocabulary published together and land in different classes purely by accident of schema.
@@ -165,8 +187,11 @@ about their origin. This runbook labels it as such rather than presenting a gues
 | tables matched by naming convention | 19 |
 | additional tables found by the §5 structural rule | 3 |
 | **total inventory (floor)** | **22** |
-| classifiable from structure | 15 |
-| **UNCLASSIFIABLE — reported as a gap** | **7** |
+| classifiable from structure | 18 |
+| **UNCLASSIFIABLE — reported as a gap** | **4** |
+
+*(Corrected 2026-08-30 from 15/7. Three tables moved out of the gap not because anything was measured
+again, but because the §5 rule was finally applied to them instead of their names — see §6c.)*
 
 **The negative control is that this reconciliation reports a non-zero gap on its first run.** A
 reconciliation returning zero against a corpus this uneven would be the result to distrust. A second
