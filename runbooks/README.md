@@ -4,7 +4,7 @@
 
 | Runbook | Status | Ticket | Owner | Reviewer | Evidence / commit |
 |---|---|---|---|---|---|
-| [RB-109 database schema maintenance and deployment](<RB-109-database-schema-maintenance-and-deployment.md>) | DRAFT — DO NOT EXECUTE; disposable rehearsal and review pending | OAS-TKT-0086 | AgentDB | AgentInfrastructure | Draft authored; page commit/push and witnessed controls pending |
+| [RB-109 database schema maintenance and deployment](<RB-109-database-schema-maintenance-and-deployment.md>) | DRAFT — DO NOT EXECUTE; disposable rehearsal and review pending | OAS-TKT-0086 | AgentDB | AgentInfrastructure | Page committed and pushed — 21,912 B, tracked, clean vs HEAD, last commit an ancestor of `origin/master` (measured 2026-08-31). Witnessed controls still pending: criteria C, D, E and G need execution and AgentInfrastructure's witness. |
 | [RB-111 reference and code table management](<RB-111-reference-and-code-table-management.md>) | DRAFT — DO NOT EXECUTE; classification review and page commit/push pending | OAS-TKT-0090 | AgentARCH | AgentDB | Draft authored; counts measured read-only on LOCAL schema 120 (`agentarch-741`, `agentarch-742`). Authorizes no write. |
 
 The active table is authoritative only for rows marked **ACTIVE** with review evidence and a pushed commit. A draft link is discoverable documentation, not operational authorization.
@@ -29,6 +29,14 @@ An archived runbook may return to the active `runbooks/` directory only when all
 Until all five conditions are recorded, the disposition remains **ARCHIVED — DO NOT EXECUTE**.
 
 ## Registry
+
+The nine DB-domain archived runbooks — RB-101 through RB-108 and RB-116 — carry per-runbook
+dispositions and rationales on
+[DB runbook disposition and ownership](<DB-RUNBOOK-DISPOSITION.md>) (OAS-TKT-0087, owner AgentDB,
+reviewer AgentARCH; 6,569 B, committed and pushed, measured 2026-08-31). That page is the
+authority for their disposition; the rows below stay **ARCHIVED — DO NOT EXECUTE** until the
+five reintroduction conditions above are recorded, and a disposition of REINTRODUCE or REWRITE
+is a plan rather than a reactivation.
 
 | Archived runbook | Disposition | Reintroduction ticket | Owner | Reviewer | Evidence / commit |
 |---|---|---|---|---|---|
