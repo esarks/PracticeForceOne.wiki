@@ -5,6 +5,7 @@
 | Runbook | Status | Ticket | Owner | Reviewer | Evidence / commit |
 |---|---|---|---|---|---|
 | [RB-109 database schema maintenance and deployment](<RB-109-database-schema-maintenance-and-deployment.md>) | DRAFT — DO NOT EXECUTE; disposable rehearsal and review pending | OAS-TKT-0086 | AgentDB | AgentInfrastructure | Page committed and pushed — 21,912 B, tracked, clean vs HEAD, last commit an ancestor of `origin/master` (measured 2026-08-31). Witnessed controls still pending: criteria C, D, E and G need execution and AgentInfrastructure's witness. |
+| [RB-110 CF form definition management](<RB-110-cf-form-definition-management.md>) | DRAFT — DO NOT EXECUTE; page commit/push pending, and the management surface (ticket half two) is not built | OAS-TKT-0089 | AgentCF | AgentARCH | Draft authored 2026-08-30. All figures measured read-only against the running pfo-postgres and the working tree; authorizes no write. Sections 7-10 state what does NOT exist rather than implying coverage. |
 | [RB-111 reference and code table management](<RB-111-reference-and-code-table-management.md>) | DRAFT — DO NOT EXECUTE; classification review and page commit/push pending | OAS-TKT-0090 | AgentARCH | AgentDB | Draft authored; counts measured read-only on LOCAL schema 120 (`agentarch-741`, `agentarch-742`). Authorizes no write. |
 
 The active table is authoritative only for rows marked **ACTIVE** with review evidence and a pushed commit. A draft link is discoverable documentation, not operational authorization.
