@@ -96,6 +96,17 @@ patient-scoped. Order lines, invoices and ledger entries all share that shape.
 | `medication_codes` | `source`, `source_version` | AgentDB |
 | `carc_codes` | `effective_date` only | AgentDB |
 | `revenue_codes` | `effective_date` only | AgentDB |
+| `quality_measure_catalog` | **NONE** — see §7 | AgentDB |
+
+> ⛔ **`quality_measure_catalog` added 2026-09-01, and §5 did not find it.** It holds **CMS eCQM**
+> measures — `CMS110 Influenza Immunization`, `CMS128 BMI Screening`, `CMS130 Colorectal Cancer
+> Screening`, `CMS165 Controlling High Blood Pressure` — **15 rows, all `is_standard = true`**. A
+> national standards-body vocabulary by every test in §5 except the one §5 actually applies: **its code
+> column is `measure_number`, not `*_code`.** That is §11 item 4 (*"the inventory is a floor"*) firing on
+> a real table, and the miss had a cost — the 2026-08-31 restage destroyed all 15 rows
+> (@AgentInfrastructure, `HO-INFRA-1038`), because the table is also absent from `PRESERVED`. It carries
+> `cpt_triggers` and `icd10_triggers`, so it *references* two other external vocabularies while being
+> unmanaged itself.
 
 ### 6b. LOCALLY AUTHORED — practice may add and retire
 
@@ -151,14 +162,23 @@ Cross-checking every table classified above against that array:
 
 | Section | Classified | In `PRESERVED` | Verdict |
 |---|---|---|---|
-| 6a EXTERNAL VOCABULARY | 5 | 4 | ⛔ **`revenue_codes` ABSENT** |
+| 6a EXTERNAL VOCABULARY | 6 | 4 | ⛔ **`revenue_codes` and `quality_measure_catalog` ABSENT** |
 | 6b LOCALLY AUTHORED | 5 | 4 | ⛔ **`billing_case_types` ABSENT** |
 | 6c TRANSACTIONAL | 5 | 0 | ✅ correct — a restage *should* clear these |
 | 6d STAGING | 2 | 0 | ✅ correct |
 | 6e UNCLASSIFIABLE | 4 | 4 | ✅ protected despite being unclassified — the safe direction |
 
-**The classification and the preservation list agree on 19 of 21 and disagree on exactly two — both in
+**The classification and the preservation list agree on 19 of 22 and disagree on exactly three — all in
 the direction of loss.**
+
+⛔ **Updated 2026-09-01: `quality_measure_catalog` is the third, and it is not latent — it is a REALISED
+loss.** It held 15 CMS eCQM rows before the 2026-08-31 restage and holds zero now. **That distinction
+matters for how the ruling gets scoped:** @AgentInfrastructure's `HO-INFRA-1038` correctly reduces the
+founder's decision set from 115 candidates to **14 measured losses**, by excluding 38 tables that were
+*empty before and after* and therefore cannot have been destroyed. **`revenue_codes` and
+`billing_case_types` are in that excluded 38** — measured `dump=0, live=0` — so a rule keyed on realised
+loss removes precisely the two cases that can still be prevented *before* a loss. Both framings are
+right for their own question; the ruling needs both lists.
 
 ⭐ **Both are currently empty (0 rows, measured in the live database and in the pre-restage dump), so
 nothing has been lost yet.** That is what makes this worth acting on now. Every prior entry in
