@@ -134,6 +134,51 @@ catches outright**.
 *(Was seven. The three `claim_*_codes` tables were moved to §6c on 2026-08-30 — they are per-claim
 assignments, not vocabularies. See the correction note there.)*
 
+### 6f. DURABILITY — does a restage destroy it? *(added 2026-09-01)*
+
+**This runbook said how a vocabulary is imported and versioned, and never whether an environment
+operation destroys it.** That omission is not academic: on 2026-08-31 a restage cleared
+`clinical_service` and its consent-requirement matrix, and the consent gate silently went from
+demanding **three blocking consents to zero** (@AgentDB, `HO-DB-1182`). Configuration is destroyed the
+same way a vocabulary is.
+
+The authority is the `PRESERVED` array in `util/CleanDb.script`, whose own stated rule is:
+
+> *a restage clears what a practice **produced**, never what the industry **defines** and never what
+> the practice **configured**.*
+
+Cross-checking every table classified above against that array:
+
+| Section | Classified | In `PRESERVED` | Verdict |
+|---|---|---|---|
+| 6a EXTERNAL VOCABULARY | 5 | 4 | ⛔ **`revenue_codes` ABSENT** |
+| 6b LOCALLY AUTHORED | 5 | 4 | ⛔ **`billing_case_types` ABSENT** |
+| 6c TRANSACTIONAL | 5 | 0 | ✅ correct — a restage *should* clear these |
+| 6d STAGING | 2 | 0 | ✅ correct |
+| 6e UNCLASSIFIABLE | 4 | 4 | ✅ protected despite being unclassified — the safe direction |
+
+**The classification and the preservation list agree on 19 of 21 and disagree on exactly two — both in
+the direction of loss.**
+
+⭐ **Both are currently empty (0 rows, measured in the live database and in the pre-restage dump), so
+nothing has been lost yet.** That is what makes this worth acting on now. Every prior entry in
+`PRESERVED` was added *after* a loss — `icd10_codes` emptied twice in one evening, `practice_code_sets`
+losing all 13,082 rows, `appointment_types` emptying the founder's Visit Type dropdowns on demo eve.
+**These two can be added by ruling before the loss instead of after it.** The moment someone imports the
+UB-04 revenue code set, the next restage destroys it silently — and per the comment in `CleanDb.script`,
+the product looks completely healthy afterwards until somebody types in a code box and gets nothing back.
+
+⛔ **This runbook does not amend `PRESERVED`.** Adding an entry is a ruling, not an omission
+(founder 2026-06-30 + North Star), and @AgentInfrastructure's `HO-INFRA-1031` names 115 config-shaped
+candidates awaiting exactly that call. What this section contributes is the *rationale* for two of them:
+they are already classified here, in a founder-requested runbook, as industry-defined and
+practice-configured respectively. See §11 item 5.
+
+**Rule for a new table (extends §5 and criterion D):** a table classified EXTERNAL VOCABULARY or LOCALLY
+AUTHORED must also be checked against `PRESERVED`, and a mismatch recorded as an open decision. *A
+classification that says how a set is versioned but not whether it survives an environment operation is
+incomplete.*
+
 ---
 
 ## 7. Four external vocabularies cannot report a version (criterion F)
@@ -209,6 +254,11 @@ detects a 7-table discrepancy **against the commissioning document itself**.
 4. **The inventory is a floor.** §5 requires a `code`-like column name; a reference table keyed on
    `abbreviation`, `symbol` or `mnemonic` is still invisible. A full `pg_constraint`-based FK sweep would
    be stricter than the `_id`-suffix convention used here.
+5. **Whether `revenue_codes` and `billing_case_types` join `PRESERVED`.** *(founder / @AgentControl,
+   with @AgentInfrastructure's `HO-INFRA-1031` candidate list.)* §6f measures both as classified here but
+   absent from the preservation array, and both as currently empty — so this can be ruled **before** a
+   loss rather than after one, which no prior `PRESERVED` entry was. This runbook supplies the rationale
+   and does not make the change.
 
 ---
 
