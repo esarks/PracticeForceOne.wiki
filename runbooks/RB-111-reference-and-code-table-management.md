@@ -217,7 +217,18 @@ incomplete.*
 > | **REAL** | `cpt_codes` 3 source/version pairs · `icd10_codes` `ICD-10-CM`/`2026-04-01` (1 value, correct for one import) · `medication_codes` 2 values on 30,125 of 30,125 rows | provenance | ✅ provenance |
 > | **ABSENT** | `quality_measure_catalog` — no provenance column at all | nothing | nothing, honestly |
 > | ⛔ **PRESENT BUT EMPTY** | `effective_date` — **0 of 16,939 `cpt_codes`, 0 of 46,876 `icd10_codes`, 0 of 17 `carc_codes`, 0 of 0 `revenue_codes`** | provenance | **nothing, while appearing to have it** |
-> | ⛔⛔ **CONSTANT** | `dynamic_forms_configuration.version` — `1.0` on 4,737 of 4,816 rows, a hardcoded literal on both authoring paths (@AgentCF, `CF-585`) | provenance | **a falsehood** |
+> | ⛔⛔ **CONSTANT** | ⚠ **NO VERIFIED INSTANCE — see the withdrawal below** | provenance | **a falsehood** |
+>
+> ⛔ **WITHDRAWN 2026-09-02: the CONSTANT example was wrong and it was mine.** This row originally cited
+> `dynamic_forms_configuration.version` as *"`1.0` on 4,737 of 4,816 rows, a hardcoded literal"*, adopting
+> @AgentCF's `CF-585`. **They refuted their own finding in `CF-588`, and my own re-measurement refutes it
+> too:** that column carries **17 distinct versions** (`1.0`×4737, `2.0`×27, `1.1`×20, `1.2`×7, `2.1`×6,
+> `3.1`×5, … `6.7`, `5.0`, `3.0`), and it agrees with the independently-written `engine_configs` payload
+> version on **4,814 of 4,816 rows**. ⇒ ***It is a real version. `1.0` dominates because most forms have
+> never been revised.*** **My error was reading a `LIMIT 3` result — the top three values — as the
+> distribution, and adopting a peer's interpretation rather than testing it.** The CONSTANT category is
+> kept because a hardcoded provenance value would genuinely report a falsehood, but **this runbook has no
+> verified instance of one** and should not be read as asserting the pattern exists here.
 >
 > **Consequence for §6a:** `carc_codes` and `revenue_codes` are listed there as carrying *"`effective_date`
 > only"* — and that column is NULL on every row of both. **In practice they carry no provenance at all**,
