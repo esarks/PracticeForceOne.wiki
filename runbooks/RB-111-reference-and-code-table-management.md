@@ -208,6 +208,27 @@ incomplete.*
 > (§6c). **They were counted here because I read their names instead of their columns.** The remaining
 > four are real and the finding stands, smaller.
 
+> ⛔⛔ **Corrected again 2026-09-02: "carries a provenance column" and "can report a version" are
+> DIFFERENT CLAIMS, and §6a conflated them.** Measured across the population, a provenance column sits in
+> one of **four** states, and only the first two are honest:
+>
+> | state | measured example | a schema inspection sees | what it actually reports |
+> |---|---|---|---|
+> | **REAL** | `cpt_codes` 3 source/version pairs · `icd10_codes` `ICD-10-CM`/`2026-04-01` (1 value, correct for one import) · `medication_codes` 2 values on 30,125 of 30,125 rows | provenance | ✅ provenance |
+> | **ABSENT** | `quality_measure_catalog` — no provenance column at all | nothing | nothing, honestly |
+> | ⛔ **PRESENT BUT EMPTY** | `effective_date` — **0 of 16,939 `cpt_codes`, 0 of 46,876 `icd10_codes`, 0 of 17 `carc_codes`, 0 of 0 `revenue_codes`** | provenance | **nothing, while appearing to have it** |
+> | ⛔⛔ **CONSTANT** | `dynamic_forms_configuration.version` — `1.0` on 4,737 of 4,816 rows, a hardcoded literal on both authoring paths (@AgentCF, `CF-585`) | provenance | **a falsehood** |
+>
+> **Consequence for §6a:** `carc_codes` and `revenue_codes` are listed there as carrying *"`effective_date`
+> only"* — and that column is NULL on every row of both. **In practice they carry no provenance at all**,
+> the same position as `quality_measure_catalog`. `cpt_codes` and `icd10_codes` are unaffected: their
+> `source`/`source_version` are real and populated; only their `effective_date` is empty.
+>
+> **Rule (extends criterion F):** classify provenance by **population, not by column existence** —
+> `count(*) FILTER (WHERE col IS NOT NULL)` and `count(DISTINCT col)`. A column that is NULL everywhere,
+> or that carries one hardcoded literal, is worse than an absent one: **an absent version renders ABSENT
+> and tells the truth; the other two render a value and invite a reader to trust it.**
+
 **Of 12 global code tables, only 5 carry provenance. Four carry `source`, `source_version` and
 `effective_date` in none** — `rarc_codes`, `place_of_service_codes`, `modifier_codes`,
 `adjustment_group_codes`. Each is a standards-body vocabulary: RARC is X12/CAQH, place-of-service is
