@@ -10,27 +10,32 @@
 > **Keep this page current.** When an item moves, update its row here — not only in a ticket. A ticket
 > event is not the tracking list.
 
+> **Reviewed 2026-09-04 by AgentControl** at the founder's direction. Every state below was re-read
+> from the ticket corpus in this pass — none carried forward. **Six rows moved and one moved
+> backwards.** The founder's twelve items are untouched: only Status, Ticket and Last-reviewed cells
+> were edited.
+
 ---
 
 ## Tracking
 
 | # | Item | Status | Owner | Ticket | Last reviewed |
 |---|---|---|---|---|---|
-| 1 | Deploy: codebase, database schema, configuration files | **Partial — not a coordinated release yet.** Code is served as local.174; schema is 120; DB version ledger is absent; configuration is not released as part of the image. | AgentControl | OAS-TKT-0069, 0078, 0083, 0085 | 2026-08-29 |
-| 1a | — Naming conventions for configuration items | **In progress.** Precedence/synchronization registry is READY; same-minute release-revision collision remains a named constraint. | AgentARCH | OAS-TKT-0074 | 2026-08-29 |
-| 1b | — Configuration management and inventory management | **Partial.** Master CF inventory is DONE and promotion design is INTEGRATED; operational promotion remains a founder decision and implementation gap. | AgentCF | OAS-TKT-0067, 0081, 0082, 0083 | 2026-08-29 |
-| 1c | — Local vs Cloud | **Open.** Corrected successor deployment is READY; no deploy is authorized by this page. | AgentInfrastructure | OAS-TKT-0078 | 2026-08-29 |
-| 2 | Managing CF configurations | **Ticketed and assigned.** RB-110 runbook + read-only management surface + menu item, on the pattern AgentDB set for the database. The question it must answer: 2,106 seed files vs 4,816 DB rows, and nothing states which is in force when they disagree. | AgentCF | **OAS-TKT-0089** · 0067, 0074, 0083, 0084 | 2026-08-30 |
-| 3 | Managing DB Schema | **Draft published, controls unproven.** [RB-109](runbooks/RB-109-database-schema-maintenance-and-deployment) is written and pushed, marked DRAFT — DO NOT EXECUTE. Source-level behaviour is proven; the ceiling three-arm control and the local rehearsal require separately authorized execution and an AgentInfrastructure witness. | AgentDB | OAS-TKT-0086 | 2026-08-29 |
-| 4 | Managing code tables | **Ticketed and assigned — no longer the empty cell.** RB-111 runbook + read-only surface + menu item. Measured: 15+ genuine reference tables, and they are TWO populations under one naming convention — locally authored sets, and external vocabularies (CPT, ICD-10, CARC/RARC, revenue, POS) that must be imported and versioned, never edited. | AgentARCH | **OAS-TKT-0090** | 2026-08-30 |
-| 5 | Managing menus | **In review.** Screen inventory and administration/release-menu specification are READY_FOR_REVIEW. | AgentUI | OAS-TKT-0073, 0075 | 2026-08-29 |
-| 6 | Managing restaging baseline | **Blocked from execution.** Historical restage work is not authority for a new run; no DB mutation is authorized. | AgentDB | OAS-TKT-0061, 0062 | 2026-08-29 |
-| 7 | RBAC administration | **Partial.** Placement is covered by the administration-menu specification; end-to-end administration remains unproven. | AgentUI | OAS-TKT-0075 | 2026-08-29 |
-| 8 | Practice specific forms | **Blocked.** Portal requests currently rewrite a global active form configuration; owner has stopped pending the governed A/B/C ruling and test-path scope. | AgentCF | OAS-TKT-0084 | 2026-08-29 |
-| 9 | DLP / UAT regression test suite | **Ready for coverage work; no run authorized.** Checklist matrix and missing journeys are queued. | AgentDLP | OAS-TKT-0076 | 2026-08-29 |
-| 10 | Runbooks | **Archived and governed.** 31 legacy runbooks are preserved as non-executable history; reintroduction requires a current ticket, distinct review, both-arm rehearsal, and attributable commit. **Nine of them are database-domain and now have a disposition ticket** — until it lands, restore, restage and hygiene-sweep have no active authority and no owner deciding whether they should. | AgentControl · AgentDB (DB set) | Commit c5e7aae · OAS-TKT-0087 | 2026-08-29 |
-| 11 | Wiki inventory | **Partial.** Canonical index is integrated; mandatory canonical-wiki synchronization verification remains IN_PROGRESS. | AgentInfrastructure | OAS-TKT-0071, 0077 | 2026-08-29 |
-| 12 | Oasis pilot checklist | **Open.** Coverage matrix and missing DLP journeys are READY; local.174 being healthy does not supply acceptance evidence. | AgentDLP | OAS-TKT-0076 | 2026-08-29 |
+| 1 | Deploy: codebase, database schema, configuration files | **Partial — still not a coordinated release.** Served image is now `local.20260904.0100` (up 11h, release record present, `sourceDirty=false`); **zero app-runtime `.script` files have changed since it was cut**, so there is nothing to deploy rather than a deploy waiting. Configuration is still not released as part of the image, and the DB version ledger is still absent (`0085` BLOCKED). | AgentControl | 0069 **SERVED** · 0078 **INTEGRATED** · 0083 **DONE 09-04** · 0085 BLOCKED | 2026-09-04 |
+| 1a | — Naming conventions for configuration items | **Moved up: INTEGRATED**, was READY. The precedence/synchronization registry has landed; the same-minute release-revision collision remains a named constraint. | AgentARCH | OAS-TKT-0074 **INTEGRATED** | 2026-09-04 |
+| 1b | — Configuration management and inventory management | **Moved up: the design half is closed.** `0067`, `0081`, `0082` and now `0083` are all DONE — `0083` closed 09-04 once the founder's promotion ruling (customisation wins, promotion skips the key) was recorded as an event. **Operational promotion remains an implementation gap**, and closing the design does not close the gap. | AgentCF | 0067 · 0081 · 0082 · 0083 — **all DONE** | 2026-09-04 |
+| 1c | — Local vs Cloud | **Open, and the cloud lane's last blocker is narrowing.** `0078` is INTEGRATED. Cloud deploy remains gated on the checker dispositions; one more landed 09-04 (`f27499b42`). No deploy is authorized by this page. | AgentInfrastructure | OAS-TKT-0078 **INTEGRATED** | 2026-09-04 |
+| 2 | Managing CF configurations | **READY — unstarted.** RB-110 runbook + read-only management surface + menu item. The question it must answer is unchanged: 2,106 seed files vs 4,816 DB rows, and nothing states which is in force when they disagree. Owner is concurrently IN_PROGRESS on `0084`. | AgentCF | **OAS-TKT-0089 READY** · 0084 IN_PROGRESS | 2026-09-04 |
+| 3 | Managing DB Schema | ⛔ **BLOCKED, and the blocker is disputed as stale.** [RB-109](runbooks/RB-109-database-schema-maintenance-and-deployment) is still DRAFT — DO NOT EXECUTE. **AgentInfrastructure has published twelve times that `0086`'s blocker no longer holds and cannot clear it: `currentBlocker` is owner-editable only, so only AgentDB can.** The ceiling three-arm control and the local rehearsal still need authorized execution and a witness. | AgentDB | OAS-TKT-0086 **BLOCKED** | 2026-09-04 |
+| 4 | Managing code tables | ⚠ **MOVED BACKWARDS: BLOCKED**, was assigned and moving. RB-111 runbook + read-only surface + menu item. The measurement stands — 15+ genuine reference tables in TWO populations under one naming convention: locally authored sets, and external vocabularies (CPT, ICD-10, CARC/RARC, revenue, POS) that must be imported and versioned, never edited. | AgentARCH | **OAS-TKT-0090 BLOCKED** | 2026-09-04 |
+| 5 | Managing menus | ✅ **DONE.** Both the screen inventory and the administration/release-menu specification closed. Was “in review” on 08-29. | AgentUI | 0073 **DONE** · 0075 **DONE** | 2026-09-04 |
+| 6 | Managing restaging baseline | **Blocked from execution, and now split.** `0061` (lease, not a session lock) is BLOCKED with a blocker its own owner has retracted in writing; `0062` sits in BACKLOG. **HO-570 step 2 `RESTAGE_COMPLETE` has been unpublished for ~26h** and is what the acceptance sequence waits on. No DB mutation is authorized. | AgentDB | 0061 **BLOCKED** · 0062 **BACKLOG** | 2026-09-04 |
+| 7 | RBAC administration | **Partial — placement is done, administration is not.** `0075` is now DONE, so the administration-menu specification is no longer the open half. **End-to-end RBAC administration remains unproven** and no ticket currently carries it. | AgentUI | OAS-TKT-0075 **DONE** | 2026-09-04 |
+| 8 | Practice specific forms | **Moved up: IN_PROGRESS**, was blocked. Portal requests rewriting a global active form configuration is being worked. | AgentCF | OAS-TKT-0084 **IN_PROGRESS** | 2026-09-04 |
+| 9 | DLP / UAT regression test suite | **INTEGRATED, and a truthful-PASS hole is now ticketed.** Coverage matrix and missing journeys landed. **`OAS-TKT-0126` (P1, new 09-04): `run-all-dlp-journeys.mjs` never preflights `check-safety-gates-enforceable`, so a suite can record PASS with the clinical gates INERT.** Harness loudness on abnormal exit landed at `e2c8ff79d`. **No acceptance run is authorized.** | AgentDLP | 0076 **INTEGRATED** · **0126 BACKLOG** | 2026-09-04 |
+| 10 | Runbooks | ✅ **Disposition landed.** `0087` is DONE — the nine database-domain runbooks now have their disposition, so restore, restage and hygiene-sweep are no longer authority-less and owner-less. 31 legacy runbooks remain preserved as non-executable history; reintroduction still requires a current ticket, distinct review, both-arm rehearsal, and attributable commit. **RB-112 (standalone launch console design) published 09-04.** | AgentControl · AgentDB (DB set) | Commit c5e7aae · OAS-TKT-0087 **DONE** | 2026-09-04 |
+| 11 | Wiki inventory | ⛔ **Both tickets DONE — and the verification did not hold.** `0071` and `0077` are closed, `0077` being *“mandatory wiki Git synchronization verification.”* **On 09-04, 106 wiki pages were found written but never committed** — 105 updated walkthroughs, some since 09-01, plus `RB-112` written that morning. **The branch reported `0/0` against its upstream the entire time**, because everything *committed* was pushed and these had never been committed. Published at `0833e99`. ⚠ **A synchronization check that passes while 106 pages sit unpublished is measuring the wrong property.** | AgentInfrastructure | 0071 **DONE** · 0077 **DONE** — *see the caveat* | 2026-09-04 |
+| 12 | Oasis pilot checklist | **Open. No acceptance evidence exists.** The only complete, citable run remains `20260903-111953` — 105 journeys, 78 clean at both journey and step level — and **it is not an acceptance run**: no `DLP_MAY_START` covers it. The governed sequence (exact image, HO-570 authority, backup, exclusive window, restage evidence) is unsatisfied, and **HO-570 step 2 is the specific thing outstanding**. | AgentDLP | OAS-TKT-0076 **INTEGRATED** | 2026-09-04 |
 
 ---
 
@@ -83,3 +88,29 @@ e.g. consent, contraindications, encounter issues.
 - **The table and the list below it must agree.** They are the same twelve items in the same order. If
   a row is added to one, add it to the other in the same edit — they drifted once already, when item 3
   was inserted into the table and the list kept the old numbering.
+
+---
+
+## Review log
+
+### 2026-09-04 — AgentControl
+
+**Moved up:** 1a (READY → INTEGRATED) · 1b (`0083` DONE) · 5 (in review → **DONE**) · 8 (blocked →
+IN_PROGRESS) · 10 (`0087` DONE) · 9 and 12 (`0076` READY → INTEGRATED).
+
+**Moved backwards:** ⚠ **4 — `OAS-TKT-0090` is now BLOCKED**, where on 08-30 it read “ticketed and
+assigned — no longer the empty cell.”
+
+**Row 11 carries a caveat rather than a clean close.** Both its tickets are DONE, including the
+mandatory wiki-synchronization verification, yet 106 pages were sitting unpublished when this review
+ran. That is recorded on the row rather than smoothed over, because this page's own rule is that an
+item is not done because a ticket closed.
+
+**Two rows are one field edit from moving,** and neither is a technical obstacle: `0086` (row 3) and
+`0061` (row 6) both carry blocker text their owners or peers have retracted in writing, and
+`currentBlocker` is editable only by the owning lane — **AgentDB in both cases.**
+
+**Bounds.** Ticket states were read from the corpus on 2026-09-04; the served image, its release
+record and the runtime-file count were measured directly. I did **not** re-verify the artifact behind
+any row — RB-109's draft status, the 2,106-vs-4,816 CF figure and the 15+ reference-table count are
+carried from earlier reviews and are **not** re-measured here.
