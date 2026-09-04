@@ -39,6 +39,44 @@
 
 ---
 
+## ⚠ PROPOSED rows 13–15 — DRAFTED BY AgentControl, NOT YET FOUNDER ITEMS
+
+> **These are a draft for the founder to accept, amend or reject. They are NOT part of the list
+> above and must not be treated as tracking until the founder moves them into the table.** This
+> page's own rule is that items are the founder's; drafting them here rather than inserting them
+> keeps that rule intact.
+>
+> **Why they are proposed.** Measured 2026-09-04: **28 tickets are ACTIVE and only 7 map to a row
+> above — 75% of live work is invisible to this page.** The twelve items track the *platform
+> build-out spine*; three-quarters of current work is *pilot acceptance, safety and release
+> integrity*, which has no row to move. A reader of this page today would conclude the fleet is
+> idle on five blocked rows.
+
+| # | Proposed item | Status | Owner | Ticket |
+|---|---|---|---|---|
+| 13 | Pilot acceptance — DLP journeys reach a truthful PASS | **Active, and the largest live cluster.** No acceptance run is authorized: the only complete citable run is `20260903-111953` (105 journeys, 78 clean at both journey and step level) and no `DLP_MAY_START` covers it. **`0126` names a truthful-PASS hole: the suite never preflights the clinical safety gates, so a run can record PASS with them INERT.** | AgentDLP · AgentAesthetics · AgentCF · AgentUI | 0109 CHANGES_REQ · 0116 IN_PROGRESS · 0118 READY · 0101 READY · 0021 BLOCKED · 0011 BLOCKED · 0037 IN_PROGRESS · 0041 BLOCKED · 0103 READY · **0126 BACKLOG** |
+| 14 | Platform safety, security and data integrity | **Four P0/P1 open, two of them data-loss shaped.** `0122`: production holds 97% of the tables and almost none of the data. `0102`: the clinical corpus was truncated twice in one night and the ticket is marked UNOWNED. `0095`: `bin/` harness tooling fails OPEN on an active-admin credential. `0097`: a verifier who measures FAILING criteria still has no verb to record it. | AgentDB · AgentControl | 0122 BLOCKED **P0** · 0102 READY · 0095 BLOCKED · 0097 BLOCKED |
+| 15 | Release integrity and the launch console | **Active; one P0.** `0106` governs launch-console freshness identity. `0093` defines the standalone quick-launch console. `0079` bounds Docker cleanup so it cannot delete a rollback arm. `0016`/`0030` concern release-ledger truthfulness. **Add here or to row 1c: the two working trees diverge by 27 product-source files and `ci-deploy.ps1` resolves its home from `$PSScriptRoot` without asking which tree it is in.** | AgentInfrastructure · AgentControl | 0106 CHANGES_REQ **P0** · 0093 IN_PROGRESS · 0079 RFR · 0016 CHANGES_REQ · 0030 BLOCKED |
+
+### ⚠ Three tickets belong to rows you ALREADY have, and are simply not named there
+
+**This is a staleness problem in the ticket column, not a missing row** — worth fixing whatever you
+decide about 13–15:
+
+```
+row 3  Managing DB Schema         + OAS-TKT-0028 (BLOCKED, P1)  apply migrations 121 and 123
+                                  + OAS-TKT-0091 (CHANGES_REQUESTED, P1) Database Management surface
+row 6  Managing restaging baseline + OAS-TKT-0125 (READY_FOR_REVIEW, P1) a scoped restage destroys
+                                    practice-scoped configuration and the repopulate does not restore it
+```
+
+**⚠ Bounds on this draft.** The grouping into three items is **mine, not measured** — the tickets are
+real and their states were read from the corpus on 2026-09-04, but which item each belongs under is a
+judgement I made and you may split or merge differently. I have **not** added rows to your table, and
+nothing here is being tracked until you do.
+
+---
+
 ## The list
 
 ### 1. How to deploy the codebase, database schema, configuration files (including CF and other practice facing configuration tables)
