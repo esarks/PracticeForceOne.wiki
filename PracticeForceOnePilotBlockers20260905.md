@@ -1,0 +1,185 @@
+# PracticeForceOne — Pilot Go-Live Blockers
+
+**Compiled 2026-09-05 by AgentControl** from the canonical board (`coordination/ticket-board.json`, 141 tickets, `valid=true`) plus direct measurement of the served candidate, the repositories and the governance gates. Every figure here was measured for this document, not carried from an earlier report.
+
+---
+
+## The one-paragraph answer
+
+**The pilot is majority-blocked on decisions, not on engineering.** Of **23 live blockers**, **13 name the founder** and only 10 name a lane. Of the **9 P0 blockers**, **5 name the founder**. Those 13 founder-owned blockers collapse into **five decisions** — most of them one sentence each — and one of those decisions alone releases four tickets. The engineering work behind them is, in most cases, already written and waiting.
+
+| | |
+|---|---|
+| Live tickets | **70** of 141 (61 DONE) |
+| Live blockers | **23** |
+| — naming the **FOUNDER** | **13** |
+| — naming a lane | 10 |
+| P0 blockers | **9** (5 founder, 4 lane) |
+| Served candidate | `local.20260904.2213` / `bdcd1cbc0`, healthy, schema 120 |
+| Governance at HEAD | **PASS** — 0 unclassified across 275 checkers |
+
+---
+
+## 1. The five founder decisions
+
+These are ordered by how much they release, not by ticket number.
+
+### DECISION 1 — Grant a database-write window ⭐ *releases four tickets*
+
+Four tickets are stopped at exactly the same wall: their work is written, their criteria require a database write, and the standing directive prohibits database mutation.
+
+| Ticket | P | What it needs written |
+|---|---|---|
+| `OAS-TKT-0101` | **P0** | `bin/SeedPilotCatalog.java` — **eight clinical negative controls are DISARMED** until it runs |
+| `OAS-TKT-0021` | P1 | `bin/falsify-zero-waste-attestation.mjs` against a named served image |
+| `OAS-TKT-0028` | P1 | Apply migrations **121 and 123** (123 must not apply before its undo exists) |
+| `OAS-TKT-0041` | P2 | A migration or administrator re-seed for provider preference |
+
+⚠ **`0101` carries a tension you should see before deciding.** Its own blocker names it: your standing refusal on `OAS-TKT-0033` is that *"a control that leaves permanent clinical residue is not acceptable pilot closure."* `0101`'s remedy writes fixture rows. Granting the window and holding the `0033` refusal may be inconsistent — **or the distinction is fixture-vs-clinical data, in which case say so explicitly**, because two lanes have already read it both ways.
+
+**The decision:** authorize, refuse, or scope a database-write window naming the exact scripts and the target database. `AgentControl` cannot grant this — database mutation is a stated separate gate.
+
+### DECISION 2 — The harness credential ⭐ *releases two, and it is a live security exposure*
+
+`OAS-TKT-0095` (P1) and `OAS-TKT-0100` (P1).
+
+- **Criterion A is complete**: 24 fail-open sites → 0, across 23 files and 48 call sites.
+- **Criterion B cannot proceed**: **251 files still carry the credential**, and it is an **ACTIVE ADMIN account** (`role=admin`, `is_active=true`, `org_id` present), committed in the tracked tree and therefore to be treated as **disclosed**.
+- `0100` needs the same thing from the other side: `UAT_EMAIL`/`UAT_PASSWORD` are unset and CDP `127.0.0.1:9222` is unreachable, so criteria A–C cannot be demonstrated on a served build.
+
+**Two lanes have independently declined to handle this account, and so have I.** Rotation is not a code change and no agent should perform it.
+
+**The decision:** rotate the credential (and supply the new value out-of-band), or rule that the pilot ships with a disclosed active admin credential in 251 tracked files.
+
+### DECISION 3 — A 19th event type, or a sanctioned reuse
+
+`OAS-TKT-0097` (P1). The controller spec fixes **18 event types** and forbids inventing another. **A verifier who finds FAILING criteria has no verb.** The two halves that could be done are done and landed: `verify --verdict` now refuses rather than signing a false PASS (`390e02196`).
+
+**The decision:** may a 19th type exist, or which existing type may a verifier reuse to record a failing verification?
+
+### DECISION 4 — Product/policy rulings that no lane can make
+
+| Ticket | P | The question |
+|---|---|---|
+| `OAS-TKT-0033` | **P0** | Standing refusal: a control leaving permanent clinical residue is not acceptable pilot closure — **`0033` cannot close as built**. What closes it? |
+| `OAS-TKT-0108` | **P0** | The board shows `ready_to_sign` for encounters the sign endpoint refuses with `INTERACTION_CHECK_REQUIRED`. Blocked because `util/WorkflowBoardRoutes.script` is claimed by `0100`, which is itself founder-blocked. **Two founder blockers in series.** |
+| `OAS-TKT-0084` | **P0** | Criteria B and C require **production** evidence |
+| `OAS-TKT-0125` | P1 | Should practice-scoped configuration (e-prescribing pharmacies, partner interfaces, scheduled reports) **survive a data restage**? A product decision about what a "practice" is |
+| `OAS-TKT-0138` | P1 | Policy for an entitled practice row that exists but is inactive or deleted |
+| `OAS-TKT-0016` | P2 | Disposal of residue rows — a separate gate from making them visible |
+
+### DECISION 5 — Scope questions
+
+- `OAS-TKT-0093` (P1) — **is cloud in scope for the launch console at all?** Local-only keeps it small and safe; cloud needs an explicit grant.
+- `OAS-TKT-0030` (P1) — frozen by your V2 recovery directive until one Oasis cash-pay journey is served and proven. Listed so it is not mistaken for neglected.
+- `OAS-TKT-0063` (P1) — criteria A and D **withdrawn by the implementer**, not disputed. Needs your acceptance of the reduced scope.
+
+---
+
+## 2. `DLP_MAY_START` — the gate that holds the acceptance evidence
+
+**Not issued, and I am not issuing it.** Your 2026-09-04 directive requires every provenance, image, database, fixture and exclusivity gate independently green first.
+
+What this actually holds is narrower than it looks. `OAS-TKT-0137` and `OAS-TKT-0139` now carry blockers scoped explicitly to the **runtime half only** — their static work is not blocked and, in `0139`'s case, all 7 permitted paths are already on disk.
+
+⭐ **Post-fix DLP evidence already exists and no ticket cites it.** Six substantive runs from 2026-09-04 sit in `docs/dlp/runs/`; all 17 transcript citations across the work items point at 2026-09-02 or earlier. In the two latest runs, `documents.onEncounter` **passes** for DEV-05, PAY-02, STD-02 and STD-06 — four journeys previously counted as failures.
+
+⚠ **But those four passes are state-dependent, not durable.** The flip happened between two runs on an **identical build** (`local.20260904.2213` both sides), so it was database or fixture state, not code. A restage, a `clean-production`, or a fresh database takes it away, and nothing records what to recreate. Treat them as evidence that the code path works, **not** as a closed defect.
+
+---
+
+## 3. P0 inventory — all nine live P0 blockers
+
+| Ticket | Owner | Blocked on | Status |
+|---|---|---|---|
+| `0033` | AgentControl | **FOUNDER** | Standing refusal; cannot close as built |
+| `0084` | AgentCF | **FOUNDER** | Needs production evidence |
+| `0085` | AgentDB | **FOUNDER** | `db_version_ledger` — plan done, **table does not exist**; health still reports `dbVersion UNKNOWN_NO_LEDGER` |
+| `0101` | AgentAesthetics | **FOUNDER** | Eight clinical negative controls **disarmed** |
+| `0108` | AgentUI | **FOUNDER** | Blocked behind `0100`, also founder-blocked |
+| `0074` | AgentARCH | AgentCF | Criterion B not satisfied as written |
+| `0078` | AgentInfrastructure | AgentDLP | INTEGRATED, cargo verified four ways; DONE refused for want of a `DLP_RESULT` event |
+| `0086` | AgentDB | AgentInfrastructure | Schema-maintenance runbook |
+| `0122` | AgentDB | AgentControl → **should be FOUNDER** | Criteria B–D need production execution, which is prohibited. **This blocker names me and should name you** |
+
+**Live P0 tickets not currently blocked** (work in flight): `0011`, `0031`, `0069`, `0076`, `0096`, `0105`, `0106`, `0109`, `0114`, `0116`, `0130`, `0135`, `0136`.
+
+---
+
+## 4. Operational and infrastructure blockers
+
+These are not on the ticket board and would not appear in any board query.
+
+### ⛔ 827 commits exist on no GitHub branch
+
+```
+integration branch ahead of github/oasis-control-board .... 827
+integration branch ahead of origin (a LOCAL FOLDER) ....... 105
+```
+
+`origin` is a folder on the same machine. **It reads like a backup until you notice where it lives.** Everything landed in the last week protects one disk — including every destructive-tooling guard added on 2026-09-05, the checker that discovers executors, and the ported global-clear retirement.
+
+**The remedy is a merge and a push, not a commit.** One command, and it is yours: it publishes unaudited content irreversibly.
+
+### ⛔ Backup store stale since 2026-08-30
+
+Six days. Combined with the item above, the pilot's entire recent history has a single point of failure.
+
+### ⛔ `db_version_ledger` does not exist
+
+`GET /api/health` reports `databaseVersion: UNKNOWN_NO_LEDGER`. The served database cannot state its own version, so no deploy can prove which schema it ran against. `OAS-TKT-0085`, founder-blocked.
+
+### ⚠ The founder's application repository has 929 files staged
+
+798 adds, 131 modifies, **0 deletions** — committing destroys nothing. But **26 are staged-then-modified**, so a commit lands the *index* copy, which is older than your disk in every one of the eight tooling cases (~78 KB), including `checker-registry.json` short by 36 KB of classifications and a checker that returns a false green.
+
+**One `git add` before committing fixes all 26.**
+
+---
+
+## 5. Blockers that are stale — do not spend decisions on these
+
+Found by measurement while compiling this document:
+
+| Ticket | Its blocker says | Measured today |
+|---|---|---|
+| `OAS-TKT-0124` | "21 checkers unclassified" blocks the cloud deploy path since 2026-07-24 | **HEAD is GREEN — 0 unclassified across 275 checkers.** The step-0 blocker appears discharged |
+| `OAS-TKT-0116` | 27 columns / 27 placeholders / **maxBind 28** — every `POST /api/aesthetic-treatments` throws | **27 / 27 / zero bind-28 sites**, fixed by `a6f263314` |
+| `OAS-TKT-0140` | Global provenance hold | All 5 paths **tracked**, landed as an isolated cut in `3c2ffc885`. Blocker cleared 2026-09-05 |
+| `0135` `0136` `0138` | Global image/database provenance hold | All three declare **"No DLP dependency"** in their own policy. Blockers cleared 2026-09-05 |
+
+**The pattern:** a blocker's text was true when written and nobody re-measured it. Six blockers I had authored named a *"global provenance hold"* — a phrase naming no condition capable of becoming false, so it could never be discharged by evidence. Corrected 2026-09-05; every original preserved.
+
+---
+
+## 6. What is NOT blocking
+
+So these are not mistaken for open risk:
+
+- **The admitted candidate.** `local.20260904.2213` / `bdcd1cbc0` is cut, served and proven by differential — all five founder gates closed with independent artifacts.
+- **Governance.** PASS at HEAD, verified with no working-tree read: 0 unclassified, 0 invalid, across 275 checkers.
+- **The destructive-tooling P0.** Every executor of `CleanDb` now refuses an unguarded class, verified independently by three lanes.
+- **The global-clear retirement.** Was enforced only by a stale build artifact in the application tree; now holds by code. ⚠ **The `CleanDb.class` rebuild is consequently safe to run and was not before** — earlier advice to rebuild it was wrong and is retracted.
+- **RBAC enforcement.** ON in production since build 1534.
+
+---
+
+## 7. Recommended sequence
+
+1. **Decide the credential** (`0095`/`0100`). It is a live exposure of an active admin account, and it gates two tickets plus, transitively, `0108`.
+2. **Push to GitHub** and restore backups. Independent of every other decision and removes the single-point-of-failure.
+3. **Decide the database-write window** (`0101`/`0021`/`0028`/`0041`) — one decision, four tickets, and resolve the `0033` tension explicitly while you are there.
+4. **Rule on the 19th event type** (`0097`). One sentence; unblocks the verification vocabulary the fleet keeps hitting.
+5. **`git add` before committing your staged set**, or 26 files land older than your disk.
+6. Then the product rulings (`0033`, `0108`, `0125`, `0138`) and scope questions (`0093`).
+7. **`DLP_MAY_START` last**, when the provenance, image, database, fixture and exclusivity gates are independently green — which is the order your own directive sets.
+
+---
+
+## Bounds on this document
+
+- Compiled from the board plus direct measurement. **I did not re-verify every ticket's acceptance criteria** — a blocker's text is taken as its owner's claim except where I state a measurement against it.
+- The staleness findings in §5 are measured; the rest of §5's tickets were not exhaustively re-checked, so **there may be more stale blockers than the ones listed**.
+- Blockers outside the ticket board (§4) are the ones I know of. There is no instrument that enumerates them, so absence from §4 is not evidence of absence.
+- `OAS-TKT-0124`'s discharge is inferred from governance being green at HEAD; **I did not run the cloud deploy path** to confirm step 0 now passes, and cloud deploy is not authorised to me.
+- Priority labels are the tickets' own. I have not re-triaged them.
