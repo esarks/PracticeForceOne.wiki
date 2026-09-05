@@ -1,0 +1,55 @@
+# PracticeForceOne — CURRENT PILOT POSITION
+
+> ⚙ **GENERATED 2026-09-05 13:57Z** by `bin/gen-pilot-position.mjs`. **Do not hand-edit — regenerate.**
+> Every value is read at run time from a canonical source and each line names its own provenance.
+> A field that cannot be read prints **UNKNOWN** and says why; nothing is ever carried forward.
+>
+> **Archive:** the reconciliation history lives in [PracticeForceOneOasisChecklist](PracticeForceOneOasisChecklist) — strong audit evidence, not an operational status page.
+
+## 1. Release authority — read this first
+
+| Token | State | Derivation |
+|---|---|---|
+| `DLP_MAY_START` | ⛔ **RESCINDED** | latest 2026-09-05 01:33 in CF-704-the-double-sign-was-ALREADY-FIXED-on-09-03-my-C ⚠ **3 of 17 committed statements disagree with the latest** |
+| `RESTAGE_COMPLETE` | ⛔ **NO DURABLE STATEMENT** | no artifact states this token either way |
+
+*Scanned 11213 handoff artifacts. A token with NO DURABLE STATEMENT is not the same as one that is inactive — it means nobody has recorded it either way, and it cannot be relied upon in either direction.*
+
+## 2. Exact identity
+
+| Field | Value | Read from |
+|---|---|---|
+| source commit | `f494d15bc` | `git rev-parse HEAD` |
+| source dirty (shipped paths) | 34 | `git status --porcelain` |
+| served image | `local.20260905.1228` | `GET /api/health` |
+| runtime commit | `796d2101f` | `health.provenance` |
+| content hash | `sha256:c948dcd2f1a8978f…` | `health.provenance` |
+| schema version | 120 | `health` |
+| schema drift | false | `health` |
+| database version | UNKNOWN_NO_LEDGER | `health` |
+
+## 3. Pilot gates, in execution order
+
+*Scope: `OAS-REL-01` through `11` are required before a candidate can be accepted. `12` and `13` are production-only and are excluded here.*
+
+| Gate | Live | Blocked | P0 | Owners | Blocked by |
+|---|---|---|---|---|---|
+| **OAS-REL-01** clean candidate sequence and interlock | 5 of 10 | — | 2 | AgentDLP, AgentDB | — |
+| **OAS-REL-02** candidate source integrity and complete cargo | 8 of 19 | 2 | 3 | AgentControl, AgentUI, AgentInfrastructure | FOUNDER, AgentUI |
+| **OAS-REL-03** Oasis cash-pay insurance prohibition | 13 of 15 | 5 | 5 | AgentUI, AgentCF, AgentInfrastructure | FOUNDER, AgentDLP |
+| **OAS-REL-04** patient-funded cash/card workflow | ✅ clear | — | — | — | — |
+| **OAS-REL-05** clinical treatment safety | 6 of 19 | 3 | 2 | AgentCF, AgentAesthetics, AgentDLP | FOUNDER, AgentControl |
+| **OAS-REL-06** fresh-target safety prerequisites | ✅ clear | — | — | — | — |
+| **OAS-REL-07** clinical authorization and role enforcement | 3 of 6 | 1 | 1 | AgentControl, AgentUI | FOUNDER |
+| **OAS-REL-08** portal identity and chart establishment | ✅ clear | — | — | — | — |
+| **OAS-REL-09** complete official browser day | 8 of 12 | 1 | 4 | AgentDLP, AgentCF | AgentControl |
+| **OAS-REL-10** security/credential and test-target preflight | ⚠ no tickets | — | — | — | — |
+| **OAS-REL-11** immutable candidate, rollback and release record | 37 of 79 | 11 | 13 | AgentControl, AgentDB, AgentAesthetics | FOUNDER, AgentCF, AgentDLP, AgentInfrastructure, AgentARCH, AgentControl, AgentAesthetics |
+
+**Live tickets 66 · on a pilot gate 66 · ungated 0 · P0 23**
+
+## 4. What this page deliberately does NOT say
+
+- **It does not mark any gate closed.** Closure is the owner's call with a reviewer's verdict; a generator counts tickets and cannot judge acceptance criteria.
+- **It does not interpret the authority tokens.** It reports the latest committed statement and flags disagreement. Resolving a contradiction is a founder act.
+- **It does not read DLP run results.** A run under a rescinded authority is diagnostic; whether a given run counts is a release decision, not a measurement.
