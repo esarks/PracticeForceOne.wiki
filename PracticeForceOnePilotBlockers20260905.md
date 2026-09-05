@@ -50,6 +50,57 @@
 
 ---
 
+## 0. EVERYTHING required to pass the pilot gate
+
+**The gate is already defined** — in [PracticeForceOneOasisChecklist](PracticeForceOneOasisChecklist), verbatim:
+
+> *"Required before the next candidate can be accepted: **OAS-REL-01 through OAS-REL-11**."*
+> *"Required only for later production construction/traffic: OAS-REL-12 and OAS-REL-13."*
+
+So pilot is **eleven gates**, not thirteen. Production traffic is explicitly out of scope. Measured against the board 2026-09-05:
+
+| Gate | Live | Blocked | P0 | Status |
+|---|---|---|---|---|
+| **01** clean candidate sequence & interlock | 5 | 0 | 2 | in flight, nothing stuck |
+| **02** source integrity & complete cargo | 8 | 2 | 3 | in flight |
+| **03** cash-pay insurance prohibition | **13** | **5** | **5** | ⛔ **most remaining work** |
+| **04** patient-funded cash/card workflow | **0** | 0 | 0 | ✅ **clear** |
+| **05** clinical treatment safety | 6 | 3 | 2 | in flight |
+| **06** fresh-target safety prerequisites | **0** | 0 | 0 | ✅ **clear** |
+| **07** clinical authorization & role enforcement | 3 | 1 | 1 | near |
+| **08** portal identity & chart establishment | **0** | 0 | 0 | ✅ **clear** |
+| **09** complete official browser day | 8 | 1 | 4 | ⛔ blocked on infrastructure |
+| **10** security/credential & test-target preflight | **0** | 0 | 0 | ⚠ **no tickets exist** |
+| **11** immutable candidate, rollback, release record | **37** | **11** | 9 | ⚠ **a bucket, not a gate** |
+
+```
+live tickets ....................... 66
+of those, mapped to a pilot gate ... 66   ← zero invisible work
+of those, P0 ....................... 23
+```
+
+### The four things this table says
+
+**1. Three gates are already clear** — 04, 06, 08 have no live tickets at all.
+
+**2. `OAS-REL-03` carries the most remaining work** — 13 live, 5 blocked, 5 of them P0. It is the cash-pay insurance prohibition, the heart of the Oasis pilot. ⭐ *And it is further along than the board shows: its self-pay terminal landed **2026-08-24** in `d8a747526`, while `bin/dlp.mjs` still tells its reader the path does not exist.*
+
+**3. `OAS-REL-11` holds 37 live tickets — 56% of the board.** A gate everything belongs to prioritises nothing. **Splitting it is a prerequisite for using the checklist to sequence work**, not a nice-to-have.
+
+**4. `OAS-REL-10` has zero tickets and is P0.** The gate that moved most on 2026-09-05 — the credential rotation, 12,413 sessions revoked, the published literal now inert — has nothing on the board to record it. **A gate with no tickets is one no lane will ever be assigned to.**
+
+### The 23 P0s, by who must act
+
+- **Founder decision** — `0033` `0084` `0085` `0101`* `0108` `0122`  *(\*`0101`'s window is granted; it needs execution, not a decision)*
+- **A lane** — `0011` `0031` `0069` `0074` `0076` `0078` `0096` `0105` `0106` `0109` `0114` `0116` `0130` `0135` `0136` `0051`
+- **Infrastructure, not a decision** — `OAS-REL-09` needs CDP `127.0.0.1:9222`; nothing else unblocks it
+
+### What is NOT in the pilot gate
+
+`OAS-REL-12` (production target preflight — *DEFERRED / NOT AUTHORIZED*) and `OAS-REL-13` (production traffic — *FOUNDER HOLD*). **Work on either advances nothing toward pilot acceptance.**
+
+---
+
 ## 1. The five founder decisions
 
 These are ordered by how much they release, not by ticket number.
