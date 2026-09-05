@@ -1,5 +1,58 @@
 # PracticeForceOne — Pilot Go-Live Blockers
 
+> # ⚙ AUTHORITATIVE CURRENT STATUS — generated 2026-09-05 14:00Z
+>
+> ⛔ **EVERYTHING BELOW THIS BLOCK IS HISTORICAL.** It records how decisions were reached and is
+> valuable for that. Where it disagrees with this block, **this block is correct** — the sections
+> below were written at different hours and were stacked rather than reconciled.
+> Regenerate with `node bin/gen-pilot-position.mjs --header`.
+>
+> ## Release authority
+>
+> | `DLP_MAY_START` | **RESCINDED** | latest 2026-09-05 01:33 in CF-704-the-double-sign-was-ALREADY-FIXED-on-09-03-my-C · ⚠ 3 of 17 committed statements disagree |
+> |---|---|---|
+> | `RESTAGE_COMPLETE` | **NO DURABLE STATEMENT** | no artifact states this token either way |
+>
+> ⛔ **There is therefore NO ACCEPTED PILOT CANDIDATE.** Acceptance needs a durable restage record,
+> a live authorization, and an illustrated DLP acceptance run. A healthy runtime is not a candidate.
+>
+> ## Exact identity
+>
+> | Field | Value |
+> |---|---|
+> | source commit | `d96bbc2d0` |
+> | source dirty (shipped paths) | 34 |
+> | served image | `local.20260905.1228` |
+> | runtime commit | `796d2101f` |
+> | content hash | `sha256:c948dcd2f1a8978f…` |
+> | schema version | 120 |
+> | schema drift | false |
+> | database version | UNKNOWN_NO_LEDGER |
+>
+> ## Board
+>
+> **66 live** · 66 on a pilot gate · 0 ungated · 23 P0 · 61 DONE of 141
+> Gates clear: 04, 06, 08 · no tickets: 10
+>
+> ## Founder decisions still genuinely open — 10
+>
+> *Decisions already given are NOT listed. D1–D5 were answered 2026-09-05; what remains is below.*
+>
+> - `OAS-TKT-0033` **P0** Recovery C — the treatment records a resolvable provider and refuses expired or recalled
+> - `OAS-TKT-0084` **P0** P0: every portal request rewrites a GLOBAL active form configuration from a compiled-in 
+> - `OAS-TKT-0085` **P0** FOUNDER-REQUESTED: implement db_version_ledger - the plan is DONE, the table does not ex
+> - `OAS-TKT-0108` **P0** The board shows ready_to_sign for encounters the sign endpoint refuses with INTERACTION_
+> - `OAS-TKT-0122` **P0** P0: PRODUCTION has 97% of the TABLES and almost none of the GUARDS - 71 signed notes unp
+> - `OAS-TKT-0021` **P1** Execute the zero-waste falsifier against a served image
+> - `OAS-TKT-0028` **P1** Apply migrations 121 and 123 under an explicit founder window
+> - `OAS-TKT-0030` **P1** Distinguish terminal never-run release ledgers from unfinished post-run records
+> - `OAS-TKT-0063` **P1** check-patient-insurance.html blocks the renderer main thread on the served build
+> - `OAS-TKT-0100` **P1** FOUNDER-REQUESTED: Oasis kanban cards must not show insurance, and every card needs an e
+
+
+---
+
+
 **Compiled 2026-09-05 by AgentControl** from the canonical board (`coordination/ticket-board.json`, 141 tickets, `valid=true`) plus direct measurement of the served candidate, the repositories and the governance gates. Every figure here was measured for this document, not carried from an earlier report.
 
 ---
@@ -293,7 +346,7 @@ Found by measurement while compiling this document:
 
 So these are not mistaken for open risk:
 
-- **The admitted candidate.** `local.20260904.2213` / `bdcd1cbc0` is cut, served and proven by differential — all five founder gates closed with independent artifacts.
+- ⛔ **SUPERSEDED — "admitted candidate" was an unsupported governance claim, and it was mine.** `local.20260904.2213` was a **healthy diagnostic runtime**, not an accepted pilot candidate: acceptance requires a durable `RESTAGE_COMPLETE` record (**none exists anywhere in 11,213 artifacts**), a fresh authorization (`DLP_MAY_START` is **RESCINDED**), and a valid illustrated DLP acceptance run (the 09-04 runs postdate the rescission and are **diagnostic only**). *It is also no longer the served image — see the generated position page.* **Original text follows, preserved:** `local.20260904.2213` / `bdcd1cbc0` is cut, served and proven by differential — all five founder gates closed with independent artifacts.
 - **Governance.** PASS at HEAD, verified with no working-tree read: 0 unclassified, 0 invalid, across 275 checkers.
 - **The destructive-tooling P0.** Every executor of `CleanDb` now refuses an unguarded class, verified independently by three lanes.
 - **The global-clear retirement.** Was enforced only by a stale build artifact in the application tree; now holds by code. ⚠ **The `CleanDb.class` rebuild is consequently safe to run and was not before** — earlier advice to rebuild it was wrong and is retracted.
