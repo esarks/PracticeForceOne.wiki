@@ -4,6 +4,20 @@
 
 ---
 
+> ## ⭐ STATUS UPDATE — 2026-09-05, later the same day
+>
+> **All five founder decisions in §1 have been given.** Each is recorded **verbatim in a queryable field on every ticket it governs** (14 tickets), because Decision 4 directs that lanes must not infer founder intent — and `OAS-TKT-0033`'s own blocker exists precisely because a standing refusal once lived in no queryable field.
+>
+> | | Ruling | Effect |
+> |---|---|---|
+> | **D1** | Write window **APPROVED**, scoped, no permanent clinical residue | `0101` granted · `0021` **excluded by the clause** · `0028` not executable · `0041` unused |
+> | **D2** | **APPROVED** — rotate the credential, out-of-band, never committed | `0095` `0100` — AgentControl neither rotates nor receives the value |
+> | **D3** | **APPROVED** — a 19th event type, narrow, cannot represent a PASS | `0097` — definition published for review before anyone can sign |
+> | **D4** | Separate rulings; **`0033` first**, `0108` after `0100`, `0125`/`0138` deferred | Deferred ≠ abandoned, and not a lane's to decide |
+> | **D5** | Console **local-only**; `0030` freeze maintained; `0063` must not close | Cloud needs a new grant naming pilot acceptance |
+>
+> **The critical path is now `0033`.** Its definition of acceptable clinical/test residue is the ruling that releases `0021`, and D4 puts it first.
+
 ## The one-paragraph answer
 
 **The pilot is majority-blocked on decisions, not on engineering.** Of **23 live blockers**, **13 name the founder** and only 10 name a lane. Of the **9 P0 blockers**, **5 name the founder**. Those 13 founder-owned blockers collapse into **five decisions** — most of them one sentence each — and one of those decisions alone releases four tickets. The engineering work behind them is, in most cases, already written and waiting.
@@ -35,9 +49,18 @@ Four tickets are stopped at exactly the same wall: their work is written, their 
 | `OAS-TKT-0028` | P1 | Apply migrations **121 and 123** (123 must not apply before its undo exists) |
 | `OAS-TKT-0041` | P2 | A migration or administrator re-seed for provider preference |
 
-⚠ **`0101` carries a tension you should see before deciding.** Its own blocker names it: your standing refusal on `OAS-TKT-0033` is that *"a control that leaves permanent clinical residue is not acceptable pilot closure."* `0101`'s remedy writes fixture rows. Granting the window and holding the `0033` refusal may be inconsistent — **or the distinction is fixture-vs-clinical data, in which case say so explicitly**, because two lanes have already read it both ways.
+⛔ **CORRECTION 2026-09-05 — this section originally attached the `0033` residue tension to `0101`. That was wrong, and the founder approved on the incorrect framing.** The tension belongs to **`0021`**, whose own rollback reads *"Rows written by the control are **CLINICAL RECORDS**; they are accounted for, not deleted."* `0101` writes catalogue and inventory rows. The ticket that needed the founder's attention was the one not flagged; their own no-residue clause caught it anyway.
 
-**The decision:** authorize, refuse, or scope a database-write window naming the exact scripts and the target database. `AgentControl` cannot grant this — database mutation is a stated separate gate.
+**✅ DECIDED 2026-09-05 — APPROVED, scoped.** *"Authorize a scoped database-write window for 0101, 0021, 0028, and 0041, limited to the named scripts/migrations and designated pilot/test database. This authorization does not permit writes that create permanent clinical residue. For 0101 specifically, confirm that the eight negative-control rows are fixture/test data and are isolated from real clinical data before execution. If they constitute clinical residue, stop and return 0101 to the founder for decision under 0033."*
+
+**Outcome — the clause excluded one of the four tickets it named:**
+
+| Ticket | Result |
+|---|---|
+| `0101` | ✅ **GRANTED.** Precondition verified: **zero** INSERT/UPDATE/DELETE against patient, encounter, clinical_note, aesthetic_treatment, consent_capture or document. Writes only `clinical_service*` and `inventory_*`; every lot `TEST-` prefixed; `practice_id` scoped; `SeedPilotCatalog.java:37` refuses a production host on its own. Target `localhost:5433` only, operator AgentAesthetics, before/after counts required |
+| `0021` | ⛔ **EXCLUDED** by the founder's own clinical-residue clause. Returns under `0033` |
+| `0028` | ⛔ **NOT EXECUTABLE.** Migrations **121 and 123 are not on disk** (history and a freeze snapshot only); 123's undo is still `PENDING_124_…proposed`; applying either crosses `PFO_MAX_MIGRATION_VERSION=120`, the only guard on the running box, with the DB at exactly 120 |
+| `0041` | ⚠ **GRANTED, UNUSED.** Its blocker asks for a database change while its own policy says NONE and its rollback describes one file. AgentUI to say which is true |
 
 ### DECISION 2 — The harness credential ⭐ *releases two, and it is a live security exposure*
 
