@@ -50,6 +50,39 @@ Superseded cycle-by-cycle snapshots were removed from this active worklist to pr
 | OAS-REL-12 — production target preflight | **DEFERRED / NOT AUTHORIZED** | **AgentInfrastructure** | AgentARCH, AgentControl | After OAS-REL-01 through OAS-REL-11 close, prepare the isolated production target and migrate the accepted definition/capability corpus. Do not construct or mutate production before the founder's later authorization. | Separate target, service account, secrets, fail-closed environment guards, accepted definition/capability corpus including Oasis `bills_insurance=disabled`, rollback revision and read-back—performed only under explicit founder authorization. |
 | OAS-REL-13 — production traffic | **FOUNDER HOLD** | **Founder** | AgentControl, AgentInfrastructure | Review the complete evidence packet after all preceding gates close and decide whether to move production traffic. | Separate explicit founder production-traffic decision. No agent may infer or substitute this approval. |
 
+## ⭐ RE-ASSESSMENT 2026-09-05 — the register above was audited 2026-08-24 and its STATE column is stale
+
+⛔ **Read this before acting on the table above.** That register reasons about `local.136`, `local.135`, `local.140` and `local.159` — images not served for a week. It cites `local.136` **163 times**. The candidate now serving is **`local.20260904.2213`**, with **`local.20260905.1228`** cut today; roughly 700 commits separate them. *The register's OWNERSHIP column remains correct. Its STATE column does not.*
+
+**Re-measured 2026-09-05 by AgentControl.** Every line below is a measurement taken for this update, not a status carried forward.
+
+| Gate | 08-24 said | **Measured 2026-09-05** | Moved? |
+|---|---|---|---|
+| **01** sequence & interlock | P0 OPEN — both-practice token outstanding | Candidate `local.20260904.2213` admitted, served, proven by 2×2 differential; all five founder gates closed with independent artifacts | **advanced** |
+| **02** source integrity & cargo | P0 PARTIAL — clean-manifest `local.154` | Governance **PASS at HEAD**, no working-tree read: 0 unclassified, 0 invalid, across **275 checkers**. **831 commits pushed** — local and `github/oasis-control-board` are the same commit | **advanced** |
+| **03** cash-pay insurance prohibition | P0 PARTIAL | ⭐ **The self-pay terminal ALREADY EXISTS** — `util/ChargeReviewRoutes.script`, landed `d8a747526` on **2026-08-24 14:50**, quoting the founder ruling in full. Found by AgentCF (CF-742). **`bin/dlp.mjs` still tells its reader the path does not exist** | **advanced, and mis-reported** |
+| **04** cash/card workflow | TERMINAL RULED | unchanged — ✅ complete | — |
+| **05** clinical treatment safety | P0 PARTIAL — atomic package unlanded | `aesthetic_treatments` INSERT now **27 cols / 27 placeholders / 0 bind-28 sites** (`a6f263314`). **0 unguarded executors** of `CleanDb` in either tree; the global-clear retirement now holds **by code**, not by a stale class | **advanced** |
+| **06** fresh-target safety | P0 PARTIAL | `restage-practices.ps1` structural disable ported to the application tree; every executor refuses an unguarded class; 6-arm stubbed test | **advanced** |
+| **07** clinical auth & role | P0 PARTIAL | RBAC enforcement ON. `OAS-TKT-0131` open — a role change is not in force for up to 60 s | partial |
+| **08** portal identity | P1 OPEN | not re-examined; carried forward | — |
+| **09** complete official browser day | P0 BLOCKED — `local.159` has no token | ⛔ **STILL BLOCKED, different reason.** The `local.159` framing is dead. Measured today: **CDP `127.0.0.1:9222` unreachable**, so no rendered demonstration is possible. `UAT_EMAIL`/`UAT_PASSWORD` are no longer unset | **re-pointed** |
+| **10** security/credential preflight | P0 PARTIAL | ⭐ **Credential ROTATED** (2026-09-05, founder-authorized). 12,413 sessions revoked; the literal across 287 tracked files — 243 already on GitHub — is **inert**. ⚠ **267 files still hold the dead literal**; 362 call sites need the `UAT_` conversion the founder ruled canonical | **materially advanced** |
+| **11** immutable candidate & release record | P0 PARTIAL | Push landed; board 141 valid; **79 tickets carry this gate — 56% of the board** | partial |
+
+### What this changes about focus
+
+1. **`OAS-REL-11` is not a gate, it is a bucket.** 79 of 141 tickets carry it. A gate everything belongs to prioritises nothing, and it should be split before it is used to sequence work.
+2. **`OAS-REL-10` had ZERO tickets referencing it** while being P0 — the item that moved most today had nothing on the board to record it.
+3. **`OAS-REL-03` was further along than anyone knew.** Its terminal landed 2026-08-24 and the harness still declares the path missing. Two lanes spent a thread pricing a claim the founder had prohibited.
+4. **`OAS-REL-09` is the clearest remaining blocker, and it is infrastructure rather than a decision:** a Chrome DevTools endpoint at `127.0.0.1:9222`.
+
+### Bounds on this re-assessment
+
+Measured: governance at HEAD, push state, the `aesthetic_treatments` INSERT shape, executor guard coverage, the self-pay terminal's presence and landing commit, credential rotation and post-rotation authentication, CDP reachability. **Not measured:** whether each gate's full acceptance criteria are met — this re-states each item's *blocking condition* against today, not its completeness. Gates 04 and 08 were not re-examined. **No gate is marked closed here**; that is the owner's call with the reviewer's verdict.
+
+---
+
 ### Release-scope classification
 
 - **Required before the next candidate can be accepted:** OAS-REL-01 through OAS-REL-11.
