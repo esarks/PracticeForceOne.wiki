@@ -17,6 +17,22 @@
 > | **D5** | Console **local-only**; `0030` freeze maintained; `0063` must not close | Cloud needs a new grant naming pilot acceptance |
 >
 > **The critical path is now `0033`.** Its definition of acceptable clinical/test residue is the ruling that releases `0021`, and D4 puts it first.
+>
+> ### ✅ Executed since the decisions — what is no longer a blocker
+>
+> | Was | Now |
+> |---|---|
+> | 827 commits on no GitHub branch | **831 pushed.** Local and `github/oasis-control-board` are the same commit |
+> | Application repo, 929 staged, 27 index-older | **Committed** — 1,353 files, 1,209 add / 144 modify / **0 delete**, tree clean |
+> | Disclosed active-admin credential | **ROTATED.** 12,413 sessions revoked; the published literal is inert |
+> | "Backup store stale since 08-30" | **False claim, withdrawn.** 9 `PGDMP` archives, 836 MB, newest 2 days old |
+> | `0122` blocked on AgentControl | **Ownership corrected to FOUNDER** — read-only ticket needing cloud reads, not a write window |
+> | `0116` P0 blocker | **Cleared** — HEAD has 27 columns / 27 placeholders / 0 bind-28 sites |
+> | `0124` "cloud deploy unrunnable since 07-24" | Evidence recorded: **0 unclassified across 275 checkers at HEAD.** Left for its owning lanes to clear |
+>
+> ⚠ **Three claims in this document were wrong and are corrected in place, not deleted:** the stale-backup claim, the argument that pushing would newly expose the credential (it was already on GitHub in 243 files), and the attribution of the `0033` residue tension to `0101` when it belongs to `0021`.
+>
+> **Still needing the founder:** two pushes (application, wiki — agent pushes are classifier-blocked) · `0033` · `0093` · `0063` · the git-history policy question · `DLP_MAY_START`, still withheld.
 
 ## The one-paragraph answer
 
@@ -72,7 +88,34 @@ Four tickets are stopped at exactly the same wall: their work is written, their 
 
 **Two lanes have independently declined to handle this account, and so have I.** Rotation is not a code change and no agent should perform it.
 
-**The decision:** rotate the credential (and supply the new value out-of-band), or rule that the pilot ships with a disclosed active admin credential in 251 tracked files.
+**✅ EXECUTED 2026-09-05 — the credential is rotated.**
+
+```
+rotated  : HTTP 200, sessions revoked = 12,413
+verified : the new value authenticates ✓
+written  : .env (git-ignored) — value never printed
+```
+
+**Nobody handled the value.** `bin/rotate-harness-credential.mjs` generates it with `crypto.randomBytes`, sends it straight to the app, and writes it to a git-ignored file. `/api/users/change-password` is self-service, so the account rotated *itself* — no admin acting on another user, no second privileged identity. The new value was proven to authenticate **before** `.env` was written, so a failure would have left the working credential in force rather than locking the harness out.
+
+**12,413 sessions were revoked.** Every token issued against the old password is dead, and the literal published across 287 tracked files — 243 of them already on GitHub — is now **inert**.
+
+⛔ **A correction to the account inventory.** An earlier draft of this section said `ptm@esarks.com` was also exposed. **It is not.** It appears once, in a comment, recording that the account is MFA-challenged. The nearest password literal is 3,966 lines away. That was co-occurrence in a 648 KB file reported as association — one account was ever at risk, and it was the service account.
+
+**Remaining, now unblocked and safe because the old value is inert:** replace the inline literals with `UAT_EMAIL`/`UAT_PASSWORD` (founder ruling 2026-09-05: `UAT_` is canonical, chosen from five competing conventions).
+
+⚠ **And the scale is smaller than this ticket states.** `0095` says *"251 files, 164 with no env-var alternative"*, which reads as a large, delicate refactor. Measured by **call site** rather than by file:
+
+```
+inline call sites (the real edit count) .... 362
+across files ............................... 267
+worst single file ..........................   4
+sites already reading from env ............. 118
+```
+
+A flat 1–4 sites per file is mechanical, not delicate. *A file-level count says nothing about the edit: `bin/uat-characterize.ps1` is 648 KB and carries two.*
+
+**Still open for the founder:** whether git-history rewriting is required by policy. Rotation has made the historical value inert, so this is a policy question rather than a security necessity — and it would rewrite every commit now on GitHub.
 
 ### DECISION 3 — A 19th event type, or a sanctioned reuse
 
@@ -133,6 +176,16 @@ What this actually holds is narrower than it looks. `OAS-TKT-0137` and `OAS-TKT-
 
 These are not on the ticket board and would not appear in any board query.
 
+### ✅ RESOLVED 2026-09-05 — the GitHub divergence is closed
+
+**831 commits pushed.** `github/oasis-control-board` and the local branch are the **same commit** (`f55e83a74`); 0 ahead, 0 behind. The application repo's 1,353 staged files were also committed — 1,209 additions, 144 modifications, **zero deletions** — and the working tree is clean.
+
+⛔ **CORRECTION — the reasoning below was wrong in a way worth recording.** This section argued the push was risky because it would publish the credential. **It was already published:** 243 files on the GitHub branch carried it before any of tonight's work. The 827 were recent commits; the disclosure long predated them. Withholding the push on that basis protected nothing.
+
+*Still unpushed and needing the founder: the application repo (3 commits) and the wiki (2). Agent pushes are blocked by a permission classifier.*
+
+<details><summary>Original text, preserved</summary>
+
 ### ⛔ 827 commits exist on no GitHub branch
 
 ```
@@ -143,6 +196,16 @@ integration branch ahead of origin (a LOCAL FOLDER) ....... 105
 `origin` is a folder on the same machine. **It reads like a backup until you notice where it lives.** Everything landed in the last week protects one disk — including every destructive-tooling guard added on 2026-09-05, the checker that discovers executors, and the ported global-clear retirement.
 
 **The remedy is a merge and a push, not a commit.** One command, and it is yours: it publishes unaudited content irreversibly.
+
+### ⛔ WITHDRAWN — this claim was false
+
+**There is no stale-backup blocker.** Measured 2026-09-05: **9 genuine `pg_dump` custom archives** (`PGDMP` magic verified), **836 MB**, spanning 08-31 to 09-03, newest **2 days old** — taken automatically before restage operations under `.restage-gates/`.
+
+I reported "stale since 2026-08-30" without measuring, and repeated it in the executive summary and the recommended sequence. **The database has recent, recoverable dumps.** What genuinely lacked off-machine durability was the *git history*, and that is now resolved above.
+
+*What remains unmeasured: whether any scheduled backup regime exists beyond these pre-operation snapshots. Absence of one in my search is absence of my search terms, not proof.*
+
+<details><summary>Original text, preserved</summary>
 
 ### ⛔ Backup store stale since 2026-08-30
 
