@@ -1,6 +1,6 @@
 # PracticeForceOne — CURRENT PILOT POSITION
 
-> ⚙ **GENERATED 2026-09-08 03:49Z** by `bin/gen-pilot-position.mjs`. **Do not hand-edit — regenerate.**
+> ⚙ **GENERATED 2026-09-08 03:55Z** by `bin/gen-pilot-position.mjs`. **Do not hand-edit — regenerate.**
 > Every value is read at run time from a canonical source and each line names its own provenance.
 > A field that cannot be read prints **UNKNOWN** and says why; nothing is ever carried forward.
 >
@@ -13,7 +13,7 @@
 | `DLP_MAY_START` | ✅ **ISSUED** | latest 2026-09-05 20:06 in HO-CTRL-743-RELEASED-DLP-run-2304r-all-gates-green.jso ⚠ **15 of 20 committed statements disagree with the latest** |
 | `RESTAGE_COMPLETE` | ✅ **ISSUED** | latest 2026-09-07 15:52 in RESTAGE-COMPLETE-2026-09-07-audit204-recenter-oasis-ll (audit 204 · ReCenter Oasis LLC on local.20260907.1417 · CERTIFIED_FRESH) |
 
-*Scanned 12743 handoff and restage artifacts. A token with NO DURABLE STATEMENT is not the same as one that is inactive — it means nobody has recorded it either way, and it cannot be relied upon in either direction.*
+*Scanned 12756 handoff and restage artifacts. A token with NO DURABLE STATEMENT is not the same as one that is inactive — it means nobody has recorded it either way, and it cannot be relied upon in either direction.*
 
 ## 2. Exact identity
 
@@ -38,7 +38,7 @@
 | **OAS-REL-02** candidate source integrity and complete cargo | 6 of 21 | 3 | 1 | AgentControl, AgentUI, AgentInfrastructure | FOUNDER, AgentControl |
 | **OAS-REL-03** Oasis cash-pay insurance prohibition | 10 of 20 | 6 | 3 | AgentUI, AgentCF, AgentAesthetics | FOUNDER, AgentDLP, AgentControl |
 | **OAS-REL-04** patient-funded cash/card workflow | ✅ clear | — | — | — | — |
-| **OAS-REL-05** clinical treatment safety | 9 of 31 | 6 | 3 | AgentCF, AgentAesthetics, AgentDLP | AgentControl, FOUNDER, AgentARCH |
+| **OAS-REL-05** clinical treatment safety | 9 of 31 | 5 | 3 | AgentCF, AgentAesthetics, AgentDLP | FOUNDER, AgentControl, AgentARCH |
 | **OAS-REL-06** fresh-target safety prerequisites | 1 of 5 | — | — | AgentAesthetics | — |
 | **OAS-REL-07** clinical authorization and role enforcement | 2 of 8 | 1 | 1 | AgentControl, AgentCF | FOUNDER |
 | **OAS-REL-08** portal identity and chart establishment | ✅ clear | — | — | — | — |
