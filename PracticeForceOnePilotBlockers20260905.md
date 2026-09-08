@@ -1,6 +1,6 @@
 # PracticeForceOne — Pilot Go-Live Blockers
 
-> # ⚙ AUTHORITATIVE CURRENT STATUS — generated 2026-09-05 14:00Z
+> # ⚙ AUTHORITATIVE CURRENT STATUS — generated 2026-09-08 03:02Z
 >
 > ⛔ **EVERYTHING BELOW THIS BLOCK IS HISTORICAL.** It records how decisions were reached and is
 > valuable for that. Where it disagrees with this block, **this block is correct** — the sections
@@ -9,46 +9,42 @@
 >
 > ## Release authority
 >
-> | `DLP_MAY_START` | **RESCINDED** | latest 2026-09-05 01:33 in CF-704-the-double-sign-was-ALREADY-FIXED-on-09-03-my-C · ⚠ 3 of 17 committed statements disagree |
+> | `DLP_MAY_START` | **ISSUED** | latest 2026-09-05 20:06 in HO-CTRL-743-RELEASED-DLP-run-2304r-all-gates-green.jso · ⚠ 15 of 20 committed statements disagree |
 > |---|---|---|
-> | `RESTAGE_COMPLETE` | **NO DURABLE STATEMENT** | no artifact states this token either way |
->
-> ⛔ **There is therefore NO ACCEPTED PILOT CANDIDATE.** Acceptance needs a durable restage record,
-> a live authorization, and an illustrated DLP acceptance run. A healthy runtime is not a candidate.
+> | `RESTAGE_COMPLETE` | **ISSUED** | latest 2026-09-07 15:52 in RESTAGE-COMPLETE-2026-09-07-audit204-recenter-oasis-ll (audit 204 · ReCenter Oasis LLC on local.20260907.1417 · CERTIFIED_FRESH) |
+> ℹ **Release authority prerequisites (DLP_MAY_START and RESTAGE_COMPLETE) are ISSUED.** Acceptance requires an illustrated DLP acceptance run on the served image.
 >
 > ## Exact identity
 >
 > | Field | Value |
 > |---|---|
-> | source commit | `d96bbc2d0` |
-> | source dirty (shipped paths) | 34 |
-> | served image | `local.20260905.1228` |
-> | runtime commit | `796d2101f` |
-> | content hash | `sha256:c948dcd2f1a8978f…` |
+> | source commit | `671f63e5f` |
+> | source dirty (shipped paths) | 40 |
+> | served image | `local.20260908.0058` |
+> | runtime commit | `74b732872` |
+> | content hash | `sha256:ac100d82252bc3a3…` |
 > | schema version | 120 |
 > | schema drift | false |
 > | database version | UNKNOWN_NO_LEDGER |
 >
 > ## Board
 >
-> **66 live** · 66 on a pilot gate · 0 ungated · 23 P0 · 61 DONE of 141
-> Gates clear: 04, 06, 08 · no tickets: 10
+> **55 live** · 55 on a pilot gate · 0 ungated · 20 P0 · 95 DONE of 174
+> Gates clear: 04, 08, 10 · no tickets: none
 >
-> ## Founder decisions still genuinely open — 10
+> ## Founder decisions still genuinely open — 9
 >
 > *Decisions already given are NOT listed. D1–D5 were answered 2026-09-05; what remains is below.*
 >
 > - `OAS-TKT-0033` **P0** Recovery C — the treatment records a resolvable provider and refuses expired or recalled
-> - `OAS-TKT-0084` **P0** P0: every portal request rewrites a GLOBAL active form configuration from a compiled-in 
-> - `OAS-TKT-0085` **P0** FOUNDER-REQUESTED: implement db_version_ledger - the plan is DONE, the table does not ex
 > - `OAS-TKT-0108` **P0** The board shows ready_to_sign for encounters the sign endpoint refuses with INTERACTION_
-> - `OAS-TKT-0122` **P0** P0: PRODUCTION has 97% of the TABLES and almost none of the GUARDS - 71 signed notes unp
 > - `OAS-TKT-0021` **P1** Execute the zero-waste falsifier against a served image
 > - `OAS-TKT-0028` **P1** Apply migrations 121 and 123 under an explicit founder window
 > - `OAS-TKT-0030` **P1** Distinguish terminal never-run release ledgers from unfinished post-run records
+> - `OAS-TKT-0037` **P1** Portal-to-reconciled_patient cash-pay journey, driven through the screens
 > - `OAS-TKT-0063` **P1** check-patient-insurance.html blocks the renderer main thread on the served build
+> - `OAS-TKT-0095` **P1** SECURITY: bin/ harness tooling fails OPEN on an active-admin credential - make the env v
 > - `OAS-TKT-0100` **P1** FOUNDER-REQUESTED: Oasis kanban cards must not show insurance, and every card needs an e
-
 
 ---
 
