@@ -1,6 +1,6 @@
 # PracticeForceOne — Pilot Go-Live Blockers
 
-> # ⚙ AUTHORITATIVE CURRENT STATUS — generated 2026-09-08 04:04Z
+> # ⚙ AUTHORITATIVE CURRENT STATUS — generated 2026-09-08 05:49Z
 >
 > ⛔ **EVERYTHING BELOW THIS BLOCK IS HISTORICAL.** It records how decisions were reached and is
 > valuable for that. Where it disagrees with this block, **this block is correct** — the sections
@@ -18,8 +18,8 @@
 >
 > | Field | Value |
 > |---|---|
-> | source commit | `f9ad2fc3d` |
-> | source dirty (shipped paths) | 40 |
+> | source commit | `cf50c42e5` |
+> | source dirty (shipped paths) | 42 |
 > | served image | `local.20260908.0058` |
 > | runtime commit | `74b732872` |
 > | content hash | `sha256:ac100d82252bc3a3…` |
@@ -29,15 +29,14 @@
 >
 > ## Board
 >
-> **48 live** · 48 on a pilot gate · 0 ungated · 19 P0 · 103 DONE of 175
+> **38 live** · 38 on a pilot gate · 0 ungated · 17 P0 · 112 DONE of 176
 > Gates clear: 04, 08, 10 · no tickets: none
 >
-> ## Founder decisions still genuinely open — 9
+> ## Founder decisions still genuinely open — 8
 >
 > *Decisions already given are NOT listed. D1–D5 were answered 2026-09-05; what remains is below.*
 >
 > - `OAS-TKT-0033` **P0** Recovery C — the treatment records a resolvable provider and refuses expired or recalled
-> - `OAS-TKT-0108` **P0** The board shows ready_to_sign for encounters the sign endpoint refuses with INTERACTION_
 > - `OAS-TKT-0021` **P1** Execute the zero-waste falsifier against a served image
 > - `OAS-TKT-0028` **P1** Apply migrations 121 and 123 under an explicit founder window
 > - `OAS-TKT-0030` **P1** Distinguish terminal never-run release ledgers from unfinished post-run records
