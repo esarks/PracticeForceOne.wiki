@@ -1,6 +1,6 @@
 # PracticeForceOne — Pilot Go-Live Blockers
 
-> # ⚙ AUTHORITATIVE CURRENT STATUS — generated 2026-09-08 03:45Z
+> # ⚙ AUTHORITATIVE CURRENT STATUS — generated 2026-09-08 03:49Z
 >
 > ⛔ **EVERYTHING BELOW THIS BLOCK IS HISTORICAL.** It records how decisions were reached and is
 > valuable for that. Where it disagrees with this block, **this block is correct** — the sections
@@ -18,7 +18,7 @@
 >
 > | Field | Value |
 > |---|---|
-> | source commit | `72f1c6295` |
+> | source commit | `ff15a17fc` |
 > | source dirty (shipped paths) | 40 |
 > | served image | `local.20260908.0058` |
 > | runtime commit | `74b732872` |
