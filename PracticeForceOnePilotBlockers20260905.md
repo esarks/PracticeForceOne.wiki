@@ -1,6 +1,6 @@
 # PracticeForceOne — Pilot Go-Live Blockers
 
-> # ⚙ AUTHORITATIVE CURRENT STATUS — generated 2026-09-08 03:32Z
+> # ⚙ AUTHORITATIVE CURRENT STATUS — generated 2026-09-08 03:39Z
 >
 > ⛔ **EVERYTHING BELOW THIS BLOCK IS HISTORICAL.** It records how decisions were reached and is
 > valuable for that. Where it disagrees with this block, **this block is correct** — the sections
@@ -18,7 +18,7 @@
 >
 > | Field | Value |
 > |---|---|
-> | source commit | `72fe52a5c` |
+> | source commit | `08520c0c2` |
 > | source dirty (shipped paths) | 40 |
 > | served image | `local.20260908.0058` |
 > | runtime commit | `74b732872` |
@@ -29,7 +29,7 @@
 >
 > ## Board
 >
-> **52 live** · 52 on a pilot gate · 0 ungated · 20 P0 · 99 DONE of 175
+> **51 live** · 51 on a pilot gate · 0 ungated · 20 P0 · 100 DONE of 175
 > Gates clear: 04, 08, 10 · no tickets: none
 >
 > ## Founder decisions still genuinely open — 9
