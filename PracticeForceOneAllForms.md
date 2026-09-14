@@ -76,67 +76,90 @@ graph TD
 
 ---
 
-## 3. Typical Clinical Use Case: Attaching a Form to an Encounter
+## 3. The Encounter & Chart Attachment Architecture
 
-A primary feature of the Configurable Forms runtime is that **specialty templates are documentation components, not isolated databases**. Every clinical form persists into the platform's unified clinical document store.
+A core foundation of PracticeForceOne is that **forms are documentation templates, not isolated databases**. Every clinical form persists into the platform's unified clinical document store.
 
-### Step-by-Step Encounter Flow
+### The Canonical Contract (`CLINICAL_FORM_INSTANCES`)
+When any clinical form is saved or signed, it writes into the canonical table `clinical_form_instances` via `/api/clinical-documents`:
+* **Organization & Practice**: Multi-tenant isolation enforced by the authenticated JWT.
+* **Patient Link (`patient_id`)**: Permanently embeds the document into the patient's master chart.
+* **Encounter Link (`encounter_id`)**: Binds the document directly to the specific clinical visit.
+* **Lifecycle State**: Transitions from `draft` -> `completed` -> `signed`.
+* **Immutability & Integrity**: Once signed, the answers and timestamps cannot be altered. Changes require an explicit amendment (`amends_instance_id`), preserving a complete medico-legal audit trail.
+
+---
+
+## 4. Concrete Walkthrough: Attaching "AKI Management" to an Encounter & Chart
+
+To understand exactly how this works in real-world practice, consider a patient presenting with worsening renal function during a clinical encounter.
 
 ```mermaid
 sequenceDiagram
     autonumber
-    actor Provider
-    participant UI as Encounter Screen (encounter-cf)
-    participant CF as CF Runtime (cf-runtime.js)
+    actor Clinician
+    participant ENC as Encounter Screen (/ui/encounter-cf.html)
+    participant LAUNCH as All Forms CF (/ui/cf.html?formType=cf_launcher)
+    participant AKI as AKI Management Form (aki_management_cf)
     participant API as /api/clinical-documents
     participant DB as Postgres (clinical_form_instances)
+    participant CHART as Patient Chart (/ui/patient-chart-cf.html)
 
-    Provider->>UI: Opens Encounter (encounterId, patientId)
-    UI->>Provider: Displays visit overview & CDIE Recommended Forms
-    Provider->>CF: Selects Specialty Form (e.g. Diabetic Foot Exam)
-    Note over CF: Carries patientId, encounterId, & providerId
-    Provider->>CF: Enters clinical findings & observations
-    Provider->>CF: Clicks "Save Draft" or "Complete"
-    CF->>API: POST /api/clinical-documents (with answers & encounterId)
-    API->>DB: INSERT into clinical_form_instances (status='draft')
-    API-->>CF: Returns 201 Created (instanceId)
-    Provider->>CF: Reviews completed note & clicks "Sign"
-    CF->>API: POST /api/clinical-documents/{id}/sign
-    API->>DB: UPDATE status='signed', locked=true, timestamp, signedBy
-    API-->>UI: Refreshes Encounter Document Panel
-    Note over UI: Document is locked, attached to encounter, & visible in Chart
+    Clinician->>ENC: Opens active visit (encounterId: enc_98765, patientId: pat_12345)
+    alt Option A: CDIE Suggestion
+        ENC->>Clinician: CDIE recommends "AKI Management" based on ICD-10 N17.9 / labs
+        Clinician->>AKI: Clicks "Document AKI"
+    else Option B: All Forms Discovery
+        Clinician->>LAUNCH: Searches "AKI Management" in All Forms CF
+        Clinician->>AKI: Clicks "Open ▶" carrying &patientId=pat_12345&encounterId=enc_98765
+    end
+
+    Note over AKI: Form loads with encounterId & patientId context
+    Clinician->>AKI: Enters Creatinine (2.8 mg/dL), KDIGO Stage 2, holds nephrotoxins
+    Clinician->>AKI: Clicks "Save & Attach"
+    AKI->>API: POST /api/clinical-documents (payload with answers, encounterId, patientId)
+    API->>DB: INSERT into clinical_form_instances (status='completed')
+    Clinician->>AKI: Clicks "Sign Note"
+    AKI->>API: POST /api/clinical-documents/{id}/sign
+    API->>DB: UPDATE status='signed', locked=true, timestamp, providerId
+
+    API-->>ENC: Refresh visit panel -> "AKI Management (Signed)" appears
+    API-->>CHART: Document permanently indexed under Patient Chart
 ```
 
-### 1. Starting in Encounter Context
-When a patient is seen, the provider opens the encounter record:
+### Step 1: Initiating the Encounter Context
+The provider opens the patient's visit in the Encounter screen:
 ```
 /ui/encounter-cf.html?recordId=enc_98765&patientId=pat_12345
 ```
-The encounter workspace establishes the active context:
-* `practiceId`: Current practice organization.
-* `patientId`: Identity of the patient being treated.
-* `encounterId`: Identity of the active visit encounter.
-* `providerId`: Authenticated clinician.
+The runtime captures the session context:
+* **Patient ID**: `pat_12345` (e.g. John Doe, DOB 1964-08-12)
+* **Encounter ID**: `enc_98765` (e.g. Office Visit — Established Patient)
+* **Provider ID**: `prov_45678` (Dr. Sarah Jenkins, MD)
 
-### 2. Selecting and Opening the Form
-The provider can attach a form in one of two ways:
-1. **Via Recommended Cards (Standard)**: If the provider documents *"Type 2 Diabetes with neuropathy"* as a diagnosis or chief complaint, CDIE suggests the **Diabetic Foot Exam** (`diabetic_foot_exam_cf`). Clicking **"Document"** opens the template.
-2. **Via All Forms / Action Center Dropdown**: If an ad-hoc assessment is required (e.g., an unexpected sports injury during an annual wellness exam), the provider uses the **Attach Form** search bar, typing the condition name (e.g. *"Knee Assessment"*), and selects the form.
+### Step 2: Locating & Launching "AKI Management"
+There are two ways the provider reaches the form:
+1. **Via In-Encounter CDIE (Standard Flow)**: If the provider records a diagnosis of Acute Kidney Injury (`ICD-10: N17.9`) or documents elevated serum creatinine, CDIE displays an **"AKI Management"** recommendation card in the Encounter Action Center. Clicking **"Document"** launches the form immediately.
+2. **Via All Forms CF (Ad-Hoc / Direct Flow)**: The provider opens **All Forms CF** from the sidebar, types `"AKI Management"` in the search bar, and clicks **`Open ▶`**. Because the provider was actively working in an encounter, the runtime carries the query string:
+   ```
+   /ui/cf.html?formType=aki_management_cf&patientId=pat_12345&encounterId=enc_98765
+   ```
 
-The system opens the form carrying the visit context:
-```
-/ui/cf.html?formType=ortho_knee_exam_cf&patientId=pat_12345&encounterId=enc_98765
-```
+### Step 3: Completing the Clinical Assessment
+The `aki_management_cf` form renders its clinical fields:
+* **Baseline Creatinine**: `1.1 mg/dL`
+* **Current Creatinine**: `2.8 mg/dL` *(Calculates a 2.5x rise above baseline)*
+* **Urine Output**: `< 0.5 mL/kg/h x 6 hours (Oliguria)`
+* **KDIGO Staging**: Automatically evaluated or selected as **`Stage 2`**
+* **Etiology Assessment**: Checkboxes for Prerenal (`checked`), Intrinsic ATN (`unchecked`), Intrinsic GIN (`unchecked`), Postrenal obstruction (`unchecked`)
+* **Fractional Excretion of Sodium (FENa)**: `< 1% (Prerenal azotemia)`
+* **Clinical Actions & Orders**:
+  - `fluids_ordered`: **Yes** (Isotonic saline 100 mL/hr)
+  - `nephrotoxins_held`: **Yes** (Lisinopril and Naproxen held; pharmacy notified)
+  - `nephrology_consult`: **Yes** (Referral request triggered)
 
-### 3. Filling Out Structured Observations
-The provider completes the form fields:
-* Numeric vitals and measurements (e.g. range of motion, millimeters, scores).
-* Dropdown selections (e.g. Fitzpatrick scale, pain severity, staging).
-* Text narratives (e.g. HPI observations, assessment comments).
-* Image/file uploads (e.g. pre-procedure clinical photographs, lesion photos).
-
-### 4. Saving and Attaching (The Canonical Contract)
-When the provider clicks **Save Draft** or **Submit**, the form does not create an isolated database table. Instead, the runtime sends a standard payload to the clinical document service:
+### Step 4: Saving and Attaching via the API
+When the provider clicks **Save & Attach**, `cf-runtime.js` posts the clinical data:
 
 **`POST /api/clinical-documents`**
 ```json
@@ -144,64 +167,73 @@ When the provider clicks **Save Draft** or **Submit**, the form does not create 
   "patientId": "pat_12345",
   "encounterId": "enc_98765",
   "providerId": "prov_45678",
-  "formType": "ortho_knee_exam_cf",
-  "formTitle": "Orthopedic Knee Examination",
+  "formType": "aki_management_cf",
+  "formTitle": "Acute Kidney Injury Management",
   "formDefinitionVersion": "1.0",
   "status": "completed",
-  "diagnosisCode": "M25.561",
+  "diagnosisCode": "N17.9",
   "answers": {
-    "laterality": "right",
-    "rangeOfMotionFlexion": 115,
-    "lachmanTest": "negative",
-    "mcmurrayTest": "positive_medial",
-    "jointEffusion": "mild",
-    "planSummary": "Prescribed physical therapy 2x/week for 6 weeks; ordered MRI right knee."
+    "baseline_creatinine": "1.1",
+    "current_creatinine": "2.8",
+    "urine_output": "oliguria_6h",
+    "aki_stage": "stage_2",
+    "prerenal": true,
+    "intrinsic_atn": false,
+    "fena": "less_than_1",
+    "fluids_ordered": true,
+    "nephrotoxins_held": true,
+    "rrt_indicated": false,
+    "nephrology_consult": true
   }
 }
 ```
 
-The database creates a row in `clinical_form_instances`:
-* `id`: Unique document UUID.
-* `encounter_id`: Explicit foreign link linking this document to the encounter.
-* `patient_id`: Permanent link to the patient chart.
-* `status`: Set to `completed` (ready for attestation).
+The database inserts a record into `clinical_form_instances`:
+* `id`: `doc_77a8b9c0-d1e2-4567-f890-a1b2c3d4e5f6`
+* `encounter_id`: `enc_98765`
+* `patient_id`: `pat_12345`
+* `status`: `completed`
 
-### 5. Signing and Locking
-Once reviewed, the provider clicks **Sign Note**:
-* Calls `POST /api/clinical-documents/{id}/sign`.
-* The server verifies the provider's credentials, locks `status = 'signed'`, and records `signed_by` and `signed_at`.
-* **Immutability Guarantee**: Once signed, the answers and timestamps cannot be overwritten by any user or API call.
+### Step 5: Attestation (Signing the Form)
+The provider reviews the evaluation and clicks **Sign Note**:
+* Calls `POST /api/clinical-documents/doc_77a8b9c0-d1e2-4567-f890-a1b2c3d4e5f6/sign`.
+* Server marks `status = 'signed'`, sets `signed_by = 'Dr. Sarah Jenkins, MD'`, and records the ISO 8601 signature timestamp.
+* **Immutability**: The record is locked against in-place modifications.
 
-### 6. Verification on the Encounter & Chart
-* **Encounter View**: When returning to `/ui/encounter-cf.html?recordId=enc_98765`, the **Clinical Documents on this Visit** table queries `GET /api/clinical-documents?encounterId=enc_98765`. The newly signed Knee Examination appears with a green `Signed` badge.
-* **Patient Chart**: The document immediately appears under the patient's permanent record at `/ui/patient-chart-cf.html?recordId=pat_12345`, visible to any provider in the practice reviewing historical encounters.
-* **Billing / Claims Trigger**: The platform's charge engine reads the completed clinical document. If the form documented specific procedures or tests, `result_charge_rules` automatically queues the appropriate CPT charge lines in Charge Review.
+### Step 6: Reflection on the Encounter
+Returning to the Encounter screen (`/ui/encounter-cf.html?recordId=enc_98765`):
+* The **Clinical Documents on this Visit** section automatically lists:
+  ```
+  [Signed] Acute Kidney Injury Management — KDIGO Stage 2 (Creatinine 2.8 mg/dL)
+  Signed by: Dr. Sarah Jenkins, MD on 2026-09-13 23:35 | [View Document] [Print] [Amend]
+  ```
+* The visit summary note pulls key findings into the Assessment & Plan section.
+* **E/M Coding Impact**: The Medical Decision Making (MDM) calculation engine detects acute illness with systemic signs requiring intravenous hydration, prescription drug discontinuation, and specialty consultation, supporting level 4/5 E/M visit coding (`99214` / `99215`).
 
-### 7. Amending a Signed Form
-If a provider needs to add notes or correct an error after signing:
-1. The provider opens the signed document in the chart and clicks **Amend**.
-2. Calls `POST /api/clinical-documents/{id}/amend` with an `amendmentReason`.
-3. The server generates a **new version** (`versionNo: 2`) with `amendsInstanceId` pointing to the original document.
-4. The original signed note remains permanently intact for medico-legal auditability, while version 2 contains the addendum.
+### Step 7: How It Becomes Part of the Patient Chart
+Navigating to the Patient Chart (`/ui/patient-chart-cf.html?recordId=pat_12345`):
+1. **Clinical Documents Tab**: The signed "AKI Management" note appears chronologically under today's encounter, accessible to any clinician across the health network.
+2. **Problems & Diagnoses**: Acute Kidney Injury (`N17.9`) is updated on the active problem list with a direct link back to this evaluation.
+3. **Medication Reconciliation**: The medications recorded as held (Lisinopril and Naproxen) show an alert badge: *"Suspended due to AKI episode on 2026-09-13"*.
+4. **Longitudinal Lab Tracking**: Subsequent repeat blood tests (BUN / Creatinine) are plotted with an indicator line referencing this documented AKI Stage 2 episode, ensuring continuity of care.
 
 ---
 
-## 4. Administrative Configuration & RBAC
+## 5. Administrative Configuration & RBAC
 
 Access to the forms library is strictly governed by PracticeForceOne's Role-Based Access Control:
 
 * **Documenting vs. Configuring**:
-  - **Clinical Users (Providers, Staff, Billers)**: Hold operational permissions (e.g. `clinical.view`, `clinical.document`, `clinical.sign`). They can open, document, and sign forms, but cannot modify form layouts or JSON schemas. The **Configure** button on all CF forms is completely hidden from them.
+  - **Clinical Users (Providers, Staff, Billers)**: Hold operational permissions (e.g. `clinical.view`, `clinical.document`, `clinical.sign`). They can open, document, and sign forms like *AKI Management*, but cannot modify form layouts or JSON schemas. The **Configure** button on all CF forms is completely invisible to them.
   - **Informatics & Administrators**: Possess the special **`Configure`** category permission in RBAC Administration (`/ui/rbac-admin.html`). Users with this checkbox checked see the **Configure** button, allowing them to:
-    - Edit form layouts, add new fields, or modify validation rules.
+    - Edit form layouts, add new fields (e.g., adding a urinary biomarker field to AKI Management).
     - Set active default configurations vs. draft versions.
     - Export or seed updated form templates.
 
 ---
 
-## 5. Summary & Best Practices
+## 6. Summary & Best Practices
 
-1. **Do not hunt through 2,110 forms manually**: Use the Encounter Action Center and CDIE recommendations as the primary workflow during patient visits.
-2. **Use the All Forms Launcher for discovery**: When searching for niche specialty forms, visit `/ui/cf.html?formType=cf_launcher` and use the search bar.
-3. **Always preserve encounter context**: Launch forms with `&encounterId=...` and `&patientId=...` so that the resulting documentation binds directly to the active visit and flows cleanly into billing and coding review.
-4. **All forms share one destination**: Regardless of specialty, all clinical documentation flows into the canonical `clinical_form_instances` repository, providing seamless longitudinal charting, versioning, and compliance auditability.
+1. **Never hunt manually during visits**: Rely on the Encounter Action Center and CDIE recommendations to auto-suggest clinical templates like *AKI Management*.
+2. **Always carry visit context**: Launch forms with `&encounterId=...` and `&patientId=...` so clinical observations link directly to the active visit.
+3. **One unified storage layer**: All forms, whether general or specialized, write to `clinical_form_instances`, guaranteeing permanent chart indexing, tamper-proof signing, and audit compliance.
