@@ -30,6 +30,12 @@ This wiki contains comprehensive documentation for JAC (Java Architects Companio
 - Week-by-week tasks, deliverables, and success metrics
 - Risk management and milestone checklists
 
+### [PracticeForceOneUatDlpCatalog](PracticeForceOneUatDlpCatalog)
+**PracticeForceOne — Staging Data / Tests / User Acceptance DLP Journey Catalog**
+- Complete catalog of 36 discrete lifecycle proof (DLP) test journeys (3 dozen) in `staging.html#uatTests`
+- Every test spans from Patient Portal self-registration through POS Payment and Clearinghouse audit
+- Granular one-step-at-a-time execution buttons (`[▶ Step-by-Step]`) and batch execution controls
+
 ### [PracticeForceOneInAppDLPJourneyStudio](PracticeForceOneInAppDLPJourneyStudio)
 **PracticeForceOne - In-App Interactive DLP Journey Studio**
 - Direct in-app step-by-step execution of clinical, operational, and financial test journeys (`/ui/dlp-journeys.html`)
