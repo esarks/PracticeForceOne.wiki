@@ -138,18 +138,38 @@ Provides legal residential address and emergency contact information.
 
 ### Step 4: Treatment History (`treatment_history`)
 
-Captures prior aesthetic treatments to determine safe re-treatment intervals and contraindications.
+Captures prior aesthetic treatments to determine safe re-treatment intervals, previous adverse events, and anatomical contraindications.
 
-#### Section: "Previous Cosmetic Treatments"
-* **Prior Neurotoxins:** Check `[x] Have you had Botox, Dysport, Xeomin or similar?`
-  * **Approximate Date of Last Treatment:** `2026-03-15` *(Note: 6 months prior — safely exceeds the 12-week minimum interval required by CDIE rule `AES-NEUROTOXIN-INTERVAL`)*.
-  * **Which Product:** `Botox Cosmetic (Allergan)`
-  * **Any Problems or Unwanted Effects?:** `None. Good aesthetic result without brow droop.`
-* **Prior Dermal Fillers:** Leave unchecked `[ ] Have you had dermal fillers?`.
-* **Permanent Filler Ever:** Leave unchecked `[ ] Have you EVER had permanent or semi-permanent filler?` *(Critical safety field: permanent filler alerts providers to avoid vascular occlusion zones)*.
-* **Energy Device / Surgery:** Leave unchecked.
+#### Section: "Previous Cosmetic Treatments" (Every field in exact screen order)
 
-> **Navigation Action:** Click **[Next]** to advance to Step 5.
+1. **Have you had Botox, Dysport, Xeomin or similar?**
+   * **Action:** Check `[x]` (Checked / Yes).
+2. **Approximate date of last treatment:**
+   * **Action:** Enter `03/15/2026` *(or select March 15, 2026 from the date picker)*.
+   * *Clinical Note:* This is exactly 6 months prior, which safely satisfies and clears the 12-week minimum interval required by CDIE rule `AES-NEUROTOXIN-INTERVAL`.
+3. **Which product, if you know:**
+   * **Action:** Type: `Botox Cosmetic (Allergan)`
+4. **Any problems or unwanted effects?:**
+   * **Action:** Type: `None. Good aesthetic result without brow drop.`
+5. **Have you had dermal fillers?:**
+   * **Action:** Leave unchecked `[ ]` (Unchecked / No).
+6. **Approximate date of last filler:**
+   * **Action:** **Leave blank** (`mm/dd/yyyy` — do not enter a date).
+7. **Which areas were treated:**
+   * **Action:** **Leave blank** *(do not type anything)*.
+8. **Have you had laser, IPL, RF or microneedling?:**
+   * **Action:** Leave unchecked `[ ]` (Unchecked / No).
+9. **Any cosmetic surgery?:**
+   * **Action:** Leave unchecked `[ ]` (Unchecked / No).
+10. **Have you EVER had permanent or semi-permanent filler?:**
+    * **Action:** Leave unchecked `[ ]` (Unchecked / No).
+    * *Critical Safety Invariant:* Permanent silicone or PMMA filler creates a permanent contraindication for certain subsequent injectables and vascular zones. Leaving this unchecked verifies the patient has no permanent foreign filler bodies.
+
+#### Bottom Controls & Navigation Buttons (Step 4 of 7)
+* **`[ Return to Home ]`**: Do not click (will exit the intake wizard).
+* **`[ ← Back ]`**: Do not click (returns to Payment).
+* **`[ Send Form ]`**: **DO NOT CLICK.** This is an early submit control. Clicking "Send Form" here will prematurely submit an incomplete intake before you enter safety screening, goals, and consents!
+* **`[ Next → ]`**: **CLICK THIS BUTTON** to proceed to **Step 5 of 7 (Safety Screening)**.
 
 ---
 
@@ -180,7 +200,9 @@ Directly populates the patient's clinical safety profile and triggers real-time 
   * Medication 1: `Lisinopril 10mg oral tablet` — Frequency: `Once daily in morning` (Indication: Hypertension).
   * Medication 2: `Aspirin 81mg oral tablet` — Frequency: `Once daily` (Cardioprotective).
 
-> **Navigation Action:** Click **[Next]** to advance to Step 6.
+#### Bottom Controls & Navigation Buttons (Step 5 of 7)
+* Click **`[ Next → ]`** to proceed to **Step 6 of 7 (Your Goals)**.
+* *(Note: Do NOT click `[ Send Form ]` yet, as goals and consents remain to be completed).*
 
 ---
 
@@ -201,7 +223,9 @@ Captures the patient's chief complaint in their own words.
 * **Event Date / Timeline:** Enter a date 3 weeks out (e.g., `2026-10-05` — Family Wedding).
 * **Budget Discussion:** Check `[x] Would you like to discuss packages or payment options?`.
 
-> **Navigation Action:** Click **[Next]** to advance to Step 7.
+#### Bottom Controls & Navigation Buttons (Step 6 of 7)
+* Click **`[ Next → ]`** to proceed to **Step 7 of 7 (Consents & Authorizations)**.
+* *(Note: Do NOT click `[ Send Form ]` yet; step 7 contains the statutory legal consents).*
 
 ---
 
