@@ -11,6 +11,8 @@ When an encounter is brand new or has no documented chief complaint/findings, it
 
 This guide provides concrete, step-by-step clinical workflows and test scenarios that **bring this encounter alive**, taking it from 0% "Not Assessed" through active blockers, clinical photograph attachment, anatomical dose mapping, and guided resolutions, all the way to **100% "Ready to Sign"**.
 
+> **Companion Guide:** For the step-by-step patient portal registration and intake wizard that generates the patient and pre-populates the encounter, see **[PracticeForceOneEncounterTestRegistration](PracticeForceOneEncounterTestRegistration)**.
+
 ---
 
 ## 1. What Are the Instructions Called? (Terminology & Architecture)

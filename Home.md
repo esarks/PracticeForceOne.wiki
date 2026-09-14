@@ -30,6 +30,23 @@ This wiki contains comprehensive documentation for JAC (Java Architects Companio
 - Week-by-week tasks, deliverables, and success metrics
 - Risk management and milestone checklists
 
+### [PracticeForceOneEncounterTest](PracticeForceOneEncounterTest)
+**PracticeForceOne - Encounter Work & Clinical Intelligence Testing Guide**
+- Step-by-step test scenarios for Encounter Work (Tab 4) and CDIE rules engine
+- Taking encounters from "Not Assessed" (0%) to "Ready to Sign" (100%)
+- Photo persistence, 3D anatomical dose mapping diagram, inline document cards, and persistent 9-button toolbar
+
+### [PracticeForceOneEncounterTestRegistration](PracticeForceOneEncounterTestRegistration)
+**PracticeForceOne - Patient Portal Registration Guide**
+- Companion guide to PracticeForceOneEncounterTest: 7-step intake wizard in the patient portal
+- Self-pay aesthetics intake for ReCenter Oasis LLC (cash-pay, zero insurance)
+- Demographics, emergency contact, prior cosmetic treatment history, polypharmacy safety screening, goals, and statutory consents
+
+### [PracticeForceOneBusinessProcessFlowchart](PracticeForceOneBusinessProcessFlowchart)
+**PracticeForceOne - Master Business Process Flowchart & Training Guide**
+- 6-swimlane Mermaid diagram mapping the complete aesthetic patient lifecycle
+- Safety gate precedence, 18-rule CDIE training matrix, staff troubleshooting quick-card, and RACI handoff matrix
+
 ### [PracticeForceOneArchAsses7-26-2026](PracticeForceOneArchAsses7-26-2026)
 **PracticeForceOne - Architecture Assessment** (2026-07-26, AgentARCH) — **CURRENT**
 - Full purity / JAC-adherence / artifact-relevance deep dive from live guardrail runs
