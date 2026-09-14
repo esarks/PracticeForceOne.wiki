@@ -30,6 +30,12 @@ This wiki contains comprehensive documentation for JAC (Java Architects Companio
 - Week-by-week tasks, deliverables, and success metrics
 - Risk management and milestone checklists
 
+### [PracticeForceOneInAppDLPJourneyStudio](PracticeForceOneInAppDLPJourneyStudio)
+**PracticeForceOne - In-App Interactive DLP Journey Studio**
+- Direct in-app step-by-step execution of clinical, operational, and financial test journeys (`/ui/dlp-journeys.html`)
+- Complex Deep Dive (OASIS): 16-step full lifecycle from Portal intake through $1,037 POS checkout and zero-claims compliance audit
+- Interactive step runner with live API execution, direct screen links, and real-time invariant assertions
+
 ### [PracticeForceOneEncounterTest](PracticeForceOneEncounterTest)
 **PracticeForceOne - Encounter Work & Clinical Intelligence Testing Guide**
 - Step-by-step test scenarios for Encounter Work (Tab 4) and CDIE rules engine
