@@ -40,12 +40,48 @@ That is why pages kept being reported present by every check while being missing
 | [PracticeForceOneRequestToTicketAudit](PracticeForceOneRequestToTicketAudit) | 6,821 B | 2026-08-29 |
 | [PracticeForceOneSystemConfigurationGuide](PracticeForceOneSystemConfigurationGuide) | 11,847 B | 2026-08-29 |
 
-## DLP walkthroughs - 144
+## DLP walkthroughs - 180
 
 | Page | Size | Last commit |
 |---|---:|---|
-| [PracticeForceOneDlpIndex](PracticeForceOneDlpIndex) | 19,529 B | 2026-09-15 |
-| [PracticeForceOneUatDlpCatalog](PracticeForceOneUatDlpCatalog) | 19,529 B | 2026-09-15 |
+| [PracticeForceOneDlpIndex](PracticeForceOneDlpIndex) | 22,000 B | 2026-09-15 |
+| [PracticeForceOneUatDlpCatalog](PracticeForceOneUatDlpCatalog) | 22,000 B | 2026-09-15 |
+| [PracticeForceOneDLP-OAS-01Walkthrough](PracticeForceOneDLP-OAS-01Walkthrough) | 8,500 B | 2026-09-15 |
+| [PracticeForceOneDLP-OAS-02Walkthrough](PracticeForceOneDLP-OAS-02Walkthrough) | 8,500 B | 2026-09-15 |
+| [PracticeForceOneDLP-OAS-03Walkthrough](PracticeForceOneDLP-OAS-03Walkthrough) | 8,500 B | 2026-09-15 |
+| [PracticeForceOneDLP-OAS-04Walkthrough](PracticeForceOneDLP-OAS-04Walkthrough) | 8,500 B | 2026-09-15 |
+| [PracticeForceOneDLP-OAS-05Walkthrough](PracticeForceOneDLP-OAS-05Walkthrough) | 8,500 B | 2026-09-15 |
+| [PracticeForceOneDLP-OAS-06Walkthrough](PracticeForceOneDLP-OAS-06Walkthrough) | 8,500 B | 2026-09-15 |
+| [PracticeForceOneDLP-OAS-07Walkthrough](PracticeForceOneDLP-OAS-07Walkthrough) | 8,500 B | 2026-09-15 |
+| [PracticeForceOneDLP-OAS-08Walkthrough](PracticeForceOneDLP-OAS-08Walkthrough) | 8,500 B | 2026-09-15 |
+| [PracticeForceOneDLP-OAS-09Walkthrough](PracticeForceOneDLP-OAS-09Walkthrough) | 8,500 B | 2026-09-15 |
+| [PracticeForceOneDLP-OAS-10Walkthrough](PracticeForceOneDLP-OAS-10Walkthrough) | 8,500 B | 2026-09-15 |
+| [PracticeForceOneDLP-OAS-11Walkthrough](PracticeForceOneDLP-OAS-11Walkthrough) | 8,500 B | 2026-09-15 |
+| [PracticeForceOneDLP-OAS-12Walkthrough](PracticeForceOneDLP-OAS-12Walkthrough) | 8,500 B | 2026-09-15 |
+| [PracticeForceOneDLP-OAS-13Walkthrough](PracticeForceOneDLP-OAS-13Walkthrough) | 8,500 B | 2026-09-15 |
+| [PracticeForceOneDLP-OAS-14Walkthrough](PracticeForceOneDLP-OAS-14Walkthrough) | 8,500 B | 2026-09-15 |
+| [PracticeForceOneDLP-OAS-15Walkthrough](PracticeForceOneDLP-OAS-15Walkthrough) | 8,500 B | 2026-09-15 |
+| [PracticeForceOneDLP-OAS-16Walkthrough](PracticeForceOneDLP-OAS-16Walkthrough) | 8,500 B | 2026-09-15 |
+| [PracticeForceOneDLP-OAS-17Walkthrough](PracticeForceOneDLP-OAS-17Walkthrough) | 8,500 B | 2026-09-15 |
+| [PracticeForceOneDLP-OAS-18Walkthrough](PracticeForceOneDLP-OAS-18Walkthrough) | 8,500 B | 2026-09-15 |
+| [PracticeForceOneDLP-OAS-19Walkthrough](PracticeForceOneDLP-OAS-19Walkthrough) | 8,500 B | 2026-09-15 |
+| [PracticeForceOneDLP-OAS-20Walkthrough](PracticeForceOneDLP-OAS-20Walkthrough) | 8,500 B | 2026-09-15 |
+| [PracticeForceOneDLP-OAS-21Walkthrough](PracticeForceOneDLP-OAS-21Walkthrough) | 8,500 B | 2026-09-15 |
+| [PracticeForceOneDLP-OAS-22Walkthrough](PracticeForceOneDLP-OAS-22Walkthrough) | 8,500 B | 2026-09-15 |
+| [PracticeForceOneDLP-OAS-23Walkthrough](PracticeForceOneDLP-OAS-23Walkthrough) | 8,500 B | 2026-09-15 |
+| [PracticeForceOneDLP-OAS-24Walkthrough](PracticeForceOneDLP-OAS-24Walkthrough) | 8,500 B | 2026-09-15 |
+| [PracticeForceOneDLP-OAS-25Walkthrough](PracticeForceOneDLP-OAS-25Walkthrough) | 8,500 B | 2026-09-15 |
+| [PracticeForceOneDLP-OAS-26Walkthrough](PracticeForceOneDLP-OAS-26Walkthrough) | 8,500 B | 2026-09-15 |
+| [PracticeForceOneDLP-OAS-27Walkthrough](PracticeForceOneDLP-OAS-27Walkthrough) | 8,500 B | 2026-09-15 |
+| [PracticeForceOneDLP-OAS-28Walkthrough](PracticeForceOneDLP-OAS-28Walkthrough) | 8,500 B | 2026-09-15 |
+| [PracticeForceOneDLP-OAS-29Walkthrough](PracticeForceOneDLP-OAS-29Walkthrough) | 8,500 B | 2026-09-15 |
+| [PracticeForceOneDLP-OAS-30Walkthrough](PracticeForceOneDLP-OAS-30Walkthrough) | 8,500 B | 2026-09-15 |
+| [PracticeForceOneDLP-OAS-31Walkthrough](PracticeForceOneDLP-OAS-31Walkthrough) | 8,500 B | 2026-09-15 |
+| [PracticeForceOneDLP-OAS-32Walkthrough](PracticeForceOneDLP-OAS-32Walkthrough) | 8,500 B | 2026-09-15 |
+| [PracticeForceOneDLP-OAS-33Walkthrough](PracticeForceOneDLP-OAS-33Walkthrough) | 8,500 B | 2026-09-15 |
+| [PracticeForceOneDLP-OAS-34Walkthrough](PracticeForceOneDLP-OAS-34Walkthrough) | 8,500 B | 2026-09-15 |
+| [PracticeForceOneDLP-OAS-35Walkthrough](PracticeForceOneDLP-OAS-35Walkthrough) | 8,500 B | 2026-09-15 |
+| [PracticeForceOneDLP-OAS-36Walkthrough](PracticeForceOneDLP-OAS-36Walkthrough) | 8,500 B | 2026-09-15 |
 | [PracticeForceOneAestheticsDLP10Walkthrough](PracticeForceOneAestheticsDLP10Walkthrough) | 14,364 B | 2026-08-29 |
 | [PracticeForceOneAestheticsDLP11Walkthrough](PracticeForceOneAestheticsDLP11Walkthrough) | 14,849 B | 2026-08-29 |
 | [PracticeForceOneAestheticsDLP1Walkthrough](PracticeForceOneAestheticsDLP1Walkthrough) | 9,926 B | 2026-08-29 |
