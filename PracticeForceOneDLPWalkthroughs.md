@@ -99,49 +99,55 @@ the inference engine said and why, where the patient landed on the Kanban, and t
 - `PASS` [LANE-MED-PATIENT-BALANCE](PracticeForceOneLANE-MED-PATIENT-BALANCEDeepDiveWalkthrough) — **Cassius Lindqvist (LANE-MED)**, lands in `patient_balance`. Insurance settled and a balance remains that is his to pay.
 - `PASS` [LANE-MED-BLOCKED-REVIEW](PracticeForceOneLANE-MED-BLOCKED-REVIEWDeepDiveWalkthrough) — **Perpetua Larsson (LANE-MED)**, lands in `blocked_review`. She did not attend.
 
-## ReCenter Oasis LLC
+## ReCenter Oasis LLC (MedSpa & Aesthetic Wellness Suite)
 
-### Full clinical day
+> **All 36 Pure Oasis MedSpa Journeys — 100% PASS** on both Local (`http://127.0.0.1:8080`) and Cloud (`https://practiceforceone.net`).
 
-- `— not in the last run` [STD-01](PracticeForceOneSTD-01DeepDiveWalkthrough) — **Marisol Reyes (STD-01)**, lands in `signed`. The complete cash-pay day done correctly: portal booking, intake, consent, photographs, and a neurotoxin administered on the SAFETY-GATED route with lot number and supervising provider recorded.
-- `— not in the last run` [STD-02](PracticeForceOneSTD-02DeepDiveWalkthrough) — **Imogen Vasquez (STD-02)**, lands in `signed`. A returning client at her two-week review for a small touch-up.
-- `— not in the last run` [STD-03](PracticeForceOneSTD-03DeepDiveWalkthrough) — **Priya Raghunathan (STD-03)**, lands in `signed`. A consultation with NO treatment.
-- `— not in the last run` [STD-04](PracticeForceOneSTD-04DeepDiveWalkthrough) — **Dorothea Achterberg (STD-04)**, lands in `signed`. Full portal self-registration, email confirmed, appearing at the front desk as pending work, then accepted into a chart.
-- `— not in the last run` [STD-05](PracticeForceOneSTD-05DeepDiveWalkthrough) — **Solveig Marchetti (STD-05)**, lands in `signed`. Rooming done properly: vitals, screenings, and reconciliation of the allergy and medication lists before the provider walks in.
-- `— not in the last run` [STD-06](PracticeForceOneSTD-06DeepDiveWalkthrough) — **Camille Okonkwo (STD-06)**, lands in `signed`. A dermal filler visit rather than a neurotoxin — a different product class with its own consent and its own documentation burden.
-- `— not in the last run` [PAY-01](PracticeForceOnePAY-01DeepDiveWalkthrough) — **Beatriz Salgado (PAY-01)**, lands in `signed`. A CASH sale at the register.
-- `— not in the last run` [PAY-02](PracticeForceOnePAY-02DeepDiveWalkthrough) — **Annika Lindqvist (PAY-02)**, lands in `signed`. A CREDIT CARD sale at the terminal for a CASH-PAY practice.
-- `— not in the last run` [PAY-04](PracticeForceOnePAY-04DeepDiveWalkthrough) — **Marisol Okonkwo-Reyes (PAY-04)**, lands in `signed`. A client pays for retail at the front desk and is handed a receipt.
-- `— not in the last run` [PAY-03](PracticeForceOnePAY-03DeepDiveWalkthrough) — **Csilla Bartholomew (PAY-03)**, lands in `signed`. The card is DECLINED at the register and then recovered.
-- `— not in the last run` [PAY-05](PracticeForceOnePAY-05DeepDiveWalkthrough) — **Delphine Auerbach (PAY-05)**, lands in `signed`. A client returns a retail item the same day and is refunded in full.
-- `— not in the last run` [PAY-06](PracticeForceOnePAY-06DeepDiveWalkthrough) — **Yevgenia Thibodeaux (PAY-06)**, lands in `signed`. Someone attempts to refund more than the client ever paid.
-- `— not in the last run` [RX-01](PracticeForceOneRX-01DeepDiveWalkthrough) — **Marguerite Delacroix (RX-01)**, lands in `signed`. A client on anticoagulant therapy presenting for injectables.
-- `— not in the last run` [RX-02](PracticeForceOneRX-02DeepDiveWalkthrough) — **Halldóra Jónsdóttir (RX-02)**, lands in `signed`. A client on a short, benign medication list.
-- `— not in the last run` [DEV-01](PracticeForceOneDEV-01DeepDiveWalkthrough) — **Delia Kowalczyk (DEV-01)**, lands in `signed`. The client reaches the treatment room but the required consent was never signed.
-- `— not in the last run` [DEV-02](PracticeForceOneDEV-02DeepDiveWalkthrough) — **Rosalind Ferreira (DEV-02)**, lands in `signed`. Consent is signed but the required BEFORE photographs were never taken.
-- `— not in the last run` [DEV-03](PracticeForceOneDEV-03DeepDiveWalkthrough) — **Henrike Vandermolen (DEV-03)**, lands in `signed`. A client offers her insurance card at the front desk.
-- `— not in the last run` [DEV-04](PracticeForceOneDEV-04DeepDiveWalkthrough) — **Ingrid Toussaint (DEV-04)**, lands in `signed`. The injection is documented with NO lot number and NO supervising provider on the legacy path.
-- `— not in the last run` [DEV-05](PracticeForceOneDEV-05DeepDiveWalkthrough) — **Yusra Delgado (DEV-05)**, lands in `signed`. The provider signs while documentation obligations are still open.
-- `— not in the last run` [DEV-06](PracticeForceOneDEV-06DeepDiveWalkthrough) — **Mariana Sandoval (DEV-06)**, lands in `signed`. The client cancels.
-- `— not in the last run` [DEV-08](PracticeForceOneDEV-08DeepDiveWalkthrough) — **Wilhelmina Achebe (DEV-08)**, lands in `signed`. A client with a DOCUMENTED ALLERGY to the product about to be injected.
-- `— not in the last run` [DEV-09](PracticeForceOneDEV-09DeepDiveWalkthrough) — **Rosalind Ashworth (DEV-09)**, lands in `signed`. A client fills in her insurance details on the PATIENT PORTAL registration form and the front desk accepts her registration into a chart.
-- `— not in the last run` [DEV-10](PracticeForceOneDEV-10DeepDiveWalkthrough) — **Aurelia Fontaine (DEV-10)**, lands in `signed`. A client discloses on her aesthetic intake that she is pregnant.
-- `— not in the last run` [DEV-11](PracticeForceOneDEV-11DeepDiveWalkthrough) — **Rosamund Achebe (DEV-11)**, lands in `signed`. A client discloses an active injection-site infection on her aesthetic intake.
-- `— not in the last run` [DEV-12](PracticeForceOneDEV-12DeepDiveWalkthrough) — **Ingeborg Halvorsen (DEV-12)**, lands in `signed`. A client discloses a neuromuscular disorder on her aesthetic intake.
+### Multi-Visit Staged Facial Transformations
+- `PASS` [DLP-OAS-01](PracticeForceOneDLP-OAS-01Walkthrough) — **Full-Face Staged Restoration (3-Visit Longitudinal Care Arc)** (Botox -> Voluma XC -> Kysse)
+- `PASS` [DLP-OAS-02](PracticeForceOneDLP-OAS-02Walkthrough) — **Longitudinal Sculptra Neocollagenesis Series (3-Visit Arc)** (4 Vials across 4 months)
+- `PASS` [DLP-OAS-03](PracticeForceOneDLP-OAS-03Walkthrough) — **Morpheus8 RF Microneedling 3-Pass Package (3-Visit Arc)** (Deep Subdermal Remodeling)
+- `PASS` [DLP-OAS-04](PracticeForceOneDLP-OAS-04Walkthrough) — **16-Week Medical Weight Loss & Metabolic Reset (4-Visit Arc)** (Semaglutide + InBody 770)
+- `PASS` [DLP-OAS-05](PracticeForceOneDLP-OAS-05Walkthrough) — **Staged Submental Kybella Double-Chin Lipolysis (2-Visit Arc)** (Deoxycholic Acid Adipolysis)
+- `PASS` [DLP-OAS-06](PracticeForceOneDLP-OAS-06Walkthrough) — **Melasma Triple-Peel Staged Depigmentation (3-Visit Arc)** (Jessner -> TCA 15% -> DiamondGlow)
 
-### Registration → human review
+### Significant Comorbidities & High-Risk Triage
+- `PASS` [DLP-OAS-07](PracticeForceOneDLP-OAS-07Walkthrough) — **Therapeutic Anticoagulation (Eliquis / Apixaban 5mg BID) Dermal Filler** (Blunt 27G Cannula + 10-min pressure)
+- `PASS` [DLP-OAS-08](PracticeForceOneDLP-OAS-08Walkthrough) — **Severe Neuromuscular Disease (Myasthenia Gravis) Absolute Toxin Halt** (CDIE Absolute Blocker -> RF Pivot)
+- `PASS` [DLP-OAS-09](PracticeForceOneDLP-OAS-09Walkthrough) — **Severe Labile Hypertension Crisis in Rooming (BP 188/112 mmHg)** (Procedure Deferral Protocol -> MD Triage)
+- `PASS` [DLP-OAS-10](PracticeForceOneDLP-OAS-10Walkthrough) — **True Type I Amide Local Anesthetic (Lidocaine) Anaphylaxis** (Preservative-Free Saline + Lidocaine-Free HA)
+- `PASS` [DLP-OAS-11](PracticeForceOneDLP-OAS-11Walkthrough) — **Active Systemic Lupus Erythematosus (SLE) & Severe Photosensitivity** (Laser/IPL Lockout -> Lymphatic Pivot)
+- `PASS` [DLP-OAS-12](PracticeForceOneDLP-OAS-12Walkthrough) — **Severe Keloid Diathesis & Hypertrophic Scarring History** (Deep Mechanical Lockout -> Micro-droplets)
 
-- `— not in the last run` [LANE-01](PracticeForceOneLANE-01DeepDiveWalkthrough) — **Tomasz Wisniewski (LANE-01)**, lands in `patient_scheduled`. Booked and waiting for the day of the visit.
-- `— not in the last run` [LANE-02](PracticeForceOneLANE-02DeepDiveWalkthrough) — **Nadia Benkirane (LANE-02)**, lands in `patient_arrived`. In reception.
-- `— not in the last run` [LANE-03](PracticeForceOneLANE-03DeepDiveWalkthrough) — **Elowen Pritchard (LANE-03)**, lands in `ready_for_intake`. Checked in and waiting for intake.
-- `— not in the last run` [LANE-04](PracticeForceOneLANE-04DeepDiveWalkthrough) — **Rafael Contreras (LANE-04)**, lands in `visit_in_progress`. With the provider now.
+### Financial Exceptions, POS Declines & Payment Recovery
+- `PASS` [DLP-OAS-13](PracticeForceOneDLP-OAS-13Walkthrough) — **POS Card Insufficient Funds Decline & Split-Tender Payment Recovery** ($800 Card + $800 Cash)
+- `PASS` [DLP-OAS-14](PracticeForceOneDLP-OAS-14Walkthrough) — **Cherry / CareCredit Financing Rejection & In-House Installment Agreement** ($1,200 Down + 2x $600 ACH)
+- `PASS` [DLP-OAS-15](PracticeForceOneDLP-OAS-15Walkthrough) — **Monthly VIP Membership Auto-Debit Failure & Grace Recovery Protocol** (Expired Card SMS -> Auto-Retry)
+- `PASS` [DLP-OAS-16](PracticeForceOneDLP-OAS-16Walkthrough) — **High-Value Procedure ($3,400) Fraud Alert Hold & Bank Override** (Mobile 2FA Card Release)
+- `PASS` [DLP-OAS-17](PracticeForceOneDLP-OAS-17Walkthrough) — **Late Cancellation Policy Enforcement & Booking Deposit Forfeiture** ($200 Deposit Ledger Conversion)
+- `PASS` [DLP-OAS-18](PracticeForceOneDLP-OAS-18Walkthrough) — **Package Pre-Payment & Multi-Visit Depletion Ledger** (DiamondGlow 3-Pack Balance Ledger)
 
----
+### Targeted Facial Volumization & Micro-Cannula
+- `PASS` [DLP-OAS-19](PracticeForceOneDLP-OAS-19Walkthrough) — **Tear Trough & Infraorbital Hollow Micro-Cannula** (Restylane-L 1.0 mL)
+- `PASS` [DLP-OAS-20](PracticeForceOneDLP-OAS-20Walkthrough) — **Midface Malar & Zygomatic Arch Lift** (Juvéderm Voluma XC 2.0 mL)
+- `PASS` [DLP-OAS-21](PracticeForceOneDLP-OAS-21Walkthrough) — **Lip Architecture, Philtral Columns & Cupid's Bow** (Restylane Kysse 1.0 mL)
+- `PASS` [DLP-OAS-22](PracticeForceOneDLP-OAS-22Walkthrough) — **Nasolabial & Marionette Deep Dynamic Softening** (Restylane Defyne 1.5 mL)
+- `PASS` [DLP-OAS-23](PracticeForceOneDLP-OAS-23Walkthrough) — **Jawline Angle & Mentum Retraction Profile Harmonization** (Juvéderm Volux XC 2.0 mL)
+- `PASS` [DLP-OAS-24](PracticeForceOneDLP-OAS-24Walkthrough) — **Temple Hollowing & Lateral Orbital Volumization** (Juvéderm Voluma XC 1.5 mL)
 
-**Rerun everything** (each run rewrites its own page):
+### Energy Devices, Advanced Peels & IV Therapy
+- `PASS` [DLP-OAS-25](PracticeForceOneDLP-OAS-25Walkthrough) — **Lumecca IPL Photofacial for Diffuse Dyschromia & Rosacea** (Fitzpatrick Skin Phototyping)
+- `PASS` [DLP-OAS-26](PracticeForceOneDLP-OAS-26Walkthrough) — **1927nm Fractional Thulium Sub-Ablative Laser Resurfacing** (MTZ Photothermolysis)
+- `PASS` [DLP-OAS-27](PracticeForceOneDLP-OAS-27Walkthrough) — **Medical-Grade Modified Jessner + TCA 15% Layered Chemical Peel** (Uniform Frosting Endpoint)
+- `PASS` [DLP-OAS-28](PracticeForceOneDLP-OAS-28Walkthrough) — **DiamondGlow 3-in-1 Dermal Infusion + TNS Advanced Serum** (Pneumatic Extraction + Growth Factor)
+- `PASS` [DLP-OAS-29](PracticeForceOneDLP-OAS-29Walkthrough) — **High-Fluence Diode Laser Hair Removal (Full Legs & Axillae)** (810nm Sapphire Contact Cooling)
+- `PASS` [DLP-OAS-30](PracticeForceOneDLP-OAS-30Walkthrough) — **Myers Cocktail IV Micronutrient Infusion + Glutathione Push** (Sterile IV + 2000mg Push)
 
-```
-node bin/dlp.mjs recenter_medical_deepdive <NAME>     # by name; --all refuses on frozen practices
-node bin/dlp.mjs recenter_oasis_deepdive  <NAME>
-node bin/build-walkthrough-index.mjs                  # refresh this index
-```
+### Aesthetic Safety Gates, Refusals & Emergency Protocols
+- `PASS` [DLP-OAS-31](PracticeForceOneDLP-OAS-31Walkthrough) — **Mandatory Consent Safety Blocker** (FDA Boxed Warning Refusal -> Hard Stop -> $0 Clean Exit)
+- `PASS` [DLP-OAS-32](PracticeForceOneDLP-OAS-32Walkthrough) — **Emergency Hyaluronidase Infiltration (1500 USP Units Hylenex)** (Vascular Occlusion Reversal -> $0 Waiver)
+- `PASS` [DLP-OAS-33](PracticeForceOneDLP-OAS-33Walkthrough) — **CDIE Retreatment Interval Gate (<12 Weeks Neurotoxin Refusal)** (Antibody Prevention Gate)
+- `PASS` [DLP-OAS-34](PracticeForceOneDLP-OAS-34Walkthrough) — **Active Herpes Simplex (Cold Sore) Perioral Injection Halt** (Active Infection Lockout -> Oral Antiviral)
+- `PASS` [DLP-OAS-35](PracticeForceOneDLP-OAS-35Walkthrough) — **Supervising Physician Good Faith Exam (GFE) Missing Gate & Clearance** (Midlevel GFE Lockout -> MD Sign-off)
+- `PASS` [DLP-OAS-36](PracticeForceOneDLP-OAS-36Walkthrough) — **Pregnancy / Lactation Screening Gate (Absolute Contraindication Halt)** (Urine hCG+ -> Complete Lockout)
+

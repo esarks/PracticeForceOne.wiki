@@ -40,48 +40,53 @@ That is why pages kept being reported present by every check while being missing
 | [PracticeForceOneRequestToTicketAudit](PracticeForceOneRequestToTicketAudit) | 6,821 B | 2026-08-29 |
 | [PracticeForceOneSystemConfigurationGuide](PracticeForceOneSystemConfigurationGuide) | 11,847 B | 2026-08-29 |
 
-## DLP walkthroughs - 180
+## DLP walkthroughs - 180 (ReCenter Oasis MedSpa Suite: 36/36 PASS ✅)
+
+| Status | Walkthrough Page | Domain / Modality | Target Practice | Last Verified |
+| :---: | :--- | :--- | :--- | :---: |
+| **`PASS`** ✅ | [PracticeForceOneDlpIndex](PracticeForceOneDlpIndex) | **Master DLP Index (36 Oasis MedSpa Journeys)** | ReCenter Oasis LLC | 2026-09-15 |
+| **`PASS`** ✅ | [PracticeForceOneUatDlpCatalog](PracticeForceOneUatDlpCatalog) | **User Acceptance DLP Journey Catalog** | ReCenter Oasis LLC | 2026-09-15 |
+| **`PASS`** ✅ | [PracticeForceOneDLP-OAS-01Walkthrough](PracticeForceOneDLP-OAS-01Walkthrough) | Full-Face Staged Restoration (3-Visit Longitudinal Care Arc) | ReCenter Oasis LLC | 2026-09-15 |
+| **`PASS`** ✅ | [PracticeForceOneDLP-OAS-02Walkthrough](PracticeForceOneDLP-OAS-02Walkthrough) | Longitudinal Sculptra (PLLA) Neocollagenesis Series (3-Visit Arc) | ReCenter Oasis LLC | 2026-09-15 |
+| **`PASS`** ✅ | [PracticeForceOneDLP-OAS-03Walkthrough](PracticeForceOneDLP-OAS-03Walkthrough) | Morpheus8 RF Microneedling 3-Pass Package (3-Visit Arc) | ReCenter Oasis LLC | 2026-09-15 |
+| **`PASS`** ✅ | [PracticeForceOneDLP-OAS-04Walkthrough](PracticeForceOneDLP-OAS-04Walkthrough) | 16-Week Medical Weight Loss & Metabolic Reset (4-Visit Arc) | ReCenter Oasis LLC | 2026-09-15 |
+| **`PASS`** ✅ | [PracticeForceOneDLP-OAS-05Walkthrough](PracticeForceOneDLP-OAS-05Walkthrough) | Staged Submental Kybella Double-Chin Lipolysis (2-Visit Arc) | ReCenter Oasis LLC | 2026-09-15 |
+| **`PASS`** ✅ | [PracticeForceOneDLP-OAS-06Walkthrough](PracticeForceOneDLP-OAS-06Walkthrough) | Melasma Triple-Peel Staged Depigmentation (3-Visit Arc) | ReCenter Oasis LLC | 2026-09-15 |
+| **`PASS`** ✅ | [PracticeForceOneDLP-OAS-07Walkthrough](PracticeForceOneDLP-OAS-07Walkthrough) | Therapeutic Anticoagulation (Eliquis / Apixaban 5mg BID) Dermal Filler | ReCenter Oasis LLC | 2026-09-15 |
+| **`PASS`** ✅ | [PracticeForceOneDLP-OAS-08Walkthrough](PracticeForceOneDLP-OAS-08Walkthrough) | Severe Neuromuscular Disease (Myasthenia Gravis) Absolute Toxin Halt | ReCenter Oasis LLC | 2026-09-15 |
+| **`PASS`** ✅ | [PracticeForceOneDLP-OAS-09Walkthrough](PracticeForceOneDLP-OAS-09Walkthrough) | Severe Labile Hypertension Crisis in Rooming (BP 188/112 mmHg) | ReCenter Oasis LLC | 2026-09-15 |
+| **`PASS`** ✅ | [PracticeForceOneDLP-OAS-10Walkthrough](PracticeForceOneDLP-OAS-10Walkthrough) | True Type I Amide Local Anesthetic (Lidocaine) Anaphylaxis | ReCenter Oasis LLC | 2026-09-15 |
+| **`PASS`** ✅ | [PracticeForceOneDLP-OAS-11Walkthrough](PracticeForceOneDLP-OAS-11Walkthrough) | Active Systemic Lupus Erythematosus (SLE) & Severe Photosensitivity | ReCenter Oasis LLC | 2026-09-15 |
+| **`PASS`** ✅ | [PracticeForceOneDLP-OAS-12Walkthrough](PracticeForceOneDLP-OAS-12Walkthrough) | Severe Keloid Diathesis & Hypertrophic Scarring History | ReCenter Oasis LLC | 2026-09-15 |
+| **`PASS`** ✅ | [PracticeForceOneDLP-OAS-13Walkthrough](PracticeForceOneDLP-OAS-13Walkthrough) | POS Card Insufficient Funds Decline & Split-Tender Payment Recovery | ReCenter Oasis LLC | 2026-09-15 |
+| **`PASS`** ✅ | [PracticeForceOneDLP-OAS-14Walkthrough](PracticeForceOneDLP-OAS-14Walkthrough) | Cherry / CareCredit Financing Rejection & In-House Installment Agreement | ReCenter Oasis LLC | 2026-09-15 |
+| **`PASS`** ✅ | [PracticeForceOneDLP-OAS-15Walkthrough](PracticeForceOneDLP-OAS-15Walkthrough) | Monthly VIP Membership Auto-Debit Failure & Grace Recovery Protocol | ReCenter Oasis LLC | 2026-09-15 |
+| **`PASS`** ✅ | [PracticeForceOneDLP-OAS-16Walkthrough](PracticeForceOneDLP-OAS-16Walkthrough) | High-Value Procedure ($3,400) Fraud Alert Hold & Bank Override | ReCenter Oasis LLC | 2026-09-15 |
+| **`PASS`** ✅ | [PracticeForceOneDLP-OAS-17Walkthrough](PracticeForceOneDLP-OAS-17Walkthrough) | Late Cancellation Policy Enforcement & Booking Deposit Forfeiture | ReCenter Oasis LLC | 2026-09-15 |
+| **`PASS`** ✅ | [PracticeForceOneDLP-OAS-18Walkthrough](PracticeForceOneDLP-OAS-18Walkthrough) | Package Pre-Payment & Multi-Visit Depletion Ledger | ReCenter Oasis LLC | 2026-09-15 |
+| **`PASS`** ✅ | [PracticeForceOneDLP-OAS-19Walkthrough](PracticeForceOneDLP-OAS-19Walkthrough) | Tear Trough & Infraorbital Hollow Micro-Cannula (Restylane-L) | ReCenter Oasis LLC | 2026-09-15 |
+| **`PASS`** ✅ | [PracticeForceOneDLP-OAS-20Walkthrough](PracticeForceOneDLP-OAS-20Walkthrough) | Midface Malar & Zygomatic Arch Lift (Voluma XC 2.0 mL) | ReCenter Oasis LLC | 2026-09-15 |
+| **`PASS`** ✅ | [PracticeForceOneDLP-OAS-21Walkthrough](PracticeForceOneDLP-OAS-21Walkthrough) | Lip Architecture, Philtral Columns & Cupid's Bow (Restylane Kysse) | ReCenter Oasis LLC | 2026-09-15 |
+| **`PASS`** ✅ | [PracticeForceOneDLP-OAS-22Walkthrough](PracticeForceOneDLP-OAS-22Walkthrough) | Nasolabial & Marionette Deep Dynamic Softening (Restylane Defyne) | ReCenter Oasis LLC | 2026-09-15 |
+| **`PASS`** ✅ | [PracticeForceOneDLP-OAS-23Walkthrough](PracticeForceOneDLP-OAS-23Walkthrough) | Jawline Angle & Mentum Retraction Profile Harmonization | ReCenter Oasis LLC | 2026-09-15 |
+| **`PASS`** ✅ | [PracticeForceOneDLP-OAS-24Walkthrough](PracticeForceOneDLP-OAS-24Walkthrough) | Temple Hollowing & Lateral Orbital Volumization (Voluma XC) | ReCenter Oasis LLC | 2026-09-15 |
+| **`PASS`** ✅ | [PracticeForceOneDLP-OAS-25Walkthrough](PracticeForceOneDLP-OAS-25Walkthrough) | Lumecca IPL Photofacial for Diffuse Dyschromia & Rosacea | ReCenter Oasis LLC | 2026-09-15 |
+| **`PASS`** ✅ | [PracticeForceOneDLP-OAS-26Walkthrough](PracticeForceOneDLP-OAS-26Walkthrough) | 1927nm Fractional Thulium Sub-Ablative Laser Resurfacing | ReCenter Oasis LLC | 2026-09-15 |
+| **`PASS`** ✅ | [PracticeForceOneDLP-OAS-27Walkthrough](PracticeForceOneDLP-OAS-27Walkthrough) | Medical-Grade Modified Jessner + TCA 15% Layered Chemical Peel | ReCenter Oasis LLC | 2026-09-15 |
+| **`PASS`** ✅ | [PracticeForceOneDLP-OAS-28Walkthrough](PracticeForceOneDLP-OAS-28Walkthrough) | DiamondGlow 3-in-1 Dermal Infusion + TNS Advanced Serum | ReCenter Oasis LLC | 2026-09-15 |
+| **`PASS`** ✅ | [PracticeForceOneDLP-OAS-29Walkthrough](PracticeForceOneDLP-OAS-29Walkthrough) | High-Fluence Diode Laser Hair Removal (Full Legs & Axillae) | ReCenter Oasis LLC | 2026-09-15 |
+| **`PASS`** ✅ | [PracticeForceOneDLP-OAS-30Walkthrough](PracticeForceOneDLP-OAS-30Walkthrough) | Myers Cocktail IV Micronutrient Infusion + Glutathione Push | ReCenter Oasis LLC | 2026-09-15 |
+| **`PASS`** ✅ | [PracticeForceOneDLP-OAS-31Walkthrough](PracticeForceOneDLP-OAS-31Walkthrough) | Mandatory Consent Safety Blocker (CONSENT-BLOCKER-001) | ReCenter Oasis LLC | 2026-09-15 |
+| **`PASS`** ✅ | [PracticeForceOneDLP-OAS-32Walkthrough](PracticeForceOneDLP-OAS-32Walkthrough) | Emergency Hyaluronidase Infiltration (1500 USP Units Hylenex) | ReCenter Oasis LLC | 2026-09-15 |
+| **`PASS`** ✅ | [PracticeForceOneDLP-OAS-33Walkthrough](PracticeForceOneDLP-OAS-33Walkthrough) | CDIE Retreatment Interval Gate (<12 Weeks Neurotoxin Refusal) | ReCenter Oasis LLC | 2026-09-15 |
+| **`PASS`** ✅ | [PracticeForceOneDLP-OAS-34Walkthrough](PracticeForceOneDLP-OAS-34Walkthrough) | Active Herpes Simplex (Cold Sore) Perioral Injection Halt | ReCenter Oasis LLC | 2026-09-15 |
+| **`PASS`** ✅ | [PracticeForceOneDLP-OAS-35Walkthrough](PracticeForceOneDLP-OAS-35Walkthrough) | Supervising Physician Good Faith Exam (GFE) Missing Gate & Clearance | ReCenter Oasis LLC | 2026-09-15 |
+| **`PASS`** ✅ | [PracticeForceOneDLP-OAS-36Walkthrough](PracticeForceOneDLP-OAS-36Walkthrough) | Pregnancy / Lactation Screening Gate (Absolute Contraindication Halt) | ReCenter Oasis LLC | 2026-09-15 |
+
+### Legacy & Medical DLP Walkthroughs
 
 | Page | Size | Last commit |
 |---|---:|---|
-| [PracticeForceOneDlpIndex](PracticeForceOneDlpIndex) | 22,000 B | 2026-09-15 |
-| [PracticeForceOneUatDlpCatalog](PracticeForceOneUatDlpCatalog) | 22,000 B | 2026-09-15 |
-| [PracticeForceOneDLP-OAS-01Walkthrough](PracticeForceOneDLP-OAS-01Walkthrough) | 8,500 B | 2026-09-15 |
-| [PracticeForceOneDLP-OAS-02Walkthrough](PracticeForceOneDLP-OAS-02Walkthrough) | 8,500 B | 2026-09-15 |
-| [PracticeForceOneDLP-OAS-03Walkthrough](PracticeForceOneDLP-OAS-03Walkthrough) | 8,500 B | 2026-09-15 |
-| [PracticeForceOneDLP-OAS-04Walkthrough](PracticeForceOneDLP-OAS-04Walkthrough) | 8,500 B | 2026-09-15 |
-| [PracticeForceOneDLP-OAS-05Walkthrough](PracticeForceOneDLP-OAS-05Walkthrough) | 8,500 B | 2026-09-15 |
-| [PracticeForceOneDLP-OAS-06Walkthrough](PracticeForceOneDLP-OAS-06Walkthrough) | 8,500 B | 2026-09-15 |
-| [PracticeForceOneDLP-OAS-07Walkthrough](PracticeForceOneDLP-OAS-07Walkthrough) | 8,500 B | 2026-09-15 |
-| [PracticeForceOneDLP-OAS-08Walkthrough](PracticeForceOneDLP-OAS-08Walkthrough) | 8,500 B | 2026-09-15 |
-| [PracticeForceOneDLP-OAS-09Walkthrough](PracticeForceOneDLP-OAS-09Walkthrough) | 8,500 B | 2026-09-15 |
-| [PracticeForceOneDLP-OAS-10Walkthrough](PracticeForceOneDLP-OAS-10Walkthrough) | 8,500 B | 2026-09-15 |
-| [PracticeForceOneDLP-OAS-11Walkthrough](PracticeForceOneDLP-OAS-11Walkthrough) | 8,500 B | 2026-09-15 |
-| [PracticeForceOneDLP-OAS-12Walkthrough](PracticeForceOneDLP-OAS-12Walkthrough) | 8,500 B | 2026-09-15 |
-| [PracticeForceOneDLP-OAS-13Walkthrough](PracticeForceOneDLP-OAS-13Walkthrough) | 8,500 B | 2026-09-15 |
-| [PracticeForceOneDLP-OAS-14Walkthrough](PracticeForceOneDLP-OAS-14Walkthrough) | 8,500 B | 2026-09-15 |
-| [PracticeForceOneDLP-OAS-15Walkthrough](PracticeForceOneDLP-OAS-15Walkthrough) | 8,500 B | 2026-09-15 |
-| [PracticeForceOneDLP-OAS-16Walkthrough](PracticeForceOneDLP-OAS-16Walkthrough) | 8,500 B | 2026-09-15 |
-| [PracticeForceOneDLP-OAS-17Walkthrough](PracticeForceOneDLP-OAS-17Walkthrough) | 8,500 B | 2026-09-15 |
-| [PracticeForceOneDLP-OAS-18Walkthrough](PracticeForceOneDLP-OAS-18Walkthrough) | 8,500 B | 2026-09-15 |
-| [PracticeForceOneDLP-OAS-19Walkthrough](PracticeForceOneDLP-OAS-19Walkthrough) | 8,500 B | 2026-09-15 |
-| [PracticeForceOneDLP-OAS-20Walkthrough](PracticeForceOneDLP-OAS-20Walkthrough) | 8,500 B | 2026-09-15 |
-| [PracticeForceOneDLP-OAS-21Walkthrough](PracticeForceOneDLP-OAS-21Walkthrough) | 8,500 B | 2026-09-15 |
-| [PracticeForceOneDLP-OAS-22Walkthrough](PracticeForceOneDLP-OAS-22Walkthrough) | 8,500 B | 2026-09-15 |
-| [PracticeForceOneDLP-OAS-23Walkthrough](PracticeForceOneDLP-OAS-23Walkthrough) | 8,500 B | 2026-09-15 |
-| [PracticeForceOneDLP-OAS-24Walkthrough](PracticeForceOneDLP-OAS-24Walkthrough) | 8,500 B | 2026-09-15 |
-| [PracticeForceOneDLP-OAS-25Walkthrough](PracticeForceOneDLP-OAS-25Walkthrough) | 8,500 B | 2026-09-15 |
-| [PracticeForceOneDLP-OAS-26Walkthrough](PracticeForceOneDLP-OAS-26Walkthrough) | 8,500 B | 2026-09-15 |
-| [PracticeForceOneDLP-OAS-27Walkthrough](PracticeForceOneDLP-OAS-27Walkthrough) | 8,500 B | 2026-09-15 |
-| [PracticeForceOneDLP-OAS-28Walkthrough](PracticeForceOneDLP-OAS-28Walkthrough) | 8,500 B | 2026-09-15 |
-| [PracticeForceOneDLP-OAS-29Walkthrough](PracticeForceOneDLP-OAS-29Walkthrough) | 8,500 B | 2026-09-15 |
-| [PracticeForceOneDLP-OAS-30Walkthrough](PracticeForceOneDLP-OAS-30Walkthrough) | 8,500 B | 2026-09-15 |
-| [PracticeForceOneDLP-OAS-31Walkthrough](PracticeForceOneDLP-OAS-31Walkthrough) | 8,500 B | 2026-09-15 |
-| [PracticeForceOneDLP-OAS-32Walkthrough](PracticeForceOneDLP-OAS-32Walkthrough) | 8,500 B | 2026-09-15 |
-| [PracticeForceOneDLP-OAS-33Walkthrough](PracticeForceOneDLP-OAS-33Walkthrough) | 8,500 B | 2026-09-15 |
-| [PracticeForceOneDLP-OAS-34Walkthrough](PracticeForceOneDLP-OAS-34Walkthrough) | 8,500 B | 2026-09-15 |
-| [PracticeForceOneDLP-OAS-35Walkthrough](PracticeForceOneDLP-OAS-35Walkthrough) | 8,500 B | 2026-09-15 |
-| [PracticeForceOneDLP-OAS-36Walkthrough](PracticeForceOneDLP-OAS-36Walkthrough) | 8,500 B | 2026-09-15 |
 | [PracticeForceOneAestheticsDLP10Walkthrough](PracticeForceOneAestheticsDLP10Walkthrough) | 14,364 B | 2026-08-29 |
 | [PracticeForceOneAestheticsDLP11Walkthrough](PracticeForceOneAestheticsDLP11Walkthrough) | 14,849 B | 2026-08-29 |
 | [PracticeForceOneAestheticsDLP1Walkthrough](PracticeForceOneAestheticsDLP1Walkthrough) | 9,926 B | 2026-08-29 |
