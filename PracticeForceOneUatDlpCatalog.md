@@ -1,117 +1,129 @@
 # PracticeForceOne — User Acceptance DLP Journey Catalog
-## 36 Discrete Lifecycle Proof (DLP) Test Journeys: From Portal Through Payment
+## 36 Discrete Lifecycle Proof (DLP) Journeys: ReCenter Oasis LLC / MedSpa Suite
 
-> **Document ID:** WIKI-UAT-DLP-CATALOG-36  
+> **Document ID:** WIKI-UAT-DLP-OASIS-36  
 > **Route in App:** `http://localhost:8080/ui/staging.html#uatTests`  
 > **Studio Runner:** `http://localhost:8080/ui/dlp-journeys.html`  
-> **Target Wiki:** `PracticeForceOne.wiki`  
-> **Controlling Specifications:** OAS-TKT-0197 through OAS-TKT-0218 / MED-DLP-001 through MED-DLP-012 / Pilot Standards STD-01 to STD-06  
-> **Practices Supported:** ReCenter Oasis LLC (`bf0d53ab-23d1-4330-96d1-0d16bdbd7b2f`) & ReCenter Medical LLC (`abdfaad9-deb5-463d-a9f9-b9ac6e0e1078`)  
-> **Total Scenarios:** 36 Comprehensive End-to-End Journeys (3 Dozen)
+> **Cloud Production:** `https://practiceforceone.net/ui/staging.html#uatTests`  
+> **Target Practice:** **ReCenter Oasis LLC** (`bf0d53ab-23d1-4330-96d1-0d16bdbd7b2f`)  
+> **Total Scenarios:** 36 Comprehensive End-to-End MedSpa Journeys (100% MedSpa Scope)  
+> **Settlement Invariant:** 100% Cash-Pay / POS Financing / Memberships (**Zero Insurance Claims**)
 
 ---
 
-## 1. Overview & Architecture
+## 1. Executive Summary & Purpose
 
-Under **Staging Data &rarr; Tests &rarr; User Acceptance** (`/ui/staging.html#uatTests`), PracticeForceOne now features a new, relevant catalog of **36 Discrete Lifecycle Proof (DLP) test journeys**.
+Every test in this catalog represents an authentic **Medical Spa / Aesthetic Wellness** workflow for **ReCenter Oasis LLC**. All journeys start in the **Patient Portal** and progress sequentially through clinical intake, photography, electronic consents, CDIE safety gates, treatment administration, and **Point-of-Sale (POS)** financial settlement.
 
-Unlike legacy unit or payload tests, every single test in this catalog:
-1. **Starts in the Patient Portal:** Executes self-registration, chief complaints, allergy/polypharmacy intake, and statutory consent disclosures.
-2. **Traverses the Clinic:** Crosses reception Kanban triage, chart UUID minting, calendar scheduling, physical arrival, MA rooming/vitals, Canfield 3-view photography, clinical decision support (CDIE), supervising physician Good Faith Exam (GFE), treatment administration, and provider PIN chart lock.
-3. **Completes at Financial Settlement:** Concludes with Point-of-Sale (POS) credit card checkout and paid receipt generation (for cash aesthetics) or real-time copay collection and EDI 837P commercial/Medicare claims generation (for medical).
-4. **Enables Single-Step Execution:** Clinicians, testers, and auditors can click **`[▶ Step-by-Step]`** on any test row to execute and visually verify the journey one action at a time with live screen deep-links.
-
----
-
-## 2. Accessing & Running the Tests
-
-### Option A: The User Acceptance Console (`/ui/staging.html#uatTests`)
-* **Navigation:** Sidebar &rarr; **System** &rarr; **Staging Data** &rarr; Left Menu &rarr; **Tests** &rarr; **User Acceptance**.
-* **Batch Selection:** Choose from the **Select DLP Batch...** dropdown:
-  * `★ All 36 DLP Journeys (Portal to Payment)`
-  * `Aesthetics: Facial Neuromodulators (6 tests)`
-  * `Aesthetics: Dermal Fillers & Safety (7 tests)`
-  * `Aesthetics: Multi-Modality Combination (5 tests)`
-  * `Safety Gates, Refusals & Protocols (6 tests)`
-  * `Medical: Dermatology & Minor Surgery (6 tests)`
-  * `Medical: Chronic Disease Quality Gaps (6 tests)`
-* **Run Options:**
-  * Click **`Run`** to execute the scenario and observe all steps validate sequentially.
-  * Click **`[▶ Step-by-Step]`** to open that exact journey in the interactive DLP Journey Studio.
-
-### Option B: The In-App DLP Journey Studio (`/ui/dlp-journeys.html`)
-* **Navigation:** Sidebar &rarr; **DLP Journey Studio**, or direct URL `http://localhost:8080/ui/dlp-journeys.html?journey=<SCENARIO_ID>`.
-* **Controls:** Granular `[Execute Step Directly in App]`, `[← Previous Step]`, `[Next Step →]`, `[↗ Open Screen in App]`, and `Auto-advance`.
+### The 6 MedSpa Domains:
+1. **Facial Aesthetics & Neuromodulators** (`DLP-OAS-01` to `06`)
+2. **Dermal Fillers & Facial Volumization** (`DLP-OAS-07` to `12`)
+3. **Biostimulators & Regenerative Aesthetics** (`DLP-OAS-13` to `18`)
+4. **Energy-Based Devices & Medical Skin Resurfacing** (`DLP-OAS-19` to `24`)
+5. **MedSpa Metabolic Wellness, GLP-1 & IV Therapy** (`DLP-OAS-25` to `30`)
+6. **Aesthetic Safety Gates, Refusals & Emergency Protocols** (`DLP-OAS-31` to `36`)
 
 ---
 
-## 3. The 36 DLP Journeys Catalog
+## 2. Accessing & Running the Suite
 
-### Group 1: Facial Aesthetics & Neuromodulators (OASIS)
-| ID | Journey Name | Modality & Units | Financial Settlement | Key Clinical & Safety Invariants |
-| :--- | :--- | :--- | :--- | :--- |
-| **`DLP-OAS-01`** | Upper Face Full-Face Neurotoxin | Botox (34.0U) | POS Card: **$544.00** | Glabella (20U), Frontalis (10U), Lateral Canthus (4U); minimum 12-wk interval check. |
-| **`DLP-OAS-02`** | Masseter Hypertrophy & Bruxism | Botox (50.0U) | POS Card: **$700.00** | Deep intramuscular bilateral injection; mastication fatigue safety counseling. |
-| **`DLP-OAS-03`** | Micro-Botox Intradermal Pore Refining | Botox (20.0U) | POS Card: **$450.00** | 50+ superficial intradermal blebs across medial cheeks; rosacea flushing control. |
-| **`DLP-OAS-04`** | Platysmal Neck Bands ("Nefertiti Lift") | Botox (30.0U) | POS Card: **$480.00** | Vertical platysmal band injections; dysphagia and voice change safety alerts. |
-| **`DLP-OAS-05`** | Hyperhidrosis Axillary Toxin | Botox (100.0U) | POS Card: **$1,200.00** | Bilateral 20-point subdermal sweat grid mapping following iodine-starch test. |
-| **`DLP-OAS-06`** | Perioral DAO & Gummy Smile Toxin | Botox (10.0U) | POS Card: **$240.00** | Depressor Anguli Oris (6U) & LLSAN (4U); oral competence preservation. |
-
-### Group 2: Dermal Fillers, Biostimulators & Vascular Safety (OASIS)
-| ID | Journey Name | Modality & Volume | Financial Settlement | Key Clinical & Safety Invariants |
-| :--- | :--- | :--- | :--- | :--- |
-| **`DLP-OAS-07`** | Midface Malar & Zygomatic Restoration | HA Filler (2.0 mL) | POS Card: **$1,400.00** | Supraperiosteal bolus; mandatory 1500U Hyaluronidase in-room inspection. |
-| **`DLP-OAS-08`** | Tear Trough Microcannula Infill | HA Filler (1.0 mL) | POS Card: **$850.00** | 27G blunt microcannula; Tyndall effect & orbital danger zone screening. |
-| **`DLP-OAS-09`** | Nasolabial Fold Volumization | HA Filler (1.0 mL) | POS Card: **$700.00** | Angular artery danger zone alert; 5-second negative aspiration verification. |
-| **`DLP-OAS-10`** | Lip Architecture & Vermilion Border | HA Gel (1.0 mL) | POS Card: **$680.00** | Recurrent HSV-1 antiviral prophylaxis verification; labial artery depth controls. |
-| **`DLP-OAS-11`** | Mandibular Jawline & Chin Projection | HA Filler (2.5 mL) | POS Card: **$1,750.00** | Mental foramen nerve safety; supraperiosteal pogonion projection. |
-| **`DLP-OAS-12`** | Radiesse Hyperdilute Biostimulation | CaHA (1.5 mL + dil) | POS Card: **$950.00** | 1:2 saline-lidocaine hyperdilution; non-HA irreversible consent disclosures. |
-| **`DLP-OAS-13`** | Sculptra Pan-Facial Structural Collagen | PLLA (2 Vials) | POS Card: **$1,800.00** | 48-hr sterile water reconstitution audit; Rule of 5s massage attestation. |
-
-### Group 3: Multi-Modality Combination Journeys (OASIS)
-| ID | Journey Name | Modalities Combined | Financial Settlement | Key Clinical & Safety Invariants |
-| :--- | :--- | :--- | :--- | :--- |
-| **`DLP-OAS-14`** | **Flagship Complex DLP Deep Dive** | Botox (20U) + HA (1.0mL) + Skincare | POS Card: **$1,037.00** | 16 discrete steps; Sulfa/Aspirin triage, 3-view Canfield, dual consents, marketing refusal (`CHART_ONLY`), `CONSENT-BLOCKER-001`, 18 CDIE rules, MD GFE, reserve lot guard. |
-| **`DLP-OAS-15`** | "Liquid Facelift" Tri-Zone Volumization | HA (3.0 mL) + Botox (40U) | POS Card: **$2,640.00** | 90-min pan-facial harmonisation; multi-depth structural zygomatic/piriform infill. |
-| **`DLP-OAS-16`** | Perioral Rejuvenation Combination | Lip HA + Toxin + Balm | POS Card: **$920.00** | Vermilion restoration (0.7mL) + smoker lines micro-toxin (4U) + medical balm. |
-| **`DLP-OAS-17`** | Submental Kybella Adipolysis | Deoxycholic Acid (2 V) | POS Card: **$1,350.00** | 1cm submental anatomical grid; marginal mandibular nerve boundary clearance. |
-| **`DLP-OAS-18`** | Microneedling RF + Exosome Infusion | RF Energy + Exosomes | POS Card: **$890.00** | 2-pass 2.5mm insulated RF microneedling with immediate topical exosome glide. |
-
-### Group 4: Clinical Safety Gates, Refusals & Emergency Protocols (OASIS)
-| ID | Journey Name | Critical Test Gate | Financial Settlement | Key Clinical & Safety Invariants |
-| :--- | :--- | :--- | :--- | :--- |
-| **`DLP-OAS-19`** | Consent Refusal Hard-Stop | `CONSENT-BLOCKER-001` | Clean Exit: **$0.00** | Boxed Warning refusal triggers HTTP 403 `CONSENT_REQUIRED`; procedure blocked. |
-| **`DLP-OAS-20`** | Emergency Vascular Occlusion Reversal | Acute Ischemia Crisis | Emergency: **$450.00** | Sudden blanching/livedo triggers 1500U Hyaluronidase infiltration & serial refill checks. |
-| **`DLP-OAS-21`** | Retreatment Interval Lockout | `AES-MIN-INTERVAL` | Reschedule: **$0.00** | Prior toxin 5 weeks prior triggers hard stop; automated reschedule to Week 12. |
-| **`DLP-OAS-22`** | Marketing Media Privacy Lockdown | `CHART_ONLY` Lockdown | POS Card: **$650.00** | Patient opts out of marketing; export engine cryptographically blocks image sharing. |
-| **`DLP-OAS-23`** | Active Cold Sore Triage & Deferral | Active Infection Blocker | Consult Fee: **$150.00** | Active perioral vesicle defers procedure 14 days; oral Valacyclovir prescribed. |
-| **`DLP-OAS-24`** | Supervising MD Tele-GFE Latency | Non-Delegated Practice | POS Card: **$600.00** | Mid-level NP treatment locked until supervising MD Dr. Nazari signs digital GFE. |
-
-### Group 5: Dermatology & Minor In-Office Surgery (MEDICAL & OASIS)
-| ID | Journey Name | Surgical Procedure | Financial Settlement | Key Clinical & Billing Invariants |
-| :--- | :--- | :--- | :--- | :--- |
-| **`DLP-MED-25`** | Full-Body Dermoscopy & Punch Biopsy | 4mm Scapular Biopsy | Copay: **$50.00** / 837P: **$195** | Dermoscopic atypical pigment network; 4-0 Ethilon closure; pathology requisition. |
-| **`DLP-MED-26`** | Cryosurgical Destruction of AKs (15+) | Liquid N2 (16 Lesions) | Copay: **$30.00** / 837P: **$240** | Freeze-thaw destruction; CPT 17004 coding with ICD-10 L57.0 (Actinic Keratosis). |
-| **`DLP-MED-27`** | Tangential Shave Biopsy of Nevus | Shave Biopsy (Upper Trunk) | Copay: **$40.00** / 837P: **$210** | DermaBlade tangential slice; 20% aluminum chloride chemical hemostasis; CPT 11102. |
-| **`DLP-MED-28`** | Epidermoid Cyst Excision & Closure | 2.5 cm Cyst Excision | Deduct: **$120.00** / 837P: **$420** | Intact capsule dissection; layered 4-0 Vicryl & 5-0 Ethilon closure; CPT 11403/12031. |
-| **`DLP-MED-29`** | Intralesional Triamcinolone Keloid | Kenalog-40 (10 mg/mL) | POS Card: **$160.00** | Earlobe keloid dense core steroid infiltration; skin atrophy disclosures. |
-| **`DLP-MED-30`** | Severe Acne Isotretinoin Onboarding | iPLEDGE Retinoid Start | Copay: **$50.00** / 837P: **$250** | Dual contraception verification, negative hCG, fasting labs; 30-day iPLEDGE lock. |
-
-### Group 6: Primary Care & Chronic Disease Quality Care Gaps (MEDICAL)
-| ID | Journey Name | Quality Gap Addressed | Financial Settlement | Key Clinical & Billing Invariants |
-| :--- | :--- | :--- | :--- | :--- |
-| **`DLP-MED-31`** | HTN & T2DM Dual Quality Gap | BP Control & HbA1c Gap | Copay: **$25.00** / 837P: **$185** | BP 128/82 mmHg (<140/90), point-of-care HbA1c 6.8%, diabetic monofilament exam. |
-| **`DLP-MED-32`** | Medicare Annual Wellness Visit (AWV) | Preventive Schedule + ACP | Copay: **$0.00** / 837P: **$260** | Health Risk Assessment, Mini-Cog, fall risk, 10-yr schedule, advance care planning. |
-| **`DLP-MED-33`** | CKD Stage 3 & Microalbuminuria Gap | Renal Protections | Copay: **$20.00** / 837P: **$195** | eGFR 54 & uACR 88 review; NSAID avoidance counseling; Lisinopril continuation. |
-| **`DLP-MED-34`** | Hyperlipidemia Statin Therapy Gap | 10-Yr ASCVD Risk (14.2%) | Copay: **$20.00** / 837P: **$145** | Pooled cohort risk calculation; shared decision for high-intensity Atorvastatin 40mg. |
-| **`DLP-MED-35`** | Major Depression PHQ-9 Screening | Behavioral Collaborative | Copay: **$25.00** / 837P: **$165** | PHQ-9 score 16; suicidality item 9 verified negative; Sertraline 50mg initiation. |
-| **`DLP-MED-36`** | Post-Discharge Transitional Care (TCM) | High-Complexity TCM | Copay: **$0.00** / 837P: **$285** | 48-hr post-hospitalization call; Day-5 in-person exam for CHF; CPT 99496 coding. |
+* **In-App UAT Console:** `/ui/staging.html#uatTests`
+  * Select any batch or **★ All 36 Oasis MedSpa Journeys** from the dropdown and click **Run**.
+* **Interactive DLP Journey Studio:** `/ui/dlp-journeys.html?journey=DLP-OAS-01`
+  * Walk through any journey step-by-step with deep-links directly into active screens.
 
 ---
 
-## 4. Verification & Testing Evidence
+## 3. The 36 ReCenter Oasis MedSpa Journeys
 
-Every journey in this catalog is bound to the live application API and passes all discrete invariant assertions:
-* **Syntax and Loader Verification:** Evaluated in Node.js VM runtime — 36 DLP journeys loaded cleanly into `window.UAT_SCENARIOS`.
-* **Runtime Sync:** Synced into running production Docker container `pfo-app:local.20260913.1050`.
-* **Interactive Navigation:** Deep-links enabled directly to `/ui/dlp-journeys.html?journey=DLP-...` and individual workflow screens.
+### Facial Aesthetics & Neuromodulators
+
+| ID | Journey Name | Modality | Settlement | Steps | Description |
+| :--- | :--- | :--- | :--- | :---: | :--- |
+| **`DLP-OAS-01`** | Upper Face 3-Zone Tox (Glabella, Frontalis, Lateral Canthus) | Botox Cosmetic (34.0 Units) | Cash-Pay POS Credit Card ($544.00) | 14 | Standard upper facial neuromodulator journey. Evaluates prior interval screening (>=12 wks), Canfield dynamic animation photography, FDA Boxed Warning consent, muscle-specific dose mapping, reserve lot protection, and POS cash settlement. |
+| **`DLP-OAS-02`** | High-Dose Masseter & Temporalis Facial Slimming / TMJ Bruxism | Dysport Neuromodulator (150.0 s.Units / 60.0 EQ Units) | Cash-Pay POS Debit Card ($650.00) | 14 | High-dose deep muscular neurotoxin journey for lower facial contouring and masseter hypertrophy. Enforces dental appliance reconciliation, deep palpation clenching photography, risorius avoidance safety boundary, and POS debit settlement. |
+| **`DLP-OAS-03`** | Micro-Botox Intradermal Facial Glass Skin & Pore Refinement | Micro-Dosed OnabotulinumtoxinA (20.0 Units in 1.0 mL Saline) | Cash-Pay POS Credit Card ($450.00) | 14 | Intradermal micro-droplet mesotherapy neurotoxin protocol targeting sebaceous gland hyperactivity and superficial facial pores. Enforces superficial wheal injection verification, keloid screening, and cash checkout. |
+| **`DLP-OAS-04`** | Lower Face & Perioral Rejuvenation (DAO, Chin Mentalis, Lip Flip) | Botox Cosmetic (14.0 Units) | Cash-Pay POS Credit Card ($224.00) | 14 | Subtle dynamic neuromodulation of the lower facial quadrant. Evaluates depressor anguli oris (DAO), mentalis peau d'orange cobblestone chin, and orbicularis oris lip flip. Enforces oral competence safety screening. |
+| **`DLP-OAS-05`** | Platysmal Nefertiti Neck Lift & Submandibular Jawline Definition | Botox Cosmetic (40.0 Units) | Cash-Pay Cherry Patient Financing ($640.00) | 14 | Advanced cervical and submandibular neurotoxin protocol targeting hyperactive platysmal bands and jawline descent. Enforces dysphagia risk screening, active neck straining photography, and Cherry financing POS checkout. |
+| **`DLP-OAS-06`** | Severe Primary Axillary Hyperhidrosis Starch-Iodine Protocol | OnabotulinumtoxinA (100.0 Units bilateral axillae) | Cash-Pay POS Credit Card ($1,200.00) | 14 | Medical spa aesthetic wellness journey for excessive bilateral axillary sweating. Features Minor starch-iodine sweat mapping, topical lidocaine numbing, multi-grid depot administration, and POS settlement. |
+
+### Dermal Fillers & Facial Volumization
+
+| ID | Journey Name | Modality | Settlement | Steps | Description |
+| :--- | :--- | :--- | :--- | :---: | :--- |
+| **`DLP-OAS-07`** | Tear Trough & Infraorbital Hollow Micro-Cannula Restoration | Restylane-L Low-Hydrophilic HA (1.0 mL with Lidocaine) | Cash-Pay POS Credit Card ($750.00) | 14 | High-precision periorbital rejuvenation with blunt 27G micro-cannula. Enforces Tyndall effect prevention, pseudo-herniated orbital fat pad assessment, immediate reversal kit readiness, and cash settlement. |
+| **`DLP-OAS-08`** | Midface Cheek & Zygomatic Arch Structural Volumization | Juvéderm Voluma XC High G-Prime HA (2.0 mL) | Cash-Pay POS Credit Card ($1,600.00) | 14 | Deep periosteal midface structural lifting and lateral zygomatic contouring. Evaluates malar fat pad descent, G-prime structural support, lot safety reservation, and full cash payment. |
+| **`DLP-OAS-09`** | Lip Architecture, Philtral Columns & Vermilion Border Definition | Restylane Kysse Flexible Cohesive HA (1.0 mL) | Cash-Pay POS Debit Card ($700.00) | 14 | Artistic natural lip enhancement respecting dynamic muscular movement. Evaluates superior/inferior labial artery depth, dental numbing block, golden ratio proportions, and POS debit settlement. |
+| **`DLP-OAS-10`** | Nasolabial & Marionette Deep Fold Dynamic Softening | Restylane Defyne Dynamic HA Gel (1.5 mL) | Cash-Pay POS Credit Card ($975.00) | 14 | Lower facial fold softening using flexible cross-linked hyaluronic acid designed for high-expression zones. Evaluates facial artery pathway avoidance via blunt cannula and full POS payment. |
+| **`DLP-OAS-11`** | Jawline Angle & Mentum Retraction Profile Harmonization | Juvéderm Volux XC Structural Filler (2.0 mL) | Cash-Pay POS Credit Card ($1,700.00) | 14 | Lower face profile harmonization targeting microgenia (receding chin) and mandibular angle definition. Enforces mental foramen and facial notch anatomical safe zones, profile alignment, and POS settlement. |
+| **`DLP-OAS-12`** | Temple Hollowing & Lateral Orbital Soft Tissue Volumization | Juvéderm Voluma XC (1.5 mL) | Cash-Pay POS Credit Card ($1,200.00) | 14 | High-risk lateral upper facial volumization to correct temporal wasting and skeletonization. Evaluates superficial temporal artery avoidance, deep periosteal one-bolus technique, and POS checkout. |
+
+### Biostimulators & Regenerative Aesthetics
+
+| ID | Journey Name | Modality | Settlement | Steps | Description |
+| :--- | :--- | :--- | :--- | :---: | :--- |
+| **`DLP-OAS-13`** | Sculptra Poly-L-Lactic Acid (PLLA) Full-Face Collagen Induction | Sculptra Aesthetic (2 Vials reconstituted in 18.0 mL SWFI + Lidocaine) | Cash-Pay POS Credit Card ($1,800.00) | 14 | Regenerative biostimulatory aesthetic journey. Enforces 24-48 hour pre-hydration reconstitution proof, fanning cannula delivery, the 5-5-5 post-care massage protocol, and full POS payment. |
+| **`DLP-OAS-14`** | Radiesse Hyperdilute CaHA Neck & Décolletage Tightening | Hyperdilute Radiesse (1.5 mL CaHA + 3.0 mL Saline/Lidocaine 1:2) | Cash-Pay POS Credit Card ($850.00) | 14 | Calcium hydroxylapatite regenerative collagen and elastin biostimulation for skin crepiness. Evaluates hyperdilution compounding protocol, superficial subdermal vectoring, and POS settlement. |
+| **`DLP-OAS-15`** | Sculptra Décolletage & Chest Crepiness Biostimulation | Sculptra PLLA (1 Vial reconstituted in 10.0 mL SWFI + Lidocaine) | Cash-Pay CareCredit Financing ($900.00) | 14 | Targeted chest and décolleté collagen induction to reverse sleep wrinkles and photoaging. Enforces hydration checks, superficial subdermal fanning, CareCredit payment, and zero insurance. |
+| **`DLP-OAS-16`** | Exosome-Infused Microneedling for Advanced Skin Rejuvenation | Medical Microneedling (SkinPen) + Topical ExoXpert Exosomes (5 Billion) | Cash-Pay POS Credit Card ($850.00) | 14 | Regenerative aesthetic combination therapy utilizing precision medical micro-needling with human umbilical mesenchymal stem cell-derived exosomes. Enforces barrier integrity screening and POS payment. |
+| **`DLP-OAS-17`** | Platelet-Rich Fibrin (PRF) Under-Eye & Tear Trough Regeneration | Autologous Platelet-Rich Fibrin (PRF 4.0 mL via Low-Speed Centrifugation) | Cash-Pay POS Credit Card ($950.00) | 14 | Autologous cellular regenerative aesthetic journey for delicate tear trough and infraorbital skin. Enforces sterile venipuncture, low-speed centrifugation protocol, cannula placement, and POS settlement. |
+| **`DLP-OAS-18`** | Submental Adiposity Lipolysis via Deoxycholic Acid (Kybella) | Deoxycholic Acid (Kybella 2 Vials, 20.0 mg / 4.0 mL) | Cash-Pay POS Credit Card ($1,200.00) | 14 | Non-surgical submental fat reduction journey. Enforces marginal mandibular nerve avoidance, pre-printed 1.0 cm grid tattooing, post-injection bullfrog edema disclosure, and POS cash settlement. |
+
+### Energy-Based Devices & Medical Skin Resurfacing
+
+| ID | Journey Name | Modality | Settlement | Steps | Description |
+| :--- | :--- | :--- | :--- | :---: | :--- |
+| **`DLP-OAS-19`** | Morpheus8 RF Microneedling Full Face & Submentum Remodeling | Morpheus8 Subdermal Adipose Remodeling (Face & Neck Tips) | Cash-Pay POS Credit Card ($1,500.00) | 14 | Fractional radiofrequency subdermal adipose remodeling for skin laxity and contouring. Enforces compounding BLT numbing safety, energy parameter calibration, test pulses, and POS settlement. |
+| **`DLP-OAS-20`** | Intense Pulsed Light (IPL / Photofacial) for Facial Rosacea & Dyschromia | Lumecca IPL High-Peak Power Photofacial (515nm / 580nm) | Cash-Pay POS Credit Card ($450.00) | 14 | Targeted vascular and pigmented lesion photofacial. Enforces Fitzpatrick skin phototyping, recent sun exposure / tanning bed screening, test patch evaluation, and POS checkout. |
+| **`DLP-OAS-21`** | Fractional Non-Ablative Laser Skin Resurfacing (1927nm Thulium) | 1927nm Fractional Thulium Sub-Ablative Laser Resurfacing | Cash-Pay POS Credit Card ($950.00) | 14 | Advanced fractional laser treatment targeting actinic photodamage, enlarged pores, and fine lines. Evaluates pre-treatment cooling, laser eye protection, microscopic treatment zones (MTZ), and POS settlement. |
+| **`DLP-OAS-22`** | Medical-Grade Modified Jessner + TCA 15% Chemical Peeling | Modified Jessner (14% Resorcinol/Salicylic/Lactic) + TCA 15% Layered Peel | Cash-Pay POS Debit Card ($375.00) | 14 | Medium-depth epidermal-dermal junction chemical resurfacing. Evaluates pre-peel degreasing, uniform frosting endpoint monitoring, sodium bicarbonate neutralization, and cash payment. |
+| **`DLP-OAS-23`** | DiamondGlow 3-in-1 Microdermabrasion + TNS Advanced Serum Infusion | DiamondGlow Recessed Diamond-Tip Exfoliation + TNS Growth Factor Infusion | Cash-Pay POS Credit Card ($275.00) | 14 | Non-invasive simultaneous physical diamond-tip exfoliation, high-power pneumatic pore extraction, and deep dermal infusion of growth-factor serums. Enforces zero downtime and cash settlement. |
+| **`DLP-OAS-24`** | High-Fluence Diode Laser Hair Removal (Full Legs & Axillae) | 810nm Diode Laser Hair Removal with Contact Sapphire Cooling | Cash-Pay POS Credit Card ($650.00) | 14 | High-efficiency aesthetic diode laser epilation for unwanted terminal body hair. Evaluates hair follicle melanin target, shaving compliance, active contact cooling, and package checkout. |
+
+### MedSpa Metabolic Wellness, GLP-1 & IV Therapy
+
+| ID | Journey Name | Modality | Settlement | Steps | Description |
+| :--- | :--- | :--- | :--- | :---: | :--- |
+| **`DLP-OAS-25`** | Medical Weight Loss Initial Consultation & Semaglutide Protocol Initiation | Compounded Semaglutide / Cyanocobalamin (0.25 mg / 0.1 mL Subcutaneous) | Cash-Pay Monthly Wellness Membership ($399.00) | 14 | Comprehensive MedSpa wellness metabolic evaluation. Enforces InBody 770 bioimpedance body composition, thyroid/pancreatitis contraindication screening, subcutaneous self-injection teaching, and monthly cash membership enrollment. |
+| **`DLP-OAS-26`** | Semaglutide Dose Escalation & InBody Body Composition Review | Compounded Semaglutide Escalation (0.50 mg / 0.2 mL Subcutaneous) | Cash-Pay Monthly Wellness Membership ($399.00) | 14 | Month 2 GLP-1 weight loss progress monitoring. Evaluates fat mass vs skeletal muscle mass tracking via InBody 770, GI tolerance triage, dose escalation to 0.50mg, and recurring cash payment. |
+| **`DLP-OAS-27`** | Tirzepatide Dual GIP/GLP-1 Metabolic Optimization & Lifestyle Consultation | Compounded Tirzepatide / Pyridoxine (2.5 mg / 0.5 mL Subcutaneous) | Cash-Pay Monthly Elite Wellness Membership ($499.00) | 14 | Next-generation dual incretin mimetic protocol for metabolic resetting. Features InBody metabolic rate testing, fasting glucose/insulin review, lifestyle coaching, and recurring cash membership. |
+| **`DLP-OAS-28`** | Myers Cocktail IV Micronutrient Infusion + High-Dose Glutathione Push | Myers Cocktail IV (500 mL Normal Saline + Vitamin C, B-Complex, Magnesium) + Glutathione 2000 mg | Cash-Pay POS Credit Card ($250.00) | 14 | Relaxing wellness hydration lounge therapy. Evaluates renal clearance screening, sterile peripheral IV catheter placement, gravity infusion flow monitoring, antioxidant push, and POS payment. |
+| **`DLP-OAS-29`** | NAD+ Cellular Longevity & Anti-Aging Subcutaneous Protocol | Nicotinamide Adenine Dinucleotide (NAD+ 100.0 mg Subcutaneous Infiltration) | Cash-Pay POS Credit Card ($175.00) | 14 | Anti-aging longevity and mitochondrial cellular optimization therapy. Features cellular energy assessment, chest tightness sensation counseling, subcutaneous depot injection, and POS checkout. |
+| **`DLP-OAS-30`** | Intramuscular Lipotropic Vitamin B12 + MIC Fat Metabolism Booster | Lipo-B (Methionine, Inositol, Choline + Methylcobalamin B12 1.0 mL IM) | Cash-Pay POS Debit Card ($55.00) | 14 | Quick-access medical spa metabolic wellness shot. Enforces cobalamin allergy screening, sterile intramuscular deltoid/gluteal technique, immediate checkout, and package tracking. |
+
+### Aesthetic Safety Gates, Refusals & Emergency Protocols
+
+| ID | Journey Name | Modality | Settlement | Steps | Description |
+| :--- | :--- | :--- | :--- | :---: | :--- |
+| **`DLP-OAS-31`** | Mandatory Consent Safety Blocker (CONSENT-BLOCKER-001) | Safety Gate Enforcement (CONSENT-BLOCKER-001) | Zero-Charge Clean Exit ($0.00) | 7 | High-integrity clinical safety barrier test. When a patient refuses to sign the FDA Boxed Warning or informed consent disclosures, the system triggers a hard stop: treatment is physically blocked, no inventory is deducted, and encounter is closed at zero fee. |
+| **`DLP-OAS-32`** | Emergency Hyaluronidase Infiltration (1500 USP Units Hylenex) | Emergency Hyaluronidase Infiltration (Hylenex 1,500 USP Units) | Emergency Care Settlement & Waiver ($0.00) | 12 | Emergency acute aesthetic complication protocol. Simulates sudden blanching and severe pain during nasolabial filler injection. Triggers immediate reversal protocol, high-dose Hylenex flooding, warm compress, and zero patient charge. |
+| **`DLP-OAS-33`** | CDIE Retreatment Interval Gate (<12 Weeks Neurotoxin Refusal) | CDIE Retreatment Interval Gate (AES-INTERVAL-VIOLATION) | Zero-Fee Reschedule ($0.00) | 7 | Enforces the mandatory 12-week minimum interval between full neuromodulator treatments to prevent neutralising antibody formation. Blocks treatment when prior injection occurred only 5 weeks ago and reschedules at zero fee. |
+| **`DLP-OAS-34`** | Active Herpes Simplex (Cold Sore) Perioral Injection Halt | Infectious Safety Gate Enforcement (AES-ACTIVE-HERPETIC-LESION) | Antiviral Prescription & Reschedule ($0.00) | 8 | Clinical safety triage for active perioral viral infection. Physical exam reveals an active vesicle on the lower lip border. Triggers an immediate injection halt, prescription for oral valacyclovir, and safe rescheduling. |
+| **`DLP-OAS-35`** | Supervising Physician Good Faith Exam (GFE) Missing Gate & Clearance | Supervising Physician GFE Approval Protocol | Cash-Pay POS Credit Card ($850.00) | 11 | Compliance gate for midlevel provider aesthetic administration. Verifies that medical spa treatments cannot proceed until an official Good Faith Exam (GFE) is completed and counter-signed by the Medical Director. |
+| **`DLP-OAS-36`** | Pregnancy / Lactation Screening Gate (Absolute Contraindication Halt) | Absolute Contraindication Gate (AES-PREGNANCY-HALT) | Zero-Charge Clean Exit ($0.00) | 7 | Absolute safety contraindication gate. When intake or urine hCG testing indicates pregnancy or active breastfeeding, all aesthetic injectable, laser, and chemical resurfacing procedures are immediately locked. |
+
+---
+
+## 4. Step-by-Step Anatomy of an Oasis MedSpa Journey
+
+Each journey follows the strict 14-step clinical lifecycle standard:
+
+```mermaid
+flowchart TD
+    A[1. Patient Portal Registration & History] --> B[2. Reception Triage & Chart Minting]
+    B --> C[3. Calendar Booking & Room Reservation]
+    C --> D[4. Physical Clinic Arrival]
+    D --> E[5. MA Rooming & Vitals Intake]
+    E --> F[6. Standardized Canfield Photography]
+    F --> G[7. Portal Electronic Informed Consents]
+    G --> H[8. Action Center CDIE Safety Gates]
+    H --> I[9. Safety-Gated Treatment & Lot Deduction]
+    I --> J[10. Structured SOAP Note & Aftercare]
+    J --> K[11. Provider PIN Electronic Sign-Off]
+    K --> L[12. Point-of-Sale POS Payment & Settlement]
+    L --> M[13. Zero-Claim MedSpa Compliance Audit]
+```
+
+---
+
+*Generated and verified for PracticeForceOne ReCenter Oasis LLC.*
