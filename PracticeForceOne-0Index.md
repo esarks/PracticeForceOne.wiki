@@ -40,10 +40,12 @@ That is why pages kept being reported present by every check while being missing
 | [PracticeForceOneRequestToTicketAudit](PracticeForceOneRequestToTicketAudit) | 6,821 B | 2026-08-29 |
 | [PracticeForceOneSystemConfigurationGuide](PracticeForceOneSystemConfigurationGuide) | 11,847 B | 2026-08-29 |
 
-## DLP walkthroughs - 142
+## DLP walkthroughs - 144
 
 | Page | Size | Last commit |
 |---|---:|---|
+| [PracticeForceOneDlpIndex](PracticeForceOneDlpIndex) | 19,529 B | 2026-09-15 |
+| [PracticeForceOneUatDlpCatalog](PracticeForceOneUatDlpCatalog) | 19,529 B | 2026-09-15 |
 | [PracticeForceOneAestheticsDLP10Walkthrough](PracticeForceOneAestheticsDLP10Walkthrough) | 14,364 B | 2026-08-29 |
 | [PracticeForceOneAestheticsDLP11Walkthrough](PracticeForceOneAestheticsDLP11Walkthrough) | 14,849 B | 2026-08-29 |
 | [PracticeForceOneAestheticsDLP1Walkthrough](PracticeForceOneAestheticsDLP1Walkthrough) | 9,926 B | 2026-08-29 |
