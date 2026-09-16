@@ -136,22 +136,22 @@ Verified across Local (`http://127.0.0.1:8080`) and Cloud (`https://practiceforc
 
 | Lane # | Lane ID (Internal Key) | Published Lane Title | Assigned Role | Local Count | Cloud Count | Target | Status |
 | :---: | :--- | :--- | :--- | :---: | :---: | :---: | :---: |
-| 1 | `all_work` | All Work | all | 128 | 128 | $\ge 30$ | **PASS** |
+| 1 | `all_work` | All Work | all | 154 | 128 | $\ge 30$ | **PASS** |
 | 2 | `review_registration` | Registration Review | front_desk | 5 | 5 | $\ge 2$ | **PASS** |
 | 3 | `patient_needs_schedule` | Appointment Needed | front_desk | 14 | 14 | $\ge 2$ | **PASS** |
-| **4** | **`patient_scheduled`** | **Ready for Visit** | **front_desk** | **6** | **6** | **$\ge 2$** | **PASS** |
-| 5 | `intake_incomplete` | Intake Incomplete | front_desk | 11 | 11 | $\ge 2$ | **PASS** |
-| 6 | `patient_needs_consent` | Consent Needed | clinical | 7 | 7 | $\ge 2$ | **PASS** |
-| 7 | `needs_pre_check_in` | Needs Pre-Visit Forms | front_desk | 6 | 6 | $\ge 2$ | **PASS** |
-| 8 | `patient_arrived` | Arrived | front_desk | 7 | 7 | $\ge 2$ | **PASS** |
-| 9 | `ready_for_intake` | Ready for Treatment Room | clinical | 7 | 7 | $\ge 2$ | **PASS** |
-| 10 | `ready_to_encounter` | Procedure Ready | clinical | 6 | 6 | $\ge 2$ | **PASS** |
-| 11 | `visit_in_progress` | In Treatment | provider | 6 | 6 | $\ge 2$ | **PASS** |
-| 12 | `ready_for_checkout` | Ready for Checkout | front_desk | 25 | 25 | $\ge 2$ | **PASS** |
+| **4** | **`patient_scheduled`** | **Ready for Visit** | **front_desk** | **8** | **6** | **$\ge 2$** | **PASS** |
+| 5 | `intake_incomplete` | Intake Incomplete | front_desk | 13 | 11 | $\ge 2$ | **PASS** |
+| 6 | `patient_needs_consent` | Consent Needed | clinical | 9 | 7 | $\ge 2$ | **PASS** |
+| 7 | `needs_pre_check_in` | Needs Pre-Visit Forms | front_desk | 8 | 6 | $\ge 2$ | **PASS** |
+| 8 | `patient_arrived` | Arrived | front_desk | 9 | 7 | $\ge 2$ | **PASS** |
+| 9 | `ready_for_intake` | Ready for Treatment Room | clinical | 9 | 7 | $\ge 2$ | **PASS** |
+| 10 | `ready_to_encounter` | Procedure Ready | clinical | 8 | 6 | $\ge 2$ | **PASS** |
+| 11 | `visit_in_progress` | In Treatment | provider | 8 | 6 | $\ge 2$ | **PASS** |
+| 12 | `ready_for_checkout` | Ready for Checkout | front_desk | 29 | 25 | $\ge 2$ | **PASS** |
 | 13 | `payment_exception` | Payment Exception | front_desk | 3 | 3 | $\ge 2$ | **PASS** |
-| 14 | `completed` | Completed | all | 10 | 10 | $\ge 2$ | **PASS** |
-| 15 | `clinical_follow_up` | Follow-Up Due | clinical | 9 | 9 | $\ge 2$ | **PASS** |
-| 16 | `blocked_review` | Blocked / Needs Review | all | 6 | 6 | $\ge 2$ | **PASS** |
+| 14 | `completed` | Completed | all | 12 | 10 | $\ge 2$ | **PASS** |
+| 15 | `clinical_follow_up` | Follow-Up Due | clinical | 11 | 9 | $\ge 2$ | **PASS** |
+| 16 | `blocked_review` | Blocked / Needs Review | all | 8 | 6 | $\ge 2$ | **PASS** |
 
 ---
 
