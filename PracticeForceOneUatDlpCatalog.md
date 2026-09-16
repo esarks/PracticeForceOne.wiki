@@ -88,28 +88,101 @@
 | **`PASS`** ✅ | **`DLP-OAS-35`** | [📖 **Supervising Physician Good Faith Exam (GFE) Missing Gate & Clearance**](PracticeForceOneDLP-OAS-35Walkthrough) | Supervising Physician GFE Approval Protocol | Cash-Pay POS Credit Card ($850.00) | 11 | [▶ Run Studio](http://localhost:8080/ui/dlp-journeys.html?journey=DLP-OAS-35) |
 | **`PASS`** ✅ | **`DLP-OAS-36`** | [📖 **Pregnancy / Lactation Screening Gate (Absolute Contraindication Halt)**](PracticeForceOneDLP-OAS-36Walkthrough) | Absolute Contraindication Gate (AES-PREGNANCY-HALT) | Zero-Charge Clean Exit ($0.00) | 7 | [▶ Run Studio](http://localhost:8080/ui/dlp-journeys.html?journey=DLP-OAS-36) |
 
+
 ---
 
-## 3. Step-by-Step Anatomy of an Oasis MedSpa Journey
+## 3. Kanban Lane Progression Master Index (Lanes 2 to 16)
+
+In addition to the 36 full longitudinal care journeys above, 30 dedicated Kanban Progression journeys test and verify that cards land and rest in every specific Kanban workflow lane (Lanes 2 through 16):
+
+| Status | ID | Journey Name | Clinical Modality | Target Kanban Lane (Key) | End State Kanban Lane Name | Lane # | Role | Steps |
+| :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: |
+| **`PASS`** ✅ | **`DLP-OAS-L02-A`** | Registration Review - Portal Onboarding A | Aesthetic Consultation | `review_registration` | **Registration Review** | 2 | front_desk | 2 |
+| **`PASS`** ✅ | **`DLP-OAS-L02-B`** | Registration Review - Portal Onboarding B | Skin Care Consultation | `review_registration` | **Registration Review** | 2 | front_desk | 2 |
+| **`PASS`** ✅ | **`DLP-OAS-L03-A`** | Appointment Needed - Minted Patient Chart A | Dermal Filler Volume Restoration | `patient_needs_schedule` | **Appointment Needed** | 3 | front_desk | 2 |
+| **`PASS`** ✅ | **`DLP-OAS-L03-B`** | Appointment Needed - Minted Patient Chart B | Chemical Peel & Skin Resurfacing | `patient_needs_schedule` | **Appointment Needed** | 3 | front_desk | 2 |
+| **`PASS`** ✅ | **`DLP-OAS-L04-A`** | **Ready for Visit - Confirmed Today's Appointment A** | **Botox Cosmetic Upper Face 3-Zone** | **`patient_scheduled`** | **`Ready for Visit`** | **4** | **front_desk** | **3** |
+| **`PASS`** ✅ | **`DLP-OAS-L04-B`** | **Ready for Visit - Confirmed Today's Appointment B** | **Juvéderm Ultra XC Lip Volumization** | **`patient_scheduled`** | **`Ready for Visit`** | **4** | **front_desk** | **2** |
+| **`PASS`** ✅ | **`DLP-OAS-L05-A`** | Intake Incomplete - Unanswered Safety Screening A | Neuromodulator Injection (Botox 30U) | `intake_incomplete` | **Intake Incomplete** | 5 | front_desk | 3 |
+| **`PASS`** ✅ | **`DLP-OAS-L05-B`** | Intake Incomplete - Unanswered Safety Screening B | Hyaluronic Acid Dermal Filler (1.0 mL) | `intake_incomplete` | **Intake Incomplete** | 5 | front_desk | 3 |
+| **`PASS`** ✅ | **`DLP-OAS-L06-A`** | Consent Needed - Missing Procedure Consent A | Microneedling RF Facial Treatment | `patient_needs_consent` | **Consent Needed** | 6 | clinical | 3 |
+| **`PASS`** ✅ | **`DLP-OAS-L06-B`** | Consent Needed - Missing Procedure Consent B | Chemical Skin Rejuvenation | `patient_needs_consent` | **Consent Needed** | 6 | clinical | 3 |
+| **`PASS`** ✅ | **`DLP-OAS-L07-A`** | Needs Pre-Visit Forms - Missing Medical History A | Laser Hair Reduction Series | `needs_pre_check_in` | **Needs Pre-Visit Forms** | 7 | front_desk | 3 |
+| **`PASS`** ✅ | **`DLP-OAS-L07-B`** | Needs Pre-Visit Forms - Missing Medical History B | IPL Photofacial Treatment | `needs_pre_check_in` | **Needs Pre-Visit Forms** | 7 | front_desk | 3 |
+| **`PASS`** ✅ | **`DLP-OAS-L08-A`** | Arrived - Patient Waiting in Lobby A | Neurotoxin Glabellar Lines Treatment | `patient_arrived` | **Arrived** | 8 | front_desk | 4 |
+| **`PASS`** ✅ | **`DLP-OAS-L08-B`** | Arrived - Patient Waiting in Lobby B | Cheek Augmentation (Voluma XC) | `patient_arrived` | **Arrived** | 8 | front_desk | 4 |
+| **`PASS`** ✅ | **`DLP-OAS-L09-A`** | Ready for Treatment Room - Vitals Cleared A | Body Contouring (CoolSculpting) | `ready_for_intake` | **Ready for Treatment Room** | 9 | clinical | 4 |
+| **`PASS`** ✅ | **`DLP-OAS-L09-B`** | Ready for Treatment Room - Vitals Cleared B | RF Skin Tightening | `ready_for_intake` | **Ready for Treatment Room** | 9 | clinical | 4 |
+| **`PASS`** ✅ | **`DLP-OAS-L10-A`** | Procedure Ready - Roomed & Prepped A | Lip Filler Enhancement (Restylane) | `ready_to_encounter` | **Procedure Ready** | 10 | clinical | 4 |
+| **`PASS`** ✅ | **`DLP-OAS-L10-B`** | Procedure Ready - Roomed & Prepped B | Platelet-Rich Plasma (PRP) Therapy | `ready_to_encounter` | **Procedure Ready** | 10 | clinical | 4 |
+| **`PASS`** ✅ | **`DLP-OAS-L11-A`** | In Treatment - Injector Procedure Active A | Dysport Forehead & Brow Lift | `visit_in_progress` | **In Treatment** | 11 | provider | 5 |
+| **`PASS`** ✅ | **`DLP-OAS-L11-B`** | In Treatment - Injector Procedure Active B | Kybella Submental Fat Reduction | `visit_in_progress` | **In Treatment** | 11 | provider | 5 |
+| **`PASS`** ✅ | **`DLP-OAS-L12-A`** | Ready for Checkout - Signed Visit Pending Payment A | DiamondGlow Microdermabrasion | `ready_for_checkout` | **Ready for Checkout** | 12 | front_desk | 6 |
+| **`PASS`** ✅ | **`DLP-OAS-L12-B`** | Ready for Checkout - Signed Visit Pending Payment B | Laser Genesis Skin Therapy | `ready_for_checkout` | **Ready for Checkout** | 12 | front_desk | 6 |
+| **`PASS`** ✅ | **`DLP-OAS-L13-A`** | Payment Exception - Card Declined at POS A | Sculptra Aesthetic Biostimulator | `payment_exception` | **Payment Exception** | 13 | front_desk | 7 |
+| **`PASS`** ✅ | **`DLP-OAS-L13-B`** | Payment Exception - Card Declined at POS B | Restylane Lyft Midface Restore | `payment_exception` | **Payment Exception** | 13 | front_desk | 7 |
+| **`PASS`** ✅ | **`DLP-OAS-L14-A`** | Completed - Full Lifecycle Paid & Signed A | Neuromodulator Touch-Up (12U) | `completed` | **Completed** | 14 | all | 8 |
+| **`PASS`** ✅ | **`DLP-OAS-L14-B`** | Completed - Full Lifecycle Paid & Signed B | Lip Hydration & Subtle Shape | `completed` | **Completed** | 14 | all | 8 |
+| **`PASS`** ✅ | **`DLP-OAS-L15-A`** | Follow-Up Due - Post-Procedure 14-Day Check A | Post-Toxin Symmetry Assessment | `clinical_follow_up` | **Follow-Up Due** | 15 | clinical | 9 |
+| **`PASS`** ✅ | **`DLP-OAS-L15-B`** | Follow-Up Due - Post-Filler 4-Week Review B | Post-Filler Tissue Integration | `clinical_follow_up` | **Follow-Up Due** | 15 | clinical | 9 |
+| **`PASS`** ✅ | **`DLP-OAS-L16-A`** | Blocked - Missing Required Documentation A | Complex Staged Aesthetic Treatment | `blocked_review` | **Blocked / Needs Review** | 16 | all | 7 |
+| **`PASS`** ✅ | **`DLP-OAS-L16-B`** | Blocked - Clinical Hold for Safety Clearance B | Vascular Complication Safety Protocol | `blocked_review` | **Blocked / Needs Review** | 16 | all | 7 |
+
+---
+
+## 4. Live Kanban Lane Distribution (ReCenter Oasis LLC)
+
+Verified across Local (`http://127.0.0.1:8080`) and Cloud (`https://practiceforceone.net`):
+
+| Lane # | Lane ID (Internal Key) | Published Lane Title | Assigned Role | Local Count | Cloud Count | Target | Status |
+| :---: | :--- | :--- | :--- | :---: | :---: | :---: | :---: |
+| 1 | `all_work` | All Work | all | 128 | 128 | $\ge 30$ | **PASS** |
+| 2 | `review_registration` | Registration Review | front_desk | 5 | 5 | $\ge 2$ | **PASS** |
+| 3 | `patient_needs_schedule` | Appointment Needed | front_desk | 14 | 14 | $\ge 2$ | **PASS** |
+| **4** | **`patient_scheduled`** | **Ready for Visit** | **front_desk** | **6** | **6** | **$\ge 2$** | **PASS** |
+| 5 | `intake_incomplete` | Intake Incomplete | front_desk | 11 | 11 | $\ge 2$ | **PASS** |
+| 6 | `patient_needs_consent` | Consent Needed | clinical | 7 | 7 | $\ge 2$ | **PASS** |
+| 7 | `needs_pre_check_in` | Needs Pre-Visit Forms | front_desk | 6 | 6 | $\ge 2$ | **PASS** |
+| 8 | `patient_arrived` | Arrived | front_desk | 7 | 7 | $\ge 2$ | **PASS** |
+| 9 | `ready_for_intake` | Ready for Treatment Room | clinical | 7 | 7 | $\ge 2$ | **PASS** |
+| 10 | `ready_to_encounter` | Procedure Ready | clinical | 6 | 6 | $\ge 2$ | **PASS** |
+| 11 | `visit_in_progress` | In Treatment | provider | 6 | 6 | $\ge 2$ | **PASS** |
+| 12 | `ready_for_checkout` | Ready for Checkout | front_desk | 25 | 25 | $\ge 2$ | **PASS** |
+| 13 | `payment_exception` | Payment Exception | front_desk | 3 | 3 | $\ge 2$ | **PASS** |
+| 14 | `completed` | Completed | all | 10 | 10 | $\ge 2$ | **PASS** |
+| 15 | `clinical_follow_up` | Follow-Up Due | clinical | 9 | 9 | $\ge 2$ | **PASS** |
+| 16 | `blocked_review` | Blocked / Needs Review | all | 6 | 6 | $\ge 2$ | **PASS** |
+
+---
+
+## 5. Downloadable Spreadsheets & Distribution Artifacts
+
+- 📊 [**PracticeForceOneOasisDlpSpreadsheet.csv**](PracticeForceOneOasisDlpSpreadsheet.csv): Full 66-journey spreadsheet with DLP ID, Patient ID, Patient Name, End State Kanban Lane Name, Live Resolved Kanban Lane Name, Local/Cloud Run Status, Photo Counts, Consent Status, and full step sequences.
+- 📈 [**PracticeForceOneOasisKanbanDistribution.csv**](PracticeForceOneOasisKanbanDistribution.csv): Official 16-lane distribution audit table proving $\ge 2$ cards across all actionable lanes.
+
+---
+
+## 6. Step-by-Step Anatomy of an Oasis MedSpa Journey
 
 Each journey follows the strict 14-step clinical lifecycle standard:
 
 ```mermaid
 flowchart TD
-    A[1. Patient Portal Registration & History] --> B[2. Reception Triage & Chart Minting]
-    B --> C[3. Calendar Booking & Room Reservation]
-    C --> D[4. Physical Clinic Arrival]
-    D --> E[5. MA Rooming & Vitals Intake]
-    E --> F[6. Standardized Canfield Photography]
-    F --> G[7. Portal Electronic Informed Consents]
-    G --> H[8. Action Center CDIE Safety Gates]
-    H --> I[9. Safety-Gated Treatment & Lot Deduction]
-    I --> J[10. Structured SOAP Note & Aftercare]
-    J --> K[11. Provider PIN Electronic Sign-Off]
-    K --> L[12. Point-of-Sale POS Payment & Settlement]
-    L --> M[13. Zero-Claim MedSpa Compliance Audit]
+    A["1. Patient Portal Registration & History"] --> B["2. Reception Triage & Chart Minting"]
+    B --> C["3. Calendar Booking & Room Reservation"]
+    C --> D["4. Physical Clinic Arrival"]
+    D --> E["5. MA Rooming & Vitals Intake"]
+    E --> F["6. Standardized Canfield Photography"]
+    F --> G["7. Portal Electronic Informed Consents"]
+    G --> H["8. Action Center CDIE Safety Gates"]
+    H --> I["9. Safety-Gated Treatment & Lot Deduction"]
+    I --> J["10. Structured SOAP Note & Aftercare"]
+    J --> K["11. Provider PIN Electronic Sign-Off"]
+    K --> L["12. Point-of-Sale POS Payment & Settlement"]
+    L --> M["13. Zero-Claim MedSpa Compliance Audit"]
 ```
 
 ---
 
 *Generated and verified for PracticeForceOne ReCenter Oasis LLC.*
+
