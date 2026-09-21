@@ -9,7 +9,7 @@
 
 ## Executive Summary
 
-Yes. **PracticeForceOne's (PFO) support for dozens of programmatic comorbidity and screening rules—especially its advanced pre-appointment and pre-procedure screening engine—is a decisive, structural differentiator against both Aesthetic Record (AR) and eClinicalWorks (eCW).**
+**PracticeForceOne's (PFO) support for dozens of programmatic comorbidity and screening rules—especially its advanced pre-appointment and pre-procedure screening engine—is a decisive, structural differentiator against both Aesthetic Record (AR) and eClinicalWorks (eCW).**
 
 Modern ambulatory medicine is rapidly converging: medical spas, cosmetic dermatology, plastic surgery, and functional medicine practices increasingly treat medically complex, polypharmacy patients seeking elective procedures. However, the existing software landscape forces clinics into an untenable trade-off:
 
