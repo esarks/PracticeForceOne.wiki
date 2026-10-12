@@ -250,4 +250,6 @@ per-row summary; and **server-side org scoping** — client-supplied `practiceId
 definition-of-done #12.
 
 Related: [Specialty Forms analysis](PracticeForceOneSpecialtyForms) ·
+[Clinical Documentation Catalog Rationale & Governance](PracticeForceOneClinicalDocumentationCatalogRationale) ·
+[Clinical Document Contract](PracticeForceOneClinicalDocumentContract) ·
 [Platform Architecture](PracticeForceOnePlatformArchitecture)
