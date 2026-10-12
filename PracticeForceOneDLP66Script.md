@@ -261,7 +261,7 @@
 
 ---
 
-### 🧠 Clinical & Architectural Reasoning: How Did We Got Here and Why Every Decision Was Made
+### 🧠 Clinical & Architectural Reasoning: How Did We Get Here and Why Every Decision Was Made
 
 #### 1. Provenance: How Did We Get to This Workstation Screen?
 The workstation view (`Configuration: Portal User (default) v1.1`) represents the critical bridge between unverified remote patient intake and clinical chart establishment:
