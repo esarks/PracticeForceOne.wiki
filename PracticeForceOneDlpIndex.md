@@ -87,6 +87,8 @@
 | **`PASS`** ✅ | **`DLP-OAS-34`** | [📖 **Active Herpes Simplex (Cold Sore) Perioral Injection Halt**](PracticeForceOneDLP-OAS-34Walkthrough) | Infectious Safety Gate Enforcement (AES-ACTIVE-HERPETIC-LESION) | Antiviral Prescription & Reschedule ($0.00) | 8 | [▶ Run Studio](http://localhost:8080/ui/dlp-journeys.html?journey=DLP-OAS-34) |
 | **`PASS`** ✅ | **`DLP-OAS-35`** | [📖 **Supervising Physician Good Faith Exam (GFE) Missing Gate & Clearance**](PracticeForceOneDLP-OAS-35Walkthrough) | Supervising Physician GFE Approval Protocol | Cash-Pay POS Credit Card ($850.00) | 11 | [▶ Run Studio](http://localhost:8080/ui/dlp-journeys.html?journey=DLP-OAS-35) |
 | **`PASS`** ✅ | **`DLP-OAS-36`** | [📖 **Pregnancy / Lactation Screening Gate (Absolute Contraindication Halt)**](PracticeForceOneDLP-OAS-36Walkthrough) | Absolute Contraindication Gate (AES-PREGNANCY-HALT) | Zero-Charge Clean Exit ($0.00) | 7 | [▶ Run Studio](http://localhost:8080/ui/dlp-journeys.html?journey=DLP-OAS-36) |
+| **`PASS`** ✅ | **`DLP-66`** | [📖 **Aesthetic Forms in Encounter (Elena Vance Multi-Form Lifecycle)**](PracticeForceOneAestheticsDLP66Walkthrough) | Multi-Form Aesthetic Charting (Botox 36U + Restylane Kysse 1.0 mL + Consult) | Cash-Pay POS Terminal ($1,293.00) | 24 | [▶ Run Guide](/training/dlp-66.html) |
+| **`PASS`** ✅ | **`DLP-66-SCRIPT`** | [📖 **DLP 66 Full Training Stimulus-Response Script (Elena Vance)**](PracticeForceOneDLP66Script) | Atomic Stimulus-Response Specification (Zero Banned Words · Revision 10/11/2026) | Complete UAT Specification | 841 | [▶ Run Video](/training/dlp-66.html) |
 
 ---
 

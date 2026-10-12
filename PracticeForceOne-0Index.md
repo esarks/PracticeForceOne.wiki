@@ -89,6 +89,9 @@ That is why pages kept being reported present by every check while being missing
 |---|---:|---|
 | [PracticeForceOneAestheticsDLP10Walkthrough](PracticeForceOneAestheticsDLP10Walkthrough) | 14,364 B | 2026-08-29 |
 | [PracticeForceOneAestheticsDLP11Walkthrough](PracticeForceOneAestheticsDLP11Walkthrough) | 14,849 B | 2026-08-29 |
+| [PracticeForceOneAestheticsDLP66Walkthrough](PracticeForceOneAestheticsDLP66Walkthrough) | 5,800 B | 2026-10-12 |
+| [PracticeForceOneDLP-SCR-66DeepDiveWalkthrough](PracticeForceOneDLP-SCR-66DeepDiveWalkthrough) | 5,800 B | 2026-10-12 |
+| [PracticeForceOneDLP66Script](PracticeForceOneDLP66Script) | 59,525 B | 2026-10-12 |
 | [PracticeForceOneAestheticsDLP1Walkthrough](PracticeForceOneAestheticsDLP1Walkthrough) | 9,926 B | 2026-08-29 |
 | [PracticeForceOneAestheticsDLP2Walkthrough](PracticeForceOneAestheticsDLP2Walkthrough) | 10,704 B | 2026-08-29 |
 | [PracticeForceOneAestheticsDLP3Walkthrough](PracticeForceOneAestheticsDLP3Walkthrough) | 10,988 B | 2026-08-29 |

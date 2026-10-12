@@ -79,6 +79,9 @@ This wiki contains comprehensive architectural, clinical, operational, and devel
 * **[PracticeForceOneDLP1ADeepDiveWalkthrough](PracticeForceOneDLP1ADeepDiveWalkthrough)** — Full portal registration to human review gate.
 * **[PracticeForceOneDLP2DeepDiveWalkthrough](PracticeForceOneDLP2DeepDiveWalkthrough)** — Demonstration at ReCenter Oasis (first neurotoxin treatment, Good Faith Exam, product-lot tracking).
 * **[PracticeForceOneDLP2ADeepDiveWalkthrough](PracticeForceOneDLP2ADeepDiveWalkthrough)** — Aesthetics portal registration to human review gate.
+* **[PracticeForceOneDLP66Script](PracticeForceOneDLP66Script)** — **DLP Scenario 66 Master Training Specification**: Elena Vance aesthetic forms multi-form clinical lifecycle (Revision 10/11/2026, Paper Consent Blocker `REG-SCR-19`, 36U Botox + 1.0 mL Restylane Kysse, Square Terminal POS settlement).
+* **[PracticeForceOneDLP-SCR-66DeepDiveWalkthrough](PracticeForceOneDLP-SCR-66DeepDiveWalkthrough)** — Elena Vance deep dive walkthrough (Aesthetic Forms in Encounter & Paper Treatment Consent Clearance).
+* **[PracticeForceOneAestheticsDLP66Walkthrough](PracticeForceOneAestheticsDLP66Walkthrough)** — Aesthetics DLP 66 multi-form encounter clinical walkthrough.
 
 ---
 
