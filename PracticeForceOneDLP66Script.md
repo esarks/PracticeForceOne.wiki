@@ -257,6 +257,46 @@
 * **Actor**: Front Desk Coordinator
 * **Stimulus**: Click `#kanbanDetail a:has-text("Review registration")` (or `#kanbanDetail button:has-text("Review registration")`)
 * **Response**: Navigates to Registration Review Workstation (`/ui/cf.html?formType=portal_users_cf&action=review&recordId=<portalUserId>&practiceId=...`).
+* **Rendered View**: Workstation renders header `Record` (`Configuration: Portal User (default) v1.1`) with primary actions `Save Changes`, `Create Patient / Chart`, `Mark Registration Reviewed`, and secondary navigation tabs `Portal Account & Registration Review`, `Encounter Work 7`, and `Encounter Consents`.
+
+---
+
+### 🧠 Clinical & Architectural Reasoning: How Did We Got Here and Why Every Decision Was Made
+
+#### 1. Provenance: How Did We Get to This Workstation Screen?
+The workstation view (`Configuration: Portal User (default) v1.1`) represents the critical bridge between unverified remote patient intake and clinical chart establishment:
+1. **Remote Intake Submission (Stage 1)**: Patient Elena Vance navigated the 7-screen patient self-service portal remotely from home. She entered her demographic identity, residential address, fee-for-service cosmetic terms, aesthetic history, clinical safety affirmations, and aesthetic rejuvenation goals.
+2. **Statutory Blocker Activation (Screen 7)**: On Screen 7 (Consents), Elena checked the required media release ("Images may show my face") and completion affirmations on camera. However, under General Outpatient Treatment Consent, **she selected physical paper consent verification at the clinic** rather than signing electronically.
+3. **Automated Screening Evaluation**: Upon submission, the PracticeForceOne Dynamic Screening Engine evaluated the package and flagged **Statutory Blocker `[REG-SCR-19]`** (*Paper General Treatment Consent Verification Required*).
+4. **Kanban Ingestion (Lane 2)**: The intake packet was ingested into **Lane 2: Registration Review (`review_registration`)** on the front-desk Control Tower, tagged with the active red blocker chip.
+5. **Workstation Launch**: Front Desk Coordinator Sarah Jenkins clicked Elena Vance's card in Lane 2 to open the drawer and selected **"Review registration"**, landing directly on the `Record` workstation shown in the verification record.
+
+#### 2. Visual Context & Workstation Component Breakdown
+The rendered review screen provides dedicated clinical governance controls:
+* **Primary Action Toolbar**:
+  * `Create Patient / Chart` (Primary Blue): Mints the master EHR chart UUID and promotes structured intake data into PostgreSQL.
+  * `Mark Registration Reviewed`: Attests administrative demographic vetting and authorizes the record for calendar scheduling.
+  * `Save Changes` & `Send Missing Forms to Portal`: Administrative tools to update records or request supplementary documentation.
+  * `Open Patient Chart` & `Kanban`: Cross-navigation shortcuts to the clinical EHR and master operations board.
+* **Secondary Navigation**:
+  * `Portal Account & Registration Review` (Active Tab): Displays portal credentials, contact details, and screening warnings.
+  * `Encounter Work 7`: Displays the 7 clinical encounter forms (GFE, Aesthetic Consult, Photography, Neurotoxin, Dermal Filler, IV Therapy, Discharge).
+  * `Encounter Consents`: Displays statutory consent state and media tiers.
+* **Screening Alerts & Encounter Warnings Panel**:
+  * `Appointment Screening Clearance` toggle: Visual indicator of overall screening clearance state.
+  * `Hard Gate Blockers (Must resolve before scheduling)`: Identifies active statutory blockers (`REG-SCR-19`).
+  * `Pre-Encounter Clinical Safety Advisories`: Carries clinical history notes forward to rooming and provider intake.
+
+#### 3. Clinical Decisions & Rationale at This Workstation
+
+| Decision Point | Clinical & Administrative Action | Medical-Legal Rationale & Governing Standard |
+|---|---|---|
+| **Blocker `REG-SCR-19` Handling** | **PRESERVE BLOCKER** (Do NOT clear) | **Oklahoma Medical Practice Act (59 O.S. § 480 & Okla. Admin. Code § 435:10-7-11)**: Elena is registering remotely prior to the visit. Staff cannot attest to inspecting a physical paper document with a wet-ink signature or matching government photo ID until the patient physically presents at the clinic front desk. Clearing the blocker remotely would constitute a fraudulent/invalid legal attestation. |
+| **Chart Creation** | **Click `Create Patient / Chart`** | **Single Front Door Architecture**: PracticeForceOne requires clinical charts to be minted directly from patient portal intake. This creates the permanent `patients` table record (`patient_id` UUID) in PostgreSQL, establishes identity linkage, and transfers allergies, medical conditions, and Fitzpatrick skin typing directly into the EHR without manual transcription errors. |
+| **Registration Review** | **Click `Mark Registration Reviewed`** | **Administrative Intake Clearance**: Staff certifies that all demographic fields, residential addresses, emergency contacts, and payment agreements are complete and valid. This authorizes the card to progress from Lane 2 to **Lane 3: Appointment Needed (`patient_needs_schedule`)**, unblocking the master scheduling grid. |
+| **Downstream Quarantine Invariant** | **Blocker Carried Forward to Arrival** | **Zero-Failure Gate Architecture**: Because `REG-SCR-19` remains active, when Elena arrives for her scheduled appointment, the system automatically intercepts the card and routes it into **Lane 5: Intake Incomplete (`intake_incomplete`)** with a `0m` wait clock reset. The patient is hard-blocked from being roomed or injected until staff conducts the physical in-person inspection and executes on-camera clearance at Check-In (Lane 6). |
+
+---
 
 ### Step 2.4: Inspect Demographics & Active Statutory Blocker (Blocker Preserved)
 * **Actor**: Front Desk Coordinator

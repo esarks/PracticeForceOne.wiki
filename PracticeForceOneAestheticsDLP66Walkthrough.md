@@ -40,11 +40,20 @@ Elena completes the 7-step aesthetic intake package on the patient portal:
 - Consents: Acknowledges HIPAA Privacy Notice, confirms photo consent ("Images may show my face"), selects physical paper general treatment consent verification, and confirms submission.
 - System State: Card lands in Lane 2 (Registration Review) with `[REG-SCR-19]` active.
 
-### Step 2: Front Desk Registration Review
-Sarah reviews the registration package:
-- Demographics and contact info verified.
-- Confirms blocker `REG-SCR-19` is properly attached and intentionally preserved until in-person arrival.
-- Card advances to Lane 3 / Lane 4 (Needs Scheduling / Scheduled).
+### Step 2: Front Desk Registration Review & Governance Decisions
+From Lane 2 (`review_registration`), Sarah Jenkins clicks Elena Vance's card and opens the **Registration Review Workstation (`Configuration: Portal User (default) v1.1`)**. Here, three distinct clinical and administrative decisions are executed:
+
+1. **Decision A — Blocker Preservation (Medical-Legal Compliance)**:
+   - **Action**: Blocker `[REG-SCR-19]` is **strictly preserved and NOT cleared**.
+   - **Reasoning**: Under Oklahoma administrative governance (59 O.S. § 480 & Okla. Admin. Code § 435:10-7-11), informed consent cannot be attested without verified physical document execution. Because Elena registered remotely from home, staff cannot attest to inspecting a physical paper document with a wet-ink signature or matching government photo ID until the patient physically presents at the clinic. Clearing the blocker remotely would constitute a fraudulent/premature legal attestation.
+2. **Decision B — Master Clinical Chart Creation (`Create Patient / Chart`)**:
+   - **Action**: Sarah clicks the primary blue **`Create Patient / Chart`** button.
+   - **Reasoning**: In PracticeForceOne architecture, the clinical EHR chart is minted directly from the self-service portal registration (single front door). This creates the master `patients` table record in PostgreSQL (`patient_id` UUID), links the portal user identity, and promotes structured intake data (allergies, medical conditions, Fitzpatrick skin typing) directly into the EHR without manual transcription errors.
+3. **Decision C — Registration Review Authorization (`Mark Registration Reviewed`)**:
+   - **Action**: Sarah clicks **`Mark Registration Reviewed`**.
+   - **Reasoning**: Staff certifies that all demographic, residential, and emergency contact details are complete and validated. This unblocks the workflow engine, advancing the card from Lane 2 to **Lane 3: Appointment Needed (`patient_needs_schedule`)** while **keeping the blocker attached**.
+4. **Downstream Safety Invariant (Arrival Quarantine)**:
+   - Because `REG-SCR-19` was preserved, when Elena subsequently arrives on clinic day, the board intercepts the card and routes it into **Lane 5: Intake Incomplete (`intake_incomplete`)** with an arrival wait timer reset to `0m`. Elena cannot be roomed or treated until staff physically inspects the executed paper consent and driver's license at Check-In (Lane 6).
 
 ### Step 3: Master Scheduling
 - Provider: Dr. Ravi Sundaram, MD
