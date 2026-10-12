@@ -307,33 +307,51 @@ The rendered review screen provides dedicated clinical governance controls:
 * **Response**: Demographics verified; active screening blocker `REG-SCR-19` is preserved.
 * **CRITICAL CLINICAL INVARIANT**: Blocker is **NOT** cleared at this stage. Because the patient registered remotely and has not yet arrived at the facility, statutory compliance cannot be attested in advance. Blocker remains strictly active.
 
-### Step 2.5: Click Create Patient / Chart Action Button
+### Step 2.5: Click Create Patient / Chart Action Button & Return to Kanban
 * **Actor**: Front Desk Coordinator
 * **Stimulus**: Click `button#btnCreatePatientChart, button:has-text("Create Patient / Chart")`
 * **Response**:
   * Network: `POST /api/admin/portal-users/<id>/create-patient` creates permanent patient EHR in PostgreSQL with verified demographics and contact numbers.
-  * Registration is marked reviewed.
-  * System redirects back to `/ui/kanban.html`.
-  * **Card Progression**: Elena Vance card advances to **Lane 3: Appointment Needed** (`patient_needs_schedule`) with `[REG-SCR-19]` blocker intact.
+  * Registration is marked reviewed and the establishment request is promoted to `review_status = 'approved'`.
+  * System transitions back to `/ui/kanban.html?practiceId=...&date=2026-10-11`.
+  * **Card Progression**: Elena Vance's card visibly advances to **Lane 3: Appointment Needed** (`patient_needs_schedule`), displaying the alert chip `▲ 1 Screening Blocker: [REG-SCR-19] Paper General Consent Verification Required`.
 * **Narration**: *"Sarah clicks the card to inspect the intake details in the registration. In strict adherence to clinic governance, Sarah preserves the blocker, reviews all submitted demographic and consent data, and establishes the clinical chart."*
 
 ---
 
-## Stage 3: Master Scheduling (Contiguous Gap Score Engine)
+## Stage 3: Master Scheduling (Contiguous Gap Score Engine) via Kanban Drawer
 
-> ### 🔒 [SYNC-BARRIER: scene_04_master_scheduling & scene_05_schedule_confirm] · Dwell: ~9.3s + ~7.8s
-> * **Visual Anchor**: Master Scheduling Grid (`appointments_cf`) — Sunday, October 11, 2026.
+> ### 🔒 [SYNC-BARRIER: scene_04_master_scheduling & scene_05_schedule_confirm] · Dwell: ~8.5s + ~6.6s
+> * **Visual Anchor**: Kanban Board Lane 3 (`patient_needs_schedule`) ➔ Slide-out `#kanbanDetail` Drawer ➔ Master Scheduling Grid (`appointments_cf`) — Sunday, October 11, 2026.
 > * **Zero Pause Rule**: Provider, service type, date, and slot are selected immediately upon entry without idle delay.
+> * **🔒 CLINICAL GOVERNANCE INVARIANT: STRICT PROHIBITION OF DIRECT URL NAVIGATION**:
+>   Under PracticeForceOne Clinical Operating Governance, clinic coordinators are **strictly prohibited** from jumping directly between workstation URLs or using browser bookmarks to bypass the Kanban board.
+>   Every appointment scheduling event must originate from the patient's card drawer in Lane 3:
+>   1. The coordinator must view the card in Lane 3: Appointment Needed.
+>   2. The coordinator must click the card to slide open the right-hand `#kanbanDetail` drawer.
+>   3. The coordinator must click `[ Schedule appointment ]` inside the drawer.
+>   This traversal requirement preserves the clinical audit trail, enforces role-based access logging, ensures that active screening blockers (`REG-SCR-19`) are propagated into the scheduling state machine, and provides complete visual accountability in training and regulatory reviews.
 
-### Step 3.1: Click Elena Vance Card in Lane 3: Appointment Needed
-* **Actor**: Front Desk Coordinator
-* **Stimulus**: Click `section[data-lane="patient_needs_schedule"] .kanban-card:has-text("Elena")`
-* **Response**: Detail drawer opens displaying `[ Schedule Appointment ➔ ]`.
+### Step 3.1: Locate and Click Elena Vance Card in Lane 3: Appointment Needed
+* **Actor**: Front Desk Coordinator (Sarah Jenkins)
+* **Stimulus**: Move virtual cursor to Lane 3 and click Elena Vance's visit card:
+  `section[data-lane="patient_needs_schedule"] .kanban-card:has-text("Elena")`
+* **Response**:
+  * Elena Vance's card highlights with an active focus border.
+  * Right detail drawer (`#kanbanDetail`) slides smoothly into view.
+  * Drawer header displays patient name `Elena Vance`, DOB `04/12/1988`, and phone `(405) 555-0166`.
+  * Drawer body renders the `Scheduling` context block with the prominent blue action button:
+    `<a class="btn btn-secondary" href="...">Schedule appointment</a>`
 
-### Step 3.2: Click Schedule Appointment Button
+### Step 3.2: Click Schedule Appointment Inside Detail Drawer
 * **Actor**: Front Desk Coordinator
-* **Stimulus**: Click `#kanbanDetail a:has-text("Schedule appointment")`
-* **Response**: Master Scheduling workstation opens (`/ui/cf.html?formType=appointments_cf&action=schedule&source=kanban&patientId=<id>&practiceId=<practiceId>&date=2026-10-11`).
+* **Stimulus**: Move cursor to detail drawer and click action button:
+  `#kanbanDetail a:has-text("Schedule appointment"), #kanbanDetail button:has-text("Schedule appointment")`
+* **Response**:
+  * Browser traverses from Kanban to the Master Scheduling Workstation:
+    `/ui/cf.html?formType=appointments_cf&action=schedule&source=kanban&patientId=<id>&practiceId=<practiceId>&date=2026-10-11`
+  * Pre-populates patient identity context (`patientId = 2d42c1d6-...`), facility context (`practiceId`), and date context (`2026-10-11`).
+  * Renders `Gap Score™ Clinical Scheduling Workstation` with provider selection dropdown, service modality selector, and contiguous appointment timeline.
 * **Narration**: *"Sarah navigates to Master Scheduling to book an appointment with Doctor Ravi Sundaram for today's date using the Contiguous Gap Score scheduling engine."*
 
 ### Step 3.3: Select Attending Provider: Dr. Ravi Sundaram, MD

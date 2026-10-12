@@ -55,11 +55,19 @@ From Lane 2 (`review_registration`), Sarah Jenkins clicks Elena Vance's card and
 4. **Downstream Safety Invariant (Arrival Quarantine)**:
    - Because `REG-SCR-19` was preserved, when Elena subsequently arrives on clinic day, the board intercepts the card and routes it into **Lane 5: Intake Incomplete (`intake_incomplete`)** with an arrival wait timer reset to `0m`. Elena cannot be roomed or treated until staff physically inspects the executed paper consent and driver's license at Check-In (Lane 6).
 
-### Step 3: Master Scheduling
-- Provider: Dr. Ravi Sundaram, MD
-- Service: Aesthetic Consultation & Multi-Zone Treatment
-- Date: Sunday, October 11, 2026
-- Room: Treatment Room 1
+### Step 3: Master Scheduling via Kanban Drawer Traversal
+- **Strict Prohibition of Direct URL Navigation**: Coordinators are strictly prohibited from bypassing the Kanban board via direct URLs or bookmarks. To maintain audit integrity, lane state tracking, and blocker linkage, scheduling must be launched directly through the patient's Kanban card.
+- **Workflow Traversal**:
+  1. Sarah returns to the Kanban board where Elena Vance's card arrives in **Lane 3: Appointment Needed (`patient_needs_schedule`)** with the red blocker chip intact.
+  2. Sarah clicks the card in Lane 3, which slides open the right-hand `#kanbanDetail` drawer.
+  3. Sarah clicks the primary `[ Schedule appointment ]` action button inside the drawer.
+  4. The drawer initiates transition into the Master Scheduling Workstation (`appointments_cf`) with patient and practice context pre-populated.
+- **Scheduling Configuration (Gap Score Engine)**:
+  - Provider: Dr. Ravi Sundaram, MD
+  - Service: Aesthetic Consultation & Multi-Zone Treatment (60 min)
+  - Date: Sunday, October 11, 2026
+  - Contiguous Slot: Immediate first available slot selected without pause.
+  - Confirmation: Sarah clicks "Confirm Appointment"; card advances to **Lane 4: Ready for Visit (`patient_scheduled`)**.
 
 ### Step 4: Arrival & Intake Quarantine
 - Patient arrives at clinic.
