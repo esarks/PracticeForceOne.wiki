@@ -1,16 +1,24 @@
-# PracticeForceOne — Practice Configuration
+# PracticeForceOne — Practice Configuration & Blueprint Trees
 
-**Last reviewed: 2026-07-24**
+**Last reviewed: 2026-10-15**
 
-**What it is:** a **generic, per-practice configuration console**. It's *one* screen that renders a **schema**
+> 🌳 **Looking for the 4-Layer Versioned Configuration Tree, Feature-Pack Mixins & How to Create Tree Variants?**
+> - **Console URL:** `/ui/cf-editor.html?mode=policy` · **Menu:** **Admin → Practice Config & Blueprints** (and **System → Practice Config & Blueprints**)
+> - **Release & Diff Manager:** `/ui/cf.html` → **🌿 Blueprints & Versions** toolbar button
+> - **Full Architectural & Operator Guide:** See **[PracticeForceOneConfigurationTrees](PracticeForceOneConfigurationTrees)** and **[Architecture10132026](Architecture10132026)** (§6.4–§6.8) for complete documentation on Base Configuration Trees (`OasisBaseline@1.0.0`, `@pfo/tree-medical-primary@1.0.0`), Cross-Tree Feature-Pack Mixins (`@pfo/pack-aesthetic-injectables@1.0.0`, `@pfo/pack-cashpay-pos@1.0.0`, `@pfo/pack-medical-insurance@1.0.0`), Thin Practice Deltas (`practice_config_deltas`), Materialized Effective Configs (`effective_engine_configs`), and step-by-step instructions for creating new tree variants.
+
+---
+
+**What this page covers (`Practice Defaults` schema console):** a **generic, per-practice configuration console**. It's *one* screen that renders a **schema**
 (sections + fields) for any group of practice settings, backed by the per-practice × stage definition engine.
 Its first schema is **Practice Defaults** — the practice-wide behavior toggles eCW calls the *Practice Defaults*
 console (ECW **AD-7 / AD-23**). Because the console is schema-driven, the other eCW admin consoles (Global Alerts,
 Mandatory Fields, Vitals Config, Security Settings…) become **new schemas, not new screens**.
 
-- **URL:** `/ui/practice-config.html` · **Menu:** System → **Practice Configuration** (admin only)
-- **Storage:** `engine_configs`, `config_type='practice_defaults'` (one config_type per schema), `key='default'`,
-  scoped **per practice × stage** (see *Per-practice lifecycle*). Values are a single JSON object of settings.
+- **URL:** `/ui/practice-config.html` (and `/ui/cf.html?formType=practice_config_cf`) · **Menu:** Admin / System → **Practice Configuration CF**
+- **Blueprint & Policy Builder URL:** `/ui/cf-editor.html?mode=policy` · **Menu:** Admin / System → **Practice Config & Blueprints**
+- **Storage:** `engine_configs`, `config_type='practice_defaults'` and `config_type='behavior_policy'` / `config_type='lifecycle_rules'`, `key='default'`,
+  scoped **per practice × stage** and compiled into `effective_engine_configs`.
 - **Owner:** AgentUI (console + schemas). The per-practice engine is stewarded by AgentPlatform.
 
 > **Platform idea:** these are *definitions*, not code. Nothing is a hand-built settings page — the console reads a

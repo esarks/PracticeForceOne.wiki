@@ -112,6 +112,9 @@ This wiki contains comprehensive architectural, clinical, operational, and devel
 
 ## ⚙️ Configuration, Menus & Administration (PFO CF System)
 
+* 🌳 **[PracticeForceOneConfigurationTrees](PracticeForceOneConfigurationTrees)** — **4-Layer Configuration Trees, Feature-Pack Mixins & Tree Variants Guide**: Complete architectural & operator guide explaining how Base Configuration Trees (`OasisBaseline@1.0.0`, `@pfo/tree-medical-primary@1.0.0`), Cross-Tree Feature-Pack Mixins, Thin Practice Deltas (`practice_config_deltas`), and Materialized Effective Configs (`effective_engine_configs`) work, plus step-by-step instructions for creating and publishing new tree variants via the UI, REST API, or SQL.
+* 🏛️ **[Architecture10132026](Architecture10132026)** — **Master Platform & Configuration Tree Architecture Specification (Oct 2026)**: End-to-end architecture specification including Sections 6.4–6.8 on the Versioned Hierarchical Configuration Tree, Declarative Clinical Scales (`GAP-2`), Visual Policy & `JSONLogic` Rules Builder (`GAP-3`), and Minimal JSON-Patch Diffing (`GAP-4`).
+* **[PracticeForceOnePracticeConfiguration](PracticeForceOnePracticeConfiguration)** — Per-practice configuration console (`Practice Config & Blueprints` `/ui/cf-editor.html?mode=policy` and `Practice Configuration CF`).
 * **[PracticeForceOneCFInventory](PracticeForceOneCFInventory)** — Complete inventory of every configurable form, field schema, and active database configuration.
 * **[PracticeForceOneSystemConfigurationGuide](PracticeForceOneSystemConfigurationGuide)** — What is configurable, where definitions reside, how runtime resolution occurs, and administrative governance.
 * **[PracticeForceOneConfigurationPromotion](PracticeForceOneConfigurationPromotion)** & **[PracticeForceOneConfigurationPromotionErrata](PracticeForceOneConfigurationPromotionErrata)** — Safe promotion channel for moving configurations from development/staging to production.
