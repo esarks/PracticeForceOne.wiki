@@ -85,7 +85,7 @@ To remain fully compliant while scaling, the recommended corporate structure is 
 
 ### B. Financial Segregation & Revenue Cycle Management
 
-Co-mingling cash-pay wellness transactions with insurance receivables creates catastrophic accounting errors, audit penalties, and sales tax compliance failures.
+Co-mingling cash-pay wellness transactions with insurance receivables creates accounting errors, audit penalties, and sales tax compliance failures.
 
 | Dimension | ReCenter Oasis (Aesthetics) | ReCenter Medical (Clinical) |
 | :--- | :--- | :--- |
@@ -94,7 +94,7 @@ Co-mingling cash-pay wellness transactions with insurance receivables creates ca
 | **Billing Formats** | POS itemized receipts, cosmetic quotes | HIPAA EDI 837P Professional Claims & 835 Remittances |
 | **Tax Identification** | Oasis FEIN & State Sales Tax Registration | Medical P.C. FEIN & State Professional Entity ID |
 | **NPI Requirements** | Optional for cash-pay; used for Medical Director | Mandatory Type 1 (Individual) + Type 2 (Group NPI) |
-| **Sales Tax Handling** | **Taxable:** Retail cosmeceuticals, OTC skincare, retail retail products subject to state/local sales tax. | **Tax-Exempt:** Medical consultations, skin cancer screenings, biopsies, and medically necessary treatments. |
+| **Sales Tax Handling** | **Taxable:** Retail cosmeceuticals, OTC skincare, retail products subject to state/local sales tax. | **Tax-Exempt:** Medical consultations, skin cancer screenings, biopsies, and medically necessary treatments. |
 | **Bank Accounts** | Oasis Operating Account & Cash Depository | Medical P.C. Operating Account & Lockbox |
 
 **PF1 Architectural Enforcement:**
@@ -164,7 +164,7 @@ HIPAA Privacy Rule (45 CFR § 164.502(b)) mandates that workforce members access
 
 PF1 balances Minimum Necessary with Clinical Patient Safety:
 - **Baseline Clinical Lists (Shared for Safety):**
-  - Severe allergies (e.g., Lidocaine, topical anesthetics, latex, egg protein/albumin in Dysport).
+  - Severe allergies (e.g., Lidocaine, topical anesthetics, latex, albumin/egg protein in Dysport).
   - Current medications (e.g., blood thinners, Accutane/Isotretinoin, immunosuppressants).
   - Contraindications (e.g., active keloid scarring, neuromuscular disorders, pregnancy/lactation).
   - *Rationale:* If a patient is diagnosed with an active skin infection or prescribed anticoagulants at ReCenter Medical, an injector at ReCenter Oasis **must** see this alert to prevent chairside vascular occlusion, hematoma, or infection.
@@ -358,219 +358,351 @@ When Dr. Marchand or an aesthetic injector opens Elena Vance's master chart, the
 
 ---
 
-## 8. Database Schema Assessment & DDL Migrations
+## 8. Database Architecture & Phased Implementation Plan
 
-### Current Database State (Schema Version 138)
-- `organizations`: Exists as top-level entity (`id`, `name`, `tax_id`, `created_at`).
-- `practices`: Exists with `organization_id UUID REFERENCES organizations(id)`.
-- `appointments`: Contains `practice_id UUID NOT NULL REFERENCES practices(id)`.
-- `encounters`: Contains `practice_id UUID NOT NULL REFERENCES practices(id)`, `patient_id`, `provider_id`.
-- `users`: Contains `organization_id UUID` and `practice_ids TEXT` / `preferred_practice_id UUID`.
-- **`patients` Table Gap:** Currently contains `practice_id UUID NOT NULL`, but **lacks `organization_id`**. This forces patients to belong strictly to a single practice rather than the overarching enterprise organization.
+### A. The Three Database Tiers
 
-### Proposed Migration: `V139__organization_patient_unification.sql`
+In this architecture, database tables are never crudely duplicated per clinic (e.g., there are no separate `patients_oasis` or `patients_med` tables). Instead, tables fall into **three architectural tiers** based on their foreign key scoping:
 
-```sql
--- ============================================================================
--- Migration V139: Multi-Practice Organization & Patient Pool Unification
--- Target Database: claimsprocessing (DEV), claimsprocessing_int (INT), Cloud SQL (PROD)
--- ============================================================================
-
-BEGIN;
-
--- 1. Add organization_id to patients table
-ALTER TABLE patients 
-  ADD COLUMN IF NOT EXISTS organization_id UUID REFERENCES organizations(id);
-
--- 2. Backfill organization_id on existing patients using their current practice's organization
-UPDATE patients p
-SET organization_id = pr.organization_id
-FROM practices pr
-WHERE p.practice_id = pr.id
-  AND p.organization_id IS NULL;
-
--- 3. Enforce NOT NULL constraint once backfilled
-ALTER TABLE patients 
-  ALTER COLUMN organization_id SET NOT NULL;
-
--- 4. Retain practice_id on patients as primary_practice_id (home clinic registration)
--- Rename or maintain alias for backwards compatibility
-COMMENT ON COLUMN patients.practice_id IS 'Home/originating practice where patient was first registered';
-
--- 5. Add organization_id to appointments and encounters for multi-tier indexing
-ALTER TABLE appointments
-  ADD COLUMN IF NOT EXISTS organization_id UUID REFERENCES organizations(id);
-
-UPDATE appointments a
-SET organization_id = pr.organization_id
-FROM practices pr
-WHERE a.practice_id = pr.id
-  AND a.organization_id IS NULL;
-
-ALTER TABLE encounters
-  ADD COLUMN IF NOT EXISTS organization_id UUID REFERENCES organizations(id);
-
-UPDATE encounters e
-SET organization_id = pr.organization_id
-FROM practices pr
-WHERE e.practice_id = pr.id
-  AND e.organization_id IS NULL;
-
--- 6. Performance Indices for Enterprise EMPI Lookups
-CREATE INDEX IF NOT EXISTS idx_patients_org_lookup 
-  ON patients (organization_id, LOWER(last_name), LOWER(first_name), date_of_birth);
-
-CREATE INDEX IF NOT EXISTS idx_patients_org_patient_number 
-  ON patients (organization_id, patient_number);
-
-CREATE INDEX IF NOT EXISTS idx_appointments_practice_date 
-  ON appointments (practice_id, appointment_date, status);
-
-CREATE INDEX IF NOT EXISTS idx_encounters_patient_timeline 
-  ON encounters (patient_id, service_date DESC, practice_id);
-
-CREATE INDEX IF NOT EXISTS idx_appointments_provider_conflict 
-  ON appointments (provider_id, appointment_date, start_time, end_time)
-  WHERE status NOT IN ('cancelled', 'rescheduled');
-
--- 7. Audit log support for cross-practice PHI access events
-ALTER TABLE audit_log
-  ADD COLUMN IF NOT EXISTS target_practice_id UUID REFERENCES practices(id),
-  ADD COLUMN IF NOT EXISTS is_cross_practice BOOLEAN DEFAULT FALSE;
-
-CREATE INDEX IF NOT EXISTS idx_audit_log_cross_practice 
-  ON audit_log (org_id, is_cross_practice, created_at DESC) 
-  WHERE is_cross_practice = TRUE;
-
-COMMIT;
+```
+┌────────────────────────────────────────────────────────────────────────┐
+│ 1. ORGANIZATION-LEVEL TABLES (Enterprise Boundary: `organization_id`)   │
+│    Data that belongs to the patient or company regardless of clinic    │
+│    Examples: organizations, patients (EMPI), users, audit_log, payers  │
+└───────────────────────────────────┬────────────────────────────────────┘
+                                    │
+          ┌─────────────────────────┴─────────────────────────┐
+          ▼                                                   ▼
+┌───────────────────────────────────┐   ┌───────────────────────────────────┐
+│ 2. PRACTICE-SPECIFIC TABLES       │   │ 2. PRACTICE-SPECIFIC TABLES       │
+│    ReCenter Oasis (`practice_id`) │   │    ReCenter Medical (`practice_id`)│
+│    - appointments                 │   │    - appointments                 │
+│    - practice_locations (rooms)   │   │    - practice_locations (rooms)   │
+│    - encounters (notes & vector)  │   │    - encounters (SOAP & biopsies) │
+│    - workflow_board (Kanban state)│   │    - workflow_board (Kanban state)│
+│    - inventory_lots & vaults      │   │    - inventory_lots & vaults      │
+│    - pos_transactions (Stripe POS)│   │    - claims (EDI 837P / 835)      │
+│    - service_catalogues / packages│   │    - fee_schedules / contracts    │
+└───────────────────────────────────┘   └───────────────────────────────────┘
+                                    ▲
+                                    │
+┌───────────────────────────────────┴────────────────────────────────────┐
+│ 3. BRIDGE / MEMBERSHIP TABLES                                          │
+│    Governs which providers, staff, and patients cross between clinics  │
+│    - users.practice_ids / user_practices (staff practice entitlements) │
+│    - provider_practice_schedules (clinic hours per facility)           │
+│    - patient_practices (clinic memberships & originating tags)         │
+└────────────────────────────────────────────────────────────────────────┘
 ```
 
 ---
 
-## 9. Codebase & API Architecture Assessment & Concrete Recommendations
+### B. Phased Database Rollout Plan
 
-### A. Patient Search & Directory API (`PatientRoutes.script`)
+To preserve live clinical uptime and maintain 100% database parity across **DEV (`:8080`) ➔ INT (`:8090`) ➔ PROD (`Cloud SQL`)**, the database rollout follows four distinct phases:
 
-#### Current Behavior
-Currently, `GET /api/patients` enforces strict single-practice isolation via:
-```java
-String plScopePredicate = com.claimsprocessing.util.PracticeScope.scopePredicateForActivePractice(plActivePractice, "PRACTICE_ID");
-```
-If an aesthetic receptionist searches for "Elena Vance", but Elena was initially registered at ReCenter Medical, she is not returned in the search results. This causes front-desk staff to create a duplicate patient record.
+#### Phase DB-1: Non-Breaking Additive Migrations & Data Backfill
+* **Objective:** Introduce `organization_id` columns and bridge tables without invalidating existing application queries.
+* **Actions:**
+  1. Add nullable `organization_id UUID REFERENCES organizations(id)` to `patients`, `appointments`, and `encounters`.
+  2. Execute backfill script populating `organization_id` from each record's existing `practice_id`:
+     ```sql
+     UPDATE patients p
+     SET organization_id = pr.organization_id
+     FROM practices pr
+     WHERE p.practice_id = pr.id AND p.organization_id IS NULL;
+     ```
+  3. Create the `patient_practices` membership bridge table:
+     ```sql
+     CREATE TABLE IF NOT EXISTS patient_practices (
+       id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+       organization_id UUID NOT NULL REFERENCES organizations(id),
+       patient_id UUID NOT NULL REFERENCES patients(id) ON DELETE CASCADE,
+       practice_id UUID NOT NULL REFERENCES practices(id),
+       is_primary BOOLEAN DEFAULT FALSE,
+       admitted_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+       UNIQUE (patient_id, practice_id)
+     );
+     ```
+  4. Seed initial `patient_practices` rows from current `patients.practice_id`.
 
-#### Recommended Code Change
-Support an enterprise search mode (`?scope=organization` or `?crossClinic=true`):
-1. **Default Directory View (`GET /api/patients`):** Continues to scope to the active practice directory (`WHERE practice_id = :activePracticeId`) so the daily clinic roster remains clean and uncluttered.
-2. **Explicit Enterprise Search (`GET /api/patients?search=Vance&scope=organization`):**
-   - Scopes to `WHERE organization_id = :callerOrgId`.
-   - Returns the master patient record along with an array of practice memberships.
-   - Front-end displays: *"Elena Vance (Registered at ReCenter Medical) — [Admit to ReCenter Oasis]"*.
-   - Clicking "Admit" adds Oasis to the patient's active clinic memberships without creating a duplicate database record.
+#### Phase DB-2: Constraints, Foreign Keys & Enterprise EMPI Indexing
+* **Objective:** Enforce referential integrity, prevent orphaned clinic records, and optimize high-throughput search queries.
+* **Actions:**
+  1. Set `ALTER TABLE patients ALTER COLUMN organization_id SET NOT NULL;`.
+  2. Set `ALTER TABLE appointments ALTER COLUMN organization_id SET NOT NULL;`.
+  3. Set `ALTER TABLE encounters ALTER COLUMN organization_id SET NOT NULL;`.
+  4. Create composite performance indices:
+     ```sql
+     -- Enterprise EMPI fast patient search
+     CREATE INDEX IF NOT EXISTS idx_patients_org_lookup 
+       ON patients (organization_id, LOWER(last_name), LOWER(first_name), date_of_birth);
 
-```java
-// PatientRoutes.script: Enhanced Query Handling
-boolean enterpriseSearch = "organization".equalsIgnoreCase(requestedScope) && searchKeyword != null && !searchKeyword.trim().isEmpty();
+     CREATE INDEX IF NOT EXISTS idx_patients_org_patient_number 
+       ON patients (organization_id, patient_number);
 
-if (enterpriseSearch) {
-    // Scoped to caller's verified organization
-    whereClause = "ORGANIZATION_ID = '" + com.claimsprocessing.util.SqlSafe.lit(orgId) + "' "
-                + "AND (LOWER(FIRST_NAME) LIKE '%" + safeKeyword + "%' OR LOWER(LAST_NAME) LIKE '%" + safeKeyword + "%' OR PATIENT_NUMBER = '" + safeKeyword + "') "
-                + "AND COALESCE(IS_ACTIVE, true) = true";
-} else {
-    // Standard daily practice directory
-    whereClause = "PRACTICE_ID = '" + safeActivePracticeId + "' AND COALESCE(IS_ACTIVE, true) = true";
-}
-```
+     -- Isolated practice-level daily operations
+     CREATE INDEX IF NOT EXISTS idx_appointments_practice_date 
+       ON appointments (practice_id, appointment_date, status);
 
-### B. Scheduling API & Provider Conflict Detection (`AppointmentRoutes.script`)
+     -- Longitudinal patient encounter timeline
+     CREATE INDEX IF NOT EXISTS idx_encounters_patient_timeline 
+       ON encounters (patient_id, service_date DESC, practice_id);
 
-When creating an appointment (`POST /api/appointments`):
-1. `practice_id` must match the current active clinic session.
-2. The server must validate that the assigned provider does not have an overlapping appointment at **any** clinic within the parent organization.
+     -- Cross-clinic provider availability collision guard
+     CREATE INDEX IF NOT EXISTS idx_appointments_provider_conflict 
+       ON appointments (provider_id, appointment_date, start_time, end_time)
+       WHERE status NOT IN ('cancelled', 'rescheduled');
+     ```
 
-```java
-// Cross-Clinic Provider Availability Check
-String conflictSql = "SELECT a.id, p.name AS practice_name "
-                   + "FROM appointments a "
-                   + "JOIN practices p ON a.practice_id = p.id "
-                   + "WHERE a.provider_id = ?::uuid "
-                   + "  AND a.status NOT IN ('cancelled', 'rescheduled') "
-                   + "  AND a.appointment_date = ?::date "
-                   + "  AND (a.start_time, a.end_time) OVERLAPS (?::time, ?::time)";
+#### Phase DB-3: Scoped Database Views & Row-Level Security (RLS)
+* **Objective:** Provide zero-leak abstraction layers for legacy queries while enabling optional PostgreSQL Row-Level Security.
+* **Actions:**
+  1. Create `v_practice_roster`:
+     ```sql
+     CREATE OR REPLACE VIEW v_practice_roster AS
+     SELECT p.*, pp.practice_id AS active_practice_id, pp.is_primary
+     FROM patients p
+     JOIN patient_practices pp ON p.id = pp.patient_id;
+     ```
+  2. Create `v_org_patient_search`:
+     ```sql
+     CREATE OR REPLACE VIEW v_org_patient_search AS
+     SELECT p.id, p.organization_id, p.patient_number, p.first_name, p.last_name, 
+            p.date_of_birth, p.gender, p.phone, p.email,
+            ARRAY_AGG(pp.practice_id) AS enrolled_practice_ids
+     FROM patients p
+     LEFT JOIN patient_practices pp ON p.id = pp.patient_id
+     GROUP BY p.id;
+     ```
 
-java.sql.PreparedStatement ps = conn.prepareStatement(conflictSql);
-ps.setString(1, requestedProviderId);
-ps.setDate(2, java.sql.Date.valueOf(apptDate));
-ps.setTime(3, java.sql.Time.valueOf(startTime));
-ps.setTime(4, java.sql.Time.valueOf(endTime));
-java.sql.ResultSet rs = ps.executeQuery();
-if (rs.next()) {
-    String conflictPractice = rs.getString("practice_name");
-    return jsonHelper.error("PROVIDER_CONFLICT", 
-        "Provider is already scheduled at " + conflictPractice + " during this time window.");
-}
-```
-
-### C. Kanban Board API (`workflow-runtime.js` & `KanbanRoutes.script`)
-
-The 12-Lane Kanban board already utilizes `practiceId` as its primary query parameter.
-**Invariant Enforcement:**
-- Reject any request to `/api/workflow/board` where `practiceId` is omitted or does not match `RequestContext.establishedPracticeId()`.
-- Ensure real-time WebSocket / SSE broadcast channels are partitioned by practice room (`/ws/kanban/{practiceId}`).
-
-### D. Chart Timeline API (`EncounterRoutes.script`)
-
-When fetching a patient's chart history (`GET /api/patients/{id}/chart`):
-1. Verify caller has authorization for the patient's `organization_id`.
-2. Return encounters grouped with metadata:
-   - `practice_id`
-   - `practice_name` (e.g. "ReCenter Oasis", "ReCenter Medical")
-   - `practice_type` (`aesthetic_cash` vs `clinical_insurance`)
-   - `badge_color` (`#7c3aed` purple vs `#2563eb` blue)
-   - `is_external_practice` (`true` if not equal to caller's current `activePracticeId`)
-3. If `is_external_practice` is true, write a cross-practice access audit record into `AUDIT_LOG`.
+#### Phase DB-4: Three-Tier Parity Certification
+* **Objective:** Ensure Schema Version **139** deploys cleanly across DEV, INT, and PROD with row-for-row parity.
+* **Actions:**
+  1. Apply DDL migration to DEV (`pfo-postgres:5432/claimsprocessing`).
+  2. Execute `pfo-int.ps1 stage -CopyDb` to sync to INT (`claimsprocessing_int`).
+  3. Certify INT automated integration tests.
+  4. Promote to Cloud SQL PROD via `node bin/copy-db-local-to-cloud.mjs --apply` and verify table counts across all 763 public tables.
 
 ---
 
-## 10. UI & Frontend Runtime Engineering Changes
+## 9. Code Implementation: Phased Engineering Roadmap
 
-### A. Global Header Practice Switcher (`sidebar.js`)
-Currently, `localStorage.getItem('practiceId')` is set manually in `practices.js`.
-In the production header:
-1. Render a persistent **Practice Switcher Pill** in the top navigation bar:
-   ```html
-   <div class="pfo-practice-switcher">
-     <span class="pfo-clinic-indicator">📍 Active Clinic:</span>
-     <select id="pfoHeaderPracticeSelect" class="pfo-select-pill">
-       <option value="recenter-oasis-uuid">✨ ReCenter Oasis (Aesthetics)</option>
-       <option value="recenter-med-uuid">🩺 ReCenter Medical (Clinical)</option>
-     </select>
-   </div>
+Building the code implementation requires targeted enhancements to backend routes, security middleware, and workstation controllers:
+
+```
+┌────────────────────────────────────────────────────────────────────────┐
+│ PHASE CODE-1: Auth & RequestContext Hardening                          │
+│ - RequestContext.script, RequestAuth.script, PracticeScope.script      │
+│ - Dual-claim JWT validation: org_id + active_practice_id               │
+└───────────────────────────────────┬────────────────────────────────────┘
+                                    │
+┌───────────────────────────────────┴────────────────────────────────────┐
+│ PHASE CODE-2: Patient Directory & Enterprise EMPI Search API           │
+│ - PatientRoutes.script: Default practice filter vs ?scope=organization │
+│ - Cross-practice patient admission endpoint                            │
+└───────────────────────────────────┬────────────────────────────────────┘
+                                    │
+┌───────────────────────────────────┴────────────────────────────────────┐
+│ PHASE CODE-3: Scheduling Engine & Cross-Clinic Collision Guard         │
+│ - AppointmentRoutes.script: Practice-scoped bookings                   │
+│ - Multi-clinic provider schedule conflict detection query              │
+└───────────────────────────────────┬────────────────────────────────────┘
+                                    │
+┌───────────────────────────────────┴────────────────────────────────────┐
+│ PHASE CODE-4: Kanban Board Isolation & WebSocket Partitioning          │
+│ - workflow-runtime.js, kanban-board-core.js, KanbanRoutes.script       │
+│ - Strict practiceId filtering & isolated WebSocket broadcast channels  │
+└───────────────────────────────────┬────────────────────────────────────┘
+                                    │
+┌───────────────────────────────────┴────────────────────────────────────┐
+│ PHASE CODE-5: Patient Chart Timeline & Clinical Badging Engine         │
+│ - EncounterRoutes.script, patient-chart-cf.js                          │
+│ - Longitudinal timeline with clinic color-coding & write-lockout       │
+└────────────────────────────────────────────────────────────────────────┘
+```
+
+### Phase CODE-1: Auth & RequestContext Hardening
+* **File:** `jac2024/app/com/claimsprocessing/util/RequestContext.script` and `PracticeScope.script`.
+* **Changes:**
+  - Token claims carry `org_id` and the user's `practice_ids` entitlement array.
+  - When switching practices (`POST /api/auth/switch-practice`), the server verifies that the requested `practiceId` is contained in `user.practice_ids`.
+  - Stored in session claims: `RequestContext.establishedPracticeId()` resolves the active practice; `RequestContext.organizationId()` resolves the enterprise parent.
+
+### Phase CODE-2: Patient Directory & Enterprise EMPI Search API
+* **File:** `jac2024/app/com/claimsprocessing/util/PatientRoutes.script`.
+* **Changes:**
+  - **Daily Practice Roster (`GET /api/patients`):** Preserves existing scoped behavior. Receptionists at Oasis only see patients associated with Oasis.
+  - **Enterprise Search (`GET /api/patients?search=Vance&scope=organization`):**
+    ```java
+    boolean enterpriseSearch = "organization".equalsIgnoreCase(requestedScope) && searchKeyword != null && !searchKeyword.trim().isEmpty();
+
+    if (enterpriseSearch) {
+        whereClause = "ORGANIZATION_ID = '" + com.claimsprocessing.util.SqlSafe.lit(orgId) + "' "
+                    + "AND (LOWER(FIRST_NAME) LIKE '%" + safeKeyword + "%' OR LOWER(LAST_NAME) LIKE '%" + safeKeyword + "%' OR PATIENT_NUMBER = '" + safeKeyword + "') "
+                    + "AND COALESCE(IS_ACTIVE, true) = true";
+    } else {
+        whereClause = "PRACTICE_ID = '" + safeActivePracticeId + "' AND COALESCE(IS_ACTIVE, true) = true";
+    }
+    ```
+  - **Admit to Clinic Endpoint (`POST /api/patients/{id}/admit`):** Adds the existing patient to `patient_practices` for the current clinic without duplicating their demographic record.
+
+### Phase CODE-3: Scheduling Engine & Cross-Clinic Collision Guard
+* **File:** `jac2024/app/com/claimsprocessing/util/AppointmentRoutes.script`.
+* **Changes:**
+  - Creating appointments (`POST /api/appointments`) requires `practice_id` matching active session.
+  - Before confirming, executes an organization-wide provider availability check:
+    ```sql
+    SELECT a.id, p.name AS practice_name, a.start_time, a.end_time
+    FROM appointments a
+    JOIN practices p ON a.practice_id = p.id
+    WHERE a.provider_id = ?::uuid
+      AND a.appointment_date = ?::date
+      AND a.status NOT IN ('cancelled', 'rescheduled')
+      AND (a.start_time, a.end_time) OVERLAPS (?::time, ?::time);
+    ```
+  - If a collision exists, rejects with HTTP 409 `PROVIDER_CONFLICT` indicating the provider is already booked at sister clinic *ReCenter Medical*.
+
+### Phase CODE-4: Kanban Board Isolation & WebSocket Partitioning
+* **Files:** `jac2024/app/com/claimsprocessing/ui/public/js/kanban/kanban-board-core.js` and `workflow-runtime.js`.
+* **Changes:**
+  - Strict enforcement of `GET /api/workflow/board?practiceId=<activePracticeId>`.
+  - WebSocket/SSE live update channels partitioned by room: `ws://host/api/workflow/stream?practiceId=<activePracticeId>`.
+  - Arrival events stamped with `practice_id` reset the Visit Clock (`0m / 0:00`) strictly on the active clinic board.
+
+### Phase CODE-5: Patient Chart Timeline & Clinical Badging Engine
+* **Files:** `jac2024/app/com/claimsprocessing/util/EncounterRoutes.script` and `patient-chart-cf.js`.
+* **Changes:**
+  - `GET /api/patients/{id}/chart` returns all encounters under the patient's `organization_id`.
+  - Each encounter payload includes:
+    - `practiceId`, `practiceName` ("ReCenter Oasis", "ReCenter Medical")
+    - `practiceType` (`aesthetic_cash`, `clinical_insurance`)
+    - `badgeColor` (`#7c3aed` purple for Oasis, `#2563eb` blue for Medical)
+    - `canEdit` (boolean: true only if `encounter.practice_id == session.activePracticeId`)
+  - If an encounter from a sister practice is opened, writes an audit row to `AUDIT_LOG` with `is_cross_practice = true`.
+
+---
+
+## 10. Navigation Architecture & UI Impact
+
+Transitioning to a multi-practice organization fundamentally refines how staff, clinicians, and patients navigate PracticeForceOne.
+
+### A. Global Header Clinic Switcher (`sidebar.js`)
+
+A persistent **Clinic Switcher Pill** is embedded directly in the top global navigation bar across all views:
+
+```
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ [PFO Logo]  [📍 Active Clinic: ✨ ReCenter Oasis (Aesthetics) ▼]           [Theme] [Jennie Henault (RN)]│
+└────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+```
+
+1. **Visual State & Behavior:**
+   - Displays the clinic icon, clinic name, and operational specialty tag.
+   - For multi-entitled users (e.g. Dr. Marchand, Jennie Henault), clicking the pill opens a quick dropdown:
+     - `✨ ReCenter Oasis — Aesthetic Medicine & Cash Wellness`
+     - `🩺 ReCenter Medical — Clinical Medicine & Dermatology`
+     - `📊 Executive Multi-Clinic Overview (Aggregated View)`
+   - Single-clinic staff (e.g. medical-only billing specialists or spa-only estheticians) see a static pill with no dropdown.
+2. **Instant Hot-Switching (0ms Lag):**
+   - Selecting a clinic fires `POST /api/auth/switch-practice`.
+   - Updates `sessionStorage.setItem('activePracticeId', id)` and `localStorage.setItem('practiceId', id)`.
+   - Seamlessly re-queries the current page context (e.g., refreshing the Kanban board or scheduling calendar for the selected clinic without requiring a full browser logout/login).
+
+---
+
+### B. Canonical Sidebar Zones Dynamic Adaptation
+
+The 4 canonical sidebar zones (`Today`, `EHR`, `System`, `Deprecated`) dynamically adjust their menu items and clinical templates based on the active practice type:
+
+```
+┌────────────────────────────────────────────────────────────────────────┐
+│                        CANONICAL SIDEBAR ZONES                         │
+├───────────────────────────────────┬────────────────────────────────────┤
+│ WHEN SWITCHED TO RECENTER OASIS   │ WHEN SWITCHED TO RECENTER MEDICAL  │
+├───────────────────────────────────┼────────────────────────────────────┤
+│ 1. TODAY (`id: "today"`)          │ 1. TODAY (`id: "today"`)           │
+│    - Dashboard (Aesthetic KPIs)   │    - Dashboard (Clinical RVU KPIs) │
+│    - Kanban (12-Lane Aesthetic)   │    - Kanban (12-Lane Medical)      │
+│    - Check-In CF (Cosmetic)       │    - Check-In CF (Insurance Card)  │
+│    - Checkout CF (POS Terminal)   │    - Checkout CF (Copay/Co-ins)    │
+│    - POS Order Entry CF (Packages)│    - Superbill CF (ICD-10 / CPT)   │
+├───────────────────────────────────┼────────────────────────────────────┤
+│ 2. EHR (`id: "clinical"`)         │ 2. EHR (`id: "clinical"`)          │
+│    - Face Dose Diagram (#cfFace)  │    - Clinical SOAP Notes           │
+│    - Aesthetic Injection Log      │    - Diagnostic Lab Orders         │
+│    - Photo Series Before/After    │    - Biopsy Specimen Tracking      │
+│    - Good Faith Exam (GFE) Tracker│    - e-Prescribing (DUR Check)     │
+├───────────────────────────────────┼────────────────────────────────────┤
+│ 3. SYSTEM (`id: "system"`)        │ 3. SYSTEM (`id: "system"`)         │
+│    - All Forms CF                 │    - All Forms CF                  │
+│    - CF Editor                    │    - CF Editor                     │
+│    - InterOpPulse™ (FHIR Export)  │    - InterOpPulse™ (EDI 837P)      │
+│    - RiskLens™                    │    - RiskLens™                     │
+├───────────────────────────────────┼────────────────────────────────────┤
+│ 4. DEPRECATED (`id: "deprecated"`)│ 4. DEPRECATED (`id: "deprecated"`) │
+│    - Work Queue (Cash Balances)   │    - Work Queue (EDI Claims Scrub) │
+│    - Tracking Board CF            │    - Tracking Board CF             │
+│    - Office Visits (Legacy)       │    - Office Visits (Legacy)        │
+└───────────────────────────────────┴────────────────────────────────────┘
+```
+
+---
+
+### C. In-App Scheduling & Calendar Navigation
+
+When front-desk staff or providers view the scheduling calendar (`practice-ehr-calendar.html`):
+1. **Clinic Header Context:** A prominent banner displays: *"Viewing Schedule for ReCenter Oasis — Treatment Suites 1 to 4"*.
+2. **Provider Multi-Clinic View:**
+   - When Dr. Marchand’s schedule is selected, his working hours at Oasis appear in bright active slots.
+   - His hours at ReCenter Medical appear as shaded cross-hatch blocks labeled **"At ReCenter Medical (Off-Site)"**.
+   - Front-desk staff can never book an aesthetic client over his medical surgery slots, eliminating cross-facility conflicts.
+
+---
+
+### D. Patient Chart Navigation (`patient-chart-cf.html`)
+
+Inside the patient chart workstation:
+1. **Longitudinal Filter Navigation Bar:**
    ```
-2. When the user changes the dropdown:
-   - Calls `POST /api/auth/switch-practice` with `{ "practiceId": nextPracticeId }`.
-   - Updates `sessionStorage.setItem('activePracticeId', nextPracticeId)` and `localStorage.setItem('practiceId', nextPracticeId)`.
-   - Reloads or dynamically refreshes the active route (Kanban, Calendar, Encounter).
-
-### B. Patient Chart Timeline Tabs (`patient-chart-cf.js`)
-In the Patient Chart workstation:
-1. Add quick-filter buttons above the timeline:
-   - `[All Encounters (Total: 8)]`
-   - `[✨ ReCenter Oasis (5)]`
-   - `[🩺 ReCenter Medical (3)]`
-2. Clicking a tab filters the timeline cards client-side without re-fetching data.
-
-### C. Patient Portal Landing Experience (`practiceforceone.net/portal`)
-When Elena Vance logs in:
-1. **Welcome Screen:** Displays corporate banner *"Welcome to ReCenter Medical & Wellness"*.
-2. **Clinic Action Tiles:**
-   - **Tile 1 (ReCenter Oasis):** *"Book Aesthetic Treatments, View Botox History & Purchase Packages"*.
-   - **Tile 2 (ReCenter Medical):** *"View Clinical Lab Results, Request Prescription Refills & Check Insurance Statements"*.
-3. **Consolidated Billing Center:** Displays separate tabs for *Spa Invoices & Receipts* and *Insurance Explanations of Benefits (EOBs)*.
+   [● All Visits (8)]   [✨ ReCenter Oasis Only (5)]   [🩺 ReCenter Medical Only (3)]
+   ```
+2. **Badged Encounter Cards:**
+   - Purple badge with injection syringe icon indicates ReCenter Oasis aesthetic visits.
+   - Blue badge with stethoscope icon indicates ReCenter Medical clinical visits.
+3. **Contextual Action Buttons:**
+   - If active practice is **Oasis**, clicking **"+ New Encounter"** opens the *Aesthetic Facial Injection & Dermal Filler CF*.
+   - If active practice is **Medical**, clicking **"+ New Encounter"** opens the *Clinical Dermatology SOAP Note CF*.
 
 ---
 
-## 11. Implementation Action Plan & Checklist
+### E. Patient Portal Navigation (`practiceforceone.net/portal`)
+
+When patients log into the self-service web portal:
+
+```
+┌────────────────────────────────────────────────────────────────────────────────────────┐
+│                              RECENTER MEDICAL & WELLNESS                               │
+│                         Welcome back, Elena Vance (ID: WZJ7A0)                         │
+├───────────────────────────────────────────┬────────────────────────────────────────────┤
+│        🏛️ RECENTER OASIS                  │        🏛️ RECENTER MEDICAL                 │
+│      (Aesthetics & Wellness)              │      (Clinical & Dermatology)              │
+│                                           │                                            │
+│  [📅 Book Aesthetic Injection / Laser]    │  [📅 Book Skin Check / Clinical Visit]     │
+│  [💉 View Botox Unit & Filler History]    │  [🧪 View Laboratory & Biopsy Results]     │
+│  [💳 Aesthetic Packages & Memberships]    │  [📄 Insurance Statements & EOBs]          │
+│  [📸 Before & After Photo Gallery]        │  [💊 Request Prescription Refill]          │
+├───────────────────────────────────────────┴────────────────────────────────────────────┤
+│  SHARED HEALTH PROFILE: [Allergies: NKDA] · [Emergency Contact: Active] · [Payment Card]│
+└────────────────────────────────────────────────────────────────────────────────────────┘
+```
+
+- **Dual Service Selection:** Clear separation of aesthetic booking menus from medical appointment types prevents patient booking errors.
+- **Unified Profile Management:** Demographic updates, emergency contacts, and card-on-file billing tokens synchronize automatically across both facilities.
+
+---
+
+## 11. Implementation Action Plan & Milestone Checklist
 
 | Phase | Milestone | Primary Deliverable | Target System |
 | :--- | :--- | :--- | :--- |
