@@ -1,24 +1,137 @@
-# PracticeForceOne Multi-Practice Enterprise Architecture
-## Business, Legal, Database, and Codebase Deep Dive for Dual-Clinic Operations
+# PracticeForceOne Organizations & Multi-Practice Enterprise Architecture
+## Consolidated Governance, Administrative UI, Data Model, and Dual-Clinic Operating Model
 
-**Document Title:** Multi-Practice Organizational Architecture & Dual-Clinic Operating Model  
+**Document Title:** PracticeForceOne Organizations & Multi-Practice Enterprise Architecture  
 **Wiki Page:** `PracticeForceOneOrganizations.md`  
-**Governing Organization:** ReCenter Medical & Wellness, LLC (`organization_id`)  
+**Classification:** Canonical System Specification & Enterprise Governance Blueprint  
+**Governing Organization Model:** Single-Tenant Enterprise / Multi-Practice Affiliated Covered Entity (ACE)  
+**Reference Enterprise:** ReCenter Medical & Wellness, LLC (`organization_id`)  
 **Operating Clinics:**
 1. **ReCenter Oasis** — Aesthetic Medicine, Injectables, Lasers & Cash-Pay Wellness (`practice_id_oasis`)
 2. **ReCenter Medical** — Clinical Medicine, Dermatology, Biopsies & Insurance Billing (`practice_id_med`)  
-**Architecture Classification:** Enterprise Multi-Tenant / Sibling Practice Partitioning under HIPAA Affiliated Covered Entity (ACE)  
-**Schema Target Version:** PostgreSQL Schema Version 139  
+**Database Parity Target:** Schema Version 139 (DEV `:8080` = INT `:8090` = PROD `Cloud SQL`)
 
 ---
 
-## 1. Executive Summary & The Architectural Invariant
+# PART I: The Organization Entity & Baseline Tenancy
 
-The core architectural requirement for multi-clinic operations in PracticeForceOne (PF1) is:
+## 1. What an Organization Is
+
+An **Organization** is the top-level tenant in PracticeForceOne. Every user, every practice, every patient, every appointment, every claim, and every audit log entry is bound within exactly one Organization. The Organization owns the overarching health data and security perimeter; operating practices function within it.
+
+Typical real-world configurations:
+- **An MSO / Multi-Clinic Health Group** (e.g., *ReCenter Medical & Wellness, LLC*), owning both an aesthetic cash-pay clinic and an insurance-billing medical clinic under common clinical governance.
+- **A Medical Billing Service / MSO**, managing revenue cycle operations for multiple clinical practices.
+- **A Single-Clinic Practice**, acting as its own standalone organization (one practice, one organization).
+
+When an account is provisioned, the initial onboarding flow creates both the primary user and the user's Organization. From that point forward, the user's authenticated session carries an `org_id` JWT claim, and every backend API call is fundamentally validated against that organization boundary.
+
+```
+ORGANIZATIONS (Top-Level Tenant & HIPAA ACE Boundary)
+ │
+ ├── USERS (One organization has N users / providers)
+ │    └── USER_SESSIONS
+ │
+ ├── PATIENTS (Master Patient Index / Enterprise EMPI)
+ │    ├── PATIENT_ALLERGIES & CRITICAL SAFETY CONTRAINDICATIONS
+ │    └── PATIENT_PRACTICES (Bridge table to enrolled clinics)
+ │
+ ├── PRACTICES (One organization owns N operating clinics)
+ │    ├── APPOINTMENTS (Clinic treatment rooms & calendars)
+ │    ├── ENCOUNTERS (Clinic chairside documentation & charts)
+ │    ├── WORKFLOW_BOARD (Clinic 12-lane Kanban floor state)
+ │    ├── INVENTORY_LOTS (Physical vaults & medication refrigerators)
+ │    └── BILLING_CONFIG (Merchant POS tokens vs. EDI 837P NPIs)
+ │
+ └── AI_FEATURE_FLAGS (Global defaults at org level; clinic overrides)
+```
+
+---
+
+## 2. The Organizations Administrative UI (`/ui/organizations.html`)
+
+The Organizations administrative interface allows authorized enterprise executives and compliance officers to manage corporate identity, subscription parameters, and child clinic configurations.
+
+### A. Purpose of the UI
+1. **Monitor Corporate Identity:** View and manage legal entity names, corporate FEIN tax IDs, billing NPIs, and executive contact information.
+2. **Track Subscription Status:** Inspect platform subscription tier (`starter`, `professional`, `enterprise`), claims-per-month ceilings, and practice licensing quotas.
+3. **Manage Child Practices:** Directly drill into the list of child practices owned by the organization via the practice management console.
+
+### B. What Each Row Displays
+
+| Column | Meaning & Business Function |
+| :--- | :--- |
+| **Organization Name** | Corporate legal name (e.g., "ReCenter Medical & Wellness, LLC"). |
+| **Tax ID** | Federal Tax ID / FEIN (`XX-XXXXXXX`) utilized on corporate reporting and payer credentialing. |
+| **Contact** | Primary executive contact (Practice Administrator, Chief Medical Officer, or MSO Director). |
+| **Phone** | Primary corporate telephone number. |
+| **Practices** | Real-time count of active operating practices licensed under this organization. |
+| **Status** | Corporate account status (`active`, `suspended`, `cancelled`). |
+| **Actions** | **Edit** (modify corporate metadata) and **Practices** (drill into the child practice roster). |
+
+### C. Adding or Editing an Organization
+The **+ New Organization** modal collects:
+- **Organization Name** (Required)
+- **Federal Tax ID** (FEIN in `XX-XXXXXXX` format)
+- **Organization NPI** (10-digit Type 2 Group NPI)
+- **Corporate Address** (Street, Suite, City, State, ZIP)
+- **Corporate Contact Info** (Phone, Email, Primary Officer Name)
+- **Subscription Tier & Usage Quotas**
+
+---
+
+## 3. Data Model: The `ORGANIZATIONS` Table
+
+The backing PostgreSQL `organizations` table carries 24 foundational columns:
+
+```sql
+CREATE TABLE IF NOT EXISTS organizations (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  name VARCHAR(255) NOT NULL,
+  type VARCHAR(80) DEFAULT 'medical_group',
+  tax_id VARCHAR(50),
+  npi VARCHAR(10),
+  address_line1 VARCHAR(255),
+  address_line2 VARCHAR(255),
+  city VARCHAR(100),
+  state VARCHAR(50),
+  zip_code VARCHAR(20),
+  phone VARCHAR(50),
+  email VARCHAR(255),
+  website VARCHAR(255),
+  subscription_tier VARCHAR(50) DEFAULT 'enterprise',
+  subscription_status VARCHAR(50) DEFAULT 'active',
+  claims_limit INTEGER DEFAULT 100000,
+  practices_limit INTEGER DEFAULT 10,
+  settings JSONB DEFAULT '{}'::jsonb,
+  is_active BOOLEAN DEFAULT TRUE,
+  created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+  created_by UUID,
+  updated_by UUID,
+  deleted_at TIMESTAMPTZ
+);
+```
+
+---
+
+## 4. Baseline API Surface
+
+- `GET /api/organizations` — Returns the authenticated user's organization profile.
+- `PUT /api/organizations` — Updates corporate metadata (restricted strictly to users with the `admin` role).
+- `GET /api/organizations/practices` — Lists all operating clinics belonging to the caller's organization.
+
+---
+
+# PART II: Multi-Practice Operating Model & Business Governance
+
+## 5. Executive Summary & The Architectural Invariant
+
+When an Organization scales to operate multiple specialized clinics (such as *ReCenter Oasis* for aesthetic wellness and *ReCenter Medical* for clinical dermatology), it must enforce:
 
 > **A Single Unified Patient Identity (EMPI) Paired with Strict Operational Isolation for Scheduling, Kanban Boards, Clinical Encounters, and Financial Billing.**
 
-A patient (e.g., *Elena Vance*) must have **one unified identity** across the enterprise:
+A patient (*Elena Vance*) must have **one unified identity** across the enterprise:
 - She logs into `practiceforceone.net/portal` once.
 - Her demographic details, emergency contacts, baseline medical history, and critical safety contraindications (e.g., Lidocaine anaphylaxis, Accutane history, pregnancy) are entered once and protect her across all visits.
 - She has a single Master Patient Index / Enterprise Patient ID (`patient_number`).
@@ -50,15 +163,12 @@ However, **operational execution must never co-mingle**:
 
 ---
 
-## 2. Comprehensive Business & Legal Assessment
-
-Operating two distinct clinics under a single corporate umbrella requires strict adherence to corporate structuring, Corporate Practice of Medicine (CPOM) doctrines, tax regulations, and clinical supervision laws.
+## 6. Comprehensive Business & Legal Assessment
 
 ### A. Corporate Entity Structuring & CPOM Compliance
+Most US states enforce the **Corporate Practice of Medicine (CPOM)** doctrine, barring non-physicians or standard commercial LLCs from practicing clinical medicine or directly employing physicians.
 
-Most US states (including California, Texas, New York, and Illinois) enforce the **Corporate Practice of Medicine (CPOM)** doctrine, prohibiting non-physicians or standard commercial business entities from employing physicians or directly practicing clinical medicine.
-
-To remain fully compliant while scaling, the recommended corporate structure is a **Management Services Organization (MSO) Model**:
+The compliant architecture implements a **Management Services Organization (MSO) Model**:
 
 ```
            ┌──────────────────────────────────────────────┐
@@ -79,179 +189,60 @@ To remain fully compliant while scaling, the recommended corporate structure is 
 └─────────────────────────────────┘   └─────────────────────────────────┘
 ```
 
-1. **ReCenter MSO, LLC:** Holds the corporate Master Services Agreement (MSA), software licenses, leases, marketing assets, and administrative overhead.
-2. **ReCenter Medical, P.C. (or P.A. / PLLC):** 100% owned by a licensed physician (e.g., Dr. Marchand). Holds the clinical malpractice policy, Medicare/commercial payer credentialing, National Provider Identifiers (Type 1 individual NPI and Type 2 organization NPI), and clinical bank accounts.
-3. **ReCenter Oasis, LLC:** Operating entity handling elective aesthetic services, cash-pay cosmetic procedures, and retail skincare products. Operates under an established Medical Director oversight agreement.
+1. **ReCenter MSO, LLC:** Holds the corporate Master Services Agreement (MSA), software licenses, facility leases, and administrative overhead.
+2. **ReCenter Medical, P.C. (or P.A. / PLLC):** 100% owned by a licensed physician (e.g., Dr. Marchand). Holds clinical malpractice policies, commercial payer credentialing, Medicare enrollments, and Type 1 / Type 2 NPIs.
+3. **ReCenter Oasis, LLC:** Operating entity handling elective aesthetic services, cash-pay cosmetic procedures, and retail skincare products under a formal Medical Director oversight agreement.
 
 ### B. Financial Segregation & Revenue Cycle Management
 
-Co-mingling cash-pay wellness transactions with insurance receivables creates accounting errors, audit penalties, and sales tax compliance failures.
-
 | Dimension | ReCenter Oasis (Aesthetics) | ReCenter Medical (Clinical) |
 | :--- | :--- | :--- |
-| **Payer Model** | 100% Cash-Pay, Membership, CareCredit | Third-Party Commercial Payers, Medicare, Self-Pay |
-| **Merchant Processing** | Stripe / Square Terminal POS integration | Healthcare Clearinghouse (Change Healthcare / Waystar / Availity) |
+| **Payer Model** | 100% Cash-Pay, Membership, CareCredit | Commercial Payers, Medicare, Self-Pay |
+| **Merchant Processing** | Stripe / Square Terminal POS integration | Healthcare Clearinghouse (Change / Waystar / Availity) |
 | **Billing Formats** | POS itemized receipts, cosmetic quotes | HIPAA EDI 837P Professional Claims & 835 Remittances |
 | **Tax Identification** | Oasis FEIN & State Sales Tax Registration | Medical P.C. FEIN & State Professional Entity ID |
 | **NPI Requirements** | Optional for cash-pay; used for Medical Director | Mandatory Type 1 (Individual) + Type 2 (Group NPI) |
 | **Sales Tax Handling** | **Taxable:** Retail cosmeceuticals, OTC skincare, retail products subject to state/local sales tax. | **Tax-Exempt:** Medical consultations, skin cancer screenings, biopsies, and medically necessary treatments. |
 | **Bank Accounts** | Oasis Operating Account & Cash Depository | Medical P.C. Operating Account & Lockbox |
 
-**PF1 Architectural Enforcement:**
-- Each practice in PF1 has its own `billing_configuration` row storing distinct merchant tokens, fee schedules, sales tax rules, and clearinghouse credentials.
-- Checkout in Oasis directs funds directly to the Oasis merchant gateway.
-- Checkout in Medical generates a claim queue entry for EDI 837P generation.
-
 ### C. Staff Credentialing, Licensing, and Supervision Tiers
-
-Both clinics operate with overlapping personnel who possess different legal scopes of practice depending on the room they enter:
-
-1. **Good Faith Exam (GFE / Rule 18 Oversight):**
-   - In aesthetic medicine, before a Registered Nurse (RN) or Esthetician may inject neurotoxin or filler, a licensed physician (MD/DO) or Advanced Practice Registered Nurse (APRN/NP/PA) must perform an initial **Good Faith Exam (GFE)** establishing medical clearance.
-   - PF1 tracks the GFE timestamp directly on the patient's master record. The Oasis workstation blocks injection charting if a valid GFE is not on file within the past 12 months.
-2. **Medical Supervision & Incident-To Billing:**
-   - In ReCenter Medical, services billed to commercial payers under "incident-to" rules require direct physician presence on-premises.
-   - PF1 binds the supervising provider's Type 1 NPI to the encounter prior to claim packaging.
-3. **Cross-Facility Malpractice & Staff Scheduling:**
-   - A Registered Nurse working Tuesday at Oasis (Aesthetic Injector) and Wednesday at Medical (Clinical Triage Nurse) operates under separate clinical malpractice endorsements.
-   - PF1's multi-practice provider schedule blocks prevent cross-facility scheduling collisions while logging distinct provider roles per clinic.
+1. **Good Faith Exam (GFE / Rule 18 Oversight):** Before an RN or Esthetician may inject neurotoxin or filler at Oasis, an MD/DO or APRN/NP must perform an initial Good Faith Exam. PF1 tracks the GFE timestamp directly on the patient's master record. The Oasis workstation blocks injection charting if a valid GFE is not on file within the past 12 months.
+2. **Medical Supervision & Incident-To Billing:** In ReCenter Medical, services billed to commercial payers under "incident-to" rules require direct physician presence on-premises. PF1 binds the supervising provider's Type 1 NPI to the encounter prior to claim packaging.
+3. **Cross-Facility Malpractice & Scheduling:** A provider practicing at both clinics operates under separate malpractice schedules. PF1's multi-practice schedule blocks prevent cross-facility double-booking.
 
 ### D. Private Equity & MSO Valuation Multipliers (EBITDA Impact)
-
-When healthcare practices seek private equity investment, debt recapitalization, or MSO roll-up partnerships, enterprise software architecture directly impacts the valuation multiple:
-
-```
-┌─────────────────────────────────────────────────────────────┐
-│  FRAGMENTED SILOS (Two Separate Systems)                    │
-│  - Oasis on Aesthetic Record / Zenoti; Medical on eClinical │
-│  - Fragmented patient rosters, duplicate marketing spend    │
-│  - Cross-referral leakage (aesthetics patients not captured │
-│    for dermatology; medical patients not captured for spas) │
-│  ➔ Private Equity Valuation: 6.0x – 8.5x EBITDA             │
-└─────────────────────────────────────────────────────────────┘
-                              ▼
-┌─────────────────────────────────────────────────────────────┐
-│  UNIFIED PRACTICEFORCEONE ENTERPRISE ARCHITECTURE           │
-│  - Single DB, Unified EMPI, Isolated Operational Queues     │
-│  - Automated internal cross-referral tracking               │
-│  - Consolidated executive financial reporting across clinics │
-│  - Rapid clinic replication (< 48h to onboard Clinic #3)    │
-│  ➔ Private Equity Valuation: 12.0x – 16.0x EBITDA           │
-└─────────────────────────────────────────────────────────────┘
-```
-
-A unified database with partitioned operating practices yields an estimated **40% to 100% premium** in enterprise value during MSO recapitalization by proving scalable unit economics and frictionless expansion.
+- **Fragmented Silos (Two Separate EMRs):** Oasis on Aesthetic Record / Zenoti; Medical on eClinicalWorks. Causes duplicate marketing spend, fragmented rosters, and cross-referral leakage. Trades at **6.0x – 8.5x EBITDA**.
+- **Unified PracticeForceOne Architecture:** Single DB, Unified EMPI, Isolated Operational Queues. Delivers cross-referral tracking, centralized reporting, and rapid clinic replication (< 48 hours). Commands **12.0x – 16.0x EBITDA** (a 40% to 100% valuation premium).
 
 ---
 
-## 3. Regulatory & HIPAA Compliance Architecture
+## 7. Regulatory & HIPAA Compliance Architecture
 
 ### A. The Affiliated Covered Entity (ACE) Designation (45 CFR § 164.105(b))
-
-Under federal HIPAA regulations, legally separate covered entities that are under **common corporate ownership or control** may designate themselves as a single **Affiliated Covered Entity (ACE)**:
-
-1. **Legal Effect:**
-   - ReCenter Oasis, LLC and ReCenter Medical, P.C. designate themselves as the *ReCenter Affiliated Covered Entity*.
-   - Because they are an ACE, sharing Protected Health Information (PHI) for Treatment, Payment, and Health Care Operations (TPO) **does not require a Business Associate Agreement (BAA)** between the sister clinics.
-   - It eliminates the requirement for HIPAA authorizations when transferring clinical chart history, allergies, and patient records between Oasis and Medical.
-2. **Single Joint Notice of Privacy Practices (NPP):**
-   - The patient signs a single electronic Joint Notice of Privacy Practices (`REG-SCR-18`) upon first onboarding.
-   - The NPP expressly informs the patient that ReCenter Medical and ReCenter Oasis operate under a unified health record system to maximize clinical safety, emergency drug-interaction checking, and continuity of care.
+Under federal HIPAA regulations, legally separate covered entities under common ownership or control may designate themselves as a single **Affiliated Covered Entity (ACE)**:
+1. **No BAA Required:** Sharing PHI between ReCenter Oasis and ReCenter Medical for Treatment, Payment, and Health Care Operations (TPO) **does not require a Business Associate Agreement**.
+2. **Single Joint Notice of Privacy Practices (NPP):** Patients sign a single electronic Joint NPP (`REG-SCR-18`) during onboarding, notifying them that ReCenter Medical and ReCenter Oasis operate under a unified health record system for clinical safety and continuity of care.
 
 ### B. The "Minimum Necessary" Rule vs. Emergency Clinical Safety
-
-HIPAA Privacy Rule (45 CFR § 164.502(b)) mandates that workforce members access only the "minimum necessary" PHI required to perform their duties.
-
-PF1 balances Minimum Necessary with Clinical Patient Safety:
-- **Baseline Clinical Lists (Shared for Safety):**
-  - Severe allergies (e.g., Lidocaine, topical anesthetics, latex, albumin/egg protein in Dysport).
-  - Current medications (e.g., blood thinners, Accutane/Isotretinoin, immunosuppressants).
-  - Contraindications (e.g., active keloid scarring, neuromuscular disorders, pregnancy/lactation).
-  - *Rationale:* If a patient is diagnosed with an active skin infection or prescribed anticoagulants at ReCenter Medical, an injector at ReCenter Oasis **must** see this alert to prevent chairside vascular occlusion, hematoma, or infection.
-- **Detailed Clinical Notes (Restricted by Role):**
-  - **Aesthetic Estheticians & RNs:** Access is scoped by default to Oasis encounters, aesthetic photo series, and consent forms. Medical dermatology SOAP notes can be viewed in read-only summary mode if authorized.
-  - **Physicians & Mid-Levels (MD, DO, NP, PA):** Unrestricted longitudinal chart access across both practices.
-  - **Front-Desk Staff:** Scoped strictly to appointment scheduling and demographic confirmation for their active clinic.
+- **Shared Safety Profile (Organization-Wide):** Severe allergies (Lidocaine, topical anesthetics, latex), current medications (blood thinners, Accutane), and contraindications (pregnancy, active keloids) broadcast enterprise-wide. If an alert is logged at Medical, an Oasis injector sees it before needle-to-skin.
+- **Role-Based Note Scoping:** Aesthetic Estheticians and RNs are scoped by default to Oasis encounters. Medical dermatology SOAP notes are viewable in read-only summary mode if authorized. Physicians and mid-levels (MD, DO, NP, PA) possess full longitudinal chart access across both practices.
 
 ### C. HIPAA Audit Logging & Access Provenance (§ 164.312(b))
-
-Under PF1’s audit framework (`AUDIT_LOG`), every query, single-record read, update, or deletion captures:
-```json
-{
-  "timestamp": "2026-10-16T14:30:00Z",
-  "userId": "usr_99812",
-  "userRole": "aesthetic_injector",
-  "orgId": "recenter-org-uuid",
-  "activePracticeId": "recenter-oasis-uuid",
-  "accessedPatientId": "pat_elena_vance",
-  "targetEncounterPracticeId": "recenter-med-uuid",
-  "eventCategory": "phi_access",
-  "isCrossPracticeAccess": true,
-  "justification": "treatment_safety_review"
-}
-```
-If an aesthetic injector views a medical encounter from sister clinic ReCenter Medical, the system logs a `cross_practice_phi_access` audit event with non-repudiation guarantees.
+Under PF1’s audit framework (`AUDIT_LOG`), every query, single-record read, update, or deletion captures `org_id`, `activePracticeId`, `accessedPatientId`, and `targetEncounterPracticeId`. Cross-practice chart reviews automatically record `is_cross_practice = true`.
 
 ---
 
-## 4. Operational Domain Separation Matrix
+# PART III: Operational Domain Isolation Deep Dives
 
-The following matrix defines how data and workflows are partitioned or unified across the platform:
+## 8. Scheduling Isolation Without Co-Mingling
 
-| Domain | Scope Level | Unification State | Architectural Mechanism |
-| :--- | :--- | :--- | :--- |
-| **Enterprise Patient Pool (EMPI)** | `organization_id` | **Unified** | Single record in `patients`, single `patient_number`, deduplication by SSN-4 / Name / DOB. |
-| **Safety, Allergies & Warnings** | `organization_id` | **Unified** | `patient_allergies` and contraindications broadcast across all clinics in the organization. |
-| **Patient Portal Account** | `organization_id` | **Unified** | Single login at `practiceforceone.net/portal`. Unified documents and messaging center. |
-| **Front-Desk Scheduling** | `practice_id` | **Strictly Isolated** | Calendars display only the active clinic’s treatment suites/rooms and service menus. |
-| **Kanban Operations** | `practice_id` | **Strictly Isolated** | `GET /api/workflow/board?practiceId=...` scopes live lobby and rooming lanes strictly to today's arrivals. |
-| **Encounter Authoring** | `practice_id` | **Strictly Isolated** | Encounters carry `practice_id`. An Oasis user cannot write or sign a Medical encounter. |
-| **Encounter History (Chart Timeline)** | `organization_id` | **Contextual Visibility** | Single timeline displaying all visits, badged with practice colors (`[OASIS]`, `[MEDICAL]`). |
-| **Inventory & Drug Vaults** | `practice_id` | **Strictly Isolated** | Lot numbers, unit vials, expiration dates, and physical vaults are locked to facility location. |
-| **Superbills & POS Billing** | `practice_id` | **Strictly Isolated** | Cash-pay POS receipts (Oasis) vs. EDI 837P insurance claims (Medical) run on separate pipelines. |
-| **Staff & User Access** | `organization_id` | **Role-Partitioned** | `users.practice_ids` array determines which clinics a user is authorized to switch into. |
-
----
-
-## 5. Deep Dive: Scheduling Isolation Without Co-Mingling
-
-### The Problem
-A shared patient (*Elena Vance*) books an aesthetic lip filler appointment at ReCenter Oasis on Tuesday morning, and a clinical skin cancer screening at ReCenter Medical on Friday afternoon. If the appointment schedules co-mingle:
-1. Receptionists at Oasis see medical slots cluttering their aesthetic suite calendar.
-2. Aesthetic booking options (e.g. 15-minute Dysport touch-up) appear in the medical clinic's booking options.
-3. Providers working across both facilities risk being double-booked at the same time in two different physical locations.
-
-### Technical Solution & Workflow Rules
-
-```
-                      PATIENT SELF-SCHEDULING PORTAL
-                   (https://practiceforceone.net/portal)
-                                     │
-                 ┌───────────────────┴───────────────────┐
-                 ▼                                       ▼
-       [Book ReCenter Oasis]                   [Book ReCenter Medical]
-   (Aesthetics & Wellness Menu)             (Clinical Dermatology Menu)
-                 │                                       │
-                 ▼                                       ▼
-  - Select Treatment Suite 1–4            - Select Exam Rooms 1–4
-  - Select Injector / Esthetician         - Select Dermatologist / PA
-  - Deposit / Card-on-File Captured       - Insurance Card Verified
-                 │                                       │
-                 ▼                                       ▼
-     `appointments` Table                    `appointments` Table
-  (practice_id = oasis_uuid)              (practice_id = med_uuid)
-```
-
-1. **Facility Location Binding (`practice_locations`):**
-   - Treatment rooms are child entities of `practice_locations`, which strictly belong to a single `practice_id`:
-     - *Oasis Rooms:* Laser Suite 1, Injectable Suite 2, Aesthetic Suite 3, Quiet Lounge.
-     - *Medical Rooms:* Exam Room 1, Exam Room 2, Exam Room 3, Minor Surgery Suite.
-   - The calendar UI filters the room dropdown exclusively by the active `practice_id`.
-2. **Provider Multi-Clinic Availability Partitioning:**
-   - When a provider (e.g., Dr. Marchand) practices at both clinics, their availability is stored in `provider_practice_schedules`:
-     - *Oasis Availability:* Tuesdays & Thursdays, 09:00–17:00.
-     - *Medical Availability:* Mondays & Wednesdays, 08:30–16:30.
-   - **Cross-Clinic Double-Booking Guard:** When creating an appointment in either practice, the backend validation query checks for provider conflicts across the entire `organization_id`:
+1. **Facility Location Binding (`practice_locations`):** Treatment rooms belong strictly to a single `practice_id`:
+   - *Oasis Rooms:* Laser Suite 1, Injectable Suite 2, Aesthetic Suite 3, Quiet Lounge.
+   - *Medical Rooms:* Exam Room 1, Exam Room 2, Exam Room 3, Minor Surgery Suite.
+   The calendar UI filters the room dropdown exclusively by the active `practice_id`.
+2. **Provider Availability Partitioning (`provider_practice_schedules`):**
+   - Multi-clinic providers have distinct schedule blocks per clinic (Dr. Marchand at Oasis Tue/Thu; at Medical Mon/Wed).
+   - **Cross-Clinic Double-Booking Guard:** When booking in either practice, the backend validates:
      ```sql
      SELECT id, practice_id, start_time, end_time 
      FROM appointments 
@@ -260,109 +251,62 @@ A shared patient (*Elena Vance*) books an aesthetic lip filler appointment at Re
        AND start_time < :requestedEnd 
        AND end_time > :requestedStart;
      ```
-     If Dr. Marchand has a medical biopsy scheduled at Medical from 10:00 to 10:30, the Oasis calendar renders that slot as **"Provider Busy (Off-Site)"** without revealing the medical patient's name or reason for visit to aesthetic staff.
+     If Dr. Marchand has a medical biopsy scheduled at Medical from 10:00 to 10:30, the Oasis calendar renders that slot as **"Provider Busy (Off-Site)"** without exposing medical PHI to aesthetic staff.
+3. **Patient Portal Self-Scheduling:**
+   When logging into `practiceforceone.net/portal`, patients choose:
+   - **Option 1: ReCenter Oasis (Aesthetics & Wellness)** ➔ Botox, Juvederm, Lasers.
+   - **Option 2: ReCenter Medical (Clinical & Dermatology)** ➔ Skin Checks, Biopsies, Consultations.
 
 ---
 
-## 6. Deep Dive: 12-Lane Kanban Board Scoping
+## 9. 12-Lane Kanban Board Scoping
 
-### The Problem
-The 12-Lane Kanban Board represents the physical operational heartbeat of the clinic:
-- Lane 1: Scheduled Today
-- Lane 2: Intake Incomplete (Registration Blockers)
-- Lane 3: Intake Complete
-- Lane 4: Screening Hold (Contraindications)
-- Lane 5: Arrived / Lobby Waiting
-- Lane 6: Lobby Dwell Elapsed
-- Lane 7: Rooming In Progress
-- Lane 8: Chairside / In-Suite (Provider In-Room)
-- Lane 9: Encounter Documented
-- Lane 10: Checkout / Superbill Ready
-- Lane 11: Payment Complete
-- Lane 12: Departed
-
-If cards from ReCenter Medical appear on the ReCenter Oasis board:
-- The Oasis lobby coordinator sees medical patients in their queue who are sitting in a completely different building or room.
-- The **Visit Clock (0m / 0:00)** computes dwell times across the wrong staff.
-- Front-desk throughput KPIs become meaningless.
-
-### Technical Enforcement
 1. **Strict Active Practice Query Parameter:**
-   - The Kanban board fetches data via:
-     `GET /api/workflow/board?practiceId=<active_practice_id>`
-   - The server validates that `active_practice_id` matches the user's authenticated session (via `PracticeScope.script`).
-   - The SQL query joins `appointments` and `encounters` filtered strictly by `practice_id`:
-     ```sql
-     SELECT a.*, e.id AS encounter_id, e.status AS encounter_status, p.first_name, p.last_name, p.patient_number
-     FROM appointments a
-     JOIN patients p ON a.patient_id = p.id
-     LEFT JOIN encounters e ON e.appointment_id = a.id
-     WHERE a.practice_id = :trustedPracticeId
-       AND a.appointment_date = CURRENT_DATE
-       AND a.status != 'cancelled'
-     ORDER BY a.start_time ASC;
-     ```
-2. **Physical Arrival Event Isolation:**
-   - When Elena Vance arrives at ReCenter Oasis for her 10:00 AM filler visit, the receptionist clicks **"Arrived"**.
-   - This fires an arrival event stamped with `practice_id = recenter-oasis-uuid`.
-   - The Oasis card transitions to Lane 5 (*Arrived*), and the Visit Clock resets to `0m`.
-   - If Elena has a follow-up medical visit at ReCenter Medical on Friday, her Medical record remains in Lane 1 (*Scheduled*) for Friday and never triggers on the Oasis board.
+   The Kanban board loads via `GET /api/workflow/board?practiceId=<active_practice_id>`. The server validates that `active_practice_id` matches the user's session claims (via `PracticeScope.script`). Patient cards only appear on the board corresponding to the practice where they physically checked in today.
+2. **Visit Clock Zero-Reset Isolation (`0m / 0:00`):**
+   Physical check-in at Oasis sets the `arrived_at` timestamp for that clinic’s encounter and tracks cycle times (*Lobby Dwell ➔ Suite Rooming ➔ Injector In-Room ➔ Checkout*). If the patient has a Medical appointment later that week, her Medical card remains in Lane 1 (*Scheduled*) until she arrives at the Medical facility.
 
 ---
 
-## 7. Deep Dive: Patient Chart Encounters — Separation vs. Longitudinal Visibility
+## 10. Patient Chart Encounters: Separation vs. Longitudinal Visibility
 
-### The Clinical Requirement
-Clinicians must have complete clinical safety awareness (allergies, prior procedures, neurotoxin history) without administrative chaos or billing contamination.
-
-### A. Physical Data Separation (Writing & Modifying)
-1. **Encounter Ownership Lockdown:**
-   - Every encounter row in `encounters` contains immutable references: `id`, `organization_id`, `practice_id`, `patient_id`, `provider_id`.
-   - An encounter can only be edited or signed while the clinician's active session is switched to the encounter's owning `practice_id`.
-   - An injector operating in ReCenter Oasis **cannot** modify, append addenda to, or close an encounter originating in ReCenter Medical.
+1. **Physical Data Separation (Writing & Auditing):**
+   - Every encounter carries `practice_id`, `provider_id`, and `organization_id`.
+   - An encounter can only be edited or signed while the clinician's session is switched to the encounter's owning `practice_id`.
+   - An injector at Oasis cannot modify, append to, or sign a clinical medical note authored at Medical.
 2. **Specialized Clinical Tooling Scoping:**
-   - **Oasis Encounter CF:** Loads the 2D Anatomical Vector SVG Facial Dose Map (`#cfFaceDoseDiagram`), FDA DSCSA neurotoxin lot selector, unit-to-syringe reconstitution calculators, and cosmetic package deduction tools.
-   - **Medical Encounter CF:** Loads clinical SOAP notes, ICD-10 dermatology code pickers, biopsy specimen site tagging, laboratory requisitions, and e-Prescribing interfaces.
-
-### B. Longitudinal Chart Visibility (Reading & Reviewing)
-When Dr. Marchand or an aesthetic injector opens Elena Vance's master chart, they view a unified longitudinal timeline with **Visual Practice Badging**:
-
-```
-┌─────────────────────────────────────────────────────────────────────────────────┐
-│ ELENA VANCE (DOB: 04/12/1988 · ID: WZJ7A0) · Master Patient Chart               │
-│ [Safety Alerts: NKDA · Prior Neurotoxin: Yes · Accutane: Discontinued 2024]     │
-├─────────────────────────────────────────────────────────────────────────────────┤
-│ Filter Timeline: [● All Encounters] [○ ReCenter Oasis Only] [○ Medical Only]    │
-├─────────────────────────────────────────────────────────────────────────────────┤
-│                                                                                 │
-│ 🟣 2026-10-11 · RECENTER OASIS · AESTHETICS                                    │
-│    Provider: Sarah Jenkins, RN (Injector) | Supervising: Dr. Marchand, MD       │
-│    Chief Complaint: Glabella & Forehead Rhytids                                │
-│    Procedure: Botox Cosmetic (24 Units total: 14U Glabella, 10U Frontalis)      │
-│    Lot #: C3490A2 (Exp: 11/2027) | Pinpoint Facial Diagram: Recorded            │
-│    Billing: Cash POS · $312.00 Paid (Card on File)                              │
-│                                                                                 │
-│ 🔵 2026-09-18 · RECENTER MEDICAL · DERMATOLOGY                                 │
-│    Provider: Dr. Robert Marchand, MD                                            │
-│    Chief Complaint: Irregular pigmented macule, left zygoma                     │
-│    Assessment: Dysplastic Nevus (ICD-10 D22.39)                                 │
-│    Plan: 2mm punch biopsy performed, specimen sent to Quest Pathology           │
-│    Billing: EDI 837P Claim to Aetna Commercial · Status: Adjudicated / Paid     │
-│                                                                                 │
-└─────────────────────────────────────────────────────────────────────────────────┘
-```
-
-1. **Practice Badging:** Every card is color-coded (Purple for Oasis, Blue for Medical) with clinic name, provider credentials, and procedure category.
-2. **Clinical Safety Context:** Before an injector places filler in the midface, they immediately observe from the timeline that Dr. Marchand performed a punch biopsy on the left zygoma one month prior. This prevents injecting dermal filler directly into healing surgical tissue.
-3. **Role-Based Redaction:** Non-clinical aesthetic staff (e.g., frontend spa concierge) can be restricted to viewing only Oasis entries, maintaining compliance with the Minimum Necessary standard.
+   - **Oasis Encounter CF:** 2D Facial Vector SVG Map (`#cfFaceDoseDiagram`), FDA DSCSA neurotoxin lot selector, reconstitution calculators, and POS package deduction tools.
+   - **Medical Encounter CF:** Clinical SOAP notes, ICD-10 dermatology code pickers, biopsy specimen site tagging, lab requisitions, and e-Prescribing interfaces.
+3. **Longitudinal Patient Timeline (Reading & Clinical Safety):**
+   - Each card on the longitudinal timeline is stamped with its clinic:
+     - `[PURPLE BADGE: ReCenter Oasis — Aesthetic Injection (24U Botox) · Sarah, RN]`
+     - `[BLUE BADGE: ReCenter Medical — Clinical Dermatology (Lesion Biopsy) · Dr. Marchand, MD]`
+   - Clinicians can toggle between: **"All Encounters"**, **"ReCenter Oasis Only"**, and **"ReCenter Medical Only"**.
 
 ---
 
-## 8. Database Architecture & Phased Implementation Plan
+## 11. Master Navigation (F2) & Quick Search
 
-### A. The Three Database Tiers
+The global `F2` hotkey opens the **Master Navigation Window** (Patient Search, Room Finder, and quick jumps to Kanban, Encounter, or Patient Chart).
 
-In this architecture, database tables are never crudely duplicated per clinic (e.g., there are no separate `patients_oasis` or `patients_med` tables). Instead, tables fall into **three architectural tiers** based on their foreign key scoping:
+Because rooms and daily floor queues are clinic-specific, **F2 takes on the active Practice Persona**:
+
+1. **Room Finder Section (`🚪 Room Finder`):**
+   - If dropdown is set to **✨ ReCenter Oasis**: Displays aesthetic suites (*Laser Suite 1, Injectable Suite 2, Aesthetic Suite 3*).
+   - If dropdown is set to **🩺 ReCenter Medical**: Displays clinical rooms (*Exam Room 1, Exam Room 2, Minor Surgery Room*).
+2. **Jumping to Kanban (`Target: Kanban`):**
+   - Jumps directly to the patient's card on the **active clinic's Kanban board**.
+3. **Cross-Clinic Smart Jump:**
+   - If searching for a patient currently roomed at the sister clinic, F2 displays the clinic badge (`Elena Vance — [Roomed in Medical Exam 2]`).
+   - Selecting it automatically calls `syncPracticeSession(medical_practice_id)` and switches the active practice persona seamlessly as the route opens.
+
+---
+
+# PART IV: Database Architecture & Phased Rollout Plan
+
+## 12. The Three Database Tiers
+
+Database tables are never crudely duplicated per clinic (there are no separate `patients_oasis` or `patients_med` tables). Instead, tables fall into **three architectural tiers** based on their foreign key scoping:
 
 ```
 ┌────────────────────────────────────────────────────────────────────────┐
@@ -397,15 +341,13 @@ In this architecture, database tables are never crudely duplicated per clinic (e
 
 ---
 
-### B. Phased Database Rollout Plan
+## 13. Phased Database Rollout Plan
 
-To preserve live clinical uptime and maintain 100% database parity across **DEV (`:8080`) ➔ INT (`:8090`) ➔ PROD (`Cloud SQL`)**, the database rollout follows four distinct phases:
-
-#### Phase DB-1: Non-Breaking Additive Migrations & Data Backfill
+### Phase DB-1: Non-Breaking Additive Migrations & Data Backfill
 * **Objective:** Introduce `organization_id` columns and bridge tables without invalidating existing application queries.
 * **Actions:**
   1. Add nullable `organization_id UUID REFERENCES organizations(id)` to `patients`, `appointments`, and `encounters`.
-  2. Execute backfill script populating `organization_id` from each record's existing `practice_id`:
+  2. Backfill `organization_id` from existing `practice_id`:
      ```sql
      UPDATE patients p
      SET organization_id = pr.organization_id
@@ -426,12 +368,12 @@ To preserve live clinical uptime and maintain 100% database parity across **DEV 
      ```
   4. Seed initial `patient_practices` rows from current `patients.practice_id`.
 
-#### Phase DB-2: Constraints, Foreign Keys & Enterprise EMPI Indexing
+### Phase DB-2: Constraints, Foreign Keys & Enterprise EMPI Indexing
 * **Objective:** Enforce referential integrity, prevent orphaned clinic records, and optimize high-throughput search queries.
 * **Actions:**
-  1. Set `ALTER TABLE patients ALTER COLUMN organization_id SET NOT NULL;`.
-  2. Set `ALTER TABLE appointments ALTER COLUMN organization_id SET NOT NULL;`.
-  3. Set `ALTER TABLE encounters ALTER COLUMN organization_id SET NOT NULL;`.
+  1. Apply `ALTER TABLE patients ALTER COLUMN organization_id SET NOT NULL;`.
+  2. Apply `ALTER TABLE appointments ALTER COLUMN organization_id SET NOT NULL;`.
+  3. Apply `ALTER TABLE encounters ALTER COLUMN organization_id SET NOT NULL;`.
   4. Create composite performance indices:
      ```sql
      -- Enterprise EMPI fast patient search
@@ -455,7 +397,7 @@ To preserve live clinical uptime and maintain 100% database parity across **DEV 
        WHERE status NOT IN ('cancelled', 'rescheduled');
      ```
 
-#### Phase DB-3: Scoped Database Views & Row-Level Security (RLS)
+### Phase DB-3: Scoped Database Views & Row-Level Security (RLS)
 * **Objective:** Provide zero-leak abstraction layers for legacy queries while enabling optional PostgreSQL Row-Level Security.
 * **Actions:**
   1. Create `v_practice_roster`:
@@ -476,7 +418,7 @@ To preserve live clinical uptime and maintain 100% database parity across **DEV 
      GROUP BY p.id;
      ```
 
-#### Phase DB-4: Three-Tier Parity Certification
+### Phase DB-4: Three-Tier Parity Certification
 * **Objective:** Ensure Schema Version **139** deploys cleanly across DEV, INT, and PROD with row-for-row parity.
 * **Actions:**
   1. Apply DDL migration to DEV (`pfo-postgres:5432/claimsprocessing`).
@@ -486,9 +428,9 @@ To preserve live clinical uptime and maintain 100% database parity across **DEV 
 
 ---
 
-## 9. Code Implementation: Phased Engineering Roadmap
+# PART V: Code Implementation & API Engineering Roadmap
 
-Building the code implementation requires targeted enhancements to backend routes, security middleware, and workstation controllers:
+## 14. Phased Code Engineering Roadmap
 
 ```
 ┌────────────────────────────────────────────────────────────────────────┐
@@ -523,14 +465,14 @@ Building the code implementation requires targeted enhancements to backend route
 ```
 
 ### Phase CODE-1: Auth & RequestContext Hardening
-* **File:** `jac2024/app/com/claimsprocessing/util/RequestContext.script` and `PracticeScope.script`.
+* **Files:** `RequestContext.script`, `RequestAuth.script`, `PracticeScope.script`.
 * **Changes:**
   - Token claims carry `org_id` and the user's `practice_ids` entitlement array.
   - When switching practices (`POST /api/auth/switch-practice`), the server verifies that the requested `practiceId` is contained in `user.practice_ids`.
-  - Stored in session claims: `RequestContext.establishedPracticeId()` resolves the active practice; `RequestContext.organizationId()` resolves the enterprise parent.
+  - `RequestContext.establishedPracticeId()` resolves the active practice; `RequestContext.organizationId()` resolves the enterprise parent.
 
 ### Phase CODE-2: Patient Directory & Enterprise EMPI Search API
-* **File:** `jac2024/app/com/claimsprocessing/util/PatientRoutes.script`.
+* **File:** `PatientRoutes.script`.
 * **Changes:**
   - **Daily Practice Roster (`GET /api/patients`):** Preserves existing scoped behavior. Receptionists at Oasis only see patients associated with Oasis.
   - **Enterprise Search (`GET /api/patients?search=Vance&scope=organization`):**
@@ -548,7 +490,7 @@ Building the code implementation requires targeted enhancements to backend route
   - **Admit to Clinic Endpoint (`POST /api/patients/{id}/admit`):** Adds the existing patient to `patient_practices` for the current clinic without duplicating their demographic record.
 
 ### Phase CODE-3: Scheduling Engine & Cross-Clinic Collision Guard
-* **File:** `jac2024/app/com/claimsprocessing/util/AppointmentRoutes.script`.
+* **File:** `AppointmentRoutes.script`.
 * **Changes:**
   - Creating appointments (`POST /api/appointments`) requires `practice_id` matching active session.
   - Before confirming, executes an organization-wide provider availability check:
@@ -564,14 +506,14 @@ Building the code implementation requires targeted enhancements to backend route
   - If a collision exists, rejects with HTTP 409 `PROVIDER_CONFLICT` indicating the provider is already booked at sister clinic *ReCenter Medical*.
 
 ### Phase CODE-4: Kanban Board Isolation & WebSocket Partitioning
-* **Files:** `jac2024/app/com/claimsprocessing/ui/public/js/kanban/kanban-board-core.js` and `workflow-runtime.js`.
+* **Files:** `kanban-board-core.js`, `workflow-runtime.js`, `KanbanRoutes.script`.
 * **Changes:**
   - Strict enforcement of `GET /api/workflow/board?practiceId=<activePracticeId>`.
   - WebSocket/SSE live update channels partitioned by room: `ws://host/api/workflow/stream?practiceId=<activePracticeId>`.
   - Arrival events stamped with `practice_id` reset the Visit Clock (`0m / 0:00`) strictly on the active clinic board.
 
 ### Phase CODE-5: Patient Chart Timeline & Clinical Badging Engine
-* **Files:** `jac2024/app/com/claimsprocessing/util/EncounterRoutes.script` and `patient-chart-cf.js`.
+* **Files:** `EncounterRoutes.script`, `patient-chart-cf.js`.
 * **Changes:**
   - `GET /api/patients/{id}/chart` returns all encounters under the patient's `organization_id`.
   - Each encounter payload includes:
@@ -583,11 +525,9 @@ Building the code implementation requires targeted enhancements to backend route
 
 ---
 
-## 10. Navigation Architecture & UI Impact
+# PART VI: Navigation Architecture & UI Impact
 
-Transitioning to a multi-practice organization fundamentally refines how staff, clinicians, and patients navigate PracticeForceOne.
-
-### A. Global Header Clinic Switcher (`sidebar.js`)
+## 15. Global Header Clinic Switcher (`sidebar.js`)
 
 A persistent **Clinic Switcher Pill** is embedded directly in the top global navigation bar across all views:
 
@@ -607,11 +547,11 @@ A persistent **Clinic Switcher Pill** is embedded directly in the top global nav
 2. **Instant Hot-Switching (0ms Lag):**
    - Selecting a clinic fires `POST /api/auth/switch-practice`.
    - Updates `sessionStorage.setItem('activePracticeId', id)` and `localStorage.setItem('practiceId', id)`.
-   - Seamlessly re-queries the current page context (e.g., refreshing the Kanban board or scheduling calendar for the selected clinic without requiring a full browser logout/login).
+   - Seamlessly re-queries the current page context without requiring a full browser logout/login.
 
 ---
 
-### B. Canonical Sidebar Zones Dynamic Adaptation
+## 16. Canonical Sidebar Zones Dynamic Adaptation
 
 The 4 canonical sidebar zones (`Today`, `EHR`, `System`, `Deprecated`) dynamically adjust their menu items and clinical templates based on the active practice type:
 
@@ -649,34 +589,41 @@ The 4 canonical sidebar zones (`Today`, `EHR`, `System`, `Deprecated`) dynamical
 
 ---
 
-### C. In-App Scheduling & Calendar Navigation
-
-When front-desk staff or providers view the scheduling calendar (`practice-ehr-calendar.html`):
-1. **Clinic Header Context:** A prominent banner displays: *"Viewing Schedule for ReCenter Oasis — Treatment Suites 1 to 4"*.
-2. **Provider Multi-Clinic View:**
-   - When Dr. Marchand’s schedule is selected, his working hours at Oasis appear in bright active slots.
-   - His hours at ReCenter Medical appear as shaded cross-hatch blocks labeled **"At ReCenter Medical (Off-Site)"**.
-   - Front-desk staff can never book an aesthetic client over his medical surgery slots, eliminating cross-facility conflicts.
-
----
-
-### D. Patient Chart Navigation (`patient-chart-cf.html`)
+## 17. Patient Chart Navigation (`patient-chart-cf.html`)
 
 Inside the patient chart workstation:
-1. **Longitudinal Filter Navigation Bar:**
-   ```
-   [● All Visits (8)]   [✨ ReCenter Oasis Only (5)]   [🩺 ReCenter Medical Only (3)]
-   ```
-2. **Badged Encounter Cards:**
-   - Purple badge with injection syringe icon indicates ReCenter Oasis aesthetic visits.
-   - Blue badge with stethoscope icon indicates ReCenter Medical clinical visits.
-3. **Contextual Action Buttons:**
-   - If active practice is **Oasis**, clicking **"+ New Encounter"** opens the *Aesthetic Facial Injection & Dermal Filler CF*.
-   - If active practice is **Medical**, clicking **"+ New Encounter"** opens the *Clinical Dermatology SOAP Note CF*.
+
+```
+┌────────────────────────────────────────────────────────────────────────────────────────┐
+│ ELENA VANCE (DOB: 04/12/1988 · ID: WZJ7A0)                                            │
+│ [Active Practice Persona: ✨ ReCenter Oasis]                                           │
+├────────────────────────────────────────────────────────────────────────────────────────┤
+│ LAYER 1: SHARED ENTERPRISE SAFETY & DEMOGRAPHICS (Always Visible)                      │
+│ - Demographics: Mobile, Email, Emergency Contact, Portal Account                       │
+│ - Safety Alerts: ⚠️ Severe Lidocaine Anaphylaxis · Accutane History · NKDA             │
+│   (Synchronized organization-wide: Medical clinician and Oasis injector both see this) │
+├────────────────────────────────────────────────────────────────────────────────────────┤
+│ LAYER 2: PRACTICE-PERSONA SPECIFIC CLINICAL WORKSTATION                                │
+│                                                                                        │
+│ [Filter Timeline: ● ReCenter Oasis Only | ○ All Encounters | ○ ReCenter Medical Only]  │
+│                                                                                        │
+│ ✨ RECENTER OASIS ENCOUNTERS & TOOLS:                                                  │
+│ - Button: [+ New Encounter] ➔ Launches Aesthetic Facial Injection Form                 │
+│ - Tooling: 2D Face Dose Diagram (#cfFaceDoseDiagram), Botox Unit History               │
+│ - Media: Before/After Aesthetic Photo Gallery                                         │
+│ - Balances: Cosmetic Cash Packages & Prepaid Syringes                                  │
+│                                                                                        │
+│ (ReCenter Medical SOAP notes & biopsy results are tucked under "All Encounters" tab)   │
+└────────────────────────────────────────────────────────────────────────────────────────┘
+```
+
+- **Layer 1: Shared Enterprise Safety Profile:** Demographics and severe allergies/contraindications are always visible regardless of active clinic persona.
+- **Layer 2: Practice-Persona Workstation:** Tooling, defaults, and `+ New Encounter` forms adapt directly to the dropdown persona.
+- **Longitudinal Filter Bar:** Clinicians toggle between `[All Encounters]`, `[Oasis Only]`, and `[Medical Only]` with write-lockout preventing cross-clinic alteration.
 
 ---
 
-### E. Patient Portal Navigation (`practiceforceone.net/portal`)
+## 18. Patient Portal Navigation (`practiceforceone.net/portal`)
 
 When patients log into the self-service web portal:
 
@@ -702,7 +649,9 @@ When patients log into the self-service web portal:
 
 ---
 
-## 11. Implementation Action Plan & Milestone Checklist
+# PART VII: Implementation Action Plan & Strategic Value
+
+## 19. Implementation Action Plan & Milestone Checklist
 
 | Phase | Milestone | Primary Deliverable | Target System |
 | :--- | :--- | :--- | :--- |
@@ -715,10 +664,11 @@ When patients log into the self-service web portal:
 
 ---
 
-## 12. Conclusion & Architectural Sign-Off
+## 20. Conclusion & Strategic Value
 
 By establishing **Organization (`organization_id`) as the HIPAA ACE and Patient Identity Boundary** while maintaining **Practice (`practice_id`) as the Operational, Scheduling, Kanban, and Billing Boundary**, PracticeForceOne achieves the gold standard of enterprise healthcare engineering:
 
-1. **Zero Data Duplication:** Elena Vance exists once in the database with lifetime continuity of care and unbroken safety disclosures.
-2. **Zero Operational Clutter:** ReCenter Oasis and ReCenter Medical operate with total focus—separate calendars, separate waiting rooms, separate Kanban boards, and separate financial pipelines.
-3. **Maximized Enterprise Valuation:** Provides institutional private equity buyers with an MSO-ready platform capable of scaling seamlessly to 50+ clinics across multiple specialties.
+1. **For the Patient:** A frictionless, single-login experience—one portal account, one card on file, one joint privacy disclosure, and seamless continuity of clinical care.
+2. **For Front-Desk Coordinators:** Zero clutter—Oasis receptionists only see aesthetic appointments and waiting suites; Medical receptionists only see clinical dermatology queues.
+3. **For Clinicians:** Complete clinical safety awareness—allergies and contraindications are enterprise-wide, while chart notes are neatly partitioned by practice badges with full write-protection.
+4. **For Private Equity & MSO Leadership:** Proven institutional scalability capable of adding satellite locations in under 48 hours, commanding top-tier **12x–16x EBITDA** enterprise valuation.
