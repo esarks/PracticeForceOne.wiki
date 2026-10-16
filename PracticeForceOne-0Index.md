@@ -18,20 +18,24 @@ That is why pages kept being reported present by every check while being missing
 
 ---
 
-## Start here - 5
+## Start here - 8
 
 | Page | Size | Last commit |
 |---|---:|---|
+| [AccountingEmail](AccountingEmail) | 8,657 B | 2026-10-16 |
 | [Architecture10132026](Architecture10132026) | 92,709 B | 2026-10-15 |
-| [Home](Home) | 21,807 B | 2026-10-15 |
-| [PracticeForceOne-0Index](PracticeForceOne-0Index) | 63,567 B | 2026-10-12 |
+| [Home](Home) | 23,110 B | 2026-10-16 |
+| [PracticeForceOne-0Index](PracticeForceOne-0Index) | 63,567 B | 2026-10-16 |
+| [PracticeForceOneAccounting](PracticeForceOneAccounting) | 90,337 B | 2026-10-16 |
+| [PracticeForceOneOrganizations](PracticeForceOneOrganizations) | 49,261 B | 2026-10-16 |
 | [PracticeForceOnePlatformArchitecture](PracticeForceOnePlatformArchitecture) | 16,189 B | 2026-08-08 |
 | [PracticeForceOnePlatformArchitectureGuide](PracticeForceOnePlatformArchitectureGuide) | 19,901 B | 2026-08-08 |
 
-## Configuration and inventory - 11
+## Configuration and inventory - 12
 
 | Page | Size | Last commit |
 |---|---:|---|
+| [PracticeForceOneAccounting](PracticeForceOneAccounting) | 90,337 B | 2026-10-16 |
 | [PracticeForceOneAdminMenuSpec](PracticeForceOneAdminMenuSpec) | 14,753 B | 2026-08-29 |
 | [PracticeForceOneCFInventory](PracticeForceOneCFInventory) | 436,676 B | 2026-08-29 |
 | [PracticeForceOneConfigurationPrecedence](PracticeForceOneConfigurationPrecedence) | 16,616 B | 2026-08-30 |
