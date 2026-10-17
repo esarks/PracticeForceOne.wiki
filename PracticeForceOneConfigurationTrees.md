@@ -250,3 +250,143 @@ VALUES (
 | **`adopt_practice_blueprint_manifest`** | `(p_practice_id uuid, p_stage text, p_base_blueprint text, p_pinned_version text, p_mixins jsonb, p_overrides jsonb, p_updated_by text) RETURNS jsonb` | Upserts `practice_config_manifest` and triggers `compile_practice_effective_configs` atomically. |
 | **`publish_blueprint_release`** | `(p_blueprint_name text, p_version text, p_pack_type text, p_parent_tag text, p_notes text, p_source_practice_id uuid, p_source_stage text, p_published_by text) RETURNS text` | Snapshots all effective configs of a practice/stage into a new immutable `blueprint_releases` + `blueprint_release_items` release with SHA-256 verification. |
 | **`diff_blueprint_releases`** | `(p_from_tag text, p_to_tag text, p_practice_id uuid, p_stage text) RETURNS jsonb` | Performs a 3-way structural comparison between two releases and flags `hasLocalPracticeConflict` where the practice holds a local delta. |
+
+---
+
+## 6. The Four-Step Release & Three-Tier Promotion Pipeline (`System` Menu)
+
+In the **System** navigation zone, four numbered pipeline menu items (**`1. Sync Git`**, **`2. Compile Locally`**, **`3. Local Deploy (Docker)`**, and **`4. Cloud Deploy`**) link directly to the **Three-Tier Deployment Pipeline CF** (`/ui/cf.html?formType=deploy_pipeline_cf&step=1..4`, backed by `/ui/deploy.html` and live `/api/health` provenance). Together, they govern how **application code**, **compiled Java/script routers**, and **Versioned Configuration Trees (`OasisBaseline` & `@pfo/tree-medical-primary`)** are promoted safely across **DEV (`:8080`) ➔ INT (`:8090`) ➔ PROD (`practiceforceone.net`)**:
+
+```mermaid
+flowchart LR
+    S1["1. Sync Git\n(git status / commit / push)\nPins exact Git commit SHA"] --> S2["2. Compile Locally\n(check-jac-architecture,\nphase0, compile-router,\ncompile-tests)"]
+    S2 --> S3["3. Local Deploy (Docker)\n(pfo-release.ps1 ➔ DEV :8080\n& pfo-int.ps1 stage -CopyDb\n➔ INT :8090)"]
+    S3 --> S4["4. Cloud Deploy\n(cloud-deploy.ps1 +\ncopy-db-local-to-cloud.mjs\n➔ PROD practiceforceone.net)"]
+```
+
+| Menu Item | Route & Target Anchor | Scope Tag | What It Does & How It Promotes Practice Trees |
+| :--- | :--- | :--- | :--- |
+| **`1. Sync Git`** | `/ui/cf.html?formType=deploy_pipeline_cf&step=1` (`#step1`) | `GIT` | **Source Control & Provenance Lock**: Displays the live Git commit SHA currently served by `/api/health` (`provenance.gitCommit`) and guides committing/pushing all outstanding code, JSON seed configs, and SQL migrations (`git status`, `git add -A`, `git commit`, `git push`) so every release is cut from a known, immutable Git commit. |
+| **`2. Compile Locally`** | `/ui/cf.html?formType=deploy_pipeline_cf&step=2` (`#step2`) | `LOCAL` | **Architecture Guard & Router Compilation**: Runs the four local build gates in `jac2024\app\com\claimsprocessing`:<br>1. `bin\check-jac-architecture.ps1` (enforces architectural boundaries)<br>2. `bin\phase0.ps1` (generates schema/metadata artifacts)<br>3. `bin\compile-router.bat` (compiles the ~9.9k-line Java/script API router, including `EngineConfigStore` and `FormConfigurationsRoutes`)<br>4. `bin\compile-tests.ps1` (compiles verification suites). |
+| **`3. Local Deploy (Docker)`** | `/ui/cf.html?formType=deploy_pipeline_cf&step=3` (`#step3`) | `LOCAL` | **Local DEV (`:8080`) & INT (`:8090`) Container Cut**: Executes `bin\pfo-release.ps1` to package the compiled application into the local Docker image, write a release provenance stamp (`provenance.buildNumber`), and serve it on **DEV (`http://127.0.0.1:8080`, `pfo-app`)**. Before promoting to Cloud, staging **INT (`http://127.0.0.1:8090`, `pfo-app-int`)** via `bin\pfo-int.ps1 stage -CopyDb` copies both the container and the PostgreSQL database (`claimsprocessing` ➔ `claimsprocessing_int`), including all `blueprint_releases`, `practice_config_manifest`, `practice_config_deltas`, and `effective_engine_configs` rows for **ReCenter Oasis** and **ReCenter Medical**. |
+| **`4. Cloud Deploy`** | `/ui/cf.html?formType=deploy_pipeline_cf&step=4` (`#step4`) | `PRODUCTION` | **Production Cloud Run & Cloud SQL Promotion (`practiceforceone.net`)**: Executed **only after Step 3 and INT (`:8090`) certification pass**. Runs `bin\cloud-deploy.ps1` (or `bin\ci-deploy.ps1`) to build and deploy the production container to Google Cloud Run (`claimsprocessing-api`), paired with `node bin/copy-db-local-to-cloud.mjs --apply` to synchronize all **763 PostgreSQL tables (Schema v138)** — guaranteeing 100% row-for-row parity (`DEV = INT = PROD`) for both the **Oasis Cash Tree** and **Medical Insurance Tree**. |
+
+---
+
+## 7. How `System & User Preferences` (`system_settings_cf` / `settings.html`) Fits In — and What Doesn't
+
+When opening **System → Settings** (`/ui/cf.html?formType=system_settings_cf`, which embeds `/ui/settings.html`), the page contains several distinct controls that have very different relationships to the **Two-Practice Version Tree Architecture**:
+
+### A. What Directly Fits In: `Definition Stage` (`My stage: Production (live)` vs. `Pre-production (preview)`)
+- **The Per-User Preview Switch for the 4-Layer Tree**:
+  - In the database, every practice (**ReCenter Oasis** and **ReCenter Medical**) maintains **two parallel manifests** in `practice_config_manifest` and **two compiled sets of `2,716` rows** in `effective_engine_configs`:
+    1. `stage = 'prod'` (**Production (live)**) — what all clinic staff see by default.
+    2. `stage = 'preprod'` (**Pre-production (preview)**) — the sandbox stage where an architect or admin tests a new Base Tree version, toggles a Feature-Pack Mixin, or edits form/policy deltas in `practice_config_deltas`.
+  - **How You Use It**:
+    1. In **Practice Config & Blueprints** (`/ui/cf-editor.html?mode=policy`), you apply a new tree, mixin, or policy change to **Stage = `preprod`** for **ReCenter Medical** or **ReCenter Oasis**.
+    2. In **Settings → Definition Stage**, you change **My stage** from `Production (live)` to `Pre-production (preview)` and click **Save Definition Stage**.
+    3. Because `My stage` is a **per-user attribute** (stored on your user profile and in `localStorage['pfo.stage']`), **only your session** switches to reading `(practice_id, 'preprod')` from `effective_engine_configs`. You can click through the live Kanban board, Check-In, Encounter, and Checkout as if the changes were live, while regular clinic staff remain undisturbed on `prod`.
+    4. Once verified, you promote `preprod ➔ prod` in Practice Configuration and switch **My stage** back to `Production (live)`.
+
+### B. What Fits as Personal Operational Defaults: `Board Preferences`, `Profile`, & `MFA`
+- **`Board Preferences`** (Default Business Date = *Today* vs. *Specific date*, and Default Appointment Horizon = *30 days*): Per-user/browser operational defaults for the Kanban and Dashboard filters (`kanban.html` / `dashboard.html`). They do not alter the practice's configuration tree.
+- **`Profile` & `Two-Factor Authentication (MFA)`**: Per-user identity and TOTP authenticator enrollment for the signed-in account (`ptm@esarks.com`).
+
+### C. What Does NOT Fit In (Legacy / Redundant Chrome on `system_settings_cf`)
+1. **`Theme & Look and Feel` Card (`Light Clinical`, `Midnight Obsidian`, etc. + `Advanced Branding` button)**:
+   - **Why it doesn't belong here**: Per Founder UI governance, the color theme switcher belongs **exclusively at the bottom of the left-hand sidebar menu** (`sidebar.js`), not on interior application surfaces. Furthermore, color themes are purely a client-side CSS skin (`localStorage['pfo_theme']`) and are NOT part of the Oasis Cash Tree or Medical Insurance Tree.
+2. **Stacked Double Header (`System & User Preferences` outer CF header + `System & User Preferences CF` navy banner + inner `Settings` header)**:
+   - Because `system_settings_cf` wraps `settings.html` inside `PfoSystemStudio`'s iframe, the inner `settings.html` page repeats `Settings [?] SET-001 ... Signed in as ptm@esarks.com` underneath the outer CF page header.
+
+---
+
+## 8. How to Modify ReCenter Medical to Create Specific Kanban Customizations
+
+In PracticeForceOne, the Kanban board for **ReCenter Medical** (`practice_id = 'abdfaad9-deb5-463d-a9f9-b9ac6e0e1078'`, subscribed to `@pfo/tree-medical-primary`) is driven by **five declarative configuration keys** in `effective_engine_configs` (and `dynamic_forms_configuration`). Because all five are scoped per `practice_id × stage`, you can modify ReCenter Medical's Kanban board without touching **ReCenter Oasis**.
+
+### A. The 5 Declarative Layers That Control ReCenter Medical's Kanban
+
+```mermaid
+flowchart TD
+    Manifest["ReCenter Medical Manifest (practice_config_manifest)\nbase_blueprint = '@pfo/tree-medical-primary'\nmixins = ['@pfo/pack-medical-insurance@1.0.0']"]
+
+    Lanes["1. Lane Topology & Order\nconfig_type = 'workflow'\nkeys: 'lanes', 'primary-visit'\n(23 Medical & RCM Lanes)"]
+    Cards["2. Card Face Layout & Chips\nconfig_type = 'kanban_card'\nkeys: 'default', '<lane_key>'\n(Payer, Copay, ICD-10, Prior Auth badges)"]
+    Panels["3. Right-Hand Work Drawer Actions\nconfig_type = 'kanban_panel'\nkeys: 'default', '<lane_key>'\n(270/271 Eligibility, Scrub 837P, Post 835)"]
+    Blockers["4. Blocker Catalog & Transition Gates\nconfig_type = 'workflow' ('blockers', 'review_gate')\n+ 'behavior_policy' & 'lifecycle_rules'"]
+    Templates["5. Role View Templates & Toolbar Defaults\nform_type = 'kanban_cf'\n(Front Desk, Rooming, Provider, RCM Billing views)"]
+
+    Manifest --> Lanes
+    Manifest --> Cards
+    Manifest --> Panels
+    Manifest --> Blockers
+    Manifest --> Templates
+```
+
+| Kanban Element to Customize | `config_type` & `config_key` | UI Editor Surface | Medical-Specific Examples |
+| :--- | :--- | :--- | :--- |
+| **1. Lanes, Titles, Subtitles & SLA Timers** | `workflow` / `lanes`<br>`workflow` / `primary-visit` | **System → Kanban Editor** (`/ui/cf.html?formType=kanban_editor_cf` or `/ui/kanban-editor.html`) | Customize descriptions, SLA stale timers (`staleAfterMinutes`), or visibility for Medical-only lanes (`prior_auth_pending`, `insurance_exception`, `ready_for_coding`, `charge_review`, `claim_needs_scrub`, `claim_submitted`, `claim_in_adjudication`, `denial_appeal`, `ar_follow_up`). |
+| **2. Card Face Fields & Badges** | `kanban_card` / `default`<br>`kanban_card` / `<lane_key>` (e.g., `charge_review`, `claim_needs_scrub`) | **System → Kanban Editor** (*Card Face* tab) | Show **Primary Payer**, **Eligibility Status (`271 Verified`)**, **Prior Auth #**, **Copay Due**, and **ICD-10 / CPT Summary** on cards in Medical lanes instead of cosmetic package/lot chips. |
+| **3. Right-Hand Action Panel (Click-Card Drawer)** | `kanban_panel` / `default`<br>`kanban_panel` / `<lane_key>` (e.g., `ready_for_coding`, `denial_appeal`) | **System → Kanban Editor** (*Work Panel* tab) | Configure the primary CTA buttons that appear in the right-hand drawer when staff click a card in that lane (e.g., *Run 270/271 Eligibility*, *Attach Prior Auth*, *Generate Superbill*, *Scrub & Submit 837P Claim*). |
+| **4. Blocker Badges & Automated Lane Routing Rules** | `workflow` / `blockers`<br>`workflow` / `review_gate`<br>`behavior_policy` / `default`<br>`lifecycle_rules` / `default` | **System → Kanban Editor** (*Blockers & Gates*) & **System → Practice Config & Blueprints** (`/ui/cf-editor.html?mode=policy`) | Require ICD-10 diagnosis code before leaving *Treatment / Provider Sign* (`requireDiagnosisCodeOnSign = true`), auto-generate superbill drafts (`autoGenerateSuperbillDraft = true`), or hold cards with `INS-ELIG-01` in *Insurance Exception*. |
+| **5. Saved Board Templates (Role Views)** | `form` / `kanban_cf` | **Today → Kanban** (`/ui/kanban.html`) → click **`!`** (*Configure Kanban CF* drawer) | Create role-focused board templates for ReCenter Medical staff (e.g., *RCM & Claims Team View* showing only `ready_for_coding` through `ar_follow_up`, or *Medical Front Desk View* showing `review_registration` through `ready_for_checkout`). |
+
+---
+
+### B. Step-by-Step Workflow: Modifying ReCenter Medical's Kanban Safely
+
+#### Step 1 — Switch Your Session to `Pre-production` (So Live Staff Are Unaffected)
+1. Go to **System → Settings** (`/ui/cf.html?formType=system_settings_cf`).
+2. Under **Definition Stage**, set **My stage** to **`Pre-production (preview)`** and click **Save Definition Stage**.
+3. In the top-right **Practice / Clinic** selector, choose **`ReCenter Medical, Yukon OK`** (confirming the blue **`Medical & Insurance • Tree-Medical`** badge is displayed).
+
+#### Step 2 — Edit Lanes, Card Faces, or Right-Hand Panels in `Kanban Editor`
+1. Open **System → Kanban Editor** (`/ui/cf.html?formType=kanban_editor_cf`).
+2. Verify the top selectors are set to:
+   - **Practice**: `ReCenter Medical, Yukon OK` (`abdfaad9-deb5-463d-a9f9-b9ac6e0e1078`)
+   - **Stage**: `Pre-production (preprod)`
+3. Make your targeted modifications:
+   - **To rename a lane, change its description, or adjust its SLA timer**: Select the lane under `workflow / lanes` (e.g., `charge_review` or `claim_needs_scrub`), edit `title`, `description`, or `staleAfterMinutes`, and click **Save**.
+   - **To change what appears on a card in a specific lane**: Select `kanban_card / <lane_key>` (e.g., `kanban_card / ready_for_coding`) and toggle or reorder the card fields/badges.
+   - **To change the action buttons in the right-hand drawer for a lane**: Select `kanban_panel / <lane_key>` and add/reorder the workflow action buttons for that lane.
+   - **To add or modify a Medical blocker**: Select `workflow / blockers` (or open **System → Practice Config & Blueprints** for `behavior_policy` / `lifecycle_rules`) and define the blocker code, label, and resolution gate.
+
+#### Step 3 — (Optional) Create or Edit Role Templates via the `!` Button on `Kanban CF`
+1. Navigate to **Today → Kanban** (`/ui/kanban.html`) with **Clinic: ReCenter Medical, Yukon OK** selected.
+2. Click the **`!`** icon right next to **`Kanban CF ? !`** in the top header to open the **Configure Kanban CF** drawer.
+3. Under **Templates**, add or customize a Medical role view (for example, **"RCM & Claims Scrubbing"** with visible lanes `["ready_for_coding", "charge_review", "claim_needs_scrub", "ready_to_submit", "claim_submitted", "claim_in_adjudication", "denial_appeal", "ar_follow_up"]`), and click **Save Configuration**.
+
+#### Step 4 — Verify the Minimal Delta & Promote to `Production` (and `@pfo/tree-medical-primary`)
+1. When you save in `preprod`, `upsert_practice_minimal_delta` stores **only the changed leaf properties** for ReCenter Medical in `practice_config_deltas` and compiles ReCenter Medical's `preprod` cache in `effective_engine_configs`.
+2. Test the live board on `/ui/kanban.html` (while your account is in `Pre-production` stage).
+3. Once verified:
+   - Click **▶ Promote to Production** in Kanban Editor (or run `adopt_practice_blueprint_manifest` / `compile_practice_effective_configs` for `'prod'`) so all ReCenter Medical staff see the updated Kanban board.
+   - If the Kanban improvement should become the new standard for **all** Medical & Insurance clinics on the platform, open **`🌿 Blueprints & Versions`** and publish **`@pfo/tree-medical-primary@1.2.0`** (or a mixin such as **`@pfo/pack-rcm-kanban@1.0.0`**).
+
+---
+
+### C. Direct SQL / API Shortcut for Scripted Kanban Customizations on ReCenter Medical
+
+You can also apply a minimal Kanban delta to **ReCenter Medical** directly via `upsert_practice_minimal_delta` (which automatically minimizes the diff against `@pfo/tree-medical-primary` and recompiles `effective_engine_configs` in `< 10 ms`):
+
+```sql
+-- Example: Customize the 'charge_review' right-hand work panel for ReCenter Medical in preprod
+SELECT upsert_practice_minimal_delta(
+    'abdfaad9-deb5-463d-a9f9-b9ac6e0e1078'::uuid,   -- ReCenter Medical practice_id
+    'preprod',                                      -- Stage ('preprod' first, then 'prod')
+    'kanban_panel',                                 -- config_type ('workflow', 'kanban_card', 'kanban_panel')
+    'charge_review',                                -- config_key (lane key or 'lanes' / 'blockers')
+    '{
+      "title": "Medical Coding & Superbill Charge Review",
+      "primaryActions": [
+        {"id": "verify_icd10_cpt", "label": "Verify ICD-10 & CPT Pointers", "style": "primary"},
+        {"id": "run_claim_scrubber", "label": "Run 837P Claim Scrubber", "style": "secondary"},
+        {"id": "advance_to_scrub", "label": "Approve & Move to Claim Scrub", "targetLane": "claim_needs_scrub"}
+      ]
+    }'::jsonb,
+    'system-architect'
+);
+```
+
+
+
