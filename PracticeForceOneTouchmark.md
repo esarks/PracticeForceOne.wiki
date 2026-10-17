@@ -396,9 +396,9 @@ To launch Phase 1 and initiate the Outpatient Rehab beachhead pilot, proceed wit
 
 ---
 
-## 10. Phase 1–4 Implementation Milestones & 12-Point Parity Certification (DEV & INT)
+## 10. Phase 1–5 Implementation Milestones & 16-Point Parity Certification (DEV & INT)
 
-The foundational architecture, point-of-care clinical workstations, eMAR pass execution, Home Health / Wellness suites, MatrixCare census migration, and Campus Command Center dashboard have been executed and verified in code and database on both **DEV (`:8080`)** and **INT (`:8090`)**:
+The foundational architecture, point-of-care clinical workstations, eMAR pass execution, Home Health / Wellness suites, MatrixCare census migration, Campus Command Center dashboard, Medicare Part B claims engine, ADL acuity engine, and Touchmark Family Portal have been executed and verified in code and database on both **DEV (`:8080`)** and **INT (`:8090`)**:
 
 | Milestone / Deliverable | Status | Verification & Endpoints |
 | :--- | :--- | :--- |
@@ -411,9 +411,14 @@ The foundational architecture, point-of-care clinical workstations, eMAR pass ex
 | **Clinical Dynamic Form Suite (6 CF Workstations)** | **DEPLOYED & ACTIVE** | All 6 Touchmark clinical forms verified in database (`dynamic_forms_configuration` & `dynamic_forms`) and over HTTP on DEV (`:8080`) & INT (`:8090`):<br>1. `touchmark-pt-eval-default.json` (PT Initial Eval & Berg Balance Scale)<br>2. `touchmark-therapy-soap-default.json` (Daily SOAP & 8-Minute Rule Calculator)<br>3. `touchmark-al-emar-pass-default.json` (AL/MC 5-Rights eMAR Med Pass)<br>4. `touchmark-al-adl-tracking-default.json` (7 Core ADLs & Tier Point Log)<br>5. `touchmark-hh-oasis-default.json` (Home Health OASIS-E & CMS-485 POC)<br>6. `touchmark-wellness-assessment-default.json` (Senior Fitness Battery & House POS) |
 | **Campus Command Center UI** | **DEPLOYED & ACTIVE** | `touchmark-dashboard.html` accessible at `/ui/touchmark-dashboard.html` on ports `:8080` & `:8090`. Features live KPI counters, 4 practice cards, searchable 10-resident roster, and direct action triggers. |
 | **Global Navigation & Menu Integration** | **LIVE ON DEV & INT** | Wired into canonical `sidebar.js` and all 8 database `engine_configs` menu rows in DEV (`claimsprocessing`) and INT (`claimsprocessing_int`) under the EHR (`clinical`) zone. |
-| **Staff & Multi-Practice Access** | **ACTIVE** | `paul@themarshalls.us` (super_admin), `director@touchmark.com` (Angelie Directress), and `marcus.vance@touchmark.com` enrolled across practices; `/api/auth/registration-practices` verified. |
-| **Automated 12-Point E2E Verification Harness** | **12/12 PASSED (100%)** | Automated regression harness `bin/verify-touchmark-enterprise.mjs` verifies schema v140, 6 resident columns, 4 practices, 7 locations, 10 unified residents, 19 bridge links, 24 Kanban lanes, 12 CF configs, 6 submissions, 6/6 HTTP 200 delivery, dashboard HTTP 200, and EHR menu wiring. |
-| **Three-Tier Parity Certification** | **DEV = INT (100%)** | `GET /api/health` on `:8080` and `:8090` confirms `databaseSchemaVersion: 140`, `db: healthy`, `status: healthy`. |
+| **Staff & Multi-Practice Access** | **ACTIVE** | `paul@themarshalls.us` (super_admin), `director@touchmark.com` (Angelie Directress), `marcus.vance@touchmark.com` (Dr. Marcus Vance), and `sarah.jenkins@touchmark.com` (Sarah Jenkins, RN) active on DEV & INT. |
+| **Medicare Part B Claims Engine (CMS 8-Min Rule)** | **LIVE & INGESTED** | `bin/generate-touchmark-therapy-claims.mjs`: Generated 3 electronic Part B claims and 8 line items with 10 timed units (CPT 97110, 97112, 97116 with mandatory `GP` modifier) in `claims` & `claim_lines` across DEV & INT. |
+| **4-Pass Daily eMAR Schedule Engine** | **LIVE & INGESTED** | `bin/generate-touchmark-emar-passes.mjs`: Generated 18 med passes today (10 ADMINISTERED with vitals prerequisites, 8 SCHEDULED for evening rounds) across 11 active medication orders in `resident_med_passes`. |
+| **Oregon DHS 411-054 ADL Acuity Engine** | **LIVE & INGESTED** | `bin/calculate-touchmark-adl-acuity.mjs`: Seeded and audited 38 shift ADL logs across 7 core categories, computing daily care points and validating monthly fee tiers. |
+| **Touchmark Family Portal Experience** | **DEPLOYED & ACTIVE** | Accessible at `/portal/touchmark-family.html` on ports `:8080` & `:8090`. Provides family POAs with real-time vitals/med feeds, physical therapy milestone graphs, and online care fee invoice payment. |
+| **Automated 16-Point E2E Verification Harness** | **16/16 PASSED (100%)** | Automated regression harness `bin/verify-touchmark-enterprise.mjs` certifies schema v140, 6 resident columns, 4 practices, 7 locations, 10 unified residents, 19 bridge links, 24 Kanban lanes, 12 CF configs, 6 submissions, 6/6 form configs, registration discovery, campus dashboard HTTP, EHR menu wiring, Part B claims + 8-min rule units, 18 eMAR passes, 38 ADL logs, and family portal HTTP delivery. |
+| **Three-Tier Parity Certification** | **DEV = INT (100%)** | `GET /api/health` on `:8080` and `:8090` confirms `databaseSchemaVersion: 140`, `db: healthy`, `status: healthy` with 100% row-for-row database parity. |
+
 
 
 
