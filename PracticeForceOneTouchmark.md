@@ -393,3 +393,21 @@ By deploying PF1's **Multi-Practice Organization Architecture** through our **6-
 
 ### Immediate Action Item
 To launch Phase 1 and initiate the Outpatient Rehab beachhead pilot, proceed with the deployment checklist in `V140__touchmark_senior_living_foundation.sql`.
+
+---
+
+## 10. Phase 1 Beachhead Implementation Milestones (Live on DEV & INT)
+
+The foundational architecture for the Touchmark Enterprise has been executed and verified in code and database on both **DEV (`:8080`)** and **INT (`:8090`)**:
+
+| Milestone / Deliverable | Status | Verification & Endpoints |
+| :--- | :--- | :--- |
+| **PostgreSQL Migration 139** | **APPLIED & VERIFIED** | Added `org_id` / `organization_id` to `patients`, `appointments`, `encounters`; provisioned `patient_practices` bridge table (DEV & INT). |
+| **PostgreSQL Migration 140** | **APPLIED & VERIFIED** | Added resident unit, advance directives, fall risk, level of care, POA to `patients`; created `resident_med_passes` and `resident_adl_logs`. Schema Version **140** live on DEV & INT. |
+| **Enterprise Seed Data** | **APPLIED & VERIFIED** | Organization `Touchmark Senior Living Communities` (`99000000-0000-0000-0000-000000000001`), 4 Practice Baselines (`AL_CARE`, `PT_REHAB`, `HOME_HLTH`, `WELLNESS`), 7 treatment locations, 3 residents, 2 providers, scheduled appointments, and eMAR passes. |
+| **Rehab Gym 12-Lane Kanban** | **CONFIGURED & VERIFIED** | Seeded in `engine_configs` for `Touchmark Outpatient Rehab & Therapy` (`...0020`): Scheduled, Transport, Arrived, Warm-Up, 1-on-1 PT, OT/ST, Modalities, Doc Incomplete, Return, Billing, Completed. |
+| **Assisted Living 12-Lane Kanban** | **CONFIGURED & VERIFIED** | Seeded in `engine_configs` for `Touchmark Assisted Living & Care` (`...0010`): Morning Med Pass (08:00), Morning ADLs, Meal Escorts, Noon Med Pass (12:00), Rehab/Activities, Dinner Med Pass (17:00), Bedtime Pass, Incident Gate, Tier Audit, Completed. |
+| **Clinical Dynamic Forms** | **DEPLOYED & ACTIVE** | All 4 Touchmark clinical forms verified over HTTP on DEV (`:8080`) & INT (`:8090`):<br>1. `touchmark-pt-eval-default.json`<br>2. `touchmark-therapy-soap-default.json`<br>3. `touchmark-al-emar-pass-default.json`<br>4. `touchmark-al-adl-tracking-default.json` |
+| **Staff & Multi-Practice Access** | **ACTIVE** | `paul@themarshalls.us` (super_admin) and `director@touchmark.com` enrolled across all 4 practices; `/api/auth/registration-practices` and `/api/practices` live. |
+| **Three-Tier Parity Certification** | **DEV = INT (100%)** | `GET /api/health` on `:8080` and `:8090` confirms `databaseSchemaVersion: 140`, `db: healthy`, `status: healthy`. |
+
