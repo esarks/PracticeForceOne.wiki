@@ -396,9 +396,9 @@ To launch Phase 1 and initiate the Outpatient Rehab beachhead pilot, proceed wit
 
 ---
 
-## 10. Phase 1 Beachhead Implementation Milestones (Live on DEV & INT)
+## 10. Phase 1–3 Implementation Milestones & 10-Point Parity Certification (DEV & INT)
 
-The foundational architecture for the Touchmark Enterprise has been executed and verified in code and database on both **DEV (`:8080`)** and **INT (`:8090`)**:
+The foundational architecture, point-of-care clinical workstations, eMAR pass execution, and Home Health / Wellness suites have been executed and verified in code and database on both **DEV (`:8080`)** and **INT (`:8090`)**:
 
 | Milestone / Deliverable | Status | Verification & Endpoints |
 | :--- | :--- | :--- |
@@ -407,7 +407,9 @@ The foundational architecture for the Touchmark Enterprise has been executed and
 | **Enterprise Seed Data** | **APPLIED & VERIFIED** | Organization `Touchmark Senior Living Communities` (`99000000-0000-0000-0000-000000000001`), 4 Practice Baselines (`AL_CARE`, `PT_REHAB`, `HOME_HLTH`, `WELLNESS`), 7 treatment locations, 3 residents, 2 providers, scheduled appointments, and eMAR passes. |
 | **Rehab Gym 12-Lane Kanban** | **CONFIGURED & VERIFIED** | Seeded in `engine_configs` for `Touchmark Outpatient Rehab & Therapy` (`...0020`): Scheduled, Transport, Arrived, Warm-Up, 1-on-1 PT, OT/ST, Modalities, Doc Incomplete, Return, Billing, Completed. |
 | **Assisted Living 12-Lane Kanban** | **CONFIGURED & VERIFIED** | Seeded in `engine_configs` for `Touchmark Assisted Living & Care` (`...0010`): Morning Med Pass (08:00), Morning ADLs, Meal Escorts, Noon Med Pass (12:00), Rehab/Activities, Dinner Med Pass (17:00), Bedtime Pass, Incident Gate, Tier Audit, Completed. |
-| **Clinical Dynamic Forms** | **DEPLOYED & ACTIVE** | All 4 Touchmark clinical forms verified over HTTP on DEV (`:8080`) & INT (`:8090`):<br>1. `touchmark-pt-eval-default.json`<br>2. `touchmark-therapy-soap-default.json`<br>3. `touchmark-al-emar-pass-default.json`<br>4. `touchmark-al-adl-tracking-default.json` |
-| **Staff & Multi-Practice Access** | **ACTIVE** | `paul@themarshalls.us` (super_admin) and `director@touchmark.com` enrolled across all 4 practices; `/api/auth/registration-practices` and `/api/practices` live. |
+| **Clinical Dynamic Form Suite (6 CF Workstations)** | **DEPLOYED & ACTIVE** | All 6 Touchmark clinical forms verified in database (`dynamic_forms_configuration` & `dynamic_forms`) and over HTTP on DEV (`:8080`) & INT (`:8090`):<br>1. `touchmark-pt-eval-default.json` (PT Initial Eval & Berg Balance Scale)<br>2. `touchmark-therapy-soap-default.json` (Daily SOAP & 8-Minute Rule Calculator)<br>3. `touchmark-al-emar-pass-default.json` (AL/MC 5-Rights eMAR Med Pass)<br>4. `touchmark-al-adl-tracking-default.json` (7 Core ADLs & Tier Point Log)<br>5. `touchmark-hh-oasis-default.json` (Home Health OASIS-E & CMS-485 POC)<br>6. `touchmark-wellness-assessment-default.json` (Senior Fitness Battery & House POS) |
+| **Staff & Multi-Practice Access** | **ACTIVE** | `paul@themarshalls.us` (super_admin), `director@touchmark.com` (Angelie Directress), and `marcus.vance@touchmark.com` enrolled across practices; `/api/auth/registration-practices` verified. |
+| **Automated 10-Point E2E Verification Harness** | **10/10 PASSED (100%)** | Automated regression harness `bin/verify-touchmark-enterprise.mjs` verifies schema v140, 6 resident columns, 4 practices, 7 locations, 3 unified residents, 24 Kanban lanes, 12 CF configs, 6 submissions, and 6/6 HTTP 200 delivery across DEV and INT. |
 | **Three-Tier Parity Certification** | **DEV = INT (100%)** | `GET /api/health` on `:8080` and `:8090` confirms `databaseSchemaVersion: 140`, `db: healthy`, `status: healthy`. |
+
 
