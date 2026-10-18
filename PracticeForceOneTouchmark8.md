@@ -7,13 +7,14 @@
 > **Target Enterprise**: **Touchmark Senior Living Communities** (`org_id: 99000000-0000-0000-0000-000000000001`, Bend, OR)  
 > **Target Date**: **Sunday, October 11, 2026** (Revision 10/11/2026 Contiguous Schedule)  
 > **Document Purpose**: Atomic, click-by-click stimulus-response specification for end-to-end automated regression harnesses, interactive walkthroughs, and Muse video synthesis. Every user interaction is documented as an isolated Stimulus-Response pair with exact DOM selectors, API payloads, system state transitions, and voiceover cues.
+> **Database Reset Safety**: Every scenario contains an explicit **Stage 0** cascaded SQL purge block. The 8 resident personas are verified to have zero preexisting collisions in both DEV (`claimsprocessing`) and INT (`claimsprocessing_int`).
 
 ---
 
 ## 🔒 MANDATORY GOVERNANCE & AUDIO-VISUAL INVARIANTS (REVISION 10/11/2026)
 
 1. **Zero Banned Words (`"record"` / `"records"`)**:
-   * **NEVER** use the word `"record"` or `"records"` anywhere in spoken narration, audio manifests, or speech cues. (TTS mispronounces the verb as the noun "vinyl record").
+   * **NEVER** use the word `"record"` or `"records"` anywhere in spoken narration, audio manifests, or speech cues. (TTS engines mispronounce the verb as the noun "vinyl record").
    * Approved clinical alternatives: *"document"*, *"capture"*, *"enter"*, *"log"*, *"save"*, *"chart"*, or *"clinical chart"*.
 2. **Neutral Action Narration (Never Speak Entered Values)**:
    * **NEVER** read out specific entered field values, vital statistics (blood pressure, heart rate, temperature, SpO2, pain scores), dates, phone numbers, addresses, lot numbers, doses, or dollar amounts in the spoken narrative.
@@ -23,8 +24,15 @@
 4. **Blocker Preservation & Front-Desk Quarantine**:
    * Pre-arrival clinical and regulatory blockers are **strictly preserved** through Registration Review (Lane 2) and Master Scheduling (Lanes 3 & 4).
    * Upon resident arrival, the card immediately quarantines in **Lane 5 (Intake Incomplete)** until staff completes on-camera verification and check-in attestation.
-5. **Dual Repository Synchronization**:
-   * Keep this specification synchronized identically between the root repository (`PracticeForceOneTouchmark08.md`) and the training portal distribution path (`jac2024/app/com/claimsprocessing/business/marketing-site/training/PracticeForceOneTouchmark08.md`).
+5. **Zero Test Data Collision & Pre-Flight Purge**:
+   * All 8 test personas are distinct from permanently seeded production residents and previous demo suites.
+   * Before executing or rerunning any scenario, execute its Stage 0 SQL script to cascade-delete all prior encounter, appointment, claim, and portal data.
+6. **Multi-Repository Synchronization**:
+   * Keep this specification synchronized identically across:
+     - Root repository: `PracticeForceOneTouchmark08.md`
+     - Training portal distribution: `jac2024/app/com/claimsprocessing/business/marketing-site/training/PracticeForceOneTouchmark08.md`
+     - GitHub Wiki: `PracticeForceOne.wiki/PracticeForceOneTouchmark08.md` (and `PracticeForceOneTouchmark8.md`)
+     - ArchitectsCompanion Wiki: `ArchitectsCompanion.wiki/PracticeForceOneTouchmark08.md`
 
 ---
 
@@ -32,14 +40,14 @@
 
 | Practice Name | Practice ID | Code | Model & Blueprint | Scenario ID & Resident | Unique Clinical Focus & Blocker Tested |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Touchmark Assisted Living & Care** | `99000000-0000-0000-0000-000000000010` | `AL_CARE` | Cash/Care Plan (`billsInsurance: false`) · `OasisBaseline` + `@pfo/pack-senior-living-poa` | **TM-01** · Dorothy Vance | Memory Care Admission, Wandering/Elopement Risk (`BLOCK-AL-ELOPE`) & eMAR 4-Pass Review |
-| **Touchmark Assisted Living & Care** | `99000000-0000-0000-0000-000000000010` | `AL_CARE` | Cash/Care Plan (`billsInsurance: false`) · `OasisBaseline` + `@pfo/pack-senior-living-poa` | **TM-02** · George Henderson | Acuity Tier 3 Escalation, Fall Risk Assessment (`BLOCK-AL-FALL`) & Oregon DHS ADL Matrix |
-| **Touchmark Outpatient Rehab & Therapy** | `99000000-0000-0000-0000-000000000020` | `PT_REHAB` | Insurance Claims (`billsInsurance: true`) · `@pfo/tree-medical-primary` + `@pfo/pack-therapy-8min-rule` | **TM-03** · Evelyn Taylor | PT Initial Evaluation, Insurance Pre-Auth Blocker (`BLOCK-PT-AUTH`) & Berg/TUG Baseline |
-| **Touchmark Outpatient Rehab & Therapy** | `99000000-0000-0000-0000-000000000020` | `PT_REHAB` | Insurance Claims (`billsInsurance: true`) · `@pfo/tree-medical-primary` + `@pfo/pack-therapy-8min-rule` | **TM-04** · Arthur Pendelton | OT Stroke Recovery, CMS 8-Minute Rule Allocation & Medicare Therapy Cap KX Blocker (`BLOCK-OT-KX`) |
-| **Touchmark Home Health** | `99000000-0000-0000-0000-000000000030` | `HOME_HLTH` | Insurance Claims (`billsInsurance: true`) · `@pfo/tree-medical-primary` + `@pfo/pack-home-health-oasis` | **TM-05** · Eleanor Smith | Home Health Start of Care (SOC), OASIS-E & Homebound Physician Certification Blocker (`BLOCK-HH-HOMEBOUND`) |
-| **Touchmark Home Health** | `99000000-0000-0000-0000-000000000030` | `HOME_HLTH` | Insurance Claims (`billsInsurance: true`) · `@pfo/tree-medical-primary` + `@pfo/pack-home-health-oasis` | **TM-06** · Walter White | Skilled Nursing Wound Care Protocol, Staging & Medication Reconciliation Blocker (`BLOCK-HH-MEDREC`) |
-| **Touchmark Wellness & Active Life** | `99000000-0000-0000-0000-000000000040` | `WELLNESS` | Direct POS / Membership (`billsInsurance: false`) · `OasisBaseline` + `@pfo/pack-cashpay-pos` | **TM-07** · Raymond Cruz | Senior Longevity Functional Fitness & Cardiac Medical Clearance Blocker (`BLOCK-WL-CLEARANCE`) |
-| **Touchmark Wellness & Active Life** | `99000000-0000-0000-0000-000000000040` | `WELLNESS` | Direct POS / Membership (`billsInsurance: false`) · `OasisBaseline` + `@pfo/pack-cashpay-pos` | **TM-08** · Harold Finch | Group Tai Chi Fall Prevention Class, Liability Waiver Blocker (`BLOCK-WL-WAIVER`) & Multi-Pass Redemption |
+| **Touchmark Assisted Living & Care** | `99000000-0000-0000-0000-000000000010` | `AL_CARE` | Cash/Care Plan (`billsInsurance: false`) · `OasisBaseline` + `@pfo/pack-senior-living-poa` | **TM-01** · Constance Holloway | Memory Care Admission, Wandering/Elopement Risk (`BLOCK-AL-ELOPE`) & eMAR 4-Pass Review |
+| **Touchmark Assisted Living & Care** | `99000000-0000-0000-0000-000000000010` | `AL_CARE` | Cash/Care Plan (`billsInsurance: false`) · `OasisBaseline` + `@pfo/pack-senior-living-poa` | **TM-02** · Franklin Fairchild | Acuity Tier 3 Escalation, Fall Risk Assessment (`BLOCK-AL-FALL`) & Oregon DHS ADL Matrix |
+| **Touchmark Outpatient Rehab & Therapy** | `99000000-0000-0000-0000-000000000020` | `PT_REHAB` | Insurance Claims (`billsInsurance: true`) · `@pfo/tree-medical-primary` + `@pfo/pack-therapy-8min-rule` | **TM-03** · Adelaide Montgomery | PT Initial Evaluation, Insurance Pre-Auth Blocker (`BLOCK-PT-AUTH`) & Berg/TUG Baseline |
+| **Touchmark Outpatient Rehab & Therapy** | `99000000-0000-0000-0000-000000000020` | `PT_REHAB` | Insurance Claims (`billsInsurance: true`) · `@pfo/tree-medical-primary` + `@pfo/pack-therapy-8min-rule` | **TM-04** · Theodore Kensington | OT Stroke Recovery, CMS 8-Minute Rule Allocation & Medicare Therapy Cap KX Blocker (`BLOCK-OT-KX`) |
+| **Touchmark Home Health** | `99000000-0000-0000-0000-000000000030` | `HOME_HLTH` | Insurance Claims (`billsInsurance: true`) · `@pfo/tree-medical-primary` + `@pfo/pack-home-health-oasis` | **TM-05** · Miriam Davenport | Home Health Start of Care (SOC), OASIS-E & Homebound Physician Certification Blocker (`BLOCK-HH-HOMEBOUND`) |
+| **Touchmark Home Health** | `99000000-0000-0000-0000-000000000030` | `HOME_HLTH` | Insurance Claims (`billsInsurance: true`) · `@pfo/tree-medical-primary` + `@pfo/pack-home-health-oasis` | **TM-06** · Garrison Prescott | Skilled Nursing Wound Care Protocol, Staging & Medication Reconciliation Blocker (`BLOCK-HH-MEDREC`) |
+| **Touchmark Wellness & Active Life** | `99000000-0000-0000-0000-000000000040` | `WELLNESS` | Direct POS / Membership (`billsInsurance: false`) · `OasisBaseline` + `@pfo/pack-cashpay-pos` | **TM-07** · Salvatore Moretti | Senior Longevity Functional Fitness & Cardiac Medical Clearance Blocker (`BLOCK-WL-CLEARANCE`) |
+| **Touchmark Wellness & Active Life** | `99000000-0000-0000-0000-000000000040` | `WELLNESS` | Direct POS / Membership (`billsInsurance: false`) · `OasisBaseline` + `@pfo/pack-cashpay-pos` | **TM-08** · Bernadette Beaulieu | Group Tai Chi Fall Prevention Class, Liability Waiver Blocker (`BLOCK-WL-WAIVER`) & Multi-Pass Redemption |
 
 ---
 
@@ -49,8 +57,8 @@
 ---
 
 ## Scenario TM-01: Memory Care Admission with Wandering/Elopement Blocker & eMAR Review
-* **Resident Persona**: **Dorothy Vance** (Female, DOB: `1941-03-12`, Age 85, Magnolia Suite 14)
-* **Designated Proxy / POA**: **Marcus Vance** (Son & Legal Healthcare Representative)
+* **Resident Persona**: **Constance Holloway** (Female, DOB: `1943-04-14`, Age 83, Magnolia Suite 22)
+* **Designated Proxy / POA**: **Richard Holloway** (Son & Legal Healthcare Representative)
 * **Attending Provider**: **Dr. Rebecca Lin, MD, CMD** (`99000000-0000-0000-0004-000000000005`)
 * **Lead Charge Nurse**: **Sarah Jenkins, RN, BSN** (`99000000-0000-0000-0004-000000000002`)
 * **Scenario Goal**: Execute an end-to-end memory care admission workflow starting from designated POA digital intake, triggering the mandatory **Memory Care Wandering & Elopement Risk Blocker (`BLOCK-AL-ELOPE`)**, quarantining the card upon arrival, clearing the blocker through nurse verification, conducting an in-suite memory care cognitive evaluation (`99483`) with 4-pass eMAR review, and completing monthly care plan billing.
@@ -59,39 +67,122 @@
   2. **Statutory Safety Blocker (`BLOCK-AL-ELOPE`)**: Proves safety gating that prevents resident suite rooming until wander-guard bracelet and perimeter sensor enrollment are clinically certified.
   3. **Senior Living eMAR & Care Plan Integration**: Illustrates medication administration schedule review and non-insurance facility care plan billing.
 
+### Stage 0: Pre-Flight Environment Setup & Database Cleanup
+To reset the environment or purge previous test artifacts prior to running or rerunning this scenario, execute the following SQL in PostgreSQL (`claimsprocessing` / `claimsprocessing_int`):
+
+```sql
+DO $$
+DECLARE
+    v_pids UUID[];
+    v_uids UUID[];
+    v_eids UUID[];
+BEGIN
+    SELECT array_agg(id) INTO v_pids FROM patients WHERE first_name ILIKE '%Constance%' AND last_name ILIKE '%Holloway%';
+    SELECT array_agg(id) INTO v_uids FROM portal_users WHERE (first_name ILIKE '%Constance%' OR first_name ILIKE '%Richard%') AND last_name ILIKE '%Holloway%';
+    
+    IF v_pids IS NOT NULL THEN
+        SELECT array_agg(id) INTO v_eids FROM encounters WHERE patient_id = ANY(v_pids);
+        IF v_eids IS NOT NULL THEN
+            DELETE FROM encounter_notes WHERE encounter_id = ANY(v_eids);
+            DELETE FROM encounter_note_versions WHERE encounter_id = ANY(v_eids);
+            DELETE FROM encounter_note_amendments WHERE encounter_id = ANY(v_eids);
+            DELETE FROM encounter_hpi WHERE encounter_id = ANY(v_eids);
+            DELETE FROM encounter_ros WHERE encounter_id = ANY(v_eids);
+            DELETE FROM encounter_diagnoses WHERE encounter_id = ANY(v_eids);
+            DELETE FROM encounter_charges WHERE encounter_id = ANY(v_eids);
+            DELETE FROM encounter_assessment_notes WHERE encounter_id = ANY(v_eids);
+            DELETE FROM em_coding_history WHERE encounter_id = ANY(v_eids);
+            DELETE FROM charge_review_queue WHERE encounter_id = ANY(v_eids);
+            DELETE FROM clinical_tasks WHERE encounter_id = ANY(v_eids);
+            DELETE FROM clinical_consent WHERE encounter_id = ANY(v_eids);
+            DELETE FROM clinical_photograph WHERE encounter_id = ANY(v_eids);
+            DELETE FROM clinical_treatment_line WHERE encounter_id = ANY(v_eids);
+            DELETE FROM letter_executions WHERE encounter_id = ANY(v_eids);
+            DELETE FROM order_dx_pointers WHERE encounter_id = ANY(v_eids);
+            DELETE FROM review_attestations WHERE encounter_id = ANY(v_eids);
+            DELETE FROM source_record_events WHERE encounter_id = ANY(v_eids);
+            DELETE FROM encounter_vitals WHERE encounter_id = ANY(v_eids);
+        END IF;
+
+        DELETE FROM appointments WHERE patient_id = ANY(v_pids);
+        DELETE FROM appointment_waitlist WHERE patient_id = ANY(v_pids);
+        DELETE FROM claims WHERE patient_id = ANY(v_pids);
+        DELETE FROM authorizations WHERE patient_id = ANY(v_pids);
+        DELETE FROM eligibility_checks WHERE patient_id = ANY(v_pids);
+        DELETE FROM eligibility_requests WHERE patient_id = ANY(v_pids);
+        DELETE FROM erx_prescriptions WHERE patient_id = ANY(v_pids);
+        DELETE FROM kanban_manual_cards WHERE patient_id = ANY(v_pids);
+        DELETE FROM kanban_schedule_requests WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_allergies WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_care_gap_records WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_demographics_log WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_implants WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_insurances WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_medications WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_payment_method WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_payments WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_problems WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_statements WHERE patient_id = ANY(v_pids);
+        DELETE FROM payment_transaction WHERE patient_id = ANY(v_pids);
+        DELETE FROM pmp_interpretation WHERE patient_id = ANY(v_pids);
+        DELETE FROM pmp_report WHERE patient_id = ANY(v_pids);
+        DELETE FROM pmp_review WHERE patient_id = ANY(v_pids);
+        DELETE FROM resident_med_passes WHERE resident_id = ANY(v_pids);
+        DELETE FROM resident_adl_logs WHERE resident_id = ANY(v_pids);
+        DELETE FROM telephone_encounters WHERE patient_id = ANY(v_pids);
+        DELETE FROM acct_deferred_revenue_contracts WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_practices WHERE patient_id = ANY(v_pids);
+        DELETE FROM portal_patient_relationships WHERE patient_id = ANY(v_pids);
+        DELETE FROM encounters WHERE patient_id = ANY(v_pids);
+        DELETE FROM patients WHERE id = ANY(v_pids);
+    END IF;
+
+    IF v_uids IS NOT NULL THEN
+        DELETE FROM portal_check_in_questionnaires WHERE portal_user_id = ANY(v_uids);
+        DELETE FROM portal_email_confirmations WHERE portal_user_id = ANY(v_uids);
+        DELETE FROM portal_kiosk_check_in_codes WHERE portal_user_id = ANY(v_uids);
+        DELETE FROM portal_patient_establishment_requests WHERE portal_user_id = ANY(v_uids);
+        DELETE FROM portal_patient_relationships WHERE portal_user_id = ANY(v_uids);
+        DELETE FROM portal_quick_access_codes WHERE portal_user_id = ANY(v_uids);
+        DELETE FROM portal_sessions WHERE portal_user_id = ANY(v_uids);
+        DELETE FROM portal_users WHERE id = ANY(v_uids);
+    END IF;
+END $$;
+```
+
 ### Step 1.1: Designated POA Portal Access & Resident Identity Intake
-* **Actor**: Marcus Vance (POA)
+* **Actor**: Richard Holloway (POA)
 * **Stimulus**: Open browser to `http://127.0.0.1:8080/portal/register.html?practiceId=99000000-0000-0000-0000-000000000010`
 * **Response**: Portal loads Touchmark Assisted Living & Care branding, displaying resident admission options and button `#btnStartRegistration`.
-* **Narration**: *"Marcus Vance opens the Touchmark Assisted Living portal to complete the memory care admission intake for his mother."*
+* **Narration**: *"Richard Holloway opens the Touchmark Assisted Living portal to complete the memory care admission intake for his mother."*
 
 ### Step 1.2: Enter Resident Demographics & Unit Assignment
-* **Actor**: Marcus Vance
-* **Stimulus**: Enter resident name `Dorothy Vance`, DOB `1941-03-12`, Unit `Magnolia Suite 14`, and proxy relationship `Son / Healthcare POA` into the intake wizard.
-* **Response**: System validates senior living admission fields, calculates age (85 years), and flags memory care unit designation.
+* **Actor**: Richard Holloway
+* **Stimulus**: Enter resident name `Constance Holloway`, DOB `1943-04-14`, Unit `Magnolia Suite 22`, and proxy relationship `Son / Healthcare POA` into the intake wizard.
+* **Response**: System validates senior living admission fields, calculates age (83 years), and flags memory care unit designation.
 * **Narration**: *"He provides personal demographic details, designated suite information, and power of attorney contact information."*
 
 ### Step 1.3: Trigger Memory Care Wandering Blocker (`BLOCK-AL-ELOPE`)
-* **Actor**: Marcus Vance
+* **Actor**: Richard Holloway
 * **Stimulus**: In Cognitive & Behavioral History, select `Diagnosed Alzheimer's Disease with Active Exit Seeking / Wandering History`.
 * **Response**: Form triggers statutory alert **`BLOCK-AL-ELOPE` (Mandatory Elopement Risk & Wander-Guard Protocol Required)**. Badge `⚠ Safety Blocker Flagged` displays in telemetry.
-* **Narration**: *"Marcus discloses his mother's history of wandering, prompting the clinical governance engine to establish an elopement safety blocker."*
+* **Narration**: *"Richard discloses his mother's history of wandering, prompting the clinical governance engine to establish an elopement safety blocker."*
 
 ### Step 1.4: POA Electronic Signature & Legal Attestation
-* **Actor**: Marcus Vance
-* **Stimulus**: Check admission agreement, advance directive (DNR) acknowledgment, and type `Marcus Vance (POA)` into `#cf_consents_signer` and click submit.
+* **Actor**: Richard Holloway
+* **Stimulus**: Check admission agreement, advance directive (DNR) acknowledgment, and type `Richard Holloway (POA)` into `#cf_consents_signer` and click submit.
 * **Response**: Cryptographic consent hash generated. Network sends `POST /api/portal/auth/register` returning HTTP 201 Created.
 * **Narration**: *"Signs the admission agreement and legal authorizations on behalf of the resident, submitting the file to the clinic control tower."*
 
 ### Step 1.5: Front-Desk Card Routing to Lane 2 (Registration Review)
 * **Actor**: Sarah Jenkins, RN
 * **Stimulus**: Open Kanban board at `http://127.0.0.1:8080/ui/kanban.html?practiceId=99000000-0000-0000-0000-000000000010`.
-* **Response**: Dorothy Vance's card appears in Lane 2 (`review_registration`) bearing the `BLOCK-AL-ELOPE` alert chip.
+* **Response**: Constance Holloway's card appears in Lane 2 (`review_registration`) bearing the `BLOCK-AL-ELOPE` alert chip.
 * **Narration**: *"Sarah views the incoming memory care admission card in registration review."*
 
 ### Step 1.6: Review Admission File & Preserve Blocker
 * **Actor**: Sarah Jenkins, RN
-* **Stimulus**: Click Dorothy Vance's card in Lane 2, open review drawer, inspect POA documents, and click `#btnCreatePatientChart`.
+* **Stimulus**: Click Constance Holloway's card in Lane 2, open review drawer, inspect POA documents, and click `#btnCreatePatientChart`.
 * **Response**: Unified senior living resident chart created. The `BLOCK-AL-ELOPE` blocker is strictly preserved. Card advances to Lane 3 (`appointment_needed`).
 * **Narration**: *"Sarah verifies the legal power of attorney documents and creates the resident chart, ensuring the elopement safety blocker remains active."*
 
@@ -115,8 +206,8 @@
 
 ### Step 1.10: Assign Resident Suite & Handoff to Provider
 * **Actor**: Sarah Jenkins, RN
-* **Stimulus**: Select `Magnolia Suite 14` from rooming menu and click `Send to Room`.
-* **Response**: Card updates with `Magnolia Suite 14` room chip and advances to Lane 7 (`ready_for_provider`).
+* **Stimulus**: Select `Magnolia Suite 22` from rooming menu and click `Send to Room`.
+* **Response**: Card updates with `Magnolia Suite 22` room chip and advances to Lane 7 (`ready_for_provider`).
 * **Narration**: *"Assigns the residential suite and prepares the clinical handoff for the physician."*
 
 ### Step 1.11: Attending Physician In-Suite Clinical Encounter
@@ -140,36 +231,121 @@
 ### Step 1.14: Monthly Care Plan Billing & Resident Departure
 * **Actor**: Sarah Jenkins, RN
 * **Stimulus**: Open Checkout from card. Verify monthly memory care baseline fee (`$350.00` care coordination tier). Apply to resident ledger. Click `Finalize Resident Checkout`.
-* **Response**: Ledger updates with zero outstanding copay. Card moves to Lane 12 (`completed`) with persistent operational audit trail.
+* **Response**: Ledger updates with zero outstanding balance. Card moves to Lane 12 (`completed`) with persistent operational audit trail.
 * **Narration**: *"Sarah applies the care coordination tier to the resident account and completes checkout, archiving the encounter in the audit trail."*
 
 ---
 
 ## Scenario TM-02: Assisted Living Acuity Tier Escalation with Fall Risk Blocker
-* **Resident Persona**: **George Henderson** (Male, DOB: `1938-11-20`, Age 87, Suite 210)
+* **Resident Persona**: **Franklin Fairchild** (Male, DOB: `1939-11-03`, Age 86, Suite 305)
 * **Care Tier**: Level of Care Tier 2 ➔ Tier 3 Escalation
+* **Designated Contact**: **Laura Fairchild** (Daughter)
 * **Attending Provider**: **Dr. Rebecca Lin, MD, CMD** (`99000000-0000-0000-0004-000000000005`)
+* **Lead Charge Nurse**: **Sarah Jenkins, RN, BSN** (`99000000-0000-0000-0004-000000000002`)
 * **Scenario Goal**: Conduct an assisted living semi-annual acuity reassessment, triggering the **High Fall Risk & Orthostatic Vitals Blocker (`BLOCK-AL-FALL`)**, documenting the 6-domain Oregon DHS 411-054 ADL tracking matrix, upgrading the care tier to Tier 3, and issuing orders for physical therapy evaluation.
 * **Why This Scenario is Unique**:
   1. **State-Regulated ADL Assessment**: Demonstrates documentation of the 6 core Activities of Daily Living (ADLs) required for state residential care licensing.
   2. **Clinical Fall Safety Blocker (`BLOCK-AL-FALL`)**: Requires objective orthostatic vital signs (lying/sitting/standing blood pressure) before clinical release.
   3. **Care Tier Escalation & Multi-Disciplinary Referral**: Shows automated escalation from Tier 2 to Tier 3 with electronic cross-referral to Touchmark Outpatient Rehab.
 
+### Stage 0: Pre-Flight Environment Setup & Database Cleanup
+To reset the environment or purge previous test artifacts prior to running or rerunning this scenario, execute the following SQL in PostgreSQL:
+
+```sql
+DO $$
+DECLARE
+    v_pids UUID[];
+    v_uids UUID[];
+    v_eids UUID[];
+BEGIN
+    SELECT array_agg(id) INTO v_pids FROM patients WHERE first_name ILIKE '%Franklin%' AND last_name ILIKE '%Fairchild%';
+    SELECT array_agg(id) INTO v_uids FROM portal_users WHERE (first_name ILIKE '%Franklin%' OR first_name ILIKE '%Laura%') AND last_name ILIKE '%Fairchild%';
+    
+    IF v_pids IS NOT NULL THEN
+        SELECT array_agg(id) INTO v_eids FROM encounters WHERE patient_id = ANY(v_pids);
+        IF v_eids IS NOT NULL THEN
+            DELETE FROM encounter_notes WHERE encounter_id = ANY(v_eids);
+            DELETE FROM encounter_note_versions WHERE encounter_id = ANY(v_eids);
+            DELETE FROM encounter_note_amendments WHERE encounter_id = ANY(v_eids);
+            DELETE FROM encounter_hpi WHERE encounter_id = ANY(v_eids);
+            DELETE FROM encounter_ros WHERE encounter_id = ANY(v_eids);
+            DELETE FROM encounter_diagnoses WHERE encounter_id = ANY(v_eids);
+            DELETE FROM encounter_charges WHERE encounter_id = ANY(v_eids);
+            DELETE FROM encounter_assessment_notes WHERE encounter_id = ANY(v_eids);
+            DELETE FROM em_coding_history WHERE encounter_id = ANY(v_eids);
+            DELETE FROM charge_review_queue WHERE encounter_id = ANY(v_eids);
+            DELETE FROM clinical_tasks WHERE encounter_id = ANY(v_eids);
+            DELETE FROM clinical_consent WHERE encounter_id = ANY(v_eids);
+            DELETE FROM clinical_photograph WHERE encounter_id = ANY(v_eids);
+            DELETE FROM clinical_treatment_line WHERE encounter_id = ANY(v_eids);
+            DELETE FROM letter_executions WHERE encounter_id = ANY(v_eids);
+            DELETE FROM order_dx_pointers WHERE encounter_id = ANY(v_eids);
+            DELETE FROM review_attestations WHERE encounter_id = ANY(v_eids);
+            DELETE FROM source_record_events WHERE encounter_id = ANY(v_eids);
+            DELETE FROM encounter_vitals WHERE encounter_id = ANY(v_eids);
+        END IF;
+
+        DELETE FROM appointments WHERE patient_id = ANY(v_pids);
+        DELETE FROM appointment_waitlist WHERE patient_id = ANY(v_pids);
+        DELETE FROM claims WHERE patient_id = ANY(v_pids);
+        DELETE FROM authorizations WHERE patient_id = ANY(v_pids);
+        DELETE FROM eligibility_checks WHERE patient_id = ANY(v_pids);
+        DELETE FROM eligibility_requests WHERE patient_id = ANY(v_pids);
+        DELETE FROM erx_prescriptions WHERE patient_id = ANY(v_pids);
+        DELETE FROM kanban_manual_cards WHERE patient_id = ANY(v_pids);
+        DELETE FROM kanban_schedule_requests WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_allergies WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_care_gap_records WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_demographics_log WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_implants WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_insurances WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_medications WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_payment_method WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_payments WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_problems WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_statements WHERE patient_id = ANY(v_pids);
+        DELETE FROM payment_transaction WHERE patient_id = ANY(v_pids);
+        DELETE FROM pmp_interpretation WHERE patient_id = ANY(v_pids);
+        DELETE FROM pmp_report WHERE patient_id = ANY(v_pids);
+        DELETE FROM pmp_review WHERE patient_id = ANY(v_pids);
+        DELETE FROM resident_med_passes WHERE resident_id = ANY(v_pids);
+        DELETE FROM resident_adl_logs WHERE resident_id = ANY(v_pids);
+        DELETE FROM telephone_encounters WHERE patient_id = ANY(v_pids);
+        DELETE FROM acct_deferred_revenue_contracts WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_practices WHERE patient_id = ANY(v_pids);
+        DELETE FROM portal_patient_relationships WHERE patient_id = ANY(v_pids);
+        DELETE FROM encounters WHERE patient_id = ANY(v_pids);
+        DELETE FROM patients WHERE id = ANY(v_pids);
+    END IF;
+
+    IF v_uids IS NOT NULL THEN
+        DELETE FROM portal_check_in_questionnaires WHERE portal_user_id = ANY(v_uids);
+        DELETE FROM portal_email_confirmations WHERE portal_user_id = ANY(v_uids);
+        DELETE FROM portal_kiosk_check_in_codes WHERE portal_user_id = ANY(v_uids);
+        DELETE FROM portal_patient_establishment_requests WHERE portal_user_id = ANY(v_uids);
+        DELETE FROM portal_patient_relationships WHERE portal_user_id = ANY(v_uids);
+        DELETE FROM portal_quick_access_codes WHERE portal_user_id = ANY(v_uids);
+        DELETE FROM portal_sessions WHERE portal_user_id = ANY(v_uids);
+        DELETE FROM portal_users WHERE id = ANY(v_uids);
+    END IF;
+END $$;
+```
+
 ### Step 2.1: Resident Quarterly Health Status Portal Update
-* **Actor**: Carol Henderson (Daughter / Designated Contact)
-* **Stimulus**: Log into portal at `http://127.0.0.1:8080/portal/check-in.html?patientId=0c224e8d-719b-4bd6-851c-1586c5508fa0`.
-* **Response**: Portal opens George Henderson's ongoing assisted living care profile.
-* **Narration**: *"Carol Henderson accesses the family portal to complete her father's scheduled care reassessment questionnaire."*
+* **Actor**: Laura Fairchild (Daughter / Designated Contact)
+* **Stimulus**: Log into portal at `http://127.0.0.1:8080/portal/check-in.html?practiceId=99000000-0000-0000-0000-000000000010`.
+* **Response**: Portal opens Franklin Fairchild's ongoing assisted living care profile.
+* **Narration**: *"Laura Fairchild accesses the family portal to complete her father's scheduled care reassessment questionnaire."*
 
 ### Step 2.2: Disclose Unassisted Fall Incident & Trigger Blocker (`BLOCK-AL-FALL`)
-* **Actor**: Carol Henderson
+* **Actor**: Laura Fairchild
 * **Stimulus**: In Functional Mobility questionnaire, check `Experienced unassisted fall in suite within last 30 days` and `Requires two-person transfer assistance`.
 * **Response**: Clinical engine triggers **`BLOCK-AL-FALL` (High Fall Risk & Mandatory Orthostatic Screening Blocker)**.
 * **Narration**: *"Reporting a recent fall incident immediately activates the clinical fall risk governance blocker."*
 
 ### Step 2.3: Front-Desk Quarantines Card in Lane 5 (Intake Incomplete)
 * **Actor**: Sarah Jenkins, RN
-* **Stimulus**: View Kanban board. As George arrives at the wellness clinic, mark arrived.
+* **Stimulus**: View Kanban board. As Franklin arrives at the wellness clinic, mark arrived.
 * **Response**: Card lands in **Lane 5 (Intake Incomplete)** displaying `BLOCK-AL-FALL` alert badge.
 * **Narration**: *"The resident card quarantines in Intake Incomplete due to the active fall safety alert."*
 
@@ -205,8 +381,8 @@
 ---
 
 ## Scenario TM-03: PT Initial Evaluation with Missing Prior Authorization Blocker & Functional Scoring
-* **Resident Persona**: **Evelyn Taylor** (Female, DOB: `1944-06-18`, Age 82, Cottage 301)
-* **Insurance Carrier**: Medicare Part B + Blue Cross Blue Shield Senior Advantage
+* **Resident Persona**: **Adelaide Montgomery** (Female, DOB: `1945-07-22`, Age 81, Cottage 402)
+* **Insurance Carrier**: Medicare Part B + UnitedHealthcare Senior Supplement
 * **Attending Therapist**: **Dr. Marcus Vance, PT, DPT** (`99000000-0000-0000-0004-000000000001`)
 * **Therapy Coordinator**: **Sarah Jenkins** (Intake & Billing Specialist)
 * **Scenario Goal**: Conduct an outpatient physical therapy evaluation for balance deconditioning, triggering the **Missing Insurance Prior Authorization Blocker (`BLOCK-PT-AUTH`)**, performing real-time 270/271 eligibility verification, executing standardized functional testing (Berg Balance Scale & Timed Up and Go), building a 90-day physical therapy Plan of Care, and generating a clean professional claim (`CMS-1500`).
@@ -215,21 +391,104 @@
   2. **Standardized Geriatric Functional Outcome Metrics**: Documents Berg Balance Scale (0-56) and TUG metrics directly linked to CPT `97162`.
   3. **Plan of Care (POC) Compliance Gate**: Demonstrates the regulatory requirement for physician certification of therapy treatment plans within Medicare guidelines.
 
+### Stage 0: Pre-Flight Environment Setup & Database Cleanup
+To reset the environment or purge previous test artifacts prior to running or rerunning this scenario, execute the following SQL in PostgreSQL:
+
+```sql
+DO $$
+DECLARE
+    v_pids UUID[];
+    v_uids UUID[];
+    v_eids UUID[];
+BEGIN
+    SELECT array_agg(id) INTO v_pids FROM patients WHERE first_name ILIKE '%Adelaide%' AND last_name ILIKE '%Montgomery%';
+    SELECT array_agg(id) INTO v_uids FROM portal_users WHERE first_name ILIKE '%Adelaide%' AND last_name ILIKE '%Montgomery%';
+    
+    IF v_pids IS NOT NULL THEN
+        SELECT array_agg(id) INTO v_eids FROM encounters WHERE patient_id = ANY(v_pids);
+        IF v_eids IS NOT NULL THEN
+            DELETE FROM encounter_notes WHERE encounter_id = ANY(v_eids);
+            DELETE FROM encounter_note_versions WHERE encounter_id = ANY(v_eids);
+            DELETE FROM encounter_note_amendments WHERE encounter_id = ANY(v_eids);
+            DELETE FROM encounter_hpi WHERE encounter_id = ANY(v_eids);
+            DELETE FROM encounter_ros WHERE encounter_id = ANY(v_eids);
+            DELETE FROM encounter_diagnoses WHERE encounter_id = ANY(v_eids);
+            DELETE FROM encounter_charges WHERE encounter_id = ANY(v_eids);
+            DELETE FROM encounter_assessment_notes WHERE encounter_id = ANY(v_eids);
+            DELETE FROM em_coding_history WHERE encounter_id = ANY(v_eids);
+            DELETE FROM charge_review_queue WHERE encounter_id = ANY(v_eids);
+            DELETE FROM clinical_tasks WHERE encounter_id = ANY(v_eids);
+            DELETE FROM clinical_consent WHERE encounter_id = ANY(v_eids);
+            DELETE FROM clinical_photograph WHERE encounter_id = ANY(v_eids);
+            DELETE FROM clinical_treatment_line WHERE encounter_id = ANY(v_eids);
+            DELETE FROM letter_executions WHERE encounter_id = ANY(v_eids);
+            DELETE FROM order_dx_pointers WHERE encounter_id = ANY(v_eids);
+            DELETE FROM review_attestations WHERE encounter_id = ANY(v_eids);
+            DELETE FROM source_record_events WHERE encounter_id = ANY(v_eids);
+            DELETE FROM encounter_vitals WHERE encounter_id = ANY(v_eids);
+        END IF;
+
+        DELETE FROM appointments WHERE patient_id = ANY(v_pids);
+        DELETE FROM appointment_waitlist WHERE patient_id = ANY(v_pids);
+        DELETE FROM claims WHERE patient_id = ANY(v_pids);
+        DELETE FROM authorizations WHERE patient_id = ANY(v_pids);
+        DELETE FROM eligibility_checks WHERE patient_id = ANY(v_pids);
+        DELETE FROM eligibility_requests WHERE patient_id = ANY(v_pids);
+        DELETE FROM erx_prescriptions WHERE patient_id = ANY(v_pids);
+        DELETE FROM kanban_manual_cards WHERE patient_id = ANY(v_pids);
+        DELETE FROM kanban_schedule_requests WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_allergies WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_care_gap_records WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_demographics_log WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_implants WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_insurances WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_medications WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_payment_method WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_payments WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_problems WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_statements WHERE patient_id = ANY(v_pids);
+        DELETE FROM payment_transaction WHERE patient_id = ANY(v_pids);
+        DELETE FROM pmp_interpretation WHERE patient_id = ANY(v_pids);
+        DELETE FROM pmp_report WHERE patient_id = ANY(v_pids);
+        DELETE FROM pmp_review WHERE patient_id = ANY(v_pids);
+        DELETE FROM resident_med_passes WHERE resident_id = ANY(v_pids);
+        DELETE FROM resident_adl_logs WHERE resident_id = ANY(v_pids);
+        DELETE FROM telephone_encounters WHERE patient_id = ANY(v_pids);
+        DELETE FROM acct_deferred_revenue_contracts WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_practices WHERE patient_id = ANY(v_pids);
+        DELETE FROM portal_patient_relationships WHERE patient_id = ANY(v_pids);
+        DELETE FROM encounters WHERE patient_id = ANY(v_pids);
+        DELETE FROM patients WHERE id = ANY(v_pids);
+    END IF;
+
+    IF v_uids IS NOT NULL THEN
+        DELETE FROM portal_check_in_questionnaires WHERE portal_user_id = ANY(v_uids);
+        DELETE FROM portal_email_confirmations WHERE portal_user_id = ANY(v_uids);
+        DELETE FROM portal_kiosk_check_in_codes WHERE portal_user_id = ANY(v_uids);
+        DELETE FROM portal_patient_establishment_requests WHERE portal_user_id = ANY(v_uids);
+        DELETE FROM portal_patient_relationships WHERE portal_user_id = ANY(v_uids);
+        DELETE FROM portal_quick_access_codes WHERE portal_user_id = ANY(v_uids);
+        DELETE FROM portal_sessions WHERE portal_user_id = ANY(v_uids);
+        DELETE FROM portal_users WHERE id = ANY(v_uids);
+    END IF;
+END $$;
+```
+
 ### Step 3.1: Patient Self-Service Therapy Intake & Insurance Card Upload
-* **Actor**: Evelyn Taylor
+* **Actor**: Adelaide Montgomery
 * **Stimulus**: Navigate to `http://127.0.0.1:8080/portal/register.html?practiceId=99000000-0000-0000-0000-000000000020`. Complete personal details, select `Outpatient Physical Therapy Evaluation`, and enter primary insurance information.
 * **Response**: Wizard captures demographic profile and insurance policy details.
-* **Narration**: *"Evelyn accesses the therapy intake portal to register for outpatient physical therapy, providing her Medicare insurance information."*
+* **Narration**: *"Adelaide accesses the therapy intake portal to register for outpatient physical therapy, providing her Medicare insurance information."*
 
 ### Step 3.2: Trigger Missing Prior Authorization Blocker (`BLOCK-PT-AUTH`)
-* **Actor**: Evelyn Taylor
+* **Actor**: Adelaide Montgomery
 * **Stimulus**: Advance past insurance screen without pre-authorized authorization number. Click submit registration.
 * **Response**: System detects therapy specialty requiring payer medical necessity validation. Emits **`BLOCK-PT-AUTH` (Missing Insurance Prior Authorization & Medical Necessity)**.
 * **Narration**: *"Because commercial and specialized therapy plans require pre-certification, the system logs a prior authorization governance alert."*
 
 ### Step 3.3: Front-Desk Card Review & Real-Time Eligibility (270/271)
 * **Actor**: Sarah Jenkins
-* **Stimulus**: Open Kanban board. Select Evelyn Taylor in Lane 2. Click `Verify Insurance Eligibility`.
+* **Stimulus**: Open Kanban board. Select Adelaide Montgomery in Lane 2. Click `Verify Insurance Eligibility`.
 * **Response**: System executes electronic 270 inquiry and receives 271 response confirming active coverage with `$0.00` therapy deductible remaining and copay of `$20.00`. Chip `Coverage Verified` appears.
 * **Narration**: *"Sarah reviews the registration package and executes an electronic insurance eligibility inquiry, verifying active benefits."*
 
@@ -240,7 +499,7 @@
 * **Narration**: *"Enters the payer authorization reference and schedules the physical therapy evaluation."*
 
 ### Step 3.5: Resident Check-In & Collection of Insurance Copay
-* **Actor**: Sarah Jenkins / Evelyn Taylor
+* **Actor**: Sarah Jenkins / Adelaide Montgomery
 * **Stimulus**: On arrival, open Check-In workstation. Collect `$20.00` insurance copay via credit card terminal. Click `Complete Check-In`.
 * **Response**: Payment transaction registers. Card advances to Lane 6 (`ready_for_treatment_room`).
 * **Narration**: *"Sarah checks in the patient, captures the verified specialist copay, and directs the chart to the therapy gym."*
@@ -266,19 +525,19 @@
 ### Step 3.9: Provider Sign-Off & Claim Generation
 * **Actor**: Dr. Marcus Vance, PT, DPT
 * **Stimulus**: Enter electronic signature PIN and click `Sign & Submit to Billing`.
-* **Response**: Encounter seals. System creates professional claim record for CPT `97162` with diagnostic link to `R26.81`. Card advances to Lane 8 (`ready_for_coding`).
+* **Response**: Encounter seals. System creates professional claim item for CPT `97162` with diagnostic link to `R26.81`. Card advances to Lane 8 (`ready_for_coding`).
 * **Narration**: *"Signs the evaluation note, automatically transmitting the billing item to the claims review queue."*
 
 ### Step 3.10: Professional Claim Scrubbing & CMS-1500 Staging
 * **Actor**: Sarah Jenkins (Biller)
-* **Stimulus**: In Claims Review workstation, run automated scrubber on Evelyn Taylor's claim. Verify NPI, taxonomy code `2251G0304X`, and payer ID.
+* **Stimulus**: In Claims Review workstation, run automated scrubber on Adelaide Montgomery's claim. Verify NPI, taxonomy code `2251G0304X`, and payer ID.
 * **Response**: Scrubber passes all 12 Medicare Part B validation checks. Claim status updates to `READY_TO_SUBMIT`.
 * **Narration**: *"The billing engine verifies clinical coding and payer rules, staging the professional claim for electronic clearinghouse submission."*
 
 ---
 
 ## Scenario TM-04: OT Stroke Recovery with CMS 8-Minute Rule & Therapy Cap KX Modifier Blocker
-* **Resident Persona**: **Arthur Pendelton** (Male, DOB: `1940-02-14`, Age 86, Cottage 105)
+* **Resident Persona**: **Theodore Kensington** (Male, DOB: `1941-09-17`, Age 85, Cottage 118)
 * **Insurance Carrier**: Medicare Part B Traditional
 * **Attending Therapist**: **Claire Bennett, MS, OTR/L** (`99000000-0000-0004-0000-000000000006`)
 * **Scenario Goal**: Conduct an occupational therapy upper-extremity rehabilitative treatment, triggering the **Medicare Therapy Cap Threshold Blocker (`BLOCK-OT-KX`)**, executing 38 minutes of timed treatment, applying the CMS 8-Minute Rule calculation (2 units `97110` + 1 unit `97530`), validating the KX modifier, and submitting the electronic claim.
@@ -287,10 +546,93 @@
   2. **Statutory Therapy Cap Blocker (`BLOCK-OT-KX`)**: Enforces clinical attestation when cumulative annual therapy exceeds the Medicare financial threshold ($2,330 limit).
   3. **Multi-Unit Coding Reconciliation**: Verifies scrubber validation of multiple CPT codes in a single rehabilitation session.
 
+### Stage 0: Pre-Flight Environment Setup & Database Cleanup
+To reset the environment or purge previous test artifacts prior to running or rerunning this scenario, execute the following SQL in PostgreSQL:
+
+```sql
+DO $$
+DECLARE
+    v_pids UUID[];
+    v_uids UUID[];
+    v_eids UUID[];
+BEGIN
+    SELECT array_agg(id) INTO v_pids FROM patients WHERE first_name ILIKE '%Theodore%' AND last_name ILIKE '%Kensington%';
+    SELECT array_agg(id) INTO v_uids FROM portal_users WHERE first_name ILIKE '%Theodore%' AND last_name ILIKE '%Kensington%';
+    
+    IF v_pids IS NOT NULL THEN
+        SELECT array_agg(id) INTO v_eids FROM encounters WHERE patient_id = ANY(v_pids);
+        IF v_eids IS NOT NULL THEN
+            DELETE FROM encounter_notes WHERE encounter_id = ANY(v_eids);
+            DELETE FROM encounter_note_versions WHERE encounter_id = ANY(v_eids);
+            DELETE FROM encounter_note_amendments WHERE encounter_id = ANY(v_eids);
+            DELETE FROM encounter_hpi WHERE encounter_id = ANY(v_eids);
+            DELETE FROM encounter_ros WHERE encounter_id = ANY(v_eids);
+            DELETE FROM encounter_diagnoses WHERE encounter_id = ANY(v_eids);
+            DELETE FROM encounter_charges WHERE encounter_id = ANY(v_eids);
+            DELETE FROM encounter_assessment_notes WHERE encounter_id = ANY(v_eids);
+            DELETE FROM em_coding_history WHERE encounter_id = ANY(v_eids);
+            DELETE FROM charge_review_queue WHERE encounter_id = ANY(v_eids);
+            DELETE FROM clinical_tasks WHERE encounter_id = ANY(v_eids);
+            DELETE FROM clinical_consent WHERE encounter_id = ANY(v_eids);
+            DELETE FROM clinical_photograph WHERE encounter_id = ANY(v_eids);
+            DELETE FROM clinical_treatment_line WHERE encounter_id = ANY(v_eids);
+            DELETE FROM letter_executions WHERE encounter_id = ANY(v_eids);
+            DELETE FROM order_dx_pointers WHERE encounter_id = ANY(v_eids);
+            DELETE FROM review_attestations WHERE encounter_id = ANY(v_eids);
+            DELETE FROM source_record_events WHERE encounter_id = ANY(v_eids);
+            DELETE FROM encounter_vitals WHERE encounter_id = ANY(v_eids);
+        END IF;
+
+        DELETE FROM appointments WHERE patient_id = ANY(v_pids);
+        DELETE FROM appointment_waitlist WHERE patient_id = ANY(v_pids);
+        DELETE FROM claims WHERE patient_id = ANY(v_pids);
+        DELETE FROM authorizations WHERE patient_id = ANY(v_pids);
+        DELETE FROM eligibility_checks WHERE patient_id = ANY(v_pids);
+        DELETE FROM eligibility_requests WHERE patient_id = ANY(v_pids);
+        DELETE FROM erx_prescriptions WHERE patient_id = ANY(v_pids);
+        DELETE FROM kanban_manual_cards WHERE patient_id = ANY(v_pids);
+        DELETE FROM kanban_schedule_requests WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_allergies WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_care_gap_records WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_demographics_log WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_implants WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_insurances WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_medications WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_payment_method WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_payments WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_problems WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_statements WHERE patient_id = ANY(v_pids);
+        DELETE FROM payment_transaction WHERE patient_id = ANY(v_pids);
+        DELETE FROM pmp_interpretation WHERE patient_id = ANY(v_pids);
+        DELETE FROM pmp_report WHERE patient_id = ANY(v_pids);
+        DELETE FROM pmp_review WHERE patient_id = ANY(v_pids);
+        DELETE FROM resident_med_passes WHERE resident_id = ANY(v_pids);
+        DELETE FROM resident_adl_logs WHERE resident_id = ANY(v_pids);
+        DELETE FROM telephone_encounters WHERE patient_id = ANY(v_pids);
+        DELETE FROM acct_deferred_revenue_contracts WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_practices WHERE patient_id = ANY(v_pids);
+        DELETE FROM portal_patient_relationships WHERE patient_id = ANY(v_pids);
+        DELETE FROM encounters WHERE patient_id = ANY(v_pids);
+        DELETE FROM patients WHERE id = ANY(v_pids);
+    END IF;
+
+    IF v_uids IS NOT NULL THEN
+        DELETE FROM portal_check_in_questionnaires WHERE portal_user_id = ANY(v_uids);
+        DELETE FROM portal_email_confirmations WHERE portal_user_id = ANY(v_uids);
+        DELETE FROM portal_kiosk_check_in_codes WHERE portal_user_id = ANY(v_uids);
+        DELETE FROM portal_patient_establishment_requests WHERE portal_user_id = ANY(v_uids);
+        DELETE FROM portal_patient_relationships WHERE portal_user_id = ANY(v_uids);
+        DELETE FROM portal_quick_access_codes WHERE portal_user_id = ANY(v_uids);
+        DELETE FROM portal_sessions WHERE portal_user_id = ANY(v_uids);
+        DELETE FROM portal_users WHERE id = ANY(v_uids);
+    END IF;
+END $$;
+```
+
 ### Step 4.1: Scheduled Therapy Check-In & Blocker Trigger (`BLOCK-OT-KX`)
-* **Actor**: Sarah Jenkins / Arthur Pendelton
-* **Stimulus**: Open Kanban board. Select Arthur Pendelton in Lane 4. Click `Check In`.
-* **Response**: System evaluates historical year-to-date therapy billing across Touchmark and flags that Arthur has reached `$2,380.00` in annual Part B therapy. Triggers **`BLOCK-OT-KX` (Medicare Therapy Cap Exceeded — Mandatory KX Modifier Attestation Required)**. Card halts in Lane 5.
+* **Actor**: Sarah Jenkins / Theodore Kensington
+* **Stimulus**: Open Kanban board. Select Theodore Kensington in Lane 4. Click `Check In`.
+* **Response**: System evaluates historical year-to-date therapy billing across Touchmark and flags that Theodore has reached `$2,380.00` in annual Part B therapy. Triggers **`BLOCK-OT-KX` (Medicare Therapy Cap Exceeded — Mandatory KX Modifier Attestation Required)**. Card halts in Lane 5.
 * **Narration**: *"Upon check-in, the system flags that annual therapy costs have exceeded the statutory cap, triggering the mandatory therapy modifier alert."*
 
 ### Step 4.2: Front-Desk Attestation & Confirmation of Medical Necessity
@@ -305,7 +647,7 @@
   * Therapeutic Exercise (`97110`): Upper extremity neuromuscular re-education — **23 minutes**.
   * Therapeutic Activities (`97530`): Functional meal preparation and buttoning retraining — **15 minutes**.
   * Total Timed Minutes: **38 minutes**.
-* **Response**: System records exact start/stop timestamps for each clinical activity.
+* **Response**: System stores exact start/stop timestamps for each clinical activity.
 * **Narration**: *"Claire documents thirty-eight minutes of timed rehabilitative therapy across therapeutic exercise and daily living task retraining."*
 
 ### Step 4.4: Automated CMS 8-Minute Rule Unit Allocation
@@ -331,7 +673,7 @@
 ---
 
 ## Scenario TM-05: Home Health Start of Care (SOC) with Homebound Certification Blocker & OASIS-E
-* **Resident Persona**: **Eleanor Smith** (Female, DOB: `1939-05-10`, Age 87, Suite 102)
+* **Resident Persona**: **Miriam Davenport** (Female, DOB: `1938-12-30`, Age 87, Suite 112)
 * **Clinical Specialty**: Visiting Skilled Nursing & Certified OASIS Assessment
 * **Attending Nurse**: **Elena Rostova, RN, BSN, COS-C** (`99000000-0000-0000-0004-000000000003`)
 * **Scenario Goal**: Execute an initial Home Health Start of Care (SOC) episode for a resident returning from acute care, triggering the **Missing Homebound Certification & Face-to-Face Encounter Blocker (`BLOCK-HH-HOMEBOUND`)**, conducting the comprehensive CMS OASIS-E evaluation (`G0162`), formulating the CMS-485 Home Health Plan of Care, and establishing an episodic clinical schedule.
@@ -340,22 +682,105 @@
   2. **CMS OASIS-E Instrument Completion**: Captures complex assessment items (M1000 inpatient discharge, M1800 ADL functioning, B1300 health literacy) required for Medicare reimbursement.
   3. **CMS-485 Home Health Certification**: Generates the formal 60-day episodic medical plan of care for attending physician co-signature.
 
+### Stage 0: Pre-Flight Environment Setup & Database Cleanup
+To reset the environment or purge previous test artifacts prior to running or rerunning this scenario, execute the following SQL in PostgreSQL:
+
+```sql
+DO $$
+DECLARE
+    v_pids UUID[];
+    v_uids UUID[];
+    v_eids UUID[];
+BEGIN
+    SELECT array_agg(id) INTO v_pids FROM patients WHERE first_name ILIKE '%Miriam%' AND last_name ILIKE '%Davenport%';
+    SELECT array_agg(id) INTO v_uids FROM portal_users WHERE first_name ILIKE '%Miriam%' AND last_name ILIKE '%Davenport%';
+    
+    IF v_pids IS NOT NULL THEN
+        SELECT array_agg(id) INTO v_eids FROM encounters WHERE patient_id = ANY(v_pids);
+        IF v_eids IS NOT NULL THEN
+            DELETE FROM encounter_notes WHERE encounter_id = ANY(v_eids);
+            DELETE FROM encounter_note_versions WHERE encounter_id = ANY(v_eids);
+            DELETE FROM encounter_note_amendments WHERE encounter_id = ANY(v_eids);
+            DELETE FROM encounter_hpi WHERE encounter_id = ANY(v_eids);
+            DELETE FROM encounter_ros WHERE encounter_id = ANY(v_eids);
+            DELETE FROM encounter_diagnoses WHERE encounter_id = ANY(v_eids);
+            DELETE FROM encounter_charges WHERE encounter_id = ANY(v_eids);
+            DELETE FROM encounter_assessment_notes WHERE encounter_id = ANY(v_eids);
+            DELETE FROM em_coding_history WHERE encounter_id = ANY(v_eids);
+            DELETE FROM charge_review_queue WHERE encounter_id = ANY(v_eids);
+            DELETE FROM clinical_tasks WHERE encounter_id = ANY(v_eids);
+            DELETE FROM clinical_consent WHERE encounter_id = ANY(v_eids);
+            DELETE FROM clinical_photograph WHERE encounter_id = ANY(v_eids);
+            DELETE FROM clinical_treatment_line WHERE encounter_id = ANY(v_eids);
+            DELETE FROM letter_executions WHERE encounter_id = ANY(v_eids);
+            DELETE FROM order_dx_pointers WHERE encounter_id = ANY(v_eids);
+            DELETE FROM review_attestations WHERE encounter_id = ANY(v_eids);
+            DELETE FROM source_record_events WHERE encounter_id = ANY(v_eids);
+            DELETE FROM encounter_vitals WHERE encounter_id = ANY(v_eids);
+        END IF;
+
+        DELETE FROM appointments WHERE patient_id = ANY(v_pids);
+        DELETE FROM appointment_waitlist WHERE patient_id = ANY(v_pids);
+        DELETE FROM claims WHERE patient_id = ANY(v_pids);
+        DELETE FROM authorizations WHERE patient_id = ANY(v_pids);
+        DELETE FROM eligibility_checks WHERE patient_id = ANY(v_pids);
+        DELETE FROM eligibility_requests WHERE patient_id = ANY(v_pids);
+        DELETE FROM erx_prescriptions WHERE patient_id = ANY(v_pids);
+        DELETE FROM kanban_manual_cards WHERE patient_id = ANY(v_pids);
+        DELETE FROM kanban_schedule_requests WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_allergies WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_care_gap_records WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_demographics_log WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_implants WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_insurances WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_medications WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_payment_method WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_payments WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_problems WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_statements WHERE patient_id = ANY(v_pids);
+        DELETE FROM payment_transaction WHERE patient_id = ANY(v_pids);
+        DELETE FROM pmp_interpretation WHERE patient_id = ANY(v_pids);
+        DELETE FROM pmp_report WHERE patient_id = ANY(v_pids);
+        DELETE FROM pmp_review WHERE patient_id = ANY(v_pids);
+        DELETE FROM resident_med_passes WHERE resident_id = ANY(v_pids);
+        DELETE FROM resident_adl_logs WHERE resident_id = ANY(v_pids);
+        DELETE FROM telephone_encounters WHERE patient_id = ANY(v_pids);
+        DELETE FROM acct_deferred_revenue_contracts WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_practices WHERE patient_id = ANY(v_pids);
+        DELETE FROM portal_patient_relationships WHERE patient_id = ANY(v_pids);
+        DELETE FROM encounters WHERE patient_id = ANY(v_pids);
+        DELETE FROM patients WHERE id = ANY(v_pids);
+    END IF;
+
+    IF v_uids IS NOT NULL THEN
+        DELETE FROM portal_check_in_questionnaires WHERE portal_user_id = ANY(v_uids);
+        DELETE FROM portal_email_confirmations WHERE portal_user_id = ANY(v_uids);
+        DELETE FROM portal_kiosk_check_in_codes WHERE portal_user_id = ANY(v_uids);
+        DELETE FROM portal_patient_establishment_requests WHERE portal_user_id = ANY(v_uids);
+        DELETE FROM portal_patient_relationships WHERE portal_user_id = ANY(v_uids);
+        DELETE FROM portal_quick_access_codes WHERE portal_user_id = ANY(v_uids);
+        DELETE FROM portal_sessions WHERE portal_user_id = ANY(v_uids);
+        DELETE FROM portal_users WHERE id = ANY(v_uids);
+    END IF;
+END $$;
+```
+
 ### Step 5.1: Hospital Discharge Referral Intake & Blocker Trigger
 * **Actor**: Sarah Jenkins (Intake Coordinator)
-* **Stimulus**: Open Home Health intake at `http://127.0.0.1:8080/ui/worklist.html?practiceId=99000000-0000-0000-0000-000000000030`. Select Eleanor Smith's post-acute hospital transition referral.
+* **Stimulus**: Open Home Health intake at `http://127.0.0.1:8080/ui/worklist.html?practiceId=99000000-0000-0000-0000-000000000030`. Select Miriam Davenport's post-acute hospital transition referral.
 * **Response**: Referral loads with post-congestive heart failure diagnosis. System flags **`BLOCK-HH-HOMEBOUND` (Missing Physician Face-to-Face Attestation & Homebound Certification)**.
 * **Narration**: *"Sarah opens the home health transition referral, which immediately flags the statutory homebound certification alert."*
 
 ### Step 5.2: In-Person Homebound Criteria Verification & Blocker Resolution
 * **Actor**: Elena Rostova, RN, COS-C
-* **Stimulus**: Open Eleanor Smith's referral. Verify hospital discharge summary contains physician Face-to-Face encounter within 90 days. Document homebound justification: *"Resident requires wheelchair and human assistance to leave suite; leaving home requires considerable and taxing effort due to dyspnea on exertion."* Click `Resolve Homebound Blocker`.
+* **Stimulus**: Open Miriam Davenport's referral. Verify hospital discharge summary contains physician Face-to-Face encounter within 90 days. Document homebound justification: *"Resident requires wheelchair and human assistance to leave suite; leaving home requires considerable and taxing effort due to dyspnea on exertion."* Click `Resolve Homebound Blocker`.
 * **Response**: Legal attestation timestamped. Blocker resolves. Card advances to Lane 4 (`patient_scheduled`) for in-residence Start of Care visit.
-* **Narration**: *"Elena validates the physician's face-to-face encounter documentation and records the clinical homebound justification, resolving the regulatory blocker."*
+* **Narration**: *"Elena validates the physician's face-to-face encounter documentation and logs the clinical homebound justification, resolving the regulatory blocker."*
 
 ### Step 5.3: In-Home Visit Dispatch & Rooming to Resident Suite
 * **Actor**: Sarah Jenkins
-* **Stimulus**: Dispatch visiting nurse to `Suite 102` on Kanban board.
-* **Response**: Card updates with location `In-Residence: Suite 102` and transitions to Lane 7 (`ready_for_provider`).
+* **Stimulus**: Dispatch visiting nurse to `Suite 112` on Kanban board.
+* **Response**: Card updates with location `In-Residence: Suite 112` and transitions to Lane 7 (`ready_for_provider`).
 * **Narration**: *"Dispatches the visiting nurse to the resident's suite and updates the clinical control board."*
 
 ### Step 5.4: Comprehensive CMS OASIS-E Start of Care Assessment
@@ -366,7 +791,7 @@
   * **M1810 / M1830**: Dressing lower body and bathing require physical assistance.
   * **M2001**: Drug regimen review identified no unaddressed medication discrepancies.
 * **Response**: OASIS validation engine evaluates all 114 fields with zero fatal logic skips. Data lock indicator displays green status.
-* **Narration**: *"Elena conducts the comprehensive Start of Care assessment, recording clinical indicators across functional, medical, and cognitive domains."*
+* **Narration**: *"Elena conducts the comprehensive Start of Care assessment, noting clinical indicators across functional, medical, and cognitive domains."*
 
 ### Step 5.5: CMS-485 Home Health Plan of Care Formulation
 * **Actor**: Elena Rostova, RN
@@ -383,7 +808,7 @@
 ---
 
 ## Scenario TM-06: Skilled Nursing Wound Care & Medication Discrepancy Blocker
-* **Resident Persona**: **Walter White** (Male, DOB: `1936-09-07`, Age 90, Suite 115)
+* **Resident Persona**: **Garrison Prescott** (Male, DOB: `1937-05-19`, Age 89, Suite 224)
 * **Clinical Presentation**: Stage 2 Sacral Pressure Injury + Complex Anticoagulant Regimen
 * **Attending Nurse**: **Elena Rostova, RN, BSN, COS-C** (`99000000-0000-0004-0000-000000000003`)
 * **Scenario Goal**: Conduct a follow-up skilled nursing wound care visit (`G0299`), triggering the **High-Risk Medication Reconciliation Discrepancy Blocker (`BLOCK-HH-MEDREC`)**, documenting anatomical wound measurements and sterile dressing changes, resolving the medication conflict with the attending physician, and finalizing the clinical visit.
@@ -392,21 +817,104 @@
   2. **High-Risk Medication Safety Blocker (`BLOCK-HH-MEDREC`)**: Prevents visit sign-off when an unverified anticoagulant or antibiotic change exists between hospital and home regimens.
   3. **Skilled Nursing Routine Follow-Up Billing**: Tests episodic follow-up visit documentation under CPT `G0299`.
 
+### Stage 0: Pre-Flight Environment Setup & Database Cleanup
+To reset the environment or purge previous test artifacts prior to running or rerunning this scenario, execute the following SQL in PostgreSQL:
+
+```sql
+DO $$
+DECLARE
+    v_pids UUID[];
+    v_uids UUID[];
+    v_eids UUID[];
+BEGIN
+    SELECT array_agg(id) INTO v_pids FROM patients WHERE first_name ILIKE '%Garrison%' AND last_name ILIKE '%Prescott%';
+    SELECT array_agg(id) INTO v_uids FROM portal_users WHERE first_name ILIKE '%Garrison%' AND last_name ILIKE '%Prescott%';
+    
+    IF v_pids IS NOT NULL THEN
+        SELECT array_agg(id) INTO v_eids FROM encounters WHERE patient_id = ANY(v_pids);
+        IF v_eids IS NOT NULL THEN
+            DELETE FROM encounter_notes WHERE encounter_id = ANY(v_eids);
+            DELETE FROM encounter_note_versions WHERE encounter_id = ANY(v_eids);
+            DELETE FROM encounter_note_amendments WHERE encounter_id = ANY(v_eids);
+            DELETE FROM encounter_hpi WHERE encounter_id = ANY(v_eids);
+            DELETE FROM encounter_ros WHERE encounter_id = ANY(v_eids);
+            DELETE FROM encounter_diagnoses WHERE encounter_id = ANY(v_eids);
+            DELETE FROM encounter_charges WHERE encounter_id = ANY(v_eids);
+            DELETE FROM encounter_assessment_notes WHERE encounter_id = ANY(v_eids);
+            DELETE FROM em_coding_history WHERE encounter_id = ANY(v_eids);
+            DELETE FROM charge_review_queue WHERE encounter_id = ANY(v_eids);
+            DELETE FROM clinical_tasks WHERE encounter_id = ANY(v_eids);
+            DELETE FROM clinical_consent WHERE encounter_id = ANY(v_eids);
+            DELETE FROM clinical_photograph WHERE encounter_id = ANY(v_eids);
+            DELETE FROM clinical_treatment_line WHERE encounter_id = ANY(v_eids);
+            DELETE FROM letter_executions WHERE encounter_id = ANY(v_eids);
+            DELETE FROM order_dx_pointers WHERE encounter_id = ANY(v_eids);
+            DELETE FROM review_attestations WHERE encounter_id = ANY(v_eids);
+            DELETE FROM source_record_events WHERE encounter_id = ANY(v_eids);
+            DELETE FROM encounter_vitals WHERE encounter_id = ANY(v_eids);
+        END IF;
+
+        DELETE FROM appointments WHERE patient_id = ANY(v_pids);
+        DELETE FROM appointment_waitlist WHERE patient_id = ANY(v_pids);
+        DELETE FROM claims WHERE patient_id = ANY(v_pids);
+        DELETE FROM authorizations WHERE patient_id = ANY(v_pids);
+        DELETE FROM eligibility_checks WHERE patient_id = ANY(v_pids);
+        DELETE FROM eligibility_requests WHERE patient_id = ANY(v_pids);
+        DELETE FROM erx_prescriptions WHERE patient_id = ANY(v_pids);
+        DELETE FROM kanban_manual_cards WHERE patient_id = ANY(v_pids);
+        DELETE FROM kanban_schedule_requests WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_allergies WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_care_gap_records WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_demographics_log WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_implants WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_insurances WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_medications WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_payment_method WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_payments WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_problems WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_statements WHERE patient_id = ANY(v_pids);
+        DELETE FROM payment_transaction WHERE patient_id = ANY(v_pids);
+        DELETE FROM pmp_interpretation WHERE patient_id = ANY(v_pids);
+        DELETE FROM pmp_report WHERE patient_id = ANY(v_pids);
+        DELETE FROM pmp_review WHERE patient_id = ANY(v_pids);
+        DELETE FROM resident_med_passes WHERE resident_id = ANY(v_pids);
+        DELETE FROM resident_adl_logs WHERE resident_id = ANY(v_pids);
+        DELETE FROM telephone_encounters WHERE patient_id = ANY(v_pids);
+        DELETE FROM acct_deferred_revenue_contracts WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_practices WHERE patient_id = ANY(v_pids);
+        DELETE FROM portal_patient_relationships WHERE patient_id = ANY(v_pids);
+        DELETE FROM encounters WHERE patient_id = ANY(v_pids);
+        DELETE FROM patients WHERE id = ANY(v_pids);
+    END IF;
+
+    IF v_uids IS NOT NULL THEN
+        DELETE FROM portal_check_in_questionnaires WHERE portal_user_id = ANY(v_uids);
+        DELETE FROM portal_email_confirmations WHERE portal_user_id = ANY(v_uids);
+        DELETE FROM portal_kiosk_check_in_codes WHERE portal_user_id = ANY(v_uids);
+        DELETE FROM portal_patient_establishment_requests WHERE portal_user_id = ANY(v_uids);
+        DELETE FROM portal_patient_relationships WHERE portal_user_id = ANY(v_uids);
+        DELETE FROM portal_quick_access_codes WHERE portal_user_id = ANY(v_uids);
+        DELETE FROM portal_sessions WHERE portal_user_id = ANY(v_uids);
+        DELETE FROM portal_users WHERE id = ANY(v_uids);
+    END IF;
+END $$;
+```
+
 ### Step 6.1: Open Scheduled Skilled Nursing Visit & Trigger Blocker (`BLOCK-HH-MEDREC`)
 * **Actor**: Elena Rostova, RN
-* **Stimulus**: Open Kanban board. Select Walter White in Lane 4. Click `Start Home Visit`.
+* **Stimulus**: Open Kanban board. Select Garrison Prescott in Lane 4. Click `Start Home Visit`.
 * **Response**: System compares newly imported pharmacy refill list against hospital discharge summary and detects an unverified dosage discrepancy for Eliquis (5mg BID vs 2.5mg BID). Triggers **`BLOCK-HH-MEDREC` (High-Risk Medication Reconciliation Discrepancy)**. Card halts in Lane 5.
 * **Narration**: *"Upon opening the scheduled visit, the automated safety check identifies an unverified medication discrepancy, halting the encounter."*
 
 ### Step 6.2: Resolve Medication Conflict with Prescribing Physician
 * **Actor**: Elena Rostova, RN
 * **Stimulus**: In Medication Reconciliation workstation, enter telephone order clarification with Dr. Rebecca Lin confirming correct maintenance dose of `2.5mg BID due to renal clearance`. Check `Reconciliation Confirmed with Prescriber` and clear blocker.
-* **Response**: Medication record updates with electronic verbal order timestamp. Blocker resolves. Card advances to Lane 7 (`ready_for_provider`).
+* **Response**: Medication profile updates with electronic verbal order timestamp. Blocker resolves. Card advances to Lane 7 (`ready_for_provider`).
 * **Narration**: *"Elena clarifies the dosage with the attending physician, logs the telephone order, and resolves the safety blocker."*
 
 ### Step 6.3: Document Sterile Wound Care & Pressure Injury Staging
 * **Actor**: Elena Rostova, RN
-* **Stimulus**: Navigate to `Wound Care Documentation` tab. Record findings:
+* **Stimulus**: Navigate to `Wound Care Documentation` tab. Document findings:
   * Location: Sacrum / Coccyx.
   * Staging: Stage 2 Pressure Injury (Partial thickness loss of dermis).
   * Measurements: Length `2.1 cm`, Width `1.8 cm`, Depth `0.2 cm`.
@@ -429,7 +937,7 @@
 ---
 
 ## Scenario TM-07: Senior Longevity Assessment with Cardiac Clearance Blocker & POS Checkout
-* **Resident Persona**: **Raymond Cruz** (Male, DOB: `1943-08-25`, Age 83, Cottage 212)
+* **Resident Persona**: **Salvatore Moretti** (Male, DOB: `1944-02-18`, Age 82, Cottage 215)
 * **Lead Fitness Director**: **Alex Rivera, MS, CSCS** (`99000000-0000-0000-0004-000000000004`)
 * **Billing Specialist**: **Sarah Jenkins** (Front Desk & POS Cashier)
 * **Scenario Goal**: Conduct a senior longevity functional fitness and warm-water aquatic mobility evaluation, triggering the **Cardiovascular Medical Clearance Blocker (`BLOCK-WL-CLEARANCE`)**, uploading cardiologist clearance, executing functional fitness movement screening (`97750`), performing a warm-water pool session (`97113`), and executing direct Point-of-Sale credit card checkout with zero insurance claims.
@@ -438,21 +946,104 @@
   2. **Exercise Contraindication Safety Blocker (`BLOCK-WL-CLEARANCE`)**: Enforces cardiac safety screening for seniors with pacemakers or cardiovascular history prior to vigorous exercise.
   3. **Point-of-Sale (POS) Integrated Terminal**: Tests credit card charging, room charge ledger posting, and digital receipt generation.
 
+### Stage 0: Pre-Flight Environment Setup & Database Cleanup
+To reset the environment or purge previous test artifacts prior to running or rerunning this scenario, execute the following SQL in PostgreSQL:
+
+```sql
+DO $$
+DECLARE
+    v_pids UUID[];
+    v_uids UUID[];
+    v_eids UUID[];
+BEGIN
+    SELECT array_agg(id) INTO v_pids FROM patients WHERE first_name ILIKE '%Salvatore%' AND last_name ILIKE '%Moretti%';
+    SELECT array_agg(id) INTO v_uids FROM portal_users WHERE first_name ILIKE '%Salvatore%' AND last_name ILIKE '%Moretti%';
+    
+    IF v_pids IS NOT NULL THEN
+        SELECT array_agg(id) INTO v_eids FROM encounters WHERE patient_id = ANY(v_pids);
+        IF v_eids IS NOT NULL THEN
+            DELETE FROM encounter_notes WHERE encounter_id = ANY(v_eids);
+            DELETE FROM encounter_note_versions WHERE encounter_id = ANY(v_eids);
+            DELETE FROM encounter_note_amendments WHERE encounter_id = ANY(v_eids);
+            DELETE FROM encounter_hpi WHERE encounter_id = ANY(v_eids);
+            DELETE FROM encounter_ros WHERE encounter_id = ANY(v_eids);
+            DELETE FROM encounter_diagnoses WHERE encounter_id = ANY(v_eids);
+            DELETE FROM encounter_charges WHERE encounter_id = ANY(v_eids);
+            DELETE FROM encounter_assessment_notes WHERE encounter_id = ANY(v_eids);
+            DELETE FROM em_coding_history WHERE encounter_id = ANY(v_eids);
+            DELETE FROM charge_review_queue WHERE encounter_id = ANY(v_eids);
+            DELETE FROM clinical_tasks WHERE encounter_id = ANY(v_eids);
+            DELETE FROM clinical_consent WHERE encounter_id = ANY(v_eids);
+            DELETE FROM clinical_photograph WHERE encounter_id = ANY(v_eids);
+            DELETE FROM clinical_treatment_line WHERE encounter_id = ANY(v_eids);
+            DELETE FROM letter_executions WHERE encounter_id = ANY(v_eids);
+            DELETE FROM order_dx_pointers WHERE encounter_id = ANY(v_eids);
+            DELETE FROM review_attestations WHERE encounter_id = ANY(v_eids);
+            DELETE FROM source_record_events WHERE encounter_id = ANY(v_eids);
+            DELETE FROM encounter_vitals WHERE encounter_id = ANY(v_eids);
+        END IF;
+
+        DELETE FROM appointments WHERE patient_id = ANY(v_pids);
+        DELETE FROM appointment_waitlist WHERE patient_id = ANY(v_pids);
+        DELETE FROM claims WHERE patient_id = ANY(v_pids);
+        DELETE FROM authorizations WHERE patient_id = ANY(v_pids);
+        DELETE FROM eligibility_checks WHERE patient_id = ANY(v_pids);
+        DELETE FROM eligibility_requests WHERE patient_id = ANY(v_pids);
+        DELETE FROM erx_prescriptions WHERE patient_id = ANY(v_pids);
+        DELETE FROM kanban_manual_cards WHERE patient_id = ANY(v_pids);
+        DELETE FROM kanban_schedule_requests WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_allergies WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_care_gap_records WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_demographics_log WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_implants WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_insurances WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_medications WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_payment_method WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_payments WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_problems WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_statements WHERE patient_id = ANY(v_pids);
+        DELETE FROM payment_transaction WHERE patient_id = ANY(v_pids);
+        DELETE FROM pmp_interpretation WHERE patient_id = ANY(v_pids);
+        DELETE FROM pmp_report WHERE patient_id = ANY(v_pids);
+        DELETE FROM pmp_review WHERE patient_id = ANY(v_pids);
+        DELETE FROM resident_med_passes WHERE resident_id = ANY(v_pids);
+        DELETE FROM resident_adl_logs WHERE resident_id = ANY(v_pids);
+        DELETE FROM telephone_encounters WHERE patient_id = ANY(v_pids);
+        DELETE FROM acct_deferred_revenue_contracts WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_practices WHERE patient_id = ANY(v_pids);
+        DELETE FROM portal_patient_relationships WHERE patient_id = ANY(v_pids);
+        DELETE FROM encounters WHERE patient_id = ANY(v_pids);
+        DELETE FROM patients WHERE id = ANY(v_pids);
+    END IF;
+
+    IF v_uids IS NOT NULL THEN
+        DELETE FROM portal_check_in_questionnaires WHERE portal_user_id = ANY(v_uids);
+        DELETE FROM portal_email_confirmations WHERE portal_user_id = ANY(v_uids);
+        DELETE FROM portal_kiosk_check_in_codes WHERE portal_user_id = ANY(v_uids);
+        DELETE FROM portal_patient_establishment_requests WHERE portal_user_id = ANY(v_uids);
+        DELETE FROM portal_patient_relationships WHERE portal_user_id = ANY(v_uids);
+        DELETE FROM portal_quick_access_codes WHERE portal_user_id = ANY(v_uids);
+        DELETE FROM portal_sessions WHERE portal_user_id = ANY(v_uids);
+        DELETE FROM portal_users WHERE id = ANY(v_uids);
+    END IF;
+END $$;
+```
+
 ### Step 7.1: Member Wellness Enrollment Portal & Health Screening
-* **Actor**: Raymond Cruz
+* **Actor**: Salvatore Moretti
 * **Stimulus**: Open browser to `http://127.0.0.1:8080/portal/register.html?practiceId=99000000-0000-0000-0000-000000000040`. Select `Senior Longevity Assessment & Aquatic Training`.
 * **Response**: Wellness registration form displays Touchmark Wellness branding and health history questionnaire.
-* **Narration**: *"Raymond accesses the Touchmark Wellness portal to enroll in a personal fitness and warm-water conditioning program."*
+* **Narration**: *"Salvatore accesses the Touchmark Wellness portal to enroll in a personal fitness and warm-water conditioning program."*
 
 ### Step 7.2: Disclose Cardiac Pacemaker & Trigger Clearance Blocker
-* **Actor**: Raymond Cruz
+* **Actor**: Salvatore Moretti
 * **Stimulus**: In Cardiovascular History, select `Permanent Cardiac Pacemaker Implanted` and `History of Atrial Fibrillation`. Click submit.
 * **Response**: Wellness governance engine flags **`BLOCK-WL-CLEARANCE` (Mandatory Physician Medical Clearance for Aquatic & Exercise Activities)**. Registration package transmits to Lane 2.
 * **Narration**: *"Reporting a cardiac pacemaker automatically activates the clinical safety blocker requiring physician clearance before physical activity."*
 
 ### Step 7.3: Review Package & Attach Physician Clearance Document
 * **Actor**: Sarah Jenkins (Wellness Desk)
-* **Stimulus**: Select Raymond Cruz card in Lane 2. Open Review drawer. Attach scanned clearance letter from Bend Memorial Cardiology dated within 30 days. Click `Validate Clearance & Create Member Chart`.
+* **Stimulus**: Select Salvatore Moretti card in Lane 2. Open Review drawer. Attach scanned clearance letter from Bend Memorial Cardiology dated within 30 days. Click `Validate Clearance & Create Member Chart`.
 * **Response**: Document securely attaches to chart. Blocker resolves. Card advances to Lane 3 (`appointment_needed`).
 * **Narration**: *"Sarah verifies the signed medical clearance from the cardiologist and creates the active wellness member file."*
 
@@ -463,7 +1054,7 @@
 * **Narration**: *"Sarah schedules the functional assessment and aquatic training session with the fitness director."*
 
 ### Step 7.5: Member Check-In & Transfer to Wellness Pavilion
-* **Actor**: Sarah Jenkins / Raymond Cruz
+* **Actor**: Sarah Jenkins / Salvatore Moretti
 * **Stimulus**: On arrival, mark card arrived. Verify zero remaining blockers. Direct card to `Hydrotherapy Pool & Fitness Studio`.
 * **Response**: Card transitions through Lane 6 to Lane 7 (`ready_for_provider`).
 * **Narration**: *"Checks in the member and transfers the active session card to the wellness pavilion."*
@@ -485,7 +1076,7 @@
 * **Narration**: *"Signs the training summary and routes the member file to the front desk for payment processing."*
 
 ### Step 7.8: Point-of-Sale (POS) Payment & Receipt Generation
-* **Actor**: Sarah Jenkins / Raymond Cruz
+* **Actor**: Sarah Jenkins / Salvatore Moretti
 * **Stimulus**: Open Checkout from card. Order items automatically load:
   * Longevity Assessment (`97750`): `$95.00`
   * Aquatic Mobility Session (`97113`): `$65.00`
@@ -500,7 +1091,7 @@
 ---
 
 ## Scenario TM-08: Group Tai Chi Class with Liability Waiver Blocker & Multi-Pass Redemption
-* **Resident Persona**: **Harold Finch** (Male, DOB: `1942-12-05`, Age 83, Cottage 204)
+* **Resident Persona**: **Bernadette Beaulieu** (Female, DOB: `1946-10-09`, Age 80, Cottage 308)
 * **Lead Fitness Instructor**: **Alex Rivera, MS, CSCS** (`99000000-0000-0000-0004-000000000004`)
 * **Scenario Goal**: Enroll in a specialized group balance class (Tai Chi for Fall Prevention `S9451`), triggering the **Missing Activity Liability Waiver Blocker (`BLOCK-WL-WAIVER`)**, capturing an electronic waiver signature at the kiosk, checking in to the group class roster, and redeeming a prepaid 10-class punchcard package.
 * **Why This Scenario is Unique**:
@@ -508,22 +1099,105 @@
   2. **Facility Liability Safety Gate (`BLOCK-WL-WAIVER`)**: Enforces state recreation and facility liability waiver execution before entering class spaces.
   3. **Prepaid Package / Punchcard Redemption**: Shows automated decrementation of multi-session class passes with zero balance POS reconciliation.
 
+### Stage 0: Pre-Flight Environment Setup & Database Cleanup
+To reset the environment or purge previous test artifacts prior to running or rerunning this scenario, execute the following SQL in PostgreSQL:
+
+```sql
+DO $$
+DECLARE
+    v_pids UUID[];
+    v_uids UUID[];
+    v_eids UUID[];
+BEGIN
+    SELECT array_agg(id) INTO v_pids FROM patients WHERE first_name ILIKE '%Bernadette%' AND last_name ILIKE '%Beaulieu%';
+    SELECT array_agg(id) INTO v_uids FROM portal_users WHERE first_name ILIKE '%Bernadette%' AND last_name ILIKE '%Beaulieu%';
+    
+    IF v_pids IS NOT NULL THEN
+        SELECT array_agg(id) INTO v_eids FROM encounters WHERE patient_id = ANY(v_pids);
+        IF v_eids IS NOT NULL THEN
+            DELETE FROM encounter_notes WHERE encounter_id = ANY(v_eids);
+            DELETE FROM encounter_note_versions WHERE encounter_id = ANY(v_eids);
+            DELETE FROM encounter_note_amendments WHERE encounter_id = ANY(v_eids);
+            DELETE FROM encounter_hpi WHERE encounter_id = ANY(v_eids);
+            DELETE FROM encounter_ros WHERE encounter_id = ANY(v_eids);
+            DELETE FROM encounter_diagnoses WHERE encounter_id = ANY(v_eids);
+            DELETE FROM encounter_charges WHERE encounter_id = ANY(v_eids);
+            DELETE FROM encounter_assessment_notes WHERE encounter_id = ANY(v_eids);
+            DELETE FROM em_coding_history WHERE encounter_id = ANY(v_eids);
+            DELETE FROM charge_review_queue WHERE encounter_id = ANY(v_eids);
+            DELETE FROM clinical_tasks WHERE encounter_id = ANY(v_eids);
+            DELETE FROM clinical_consent WHERE encounter_id = ANY(v_eids);
+            DELETE FROM clinical_photograph WHERE encounter_id = ANY(v_eids);
+            DELETE FROM clinical_treatment_line WHERE encounter_id = ANY(v_eids);
+            DELETE FROM letter_executions WHERE encounter_id = ANY(v_eids);
+            DELETE FROM order_dx_pointers WHERE encounter_id = ANY(v_eids);
+            DELETE FROM review_attestations WHERE encounter_id = ANY(v_eids);
+            DELETE FROM source_record_events WHERE encounter_id = ANY(v_eids);
+            DELETE FROM encounter_vitals WHERE encounter_id = ANY(v_eids);
+        END IF;
+
+        DELETE FROM appointments WHERE patient_id = ANY(v_pids);
+        DELETE FROM appointment_waitlist WHERE patient_id = ANY(v_pids);
+        DELETE FROM claims WHERE patient_id = ANY(v_pids);
+        DELETE FROM authorizations WHERE patient_id = ANY(v_pids);
+        DELETE FROM eligibility_checks WHERE patient_id = ANY(v_pids);
+        DELETE FROM eligibility_requests WHERE patient_id = ANY(v_pids);
+        DELETE FROM erx_prescriptions WHERE patient_id = ANY(v_pids);
+        DELETE FROM kanban_manual_cards WHERE patient_id = ANY(v_pids);
+        DELETE FROM kanban_schedule_requests WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_allergies WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_care_gap_records WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_demographics_log WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_implants WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_insurances WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_medications WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_payment_method WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_payments WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_problems WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_statements WHERE patient_id = ANY(v_pids);
+        DELETE FROM payment_transaction WHERE patient_id = ANY(v_pids);
+        DELETE FROM pmp_interpretation WHERE patient_id = ANY(v_pids);
+        DELETE FROM pmp_report WHERE patient_id = ANY(v_pids);
+        DELETE FROM pmp_review WHERE patient_id = ANY(v_pids);
+        DELETE FROM resident_med_passes WHERE resident_id = ANY(v_pids);
+        DELETE FROM resident_adl_logs WHERE resident_id = ANY(v_pids);
+        DELETE FROM telephone_encounters WHERE patient_id = ANY(v_pids);
+        DELETE FROM acct_deferred_revenue_contracts WHERE patient_id = ANY(v_pids);
+        DELETE FROM patient_practices WHERE patient_id = ANY(v_pids);
+        DELETE FROM portal_patient_relationships WHERE patient_id = ANY(v_pids);
+        DELETE FROM encounters WHERE patient_id = ANY(v_pids);
+        DELETE FROM patients WHERE id = ANY(v_pids);
+    END IF;
+
+    IF v_uids IS NOT NULL THEN
+        DELETE FROM portal_check_in_questionnaires WHERE portal_user_id = ANY(v_uids);
+        DELETE FROM portal_email_confirmations WHERE portal_user_id = ANY(v_uids);
+        DELETE FROM portal_kiosk_check_in_codes WHERE portal_user_id = ANY(v_uids);
+        DELETE FROM portal_patient_establishment_requests WHERE portal_user_id = ANY(v_uids);
+        DELETE FROM portal_patient_relationships WHERE portal_user_id = ANY(v_uids);
+        DELETE FROM portal_quick_access_codes WHERE portal_user_id = ANY(v_uids);
+        DELETE FROM portal_sessions WHERE portal_user_id = ANY(v_uids);
+        DELETE FROM portal_users WHERE id = ANY(v_uids);
+    END IF;
+END $$;
+```
+
 ### Step 8.1: Walk-Up Kiosk Registration & Blocker Trigger (`BLOCK-WL-WAIVER`)
-* **Actor**: Harold Finch
-* **Stimulus**: At wellness pavilion iPad kiosk, tap `Group Class Registration`. Select `Tai Chi for Balance & Fall Prevention (S9451)`. Enter name `Harold Finch`.
-* **Response**: Kiosk identifies that Harold's annual liability waiver has expired. Triggers **`BLOCK-WL-WAIVER` (Mandatory Senior Activity Liability Release & Emergency Contact Waiver)**. Screen halts registration.
-* **Narration**: *"Harold attempts to register for the group balance class, triggering an alert that his annual activity waiver requires renewal."*
+* **Actor**: Bernadette Beaulieu
+* **Stimulus**: At wellness pavilion iPad kiosk, tap `Group Class Registration`. Select `Tai Chi for Balance & Fall Prevention (S9451)`. Enter name `Bernadette Beaulieu`.
+* **Response**: Kiosk identifies that Bernadette's annual liability waiver has expired. Triggers **`BLOCK-WL-WAIVER` (Mandatory Senior Activity Liability Release & Emergency Contact Waiver)**. Screen halts registration.
+* **Narration**: *"Bernadette attempts to register for the group balance class, triggering an alert that her annual activity waiver requires renewal."*
 
 ### Step 8.2: Electronic Waiver Execution on Kiosk Tablet
-* **Actor**: Harold Finch
+* **Actor**: Bernadette Beaulieu
 * **Stimulus**: Review Touchmark Fitness & Aquatic Liability Terms. Check acknowledgment box, provide emergency contact phone `(541) 555-0299`, and sign on touch screen with finger. Tap `Submit Waiver`.
 * **Response**: Waiver document digitally stamped with SHA-256 signature hash. Blocker resolves immediately. Kiosk issues class check-in pass.
-* **Narration**: *"Harold signs the digital activity waiver and emergency disclosure, clearing the safety alert and confirming his registration."*
+* **Narration**: *"Bernadette signs the digital activity waiver and emergency disclosure, clearing the safety alert and confirming her registration."*
 
 ### Step 8.3: Class Roster Check-In on Group Activity Board
 * **Actor**: Alex Rivera, MS, CSCS
-* **Stimulus**: In Group Activity workstation, open `10:00 AM Tai Chi Class Roster`. Verify Harold Finch appears with green checkmark.
-* **Response**: Harold marked as attendee in database class roster. Work item updates in Lane 7 (`ready_for_provider`).
+* **Stimulus**: In Group Activity workstation, open `10:00 AM Tai Chi Class Roster`. Verify Bernadette Beaulieu appears with green checkmark.
+* **Response**: Bernadette marked as attendee in database class roster. Work item updates in Lane 7 (`ready_for_provider`).
 * **Narration**: *"Alex opens the class roster on the group wellness board, confirming attendance before starting the session."*
 
 ### Step 8.4: Group Exercise Instruction & Balance Practice
@@ -534,12 +1208,12 @@
 
 ### Step 8.5: Multi-Pass Package Punchcard Redemption & POS Balance $0.00
 * **Actor**: Sarah Jenkins (Front Desk)
-* **Stimulus**: Open Checkout from group roster. System detects Harold holds an active `Touchmark 10-Class Wellness Punchcard` (7 passes remaining). Select `Redeem Package Punch`. Click `Finalize Checkout`.
+* **Stimulus**: Open Checkout from group roster. System detects Bernadette holds an active `Touchmark 10-Class Wellness Punchcard` (7 passes remaining). Select `Redeem Package Punch`. Click `Finalize Checkout`.
 * **Response**:
   * Package balance decrements to 6 passes remaining.
   * Session fee of `$45.00` offset 100% by package discount (`Total Due: $0.00`).
   * Transaction completes with approved package audit log. Card moves to Lane 12 (`completed`).
-* **Narration**: *"Sarah redeems one credit from the member's prepaid class package, balancing the transaction to zero and finalizing the visit record."*
+* **Narration**: *"Sarah redeems one credit from the member's prepaid class package, balancing the transaction to zero and finalizing the completed visit."*
 
 ---
 
@@ -594,7 +1268,9 @@
     "zeroBannedWordsEnforced": true,
     "neutralActionNarrationEnforced": true,
     "noSchedulingPauseEnforced": true,
-    "lane5QuarantineEnforced": true
+    "lane5QuarantineEnforced": true,
+    "preFlightDatabaseCleanupEnforced": true,
+    "zeroPatientCollisionVerified": true
   }
 }
 ```
