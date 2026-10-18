@@ -31,7 +31,7 @@
    * Keep this specification synchronized identically across:
      - Root repository: `PracticeForceOneTouchmark08.md`
      - Training portal distribution: `jac2024/app/com/claimsprocessing/business/marketing-site/training/PracticeForceOneTouchmark08.md`
-     - GitHub Wiki: `PracticeForceOne.wiki/PracticeForceOneTouchmark08.md` (and `PracticeForceOneTouchmark8.md`)
+     - GitHub Wiki: `PracticeForceOne.wiki/PracticeForceOneTouchmark08.md`
      - ArchitectsCompanion Wiki: `ArchitectsCompanion.wiki/PracticeForceOneTouchmark08.md`
 
 ---
