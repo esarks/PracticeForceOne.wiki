@@ -27,7 +27,11 @@
 5. **Zero Test Data Collision & Pre-Flight Purge**:
    * All 24 test personas are distinct from permanently seeded production residents and previous demo suites.
    * Before executing or rerunning any scenario, execute its Stage 0 SQL script to cascade-delete all prior encounter, appointment, claim, and portal data.
-6. **Multi-Repository Synchronization**:
+6. **Canonical Invariant Filename & Extensibility Protocol**:
+   * The file name **`PracticeForceOneTouchmark24.md`** is permanent and invariant.
+   * Mirroring the canonical standard set by `PracticeForceOneDLP65.md` (which remains the permanent master anchor for the DLP suite regardless of subsequent additions), this document filename **remains identical and will not change** even as additional scenarios, edge-case journeys, or specialized practice variations are incorporated.
+   * When subsequent clinical journeys or scenario batches are introduced, the document's internal narrative, metadata counters, and practice matrix are updated in place to explain the expanded scope, preserving stable references, permalinks, and integration harnesses.
+7. **Multi-Repository Synchronization**:
    * Keep this specification synchronized identically across:
      - Root repository: `PracticeForceOneTouchmark24.md`
      - Training portal distribution: `jac2024/app/com/claimsprocessing/business/marketing-site/training/PracticeForceOneTouchmark24.md`
