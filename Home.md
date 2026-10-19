@@ -6,6 +6,8 @@ This wiki contains comprehensive architectural, clinical, operational, and devel
 
 ## 🧭 Navigation & Starting Points
 
+* **[PracticeForceOneCodeReview](PracticeForceOneCodeReview)** — **Mandatory Pull Request (PR) & Runtime Change Control Gate (`2026-10-19`)**  
+  Standing Founder governance requiring all agents to submit True Git PRs (`scripts/pfo-pr.ps1`) and pass independent code review (`CR-01`–`CR-05`) before any change enters a running version (`DEV :8080`, `INT :8090`, or `PROD`).
 * **[PracticeForceOne-0Index](PracticeForceOne-0Index)** — **Master Wiki Index & Page Catalog**  
   Canonical index of all 393 root pages and 146 archived pages, reconciled against `git ls-tree HEAD`. Includes page size, last commit dates, family grouping, and the live pruning queue.
 * **[PracticeForceOnePilotPosition](PracticeForceOnePilotPosition)** — **Pilot Current State & Position**  
