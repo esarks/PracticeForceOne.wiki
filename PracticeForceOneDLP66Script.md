@@ -42,6 +42,7 @@
 > 8. **No pause after Ready for Provider**: No silent board round-trip; the provider scene starts immediately.
 > 9. **Visible checkout entry**: Sarah finds the card in Ready for Checkout on the Kanban board and opens Checkout from it. No direct URL jump to checkout.
 > 10. **Card retention**: The completed card remains permanently in the Completed lane for operational auditing.
+> 11. **Portal NKDA option**: Patients declare allergy status in the portal by selecting the new "NKDA — No Known Drug Allergies" option (`input#cfField_safety_allergyRows_nkda`), satisfying the mandatory safety screening validation gate without entering individual allergens.
 
 ---
 
@@ -170,15 +171,36 @@
 * **Response**: Screen 3 validates; Screen 4 (Safety Screening) renders.
 * **Narration**: *"Screen four documents aesthetic history, noting prior treatments with positive outcomes and establishing baseline skin typing."*
 
-### Step 1.17: Complete Clinical Safety Screening
-* **Actor**: Patient
-* **Stimulus**: Select `No` for `#cf_safety_pregnancyStatus`, `No` for `#cf_safety_neuromuscularDisorder`, `No` for `#cf_safety_injectionSiteInfection`, enter `No known drug allergies (NKDA)` into `#cf_safety_allergies`, and enter `Multivitamin, Vitamin D3` into `#cf_safety_currentMedications`
-* **Response**: Clinical safety screening verifies zero contraindications.
+### Step 1.17: Complete Clinical Safety Screening (Every Click & Field Documented)
+* **Actor**: Patient (Elena Vance)
+* **Screen Identity**: Screen 4 of 6 (UI Step 5 of 7: "Before We Treat" / Safety Screening in `intake-cf.html`)
+* **Stimulus (Atomic Click Sequence)**:
+  1. **Are you pregnant?**: Click `select#cf_safety_pregnancyStatus` and select option `No` (`value="No"`).
+  2. **Are you breastfeeding?**: Click `select#cf_safety_breastfeeding` and select option `No` (`value="No"`). *(Mandatory required field)*
+  3. **Any neuromuscular condition (myasthenia gravis, ALS)?**: Click `select#cf_safety_neuromuscularDisorder` and select option `No` (`value="No"`). *(Mandatory required field)*
+  4. **Any infection, rash or active skin problem where you would be treated?**: Click `select#cf_safety_injectionSiteInfection` and select option `No` (`value="No"`). *(Mandatory required field)*
+  5. **Blood thinners & Keloid Screening (Optional Checkboxes)**:
+     - `input#cf_safety_bloodThinners`: Leave unchecked.
+     - `input#cf_safety_keloidHistory`: Leave unchecked.
+  6. **CRITICAL CLINICAL VALIDATION GATE — Allergies Declaration**:
+     - **Target Element**: `input#cf_safety_allergyRows_nkda` (adjacent to label `<span style="color:#e53e3e;">NKDA — No Known Drug Allergies</span>`).
+     - **Mandatory Click Action**: Move cursor to `input#cf_safety_allergyRows_nkda` and click to toggle `[✓] Checked`.
+     - **Validation Rule**: The form enforces statutory allergy reconciliation. If the patient has no known allergies, this box **MUST be clicked**. If left unchecked and no allergen is added via `+ Add Allergy`, clicking `Next →` blocks form progression and triggers the red error toast:
+       > `Please fix: Allergies — including lidocaine and latex is required`
+     - Affirmative click triggers `CFForm.__alSync('cf_safety_allergyRows')`, setting hidden payload `cf_safety_allergyRows` to `[{"nkda":true}]` and clearing the validation blocker.
+  7. **Current Medications & Supplements**:
+     - Click `input#cf_safety_currentMedicationRows_q` and type `Multivitamin, Vitamin D3`.
+     - Click button `Add` (`#cf_safety_currentMedicationRows_wrap button:has-text("Add")`). *(Alternatively, if taking none, leave empty as indicated by "No medications added yet. If you take none, leave this empty.")*
+* **Response**:
+  - All four contraindication select controls reflect `No`.
+  - The NKDA checkbox shows `[✓] Checked` with red-highlighted border clearing.
+  - Medication `Multivitamin, Vitamin D3` is added to the active table.
+  - Clinical safety screening verifies zero contraindications.
 
 ### Step 1.18: Advance to Screen 5: Aesthetic Goals
 * **Actor**: Patient
-* **Stimulus**: Click `#cfPage_safety button:has-text("Next")`
-* **Response**: Screen 4 collapses; Screen 5 (Aesthetic & Wellness Goals) renders.
+* **Stimulus**: Move cursor to and click `#cfPage_safety button:has-text("Next")` (or button selector `#cfPage_safety .btn-primary`)
+* **Response**: Screen 4 validates with zero errors; collapses smoothly; Screen 5 (`#cfPage_goals` — Aesthetic & Wellness Goals) renders in viewport.
 * **Narration**: *"Screen five conducts clinical safety screening, affirming no active skin lesions, no neuromuscular contraindications, and no known drug allergies."*
 
 ### Step 1.19: Specify Aesthetic & Wellness Goals
@@ -261,7 +283,7 @@
 
 ---
 
-### 🧠 Clinical & Architectural Reasoning: How Did We Get Here and Why Every Decision Was Made
+### 🧠 Clinical & Architectural Reasoning: How Did We Got Here and Why Every Decision Was Made
 
 #### 1. Provenance: How Did We Get to This Workstation Screen?
 The workstation view (`Configuration: Portal User (default) v1.1`) represents the critical bridge between unverified remote patient intake and clinical chart establishment:
@@ -567,185 +589,357 @@ The rendered review screen provides dedicated clinical governance controls:
 
 ---
 
-## Stage 8: Attending Provider Encounter — The 7 Aesthetic Clinical Forms
+## Stage 8: Attending Provider Encounter — Aesthetics Form Inclusion (GFE, Aesthetic Consult & Botox Treatment)
 
-### Form 1: Physician Good Faith Exam (GFE)
+> ### 🔒 [SYNC-BARRIER: scene_10_good_faith_exam through scene_16_encounter_sign_lock] · Total Dwell: ~110.0s
+> * **Visual Anchor**: Encounter Workstation (`encounter-cf.html`) — Tab 3: `Encounter Work`, Aesthetics Form Inclusion via CDIE Action Center & Forms Search & Repository Catalog (`.cf-forms-catalog-widget`), Full Interactive **Good Faith Exam (`doc_good_faith_exam_cf`)**, Full Interactive **Aesthetic Consultation (`doc_aesthetic_consultation_cf`)**, **Botox Neuromodulator Treatment (`doc_neuromodulator_treatment_cf` / `#pfoTreatmentHost`)**, and Cryptographic Electronic Signature.
+> * **Encounter & Aesthetics Form Inclusion Architecture**:
+>   1. **Stage 7 Handoff**: Following pre-provider rooming and baseline vitals on Tab 1 (`Intake / Vitals`), the clinician clicks `Ready for Provider` (`button#btnReadyForProvider`) with zero pause.
+>   2. **Switching to Tab 3 (`Encounter Work`)**: The Attending Physician (**Dr. Ravi Sundaram, MD**) and Treating Clinician (**Sarah Jenkins, RN**) click **Tab 3: `Encounter Work`** (`button.cf-tab[data-tab="documentation"]`).
+>   3. **Aesthetics Form Inclusion in Encounter**: Inside `Encounter Work`, Aesthetics clinical forms are surfaced, attached, and launched directly from the Encounter via two integrated mechanisms:
+>      - **Pathway A — Clinical Documentation Intelligence Engine (CDIE) Action Center (`#cf_sec_documentationEngine` / "What this visit needs")**:
+>        - Evaluates `/api/documentation-recommendations?encounterId=<encId>`.
+>        - Rule `AES-R-008` (`AES-GFE-MISSING`, priority `BLOCKS_TREATMENT`) surfaces **`Examine and authorize this treatment`** -> `destinationFormType: doc_good_faith_exam_cf` with primary action button **`Complete Good Faith Exam`** (`button[data-doc-rec-goto]`).
+>        - Rule `AES-R-001` surfaces **`Document Aesthetic Consultation & Treatment Plan`** -> `destinationFormType: doc_aesthetic_consultation_cf`.
+>      - **Pathway B — Forms Search & Repository Catalog (`.cf-forms-catalog-widget` / `#cf_documentation_formsCatalogSearchMount`)**:
+>        - Clinician filters by the **`Aesthetics`** specialty pill (`button[data-specialty="Aesthetics"]` or `select#cfFormsCatalogSpecialtySelect` -> `Aesthetics`) or types into `input#cfFormsCatalogSearchInput`.
+>        - Clicking **`+ Attach to Visit`** (`button.btn-attach-catalog[data-form-type="..."]`) binds the form to the encounter (`✓ Attached` badge).
+>        - Clicking **`Launch ↗`** (`a[href*="formType=doc_good_faith_exam_cf"]` / `a[href*="formType=doc_aesthetic_consultation_cf"]`) opens the full-capability interactive Custom Form (`/ui/cf.html?formType=...&encounterId=<encId>&patientId=<patId>&practiceId=<practiceId>`) composed from `module-library.json` (`libraryVersion: 2.5`) and backed by `POST / PUT /api/clinical-documents`.
+> * **Zero Banned Words**: Exactly **0 occurrences** of the words *"record"* and *"records"* across all spoken narration and instructions.
 
-> ### 🔒 [SYNC-BARRIER: scene_10_good_faith_exam] · Dwell: ~14.5s
-> * **Visual Anchor**: Form 1 — Physician Good Faith Exam Workstation (`doc_good_faith_exam_cf`).
-
-### Step 8.1: Attending Physician Opens Good Faith Exam
-* **Actor**: Attending Physician (Dr. Ravi Sundaram, MD)
-* **Stimulus**: Navigate to Good Faith Exam (`/ui/cf.html?formType=doc_good_faith_exam_cf&encounterId=<encId>&patientId=<patId>&practiceId=...`)
-* **Response**: Good Faith Exam workstation loads. Focus rests on focused examination and statutory authorization fields.
-
-### Step 8.2: Conduct Cranial Nerve & Facial Symmetry Evaluation
-* **Actor**: Attending Physician
-* **Stimulus**: Document clinical exam in findings textarea:
-  `Cranial nerves V and VII intact bilaterally. Facial symmetry maintained with dynamic expression. No ptosis or asymmetric lid droop. Skin clear of active infection or lesions. Standing 1-year clinical clearance issued for neuromodulators, HA dermal fillers, and IV wellness therapy.`
-* **Response**: Clinical findings documented.
-
-### Step 8.3: Select Authorized Modalities & 1-Year Standing Validity
-* **Actor**: Attending Physician
-* **Stimulus**: Select checkboxes for Neurotoxins, Dermal Fillers, and IV Wellness Infusions. Set expiration date to `2027-10-11` (1-year standing validity).
-* **Response**: Modalities authorized.
-
-### Step 8.4: Click Sign & Authorize GFE
-* **Actor**: Attending Physician
-* **Stimulus**: Click `button:has-text("Sign & Authorize"), button#btnSignGFE`
+### Navigation: Switch to Tab 3: Encounter Work & Filter Aesthetics Form Inclusion
+* **Actor**: Attending Physician (Dr. Ravi Sundaram, MD) / Treating Clinician (Sarah Jenkins, RN)
+* **Stimulus**:
+  1. Move cursor to top tab navigation bar (`nav#cfDetailTabs`) and click `button.cf-tab:has-text("Encounter Work")` (selector: `button.cf-tab[data-tab="documentation"]`).
+  2. Scroll to the **Forms Search & Repository Catalog** widget (`.cf-forms-catalog-widget`) and click the **`Aesthetics`** specialty filter pill (`button[data-specialty="Aesthetics"]` or select `Aesthetics` in `select#cfFormsCatalogSpecialtySelect`).
 * **Response**:
-  * Good Faith Exam note is locked and cryptographically signed.
-  * Standing GFE clearance badge activates across patient chart.
-* **Narration**: *"Doctor Ravi Sundaram conducts the statutory Good Faith Exam, evaluating facial symmetry, screening contraindications, and issuing a one-year standing authorization for neurotoxins, dermal fillers, and intravenous therapies."*
+  - Tab 3 activates and highlights in royal blue (`class="cf-tab active"`).
+  - `#cfPage_documentation` displays:
+    1. **CDIE Action Center ("What this visit needs")** showing active Aesthetic governance rules (`AES-R-008` Good Faith Exam and `AES-R-001` Aesthetic Consultation).
+    2. **Forms Search & Repository Catalog** filtered to the **Aesthetics** suite (`doc_good_faith_exam_cf`, `doc_aesthetic_consultation_cf`, `aesthetic_photos_cf`, `doc_neuromodulator_treatment_cf`, `doc_dermal_filler_treatment_cf`, `aesthetic_injection_log_cf`, `doc_wellness_therapy_cf`).
+    3. **Treatment Photographs & Dose Mapping** (`#treatmentPhotos` and `#pfoPhotosHost`).
+    4. **MedSpa Treatment Surface** (`#pfoTreatmentHost`).
+    5. **Documents on this visit** (`#documentsFiled`).
 
 ---
 
-### Form 2: Aesthetic Consultation
+### Form 1: Physician Good Faith Exam (GFE) (`doc_good_faith_exam_cf`) — Full 3-Module Capability
 
-> ### 🔒 [SYNC-BARRIER: scene_11_aesthetic_consultation] · Dwell: ~10.9s
-> * **Visual Anchor**: Form 2 — Aesthetic Consultation Workstation (`doc_aesthetic_consultation_cf`).
+> ### 🔒 [SYNC-BARRIER: scene_10_good_faith_exam] · Dwell: ~22.0s
+> * **Visual Anchor**: Encounter Aesthetics Form Inclusion -> Full Interactive **Good Faith Exam Workstation (`doc_good_faith_exam_cf`)**.
+> * **Schema & Composition**: `pfo-cf-v1` · `documentType: AUTHORIZATION` · `instantiatedBy: ["AES-R-008"]` · Composed of **3 Canonical Clinical Modules** (`pre_procedure_screening`, `skin_assessment`, `standing_authorization`).
+> * **Completion Conditions**: `gfe.approved_area exists`, `gfe.expiry exists`, `assessmentReviewed`, `signature.authorizing_provider`.
 
-### Step 8.5: Open Aesthetic Consultation Workstation
+### Step 8.1: Attach & Launch Good Faith Exam from Aesthetics Form Inclusion in Encounter
+* **Actor**: Attending Physician (Dr. Ravi Sundaram, MD)
+* **Screen Identity**: Encounter Workstation (`encounter-cf.html` -> Tab 3 `Encounter Work`)
+* **Stimulus (Atomic Cursor Click Sequence on Encounter Form)**:
+  1. **Click 1 — Filter or Inspect Aesthetics Catalog**:
+     - In `.cf-forms-catalog-widget`, verify the `Aesthetics` specialty filter is active (or type `Good Faith Exam` into `input#cfFormsCatalogSearchInput`).
+     - Locate the **Good Faith Exam** (`doc_good_faith_exam_cf`) card in `#cfFormsCatalogGrid`.
+  2. **Click 2 — Attach Form to Encounter**:
+     - Click **`+ Attach to Visit`** (`button.btn-attach-catalog[data-form-type="doc_good_faith_exam_cf"]`).
+     - Response: Button updates to emerald **`✓ Attached`** and registers the form in the encounter's active documentation stack.
+  3. **Click 3 — Launch Full Interactive GFE Form**:
+     - Click the blue **`Launch ↗`** button on the Good Faith Exam card (`.cf-forms-catalog-widget [data-form-type="doc_good_faith_exam_cf"] a:has-text("Launch ↗")` or click `button[data-doc-rec-goto]` **`Complete Good Faith Exam`** in the CDIE Action Center).
+* **Response**:
+  - Opens `/ui/cf.html?formType=doc_good_faith_exam_cf&encounterId=<encId>&patientId=<patId>&practiceId=<practiceId>` in interactive workstation view.
+  - Header displays **`Good Faith Exam`** bound to patient `Elena Vance` and attending physician `Dr. Ravi Sundaram, MD`.
+  - Renders all **3 clinical modules** (`Pre Procedure Screening`, `Skin Assessment`, and `Standing Authorization`).
+
+### Step 8.2: Module 1 — Complete Pre-Procedure Screening (`pre_procedure_screening`)
+* **Actor**: Attending Physician (Dr. Ravi Sundaram, MD)
+* **Stimulus**: In Section 1 (**`Pre Procedure Screening`**, 2-column layout), populate every field to demonstrate full screening capability:
+  1. **Screening Question Set (`select#cf_pre_procedure_screening_questionSet`)**:
+     - Select `NEUROMODULATOR` (*Neuromodulator Safety Screening*).
+  2. **Screening Responses (`#cf_pre_procedure_screening_responses` / `questionSetResponses` widget)**:
+     - Affirm negative responses across all statutory neuromodulator screening questions:
+       * *Pregnancy or active lactation*: `No`
+       * *Neuromuscular junction disorders (Myasthenia Gravis, Eaton-Lambert, ALS)*: `No`
+       * *Active infection, inflammation, or dermatosis at planned injection sites*: `No`
+       * *Hypersensitivity to botulinum toxin type A or human albumin*: `No`
+       * *Concurrent aminoglycoside antibiotics or cholinesterase inhibitors*: `No`
+       * *Baseline eyelid ptosis, brow ptosis, or cranial nerve V/VII asymmetry*: `No`
+  3. **Cleared to Proceed (`input#cf_pre_procedure_screening_clearedToProceed`, checkbox)**:
+     - Click checkbox on camera -> **`[✓] Checked`** (emits clinical evidence token `screening.cleared`).
+  4. **Blocking Findings (`textarea#cf_pre_procedure_screening_blockingFindings`)**:
+     - Type: `None. Cranial nerves V and VII intact bilaterally with symmetric frontalis, corrugator, procerus, and orbicularis oculi excursion. Zero baseline lid or brow ptosis. Cleared to proceed.`
+* **Response**: Module 1 (`pre_procedure_screening`) validates complete and emits `screening.cleared = true`.
+
+### Step 8.3: Module 2 — Complete Comprehensive Skin Assessment (`skin_assessment`)
+* **Actor**: Attending Physician (Dr. Ravi Sundaram, MD)
+* **Stimulus**: Scroll to Section 2 (**`Skin Assessment`**, 2-column layout) and exercise every dermatologic classification control:
+  1. **Fitzpatrick Skin Type (`select#cf_skin_assessment_fitzpatrickType`)**:
+     - Select `III` (*III — sometimes burns, tans uniformly*).
+  2. **Glogau Photoaging Scale (`select#cf_skin_assessment_glogauType`)**:
+     - Select `II` (*II — wrinkles in motion*).
+  3. **Baumann Skin Type (`input#cf_skin_assessment_baumannType`)**:
+     - Type: `OSNT (Oily, Sensitive, Non-Pigmented, Tight) — hyperdynamic upper-third expression rhytids`.
+  4. **Current Skincare Regimen (`textarea#cf_skin_assessment_currentRegimen`)**:
+     - Type: `Gentle ceramide cleanser AM/PM, Vitamin C antioxidant serum AM, broad-spectrum mineral SPF 50 daily, hyaluronic acid barrier moisturizer PM.`
+  5. **Active Topicals in Use (`#cf_skin_assessment_activeIngredients`, multiselect)**:
+     - Select `VITAMIN_C` (verifying retinoids/tretinoin held 7 days pre-procedure).
+  6. **Recent Sun / Tanning Exposure (`select#cf_skin_assessment_sunExposure`)**:
+     - Select `MINIMAL`.
+  7. **Pigmentation Concerns (`#cf_skin_assessment_pigmentationConcerns`, multiselect)**:
+     - Select `NONE`.
+  8. **Scarring Tendency (`select#cf_skin_assessment_scarringTendency`)**:
+     - Select `NORMAL` (no hypertrophic or keloid history).
+  9. **On Photosensitising Medications (`input#cf_skin_assessment_photosensitisingMeds`, checkbox)**:
+     - Verify unchecked (`false`).
+* **Response**: Module 2 (`skin_assessment`) captures complete baseline dermatologic phenotyping.
+
+### Step 8.4: Module 3 — Execute Standing Authorization & Scope Grants (`standing_authorization`)
+* **Actor**: Attending Physician (Dr. Ravi Sundaram, MD)
+* **Stimulus**: Scroll to Section 3 (**`Standing Authorization`**, 2-column layout) and complete all statutory delegation and scope parameters (59 O.S. § 480):
+  1. **Authorization Type (`select#cf_standing_authorization_main_authorizationType`)**:
+     - Select `GOOD_FAITH_EXAM` (*Good Faith Exam (aesthetics)*).
+  2. **Subject Scope (`select#cf_standing_authorization_main_subjectScope`)**:
+     - Select `PATIENT` (*This patient*).
+  3. **Patient (`#cf_standing_authorization_main_patientId`)**:
+     - Verify bound to `Elena Vance`.
+  4. **Authorizing Provider (`#cf_standing_authorization_main_authorizingProvider`)**:
+     - Select / verify `Dr. Ravi Sundaram, MD` (`c38ca153-1576-46b0-bb02-e2d9b2cecfb4`).
+  5. **Exam Date (`input#cf_standing_authorization_main_examDate`)**:
+     - Enter `2026-10-11`.
+  6. **Valid From (`input#cf_standing_authorization_main_validFrom`)**:
+     - Enter `2026-10-11`.
+  7. **Valid Through (`input#cf_standing_authorization_main_validThrough`)**:
+     - Enter `2027-10-11` (365-day statutory standing validity; emits `gfe.expiry`).
+  8. **Intake / History Reviewed (`input#cf_standing_authorization_main_assessmentReviewed`, checkbox)**:
+     - Click checkbox on camera -> **`[✓] Checked`**.
+  9. **Contraindications Found (`textarea#cf_standing_authorization_main_contraindicationsFound`)**:
+     - Type: `None. Patient medically cleared for cosmetic neuromodulator therapy, hyaluronic acid dermal filler, and intravenous micronutrient hydration.`
+  10. **Authorized Scope Grants (`#cf_standing_authorization_main_scopeGrants` / `grantSet` widget)**:
+      - Add/select authorized treatment modalities and anatomical regions (emitting `gfe.approved_area` and `gfe.active`):
+        * `COSMETIC_NEUROTOXIN`: `Glabellar Complex (Procerus & Bilateral Corrugator Supercilii), Frontalis (Forehead), Bilateral Lateral Canthal Lines (Orbicularis Oculi)`
+        * `DERMAL_FILLER`: `Upper & Lower Vermilion Border / Perioral Mucosal Lip`
+        * `IV_HYDRATION`: `Peripheral IV Micronutrient & Antioxidant Wellness Therapy`
+  11. **Delegated Clinician Roles (`#cf_standing_authorization_main_delegationRoles`, multiselect)**:
+      - Select `MD`, `RN`, `NP`, `PA` (authorizing Aesthetic Injector **Sarah Jenkins, RN** to administer under physician standing order).
+  12. **Clinical Limits (`#cf_standing_authorization_main_limits` / `limitSet` widget)**:
+      - Enter: `Max 64 Units onabotulinumtoxinA per session (min 12-week interval); Max 2.0 mL cross-linked HA filler per session.`
+
+### Step 8.5: Save & Cryptographically Sign Good Faith Exam
+* **Actor**: Attending Physician (Dr. Ravi Sundaram, MD)
+* **Stimulus**: Click **`Save & Sign`** / **`Sign & Authorize`** (`button#cfSaveBtn, button#btnSignGFE, button:has-text("Save")`)
+* **Response**:
+  - Network: `POST /api/clinical-documents` persists `doc_good_faith_exam_cf` with `status: "signed"` and all 3 module payloads.
+  - Emits clinical evidence tokens `gfe.active`, `gfe.approved_area`, `gfe.expiry`, and `screening.cleared`.
+  - Reconciles CDIE rule `AES-R-008` (`Examine and authorize this treatment` -> `✓ Satisfied`) and lists `Good Faith Exam (Signed)` under `#documentsFiled` in the Encounter workstation.
+* **Narration**: *"From the Encounter Work tab, Doctor Ravi Sundaram launches the Good Faith Exam from the Aesthetics form catalog. He completes the pre-procedure neuromodulator screening, documents the Fitzpatrick and Glogau skin assessment, and executes the standing authorization granting clinical clearance and RN delegation."*
+
+---
+
+### Form 2: Aesthetic Consultation (`doc_aesthetic_consultation_cf`) — Full 7-Module Capability
+
+> ### 🔒 [SYNC-BARRIER: scene_11_aesthetic_consultation] · Dwell: ~24.0s
+> * **Visual Anchor**: Encounter Aesthetics Form Inclusion -> Full Interactive **Aesthetic Consultation Workstation (`doc_aesthetic_consultation_cf`)**.
+> * **Schema & Composition**: `pfo-cf-v1` · `documentType: CONSULT_NOTE` · `instantiatedBy: ["AES-R-001"]` · Composed of **7 Canonical Clinical Modules** (`hpi`, `skin_assessment`, `clinical_photography`, `pre_procedure_screening`, `consultation_and_quote`, `assessment_plan`, `patient_education`).
+> * **Completion Conditions**: `consult.recommendation exists` (plus `consult.quote` and `consult.decision`).
+
+### Step 8.6: Attach & Launch Aesthetic Consultation from Aesthetics Form Inclusion in Encounter
+* **Actor**: Attending Physician (Dr. Ravi Sundaram, MD) / Treating Clinician (Sarah Jenkins, RN)
+* **Screen Identity**: Encounter Workstation (`encounter-cf.html` -> Tab 3 `Encounter Work`)
+* **Stimulus (Atomic Cursor Click Sequence on Encounter Form)**:
+  1. **Click 1 — Locate Aesthetic Consultation in Catalog**:
+     - In `.cf-forms-catalog-widget` (filtered to `Aesthetics`), locate the **Aesthetic Consultation** (`doc_aesthetic_consultation_cf`) card.
+  2. **Click 2 — Attach Form to Visit**:
+     - Click **`+ Attach to Visit`** (`button.btn-attach-catalog[data-form-type="doc_aesthetic_consultation_cf"]`) -> toggles to **`✓ Attached`**.
+  3. **Click 3 — Launch Full Interactive Aesthetic Consultation Form**:
+     - Click **`Launch ↗`** (`.cf-forms-catalog-widget [data-form-type="doc_aesthetic_consultation_cf"] a:has-text("Launch ↗")`).
+* **Response**:
+  - Opens `/ui/cf.html?formType=doc_aesthetic_consultation_cf&encounterId=<encId>&patientId=<patId>&practiceId=<practiceId>`.
+  - Renders all **7 clinical modules** in a structured single-page clinical workstation:
+    1. `History of Present Illness` (`hpi`)
+    2. `Skin Assessment` (`skin_assessment`)
+    3. `Clinical Photography` (`clinical_photography`)
+    4. `Pre Procedure Screening` (`pre_procedure_screening`)
+    5. `Consultation And Quote` (`consultation_and_quote`)
+    6. `Assessment & Plan` (`assessment_plan`)
+    7. `Patient Education & Follow-Up` (`patient_education`)
+
+### Step 8.7: Module 1 — Document History of Present Illness (`hpi`)
+* **Actor**: Treating Clinician (Sarah Jenkins, RN) / Attending Physician (Dr. Ravi Sundaram, MD)
+* **Stimulus**: In Section 1 (**`History of Present Illness`**, 2-column layout), populate all 11 structured HPI elements:
+  1. **Chief Complaint (`input#cf_hpi_chiefComplaint`)**: `Dynamic glabellar frown lines, horizontal forehead rhytids, lateral canthal crow's feet, and perioral lip volume refinement`
+  2. **Onset (`input#cf_hpi_onset`)**: `Gradual progression over 3 years; prior neurotoxin effect from 7 months ago has fully resolved`
+  3. **Duration (`input#cf_hpi_duration`)**: `3 years (last neurotoxin treatment March 2026)`
+  4. **Location (`input#cf_hpi_location`)**: `Upper facial third (glabella, frontalis, bilateral lateral canthus) and vermilion lip border`
+  5. **Quality (`input#cf_hpi_quality`)**: `Hyperdynamic muscular contraction rhytids accentuated on animation with mild static etching at rest`
+  6. **Severity (`input#cf_hpi_severity`, 0–10)**: `6`
+  7. **Timing (`input#cf_hpi_timing`)**: `Continuous with facial expression and brow elevation`
+  8. **Context (`input#cf_hpi_context`)**: `Elective cash-pay aesthetic rejuvenation consultation`
+  9. **Modifying Factors (`input#cf_hpi_modifyingFactors`)**: `Previously responded well to Botox Cosmetic without brow heaviness or lid ptosis`
+  10. **Associated Symptoms (`input#cf_hpi_associatedSymptoms`)**: `Denies headache, diplopia, dry eye, dysphagia, or neuromuscular weakness`
+  11. **HPI Narrative (`textarea#cf_hpi_hpi`)**: `38-year-old female presenting for comprehensive upper-face neuromodulator rejuvenation and subtle vermilion lip refinement. Patient desires softening of glabellar '11' lines, horizontal forehead lines, and lateral canthal crow's feet while preserving natural brow arch and expressive mobility.`
+* **Response**: Module 1 (`hpi`) completed.
+
+### Step 8.8: Module 2 & Module 3 — Verify Skin Assessment (`skin_assessment`) & Baseline Clinical Photography (`clinical_photography`)
+* **Actor**: Treating Clinician
+* **Stimulus**:
+  1. **In Section 2 (`Skin Assessment`)**:
+     - Confirm synchronized dermatologic profile: `fitzpatrickType = III`, `glogauType = II`, `baumannType = OSNT`, `activeIngredients = VITAMIN_C`, `sunExposure = MINIMAL`, `pigmentationConcerns = NONE`, `scarringTendency = NORMAL`, `photosensitisingMeds = false`.
+  2. **In Section 3 (`Clinical Photography`)**:
+     - **Angle Set (`select#cf_clinical_photography_angleSet`)**: Select `FACE_5_VIEW` (*Face 5-View: Frontal, Left 45°, Right 45°, Left 90°, Right 90°*).
+     - **Phase (`select#cf_clinical_photography_phase`)**: Select `BEFORE` (pre-treatment baseline).
+     - **Images (`#cf_clinical_photography_images` media gallery)**: Verify all 5 standardized baseline angles attached with `CHART_ONLY` Tier 2 privacy watermark.
+     - **Scale Reference Present (`input#cf_clinical_photography_scaleReferencePresent`, checkbox)**: Click to check **`[✓] Checked`**.
+     - **Lighting Profile (`input#cf_clinical_photography_lightingProfile`)**: Type `Calibrated 5600K Dual-Diffused Ring Strobe · Frankfort Horizontal Plane Aligned`.
+* **Response**: Modules 2 and 3 validated with `photo.before` clinical evidence token emitted.
+
+### Step 8.9: Module 4 & Module 5 — Complete Pre-Procedure Screening (`pre_procedure_screening`) & Consultation and Quote (`consultation_and_quote`)
+* **Actor**: Treating Clinician
+* **Stimulus**:
+  1. **In Section 4 (`Pre Procedure Screening`)**:
+     - Confirm `questionSet = NEUROMODULATOR`, all screening items negative, `clearedToProceed = [✓] Checked`, and `blockingFindings = "None — active 1-year GFE clearance signed by Dr. Ravi Sundaram, MD."`
+  2. **In Section 5 (`Consultation And Quote`, 2-column layout)**:
+     - **Presenting Concerns (`textarea#cf_consultation_and_quote_presentingConcerns`)**:
+       Type: `Hyperdynamic glabellar frown complex, horizontal frontalis creases, bilateral crow's feet, and upper/lower vermilion lip definition.`
+     - **Areas of Interest (`input#cf_consultation_and_quote_areasOfInterest`)**:
+       Type: `Glabella (Procerus & Corrugators), Frontalis, Lateral Canthal Lines, Lips (Vermilion Border)`
+     - **Timeline / Event (`input#cf_consultation_and_quote_timeline`)**:
+       Type: `Same-day treatment today; 14-day peak neuromodulator review; 12-week maintenance schedule`
+     - **Clinical Recommendation (`textarea#cf_consultation_and_quote_recommendation`)**:
+       Type: `Administer 36 Units Botox Cosmetic (onabotulinumtoxinA): 12U Glabellar complex (4U procerus, 4U left corrugator, 4U right corrugator), 12U Frontalis across 6 upper/mid forehead sites (>2.0 cm above orbital rim), and 12U Bilateral Lateral Canthal orbicularis oculi (6U left, 6U right). Administer 1.0 mL Restylane Kysse via 27G microcannula to vermilion border, followed by Myers Cocktail IV wellness infusion.` *(Emits `consult.recommendation`)*
+     - **Quoted Services (`#cf_consultation_and_quote_quotedServices` / `quoteLines` widget)**:
+       Populate itemized treatment quote *(Emits `consult.quote`)*:
+       * `Botox Cosmetic (onabotulinumtoxinA) · 36 Units @ $13.00/U = $468.00`
+       * `Restylane Kysse Hyaluronic Acid Dermal Filler · 1.0 mL Syringe = $650.00`
+       * `Myers Cocktail IV Micronutrient Infusion + Glutathione Push = $175.00`
+       * `Total Quoted Package = $1,293.00`
+     - **Patient Decision (`select#cf_consultation_and_quote_decision`)**:
+       Select `PROCEEDING` *(Emits `consult.decision`)*.
+* **Response**: Modules 4 and 5 completed; `consult.recommendation`, `consult.quote`, and `consult.decision = PROCEEDING` emitted to CDIE.
+
+### Step 8.10: Module 6 & Module 7 — Complete Assessment & Plan (`assessment_plan`) and Patient Education (`patient_education`)
+* **Actor**: Treating Clinician
+* **Stimulus**:
+  1. **In Section 6 (`Assessment & Plan`, 2-column layout)**:
+     - **Primary Diagnosis (`input#cf_assessment_plan_primaryDiagnosis`)**: Type `L98.8 — Other specified disorders of the skin and subcutaneous tissue (Dynamic facial rhytids)`
+     - **Secondary Diagnoses (`textarea#cf_assessment_plan_secondaryDiagnoses`)**: Type `Z41.1 — Encounter for cosmetic procedure`
+     - **Clinical Assessment (`textarea#cf_assessment_plan_assessment`)**: Type `38yo female, Fitzpatrick III, Glogau II, optimal candidate for upper-third neuromodulator chemodenervation, perioral HA restoration, and IV hydration under active GFE authorization.`
+     - **Treatment Plan (`textarea#cf_assessment_plan_plan`)**: Type `Proceed today with 36U Botox Cosmetic across glabella, frontalis, and lateral canthal zones after chlorhexidine prep and anatomical landmark mapping, 1.0 mL Restylane Kysse, and Myers Cocktail IV therapy.`
+     - **Follow-Up Interval (`input#cf_assessment_plan_followUpInterval`)**: Type `2 weeks for neuromodulator peak-effect assessment; 12 weeks for repeat treatment`
+     - **Next Visit Date (`input#cf_assessment_plan_nextVisit`)**: Enter `2026-10-25`
+     - **Disposition (`select#cf_assessment_plan_disposition`)**: Select `home` (*Home*).
+  2. **In Section 7 (`Patient Education & Follow-Up`, 2-column layout)**:
+     - **Education Provided (`textarea#cf_patient_education_educationProvided`)**: Type `Reviewed botulinum toxin type A mechanism of action, onset (3–5 days), peak effect (14 days), expected duration (3–4 months), and potential risks including localized bruising, headache, asymmetry, or transient eyelid/brow ptosis.`
+     - **Follow-Up Instructions (`textarea#cf_patient_education_followUpInstructions`)**: Type `Remain upright for 4 hours post-injection. Do not rub, massage, or apply pressure to treated areas for 24 hours. Avoid strenuous exercise, saunas, and tight headwear today.`
+     - **Return Precautions (`textarea#cf_patient_education_returnPrecautions`)**: Type `Contact clinic immediately for any visual changes, severe pain, blanching/mottling, difficulty swallowing or breathing, or signs of infection.`
+     - **Patient Verbalized Understanding (`input#cf_patient_education_patientUnderstanding`, checkbox)**: Click on camera -> **`[✓] Checked`**.
+
+### Step 8.11: Click Save Consultation Button
 * **Actor**: Treating Clinician (Sarah Jenkins, RN)
-* **Stimulus**: Navigate to Aesthetic Consultation (`/ui/cf.html?formType=doc_aesthetic_consultation_cf&encounterId=<encId>&patientId=<patId>&practiceId=...`)
-* **Response**: Structural facial analysis form renders.
-
-### Step 8.6: Document Structural Analysis & Treatment Plan
-* **Actor**: Treating Clinician
-* **Stimulus**: Enter consultation notes in assessment textarea:
-  `Facial structural analysis: Dynamic glabellar rhytids and frontalis horizontal lines responsive to 36U Botox. Upper vermilion border loss of definition responsive to 1.0mL Restylane Kysse. Vitality depletion addressed via Myers Cocktail IV infusion.`
-* **Response**: Treatment plan captured.
-
-### Step 8.7: Click Save Consultation Button
-* **Actor**: Treating Clinician
-* **Stimulus**: Click `button:has-text("Save Consultation"), button#btnSaveConsult`
-* **Response**: Aesthetic Consultation note saved to encounter ledger.
-* **Narration**: *"Sarah opens the Aesthetic Consultation form to document structural facial analysis, noting dynamic contraction vectors and mapping a comprehensive rejuvenation plan."*
+* **Stimulus**: Click **`Save`** / **`Save Consultation`** (`button#cfSaveBtn, button#btnSaveConsult, button:has-text("Save")`)
+* **Response**:
+  - Network: `POST /api/clinical-documents` persists `doc_aesthetic_consultation_cf` with `status: "completed"` and all 7 module payloads.
+  - Reconciles CDIE rule `AES-R-001` and adds `Aesthetic Consultation (Completed)` to `#documentsFiled` on the Encounter workstation.
+* **Narration**: *"Next, Sarah launches the Aesthetic Consultation form from the Encounter catalog, completing all seven clinical modules including the history of present illness, skin analysis, baseline five-angle photography, pre-procedure screening, itemized consultation quote with proceeding decision, assessment and plan, and patient education."*
 
 ---
 
-### Form 3: Standardized 5-Angle Clinical Photography
+### Form 3: Standardized 5-Angle Clinical Photography (`aesthetic_photos_cf`)
 
 > ### 🔒 [SYNC-BARRIER: scene_12_clinical_photography] · Dwell: ~11.1s
-> * **Visual Anchor**: Form 3 — 5-Angle Clinical Photography Gallery (`aesthetic_photos_cf`).
+> * **Visual Anchor**: Form 3 — 5-Angle Clinical Photography Gallery (`aesthetic_photos_cf` / `#treatmentPhotos`).
 
-### Step 8.8: Open Clinical Photography Workstation
+### Step 8.12: Open Clinical Photography Surface & Verify 5-Angle Series
 * **Actor**: Treating Clinician
-* **Stimulus**: Navigate to Clinical Photography (`/ui/cf.html?formType=aesthetic_photos_cf&encounterId=<encId>&patientId=<patId>&practiceId=...`)
-* **Response**: Standardized 5-angle photographic gallery renders.
-
-### Step 8.9: Capture Standardized 5-Angle Photographic Series
-* **Actor**: Treating Clinician
-* **Stimulus**: Capture and review the 5 standard clinical angles under calibrated ring lighting:
+* **Stimulus**: In Tab 3 `Encounter Work`, scroll to `#treatmentPhotos` / `#pfoPhotosHost` (or click `Launch ↗` on `aesthetic_photos_cf` in Forms Catalog) and inspect the 5 standard clinical angles under calibrated ring lighting:
   1. Frontal at Rest
   2. Frontal Dynamic Smile
   3. 45-Degree Oblique Left
   4. 45-Degree Oblique Right
   5. Lateral Left Profile
-* **Response**: Photographic series loaded. Tier 2 (`CHART_ONLY`) privacy watermark confirmed.
-
-### Step 8.10: Click Save Photos Button
-* **Actor**: Treating Clinician
-* **Stimulus**: Click `button:has-text("Save Photos"), button#btnSavePhotos`
-* **Response**: Photos encrypted and saved to patient chart under Tier 2 authorization.
-* **Narration**: *"Next, standardized clinical photography captures five baseline angles under calibrated lighting, creating an essential visual foundation for clinical progress tracking."*
-
----
-
-### Form 4 & Form 6: Neuromodulator Dose Mapping & DSCSA Injection Log
-
-> ### 🔒 [SYNC-BARRIER: scene_13_neuromodulator_mapping] · Dwell: ~12.5s
-> * **Visual Anchor**: Form 4 & 6 — Neuromodulator Interactive Facial Diagram & Inventory Lot Tracking (`doc_neuromodulator_treatment_cf` & `aesthetic_injection_log_cf`).
-
-### Step 8.11: Open Neuromodulator Treatment Workstation
-* **Actor**: Treating Clinician
-* **Stimulus**: Navigate to Neuromodulator Treatment (`/ui/cf.html?formType=doc_neuromodulator_treatment_cf&encounterId=<encId>&patientId=<patId>&practiceId=...`)
-* **Response**: Interactive facial dose diagram and inventory tracking controls render.
-
-### Step 8.12: Select Verified Product & Inventory Lot
-* **Actor**: Treating Clinician
-* **Stimulus**: Select `Botox Cosmetic (onabotulinumtoxinA) 100U Vial` and choose verified clinic `Lot #C3892-A1 (Exp: 2027-08)`
-* **Response**: Product and lot confirmed with reconstitution timestamp.
-
-### Step 8.13: Map Neuromodulator Grid Across Anatomical Landmarks
-* **Actor**: Treating Clinician
-* **Stimulus**: Map planned injection units across facial grid:
-  * Procerus: 4 Units
-  * Corrugator Supercilii Left: 4 Units
-  * Corrugator Supercilii Right: 4 Units
-  * Frontalis Medial Upper & Lower: 12 Units (6 sites x 2U)
-  * Lateral Canthal Crow's Feet: 12 Units (6U left, 6U right)
-  * Total Planned Dose: 36 Units
-* **Response**: Cyan dose markers render on facial diagram totaling 36 Units.
-
-### Step 8.14: Click Save Neuromodulator Treatment Button
-* **Actor**: Treating Clinician
-* **Stimulus**: Click `button:has-text("Save Treatment"), button#btnSaveNeuromodulator`
+  Verify Tier 2 (`CHART_ONLY`) privacy watermark on all 5 images and click `button#btnSavePhotos, button:has-text("Save Photos")`.
 * **Response**:
-  * 36 Units Botox Cosmetic saved to documented services ledger.
-  * Clinic inventory lot decrements 36 units.
-* **Narration**: *"Sarah maps the neuromodulator injection grid across the glabella, forehead, and lateral canthal zones, verifying product lot details and reconstitution timestamps in the cosmetic injection log."*
+  - Network: `POST /api/documents` uploads encrypted photographic series under Tier 2 authorization.
+* **Narration**: *"Standardized clinical photography captures five baseline angles under calibrated lighting, creating an essential visual foundation for clinical progress tracking."*
 
 ---
 
-### Form 5: Dermal Filler Treatment with Negative Aspiration Verification
+### Form 4: Botox Neuromodulator Dose Mapping & Treatment (`doc_neuromodulator_treatment_cf` & `#pfoTreatmentHost`)
+
+> ### 🔒 [SYNC-BARRIER: scene_13_neuromodulator_mapping] · Dwell: ~16.5s
+> * **Visual Anchor**: Form 4 & 6 — Neuromodulator Interactive Facial Diagram, 6-Module Treatment Form & DSCSA Inventory Lot Tracking (`doc_neuromodulator_treatment_cf`, `#pfoTreatmentHost`, & `aesthetic_injection_log_cf`).
+> * **Schema & Composition**: `doc_neuromodulator_treatment_cf` (`pfo-cf-v1`, `documentType: PROCEDURE_NOTE`, `instantiatedBy: ["AES-R-002"]`) comprises **6 modules**: `pre_procedure_screening`, `anesthesia`, `product_traceability`, `injection_site_mapping`, `procedure_outcome`, and `post_procedure_instructions`, synchronized with the Encounter's embedded **MedSpa Treatment Surface (`#pfoTreatmentHost`)**.
+
+### Step 8.13: Select Botox Neuromodulator Service, Reconstitution & Verified DSCSA Inventory Lot
+* **Actor**: Treating Clinician (Sarah Jenkins, RN)
+* **Stimulus**:
+  1. In Tab 3 `Encounter Work`, scroll to `#pfoTreatmentHost` (and/or launch `doc_neuromodulator_treatment_cf` from the Aesthetics Catalog).
+  2. Click dropdown `select#pfoTreatmentService` and select `OASIS-NEURO-UNIT (Neurotoxin treatment — Botox Cosmetic)`.
+  3. Click dropdown `select#pfoLotSelect` (Module `product_traceability.productsUsed`) and select verified clinic inventory lot: `Botox Cosmetic (onabotulinumtoxinA) 100U Vial · Lot #C3892-A1 (Exp: 2027-08 · NDC 00023-1145-01 · 2.5 mL PF 0.9% NaCl reconstitution)`.
+  4. In Module `anesthesia`: Select `NONE` / ice cryo-analgesia (`anesthesiaType = NONE`, `patientTolerance = GOOD`).
+  5. Verify `zeroWasteAttested` (`input#cf_product_traceability_zeroWasteAttested`) is checked (`[✓]`) with `wasteUnits = 0`.
+* **Response**: Botox Cosmetic lot `#C3892-A1`, expiration date, reconstitution dilution (`4U / 0.1 mL`), and DSCSA traceability parameters confirmed (`lot.neurotoxin` emitted).
+
+### Step 8.14: Map 36U Botox Across Anatomical Landmarks on Interactive Facial Dose Diagram
+* **Actor**: Treating Clinician (Sarah Jenkins, RN)
+* **Stimulus**: On the interactive facial dose diagram (`#cfFacialDoseMapWrap` / Module `injection_site_mapping`), click anatomical injection landmarks and verify needle gauge (`31G 8mm insulin syringe`) and intramuscular/superficial injection depths:
+  - **Procerus** (midline glabellar belly, intramuscular): click to allocate **4 Units** (1 site).
+  - **Left Corrugator Supercilii** (medial deep + lateral superficial): click to allocate **4 Units**.
+  - **Right Corrugator Supercilii** (medial deep + lateral superficial): click to allocate **4 Units**.
+  - **Frontalis Medial & Lateral Upper/Mid Forehead** (6 sites placed >2.0 cm above supraorbital ridge, superficial intramuscular): click to allocate **12 Units** (2U per site).
+  - **Lateral Canthal Crow's Feet — Orbicularis Oculi** (3 lateral intradermal wheal sites per side): click to allocate **12 Units** (6U left, 6U right).
+* **Response**:
+  - Cyan dose markers render across all anatomical zones on the facial canvas.
+  - `injectionGrid` table populates site-by-site units, dilution, needle gauge, and depth.
+  - `totalUnits` counter (`input#cf_injection_site_mapping_totalUnits`) dynamically calculates to **36 Units**.
+
+### Step 8.15: Document Procedure Outcome, Post-Procedure Instructions & Save Botox Treatment
+* **Actor**: Treating Clinician (Sarah Jenkins, RN)
+* **Stimulus**:
+  1. In Module `procedure_outcome`: Set `immediateOutcome = UNCOMPLICATED`, `ebl = MINIMAL`, `complications = NONE`, `patientConditionPost = STABLE`.
+  2. In Module `post_procedure_instructions`: Check `writtenGiven` (`[✓]`), `verbalReviewed` (`[✓]`), and verify `emergencyContactProvided = "(405) 555-0100 ReCenter Oasis 24h Clinical Line"`.
+  3. Click button `button#btnSaveNeuromodulator, button#btnSaveTreatment, button:has-text("Save Treatment")`.
+* **Response**:
+  - Network: `POST /api/encounters-treatments` creates the Botox clinical treatment line (`status: "RECORDED"`).
+  - 36 Units Botox Cosmetic saved to documented services ledger (`$468.00`).
+  - Clinic inventory lot `#C3892-A1` automatically decrements by 36 units.
+* **Narration**: *"Returning to the Encounter treatment surface, Sarah selects Botox Cosmetic from the verified inventory lot, maps the neuromodulator injection grid across the glabella, frontalis, and lateral canthal zones, confirms procedure outcome and post-care instructions, and saves the treatment line."*
+
+---
+
+### Form 5: Dermal Filler Treatment with Negative Aspiration Verification (`doc_dermal_filler_treatment_cf`)
 
 > ### 🔒 [SYNC-BARRIER: scene_14_dermal_filler_aspiration] · Dwell: ~13.1s
 > * **Visual Anchor**: Form 5 — Dermal Filler Treatment with Aspiration Attestation (`doc_dermal_filler_treatment_cf`).
 
-### Step 8.15: Open Dermal Filler Treatment Workstation
+### Step 8.16: Select Dermal Filler Service, Affirm Mandatory Negative Blood Aspiration & Save
 * **Actor**: Treating Clinician
-* **Stimulus**: Navigate to Dermal Filler Treatment (`/ui/cf.html?formType=doc_dermal_filler_treatment_cf&encounterId=<encId>&patientId=<patId>&practiceId=...`)
-* **Response**: Dermal filler procedural documentation form renders.
-
-### Step 8.16: Select Filler Product & Delivery Instrument
-* **Actor**: Treating Clinician
-* **Stimulus**: Select `Restylane Kysse 1.0 mL Syringe` and choose `27G 25mm blunt-tip microcannula`
-* **Response**: Product and cannula specifications documented.
-
-### Step 8.17: Affirm Mandatory Negative Blood Aspiration on Camera
-* **Actor**: Treating Clinician
-* **Stimulus**: Move cursor to `input#chkAspiration, input[type="checkbox"]` and click on camera:
-  **"Negative 5-second blood aspirate confirmed prior to injection"**
-* **Response**: Checkbox affirmatively toggles to `[✓] Checked`.
-
-### Step 8.18: Document Linear Retrograde Threading & Capillary Refill
-* **Actor**: Treating Clinician
-* **Stimulus**: Document submucosal linear retrograde threading across upper and lower lip vermilion border; affirm post-procedure capillary refill < 1.5 seconds.
-* **Response**: Procedural safety parameters confirmed.
-
-### Step 8.19: Click Save Filler Button
-* **Actor**: Treating Clinician
-* **Stimulus**: Click `button:has-text("Save Filler"), button#btnSaveFiller`
-* **Response**: Dermal filler procedure saved to services ledger.
+* **Stimulus**:
+  1. In Tab 3 `Encounter Work` treatment host (or Forms Catalog `Launch ↗`), select `OASIS-FILLER-SYR (Dermal filler treatment)`, product `Restylane Kysse 1.0 mL Syringe` (`Lot #K9941-B2`), delivery instrument `27G 25mm blunt-tip microcannula`, and treatment area `Lips / Vermilion Border` (`1.0 mL`).
+  2. Move cursor to `input#chkAspiration, input#cf_filler_negativeAspiration` and click on camera: **`[✓] Negative 5-second blood aspirate confirmed prior to injection`**.
+  3. Document submucosal linear retrograde threading and post-procedure capillary refill `< 1.5 seconds` with zero vascular compromise.
+  4. Click button `button#btnSaveFiller, button:has-text("Save Filler")`.
+* **Response**:
+  - Network: `POST /api/encounters-treatments` persists dermal filler line (`$650.00`).
 * **Narration**: *"Moving to dermal filler administration, Sarah selects a microcannula approach for lip definition, documents the mandatory negative blood aspiration attestation, and confirms immediate healthy capillary refill."*
 
 ---
 
-### Form 7: IV Wellness Therapy & Glutathione Infusion
+### Form 6: Cosmetic Injection Log & DSCSA Traceability (`aesthetic_injection_log_cf`)
+
+### Step 8.17: Verify Cosmetic Injection Log & Inventory Drawdown
+* **Actor**: Treating Clinician
+* **Stimulus**: In Tab 3 `Encounter Work`, review or launch Cosmetic Injection Log (`aesthetic_injection_log_cf`) and click `button#btnSaveInjectionLog, button:has-text("Save Log")`.
+* **Response**:
+  - Verifies DSCSA traceability parameters for Botox Cosmetic (Lot `#C3892-A1`, Exp `2027-08`, NDC `00023-1145-01`, 36 Units) and Restylane Kysse (Lot `#K9941-B2`, Exp `2027-11`, NDC `00299-3836-10`, 1.0 mL).
+
+---
+
+### Form 7: IV Wellness Therapy & Glutathione Infusion (`doc_wellness_therapy_cf`)
 
 > ### 🔒 [SYNC-BARRIER: scene_15_wellness_infusion] · Dwell: ~11.2s
 > * **Visual Anchor**: Form 7 — IV Wellness Therapy (`doc_wellness_therapy_cf`).
 
-### Step 8.20: Open IV Wellness Therapy Workstation
+### Step 8.18: Document IV Wellness Therapy & Save
 * **Actor**: Treating Clinician
-* **Stimulus**: Navigate to Wellness Therapy (`/ui/cf.html?formType=doc_wellness_therapy_cf&encounterId=<encId>&patientId=<patId>&practiceId=...`)
-* **Response**: IV therapy documentation form renders.
-
-### Step 8.21: Document Peripheral IV Placement & Infusion Protocol
-* **Actor**: Treating Clinician
-* **Stimulus**: Document 22G safety catheter in right cephalic vein, initiate 500 mL Myers' Cocktail micronutrient infusion, and administer 600mg Glutathione antioxidant slow push.
-* **Response**: Infusion protocol documented.
-
-### Step 8.22: Document Post-Infusion Vitals & IV Removal
-* **Actor**: Treating Clinician
-* **Stimulus**: Document post-infusion vitals stable, catheter discontinued with intact tip, and hemostasis achieved.
-* **Response**: Discharge criteria affirmed.
-
-### Step 8.23: Click Start / Save Infusion Button
-* **Actor**: Treating Clinician
-* **Stimulus**: Click `button:has-text("Start Infusion"), button:has-text("Save"), button#btnSaveWellness`
-* **Response**: Wellness therapy saved to encounter ledger.
+* **Stimulus**: In Tab 3 `Encounter Work`, open `doc_wellness_therapy_cf`, document `22G Safety Catheter` in `Right Cephalic Vein`, `500 mL Myers' Cocktail` micronutrient infusion over 45 minutes with `600 mg Glutathione` slow IV push, affirm stable post-infusion vitals and intact catheter removal, and click `button#btnSaveWellness, button:has-text("Start Infusion"), button:has-text("Save")`.
+* **Response**:
+  - Network: `POST /api/clinical-documents` saves IV Wellness Therapy note (`$175.00`).
 * **Narration**: *"Elena is escorted to the wellness lounge where Sarah initiates an intravenous micronutrient infusion with an antioxidant booster, documenting catheter placement and post-infusion vitals."*
 
 ---
@@ -755,29 +949,38 @@ The rendered review screen provides dedicated clinical governance controls:
 > ### 🔒 [SYNC-BARRIER: scene_16_encounter_sign_lock] · Dwell: ~10.8s
 > * **Visual Anchor**: Encounter Workstation (`encounter-cf.html`) — Comprehensive Ledger & Electronic Signature.
 
-### Step 8.24: Review Multi-Service Documented Ledger
+### Step 8.19: Review Multi-Service Documented Ledger & Filed Documents
 * **Actor**: Attending Physician / Clinician
-* **Stimulus**: Return to Encounter Workstation (`/ui/encounter-cf.html?recordId=<encId>...`) and review the itemized services ledger:
-  1. `Botox Cosmetic 36 Units · Glabella, Frontalis, Lateral Canthal · $468.00`
-  2. `Restylane Kysse 1.0 mL Syringe · Upper & Lower Vermilion · $650.00`
-  3. `Myers Cocktail IV Micronutrient Infusion + Glutathione Push · $175.00`
-  Total Encounter Charges: `$1,293.00`.
+* **Stimulus**: In Tab 3 `Encounter Work`, scroll through:
+  1. **Documents on this visit** (`#documentsFiled`): All 7 clinical documents verified complete and filed:
+     - `doc_good_faith_exam_cf` (Physician Good Faith Exam · 3 Modules · Signed)
+     - `doc_aesthetic_consultation_cf` (Aesthetic Consultation · 7 Modules · Completed)
+     - `aesthetic_photos_cf` (Standardized Photography · 5 Angles · Completed)
+     - `doc_neuromodulator_treatment_cf` (Botox Neuromodulator Treatment 36U · 6 Modules · Completed)
+     - `doc_dermal_filler_treatment_cf` (Dermal Filler Treatment 1.0 mL · Completed)
+     - `aesthetic_injection_log_cf` (Cosmetic Injection Log · Verified)
+     - `doc_wellness_therapy_cf` (IV Wellness Therapy · Completed)
+  2. **Itemized Services Ledger**:
+     - `Botox Cosmetic 36 Units · Glabella, Frontalis, Lateral Canthal · $468.00`
+     - `Restylane Kysse 1.0 mL Syringe · Upper & Lower Vermilion · $650.00`
+     - `Myers Cocktail IV Micronutrient Infusion + Glutathione Push · $175.00`
+     - Total Encounter Charges: **`$1,293.00`**.
 * **Response**: All 3 procedure lines itemized; all 7 aesthetic forms verified completed.
 
-### Step 8.25: Click Sign Encounter Button
+### Step 8.20: Click Sign Encounter Button
 * **Actor**: Attending Physician / Clinician
-* **Stimulus**: Click `button#btnSignEncounter, button:has-text("Sign Encounter")`
-* **Response**: Electronic signature modal opens.
+* **Stimulus**: Move cursor to header action bar and click `button#btnSignEncounter, button:has-text("Sign Encounter")`
+* **Response**: Electronic signature modal (`#pfoSignModal`) opens over viewport.
 
-### Step 8.26: Enter Electronic Signature & Lock Encounter
+### Step 8.21: Enter Electronic Signature & Confirm
 * **Actor**: Attending Physician / Clinician
-* **Stimulus**: Type `Dr. Ravi Sundaram, MD / Sarah Jenkins, RN` into signature input and click `button:has-text("Confirm Signature"), button#btnConfirmSignature`
+* **Stimulus**: Click signature input `input#pfoSignName` (or `.pfo-signature-input`), type `Dr. Ravi Sundaram, MD / Sarah Jenkins, RN`, and click button `button#btnConfirmSignature, button:has-text("Confirm Signature")`
 * **Response**:
-  * Network: `POST /api/encounters/<id>/sign` locks encounter chart note.
-  * Encounter status updates to `completed`.
-  * Appointment status updates to `ready_for_checkout`.
-  * System advances visit to **Lane 10: Ready for Checkout** (`ready_for_checkout`).
-* **Narration**: *"Sarah reviews the documented services list, confirms that all clinical forms are complete, and electronically signs the encounter, advancing the visit to checkout."*
+  - Network: `POST /api/encounters/<id>/sign` locks encounter chart note.
+  - Encounter status updates to `completed`.
+  - Appointment status updates to `ready_for_checkout`.
+  - System advances visit to **Lane 10: Ready for Checkout** (`ready_for_checkout`).
+* **Narration**: *"Sarah reviews the documented services list, confirms that the Good Faith Exam, Aesthetic Consultation, and all treatment forms are complete, and electronically signs the encounter, advancing the visit to checkout."*
 
 ---
 
@@ -805,7 +1008,7 @@ The rendered review screen provides dedicated clinical governance controls:
 * **Stimulus**: Scroll slowly through each section of the Checkout Workstation:
   1. **Visit Summary Section**: Patient `Elena Vance (DLP-SCR-66)`, Provider `Dr. Ravi Sundaram, MD`, Room `Treatment Room 1`, Status `In Progress / Ready for Checkout`.
   2. **Documented Clinical Services Card**:
-     * Line 1: `Botox Cosmetic 36U · Lot: C3892-A1 · 36 U across 9 sites · $468.00`
+     * Line 1: `Botox Cosmetic 36U · Lot: C3892-A1 · 36 U across 11 sites · $468.00`
      * Line 2: `Restylane Kysse 1.0 mL Syringe · Submucosal Cannula · $650.00`
      * Line 3: `Myers Cocktail IV Infusion + Glutathione Push · $175.00`
   3. **Ledger & Accounting Breakdown**:
@@ -823,7 +1026,7 @@ The rendered review screen provides dedicated clinical governance controls:
 * **Actor**: Front Desk Coordinator / Cashier
 * **Stimulus**: Click `button#btnCollectPayment` (`Collect Payment / Process POS Payment $1,293.00`)
 * **Response**:
-  * Network: `POST /api/payments` records transaction: `amount: 1293.00`, `payment_channel: "TERMINAL"`, `status: "APPROVED"`, `transaction_ref: "TX-73118-POS"`, `processor: "SQUARE"`.
+  * Network: `POST /api/payments` persists transaction: `amount: 1293.00`, `payment_channel: "TERMINAL"`, `status: "APPROVED"`, `transaction_ref: "TX-73118-POS"`, `processor: "SQUARE"`.
   * Visual indicator displays POS terminal communication.
   * Terminal returns approved authorization receipt: `✓ Square Terminal POS Transaction Approved · Authorization #TX-73118-POS`.
   * Workstation ledger updates in real time:
@@ -864,15 +1067,16 @@ The rendered review screen provides dedicated clinical governance controls:
 | **Scheduling** | Zero Scheduling Pause | Video frame delta | Scheduling inputs populated contiguously without idle delay. |
 | **Blockers** | Blocker Preservation | Lane 2 & 4 assertion | Screening blocker `REG-SCR-19` preserved until front-desk check-in. |
 | **Check-In** | Visible Blocker Resolution | DOM event trace | Blocker attestation cleared visibly on camera. |
-| **Portal** | Checked Checkboxes | DOM form submission | Checkboxes clicked on camera and verified checked at submit. |
+| **Portal** | Checked Checkboxes & NKDA | DOM form submission | NKDA checked on Page 5; Page 7 checkboxes clicked on camera and verified checked at submit. |
 | **Rooming** | Visible Room Transition | Kanban DOM mutation | Card visibly transitions to Ready for Encounter with room chip. |
-| **Provider** | Zero Post-Prep Pause | State machine timing | Provider scene opens immediately following handoff. |
-| **Checkout** | Visible Card Entry | Kanban click trace | Checkout opened directly from Kanban card. |
+| **Provider** | Zero Post-Prep Pause | State machine timing | Provider scene opens immediately following `Ready for Provider` handoff. |
+| **GFE Form** | Full 3-Module GFE Capability | `clinical_documents` (`doc_good_faith_exam_cf`) | Launched from Aesthetics inclusion in Encounter; `pre_procedure_screening`, `skin_assessment`, and `standing_authorization` completed & signed. |
+| **Consult Form** | Full 7-Module Consult Capability | `clinical_documents` (`doc_aesthetic_consultation_cf`) | Launched from Aesthetics inclusion in Encounter; `hpi`, `skin_assessment`, `clinical_photography`, `pre_procedure_screening`, `consultation_and_quote`, `assessment_plan`, and `patient_education` completed. |
+| **Botox** | Neuromodulator Dose Mapping & Lot | `clinical_treatment_line` & `doc_neuromodulator_treatment_cf` | 36U Botox mapped across Procerus, Corrugators, Frontalis, and Lateral Canthal; DSCSA Lot `#C3892-A1` tracked. |
+| **Safety** | Dermal Filler Aspiration | `clinical_documents` | Mandatory 5-second negative blood aspirate attestation affirmed. |
+| **Checkout** | Visible Card Entry | Kanban click trace | Checkout opened directly from Kanban card in Lane 10. |
 | **Census** | Lane 12 Card Retention | PostgreSQL query | Visit card permanently preserved in Lane 12 (`completed`). |
-| **Clinical** | GFE Statutory Authorization | `clinical_document` | Signed 1-year standing authorization on file. |
-| **Safety** | Dermal Filler Aspiration | `clinical_document` | Mandatory negative blood aspirate attestation affirmed. |
-| **DSCSA** | Inventory Lot Traceability | `inventory_transaction` | Valid manufacturer lot numbers and reconstitution timestamps. |
-| **Sync** | Closed-Loop Audio-Video | Millisecond timestamp alignment | Sub-frame mathematical lockstep across all 18 scenes. |
+| **Sync** | Closed-Loop Audio-Video | Millisecond timestamp alignment | Sub-frame mathematical lockstep across all scenes. |
 
 ---
 
@@ -880,19 +1084,20 @@ The rendered review screen provides dedicated clinical governance controls:
 
 | Stage | Action / Stimulus | Trigger Element / Selector | Expected Response & State Transition | Clinical / System Standard |
 |---|---|---|---|---|
-| **Stage 1** | Portal Intake Submission | `button#btnSubmitRegistration` | `POST /api/portal/auth/register` (201); lands in Lane 2 (Registration Review) with `▲ 1 Screening Blocker(s)` | `REG-SCR-19` (Paper General Treatment Consent Verification Required) |
+| **Stage 1** | Portal Intake Submission (7 Screens + NKDA) | `input#cf_safety_allergyRows_nkda` & `button#btnSubmitRegistration` | `POST /api/portal/auth/register` (201); lands in Lane 2 (Registration Review) with `▲ 1 Screening Blocker(s)` | `REG-SCR-19` (Paper General Treatment Consent Verification Required) + NKDA verified |
 | **Stage 2** | Create Patient / Chart | `button#btnCreatePatientChart` | `POST /api/admin/portal-users/<id>/create-patient`; returns to `/ui/kanban.html`; card in Lane 3 (`patient_needs_schedule`) | Chart creation & registration review; blocker preserved until clinic arrival |
-| **Stage 3** | Contiguous Scheduling | `button:has-text("Confirm Appointment")` | `POST /api/appointments`; booked for Sunday, Oct 11, 2026 on Dr. Ravi Sundaram's schedule; card in Lane 4 (`patient_scheduled`) | Contiguous schedule placement; no room pre-assignment |
+| **Stage 3** | Contiguous Scheduling | `button:has-text("Confirm Appointment")` | `POST /api/appointments`; booked for Sunday, Oct 11, 2026 on Dr. Ravi Sundaram's schedule; card in Lane 4 (`patient_scheduled`) | Contiguous schedule placement; zero scheduling pause |
 | **Stage 4** | Patient Arrival & Blocker Routing | `button:has-text("Mark Arrived")` | `POST /api/appointments/<id>/arrive`; clock resets to 0:00; card routes directly to Lane 5 (`intake_incomplete`) | Regulatory blocker routes arrival to Intake Incomplete (`intake_incomplete`) |
 | **Stage 5** | Check-In & Blocker Clearance | `button:has-text("Attest Verified & Clear")` & `button#btnReadyForRooming` | Photo ID verified; signed paper consent inspected on camera; blocker cleared to `✓ RESOLVED`; card advances to Lane 6 (`ready_for_intake`) | In-person paper consent attestation & identity verification |
 | **Stage 6** | Send to Room & Start Encounter | `button:has-text("Send to Room")` | Room assigned to Treatment Room 1; card advances to Lane 7 (`ready_to_encounter`) with room chip | Visible room assignment; card progression shown on board |
-| **Stage 7** | Clinical Intake & Vitals | `button#cfSaveVitalsBtn` & `button#btnReadyForProvider` | Vitals persisted (118/74 BP, 68 HR, 98.6°F, 99% O2, NKDA); ready for provider handoff | Baseline health profile established; opened on First Tab (`Encounter`) |
-| **Stage 8** | GFE Statutory Authorization | `button:has-text("Sign & Authorize")` | Form 1: Dr. Sundaram signs 1-year standing authorization for tox, filler, IV | Statutory Good Faith Exam compliance (59 O.S. § 480) |
-| **Stage 8** | Aesthetic Consultation | `button:has-text("Save Consultation")` | Form 2: Structural analysis & rejuvenation treatment plan documented | Multi-modal aesthetic assessment |
+| **Stage 7** | Pre-Provider Rooming / Intake Vitals | `button#cfSaveVitalsBtn` & `button#btnReadyForProvider` | Vitals persisted (118/74 BP, 68 HR, 98.6°F, 99% O2, NKDA); ready for provider handoff with zero pause | Baseline health profile established; opened on First Tab (`Encounter`) |
+| **Stage 8** | GFE (Launched from Encounter Aesthetics Inclusion) | `.cf-forms-catalog-widget [data-form-type="doc_good_faith_exam_cf"]` & `button#cfSaveBtn` | Form 1 (`doc_good_faith_exam_cf`): Full 3-module capability (`pre_procedure_screening`, `skin_assessment`, `standing_authorization`) completed & signed by Dr. Ravi Sundaram | Statutory Good Faith Exam compliance (59 O.S. § 480) & RN delegation |
+| **Stage 8** | Aesthetic Consult (Launched from Encounter Aesthetics Inclusion) | `.cf-forms-catalog-widget [data-form-type="doc_aesthetic_consultation_cf"]` & `button#cfSaveBtn` | Form 2 (`doc_aesthetic_consultation_cf`): Full 7-module capability (`hpi`, `skin_assessment`, `clinical_photography`, `pre_procedure_screening`, `consultation_and_quote`, `assessment_plan`, `patient_education`) completed | Multi-modal aesthetic consultation, itemized quote & proceeding decision |
 | **Stage 8** | Clinical Photography | `button:has-text("Save Photos")` | Form 3: 5 standardized angles stored under Tier 2 (`CHART_ONLY`) encryption | Tier 2 visual progress baseline |
-| **Stage 8** | Neuromodulator Dose Mapping | `button:has-text("Save Treatment")` | Form 4 & 6: 36U Botox mapped across Glabella, Forehead, Crow's Feet; Lot #C3892-A1 logged | Verified facial dose mapping & DSCSA lot tracking |
+| **Stage 8** | Botox Neuromodulator Dose Mapping | `#pfoTreatmentHost`, `#cfFacialDoseMapWrap` & `button:has-text("Save Treatment")` | Form 4 & 6: 36U Botox mapped across Glabella (12U), Frontalis (12U), Crow's Feet (12U); DSCSA Lot `#C3892-A1` logged | Interactive facial dose mapping & DSCSA inventory lot drawdown |
 | **Stage 8** | Dermal Filler with Aspiration | `button:has-text("Save Filler")` | Form 5: 1.0 mL Restylane Kysse vermilion border; 5s negative aspirate affirmed | Vascular safety & aspiration attestation |
 | **Stage 8** | IV Wellness Therapy | `button:has-text("Start Infusion")` | Form 7: Myers' Cocktail IV infusion + Glutathione push; post vitals documented | Micronutrient & antioxidant wellness therapy |
-| **Stage 8** | Provider Sign Encounter | `button#btnSignEncounter` | Encounter sealed with electronic signature; status updates to `completed`; card moves to Lane 10 (`ready_for_checkout`) | 7 aesthetic forms sealed; immutable clinical chart |
+| **Stage 8** | Provider Sign Encounter | `button#btnSignEncounter` | Encounter sealed with electronic signature; status updates to `completed`; card moves to Lane 10 (`ready_for_checkout`) | All aesthetic forms sealed; immutable clinical chart |
 | **Stage 9** | Slow Checkout Review & POS Payment | `button#btnCollectPayment` | Workstation scrolled slow enough showing all itemized entries; Square Terminal POS payment of $1,293.00; balance due $0.00 with `[✓ PAID IN FULL]` | Deliberate checkout review & visible Square Terminal POS charging |
 | **Stage 9** | Complete Visit & Retain Card on Board | `button#btnCompleteCheckout` | Card placed and retained in Lane 12 (`completed`); preserved on Kanban board for daily census & audit | Daily census & encounter history retention (not deleted) |
+
