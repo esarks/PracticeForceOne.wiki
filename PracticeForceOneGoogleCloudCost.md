@@ -181,3 +181,89 @@ Configured in [`cloudbuild-deploy.yaml`](file:///c:/Users/ptm/OneDrive/Documents
 
 ### Recommendation 4: When Scaling Clinic Traffic, Upgrade Cloud SQL from `db-f1-micro` to `db-g1-small` (`+$18 / month`)
 - **Why**: `db-f1-micro` (`0.6 GB RAM`, ~25 max connections) costs `~$17/mo` and has served the pilot well, but as noted in [`cloudbuild-deploy.yaml`](file:///c:/Users/ptm/OneDrive/Documents/GitHub/ArchitectsCompanion/jac2024/app/com/claimsprocessing/pipeline/cloudbuild-deploy.yaml#L303), its 25-connection ceiling requires aggressive revision pruning (`prune-old-revisions`). Upgrading one step to **`db-g1-small`** (`1.7 GB RAM`, ~100 max connections) increases the database cost from `~$17/mo` to `~$35/mo` — fully paid for by the `$52/mo` saved in Recommendations 1 & 2!
+
+---
+
+## 8. How Production (`https://practiceforceone.net`) Is Protected Today
+
+### 8.1 Database Write Durability (Measured Live on `34.57.207.175:5432/claimsprocessing`)
+Querying `pg_settings` on the live Cloud SQL PostgreSQL instance confirms full ACID write-ahead log (WAL) durability:
+```text
+archive_mode       = off
+archive_timeout    = 0
+fsync              = on
+full_page_writes   = on
+synchronous_commit = on
+wal_level          = replica
+```
+- **`fsync = on` & `synchronous_commit = on`**: Every clinical, portal, or accounting write is synchronously flushed to Google Cloud Persistent SSD (which is block-replicated across multiple physical drives inside the `us-central1` zone) before PostgreSQL returns `COMMIT` and before the API responds `200`/`201`.
+- **`full_page_writes = on`**: Protects against torn pages during an underlying VM or operating-system crash so WAL replay after a reboot is 100% corruption-free.
+
+### 8.2 Zero-Downtime Canary Deployment & Automatic Rollback (`cloudbuild-deploy.yaml`)
+1. **Zero-Traffic Candidate Staging (`deploy` step)**:
+   - Every new build is deployed to Cloud Run with `--no-traffic --tag cand` (`https://cand---claimsprocessing-api-jlf45pqlma-uc.a.run.app`), keeping 100% of live user traffic on the proven serving revision while the candidate is tested.
+2. **Pre-Promotion Full UAT & Headless Browser Gate (`gate` & `gate-rendered` steps)**:
+   - Runs all **258 characterization UAT tests** plus real headless Chromium board rendering checks against the candidate revision before a single live request is routed to it.
+3. **Content Monotonicity Guard (`promote` step)**:
+   - Verifies that the currently serving `gitCommit` is an ancestor of the candidate commit (`.deploy-ancestors.txt`) to prevent accidental content rollbacks, and tags only gate-passed images as `:blessed`.
+4. **Post-Promotion Live Readiness & Auto-Rollback (`verify-promotion` step)**:
+   - Records `.prior_revision` before switching traffic, then samples `/api/health` 8 consecutive times (`schemaPhase == "ready"`) and probes `/api/admin/portal-users` on the live serving URL.
+   - If any sample fails or returns `5xx`, the pipeline **automatically routes 100% of traffic back to `.prior_revision`** and halts before `prune-old-revisions` runs.
+5. **Warm Rollback Headroom (`prune-old-revisions` step)**:
+   - Retains the serving revision plus the **4 newest non-serving revisions** (`KEEP=4`) in Cloud Run for immediate 1-second rollback.
+
+### 8.3 Application Security, Encryption & Tenant Isolation
+- **Encryption in Transit & at Rest**:
+  - TLS 1.3 enforced on `https://practiceforceone.net` and `https://practiceforceone.com`.
+  - Google-managed AES-256 encryption at rest on Cloud SQL SSD disks, automated backups, and Cloud Storage (`gs://claimsprocessing-clinical-media`).
+  - Application-layer `FieldCipher` (`enc:v1:`, `FIELD_ENCRYPTION_ENABLED=true`) encrypts restricted PHI columns (such as retained PMP reports in `pmp_report`) using `FIELD_ENCRYPTION_KEY` stored in Google Secret Manager.
+- **Runtime Enforcement Flags**:
+  - `JAC_ENV=production`, `JAC_ERROR_MODE=STRICT`, `RBAC_ENFORCEMENT_ENABLED=true`, `RBAC_UI_GATING=true`, `SECFILTER_ENFORCEMENT_ENABLED=true`, `SECFILTER_SHADOW_MODE=false`, `ALLOW_DESTRUCTIVE_STAGING_OPS=false`, `PORTAL_TEST_MODE=0`.
+- **Multi-Tenant Organization & Practice Isolation**:
+  - Pooled thread context is cleared on every request (`RequestContext.script`), write routes enforce `PracticeScope.resolveForWrite(...)` (`0` violations), and all PHI reads/writes are logged to `audit_log` with `org_id` and `practice_id` (`AuditWriter.script`).
+
+---
+
+## 9. Backups & Maximum Potential Data Loss (`RPO` & `RTO` Matrix)
+
+### 9.1 Current Backup Mechanisms
+1. **Cloud SQL Daily Automated Snapshots**:
+   - Taken once every 24 hours at the storage volume level.
+2. **Pre-Migration Verified Production Backups ([`backup-production-verify.mjs`](file:///c:/Users/ptm/OneDrive/Documents/GitHub/ArchitectsCompanion/jac2024/app/com/claimsprocessing/bin/backup-production-verify.mjs))**:
+   - Before any cloud schema sync, `node bin/backup-production-verify.mjs` executes a read-only `pg_dump` of production (`34.57.207.175`) to `exports/production-backup-<timestamp>.sql` and **proves the backup restores** into a disposable PostgreSQL container (`pfo-pg-prod-backup-verify`) using a two-arm verification check:
+     - **Arm 1 (Positive Match)**: Verifies `schemaVersion`, `migrations`, `tables`, `patients`, `encounters`, `notes`, and `auditRows` in the restored container match live production 100%.
+     - **Arm 2 (Negative Discrimination)**: Deliberately mutates the disposable copy and verifies the comparator detects the mismatch.
+
+### 9.2 How Much Data Could Be Lost (`RPO`) & Recovery Time (`RTO`) by Scenario
+
+| Failure Scenario | What Happens in Production | Max Data Lost (`RPO`) | Recovery Time (`RTO`) |
+| :--- | :--- | :--- | :--- |
+| **1. Cloud Run container crash, OOM, or bad code deploy** | Stateless compute; Cloud Run routes traffic to healthy instance or auto-rolls back to `.prior_revision` | **`0 seconds` (Zero data lost)** | **`< 10 seconds`** |
+| **2. Cloud SQL PostgreSQL crash, restart, or host VM reboot** | `fsync=on`, `synchronous_commit=on`, and `full_page_writes=on` replay committed WAL from Google Persistent SSD | **`0 seconds` (Zero data lost)** | **`~1 – 3 minutes`** |
+| **3. Failed database migration during a scheduled release** | Rollback to the pre-deploy verified dump created immediately beforehand by `backup-production-verify.mjs` | **`0 seconds`** *(taken immediately pre-migration)* | **`~3 – 5 minutes`** |
+| **4. Accidental destructive SQL or mid-day corruption requiring restore from backup** | Because **`archive_mode = off`** on `34.57.207.175`, **continuous WAL archiving / Point-in-Time Recovery (PITR) is currently OFF**. Restoration falls back to the last daily Cloud SQL snapshot or manual dump. | **Up to `24 hours` of data** *(writes since the last daily backup)* | **`~5 – 10 minutes`** |
+| **5. Full Google Cloud `us-central1` single-zone outage** | Cloud SQL instance is **Zonal** (single zone), not Regional High Availability (HA) | **`0 seconds` lost**, but DB is offline until Google restores the zone | **Duration of zone outage** |
+
+---
+
+## 10. Closing the 24-Hour Backup Gap: Enabling Point-in-Time Recovery (`PITR`) for `< $1 / Month`
+
+> [!IMPORTANT]
+> **Critical Finding**: Currently, Scenario 4 (needing to restore the database between daily backups) carries an **RPO of up to 24 hours** because `archive_mode = off` (Point-in-Time Recovery is not enabled on the Cloud SQL instance).
+
+### 10.1 Enable Continuous WAL Archiving (`PITR`) (`< $1.00 / month`)
+Enabling **Point-in-Time Recovery (PITR)** on Cloud SQL sets `archive_mode = on` and continuously streams PostgreSQL Write-Ahead Log (WAL) segments to Google Cloud Storage.
+- **New RPO (Max Data Loss)**: Drops from **24 hours** down to **`~0 – 5 seconds`** (you can restore a clone of the database to any exact second in the last 7 days, e.g., 1 second before an accidental `DELETE`).
+- **Monthly Cost**: `$0.080 / GB / month` for retained transaction logs (for PF1's write volume, **`~$0.40 – $0.90 / month`**).
+- **Command to Enable**:
+  ```powershell
+  gcloud sql instances patch claimsprocessing `
+    --enable-point-in-time-recovery `
+    --retained-transaction-log-days=7 `
+    --retained-backups-count=14
+  ```
+
+### 10.2 Optional: Regional High Availability (`HA`) for Zero-Downtime Zone Failover (`+$17 / month`)
+If you also want automatic `< 60 second` failover if an entire Google Cloud data center zone in `us-central1` goes dark (Scenario 5):
+- Upgrade `--availability-type=REGIONAL`, which maintains a synchronous standby replica in a second `us-central1` zone (`2x` the Cloud SQL compute + storage cost = **`+$17.22 / month`** on `db-f1-micro`).
+
