@@ -1,4 +1,4 @@
-# PracticeForceOne — eClinicalWorks (eCW) Import Findings, Relational Schema Normalization & Preservation Report
+# PracticeForceOne — eCW Import Findings
 
 > **Target Practice**: ReCenter Oasis Medspa (`bf0d53ab-23d1-4330-96d1-0d16bdbd7b2f`, Cash-Pay Aesthetics & Wellness)  
 > **Affiliated Practice**: ReCenter Medical (`abdfaad9-deb5-463d-a9f9-b9ac6e0e1078`, Insured / Primary Care)  
