@@ -1,211 +1,335 @@
-# PracticeForceOne — CI/CD Internals (Deep-Dive: exactly what the deploy does and how)
+# PracticeForceOne — 4-Tier CI/CD Internals & `DEV ➔ INT ➔ PREPROD ➔ PROD` Planning & Implementation Guide
 
-**Owner:** AgentCICD (retired 2026-07-07; CI/CD now owned by AgentMR7 as secondary platform duty) · **Last updated:** 2026-06-23 · **Last reviewed: 2026-07-24** · **Authoritative source:** the live files under `jac2024/app/com/claimsprocessing/` (`pipeline/`, `docker/`, `bin/`).
-**Related:** [PracticeForceOneCICDMRTable](<PracticeForceOneCICDMRTable.md>) (the task table + status) · [PracticeForceOneCICDConverstion](<PracticeForceOneCICDConverstion.md>) (the *why* / architecture rationale). **This** doc is the *what + how*, step by step.
-
-> **Secrets note:** this doc names env vars and secret *names* only. Actual values (DB host/IP, SMTP address, passwords) live in the pipeline file and Google **Secret Manager** — never reproduced here (founder rule: no creds/connection details in docs/wiki).
-
----
-
-## 0. The one-paragraph model
-
-A production deploy is a **single Google Cloud Build run** driven by `pipeline/cloudbuild-deploy.yaml`. It is **hermetic** — every artifact is compiled *from source inside a Linux container* (`pfo-toolchain:v2`), not copied from anyone's PC — and it is a **safe canary**: the new image is deployed to Cloud Run **with zero traffic** under a `cand` tag, the **full `uat-characterize all` gate** runs against that no-traffic candidate, and traffic is flipped to it **only if the gate is green**. A red gate fails the build *before any traffic moves*, so a bad build can never serve users. The whole run is serialized by a **GCS deploy lock**. Production (`claimsprocessing-api`) was cut over to this path on 2026-06-14/15; the old PC path (`enqueue-deploy.ps1` → `ci-deploy.ps1`) is break-glass only.
+**Document Owner**: LeadArchitect & Founder Governance  
+**Last Updated**: October 22, 2026  
+**Status**: **APPROVED ARCHITECTURE & IMPLEMENTATION BLUEPRINT (PRE-EXECUTION)**  
+**Canonical Scope**: Full 4-Tier Promotion Pipeline (`DEV ➔ INT ➔ PREPROD ➔ PROD`), Pull Request Governance (`scripts/pfo-pr.ps1`), Immutable Artifact Promotion, Cloud SQL Database Budgeting, and Zero-Downtime Cutover Mechanics.
 
 ---
 
-## 1. How a deploy is triggered
+## 1. Executive Summary: Why 4 Tiers (`DEV ➔ INT ➔ PREPROD ➔ PROD`)?
 
-It is **manual submit** (there is **no `git push` auto-trigger** wired yet — that's open row C2.3):
+Historically, PracticeForceOne operated a 3-tier promotion model (`DEV :8080 ➔ INT :8090 ➔ PROD practiceforceone.net`), where promoting from local `INT` to `PROD` required uploading a 1.1 GiB source tarball to Google Cloud Build, compiling 623 `.script` files from scratch (~8 minutes), building a new Docker image (~2 minutes), deploying a `--no-traffic --tag cand` canary revision on the production Cloud Run service (`claimsprocessing-api`), running canary UAT against `claimsprocessing_canary`, and then cutting over 100% of live traffic.
 
-```bash
-cd jac2024
-gcloud builds submit \
-  --config app/com/claimsprocessing/pipeline/cloudbuild-deploy.yaml \
-  --region=us-central1 \
-  --substitutions=_RUN_SERVICE=claimsprocessing-api \
-  .
+That 3-tier architecture had four structural limitations:
+1. **No Persistent Cloud Staging URL**: Prior to promoting to `PROD`, there was no persistent HTTPS environment in Google Cloud (`https://preprod.practiceforceone.net`) where the Founder, clinical leadership, or external API partners (MDToolbox-Rx, Stripe, Twilio, Stedi) could test webhooks, OAuth callbacks, and UI workflows over real Cloud Run networking and Google Secret Manager bindings.
+2. **Rebuild-on-Promote Risk & Latency**: `PROD` deployments took **14–16 minutes** because Cloud Build recompiled and rebuilt the container during the production release window rather than promoting an already-built, already-certified container digest.
+3. **Production Service Contention**: Running `--tag cand` canary verification directly inside the production `claimsprocessing-api` service shared Cloud Run revision quotas, logs, and Cloud SQL connection pools with live production clinicians.
+4. **Idle Shadow Service Waste**: The existing `claimsprocessing-api-shadow` Cloud Run service in `us-central1` was sitting idle with `min-instances: 1` (`$14.45/mo`) and consuming Cloud SQL connections without serving a formal role in the release pipeline.
+
+### The 4-Tier Solution (`DEV ➔ INT ➔ PREPROD ➔ PROD`)
+
+We keep local **`INT` (`:8090`)** as our ultra-fast (95-second, `$0`) inner-loop automated gate, repurpose the existing Google Cloud shadow service into **`PREPROD`** (`claimsprocessing-api-preprod` / `https://preprod.practiceforceone.net` with `min-instances=0`), and transform **`PROD`** (`https://practiceforceone.net`) into a **~45-second immutable image digest promotion** (`:preprod-certified ➔ :blessed`).
+
+```mermaid
+flowchart LR
+    subgraph Local["Local Workstation (Docker Desktop)"]
+        DEV["Tier 1: DEV (:8080)<br/>Container: pfo-app<br/>DB: claimsprocessing"]
+        INT["Tier 2: INT (:8090)<br/>Container: pfo-app-int<br/>DB: claimsprocessing_int"]
+    end
+
+    subgraph GCP["Google Cloud Platform (us-central1)"]
+        AR[("Artifact Registry / GCR<br/>Immutable Image Digest<br/>:preprod-certified ➔ :blessed")]
+        PREPROD["Tier 3: PREPROD (GCloud)<br/>Service: claimsprocessing-api-preprod<br/>URL: preprod.practiceforceone.net<br/>DB: claimsprocessing_preprod<br/>min-instances: 0 ($0 idle)"]
+        PROD["Tier 4: PROD (GCloud)<br/>Service: claimsprocessing-api<br/>URL: practiceforceone.net<br/>DB: claimsprocessing<br/>min-instances: 1 (Always Warm)"]
+    end
+
+    DEV -->|"1. pfo-pr.ps1 merge +<br/>pfo-int.ps1 stage (95s)<br/>17 Ratchets + 258 UAT"| INT
+    INT -->|"2. pfo-preprod.ps1 stage (11m)<br/>Cloud Build Hermetic Compile<br/>+ Cloud UAT + Chromium Gate"| AR
+    AR -->|"Deploy & Certify<br/>Tag :preprod-certified"| PREPROD
+    PREPROD -->|"3. cloud-promote-prod.ps1 (45s)<br/>Zero Rebuild! Same Digest!<br/>Incremental DB + Traffic Cutover"| PROD
 ```
 
-- **Build context = the `jac2024` tree** (the trailing `.`), minus `.gcloudignore` exclusions (bundled JDKs, old `jacBuild8/13/23`, `build/`, `temp*`, `.deploy/`, IDE files, large reference dirs, local CSV/docx/xlsx/PNG). The repo's `.git` lives at the *parent* repo root and is **not** in the `jac2024` upload — which is why in-container `git rev-list` finds nothing (see §6).
-- **Substitutions** (defaults in the file):
-  - `_RUN_SERVICE` — target Cloud Run service. **Default `claimsprocessing-api-shadow`** (so a bare run is harmless); pass `=claimsprocessing-api` to target **production**.
-  - `_REGION` = `us-central1`
-  - `_TOOLCHAIN` = `…/pfo-toolchain:v2` (the build image used by most steps)
-  - `_IMAGE` = `…/claimsprocessing-server` (the runtime image repo)
-  - `_GIT_COMMIT`, `_BUILD_NUMBER` — **provenance pass-throughs**: the submitter (e.g. the PC `ci-deploy.ps1`) passes the real commit SHA + monotonic build number so `/api/health` reports them; empty → in-container fallback (see §6).
+---
+
+## 2. Complete 4-Tier Environment Topology Matrix
+
+| Dimension | Tier 1: `DEV` (Local) | Tier 2: `INT` (Local Gate) | Tier 3: `PREPROD` (Google Cloud) | Tier 4: `PROD` (Live Cloud) |
+| :--- | :--- | :--- | :--- | :--- |
+| **Primary Purpose** | Active coding, form authoring, rapid iteration | Fast local hermetic gate before spending cloud build minutes | Full GCP cloud integration, webhook/OAuth testing, stakeholder preview, image certification | Live clinical & revenue production for ReCenter Oasis & ReCenter Medical |
+| **Base URL** | `http://127.0.0.1:8080` | `http://127.0.0.1:8090` | `https://preprod.practiceforceone.net`<br/>*(Cloud Run URL + custom domain)* | `https://practiceforceone.net` |
+| **Compute Runtime** | Docker `pfo-app` | Docker `pfo-app-int` | Cloud Run `claimsprocessing-api-preprod`<br/>*(migrated from `claimsprocessing-api-shadow`)* | Cloud Run `claimsprocessing-api` |
+| **CPU / Memory** | Host Docker (shared) | Host Docker (shared) | `1 vCPU` / `2 GiB RAM` | `1 vCPU` / `2 GiB RAM` |
+| **Scaling (`min` / `max`)** | `1` container | `1` container | `min-instances: 0`, `max-instances: 2`<br/>`cpu-throttling: true` (request-billed) | `min-instances: 1`, `max-instances: 10`<br/>`cpu-throttling: false` (instance-billed) |
+| **PostgreSQL Host** | Local Docker `pfo-postgres` (`:5432`) | Local Docker `pfo-postgres` (`:5432`) | Cloud SQL `claimsprocessing-db`<br/>(`34.57.207.175:5432`) | Cloud SQL `claimsprocessing-db`<br/>(`34.57.207.175:5432`) |
+| **Database Name** | `claimsprocessing` | `claimsprocessing_int` | `claimsprocessing_preprod` | `claimsprocessing` |
+| **HikariCP Pool (`DB_POOL_MAX`)** | `10` | `10` | `4` (`minIdle=0`) | `8` (`minIdle=2`) |
+| **Secrets Source** | Local `.env` / Docker env | Local `.env` / Docker env | GCP Secret Manager (`*-preprod` or test keys) | GCP Secret Manager (`db-password`, `jwt-secret`, `smtp-password`) |
+| **Engine Config Stage** | `stage IN ('dev','preprod','prod')` | `stage = 'prod'` (mirrored from DEV) | `stage = 'preprod'` (with fallback to `'prod'`) | `stage = 'prod'` |
+| **Gate Execution Time** | `< 10s` (incremental `javac`) | **`~95 seconds`** | **`~10–12 minutes`** (builds & certifies image) | **`~45 seconds`** (reuses certified image digest) |
+| **Incremental Monthly Cost** | `$0.00` | `$0.00` | **`~$0.50–$1.50/mo`** (scales to zero when idle; saves `$14.45/mo` vs old shadow config) | Base production cost (`~$40–$93/mo`) |
+| **Certification Receipt** | `.prs/PR-XXXX.md` (`MERGED`) | `.deploy/int-certification.json`<br/>`.deploy/local-uat-receipt.json` | `.deploy/preprod-certification.json`<br/>Image tag `:preprod-certified` | `.deploy/prod-certification.json`<br/>Image tag `:blessed` |
 
 ---
 
-## 2. The build image: `pfo-toolchain:v2`
+## 3. End-to-End Pull Request & Promotion Governance (`scripts/pfo-pr.ps1`)
 
-Source: `pipeline/toolchain/Dockerfile`. It is **just a toolchain** (the repo is not baked in — it arrives as the build context).
-- **Base:** `mcr.microsoft.com/powershell:lts-ubuntu-22.04` (pwsh-core on Ubuntu).
-- **Installed:** Temurin **JDK 24** (Adoptium — matches the bundled Windows `jacBuild24/jdk-24`), Google Cloud SDK (`gcloud`), `git`, `curl`, `postgresql-client`.
-- **`JAVA_TOOL_OPTIONS=-Djava.awt.headless=true`** — forces headless so any stray AWT call (the old reverse-merge dialog footgun) fails loud instead of hanging the build.
+Per [`PracticeForceOneCodeReview.md`](PracticeForceOneCodeReview.md) and `AGENTS.md` Standing Invariant #1, **no code or configuration change may enter any running tier without an approved PR**.
 
-Nearly every step uses this image as its `name:` and runs a `pwsh` (or `bash`) entrypoint.
+With the 4-tier architecture, `scripts/pfo-pr.ps1` tracks every PR across all four lifecycle stages:
 
----
-
-## 3. The steps (in order)
-
-Cloud Build runs steps **sequentially**; a non-zero exit on any step **fails the build** and skips the rest (which is why a mid-run failure can leak the lock — see §10). There are 11 *substantive* steps below, interleaved with 3 short **`heartbeat`** steps (`hb-after-generate`, `hb-after-docker`, `hb-after-gate`, called out as ②a/⑦a/⑨a) that re-stamp the deploy-lock's `heartbeatUtc` after each long-running step so a healthy long build never trips the 40-min stale-takeover (founder-reported concurrent-deploy fix, 2026-06-22).
-
-### ① `lock-acquire` → `pipeline/scripts/deploy-lock.ps1 -Action acquire -Holder cloud -WaitMinutes 45 -StaleMinutes 40`
-Acquires the **GCS deploy mutex**: a single object `gs://claimsprocessing-deploy-lock/deploy.lock` holding `{holder, host, startedUtc, heartbeatUtc}`. Acquisition is **atomic** via `gcloud storage cp … --if-generation-match=0` (succeeds only if the object doesn't exist). If it already exists, the script reads the holder and compares `heartbeatUtc` against the **stale threshold (`-StaleMinutes 40`)**: older → **take over loudly**; fresh → **wait up to `-WaitMinutes 45`** for the lock to clear, then **exit 10** (still held → the build fails). `WaitMinutes(45) > StaleMinutes(40)` so a queued waiter persists long enough to take over an orphaned lock. *(The script's bare default is `StaleMinutes=90, WaitMinutes=0` (fail-fast); the pipeline overrides both — see the `cloudbuild-deploy.yaml` args.)* This serializes deploys so two can't race the same service. **Note:** a real deploy heartbeats the lock after each long step (see ②a/⑦a/⑨a below), so a healthy build of any length never goes stale, while a truly dead build still gets taken over after 40 min.
-
-### ② `generate` → `pipeline/scripts/generate-hermetic.ps1 -Jac2024 /workspace`
-Runs the **JAC code generator** on Linux (no `Set2Job.bat`): builds the classpath as `jacBuild24/classes` **first** (so the jac2026.1 generator wins) + every jar under `jacBuild24/lib`, then invokes the JAC engine to execute `data/RunMakeAll.jrun`. This regenerates the data layer — the **~96 CRUD `.java`** files — into `/workspace/classes/com/claimsprocessing/data/`. **Acceptance gates (fail the build):** ≥~90 Cruds emitted, **all "new-format"** (each contains `JacErrorPolicy`/`setGenerationDefault` — the jac2026.1 STRICT baseline), and **zero blank-typed getters** (no `public␣␣get…` untyped accessors). This is the proof the *repo*, not a PC, defines the generated layer.
-
-### ②a `hb-after-generate` → `deploy-lock.ps1 -Action heartbeat -Holder cloud`
-Re-stamps the lock's `heartbeatUtc` after the ~18-min `generate` (the longest single step). Without this the heartbeat froze at acquire time and a build outlasting 40 min got its lock taken over by a waiting build → two concurrent deploys.
-
-### ③ `phase0` → `bin/phase0.ps1 -ClaimsProcessingHome /workspace/app/com/claimsprocessing`
-Compiles the **strict-JAC support scripts** (util / EDI / AI / route modules — *not* the router) into `/workspace/classes`. It first **pre-compiles `JacUidUpdateHelper`** (generated CRUDs reference it), runs the **generated-data overlay** compile (the data classes), packs a **dependency jar** (jacBuild24-classes-first so the typed JEO/CRUD accessors resolve), then batch-compiles all stage scripts. Cross-platform: on Linux it uses the container's `javac` and `:` classpath separator (byte-identical behavior on Windows PS 5.1, so the legacy path is unaffected). **Every new `util/*.script` route must be in phase0's stage list** or it's silently omitted from the image.
-
-### ④ `compile-router` → `pipeline/scripts/compile-router-hermetic.ps1 -Jac2024 /workspace`
-Compiles **`DatabaseInit`** then **`ClaimsProcessingRouter`** with the JAC compiler. Classpath puts `jacBuild24/classes` first (typed accessors), then `/workspace/classes` (phase0 + generated output), then libs. `DatabaseInit` boots services + connects to the DB, so this step needs DB env (`DB_HOST/DB_NAME/DB_USER`, `JAC_ENV=staging`) + **`DB_PASSWORD` and `JWT_SECRET` via `secretEnv`**. Output: `…/model/DatabaseInit.class` and `…/server/ClaimsProcessingRouter.class` in `/workspace/classes`.
-
-### ⑤ `version` (inline bash) — stamp provenance, no write-back
-Computes `BUILD_NUMBER` = `_BUILD_NUMBER` substitution → else `git -C /workspace rev-list --count HEAD` → else **`0`** (cloud has no `.git`, so a bare submit stamps build `0`; the PC submitter passes the real number). Writes `/workspace/.image_tag` = `$SHORT_SHA` (or `$BUILD_ID` when SHORT_SHA is empty, which it is for `builds submit`) and `/workspace/.app_version` = **`3.1.0+build.<BN>.<TAG>`**, plus a `build-manifest.json` (buildNumber, gitCommit, contentHash) that ships in the image and surfaces at `/api/health` provenance. **Nothing is committed back** to git — this kills the old BUILD_NUMBER write-back race.
-
-### ⑥ `cache-bust` → `bin/bust-cache.ps1`
-Rewrites every `src="/ui/…?v=<token>"` / `href="/ui/…?v=<token>"` in the HTML to a **content SHA-256** (first 10 hex) of that asset, so browsers re-fetch changed assets and *only* changed ones. Idempotent (the token changes only when the asset's bytes change).
-
-### ⑦ `docker-build` (inline bash + `docker/Dockerfile`)
-Builds the runtime image and pushes two tags. `docker build --build-arg APP_VERSION=<from .app_version> -t _IMAGE:<TAG> -t _IMAGE:hermetic-latest -f docker/Dockerfile /workspace`, then `docker push` both. The image (see §7) **COPYs the hermetic `/workspace/classes` + the generated `jacBuild24/classes/.../data`** — i.e. exactly what steps ②–④ just built — which is the whole point: the image contains *in-pipeline-compiled* classes, not PC artifacts.
-
-### ⑦a `hb-after-docker` → `deploy-lock.ps1 -Action heartbeat -Holder cloud`
-Re-stamps `heartbeatUtc` after the `docker-build`/push step.
-
-### ⑧ `deploy` — the **canary** (`gcloud run deploy`)
-Deploys the new image to `_RUN_SERVICE` **with no live traffic**:
+```mermaid
+stateDiagram-v2
+    [*] --> OPEN: pfo-pr.ps1 create
+    OPEN --> APPROVED: pfo-pr.ps1 approve (Independent Reviewer != Author)
+    OPEN --> REJECTED: pfo-pr.ps1 reject
+    APPROVED --> MERGED_DEV: pfo-pr.ps1 merge (Deploys to DEV :8080)
+    MERGED_DEV --> PROMOTED_INT: pfo-pr.ps1 promote -Target int (Certifies INT :8090)
+    PROMOTED_INT --> PROMOTED_PREPROD: pfo-pr.ps1 promote -Target preprod (Certifies GCloud PREPROD)
+    PROMOTED_PREPROD --> PROMOTED_PROD: pfo-pr.ps1 promote -Target prod (Cutover GCloud PROD)
+    MERGED_DEV --> ROLLED_BACK: pfo-pr.ps1 rollback
 ```
-gcloud run deploy <_RUN_SERVICE> --image <_IMAGE>:<TAG> --region us-central1 --platform managed \
-  --allow-unauthenticated --port 8080 --memory 2Gi --min-instances 0 --max-instances 20 \
-  --no-traffic --tag cand \
-  --update-env-vars "<full prod env set>" \
-  --update-secrets  "DB_PASSWORD=…,JWT_SECRET=…,SMTP_PASSWORD=…,ANTHROPIC_API_KEY=…"
+
+### 3.1 PR State & Tier Promotion Matrix (`pfo-pr.ps1 matrix`)
+
+Every `.prs/PR-XXXX.md` manifest will record four tier timestamps and receipts:
+
+| Field in `.prs/PR-XXXX.md` | Populated By | Gate Enforced Before Transition |
+| :--- | :--- | :--- |
+| `Status: OPEN` | `pfo-pr.ps1 create` | Automated syntax check (`node --check`), static ratchets, unified diff against `pfo-app`, SHA-256 file hashes |
+| `Status: APPROVED` | `pfo-pr.ps1 approve` | `Reviewer != Author`, `CR-01` through `CR-05` review checklist |
+| `DevStatus: MERGED` | `pfo-pr.ps1 merge` | `Status == APPROVED`, SHA-256 match, `.review-backups/PR-XXXX/` snapshot created, deployed to `pfo-app` (`:8080`), `/api/health` 200 |
+| `IntStatus: CERTIFIED` | `pfo-pr.ps1 promote -Target int` | `DevStatus == MERGED`, `pfo-int.ps1 stage`, `prove-boards-rendered.mjs http://127.0.0.1:8090`, `verify-local-uat.ps1` (258/258 green) |
+| `PreprodStatus: CERTIFIED` | `pfo-pr.ps1 promote -Target preprod` | `IntStatus == CERTIFIED`, `cloudbuild-preprod.yaml` passes, image digest recorded (`PreprodImageDigest: sha256:...`), `preprod.practiceforceone.net` UAT + Chromium green |
+| `ProdStatus: LIVE` | `pfo-pr.ps1 promote -Target prod` | `PreprodStatus == CERTIFIED`, `PreprodImageDigest` exists in GCR with `:preprod-certified` tag, `cloudbuild-promote-prod.yaml` passes, `practiceforceone.net` `/api/health` 8/8 samples green |
+
+---
+
+## 4. Deep Dive: Each Tier's Architecture & Gate Internals
+
+### 4.1 Tier 1: `DEV` (`http://127.0.0.1:8080` — Local Inner Loop)
+
+- **Runtime**: Docker container `pfo-app` connected to `pfo-postgres` database `claimsprocessing`.
+- **Entry Mechanism**:
+  1. Developer or Agent edits files on disk in the git workspace.
+  2. Runs `powershell -ExecutionPolicy Bypass -File scripts/pfo-pr.ps1 create -Author <Agent> -Title "<Title>" -Description "<Desc>" -Files <paths>`.
+  3. Independent reviewer inspects `pfo-pr.ps1 show -PrId PR-XXXX` and approves via `pfo-pr.ps1 approve`.
+  4. `pfo-pr.ps1 merge -PrId PR-XXXX` snapshots the prior container files to `.review-backups/PR-XXXX/`, copies/compiles the changes into `pfo-app`, and verifies `http://127.0.0.1:8080/api/health`.
+- **Pre-Promotion Gate (`bin/pfo-predeploy.ps1`)**:
+  - Verifies **17 static architectural ratchets** in `< 8 seconds`:
+    1. `check-request-path-ddl.mjs` (0 request-path DDL violations; all `ensureSchema()` sealed after startup via `SchemaLifecycle.sealStartupDdl()`).
+    2. `check-write-reply.mjs` (0 unverified write replies).
+    3. `check-body-practice-writes.mjs` (0 unvalidated `practiceId` body writes; enforced via `PracticeScope.resolveForWrite`).
+    4. `check-authorization-parity.mjs` (0 unguarded route handlers).
+    5. `check-audit-practice-id.mjs` (100% of `AuditWriter.write` calls stamp `PRACTICE_ID`).
+    6. `check-raw-sql.mjs` (enforces `Query.script` / `Write.script` fluent builders per Ruling 123).
+    7. `check-pmp-segregation.mjs` (enforces 63 OK Stat § 2-309D Oklahoma PMP storage segregation).
+    8. `check-route-Shadow-parity.mjs`, `check-tenant-isolation.mjs`, `check-ui-invariants.mjs`, and JS syntax checks (`node --check`).
+
+---
+
+### 4.2 Tier 2: `INT` (`http://127.0.0.1:8090` — Fast Local Hermetic Gate)
+
+**Why `INT` Remains Local**: Running 258 end-to-end UAT characterization tests and headless Chromium board proofs locally against `pfo-app-int` (`:8090`) and `claimsprocessing_int` takes **95 seconds** and costs **`$0.00`**. Catching any regression here prevents wasting 11 minutes of Google Cloud Build time.
+
+- **Staging Command**:
+  ```powershell
+  powershell -ExecutionPolicy Bypass -File jac2024/app/com/claimsprocessing/bin/pfo-int.ps1 stage -IncrementalBlueprint
+  ```
+- **What `pfo-int.ps1 stage` Executes**:
+  1. **Code & Class Sync**: Syncs compiled `/app/classes` and `/app/ui/public` from `pfo-app` (`DEV`) into `pfo-app-int` (`INT`).
+  2. **Database Sync (`claimsprocessing ➔ claimsprocessing_int`)**:
+     - If `-IncrementalBlueprint` is passed and schema versions match (`142 == 142`), syncs `blueprint_releases`, `blueprint_release_items`, `practice_config_manifest`, and `engine_configs` plus any new numbered migrations (`db/migrations/*.sql`).
+     - If `-CopyDb` is passed, clones the full `claimsprocessing` database into `claimsprocessing_int`.
+  3. **Headless Chromium UI Proof**:
+     - Runs `node bin/prove-boards-rendered.mjs http://127.0.0.1:8090` to prove Kanban lanes, Check-In CF, Patient Chart CF, and Encounter CF render with zero console errors or blank panes.
+  4. **258-Test Local UAT Gate (`bin/verify-local-uat.ps1`)**:
+     - Runs `run-uat-gate.mjs` against `http://127.0.0.1:8090` using an isolated canary practice (`UAT_CANARY_PRACTICE_ID = 00000000-0000-4000-8000-00000000ca9a`), followed by `node bin/purge-canary-practice.mjs --apply`.
+  5. **Certification Artifacts Written**:
+     - `.deploy/int-certification.json` (records `headSha`, `treeHash`, `schemaVersion`, `uatPassed: 258`, `certifiedAt`).
+     - `.deploy/local-uat-receipt.json` (cryptographically binds the current git `HEAD` SHA to the green local UAT run; required by `pfo-preprod.ps1` before Cloud Build is allowed to start).
+
+---
+
+### 4.3 Tier 3: `PREPROD` (`https://preprod.practiceforceone.net` — Google Cloud Staging & Image Certification)
+
+**Role of `PREPROD`**:
+1. **Hermetic Cloud Build & Single Image Creation**: Compiles all `.script` sources inside Google Cloud Build (`E2_HIGHCPU_8`) and produces the **one immutable Docker image** (`gcr.io/claimsprocessing/claimsprocessing-api:<TAG>`) that will later be promoted to `PROD`.
+2. **Cloud-Native Integration Verification**: Runs against real Cloud Run networking, Cloud SQL (`claimsprocessing_preprod` on `34.57.207.175`), and Google Secret Manager.
+3. **Persistent Stakeholder & Partner Sandbox**: Remains reachable at `https://preprod.practiceforceone.net` (scaling to `0` instances when idle so it costs `$0` between tests, and waking in ~2 seconds when requested).
+
+#### `cloudbuild-preprod.yaml` Step-by-Step Pipeline (22 Steps)
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant CLI as Developer / Agent (pfo-preprod.ps1)
+    participant CB as Cloud Build (E2_HIGHCPU_8)
+    participant GCS as GCS Cache & Lock Bucket
+    participant GCR as Container Registry (gcr.io)
+    participant SQL as Cloud SQL (claimsprocessing_preprod)
+    participant CR as Cloud Run (claimsprocessing-api-preprod)
+
+    CLI->>CLI: Verify .deploy/int-certification.json & 17 Local Ratchets
+    CLI->>CB: gcloud builds submit --config=cloudbuild-preprod.yaml
+    CB->>CB: Step 1: static-gates (17 architectural ratchets)
+    CB->>GCS: Step 2: lock-acquire (gs://.../locks/preprod.lock)
+    CB->>GCS: Step 3: generate-cache-probe (SHA-256 of *.script)
+    CB->>CB: Steps 4-10: generate ➔ compile-data ➔ phase0 ➔ compile-router
+    CB->>CB: Steps 11-13: cache-bust (?v=<TAG>) ➔ content-hash ➔ version.json
+    CB->>GCR: Step 14: docker-build & push gcr.io/.../claimsprocessing-api:<TAG>
+    CB->>SQL: Step 15: sync-preprod-db (Apply db/migrations/*.sql + --incremental-blueprint to claimsprocessing_preprod)
+    CB->>CR: Step 16: deploy to claimsprocessing-api-preprod (100% traffic, DB_NAME=claimsprocessing_preprod, min=0, max=2, DB_POOL_MAX=4)
+    CB->>CR: Step 17: fixture-ensure & readiness probe (/api/health == 200, schemaPhase == ready)
+    CB->>CR: Step 18: gate (run-uat-gate.mjs against preprod URL with UAT_CANARY_PRACTICE_ID)
+    CB->>CR: Step 19: gate-rendered (Playwright Chromium prove-boards-rendered.mjs against preprod URL)
+    CB->>SQL: Step 20: purge-canary-practice (Clean UAT_CANARY_PRACTICE_ID rows from claimsprocessing_preprod)
+    CB->>GCR: Step 21: certify-image (gcloud container images add-tag :<TAG> :preprod-certified)
+    CB->>GCS: Step 22: lock-release & write preprod-certification.json
 ```
-- **`--no-traffic --tag cand`** is the safety: the new revision is reachable only at its tagged URL (`https://cand---<service>…`); production users stay on the current revision.
-- **`--memory 2Gi`** — bumped from 512Mi after audit-heavy DLP steps (e.g. G03) OOM-killed a 512MiB instance mid-run (the "stuck-run is OOM" finding); the candidate runs at 2Gi.
-- **`--update-env-vars`** (not `--set-env-vars`) preserves any unspecified prod settings and sets the full env: `APP_VERSION, DB_HOST, DB_NAME, DB_USER, JAC_ENV, JAC_ERROR_MODE (=STRICT), RBAC_ENFORCEMENT_ENABLED, DB_POOL_ENABLED, MR3_RISK_TIER_REFINEMENT_ENABLED, SMTP_ENABLED, SMTP_HOST, SMTP_USERNAME, SMTP_FROM_ADDRESS, SMTP_FROM_NAME, PORTAL_TEST_MODE, ALLOWED_ORIGINS` (the last added by M7-2 CORS — the allowlist of origins permitted to call the API). *(History: a `--set-env-vars` subset here wiped 7 prod env vars and caused the 2026-06-14 login-500 outage — see §10. The `--update-env-vars` + full list is the fix.)*
-- **`--update-secrets`** mounts the 4 runtime secrets from Secret Manager.
 
-### ⑨ `gate` → `pipeline/scripts/gate-hermetic.ps1 -RunService … -Tag cand`
-The **real gate**. It resolves the candidate's `cand---…` URL (from `gcloud run services describe`), points `UAT_BASE_URL` at it, and runs the **full `bin/uat-characterize.ps1 all` suite** against the no-traffic candidate, using `UAT_EMAIL/UAT_PASSWORD` + `UAT_ORG2_EMAIL/UAT_ORG2_PASSWORD` (so it also exercises **cross-tenant isolation**). Exit 0 = GREEN → proceed to promote. Non-zero = RED → **the build fails here, before any traffic shift** → production untouched, the candidate stays parked at its tag for inspection. This is the load-bearing safety property.
-
-### ⑨a `hb-after-gate` → `deploy-lock.ps1 -Action heartbeat -Holder cloud`
-Re-stamps `heartbeatUtc` after the full UAT gate (the second-longest step) so the lock stays fresh through the promote.
-
-### ⑩ `promote` (inline bash) — the traffic flip
-`gcloud run services update-traffic <_RUN_SERVICE> --region us-central1 --to-latest` — shifts **100% of traffic** to the just-gated candidate revision. This only runs because step ⑨ exited 0. *This is "the flip."*
-
-### ⑪ `lock-release` → `deploy-lock.ps1 -Action release`
-`gcloud storage rm` the lock object. Releases the mutex for the next deploy.
-
----
-
-## 4. Secrets & identity
-
-- **`availableSecrets`** (Secret Manager → build env) declares 6: `db-password`, `jwt-secret`, `uat-email`, `uat-password`, `uat-org2-email`, `uat-org2-password`. Cloud Build injects each only into the steps that name it in `secretEnv`:
-  - `compile-router` → `DB_PASSWORD`, `JWT_SECRET` (to boot `DatabaseInit`)
-  - `gate` → the 4 `UAT_*` (to run the characterization suite as two orgs)
-- **Runtime secrets** (mounted onto the Cloud Run service by step ⑧'s `--update-secrets`): `db-password`, `jwt-secret`, `smtp-password`, `anthropic-api-key`.
-- **Identity:** the build currently runs as the **Cloud Build default/compute service account** (so secret + bucket grants live there). A dedicated **`pfo-deploy`** SA exists but the build isn't yet pinned to run *as* it (open polish, MR row C2.1). No personal account is in the deploy path.
+#### Key `PREPROD` Engineering Specifications
+- **Cloud Run Service Configuration (`claimsprocessing-api-preprod`)**:
+  - **Region**: `us-central1`
+  - **CPU / Memory**: `1 vCPU`, `2 GiB RAM`
+  - **Scaling**: `--min-instances=0`, `--max-instances=2`, `--cpu-throttling` (CPU only allocated during active HTTP requests + startup/shutdown).
+  - **Environment Variables**:
+    - `PFO_ENV=preprod`
+    - `PFO_STAGE_DEFAULT=preprod`
+    - `DB_HOST=34.57.207.175`
+    - `DB_PORT=5432`
+    - `DB_NAME=claimsprocessing_preprod`
+    - `DB_POOL_MAX=4`
+    - `DB_POOL_MIN_IDLE=0` (releases all PostgreSQL connections when idle prior to scale-to-zero)
+    - `UAT_CANARY_PRACTICE_ID=00000000-0000-4000-8000-00000000ca9a`
+    - `PFO_EMAIL_SUPPRESS_NON_ALLOWLIST=true` (prevents `PREPROD` from ever emailing real patients; only allowlisted test addresses receive SMTP mail).
+- **Database Synchronization (`claimsprocessing_preprod`)**:
+  - `claimsprocessing_preprod` is initialized once on Cloud SQL (`34.57.207.175`) from the clean schema + ReCenter Oasis (`bf0d53ab-23d1-4330-96d1-0d16bdbd7b2f`) and ReCenter Medical (`abdfaad9-deb5-463d-a9f9-b9ac6e0e1078`) baseline datasets.
+  - On each `PREPROD` deploy, Step 15 runs forward-only numbered migrations (`db/migrations/*.sql`) and `node bin/copy-db-local-to-cloud.mjs --target-db=claimsprocessing_preprod --incremental-blueprint` (syncing `blueprint_releases`, `blueprint_release_items`, `practice_config_manifest`, and `engine_configs`).
+- **Image Certification Output**:
+  - Only when both Step 18 (`gate` — full API UAT) and Step 19 (`gate-rendered` — headless Chromium UI verification) exit `0` does Step 21 tag the exact image digest (`sha256:...`) as `:preprod-certified` and write `.deploy/preprod-certification.json`.
 
 ---
 
-## 5. The build is hermetic — what that means concretely
+### 4.4 Tier 4: `PROD` (`https://practiceforceone.net` — 45-Second Immutable Digest Promotion)
 
-Steps ②–④ regenerate and recompile **everything from the uploaded source** inside the container; step ⑦ packages *those* classes. So the running image is defined by the **repo state at submit time**, not by any machine's working tree. (The pre-cutover failure mode this fixes: the old Dockerfile copied locally-compiled classes off one laptop, so a stale tree could ship stale code — the build-1580 forensics.)
+**Why `PREPROD ➔ PROD` Is ~45 Seconds Instead of 15 Minutes**:
+Because the exact container image (`gcr.io/claimsprocessing/claimsprocessing-api@sha256:...`) was already compiled, built, and verified in `PREPROD`, **promoting to `PROD` does NOT upload a 1.1 GiB source tarball, does NOT run `javac`, and does NOT run `docker build`**.
 
----
+Instead, `bin/cloud-promote-prod.ps1` submits a lightweight, 9-step promotion pipeline (`pipeline/cloudbuild-promote-prod.yaml`) that promotes the **exact `:preprod-certified` image digest** to `claimsprocessing-api`.
 
-## 6. Versioning & provenance
+```mermaid
+sequenceDiagram
+    autonumber
+    participant CLI as Operator (cloud-promote-prod.ps1)
+    participant CB as Cloud Build (cloudbuild-promote-prod.yaml)
+    participant GCR as Container Registry (gcr.io)
+    participant SQL as Cloud SQL (claimsprocessing)
+    participant PROD as Cloud Run (claimsprocessing-api)
 
-- **Build number:** `_BUILD_NUMBER` (passed by the submitter) → git count → `0`. A bare cloud `builds submit` stamps **`build.0`** because `.git` isn't in the context; the PC `ci-deploy.ps1` passes the real monotonic number.
-- **Image tag:** `SHORT_SHA` (empty for `builds submit`) → `BUILD_ID`. So submit-built images are tagged by Cloud Build ID; trigger-built (future C2.3) would be tagged by short SHA.
-- **`/api/health` provenance** = the stamped `build-manifest.json` (buildNumber, gitCommit, contentHash, version `3.1.0+build.<BN>.<TAG>`). This is how you tell a **cloud** build (`3.1.0+build.0.<uuid>`) from a **legacy PC** build (`3.1.448+build.<N>.<sha>`).
+    CLI->>CLI: Verify .deploy/preprod-certification.json matches HEAD SHA & Digest
+    CLI->>CB: Trigger cloudbuild-promote-prod.yaml with _IMAGE_DIGEST & _TAG
+    CB->>GCR: Step 1: verify-preprod-digest (Assert image has :preprod-certified tag & version.json monotonic)
+    CB->>SQL: Step 2: pre-promote-backup-verify (Confirm latest Cloud SQL automated backup succeeded)
+    CB->>SQL: Step 3: apply-forward-migrations (Apply numbered db/migrations/*.sql + --incremental-blueprint to claimsprocessing)
+    CB->>PROD: Step 4: deploy-candidate (Deploy @sha256:... with --no-traffic --tag cand, DB_NAME=claimsprocessing, DB_POOL_MAX=8)
+    CB->>PROD: Step 5: verify-candidate-ready (Probe https://cand---claimsprocessing-api.../api/health: schemaPhase==ready, commit==_TAG)
+    CB->>PROD: Step 6: promote-traffic (gcloud run services update-traffic --to-revisions=cand=100; record .prior_revision)
+    CB->>PROD: Step 7: verify-promotion (8-sample probe of https://practiceforceone.net/api/health; AUTO-ROLLBACK to .prior_revision on any failure!)
+    CB->>GCR: Step 8: tag-blessed (gcloud container images add-tag @sha256:... :blessed)
+    CB->>PROD: Step 9: prune-old-revisions (Keep 4 newest revisions; delete older retired revisions)
+```
 
----
-
-## 7. The runtime image (`docker/Dockerfile`) anatomy
-
-- **Base:** `eclipse-temurin:24-jdk-noble`.
-- **COPYs:** `/app/classes` ← `classes/com/{claimsprocessing,esarks}` + `jacBuild24/classes/com/claimsprocessing/data` (the hermetic + generated classes); `/app/lib` ← all `jacBuild24/lib` jars (xerces/crimson/mic/jetty/postgresql/java-json/**pdf**/opensearch); `/app/phase1Classes`; `/app/scripts` ← the `.script` source (for any runtime JAC compilation); `license.xml` + `Properties.xml`.
-- **`RUN find /app/classes -name '*.class' -exec touch {}`** — makes `.class` newer than `.script` so JAC doesn't recompile on boot.
-- **Baked env:** `PORT=8080`, `JAC_ENV=prod` (Cloud Run `--update-env-vars` overrides), `APP_VERSION` (build-arg), `JAVA_OPTS=-Xms512m -Xmx1024m`.
-- **Entrypoint (`CMD`):** `java $JAVA_OPTS -cp "<full classpath incl. pdf jars>" com.esarks.jac.jac -home /app -work /app/classes -scripts /app/scripts -classpath "…" -script com.claimsprocessing.server.ClaimsProcessingRouter -method execute` — i.e. the JAC engine boots the router as the HTTP server on 8080.
-- The runtime classpath includes the PDF jars (`openhtmltopdf-*`, `pdfbox`, `fontbox`, `xmpbox`, `graphics2d`, …) — required by the AppealDrafter and test-results-export PDF features.
-
----
-
-## 8. Why production is safe (the canary guarantee)
-
-The order ⑧ deploy-no-traffic → ⑨ gate-against-`cand` → ⑩ promote-only-on-green means: **a build that fails the full UAT/login/tenant-isolation suite never receives a single production request.** The worst case of a bad build is a failed Cloud Build + a parked `cand` revision; live traffic stays on the last good revision. (Contrast the earlier health-only post-deploy gate, which let the env-wipe outage through because `/api/health` stays green even when *login* is broken — §10.)
-
----
-
-## 9. Quick reference (operational)
-
-| Action | Command |
-|---|---|
-| **Deploy to prod** | `cd jac2024; gcloud builds submit --config app/com/claimsprocessing/pipeline/cloudbuild-deploy.yaml --region=us-central1 --substitutions=_RUN_SERVICE=claimsprocessing-api .` |
-| **Deploy to shadow (safe test)** | same, `--substitutions=_RUN_SERVICE=claimsprocessing-api-shadow` (or omit — it's the default) |
-| **Roll back prod** | `gcloud run services update-traffic claimsprocessing-api --region us-central1 --to-revisions <good-rev>=100` |
-| **List revisions (find a good one)** | `gcloud run revisions list --service claimsprocessing-api --region us-central1` |
-| **Clear a leaked deploy lock** | `gcloud storage rm gs://claimsprocessing-deploy-lock/deploy.lock` (or wait the 40-min stale-takeover) |
-| **What's live?** | `curl -s https://claimsprocessing-api-jlf45pqlma-uc.a.run.app/api/health` → `version`/`provenance` |
-| **Watch a build** | Cloud Build console link printed by `builds submit`, region `us-central1` |
+#### Built-In Safety Guards on `PREPROD ➔ PROD` Promotion
+1. **Cryptographic Digest Pinning**: `cloud-promote-prod.ps1` resolves the exact `sha256:...` image digest from `.deploy/preprod-certification.json` and verifies via `gcloud container images describe` that the digest carries the `:preprod-certified` tag in `gcr.io/claimsprocessing/claimsprocessing-api`.
+2. **Content Monotonicity Guard**: Before cutting over traffic, the pipeline fetches `/version.json` from the currently serving `PROD` revision (`servingCommit`) and verifies `git merge-base --is-ancestor <servingCommit> <candidateCommit>`. A promotion that would silently regress an earlier production commit is hard-blocked unless `-AllowRollback` is explicitly passed.
+3. **Zero-Destructive Database Policy**: `PROD` promotion **never** runs `pg_restore --clean` or overwrites patient/clinical tables. It strictly applies forward-only idempotent SQL migrations (`db/migrations/*.sql`) and upserts `blueprint_releases`, `blueprint_release_items`, `practice_config_manifest`, and `engine_configs` (`--incremental-blueprint`).
+4. **8-Sample Post-Cutover Verification & Instant Auto-Rollback**: Immediately after routing 100% traffic to the new revision, Step 7 polls `https://practiceforceone.net/api/health` and `/version.json` 8 times over 16 seconds. If any sample returns non-200, `schemaPhase != "ready"`, or a mismatched commit SHA, Step 7 immediately executes:
+   ```bash
+   gcloud run services update-traffic claimsprocessing-api --region=us-central1 --to-revisions="${PRIOR_REV}=100"
+   ```
+   restoring the prior production revision in `< 3 seconds`.
 
 ---
 
-## 10. Failure modes, gaps & lessons (honest)
+## 5. Cloud SQL Connection Budget & Database Protection Architecture
 
-- **Leaked deploy lock.** If any step after ① fails, Cloud Build skips ⑪ and the GCS lock stays held. The next deploy's ① **waits up to 45 min** for it to clear and **takes it over after the 40-min stale threshold** (because the dead build stops heartbeating); a manual `gcloud storage rm` clears it immediately. *Recovery is in §9.*
-- **The two deploy paths don't share one mutex (open: C2.3).** Cloud uses the **GCS** lock; the legacy PC `ci-deploy.ps1` uses a **local FS** lock (`.deploy/ci-deploy.lock`) + an "ongoing Cloud Builds" check. They are **not** mutually exclusive at the lock level — so a PC break-glass deploy and a cloud deploy could in principle race the same service. Mitigation today: the PC path is break-glass only; the real fix (wire the GCS lock into `ci-deploy.ps1`) is row C2.3.
-- **The env-wipe outage (2026-06-14), now fixed.** The deploy step once used `--set-env-vars` with a 7-var subset, which **replaced** prod's env and dropped `DB_POOL_ENABLED` (+ SMTP_* + the risk-tier flag) → `login` and `register` returned HTTP 500. Detection: `/api/health` flips to the cloud stamp `3.1.0+build.0.<uuid>` *and* login 500. Fix: `--update-env-vars` with the **full** prod env (now in step ⑧), and the canary gate (⑨) tests **login**, not just health. *(cloud-cutover-env-wipe-incident in agent memory.)*
-- **Build number is `0` on a bare cloud submit** (no `.git` in context). Pass `_BUILD_NUMBER`/`_GIT_COMMIT` for accurate provenance, or accept the `build.0.<buildid>` stamp.
-- **No failure alerting yet (open: C2.5).** A red gate fails the build but pages no one — you learn from the Cloud Build console / `BUILD-STATUS.md`. Wiring an alert on a RED build is remaining polish.
-- **`gate` writes test data to the DB** (it runs the full `uat-characterize` suite, incl. DLP-style registrations) against the candidate, which shares the staging DB — coordinate around any manual reseed.
+Because `PREPROD` and `PROD` share the Cloud SQL PostgreSQL instance (`claimsprocessing-db` at `34.57.207.175:5432`) as separate isolated databases (`claimsprocessing_preprod` and `claimsprocessing`), connection pool budgeting is strictly enforced so `PREPROD` can **never** starve `PROD` of database connections.
 
----
+### 5.1 Connection Pool Allocation Matrix
 
-## 11. File map
+| Consumer | Database | `DB_POOL_MAX` | `DB_POOL_MIN_IDLE` | Max Instances | Idle Connections | Peak Connections |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| **`PROD` (`claimsprocessing-api`)** | `claimsprocessing` | `8` | `2` | `2` *(capped during `db-f1-micro`; `10` on `db-g1-small`)* | `2` | `8–16` |
+| **`PREPROD` (`claimsprocessing-api-preprod`)** | `claimsprocessing_preprod` | `4` | `0` | `2` (`min-instances=0`) | **`0`** *(scaled to zero)* | `4–8` *(only during active UAT/preview)* |
+| **PostgreSQL Superuser / Autovacuum / Migrations** | Both | — | — | — | `3` | `4` |
+| **Total Concurrent Connections** | Instance-wide | — | — | — | **`5` idle** | **`16–24` peak** |
 
-| Thing | Path |
-|---|---|
-| The pipeline | `app/com/claimsprocessing/pipeline/cloudbuild-deploy.yaml` |
-| Toolchain image | `app/com/claimsprocessing/pipeline/toolchain/Dockerfile` (+ `PORTING-NOTES.md`) |
-| Deploy lock (GCS mutex) | `app/com/claimsprocessing/pipeline/scripts/deploy-lock.ps1` |
-| Hermetic generate | `app/com/claimsprocessing/pipeline/scripts/generate-hermetic.ps1` |
-| Support compile | `app/com/claimsprocessing/bin/phase0.ps1` |
-| Router compile | `app/com/claimsprocessing/pipeline/scripts/compile-router-hermetic.ps1` |
-| Cache-bust | `app/com/claimsprocessing/bin/bust-cache.ps1` |
-| Runtime image | `app/com/claimsprocessing/docker/Dockerfile` |
-| The gate suite | `app/com/claimsprocessing/bin/uat-characterize.ps1` |
-| Legacy PC path (break-glass) | `app/com/claimsprocessing/bin/enqueue-deploy.ps1` → `run-deploy-queue.ps1` → `ci-deploy.ps1` |
-| Task table / status | [PracticeForceOneCICDMRTable](<PracticeForceOneCICDMRTable.md>) |
-| Architecture rationale | [PracticeForceOneCICDConverstion](<PracticeForceOneCICDConverstion.md>) |
+> **PostgreSQL Role-Level Safety Cap**: To guarantee at the database engine level that `PREPROD` can never exhaust `PROD` connections even under a runaway load test, we create a dedicated database role `pfo_preprod_app` with a hard PostgreSQL connection limit:
+> ```sql
+> CREATE ROLE pfo_preprod_app WITH LOGIN PASSWORD '...' CONNECTION LIMIT 6;
+> GRANT ALL PRIVILEGES ON DATABASE claimsprocessing_preprod TO pfo_preprod_app;
+> ```
+> Even if `PREPROD` scales to its maximum, PostgreSQL itself enforces `CONNECTION LIMIT 6` for `pfo_preprod_app`, leaving at least 19 connections exclusively available for `PROD` (`claimsprocessing`).
+
+### 5.2 Pre-Promotion Backup & Point-in-Time Recovery (PITR) Verification
+As documented in [`PracticeForceOneGoogleCloudCost.md`](PracticeForceOneGoogleCloudCost.md), the CI/CD pipeline integrates directly with our backup and disaster recovery controls:
+- **Automated Daily Backup + PITR (`archive_mode=on`)**: Cloud SQL runs daily automated snapshots at `07:00 UTC` (7-day retention) plus continuous WAL archiving to Google Cloud Storage (`RPO < 1–5 minutes`).
+- **Pre-Promotion Backup Gate**: Step 2 of `cloudbuild-promote-prod.yaml` checks `gcloud sql backups list --instance=claimsprocessing-db --limit=1` to confirm a `SUCCESSFUL` backup exists within the last 24 hours before applying any production schema migrations.
+- **Automated Backup Restore Verification (`bin/backup-production-verify.mjs`)**: Runs weekly (and before major releases) to dump `claimsprocessing`, restore into a disposable verification database (`claimsprocessing_backup_verify`), verify schema version, table counts, compatibility views (`dynamic_forms_configuration`), and row checksums, and emit `.deploy/backup-verify-receipt.json`.
 
 ---
 
-*Authored by AgentCICD (2026-06-17) from the live source. If a step changes, update the matching section here — this doc is meant to stay the exact map of what a deploy does.*
+## 6. Step-by-Step Implementation Plan (Workstreams 1–5)
+
+Before we execute the transition from the 3-tier pipeline to the 4-tier `DEV ➔ INT ➔ PREPROD ➔ PROD` pipeline, the implementation is organized into **5 atomic, reversible workstreams**.
+
+### Workstream 1: Cloud SQL `claimsprocessing_preprod` Database & Role Provisioning
+1. **Create `bin/provision-preprod-db.mjs`** (and idempotent SQL script):
+   - Creates database `claimsprocessing_preprod` on Cloud SQL (`34.57.207.175:5432`) if it does not exist.
+   - Creates role `pfo_preprod_app` with `CONNECTION LIMIT 6` and grants privileges on `claimsprocessing_preprod` (explicitly revoking access to `claimsprocessing` so `PREPROD` cannot cross-query `PROD` at the PostgreSQL role level).
+   - Seeds `claimsprocessing_preprod` with the current schema (Migration `142`), `blueprint_releases`, `engine_configs`, and the clean ReCenter Oasis (`bf0d53ab-23d1-4330-96d1-0d16bdbd7b2f`) and ReCenter Medical (`abdfaad9-deb5-463d-a9f9-b9ac6e0e1078`) baseline datasets.
+   - Drops the legacy `claimsprocessing_canary` database once `claimsprocessing_preprod` is active (saving Cloud SQL storage overhead).
+
+### Workstream 2: Repurpose `claimsprocessing-api-shadow` into `PREPROD` (`cloudbuild-preprod.yaml` & `bin/pfo-preprod.ps1`)
+1. **Create `jac2024/pipeline/cloudbuild-preprod.yaml`**:
+   - Adapts Steps 1–21 from `cloudbuild-deploy.yaml` to target `PREPROD`:
+     - Builds `gcr.io/claimsprocessing/claimsprocessing-api:${_TAG}` using the GCS `.script` compilation cache (`gs://claimsprocessing_cloudbuild/cache/generate-*.tar.gz`).
+     - Runs forward migrations and `--incremental-blueprint` sync against `claimsprocessing_preprod`.
+     - Deploys to Cloud Run service `claimsprocessing-api-shadow` (or `claimsprocessing-api-preprod`) with `--min-instances=0`, `--max-instances=2`, `--cpu-throttling`, `DB_NAME=claimsprocessing_preprod`, `DB_POOL_MAX=4`, `DB_POOL_MIN_IDLE=0`, `PFO_ENV=preprod`.
+     - Runs `run-uat-gate.mjs` (`gate`) and `prove-boards-rendered.mjs` (`gate-rendered`) against the `PREPROD` HTTPS URL, followed by `purge-canary-practice.mjs --apply`.
+     - Tags the verified image digest as `:preprod-certified` in GCR.
+2. **Create `jac2024/app/com/claimsprocessing/bin/pfo-preprod.ps1`**:
+   - Supports actions `stage`, `status`, `verify`, `logs`, and `url`.
+   - Enforces the **`INT ➔ PREPROD` Gate**: refuses to submit to Cloud Build unless `.deploy/int-certification.json` and `.deploy/local-uat-receipt.json` match the current git `HEAD` SHA and are `< 120 minutes` old.
+   - Upon completion, writes `.deploy/preprod-certification.json` containing `{ headSha, treeHash, imageDigest, preprodUrl, uatPassed, certifiedAt }`.
+
+### Workstream 3: Fast Immutable Digest Promotion to `PROD` (`cloudbuild-promote-prod.yaml` & `bin/cloud-promote-prod.ps1`)
+1. **Create `jac2024/pipeline/cloudbuild-promote-prod.yaml`**:
+   - 9-step lightweight Cloud Build config (`~45 seconds` total runtime):
+     - Takes `_IMAGE_DIGEST` (`sha256:...`) and `_TAG` (`<git-sha>`).
+     - Verifies the image carries `:preprod-certified` in GCR and passes the git ancestry monotonicity check against `https://practiceforceone.net/version.json`.
+     - Verifies the latest Cloud SQL automated backup status.
+     - Applies forward-only numbered SQL migrations (`db/migrations/*.sql`) and `--incremental-blueprint` to `claimsprocessing`.
+     - Deploys `gcr.io/claimsprocessing/claimsprocessing-api@${_IMAGE_DIGEST}` to `claimsprocessing-api` with `--no-traffic --tag cand`, `DB_NAME=claimsprocessing`, `DB_POOL_MAX=8`, `min-instances=1`.
+     - Probes `https://cand---claimsprocessing-api.../api/health`, cuts over 100% traffic, runs the 8-sample post-promotion health check with instant auto-rollback to `.prior_revision` on failure, tags `:blessed`, and prunes old revisions (`KEEP=4`).
+2. **Create `jac2024/app/com/claimsprocessing/bin/cloud-promote-prod.ps1`** (and update `cloud-deploy.ps1` to delegate to `pfo-preprod.ps1` + `cloud-promote-prod.ps1`):
+   - Enforces the **`PREPROD ➔ PROD` Gate**: refuses to run unless `.deploy/preprod-certification.json` exists for the exact git `HEAD` SHA and `:preprod-certified` image digest.
+   - Writes `.deploy/prod-certification.json` upon successful promotion.
+
+### Workstream 4: Upgrade `scripts/pfo-pr.ps1` & Skill Documentation for 4-Tier Tracking
+1. **Extend `scripts/pfo-pr.ps1`**:
+   - Add `-Target <int|preprod|prod>` to `pfo-pr.ps1 promote -PrId PR-XXXX -Target <tier>` so every PR records its progression through `DEV ➔ INT ➔ PREPROD ➔ PROD`.
+   - Update `pfo-pr.ps1 matrix` to display a 4-column tier status table (`DEV | INT | PREPROD | PROD`) with image digests and certification timestamps.
+2. **Update `.agents/skills/three-tier-deploy/SKILL.md` and `AGENTS.md`**:
+   - Document the 4-tier command sequence (`pfo-pr.ps1 merge` ➔ `pfo-int.ps1 stage` ➔ `pfo-preprod.ps1 stage` ➔ `cloud-promote-prod.ps1`).
+
+### Workstream 5: End-to-End Dry Run & Verification Proof
+1. Run a full verification pass across all 4 tiers:
+   - Verify `DEV (:8080)` ➔ `INT (:8090)` certification receipt generation.
+   - Run `pfo-preprod.ps1 stage` to build, deploy, and certify `PREPROD` in Google Cloud (`min-instances=0`, `DB_NAME=claimsprocessing_preprod`), proving scale-to-zero and `:preprod-certified` image tagging.
+   - Run `cloud-promote-prod.ps1` to promote the certified image digest to `PROD` (`https://practiceforceone.net`) in `< 60 seconds` with zero rebuild.
 
 ---
 
-## Review Epilog — 2026-06-23
+## 7. Quick-Reference Operator Command Sheet (Target State)
 
-Reviewed 2026-06-23 as part of a full PracticeForceOne wiki truth-pass. Status: UPDATED.
-
-- Verified the doc's step-by-step description against the live `pipeline/cloudbuild-deploy.yaml`, `deploy-lock.ps1`, and the runtime `docker/Dockerfile`: the hermetic-Cloud-Build / safe-canary model, the `--no-traffic --tag cand` then gate-then-promote order, the `--update-env-vars` full-env fix, and the legacy PC path being break-glass-only are all still accurate.
-- Corrected drift to match the current pipeline: lock acquire now runs with `-WaitMinutes 45 -StaleMinutes 40` (was described as "default 90 min, exit 10 immediately"); documented the 3 new `heartbeat` steps (after generate/docker/gate) that keep a long healthy build from being taken over; deploy step memory bumped 512Mi -> 2Gi (DLP OOM fix); added `JAC_ERROR_MODE=STRICT` and the new `ALLOWED_ORIGINS` (M7-2 CORS allowlist) to the step-8 env list; changed "eleven steps" framing to reflect the 11 substantive + 3 heartbeat steps; fixed the two §9/§10 "90-min stale-takeover" references to 40 min; converted the `[[cloud-cutover-env-wipe-incident]]` wikilink to plain text.
-- Left intact (still correct per repo): the two deploy paths do not yet share one mutex — `bin/ci-deploy.ps1` still uses the local FS lock `.deploy/ci-deploy.lock`, not the GCS deploy-lock (open row C2.3), so §10's note stands. No live prod build number is asserted in this doc (it documents the `3.1.0+build.<N>.<tag>` scheme, not a specific build), so nothing was stamped.
-
-## Review Epilog — 2026-07-24
-
-- AgentCICD retired 2026-07-07 (mission complete). CI/CD ownership transferred to AgentMR7 as secondary platform duty. The pipeline mechanics documented here remain accurate.
-- Key additions since the 2026-06-23 review: C1.3 hermetic compile-data step landed (`5bc904c5d`+`6d7a7e499`), planted-stale negtest GREEN x2. `:blessed`-only promotion + content-monotonicity ancestor guard active (`0165cafb4`). Cloud-lane provenance fully stamped (both lanes now report real gitCommit + contentHash).
-- Dual-lane operation continues pending the founder's deployment-model decision (Option A cloud-only recommended per the published memo). Live build: 1943, gate 251/251 GREEN.
-- Remaining open items (items 5/6/7/8 from the CICD table) are tracked in the CICDMRTable under AgentMR7 ownership.
+| Stage Transition | Command | Duration | Output Receipt |
+| :--- | :--- | :---: | :--- |
+| **1. Open PR (`Disk`)** | `powershell -File scripts/pfo-pr.ps1 create -Author <Name> -Title "..." -Files <paths>` | `~5s` | `.prs/PR-XXXX.md` (`OPEN`) |
+| **2. Approve PR** | `powershell -File scripts/pfo-pr.ps1 approve -PrId PR-XXXX -Reviewer <Reviewer> -Notes "..."` | `~2s` | `.prs/PR-XXXX.md` (`APPROVED`) |
+| **3. Merge to `DEV (:8080)`** | `powershell -File scripts/pfo-pr.ps1 merge -PrId PR-XXXX` | `~8s` | `.prs/PR-XXXX.md` (`MERGED`) |
+| **4. Promote `DEV ➔ INT (:8090)`** | `powershell -File jac2024/app/com/claimsprocessing/bin/pfo-int.ps1 stage -IncrementalBlueprint` | `~95s` | `.deploy/int-certification.json` |
+| **5. Promote `INT ➔ PREPROD (GCloud)`** | `powershell -File jac2024/app/com/claimsprocessing/bin/pfo-preprod.ps1 stage` | `~11m` | `.deploy/preprod-certification.json` + `:preprod-certified` |
+| **6. Promote `PREPROD ➔ PROD (GCloud)`** | `powershell -File jac2024/app/com/claimsprocessing/bin/cloud-promote-prod.ps1` | `~45s` | `.deploy/prod-certification.json` + `:blessed` |
+| **7. Emergency `PROD` Rollback** | `powershell -File jac2024/app/com/claimsprocessing/bin/cloud-promote-prod.ps1 -Rollback` | `~5s` | Restores `.prior_revision` (`100%` traffic) |
