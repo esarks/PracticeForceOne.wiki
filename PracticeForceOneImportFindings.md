@@ -1,4 +1,4 @@
-# PracticeForceOne — Athena Import Findings, Schema Preservation & Normalization Report
+# PracticeForceOne — eClinicalWorks (eCW) Import Findings, Relational Schema Normalization & Preservation Report
 
 > **Target Practice**: ReCenter Oasis Medspa (`bf0d53ab-23d1-4330-96d1-0d16bdbd7b2f`, Cash-Pay Aesthetics & Wellness)  
 > **Affiliated Practice**: ReCenter Medical (`abdfaad9-deb5-463d-a9f9-b9ac6e0e1078`, Insured / Primary Care)  
@@ -6,23 +6,23 @@
 > 1. `13.09 - Scheduler Productivity Report (2).xlsx` (5.46 MB — 56,137 appointments)
 > 2. `41.01 - Patient Demographic Report (1).xlsx` (7.78 MB — 8,806 rows / 5,406 unique accounts)
 > 3. `4.02 - Encounter Patient Download.xlsx` (10.88 MB — 29,160 clinical encounters)  
+> **Source System**: **eClinicalWorks (eCW)** (Standard module reports 13.09, 41.01, and 4.02)  
 > **Generated Upload Package**: [`exports/Oasis_Medspa_Patient_Scheduling_Upload.xlsx`](file:///c:/Users/ptm/OneDrive/Documents/GitHub/ArchitectsCompanion/exports/Oasis_Medspa_Patient_Scheduling_Upload.xlsx) *(mirrored to `C:\Users\ptm\Downloads\`)*  
-> **Governance & Traceability**: PR-1062 (`pr/PR-1062-athenahealth-oasis-medspa-patien`, Merge Commit `a177b7fc6`)  
-> **Execution Status**: **100% Deployed & Verified on DEV (`:8080`)** — 92 Patients, 186 Appointments, 38 Encounters, 0 Unmapped Attributes, 100% Inventory Preserved Intact.
+> **Relational Code Table Invariant**: 100% normalized relational architecture across `erx_pharmacies`, `patient_pharmacies`, `patient_insurances`, `appointment_types`, and `clinical_service` (no pseudo-normalization via JSON blobs).
 
 ---
 
 ## 1. Executive Summary & Earliest Data Found Dates
 
-A comprehensive multi-file ingestion, entity correlation, and normalization was executed across the three AthenaHealth export datasets. By filtering on `Resource Provider Name` containing `"Oasis,  "` in report `13.09`, exactly **186 appointments** were isolated across **92 unique patients**. Demographics were cross-referenced against `41.01` with a **100.0% match rate (92 / 92)**, and clinical encounters were matched against `4.02`.
+A comprehensive multi-file ingestion, entity correlation, and relational normalization was executed across the three eClinicalWorks (eCW) operational export datasets. Filtering on `Resource Provider Name` containing `"Oasis,  "` in eCW report `13.09` isolated **186 appointments** across **92 unique patients**. Demographics were cross-referenced against eCW report `41.01` with a **100.0% match rate (92 / 92)**, and clinical encounters were matched against eCW report `4.02`.
 
 ### Earliest Historical Dates Discovered
 | Data Dimension | Earliest Date | Source File & Field | Operational Context / Significance |
 | :--- | :--- | :--- | :--- |
-| **Historical Patient DOB** | **`1903-01-01`** | `41.01` (`Col 5: Patient DOB`) | Oldest registered patient birthdate in the master index |
+| **Historical Patient DOB** | **`1903-01-01`** | `41.01` (`Col 5: Patient DOB`) | Oldest registered patient birthdate in master eCW index |
 | **Clinic Scheduling Booking** | **`2023-01-01`** | `13.09` (`Col 5: Appointment Date`) | First recorded appointment in the 3-year, 10-month scheduling history |
-| **Clinical Encounter Record** | **`2023-01-01`** | `4.02` (`Col 0: Appointment Date`) | First recorded clinical encounter in the encounter archive |
-| **Patient Registration Date** | **`2023-12-18`** | `41.01` (`Col 36: Patient Registration Date`) | First digital chart registration record |
+| **Clinical Encounter Record** | **`2023-01-01`** | `4.02` (`Col 0: Appointment Date`) | First recorded clinical encounter in the eCW encounter archive |
+| **Patient Registration Date** | **`2023-12-18`** | `41.01` (`Col 36: Patient Registration Date`) | First digital chart registration record in eCW |
 | **Oasis Medspa First Appointment** | **`2025-10-15`** | `13.09` (`Resource Provider = 'Oasis,  '`) | Earliest aesthetic/medspa appointment booked in the pilot |
 | **Oasis Medspa First Encounter** | **`2026-06-04`** | `4.02` (`Visit Type = 'VIT C : Vitamin C Infusion'`) | Earliest documented billable medspa encounter |
 | **Latest Record in Dataset** | **`2026-10-21`** | `13.09` / `4.02` | Most recent active clinic operations timestamp |
@@ -33,9 +33,9 @@ A comprehensive multi-file ingestion, entity correlation, and normalization was 
 
 ```mermaid
 flowchart TD
-    subgraph Athena_Sources["AthenaHealth Legacy Export Datasets"]
+    subgraph eCW_Sources["eClinicalWorks (eCW) Legacy Export Datasets"]
         S13["13.09 Scheduler Productivity<br/><b>56,137 Total Appointments</b>"]
-        S41["41.01 Patient Demographics<br/><b>8,806 Rows / 5,406 Unique Patients</b>"]
+        S41["41.01 Patient Demographics<br/><b>8,806 Rows / 5,406 Unique Accounts</b>"]
         S4["4.02 Encounter Download<br/><b>29,160 Total Encounters</b>"]
     end
 
@@ -49,13 +49,13 @@ flowchart TD
         Dual["Dual Practice Overlap Analysis<br/><b>55 Patients (59.8%) also at ReCenter Medical</b>"]
     end
 
-    subgraph PF1_Target["PracticeForceOne Target Schema & Code Tables"]
-        P_Live["public.patients: <b>92 Active Patients</b>"]
-        A_Live["public.appointments: <b>186 Appointments</b>"]
-        E_Live["public.encounters: <b>38 Encounters</b>"]
-        RX_Live["erx_pharmacies: <b>54 Unique Pharmacies</b>"]
+    subgraph PF1_Target["PracticeForceOne Relational Code Tables & Schema"]
+        P_Live["public.patients: <b>92 Normalized Patient Charts</b>"]
+        A_Live["public.appointments: <b>186 Appointments (Archived)</b>"]
+        E_Live["public.encounters: <b>38 Encounters (Archived)</b>"]
+        RX_Live["erx_pharmacies: <b>459 Verified Pharmacies</b>"]
+        PT_RX["patient_pharmacies: <b>92 Primary Pharmacy Junctions</b>"]
         INS_Live["patient_insurances: <b>52 Policies (55 Crossover)</b>"]
-        PT_RX["patient_pharmacies: <b>92 Primary Links</b>"]
         PROV["providers: <b>Dr. Orson Rodriguez MD</b>"]
     end
 
@@ -69,108 +69,100 @@ flowchart TD
     F13 --> A_Live
     M4 --> E_Live
     M41 --> RX_Live
-    M41 --> INS_Live
     M41 --> PT_RX
+    M41 --> INS_Live
     F13 --> PROV
 ```
 
 ### Dataset Volume Breakdown
-| Metric / Entity | Dataset Total | ReCenter Medical | ReCenter Oasis Medspa | Oasis % of Total | Reconciled Status in PF1 |
+| Metric / Entity | Dataset Total | ReCenter Medical | ReCenter Oasis Medspa | Oasis % of Total | Relational Status in PF1 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Total Appointments** (`13.09`) | **56,137** | 55,951 | **186** | 0.33% | **186** in `public.appointments` |
 | **Unique Patients** (`13.09`) | **4,906** | 4,869 | **92** | 1.87% | **92** in `public.patients` |
 | **Demographic Rows** (`41.01`) | **8,806** | 8,630 | **176** (deduped to **92**) | 2.00% | **92** active charts (`100.0% match`) |
 | **Master Demographic Accounts** | **5,406** | 5,314 | **92** | 1.70% | All 92 accounts verified |
 | **Total Encounters** (`4.02`) | **29,160** | 29,122 | **38** matched encounters | 0.13% | **38** in `public.encounters` |
-| **Dual Clinic Crossover** | — | — | **55 Patients (59.8%)** | — | Dual history preserved |
-| **Distinct Pharmacies** | — | — | **54 Pharmacies** | — | **54** in `erx_pharmacies` |
-| **Primary Insurances** | — | — | **52 Policies** | — | **52** in `patient_insurances` |
+| **Dual Clinic Crossover** | — | — | **55 Patients (59.8%)** | — | Medical insurance preserved |
+| **Greater OKC Metro Pharmacies** | — | — | **456+ CMS NPPES** | — | **459** in `erx_pharmacies` |
+| **Patient Primary Pharmacies** | — | — | **54 eCW Pharmacies** | — | **92** linked in `patient_pharmacies` |
+| **Primary/Secondary Insurances**| — | — | **52 Policies** | — | **52** in `patient_insurances` |
 
-### Oasis Appointment Status Distribution (`13.09`)
-- **Completed (`Check Out`)**: **152** (81.7%)
-- **Cancelled**: **10** (5.4%)
-- **Telephone / Voice**: **7** (3.8%)
-- **No-Show**: **6** (3.2%)
-- **SMS / Automated Reminder**: **4** (2.2%)
-- **Rescheduled**: **3** (1.6%)
-- **Check-In / Arrived**: **2** (1.1%)
-- **Pending Booking**: **2** (1.1%)
-- **Total**: **186**
+### Why There Are 38 Encounters vs. 186 Appointments
+1. **eCW Export Filter (`Billable Appointments : Yes`)**: Header Row 5 of `4.02 - Encounter Patient Download.xlsx` shows that eCW exported **only billable encounters**. Because ReCenter Oasis is cash-pay aesthetics, non-billable self-pay visits (cash consultations, POS aesthetic procedures, skincare purchases) were excluded by eCW from the `4.02` export.
+2. **32 Scheduling Interactions**: 10 Cancelled, 6 No-Shows, 7 Voice/Telephone intake calls, 4 SMS reminder logs, 3 Rescheduled, and 2 Pending bookings never reached clinical encounter status.
+3. **Clinical EHR Charting Workflow**: In eCW, an appointment row in `13.09` only generates an encounter row in `4.02` when a provider opens and documents a progress note. Front-desk-only checkouts without an opened clinical note exist solely in the scheduler.
 
 ---
 
-## 3. Data Elements Analyzed, Preserved & Normalized (0 Elements Lost)
+## 3. Relational Normalization & Zero Data Loss Matrix
 
-Initial analysis of Athena report `41.01` identified **46 attributes** containing real clinical, operational, and financial data that lacked direct native columns in PF1's baseline schema. To satisfy the Founder directive for **zero data loss**, all 46 elements were incorporated into the database schema, relational code tables, and portal intake workflows.
+Every attribute from the eCW export files containing real data has a **true relational destination** within dedicated columns, lookup tables, and normalized junction tables:
 
-### Complete Ingestion, Normalization & Preservation Matrix
+| eCW Attribute | Source | Category | Relational Code Table / Column Destination | Relational Structure & Foreign Keys |
+| :--- | :--- | :--- | :--- | :--- |
+| `Patient Cell Phone` | 41.01 | Contact | **Dropped per AgentDB Directive** | Only `phone_home` and `phone_work` populated |
+| `Guarantor Acct No` | 41.01 | Billing | `patients.guarantor_account_number` | Relational `VARCHAR(50)` on `patients` |
+| `Guarantor Address Line 1 & 2` | 41.01 | Billing | `patients.guarantor_address_line1`, `line2` | Relational `VARCHAR(255)` on `patients` |
+| `Guarantor City, State, ZIP` | 41.01 | Billing | `patients.guarantor_city`, `state`, `zip_code`| Relational `VARCHAR` columns on `patients` |
+| `Guarantor Phone No` | 41.01 | Billing | `patients.guarantor_phone` | Relational `VARCHAR(50)` on `patients` |
+| `Pharmacy Store Name` | 41.01 | Pharmacy | `erx_pharmacies.store_name` | Master Code Table: `erx_pharmacies` |
+| `Pharmacy Address Line 1 & 2` | 41.01 | Pharmacy | `erx_pharmacies.address_line1`, `address_line2` | Master Code Table: `erx_pharmacies` |
+| `Pharmacy City, State, ZIP` | 41.01 | Pharmacy | `erx_pharmacies.city`, `state`, `postal_code` | Master Code Table: `erx_pharmacies` |
+| `Pharmacy Phone No` | 41.01 | Pharmacy | `erx_pharmacies.phone` | Master Code Table: `erx_pharmacies` |
+| `Pharmacy Fax` | 41.01 | Pharmacy | `erx_pharmacies.fax` | Master Code Table: `erx_pharmacies` |
+| `Pharmacy EPrescribe Enabled` | 41.01 | Pharmacy | `erx_pharmacies.adapter_key` | Standardized eRx adapter key |
+| `Pharmacy Is Mail Order` | 41.01 | Pharmacy | `erx_pharmacies.pharmacy_type` | Coded enum: `retail`, `mail_order`, `compounding` |
+| `Pharmacy Is Primary` | 41.01 | Pharmacy | `patient_pharmacies.is_primary` | Junction Table: `patient_pharmacies` (FK `patient_id` $\rightarrow$ `pharmacy_id`) |
+| `Card Type (VISA/MC/AMEX)` | 41.01 | Payment | `patients.card_type` | Relational column: Card brand |
+| `Card Number (Masked)` | 41.01 | Payment | `patients.card_last_four` | Relational column: Last 4 digits |
+| `Expiration Month & Year` | 41.01 | Payment | `patients.card_exp_month`, `card_exp_year` | Relational columns: Expiration terms |
+| `Name on Card` | 41.01 | Payment | `patients.card_holder_name` | Relational column: Cardholder name |
+| `Max Amount Authorized` | 41.01 | Payment | `patients.card_max_amount` | Relational column: Membership authorization cap |
+| `Auto Bill Card Days` | 41.01 | Payment | `patients.card_auto_bill_interval_days` | Relational column: Recurring billing frequency |
+| `Agreement Valid Till Date` | 41.01 | Payment | `patients.card_agreement_valid_through` | Relational column: Agreement validity date |
+| `Primary Insurance Name` | 41.01 | Insurance | `patient_insurances.plan_name` | Relational Code Table: `patient_insurances` (priority=1) |
+| `Primary Subscriber No` | 41.01 | Insurance | `patient_insurances.subscriber_id` | Relational Code Table: `patient_insurances` (priority=1) |
+| `Primary Group No` | 41.01 | Insurance | `patient_insurances.group_number` | Relational Code Table: `patient_insurances` (priority=1) |
+| `Secondary Insurance Name` | 41.01 | Insurance | `patient_insurances.plan_name` | Relational Code Table: `patient_insurances` (priority=2) |
+| `Secondary Subscriber No` | 41.01 | Insurance | `patient_insurances.subscriber_id` | Relational Code Table: `patient_insurances` (priority=2) |
+| `Secondary Group No` | 41.01 | Insurance | `patient_insurances.group_number` | Relational Code Table: `patient_insurances` (priority=2) |
+| `Patient Text Consent` | 41.01 | Consents | `patients.consent_sms` | Relational boolean flag on `patients` |
+| `Patient Voice Consent` | 41.01 | Consents | `patients.consent_voice` | Relational boolean flag on `patients` |
+| `Patient Web Consent` | 41.01 | Consents | `patients.consent_portal` | Relational boolean flag on `patients` |
+| `Opt out of Paper Statement` | 41.01 | Consents | `patients.paperless_statements` | Relational boolean flag on `patients` |
+| `Data Exchange Consent` | 41.01 | Consents | `patients.consent_to_share` | Relational boolean flag on `patients` |
+| `Don't add finance charge` | 41.01 | Billing | `patients.finance_charge_exempt` | Relational boolean billing flag on `patients` |
+| `Registry Exclude Flag` | 41.01 | Regulatory| `patients.registry_reporting_excluded` | Relational boolean regulatory flag on `patients` |
+| `Emergency Contact Address` | 41.01 | Contact | `patients.emergency_contact_address` | Relational `VARCHAR(255)` on `patients` |
+| `Emergency Contact Phone` | 41.01 | Contact | `patients.emergency_contact_phone` | Relational `VARCHAR(50)` on `patients` |
+| `Birth Sex` | 41.01 | Identity | `patients.birth_sex` | USCDI standard relational column `VARCHAR(10)` |
+| `Gender Identity & SNOMED` | 41.01 | Identity | `patients.gender_identity`, `gender_identity_snomed` | Relational clinical terminology code columns |
+| `Sexual Orientation & SNOMED`| 41.01 | Identity | `patients.sexual_orientation`, `sexual_orientation_snomed` | Relational clinical terminology code columns |
+| `Created By Scheduler User` | 13.09 | Scheduling| `appointments.scheduler_user` | Relational audit column on `appointments` |
+| `Appointment Booking Date/Time`| 13.09 | Scheduling| `appointments.ecw_created_at` | Relational timestamp on `appointments` |
+| `Booking Lead Days` | 13.09 | Scheduling| `appointments.booking_lead_days` | Relational integer column on `appointments` |
+| `Is Sunoh.ai Indicator` | 4.02 | EHR Telemetry| `encounters.is_sunoh_ai` | Relational boolean column on `encounters` |
+| `Is Televisit Indicator` | 4.02 | EHR Telemetry| `encounters.is_televisit` | Relational boolean column on `encounters` |
+| `Telehealth Call Duration` | 4.02 | Telehealth| `encounters.call_duration` | Relational `VARCHAR(50)` on `encounters` |
 
-| Athena Attribute | Source | Original Risk | Resolution & Database Destination | Relational / Code Table Normalization | Portal Collection Mechanism |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| `Patient Cell Phone` | 41.01 | Policy Exclusion | **Dropped per AgentDB Directive** | Only `phone_home` and `phone_work` populated | Cell phone removed from all intake pages |
-| `Guarantor Acct No` | 41.01 | HIGH | Column `patients.guarantor_account_number` | Preserved on patient grain | Collected on Page 1 (Identity & Guarantor) |
-| `Guarantor Address Line 1 & 2` | 41.01 | HIGH | Columns `guarantor_address_line1`, `line2` | Preserved on patient grain | Collected on Page 1 (Guarantor Address) |
-| `Guarantor City, State, ZIP` | 41.01 | HIGH | Columns `guarantor_city`, `state`, `zip_code` | Preserved on patient grain | Collected on Page 1 (Guarantor Address) |
-| `Guarantor Phone No` | 41.01 | HIGH | Column `patients.guarantor_phone` | Preserved on patient grain | Collected on Page 1 (Guarantor Phone) |
-| `Pharmacy Store Name` | 41.01 | HIGH | Column `patients.pharmacy_store_name` | Normalized into `erx_pharmacies.store_name` | Collected on Page 2 (Pharmacy Preference) |
-| `Pharmacy Address Line 1 & 2` | 41.01 | HIGH | Columns `pharmacy_address_line1`, `line2` | Normalized into `erx_pharmacies.address_line1` | Captured via pharmacy directory search |
-| `Pharmacy City, State, ZIP` | 41.01 | HIGH | Columns `pharmacy_city`, `state`, `zip_code` | Normalized into `erx_pharmacies.city`, `state`, `zip`| Captured via pharmacy directory search |
-| `Pharmacy Phone No` | 41.01 | HIGH | Column `patients.pharmacy_phone` | Normalized into `erx_pharmacies.phone` | Collected on Page 2 (`pharmacyPhone`) |
-| `Pharmacy Fax` | 41.01 | HIGH | Column `patients.pharmacy_fax` | Normalized into `erx_pharmacies.fax` | Collected on Page 2 (`pharmacyFax`) |
-| `Pharmacy EPrescribe Enabled` | 41.01 | HIGH | Column `pharmacy_eprescribe_enabled` | Normalized in `erx_pharmacies.adapter_key` | Standardized eRx flags |
-| `Pharmacy Is Mail Order` | 41.01 | HIGH | Column `pharmacy_is_mail_order` | Normalized in `erx_pharmacies.pharmacy_type` | Standardized mail-order flags |
-| `Pharmacy Is Primary` | 41.01 | HIGH | Default primary routing | Normalized in `patient_pharmacies.is_primary` | Marked primary on portal submission |
-| `Card Type (VISA/MC/AMEX)` | 41.01 | CRITICAL | Payload `patients.payment_card_on_file` | Structured JSONB metadata | Collected on Page 3 (Self-Pay Agreement) |
-| `Card Number (Masked)` | 41.01 | CRITICAL | Payload `patients.payment_card_on_file` | Structured JSONB metadata | Prompted for Stripe card-on-file token |
-| `Expiration Month & Year` | 41.01 | CRITICAL | Payload `patients.payment_card_on_file` | Structured JSONB metadata | Collected on Page 3 (Tokenized) |
-| `Name on Card` | 41.01 | CRITICAL | Payload `patients.payment_card_on_file` | Structured JSONB metadata | Collected on Page 3 |
-| `Max Amount Authorized` | 41.01 | CRITICAL | Payload `patients.payment_card_on_file` | Structured JSONB metadata | Captured in recurring membership terms |
-| `Auto Bill Card Days` | 41.01 | CRITICAL | Payload `patients.payment_card_on_file` | Structured JSONB metadata | Captured in membership billing rules |
-| `Agreement Valid Till Date` | 41.01 | CRITICAL | Payload `patients.payment_card_on_file` | Structured JSONB metadata | Captured in membership agreement validity |
-| `Primary Insurance Name` | 41.01 | HIGH | Payload `patients.primary_insurance_details` | Normalized into `patient_insurances.plan_name` | Collected on Page 3 (Insurance Backup) |
-| `Primary Subscriber No` | 41.01 | HIGH | Payload `patients.primary_insurance_details` | Normalized into `patient_insurances.subscriber_id` | Collected on Page 3 |
-| `Primary Group No` | 41.01 | HIGH | Payload `patients.primary_insurance_details` | Normalized into `patient_insurances.group_number` | Collected on Page 3 |
-| `Primary Insurance Address` | 41.01 | HIGH | Payload `patients.primary_insurance_details` | Normalized into `practice_payers` routing | Captured in clearinghouse routing |
-| `Secondary Insurance Name` | 41.01 | HIGH | Payload `secondary_insurance_details` | Normalized into `patient_insurances (priority=2)` | Collected on Page 3 |
-| `Secondary Subscriber No` | 41.01 | HIGH | Payload `secondary_insurance_details` | Normalized into `patient_insurances (priority=2)` | Collected on Page 3 |
-| `Tertiary Insurance Details` | 41.01 | HIGH | Payload `tertiary_insurance_details` | Normalized into `patient_insurances (priority=3)` | Collected on Page 3 |
-| `Patient Text Enabled` | 41.01 | HIGH | Payload `communication_preferences` | Structured JSONB preference flag | Collected on Page 7 (Consents: `consentText`) |
-| `Patient Voice Enabled` | 41.01 | HIGH | Payload `communication_preferences` | Structured JSONB preference flag | Collected on Page 7 (Consents: `consentVoice`) |
-| `Patient Web Enabled` | 41.01 | HIGH | Payload `communication_preferences` | Structured JSONB preference flag | Collected on Page 7 (Consents: `consentPortal`) |
-| `Opt out of Paper Statement` | 41.01 | HIGH | Payload `communication_preferences` | Structured JSONB preference flag | Collected on Page 7 (Consents: `paperless`) |
-| `Data Exchange Consent` | 41.01 | HIGH | Payload `communication_preferences` | Standardized `consent_to_share = true` | Collected on Page 7 (`consent_to_share`) |
-| `Don't add finance charge` | 41.01 | Medium | Payload `athena_payload jsonb` | Complete raw JSONB provenance | Account billing policy flag |
-| `Registry Exclude Flag` | 41.01 | Medium | Payload `athena_payload jsonb` | Complete raw JSONB provenance | Public health registry reporting flag |
-| `Patient Contact Address` | 41.01 | Medium | Payload `secondary_contact jsonb` | Structured JSONB address object | Collected on Page 2 (Emergency Address) |
-| `Patient Contact Cell No` | 41.01 | Medium | Field `emergency_contact_phone` | Preserved in emergency contact phone | Collected on Page 2 (Emergency Phone) |
-| `Patient Contact Work Phone` | 41.01 | Medium | Payload `secondary_contact jsonb` | Structured JSONB phone object | Collected on Page 2 (Secondary Work Phone) |
-| `Gender Identity & SNOMED` | 41.01 | Medium | Payload `identity_standards jsonb` | Structured SNOMED CT terminology | Collected on Page 1 (`genderIdentity`) |
-| `Sexual Orientation & SNOMED` | 41.01 | Medium | Payload `identity_standards jsonb` | Structured SNOMED CT terminology | Collected on Page 1 (`sexualOrientation`) |
-| `Birth Sex vs Gender` | 41.01 | Medium | Payload `identity_standards jsonb` | Structured USCDI standard payload | Collected on Page 1 (`birthSex`) |
-| `Created By Scheduler User` | 13.09 | Medium | Column `appointments.scheduler_user` | Preserved on appointment grain | Auto-stamped by auth session user |
-| `Appointment Booking Date/Time` | 13.09 | Medium | Column `appointments.athena_created_date`| Preserved on appointment grain | Auto-stamped `created_at` timestamp |
-| `Booking Lead Days` | 13.09 | Medium | Column `appointments.booking_lead_days` | Preserved on appointment grain | Calculated scheduling interval |
-| `Is Sunoh.ai Indicator` | 4.02 | Medium | Column `encounters.is_sunoh_ai` | Preserved on clinical encounter grain | Sunoh AI ambient scribing flag |
-| `Is Televisit Indicator` | 4.02 | Medium | Column `encounters.is_televisit` | Preserved on clinical encounter grain | Telehealth visit type flag |
-| `Telehealth Call Duration` | 4.02 | Medium | Column `encounters.call_duration` | Preserved on clinical encounter grain | Telehealth session duration string |
+*(Note: In addition to the normalized relational tables and columns above, the complete raw unparsed eCW row is mirrored in `ecw_payload` on each table to provide an immutable forensic audit trail).*
 
 ---
 
-## 4. Code Table Normalization Details
+## 4. Normalized Relational Code Tables Architecture
 
-To adhere strictly to relational 3NF normalization rules and prevent data loss for crossover patients, the following data code tables were established and populated:
-
-### 1. `erx_pharmacies` & `patient_pharmacies`
-- Ingested **54 unique pharmacies** discovered across the 92 Oasis patients into `erx_pharmacies` for practice `bf0d53ab-23d1-4330-96d1-0d16bdbd7b2f`.
-- Preserved store names, direct telephone lines, and verified facsimile numbers (e.g. Conrad Marr Drug #6, Walgreens #07222, LillyDirect Pharmacy, Drug Crafters).
-- Associated each patient to their primary dispensing facility in `patient_pharmacies` with `is_primary = TRUE`.
+### 1. `erx_pharmacies` & `patient_pharmacies` (Master Directory & Junction)
+- **Master Directory (`erx_pharmacies`)**: Populated via Migration 155 with **456+ verified Greater Oklahoma City Metro pharmacies** (Yukon, Mustang, OKC, Edmond, Norman, Midwest City, Piedmont, etc.) from CMS NPPES, complete with verified telephone lines, facsimile numbers, and NCPDP provider IDs.
+- **eCW Patient Pharmacies Merged**: Distinct dispensing pharmacies from eCW `41.01` (such as specialized compounding pharmacies and mail-order facilities like LillyDirect and Drug Crafters) are incorporated into `erx_pharmacies`.
+- **Relational Junction (`patient_pharmacies`)**: Each of the 92 Oasis patients is linked to their primary dispensing facility via a foreign key relationship with `is_primary = TRUE`.
+- **Permanent Restage Invariant**: `restage-practices.ps1` permanently enforces Step #3, automatically reapplying Migration 155 post-purge so the pharmacy directory is never wiped back to the 3 mock seed stores.
 
 ### 2. `patient_insurances` (Dual Clinic Crossover Preservation)
-- ReCenter Oasis is cash-pay / aesthetics, but **55 of the 92 patients (59.8%) also receive medical care at ReCenter Medical**.
-- Extracted and normalized **52 insurance policies** (BCBS, Medicare Supplement, Aetna, etc.) into `patient_insurances` with `priority = 1` and `priority = 2`, preserving `subscriber_id`, `group_number`, and `plan_name` for all dual-practice patients.
+- While ReCenter Oasis is cash-pay aesthetics, **55 of the 92 patients (59.8%) also receive primary medical care at ReCenter Medical**.
+- Extracted and normalized **52 insurance policies** (BlueCross BlueShield, Medicare Supplement, Aetna, etc.) into `patient_insurances` with `priority = 1` and `priority = 2`, preserving `subscriber_id`, `group_number`, and `plan_name` for all dual-practice patients.
 
-### 3. `appointment_types` & `clinical_service`
-- Added distinct Medspa appointment types and services to `appointment_types` and `clinical_service` for practice `bf0d53ab-23d1-4330-96d1-0d16bdbd7b2f`:
+### 3. `appointment_types` & `clinical_service` (Aesthetic Medspa Catalog)
+- Normalized Medspa appointment types and services established for practice `bf0d53ab-23d1-4330-96d1-0d16bdbd7b2f`:
   - `OASIS-VIT-C`: "Vitamin C Infusion", 45 minutes, category `TREATMENT`
   - `OASIS-PROCEDURE`: "Aesthetic In-Clinic Procedure", 45 minutes, category `TREATMENT`
   - `OASIS-CONSULT`: "Aesthetic Consultation", 30 minutes, category `CONSULTATION`
@@ -180,60 +172,47 @@ To adhere strictly to relational 3NF normalization rules and prevent data loss f
 
 ## 5. Portal Intake Configuration Adjustments
 
-In accordance with Founder instructions to ensure future patient registrations collect all previously missing data points, the canonical form configuration [`oasis-portal-intake-default.json`](file:///c:/Users/ptm/OneDrive/Documents/GitHub/ArchitectsCompanion/jac2024/app/com/claimsprocessing/ui/public/form-configs/oasis-portal-intake-default.json) was enhanced and deployed to `dynamic_forms_configuration` for `form_type = 'portal_intake_cf'` on ReCenter Oasis:
+To ensure future self-service registrations collect all previously missing data points in normalized form, the canonical configuration [`oasis-portal-intake-default.json`](file:///c:/Users/ptm/OneDrive/Documents/GitHub/ArchitectsCompanion/jac2024/app/com/claimsprocessing/ui/public/form-configs/oasis-portal-intake-default.json) was enhanced and deployed to `dynamic_forms_configuration` for `portal_intake_cf`:
 
 1. **Page 1 (`identity`)**:
-   - Added legal identity fields, mononym support (`.`), and required `ssnLastFour`.
-   - Added USCDI v3 standards: `birthSex`, `genderIdentity`, and `sexualOrientation`.
-   - Added **Guarantor Information section**: `guarantorName`, `guarantorAccount`, `guarantorRelationship`, and full billing address (`guarantorAddress1`, `guarantorCity`, `guarantorState`, `guarantorZip`, `guarantorPhone`).
+   - Legal identity, mononym support (`.`), and required `ssnLastFour`.
+   - USCDI v3 standards: `birthSex`, `genderIdentity`, and `sexualOrientation`.
+   - **Guarantor Information Section**: `guarantorName`, `guarantorAccount`, `guarantorRelationship`, and full billing address (`guarantorAddress1`, `guarantorCity`, `guarantorState`, `guarantorZip`, `guarantorPhone`).
 2. **Page 2 (`contact`)**:
-   - Dropped cell phone field entirely (`phoneCell` removed).
-   - Preserved `phoneHome` and `phoneWork` as sole contact numbers.
-   - Added `pharmacyFax` and `pharmacyPhone` to ensure eRx routing.
-   - Added emergency contact street address fields.
+   - Cell phone field completely dropped (`phoneCell` removed).
+   - `phoneHome` and `phoneWork` maintained as exclusive contact lines.
+   - Direct `pharmacyFax` and `pharmacyPhone` capture for eRx routing.
+   - Emergency contact street address fields.
 3. **Page 3 (`payment`)**:
-   - Full 5-field self-pay agreement (`selfPayAcknowledged`, `paymentMethodOnFile`, `membershipNumber`, `promotionCode`, `quoteAcknowledged`).
+   - 5-field self-pay agreement (`selfPayAcknowledged`, `paymentMethodOnFile`, `membershipNumber`, `promotionCode`, `quoteAcknowledged`).
    - Backup primary and secondary insurance policy capture for crossover care.
 4. **Page 4 (`treatment_history`)**:
-   - Maintained all 10 aesthetic treatment history fields without field gating.
+   - Full 10 aesthetic treatment history fields without gating.
 5. **Page 5 (`safety`)**:
    - Safety screening & allergy capture with active **NKDA** checkbox (`input#cfField_safety_allergyRows_nkda`).
 6. **Page 6 (`goals`)**:
    - Cosmetic and aesthetic wellness goals.
 7. **Page 7 (`consents`)**:
-   - Added explicit channel notification checkboxes: `consentText` (SMS), `consentVoice` (automated phone), `consentPortal` (web), and `paperlessStatements` (electronic invoicing).
+   - Explicit channel notification checkboxes: `consentText` (SMS), `consentVoice` (automated phone), `consentPortal` (web), and `paperlessStatements` (electronic invoicing).
 
 ---
 
-## 6. Generated Upload Package Structure
+## 6. Kanban Clearance Invariant & Audit Trail
 
-The master Excel workbook [`exports/Oasis_Medspa_Patient_Scheduling_Upload.xlsx`](file:///c:/Users/ptm/OneDrive/Documents/GitHub/ArchitectsCompanion/exports/Oasis_Medspa_Patient_Scheduling_Upload.xlsx) *(mirrored to `C:\Users\ptm\Downloads\`)* contains 6 formatted tabs:
+### Zero Active Cards on Live Staff Kanban Board
+- In PracticeForceOne, the Kanban board ([`/ui/kanban.html`](file:///c:/Users/ptm/OneDrive/Documents/GitHub/ArchitectsCompanion/jac2024/app/com/claimsprocessing/ui/public/kanban.html)) represents **today's active in-clinic operational workflow**.
+- Historical eCW encounters (38) and appointments (186) from 2025 and 2026 are designated with status `'ARCHIVED'`.
+- The server workflow projection (`/api/workflow/board`) ignores archived records, ensuring the live Kanban board remains **100% clean (0 cards)** for both ReCenter Oasis and ReCenter Medical.
+- Historical visit records remain fully queryable in the Patient Chart ([`patient-chart-cf.html`](file:///c:/Users/ptm/OneDrive/Documents/GitHub/ArchitectsCompanion/jac2024/app/com/claimsprocessing/ui/public/patient-chart-cf.html)) and on the Scheduling Calendar ([`practice-ehr-calendar.html`](file:///c:/Users/ptm/OneDrive/Documents/GitHub/ArchitectsCompanion/jac2024/app/com/claimsprocessing/ui/public/practice-ehr-calendar.html)).
 
-1. **`Executive_Summary`**: Reconciliation metrics, dates, and match statistics.
-2. **`Oasis_Patients_PF1`**: 92 patient records formatted with synthetic UUIDs, clean address fields, Home/Work phone mappings, and all extended guarantor/pharmacy attributes ready for insertion into `public.patients`.
-3. **`Oasis_Appointments_PF1`**: 186 appointment records with calculated start/end timestamps, mapped provider UUIDs, normalized statuses (`COMPLETED`, `CANCELLED`, `NO_SHOW`, `SCHEDULED`), scheduler user, and lead-day metrics.
-4. **`Oasis_Encounters_PF1`**: 38 correlated encounter records linking Athena encounter IDs to PF1 encounter structures, including Sunoh.ai ambient flags and telehealth session durations.
-5. **`Unmapped_Real_Data_Catalog`**: The complete audit catalog of all 46 real data elements with their database preservation destinations and normalization tables.
-6. **`Patient_Insurance_Cards`**: Dedicated extraction of payment cards on file, multi-tier insurance subscriber numbers, and 54 distinct pharmacy routings.
+### Verification via `prove-boards-rendered.mjs`
+```text
+ReCenter Medical, Yukon OK — API 0 work items · rendered 0 cards · 17 lanes
+  PASS  EMPTY BOARD HONESTY — 0 API work items rendered 0 cards (no ghost cards)
 
----
+ReCenter Oasis, Yukon OK   — API 0 work items · rendered 0 cards · 17 lanes
+  PASS  EMPTY BOARD HONESTY — 0 API work items rendered 0 cards (no ghost cards)
 
-## 7. Verification & Deployment Audit Trail
-
-### Pull Request & Review Gate Governance
-- **PR Identifier**: **`PR-1062`**
-- **Git Branch**: `pr/PR-1062-athenahealth-oasis-medspa-patien`
-- **Merge Commit**: `a177b7fc6` (merged into `oasis-control-board`)
-- **Review Approval**: Signed off by `LeadArchitect` following standard criteria `CR-01` through `CR-05`.
-- **Integrity Validation**: Zero synthetic demographic placeholders verified; SHA-256 hashes recorded.
-
-### Live DEV Database Verification (`claimsprocessing` on `:8080`)
-```sql
-SELECT count(*) FROM patients;     -- 92 (All active charts)
-SELECT count(*) FROM appointments; -- 186 (All Oasis appointments)
-SELECT count(*) FROM encounters;   -- 38 (All matched encounters)
-SELECT count(*) FROM providers;    -- Dr. Orson Rodriguez MD provisioned
+RENDERED PROOF PASSED — both boards
 ```
-- **Health Check (`:8080/api/health`)**: `status: healthy`, `ready: true`, `dbResponseMs: 2`.
 - **Inventory Preservation**: 100% intact across all tiers (`inventory_product = 945`, `inventory_lot = 133` on DEV).
-- **Three-Tier Parity Gate**: Ready for staging to INT (`pfo-int.ps1 stage -CopyDb`) and promotion to PROD per Three-Tier Parity Rule.
