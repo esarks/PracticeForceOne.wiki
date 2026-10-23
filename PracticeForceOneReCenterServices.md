@@ -323,3 +323,80 @@ To respect the **Founder Priority Directive (100% focus on ReCenter Oasis Cash-P
    - Activate annual/weekly visit counters, `$49` urgent telehealth co-pay rules, NP/PA-to-MD escalation routing, and portal messaging SLA timers (`2-day`, `1-day`, `same-day`).
 3. **Turn On Executive Scorecard Telemetry (`Medical Income Plan`)**:
    - Surface **Contribution per Room-Hour**, **Break-Even Progress (`$81,431/mo`)**, **7-Day Unused Membership Benefit Alerts**, and **85% Capacity Guardrails** directly on the ReCenter Executive Dashboard.
+
+---
+
+## 9. Deep-Dive 6: Cyclical Patient Statement Process & Automated Membership Reminders Engine
+
+Yes — every ReCenter Oasis, ReCenter Medical, and Kalidy Kia membership tier is wired directly into PracticeForceOne's **Cyclical Patient Statement Process (`patient_statements`)**, **Billing Cycle Ledger (`membership_billing_cycles`)**, and **Automated Patient Reminder Queue (`membership_reminders`)**.
+
+### 9.1 End-to-End Cyclical Billing & Statement Lifecycle
+
+```mermaid
+flowchart LR
+    A["1. Enrollment / Monthly Cycle Trigger\n(POST /api/patient-memberships or\nPOST /api/membership-billing)"] --> B["2. Entitlement Rollover & Expiration Engine\n• PAT-1: Expire unused prior-month credit (no rollover)\n• PAT-4 (Circle Muse): Bank +10u neurotoxin\n• PAT-3 (Glow Privé): Refresh quarterly $75/$50 credits"]
+    B --> C["3. ASC 606 GAAP Journal & Cycle Ledger\n(membership_billing_cycles)\n• DR 1060 Cash / Square Clearing\n• CR 2310–2340 Deferred Revenue\n• CR 4070/4080 Recognized on Redemption"]
+    C --> D["4. Itemized Patient Statement Generated\n(patient_statements: MEM-STM-*)\n• Statement Type: MEMBERSHIP_CYCLICAL\n• Embedded entitlement_summary JSONB\n• Visible in /ui/billing-statements-cf.html"]
+    D --> E["5. Automated Multi-Stage Reminder Queue\n(membership_reminders)\n• Day 0: STATEMENT_READY (Portal + Email/SMS)\n• Day 23 (-7d): EXPIRING_BENEFIT_7D ('Use-It-Or-Lose-It')\n• Day 27 (-3d): UPCOMING_AUTOPAY_3D\n• 8-Wk Cadence: LAMINATION_CADENCE_READY"]
+```
+
+### 9.2 What Appears on Every Monthly Patient Membership Statement (`patient_statements`)
+
+Each monthly cycle generates an official `patient_statements` row (`statement_type = 'MEMBERSHIP_CYCLICAL'`, `statement_number = 'MEM-STM-<MEMBER>-C0<N>'`) that surfaces both in **Billing Statements CF (`/ui/billing-statements-cf.html`)** and in the **ReCenter Services & Memberships Hub (`/ui/recenter-services.html` — Tab 4)**:
+1. **Financial Charge & Autopay Settlement**:
+   - `total_charges` / `total_payments` (`$59`–`$399/mo` + any `$69`–`$279` household adult add-on or `$8/unit` Circle Muse tox overage).
+   - `billing_cycle_label`: e.g., `Cycle #2 — Glow Signature ($199.00/mo)` or `Cycle #3 — Circle Muse ($119.00/mo)`.
+2. **Embedded Entitlement Ledger Snapshot (`entitlement_summary` JSONB)**:
+   - `monthlyServiceCreditsRemaining`: Active monthly facial/brow/scalp/wellness service credits (`1` refreshed at cycle start).
+   - `expiredPriorCredits`: Explicit audit line showing whether the prior month's credit was redeemed (`0 expired`) or expired under the workbook's **non-rollover policy** (`1 unused prior-cycle credit expired`).
+   - `toxUnitsBanked`: Cumulative banked neurotoxin units for **Circle Muse Aesthetics (`+10u/mo`)** plus the member's locked **`$8.00/unit` overage rate**.
+   - `treatmentCreditBalance` & `retailCreditBalance`: Active quarterly credits (e.g., `$75` premium treatment credit + `$50` skincare/supplement credit for `Glow Privé`).
+   - `glDebitAccount` (`1060` Cash/Square) & `glCreditAccount` (`2310` Oasis Memberships, `2320` Medical Concierge, `2330` Kalidy Circle, `2340` Circle Muse Tox Bank).
+
+### 9.3 Automated Reminder Cadence (`membership_reminders`)
+
+| Reminder Code | Trigger Timing | Target Tiers | Patient Message & Operational Purpose |
+| :--- | :--- | :--- | :--- |
+| **`STATEMENT_READY`** | **Day 0** (Upon Enrollment / Monthly Renewal) | All 26 Membership Tiers | Delivers the itemized `MEM-STM-*` cyclical statement receipt and active entitlement summary via Patient Portal + Email/SMS. |
+| **`EXPIRING_BENEFIT_7D`** | **7 Days Before Cycle End** (Day 23) | `Glow Club`, `Brow Club`, `Crown Collection`, `ReCenter Circle` | **"Use-It-Or-Lose-It" Retention Alert**: Reminds the patient that their included monthly facial/brow/scalp/wellness credit does **not** roll over and invites 1-click room booking (`Room 8`, `Room 10`, `Room 12`). |
+| **`UPCOMING_AUTOPAY_3D`** | **3 Days Before Cycle Renewal** (Day 27) | All Monthly Autopay Tiers (`$49`–`$399/mo`) | Pre-billing transparency notice before Square / Card-on-File draft, reducing chargebacks and failed-card surprises. |
+| **`LAMINATION_CADENCE_READY`** | **8 Weeks After Last Brow Lamination** | `Brow Luxe ($89/mo)` & `Circle` Brow Perks | Notifies the member when their 8-week clinical brow hair safety lockout (`lamination_next_eligible_date`) has cleared so they can book `Room 12`. |
+| **`TOX_BANK_MILESTONE`** | **When Banked Units Reach `20u` / `30u` / `40u`** | `Circle Muse ($119/mo)` | Alerts the patient of their accumulated neurotoxin bank (`10u/mo`) and `$8/unit` member rate for `Room 12 — Aesthetic Studio`. |
+| **`PAST_DUE_DUNNING`** | **Day +3 / Day +14 After Failed Card** | Any Past-Due Member | Places entitlement redemption on hold (`PAST_DUE`) and sends a secure portal payment-update link. |
+
+---
+
+## 10. Live PF1 Database Schema, API Endpoints, Custom Forms (`CF`) & UI Surfaces
+
+All database tables, columns, seeded catalogs, Custom Forms (`CF`), and backend API endpoints supporting the 18-sheet ReCenter workbook and LLC Chart of Accounts are implemented in migration [`db/migrations/20261023_recenter_services_rooms_memberships.sql`](file:///c:/Users/ptm/OneDrive/Documents/GitHub/ArchitectsCompanion/db/migrations/20261023_recenter_services_rooms_memberships.sql):
+
+### 10.1 Database Schema Additions & Seeded Volumes
+
+| Table / View | New Columns / Structure | Seeded Rows (`Oasis` + `Medical`) |
+| :--- | :--- | :--- |
+| **`practice_resources`** & **`practice_locations`** | Added `room_code`, `public_sign`, `internal_function`, `service_count`, `privacy_level`, `primary_use`, `setup_note`, `entity_scope` | **13 Relaunch Rooms** per practice (`Room 1`–`Room 12` + `Dedicated` Pelvic Wellness Suite) |
+| **`clinical_service`** & **`clinical_service_price`** | Added `description`, `subcategory`, `duration_label`, `default_room`, `public_sign`, `internal_function`, `privacy_level`, `entity_scope`, `membership_fit`, `membership_use`, `suggested_cadence`, `clinical_guardrail` | **27 Oasis Services** (`bf0d53ab-...`) + **45 Medical & Shared Services** (`abdfaad9-...`) + effective-dated prices & `appointment_types` |
+| **`recenter_membership_plans`** | Full 26-column tier definition (`plan_code`, `program_family`, `tier_name`, `monthly_fee`, `household_addon_fee`, `commitment_months`, `entitlement_pattern`, `tox_units_monthly`, `tox_overage_rate`, `quarterly_treatment_credit`, `quarterly_retail_credit`, `annual_pcp_visits`, `annual_urgent_telehealth`, `scheduling_sla`, `messaging_sla`, `default_room`, `operating_guardrails`, `terms_notice`) | **26 Membership Tiers** across all 9 program families (`Glow Club`, `Brow Club`, `Crown Collection`, `Wallets`, `Medical Concierge`, `Specialty Pathways`, `Kalidy Circle`, `Circle Muse`, `Metabolic Weight Mgmt`) |
+| **`patient_memberships`** | Live patient enrollment & entitlement ledger (`monthly_service_credits_remaining`, `lamination_next_eligible_date`, `tox_units_banked`, `tox_overage_rate`, `treatment_credit_balance`, `retail_credit_balance`, `discount_pct`, `annual_pcp_visits_remaining`, `urgent_telehealth_remaining`, `partner_affiliation_code`) | Dynamic per-patient enrollment ledger |
+| **`patient_statements`** | Extended with `membership_id`, `statement_type` (`MEMBERSHIP_CYCLICAL`), `billing_cycle_label`, `entitlement_summary` (`JSONB`), `reminder_stage`, `next_reminder_at` | Automatically populated on enrollment and each monthly billing cycle |
+| **`membership_billing_cycles`** | Cycle-by-cycle audit ledger linking `patient_memberships` ➔ `patient_statements` with `credits_granted_summary`, `expired_credits_summary`, `gl_debit_account` (`1060`), and `gl_credit_account` (`2310`–`2340`) | Tracks Cycle `#1 .. #N` per member |
+| **`membership_reminders`** | Automated reminder queue (`STATEMENT_READY`, `EXPIRING_BENEFIT_7D`, `UPCOMING_AUTOPAY_3D`, `LAMINATION_CADENCE_READY`, `TOX_BANK_MILESTONE`, `PAST_DUE_DUNNING`) | Tracks scheduled & delivered Portal/Email/SMS notifications |
+| **`recenter_revenue_model`** & **`acct_chart_of_accounts`** | 9-line 12-Month Revenue Ramp (`$1,241,820` Revenue / `$999,839` Contribution / `$249,839` Net Operating Income) + **103 LLC GAAP / ASC 606 GL Accounts** (including `2310`–`2340` Deferred Membership Revenue & `4070`–`4080` Recognized Membership/Kalidy Revenue) | **9 Revenue Model Lines** + **103 Active GL Accounts** |
+
+### 10.2 Backend API Endpoints & UI Surfaces
+
+- **Backend API Routes**:
+  - `GET / POST / PUT / DELETE /api/resources` ([`PracticeResourcesRoutes.script`](file:///c:/Users/ptm/OneDrive/Documents/GitHub/ArchitectsCompanion/jac2024/app/com/claimsprocessing/util/PracticeResourcesRoutes.script)): Serves and updates all 13 Relaunch Rooms with guest-facing signage and privacy tiers.
+  - `GET / POST / PUT / DELETE /api/services` ([`ServiceCatalogRoutes.script`](file:///c:/Users/ptm/OneDrive/Documents/GitHub/ArchitectsCompanion/jac2024/app/com/claimsprocessing/util/ServiceCatalogRoutes.script)): Serves and updates all 64 Oasis & Medical services with room mapping, membership fit, cadence, and clinical guardrails.
+  - `GET / POST / PUT / DELETE /api/membership-plans`: Full CRUD over `recenter_membership_plans`.
+  - `GET / POST / PUT /api/patient-memberships`: Enrolls patients (automatically generating Cycle #1 `patient_statements` + `membership_billing_cycles` + 3 `membership_reminders`), redeems Circle Muse tox units (`REDEEM_TOX`), and records 8-week Brow Lamination lockouts (`RECORD_LAMINATION`).
+  - `GET / POST /api/membership-billing`: Runs monthly cyclical billing & statement batches (`RUN_BILLING_CYCLE`) and dispatches patient reminders (`SEND_REMINDER`).
+  - `GET /api/recenter-revenue-model`: Returns the 9-line 12-month revenue ramp, monthly schedule JSON, and 103-account ReCenter Medical LLC Chart of Accounts.
+- **UI Surfaces & Custom Forms (`CF`)**:
+  - **Command Center Hub**: `/ui/recenter-services.html` (6 interactive tabs: *Relaunch Rooms*, *64 Services & Printable Menus*, *26 Membership Packages & Live Enrollment*, *Cyclical Statements & Reminders Engine*, *Kalidy Kia × Circle Muse & Weight Management*, and *12-Month Revenue Model & LLC Chart of Accounts*).
+  - **Custom Forms (`CF`)**:
+    - `/ui/cf.html?formType=resource_cf` (`Relaunch Room + Signage Plan CF`)
+    - `/ui/cf.html?formType=clinical_services_cf` (`Services & Room Catalog CF`)
+    - `/ui/cf.html?formType=membership_plans_cf` (`ReCenter Membership Packages CF`)
+    - `/ui/billing-statements-cf.html` (`Patient Statements CF`)
+
