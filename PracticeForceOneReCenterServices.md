@@ -400,3 +400,11 @@ All database tables, columns, seeded catalogs, Custom Forms (`CF`), and backend 
     - `/ui/cf.html?formType=membership_plans_cf` (`ReCenter Membership Packages CF`)
     - `/ui/billing-statements-cf.html` (`Patient Statements CF`)
 
+### 10.3 Pull Request Governance (`PR-1118`) & Verified Environment Parity (`DEV :8080` ➔ `INT :8090`)
+
+- **Pull Request**: [`PR-1118`](file:///c:/Users/ptm/OneDrive/Documents/GitHub/ArchitectsCompanion/.prs/PR-1118.md) (*ReCenter Services, 13 Rooms, 26 Memberships & Cyclical Statements Engine*)
+  - **Branch**: `pr/PR-1118-recenter-services-13-rooms-26-me`
+  - **Static & Architectural Ratchets**: 100% PASS (`check-request-path-ddl.mjs`, `check-audit-practice-id.mjs`, `check-body-practice-writes.mjs`, `check-authorization-parity.mjs`, `check-raw-sql.mjs`, and `jdk-24` compilation).
+  - **Environment Promotion & Parity Matrix**:
+    - **DEV (`http://127.0.0.1:8080` / `claimsprocessing`)**: `DEPLOYED` & verified (`13` Relaunch Rooms, `37` active Oasis services, `58` active Medical/Shared services, `26` active Membership Plans across all 9 program families, `9` Revenue Model lines totaling `$1,241,820` Annual Revenue / `$999,839` Contribution, `103` active LLC GAAP/ASC 606 GL Accounts, `/ui/recenter-services.html` `HTTP 200`).
+    - **INT (`http://127.0.0.1:8090` / `claimsprocessing_int`)**: `PROMOTED` via `scripts/pfo-pr.ps1 promote -Target int` with 100% identical row counts (`13 | 37 | 58 | 26 | 9 | 103`) and `/ui/recenter-services.html` `HTTP 200`.
