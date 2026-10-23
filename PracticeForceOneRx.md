@@ -690,12 +690,239 @@ Below is the complete set of operational use cases showing exactly how **ReCente
 
 ---
 
-## 11. Related Documentation
-- [`PracticeForceOneOklahomaPharmacyClearinghouse.md`](file:///c:/Users/ptm/OneDrive/Documents/GitHub/ArchitectsCompanion/ArchitectsCompanion.wiki/PracticeForceOneOklahomaPharmacyClearinghouse.md) — Oklahoma OBNDD, PMP AWARxE, Bamboo Health PMP Gateway & Surescripts Registration Guide.
+## 11. Technical Engineering Specification: Coding PF1 to Send Pharmacy Fax Prescriptions, Prescriber Signature Handling & Legal Fax Prohibitions
+
+Because **100% of retail and compounding pharmacies in Oklahoma accept faxed prescriptions for non-controlled medications (`OAC 535:15-3-11`)**, PracticeForceOne can transmit all non-controlled legend and compounded prescriptions directly to any pharmacy fax line with **`$0` Surescripts/MDToolbox API setup fees**.
+
+---
+
+### 11.1 How PracticeForceOne Can Be Coded to Send Fax Scripts to Pharmacies
+
+PracticeForceOne already contains three of the four building blocks required for direct pharmacy eFaxing:
+1. **Pharmacy Fax Directory (`erx_pharmacies.fax`)**: Already seeded in [`151_erx_mdtoolbox_and_epcs_columns.sql`](file:///c:/Users/ptm/OneDrive/Documents/GitHub/ArchitectsCompanion/jac2024/app/com/claimsprocessing/db/migrations/151_erx_mdtoolbox_and_epcs_columns.sql) for Yukon/OKC pharmacies (e.g., CVS Yukon `405-324-5102`, Walgreens Garth Brooks Yukon `405-350-1288`, Walmart Yukon `405-350-0614`, Integris Pharmacy Yukon `405-717-5310`, Homeland Pharmacy Yukon `405-354-7919`).
+2. **HTML-to-PDF Engine (`openhtmltopdf` + `pdfbox`)**: Already bundled in `jac2024/jacBuild24/lib/pdf/` (`openhtmltopdf-core-1.0.10.jar`, `openhtmltopdf-pdfbox-1.0.10.jar`, `pdfbox-2.0.27.jar`).
+3. **Outbound Fax Queue & Retry Engine (`FaxRoutes.script` + `fax_documents`)**: Already implemented in [`FaxRoutes.script`](file:///c:/Users/ptm/OneDrive/Documents/GitHub/ArchitectsCompanion/jac2024/app/com/claimsprocessing/util/FaxRoutes.script) (`/api/fax-documents` with `direction = 'outbound'`, `retry_count`, `max_retries = 3`, and failure triage alerts).
+
+#### End-to-End Architecture for `POST /api/erx/prescriptions/{id}/fax`
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor MA as Medical Assistant (Optional Draft)
+    actor Prov as Prescriber (Amanda Miller, NP)
+    participant UI as Encounter CF eRx Card (cf-widget-provider-cards.js)
+    participant Erx as ErxRoutes.script (/api/erx/prescriptions/{id}/fax)
+    participant Pdf as RxFaxPdfGenerator (openhtmltopdf + pdfbox)
+    participant FaxDb as fax_documents + rx_transmission_log + audit_log
+    participant CloudFax as HIPAA Cloud Fax API (SRFax / Documo / Phaxio)
+    participant Pharm as Pharmacy Fax Machine (e.g., CVS Yukon 405-324-5102)
+
+    MA->>UI: 1. Stages Non-Controlled Rx (Valacyclovir, Zofran, Tretinoin, or Compounded GLP-1)
+    Prov->>UI: 2. Reviews Rx & Clicks "📠 Sign & Fax Rx to Pharmacy"
+    UI->>Erx: 3. POST /api/erx/prescriptions/{id}/fax (JWT + Provider Signature Attestation)
+    Erx->>Erx: 4. Enforces Hard Block if Controlled (Schedule II-V -> 409 FAX_PROHIBITED_FOR_CONTROLLED_SUBSTANCE)
+    Erx->>Erx: 5. Verifies logged-in user is Authorized Prescriber & resolves Supervising MD (Orson Rodriguez, MD)
+    Erx->>Pdf: 6. Renders Oklahoma OAC 535:15-3-11 Compliant Rx PDF + Embeds Signature & SHA-256 Digest
+    Erx->>FaxDb: 7. Inserts outbound row in fax_documents, rx_transmission_log & practice-scoped audit_log
+    Erx->>CloudFax: 8. HTTPS POST PDF + Recipient Fax # (TLS 1.3 via SRFax / Documo REST API)
+    CloudFax->>Pharm: 9. T.38 / PSTN Fax Transmission to Pharmacy Prescription Fax Line
+    CloudFax-->>Erx: 10. Webhook Callback (POST /api/fax-documents/webhook) -> status = 'delivered' + CSID timestamp
+```
+
+#### The 4 Code Components to Wire Direct Pharmacy eFaxing:
+1. **Component 1 — Provider Signature Storage (`providers.signature_image_base64` / `rx_provider_credentials`)**:
+   - Store each provider's vector/PNG wet-signature graphic (captured once via an HTML5 `<canvas>` signature pad in the Provider Credentials modal or uploaded PNG) alongside their NPI, Oklahoma License #, and Supervising Physician link (`Orson P. Rodriguez, MD`, NPI `1174542351`, OK License `23389`).
+2. **Component 2 — Oklahoma `OAC 535:15-3-11` Prescription PDF Generator (`RxFaxPdfGenerator.script`)**:
+   - Uses `com.openhtmltopdf.pdfboxout.PdfRendererBuilder` to render a single-page, tamper-evident PDF prescription containing all fields required by the Oklahoma State Board of Pharmacy:
+     - **Mandatory Fax Header Banner**: `"FOR PHARMACY USE ONLY — ORIGINAL ELECTRONIC FACSIMILE TRANSMITTED DIRECTLY FROM PRESCRIBER EHR"`
+     - **Clinic Block**: `ReCenter Oasis · 1601 Health Center Pkwy, Yukon, OK 73099 · Phone: (405) 555-0199 · Fax: (405) 555-0198`
+     - **Prescriber & Supervising Physician Block**:
+       - Prescriber: `Amanda B. Miller, APRN-CNP · NPI: 1689489270 · OK License: 221747`
+       - Supervising Physician (auto-populated for all Oklahoma APRNs and PAs per `59 O.S. § 567.3a`): `Supervising Physician: Orson P. Rodriguez, MD · NPI: 1174542351 · OK License: 23389`
+     - **Patient Block**: Full Legal Name, Date of Birth, Sex, Street Address, Phone Number, and Documented Allergies (`NKDA` or active allergy list).
+     - **Rx Body**:
+       - Drug Name, Strength, Dosage Form (or full Compounding Formula + Concentration)
+       - Quantity in **both numeric and written form** (e.g., `Qty: #30 (Thirty) tablets` — prevents alteration)
+       - Structured SIG Directions (e.g., `Take 1 tablet by mouth twice daily for 3 days`)
+       - Refills (`0` or numeric count) & DAW Indicator (`Substitution Permitted` vs. `Dispense as Written`)
+     - **Signature & Cryptographic Footer**:
+       - Embedded high-resolution signature graphic of the prescribing clinician
+       - Timestamped electronic signature block: `"Electronically signed and transmitted by Amanda B. Miller, APRN-CNP on 2026-10-21 08:15:22 CDT · Document SHA-256: [hash]"`
+3. **Component 3 — HIPAA-Compliant Cloud Fax Gateway Adapter (`FaxTransportAdapter.script`)**:
+   - Connects [`FaxRoutes.script`](file:///c:/Users/ptm/OneDrive/Documents/GitHub/ArchitectsCompanion/jac2024/app/com/claimsprocessing/util/FaxRoutes.script) to a HIPAA-compliant programmable fax API (all of which offer **`$0` setup fees** and a signed **HIPAA Business Associate Agreement (BAA)**):
+     - **SRFax** (`srfax.com/healthcare-fax-api`) — Healthcare-focused, HIPAA BAA included, `$0` setup fee, `~$10.95/month` (includes 200 pages/month, `$0.065`/extra page), single JSON REST call (`POST https://www.srfax.com/SRF_SecWebSvc.php` with `action=Queue_Fax`).
+     - **Documo mFax** (`documo.com`) or **Phaxio / Sinch** — REST API (`POST /v1/faxes` with multipart PDF + `to=+14053245102`), `$0` setup fee, `~$0.05–$0.08` per page.
+   - When `SRFAX_ACCOUNT_ID` / `SRFAX_API_KEY` (or `FAX_API_URL`) is not configured in DEV/INT, PF1 saves the generated PDF to `/app/backups/faxes/rx-{id}.pdf`, logs the outbound record in `fax_documents` and `rx_transmission_log`, and lets the user view/print the exact PDF in the browser.
+4. **Component 4 — Delivery Confirmation & Retry Handling**:
+   - Outbound faxes start in `fax_documents.status = 'queued'` and `erx_prescriptions.status = 'transmitted'`.
+   - When the receiving pharmacy fax machine completes the handshake (and returns its Remote CSID station ID), the webhook updates `fax_documents.status = 'sent'` and `sent_at = NOW()`.
+   - If the pharmacy fax line is busy, the gateway automatically retries up to 3 times; if all retries fail, `FaxRoutes.script` (`ECW-DOC-8`) raises a staff triage alert so the clinic can re-fax or call the pharmacy.
+
+---
+
+### 11.2 How Prescriber Signatures Are Handled on Faxed Prescriptions
+
+Under **Oklahoma State Board of Pharmacy Rule `OAC 535:15-3-11(e)`**, **Oklahoma Uniform Electronic Transactions Act (`12A O.S. § 15-101`)**, and federal CMS/HIPAA guidelines, a prescription faxed directly from an EHR to a pharmacy for a **non-controlled medication** is legally valid when signed using the following controls:
+
+| Requirement | How PracticeForceOne Enforces It |
+| :--- | :--- |
+| **1. Who May Sign (`Prescriber-Only RBAC Gate`)** | Medical Assistants (`MA`), Nurses (`RN`), and Front Desk staff can **draft/stage** a prescription (`status = 'draft'`), but only an authenticated user whose session maps to an active licensed **Prescriber (`MD`, `DO`, `NP`, `PA`)** can execute **Sign & Fax Rx** (`POST /api/erx/prescriptions/{id}/fax`). |
+| **2. Visual + Cryptographic Signature Binding** | When the prescriber clicks **📠 Sign & Fax Rx**, PF1 stamps: <br>1. The provider's **captured wet-signature image** onto the signature line of the PDF, <br>2. The **printed legal name, credentials, NPI, and Oklahoma license #**, <br>3. The **exact ISO-8601 timestamp** and **SHA-256 hash** of the prescription payload. |
+| **3. Oklahoma APRN / PA Supervising Physician Co-Header (`59 O.S. § 567.3a`)** | In Oklahoma, Advanced Practice Registered Nurses (`Amanda B. Miller, NP`, `Jodi M. Dodson, NP`) and Physician Assistants (`Lauryn R. Jeffcoat, PA`) prescribe under a supervising physician. PF1 automatically prints **`Supervising Physician: Orson P. Rodriguez, MD (OK Lic #23389 · NPI 1174542351)`** in the top prescriber block of every faxed prescription. |
+| **4. DAW (`Dispense as Written`) Signature Rule** | In Oklahoma, a single signature line with a checked box for `[X] Substitution Permitted` or `[ ] Dispense as Written (DAW)` satisfies state law. |
+| **5. Immutable Practice-Scoped Audit Log (`Ruling 10-BIS`)** | Every signed fax writes an `audit_log` row via `AuditWriter.write` with `PRACTICE_ID` set, `event_type = 'erx.fax_transmit'`, `user_id`, `patient_id`, `recipient_fax`, and `pdf_sha256`. |
+
+> [!IMPORTANT]
+> **Why Fax Signatures Do NOT Require a `$700` Surescripts API or DEA Token**:
+> Because **non-controlled medications** are not governed by DEA `21 CFR Part 1311`, they do **not** require a Surescripts SPI or a DEA FIPS 140-2 hardware/VIP token. Standard EHR user authentication + the prescriber's electronic signature on the generated fax PDF is 100% compliant with Oklahoma Pharmacy Board regulations (`OAC 535:15-3-11`).
+
+---
+
+### 11.3 What CANNOT Be Sent via Fax (Legal & Clinical Prohibitions)
+
+PracticeForceOne must enforce a **hard code-level block (`409 FAX_PROHIBITED_FOR_CONTROLLED_SUBSTANCE`)** preventing the following items from ever being faxed to a retail pharmacy:
+
+#### 1. All DEA Schedule II, III, IV, and V Controlled Substances (`21 CFR § 1306` & `63 O.S. § 2-309`)
+
+| DEA Schedule | Common Clinic Examples (ReCenter Oasis / Medical) | Can It Be Faxed to a Retail Pharmacy? | Mandatory Legal Transmission Method in Oklahoma |
+| :--- | :--- | :--- | :--- |
+| **Schedule II (`C-II`)** | **Adderall, Vyvanse, Ritalin, Oxycodone, Hydrocodone (Norco), Morphine, Fentanyl** | ❌ **NEVER** *(Except Hospice, Long-Term Care Facility, or Home IV Narcotic Infusion under `21 CFR § 1306.11(e)–(g)`)* | **Must be sent via DEA-certified EPCS** (`DrFirst iPrescribe` iPhone app or `MDToolbox`), after completing an Oklahoma PMP check (`63 O.S. § 2-309D`). |
+| **Schedule III (`C-III`)** | **Testosterone Cypionate / Enanthate / Topical Testosterone Cream/Gel, Ketamine, Buprenorphine, Tylenol #3** | ❌ **NO** *(Prohibited by Oklahoma's e-Prescribing Mandate `63 O.S. § 2-309`)* | **Must be sent via DEA-certified EPCS** (`DrFirst iPrescribe` iPhone app or `MDToolbox`), after completing an Oklahoma PMP check. |
+| **Schedule IV (`C-IV`)** | **Phentermine (Adipex-P), Diazepam (Valium), Alprazolam (Xanax), Lorazepam (Ativan), Zolpidem (Ambien), Tramadol** | ❌ **NO** *(Prohibited by Oklahoma's e-Prescribing Mandate `63 O.S. § 2-309`)* | **Must be sent via DEA-certified EPCS** (`DrFirst iPrescribe` iPhone app or `MDToolbox`), after completing an Oklahoma PMP check. |
+| **Schedule V (`C-V`)** | **Pregabalin (Lyrica), Promethazine with Codeine, Lomotil** | ❌ **NO** *(Prohibited by Oklahoma's e-Prescribing Mandate `63 O.S. § 2-309`)* | **Must be sent via DEA-certified EPCS** (`DrFirst iPrescribe` iPhone app or `MDToolbox`), after completing an Oklahoma PMP check. |
+
+#### 2. Compounded Controlled Substances (e.g., Compounded Testosterone Cream/Pellets or Ketamine Troches)
+- Even when ordered from a **503A compounding pharmacy**, if the compounded formulation contains a **DEA Schedule II–V controlled ingredient** (such as compounded **Testosterone Cream (C-III)** or **Ketamine Troches (C-III)**), a fax alone is **not** a valid retail prescription under DEA `21 CFR § 1306.21` — it must be transmitted via EPCS (if the compounding pharmacy is on Surescripts, which Empower and Olympia are via `iPrescribe`) or met with a wet-signed original prescription / statutory exception.
+- By contrast, **non-controlled compounds** (such as **Semaglutide, Tirzepatide, NAD+, Glutathione, B12, or BLT Numbing Cream**) contain **zero** DEA scheduled ingredients and **ARE 100% legal to fax** directly from PracticeForceOne!
+
+#### 3. Unsigned or Staff-Stamped Prescriptions
+- A faxed prescription cannot be signed by an uncredentialed user (MA/Front Desk) stamping a doctor's signature without the prescriber's authenticated session sign-off.
+
+---
+
+### 11.4 Summary Matrix: What Goes Over PF1 Direct Fax (`$0`) vs. iPhone `iPrescribe` (`$30/mo`)
+
+| Medication Category | Examples at ReCenter Oasis | Can PF1 Fax It Directly (`$0`)? | Requires iPhone `iPrescribe` EPCS (`$30/mo`)? | Requires Oklahoma PMP Check (`63 O.S. § 2-309D`)? |
+| :--- | :--- | :--- | :--- | :--- |
+| **Non-Controlled Retail Rx** | Valacyclovir (Valtrex), Ondansetron (Zofran), Keflex, Doxycycline, Tretinoin, Spironolactone | ✅ **YES (`100% Legal via PF1 Fax`)** | Optional *(can use PF1 Fax or iPrescribe)* | ❌ No |
+| **Non-Controlled Compounded Rx** | Semaglutide, Tirzepatide, B12, NAD+, Glutathione, Topical BLT Numbing Cream | ✅ **YES (`Preferred by Compounders`)** | ❌ No *(Fax/PDF is preferred)* | ❌ No |
+| **DEA Schedule III–V Controlled Rx** | **Testosterone Cypionate (C-III)**, **Phentermine (C-IV)**, **Diazepam / Valium (C-IV)**, **Ativan (C-IV)** | ❌ **NO (`Hard Blocked by PF1`)** | ✅ **YES (Sign on iPhone with Face ID)** | ✅ **YES (Mandatory in PF1 before Rx)** |
+| **DEA Schedule II Controlled Rx** | Adderall, Vyvanse, Oxycodone, Hydrocodone | ❌ **NO (`Hard Blocked by PF1`)** | ✅ **YES *(MD/DO only in OK — APRN/PA cannot prescribe C-II in OK per `59 O.S. § 567.3a`)* ** | ✅ **YES (Mandatory in PF1 before Rx)** |
+
+> [!CAUTION]
+> **Critical Oklahoma APRN & PA Scope-of-Practice Rule (`59 O.S. § 567.3a` & `OAC 485:10-16-6`)**:
+> In the State of Oklahoma, **Nurse Practitioners (`Amanda B. Miller, NP`, `Jodi M. Dodson, NP`) and Physician Assistants (`Lauryn R. Jeffcoat, PA`) are legally authorized to prescribe Schedules III, IV, and V controlled substances** (for up to a 30-day supply), **NOT Schedule II (`C-II`) controlled substances** (or only under narrow inpatient/physician-directed rules). Any **Schedule II (`C-II`)** prescription at the clinic must be prescribed and signed by **`Orson P. Rodriguez, MD` (`OBN # 33991`)**.
+
+---
+
+### 11.5 The Zero-EPCS-Software Workflow (`UC-RX-07`): PF1 Generates Controlled Prescription $\rightarrow$ Provider Prints & Wet-Signs $\rightarrow$ Clinic Faxes Advance Copy $\rightarrow$ Patient Presents Physical Original at Pharmacy
+
+If the clinic chooses to operate with **`$0` third-party eRx/EPCS software** (no MDToolbox `$700` API and no iPrescribe subscription), Federal DEA regulations (**`21 CFR § 1306.11(a)`** for Schedule II and **`21 CFR § 1306.21(a)`** for Schedules III–V) and Oklahoma law (**`63 O.S. § 2-309(A)(5)` & `(A)(7)`**) explicitly support the **5-Step Print + Manual Wet-Sign + Advance Fax + Physical Original Presentation** workflow:
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Prov as Prescriber (Dr. Rodriguez MD / Amanda Miller NP)
+    actor Staff as Clinic Staff / MA
+    actor Pat as Patient
+    participant PF1 as PracticeForceOne (Encounter CF)
+    participant Pharm as Oklahoma Retail Pharmacy (CVS / Walgreens / Walmart)
+
+    Prov->>PF1: 1. Checks Oklahoma PMP (63 O.S. § 2-309D) & Generates Controlled Rx PDF (with 63 O.S. § 2-309(A)(5) Exception Logged)
+    Prov->>Prov: 2. Prints Rx on Tamper-Resistant Paper & Manually Wet-Signs in Indelible Ink (21 CFR § 1306.05)
+    Staff->>Pharm: 3. Faxes Wet-Signed Rx to Pharmacy ("ADVANCE FAX TO EXPEDITE PREPARATION — PATIENT BRINGING ORIGINAL")
+    Pharm->>Pharm: 4. Pharmacist Prepares / Verifies Stock & Insurance from Advance Fax
+    Pat->>Pharm: 5. Patient Presents Physical, Wet-Signed Original Prescription at Pharmacy Counter
+    Pharm->>Pat: 6. Pharmacist Compares Physical Original Against Advance Fax, Annotates Both & Dispenses Medication
+```
+
+#### Why This 5-Step Workflow Is 100% Legal Under Federal DEA & Oklahoma Law
+
+1. **Federal DEA Schedule II Rule (`21 CFR § 1306.11(a)`) — "Fax to Expedite Preparation + Present Original Before Dispensing"**:
+   - DEA `21 CFR § 1306.11(a)` explicitly states:
+     > *"A practitioner may transmit a Schedule II prescription to the pharmacy by facsimile **in order to expedite the filling of the prescription**, provided that the **original written, signed prescription is presented to the pharmacist for review prior to the actual dispensing of the controlled substance** to the ultimate user."*
+   - The pharmacist prepares the medication upon receiving the clinic's fax, compares the physical wet-signed original when the patient arrives at the pickup window, and retains the physical original as the official DEA record.
+2. **Federal DEA Schedules III, IV, and V Rule (`21 CFR § 1306.21(a)`) — Even More Permissive**:
+   - Under `21 CFR § 1306.21(a)`, a pharmacist may dispense a **Schedule III, IV, or V** controlled substance (e.g., **Testosterone C-III**, **Phentermine C-IV**, **Diazepam/Valium C-IV**) from either the **original manually wet-signed paper prescription** presented by the patient OR a **facsimile of a manually wet-signed prescription** transmitted directly by the practitioner or the practitioner's designated clinic staff to the pharmacy. Having the clinic fax the wet-signed copy in advance *and* handing the physical wet-signed original to the patient satisfies **both** Schedule II and Schedule III–V rules simultaneously.
+3. **Oklahoma Pharmacist Safe-Harbor Protection (`63 O.S. § 2-309(A)(7)`)**:
+   - Under **Oklahoma Statutes Title 63, § 2-309(A)(7)**:
+     > *"A pharmacist who receives a written, oral or facsimile prescription **shall not be required to verify that the prescription properly falls under one of the exceptions** provided for in this section. Pharmacists may continue to dispense medications from otherwise valid written, oral or facsimile prescriptions."*
+   - This means an Oklahoma pharmacist at CVS, Walgreens, Walmart, Homeland, or Integris **is explicitly authorized by Oklahoma statute to fill a wet-signed paper/faxed controlled prescription without questioning or policing the clinic's e-prescribing exception**.
+4. **Oklahoma Prescriber Exception Documentation (`63 O.S. § 2-309(A)(5)`)**:
+   - For the prescriber's own chart compliance under `63 O.S. § 2-309(A)(5)`, Oklahoma law allows non-electronic controlled prescriptions whenever:
+     - **(a) 72-Hour Supply (`63 O.S. § 2-309(A)(5)`)**: Any controlled substance supply consumed within **72 hours** (e.g., pre-procedure **Diazepam / Valium `#1–#2` tablets** or short post-procedure pain packs).
+     - **(b) Compounded Controlled Prescriptions (`63 O.S. § 2-309(A)(5)`)**: Any compounded controlled formulation (e.g., compounded **Testosterone Cream/Pellets** or **Ketamine**).
+     - **(c) Technological / System Unavailability or Timeliness (`63 O.S. § 2-309(A)(5)`)**: Whenever electronic transmission is unavailable or would delay timely care, **provided the practitioner documents the exception reason in the patient's medical record** (which PF1 logs automatically in `erx_prescriptions` and the encounter note!).
+     - **(d) Licensing Board Waiver (`63 O.S. § 2-309(A)(5)`)**: A practitioner may also file a free 1-year economic/technological waiver form with their Oklahoma licensing board (OSBMLS / OBN / OBPA).
+
+---
+
+#### Exact 5-Step Operational & PF1 Engineering Flow (`UC-RX-07`)
+
+| Step | Actor | Action in PracticeForceOne & Clinic | Mandatory Legal / Formatting Details |
+| :--- | :--- | :--- | :--- |
+| **Step 1: PF1 Generates the Controlled Prescription** | Prescriber (`Orson P. Rodriguez, MD` for `C-II`–`C-V`; `Amanda Miller, NP`, `Jodi Dodson, NP`, or `Lauryn Jeffcoat, PA` for `C-III`–`C-V`) | 1. Completes the **Oklahoma OBNDD PMP Attestation** in PF1 (`63 O.S. § 2-309D`).<br>2. Selects the medication, structured SIG, quantity, refills, and pharmacy in PF1's **Electronic Prescriptions (eRx)** card.<br>3. Selects **Oklahoma Statutory Paper/Fax Exception** (`72-Hour Supply`, `Compounded Controlled Rx`, `System/Technological Exception`, or `Board Waiver`) — PF1 automatically saves this exception attestation in the patient's encounter record.<br>4. Clicks **🖨️ Print Wet-Sign Controlled Rx PDF**. | PF1 generates the Oklahoma-compliant prescription PDF displaying:<br>• Prescriber Name, Credentials, NPI, **Federal DEA #**, **Oklahoma OBNDD #** (`33991`, `49634`, `36215`, or `10017388`), and Oklahoma License #.<br>• **Supervising Physician Header** (`Orson P. Rodriguez, MD · DEA FR6108864 · OBN #33991`) when written by an APRN or PA.<br>• Quantity in **both numeric and written words** (`#30 (Thirty)`).<br>• A blank **`WET SIGNATURE IN INK REQUIRED:`** line (`no digital signature image stamped`). |
+| **Step 2: Provider Prints & Manually Signs in Ink** | Prescriber | 1. Prints the PF1 prescription PDF onto **Oklahoma OBNDD-compliant tamper-resistant security prescription paper**.<br>2. **Manually signs the physical paper in indelible ink** (`21 CFR § 1306.05(d)` — in the same manner the provider would sign a check or legal document). | Must be a **manual wet-ink signature** (never a rubber stamp or pre-printed digital graphic on a controlled substance paper script). |
+| **Step 3: Clinic Faxes the Signed Prescription to the Pharmacy** | Clinic Staff / MA | 1. Scans/faxes the manually wet-signed prescription to the pharmacy's prescription fax number (either via the clinic's physical fax/scanner or by uploading the scan to PF1's **📠 Send Advance Prep Fax** queue). | Includes the advance-prep notice:<br>***"ADVANCE FACSIMILE OF WET-SIGNED CONTROLLED PRESCRIPTION TO EXPEDITE PREPARATION (21 CFR § 1306.11(a)) — PATIENT HAS BEEN GIVEN THE PHYSICAL WET-SIGNED ORIGINAL TO PRESENT AT PICKUP."*** |
+| **Step 4: Patient Brings Physical Wet-Signed Original to Pharmacy** | Patient | 1. Clinic hands the physical, wet-signed original tamper-resistant prescription to the patient at checkout.<br>2. Patient drives to the pharmacy (where the medication is already prepared from the Step 3 fax) and hands the physical original to the pharmacist. | Eliminates waiting at the pharmacy while satisfying `21 CFR § 1306.11(a)` physical original presentation. |
+| **Step 5: Pharmacist Compares Original with Fax & Dispenses** | Pharmacist | 1. Pharmacist compares the patient's physical wet-signed original against the clinic's advance fax.<br>2. Verifies all DEA/OBNDD fields match, retains the physical wet-signed original in the pharmacy's controlled substance file, and dispenses the medication (`63 O.S. § 2-309(A)(7)`). | 100% DEA (`21 CFR § 1306.11(a)` / `§ 1306.21(a)`) and Oklahoma OBNDD (`63 O.S. § 2-309(A)(7)`) compliant with **`$0` software/API fees**. |
+
+---
+
+## 12. Related Documentation
+- [`PracticeForceOneOklahomaPharmacyClearinghouse.md`](file:///c:/Users/ptm/OneDrive/Documents/GitHub/PracticeForceOne.wiki/PracticeForceOneOklahomaPharmacyClearinghouse.md) — Oklahoma OBNDD, PMP AWARxE, Bamboo Health PMP Gateway & Surescripts Registration Guide.
 - [`ErxRoutes.script`](file:///c:/Users/ptm/OneDrive/Documents/GitHub/ArchitectsCompanion/jac2024/app/com/claimsprocessing/util/ErxRoutes.script) — PF1 eRx Router, Drug Interaction Screening, and `CF-16` Medication Promotion.
 - [`RxPrescribingRoutes.script`](file:///c:/Users/ptm/OneDrive/Documents/GitHub/ArchitectsCompanion/jac2024/app/com/claimsprocessing/util/RxPrescribingRoutes.script) — Structured SIG, Formulary, Transmission Log, `rx_provider_credentials` & `provider_obndd_registrations`.
 - [`PmpRoutes.script`](file:///c:/Users/ptm/OneDrive/Documents/GitHub/ArchitectsCompanion/jac2024/app/com/claimsprocessing/util/PmpRoutes.script) — Oklahoma 63 O.S. § 2-309D Three-Entity PMP Workflow (`pmp_review`, `pmp_report`, `pmp_interpretation`).
+- [`FaxRoutes.script`](file:///c:/Users/ptm/OneDrive/Documents/GitHub/ArchitectsCompanion/jac2024/app/com/claimsprocessing/util/FaxRoutes.script) — PF1 Inbound/Outbound Fax Queue (`/api/fax-documents`) & Failure Triage Engine.
 
 
 
 
+
+
+
+
+---
+
+### 11.6 Why Third-Party EPCS Vendors (MDToolbox, ScriptSure, DoseSpot, DrFirst) Refuse to Accept a Composed Script from PF1 Without a `$15,000+` Audit — and How `UC-RX-08` (Provider Signature Specimen Box + Native PDF Engine) Solves It
+
+#### 11.6.1 The Federal DEA `21 CFR § 1311.120(b)` & Surescripts "Prescribing UI" Rule (Why MDToolbox Rejects Composed Scripts from Uncertified EHRs)
+When an EHR like PracticeForceOne asks an EPCS aggregator (**MDToolbox**, **ScriptSure**, **DoseSpot**, **DrFirst Rcopia**, **NewCrop**) to accept a **composed prescription (`NewRx` drug, strength, Sig, quantity, refills)** via REST API from PF1's native Encounter UI, every vendor enforces the same federal regulatory barrier:
+1. **Why MDToolbox Will Not Accept the Script from PF1**:
+   - Under **DEA `21 CFR § 1311.120(b)` & `§ 1311.300`** and **Surescripts Aggregator Certification**, the specific software screen where the prescriber selects the drug, enters the quantity/Sig, and views Drug-Drug/Drug-Allergy (`DUR`) interaction alerts is legally part of the **Audited EPCS Application**.
+   - Unless the host EHR (`PracticeForceOne`) pays **`$15,000 – $25,000+`** for a formal Surescripts + DEA Part 1311 Third-Party Cryptographic & Workflow Audit, third-party EPCS vendors are **prohibited from accepting a pre-composed prescription order via API**.
+   - In their low-cost/SSO tiers (`$700` MDToolbox or `$5,000+` ScriptSure iFrame), the vendor will **only** accept **Patient Demographics** from the EHR and forces the doctor to compose, search the drug, type the Sig, and sign the script inside the vendor's external iFrame/portal.
+
+| DEA Schedule II (`EPCS`) Vendor | Accepts Native EHR Script Payload (`NewRx` via API) Without `$15K+` Audit? | What Their Basic SSO / Integration Tier Accepts | Vendor SOW / Certification Cost to Accept Native Scripts |
+| :--- | :---: | :--- | :--- |
+| **MDToolbox-Rx** | **❌ NO** | Patient Demographics only; doctor must compose & sign inside MDToolbox UI | **`$15,000+`** DEA Part 1311 + Surescripts EHR Audit (or `$700` for MDToolbox UI iFrame) |
+| **ScriptSure (DAW Systems)** | **❌ NO** | Standalone web portal (`$35–$45/mo`) or embedded iFrame (`$5,000+` SOW) | **`$5,000 – $15,000+`** EHR Vendor SOW |
+| **DoseSpot** | **❌ NO** | OAuth2 SSO Jump into DoseSpot prescribing iFrame | **`$10,000 – $25,000+`** + `$2,500/mo` minimum |
+| **DrFirst (`Rcopia` / `iPrescribe`)** | **❌ NO** | Standalone iPhone app (`iPrescribe`, `$35–$50/mo`) or `Rcopia` iFrame | **`$10,000 – $25,000+`** Enterprise SOW |
+| **NewCrop (FDB)** | **❌ NO** | XML/SSO post into NewCrop prescribing screen | **`$10,000+`** + FDB MedKnowledge license |
+| **PF1 Native Engine (`UC-RX-02`, `UC-RX-07`, `UC-RX-08`)** | **✅ YES (100% Composed Inside PF1)** | **Non-DEA**: Direct eFax PDF with stored provider signature (`OAC 535:15-3-11`). **DEA `C-II`–`C-V`**: 5-Step Print + Wet-Sign + Advance Prep Fax (`21 CFR § 1306.11(a)`). | **`$0` Upfront / `$0` Audit Fee** |
+
+---
+
+#### 11.6.2 Use Case `UC-RX-08`: Printable Provider Signature Specimen Box Form + Auto-Embedded Signature on Non-DEA Direct Pharmacy Faxes (`OAC 535:15-3-11`)
+
+To eliminate per-script printing and manual signing for **Non-DEA (Non-Controlled Legend & Compounded) prescriptions** while remaining 100% compliant with **Oklahoma Board of Pharmacy `OAC 535:15-3-11`** and **Federal DEA `21 CFR § 1306.05(d)`**:
+
+1. **Step 1 — Print the Calibrated Provider Signature Specimen Form (`GET /api/erx/providers/signature-specimen-sheet`)**:
+   - In the Encounter CF eRx modal (`🖨️📠 Wet-Sign Rx & Advance Fax`), the clinic clicks **`🖨️ Print Signature Capture Box Form`**.
+   - PF1 generates a 1-page XHTML + Server-Rendered Binary PDF (`PdfRenderer.renderXhtml`) containing:
+     - Provider's Full Name, Credentials, NPI, Oklahoma License #, DEA #, and Oklahoma OBNDD #.
+     - A high-contrast **`3.5 in × 1.0 in` Calibrated Black-Bordered Signature Capture Box** (`Scanner Calibration ID: PF1-SIG-SPECIMEN-<NPI>`).
+     - The statutory `OAC 535:15-3-11` authorization and `21 CFR § 1306.05(d)` DEA boundary attestation.
+2. **Step 2 — Provider Signs in Black Ink & Clinic Scans/Uploads Specimen (`POST /api/erx/providers/signature-specimen`)**:
+   - The provider signs inside the calibration box in black ink once during onboarding.
+   - The clinic scans/photographs the box and selects the image file (`PNG`/`JPG`/`WebP`) in the **`📤 Upload Scanned Signature`** input.
+   - PF1 stores the base64 `data:image/...` signature specimen in `rx_provider_credentials` (`ON CONFLICT (practice_id, provider_id) DO UPDATE`).
+3. **Step 3 — Automatic Statutory Routing by Drug Schedule & Delivery Mode (`MdToolboxErxAdapter.executeWetSignPrintAndFaxWorkflow`)**:
+   - **Case A: Non-DEA Prescription + Direct Pharmacy eFax (`!isControlled && sendAdvanceFax == true`)**:
+     - PF1 automatically embeds the provider's stored scanned wet-signature image (`<img src="data:image/png;base64,..." />`) on the prescription signature line, stamps *"PRESCRIBER AUTHENTICATED FACSIMILE SIGNATURE (OKLAHOMA OAC 535:15-3-11 NON-CONTROLLED EFAX)"*, renders the `application/pdf` binary via `PdfRenderer.renderXhtml`, and queues the fax in `fax_documents` to any of the **456 Greater OKC Metro pharmacies**.
+   - **Case B: DEA Schedule II–V Controlled Substance (`isControlled == true`) OR Printed Paper Handed to Patient (`sendAdvanceFax == false`)**:
+     - PF1 **strictly suppresses** the stored signature image and prints the blank manual wet-ink signature line (`X _____________________________________________`) required by `21 CFR § 1306.05(d)`.
+4. **Step 4 — Server-Side Binary PDF Download (`GET /api/erx/prescriptions/{id}/pdf`)**:
+   - Clicking **`📄 Download Industry Rx PDF`** downloads the exact `8.5" × 11"` `application/pdf` binary (`Oklahoma_Rx_<RxId>.pdf`) rendered server-side by `PdfRenderer.renderXhtml` (`openhtmltopdf-pdfbox-1.0.10.jar`).
