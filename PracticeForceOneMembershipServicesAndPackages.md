@@ -10,33 +10,96 @@
 
 ---
 
-## 1. Executive Summary & Sidebar Navigation Map
+## 1. What This System Is: Business Need, Core Use Cases & How Users Accomplish It
 
-PracticeForceOne provides a unified, multi-entity **Membership Services, Relaunch Rooms, Service Catalog & Cyclical Billing Engine** supporting **ReCenter Oasis** (luxury cash-pay aesthetics, brow/lash artistry, head spa, scalp restoration, and wellness lounge) and **ReCenter Medical** (concierge primary care, metabolic weight management, hormone optimization, sexual wellness, and regenerative therapies), including the co-branded **ReCenter Circle × Kalidy Kia** corporate partner ecosystem.
+### 1.1 Business Purpose & The Problem It Solves
+Modern hybrid clinics like **ReCenter Oasis** (cash-pay luxury aesthetics, brow/lash artistry, Japanese head spa, hair restoration, and IV/recovery lounge) and **ReCenter Medical** (concierge primary care, metabolic weight management, hormone optimization, sexual health, and regenerative medicine) cannot operate effectively on traditional insurance-only EHRs or standalone med-spa point-of-sale tools:
+- **Traditional EHRs** understand CPT codes and insurance claims, but have no concept of **monthly recurring memberships (`$59`–`$499/mo`)**, **non-rollover monthly service credits**, **neurotoxin unit banking (`10u/mo` + `$8/unit` member overage)**, **8-week clinical brow lamination lockouts**, **corporate partner subsidies (`ReCenter Circle × Kalidy Kia`)**, or **discreet hospitality room signage**.
+- **Standalone Spa POS Apps** cannot link membership entitlements to **clinical encounters, lot-tracked injectables/hormone pellets, lab prerequisites, provider prescribing (`GLP-1` / `HRT`), itemized patient statements, or GAAP / ASC 606 Deferred Revenue accounting**.
 
-### 1.1 Where to Access in the PracticeForceOne Left Sidebar
+The **PracticeForceOne Services, Relaunch Rooms, Membership Packages & Cyclical Billing Hub** (`/ui/recenter-services.html` and its companion Custom Forms) solves five core business needs in a single platform:
+1. **Recurring Membership Revenue & Automated Cyclical Patient Statements**: Turns episodic visits into predictable monthly recurring revenue (`MRR`) across **26 membership tiers** (`9` program families), automatically generating itemized monthly patient statements (`MEM-STM-*`) and multi-stage retention/autopay reminders.
+2. **Real-Time Entitlement & Clinical Cadence Enforcement**: Tracks each member's live balances—monthly expiring credits, quarterly treatment/retail credits (`$75` / `$50`), banked neurotoxin units (`Circle Muse`), annual primary-care/telehealth visit counters, and 8-week safety lockouts (`Brow Luxe`)—without manual spreadsheets.
+3. **Discreet Hospitality Signage Paired with Clinical Room Routing**: Maps all **64 services** (`27` Oasis + `37` Medical) to **13 physical rooms** (`Room 1`–`Room 12` + `Dedicated` Pelvic Wellness Suite), displaying luxury guest-facing suite names (`Suite 9 — Private Care Suite`, `Suite 7 — Medical Wellness`) to patients while routing staff by internal clinical function (`Hormone + Sexual Health`, `Primary Care + Weight Loss`).
+4. **Margin-Protected Clinical & Commercial Guardrails**: Enforces structural margin protections—such as separating medical supervision (`$249/mo` *Medical Access*) from drug cost (`$399/mo` *All-Inclusive*) in GLP-1 weight management, and preventing high-cost biologics (*Exosomes*, *PRP*, *Alma TED*) from being given away as unlimited base perks.
+5. **Automated GAAP / ASC 606 Deferred Revenue Accounting**: Automatically posts monthly membership collections into **Unearned / Deferred Revenue Liability (`2310`–`2340`)** and recognizes earned revenue (`4000`–`4080`) across the **103-account ReCenter Medical LLC Chart of Accounts** when services are delivered or non-rollover credits expire.
+
+---
+
+### 1.2 Core Business Use Cases (`UC-MEM-01` – `UC-MEM-08`)
+
+| Use Case ID | Business Scenario | How PracticeForceOne Executes It |
+| :--- | :--- | :--- |
+| **`UC-MEM-01`** | **Front-Desk or Post-Consult Membership Enrollment** | Staff selects the patient and desired tier (e.g., *Glow Signature `$199/mo`*, *Circle Muse `$119/mo`*, or *Kalidy Circle Plus `$149/mo`*) in **Tab 3** of the Hub and clicks **`+ Enroll & Issue Cycle #1 Statement`**. PF1 immediately activates the entitlement ledger, posts `DR 1060 / CR 2310..2340`, creates statement `MEM-STM-*-C01`, and schedules the cycle's automated reminders. |
+| **`UC-MEM-02`** | **Monthly Cyclical Billing & Statement Generation** | On renewal day (or via **`Run Next Monthly Billing & Statement Cycle`** in **Tab 4**), PF1 drafts the monthly fee, expires any unused prior-month non-rollover credit (`expiredPriorCredits = 1`), refreshes the new month's credit (`1`), increments `Circle Muse` by `+10u` (or quarterly credits on cycles `1, 4, 7, 10`), and issues a new itemized `MEM-STM-*` statement into **Patient Statements CF**. |
+| **`UC-MEM-03`** | **"Use-It-Or-Lose-It" Expiring Credit Retention** | Seven days before cycle end (**Day 23**), PF1 queues an **`EXPIRING_BENEFIT_7D`** notification reminding the member that their monthly facial, brow, head-spa, or wellness credit does not roll over and prompting them to book `Room 1`, `Room 5`, or `Room 12`. |
+| **`UC-MEM-04`** | **Circle Muse Neurotoxin Unit Banking & `$8/u` Overage Checkout** | A *Circle Muse (`$119/mo`)* member accrues `10u/month` into `tox_units_banked`. When receiving `44u` of Botox/Dysport in `Room 12`, the injector/concierge uses the **Circle Muse Calculator (Tab 5)** or clicks **`Redeem 10u Tox` (Tab 3)**: `30u` banked units are applied at `$0`, and the remaining `14u` overage is billed at the locked **`$8.00/unit` member rate (`$112.00`)** instead of `$10.00/unit` retail (`$440.00`). |
+| **`UC-MEM-05`** | **Brow Luxe 8-Week Lamination Clinical Safety Lockout** | When a *Brow Luxe (`$89/mo`)* member receives a Brow Lamination in `Room 12`, staff clicks **`Record 8-Wk Lamination`**. PF1 sets `lamination_next_eligible_date = Today + 56 days`, routing the intermediate month's visit to the *Brow Shaping + Tint + Peptide Mask* maintenance ritual to protect brow hair integrity. |
+| **`UC-MEM-06`** | **Discreet Room Scheduling & Printable Guest Menus** | When booking sensitive services (*Female/Male Hormone Pellets*, *P-Shot*, *O-Shot*, *GAINSWave* in `Room 9`, or *Emsella* in `Dedicated`), PF1 displays **`Private Care Suite`** / **`Pelvic Wellness Suite`** (`Highest` privacy) on patient-facing screens while showing clinical prep instructions to staff. Staff can also print clean Oasis or Medical menus via **`Print Menu / Report`**. |
+| **`UC-MEM-07`** | **Two-Track GLP-1 Metabolic Weight Management** | Clinicians enroll weight-loss patients into either **Track 1 — Medical Access (`$249/mo`)** (consults, titration, body composition, B12/Lipo-Mino boost; medication billed separately) or **Track 2 — All-Inclusive (`$399/mo`)** (includes starter/maintenance GLP-1 protocol when clinically eligible, with dose-tier surcharges for higher doses). |
+| **`UC-MEM-08`** | **Kalidy Kia Corporate Partner & Household Add-On Billing** | Staff enrolls Kalidy Kia employees/customers into *ReCenter Circle × Kalidy Kia* tiers (`$79 / $149 / $239` or `Circle One/Black/Elite $99 / $199 / $299`) with optional adult household add-ons (`$69 / $179 / $279`) and partner affiliation code (`KALIDY-KIA`), tracking partner deferred liability (`2330`) and subsidy income (`4080`). |
+
+---
+
+### 1.3 Step-by-Step User Guide: How Each Role Uses the System
+
+#### A. Front Desk / Guest Concierge
+1. **Open the Hub**: In the left sidebar, click **Revenue ➔ Services & Memberships Hub** (or **Admin ➔ Services & Memberships Hub**).
+2. **Lookup Rooms & Print Guest Menus**:
+   - Click **Tab 1 (`Relaunch Rooms & Signage`)** to verify which suite sign corresponds to a patient's appointment.
+   - Click **Tab 2 (`Services & Printable Menus`)**, filter by **ReCenter Oasis** or **ReCenter Medical** (or a specific category like *Advanced Facials* or *IV Therapy*), and click **`Print Menu / Report`** in the top-right to hand a printed menu to a guest.
+3. **Enroll a Patient in a Membership**:
+   - Click **Tab 3 (`Membership Packages & Enrollment`)**.
+   - In the **Live Patient Membership Enrollment** bar at the top, select the **Patient**, select the **Membership Tier** (any of the 26 tiers), enter an optional **Partner Code** (e.g., `KALIDY-KIA`), and click **`+ Enroll & Issue Cycle #1 Statement`**.
+   - The patient immediately appears in the **Active Patient Memberships & Entitlement Ledger**, KPI Cards 4–6 update with live MRR and collected revenue, and Cycle `#1` statement `MEM-STM-*` is generated.
+
+#### B. Aesthetician / Nurse / Clinical Provider
+1. **Verify Active Member Benefits & Clinical Guardrails**:
+   - In **Tab 2 (`Services`)** or **Tab 3 (`Membership Packages`)**, review the service's **Clinical & Commercial Guardrail** (e.g., retinoid pause before waxing, lab requirement before high-dose Vitamin D or HRT pellets, Fitzpatrick check before IPL/LHR).
+2. **Redeem Neurotoxin Units or Record 8-Week Brow Lamination**:
+   - For **Circle Muse (`$119/mo`)** injectable visits in `Room 12`: Open **Tab 5** to calculate exact banked vs. `$8/unit` overage charges in the **Interactive Circle Muse Checkout Calculator**, and click **`Redeem 10u Tox`** next to the patient in **Tab 3** to deduct banked units.
+   - For **Brow Luxe (`$89/mo`)** visits in `Room 12`: Click **`Record 8-Wk Lamination`** next to the patient in **Tab 3** to lock brow lamination for 56 days and schedule the `LAMINATION_CADENCE_READY` alert.
+
+#### C. Billing Specialist / Practice Manager
+1. **Run Monthly Cyclical Billing & Statements**:
+   - Open **Tab 4 (`Cyclical Statements & Reminders Engine`)**.
+   - Click **`Run Next Monthly Billing & Statement Cycle`** (or click **`+ Next Statement Cycle`** on a single member in Tab 3).
+   - Review the newly created `MEM-STM-*` row in the **Cyclical Membership Statements & ASC 606 Deferred Revenue Ledger**, verifying the billed amount, refreshed credits, expired non-rollover credits, and GL posting (`DR 1060 / CR 2310..2340`).
+2. **Manage Patient Statements & Dispatch Reminders**:
+   - Click **`Open Patient Statements CF`** (`/ui/cf.html?formType=statements_cf`) to view or print the patient's formal statement in the main Statements workbench.
+   - In the **Automated Patient Reminder Queue** at the bottom of **Tab 4**, review scheduled `STATEMENT_READY`, `EXPIRING_BENEFIT_7D` (*7-Day Use-It-Or-Lose-It*), and `UPCOMING_AUTOPAY_3D` notifications, or click **`Send Reminder Now`** to dispatch immediately via Patient Portal + Email/SMS.
+
+#### D. Practice Owner / CFO / Controller
+1. **Monitor Live MRR & Collected Cash**:
+   - Review the top KPI ribbon on `/ui/recenter-services.html` for real-time **Active Member Enrollments**, **Active Monthly Recurring Rev (Live MRR)**, and **Billed & Collected Revenue** (`$0.00` until live enrollments occur—never polluted by synthetic data).
+2. **Inspect the 103-Account Chart of Accounts & ASC 606 Postings**:
+   - Click **Tab 6 (`LLC Chart of Accounts & Workbook Pro-Forma`)** to review all **103 active GL accounts** (`1000`–`9020`, including `2310`–`2340` Deferred Membership Revenue and `4070`–`4080` Recognized Membership/Partner Revenue), or click **Revenue ➔ Enterprise Accounting** (`/ui/accounting-console.html`) in the left sidebar for full Trial Balance and P&L reporting.
+
+---
+
+### 1.4 Where to Access in the PracticeForceOne Left Sidebar
 
 | Sidebar Zone | Menu Item Label | Route / URL | Purpose |
 | :--- | :--- | :--- | :--- |
-| **Revenue** | **Services & Memberships Hub** | `/ui/recenter-services.html` | 6-tab operational command center for all 13 Relaunch Rooms, 64 Services & Printable Menus, 26 Membership Packages, Live Member Enrollment, Cyclical Statements (`MEM-STM-*`), Automated Reminders, Circle Muse Tox Bank Calculator, and 103-account LLC Chart of Accounts. |
+| **Revenue** | **Services & Memberships Hub** | `/ui/recenter-services.html` | 6-tab operational command center (with full left sidebar navigation) for all 13 Relaunch Rooms, 64 Services & Printable Menus, 26 Membership Packages, Live Member Enrollment, Cyclical Statements (`MEM-STM-*`), Automated Reminders, Circle Muse Tox Bank Calculator, and 103-account LLC Chart of Accounts. |
 | **Revenue** | **Membership Packages** | `/ui/cf.html?formType=membership_plans_cf` | Custom Form (`CF`) to search, create, or edit the 26 membership tiers, monthly fees, household add-ons, Tox Bank rules, quarterly credits, and SLAs. |
-| **Revenue** | **Statements** | `/ui/cf.html?formType=statements_cf` | Patient Statements CF where monthly cyclical membership statements (`MEM-STM-*`) and entitlement ledgers are tracked alongside standard visit statements. |
+| **Revenue** | **Statements** | `/ui/cf.html?formType=statements_cf&label=Statements%20CF&seed=%2Fui%2Fform-configs%2Fstatements-default.json` | Patient Statements CF where monthly cyclical membership statements (`MEM-STM-*`) and entitlement ledgers are tracked alongside standard visit statements. |
 | **Revenue** | **Deferred Revenue & Packages** | `/ui/cf.html?formType=acct_deferred_rev_cf` | ASC 606 Deferred Membership Liability (`2310`–`2340`) & Earned Revenue Recognition (`4070`, `4080`) workbench. |
 | **Revenue** | **Enterprise Accounting** | `/ui/accounting-console.html` | Full 103-account ReCenter Medical LLC General Ledger, Trial Balance, and Income Statement / Balance Sheet console. |
 | **Admin** | **Services & Memberships Hub** | `/ui/recenter-services.html` | Direct administrative shortcut to the 6-tab Command Center. |
-| **Admin** | **Services** | `/ui/cf.html?formType=clinical_services_cf` | Custom Form (`CF`) for all 64 Oasis & Medical services, room assignments (`Room 1`–`Room 12`, `Dedicated`), guest-facing signage, pricing basis, cadence, and clinical guardrails. |
+| **Admin** | **Services** | `/ui/cf.html?formType=clinical_services_cf&label=Services%20CF&seed=%2Fui%2Fform-configs%2Fclinical-services-default.json` | Custom Form (`CF`) for all 64 Oasis & Medical services, room assignments (`Room 1`–`Room 12`, `Dedicated`), guest-facing signage, pricing basis, cadence, and clinical guardrails. |
 | **Admin** | **Membership Packages** | `/ui/cf.html?formType=membership_plans_cf` | Custom Form (`CF`) for managing membership tier definitions. |
-| **Scheduling** | **Resource** | `/ui/cf.html?formType=resource_cf` | Custom Form (`CF`) for the **13 Relaunch Rooms + Discreet Signage Plan** (`Room 1`–`Room 12` + `Dedicated` Pelvic Wellness Suite). |
+| **Scheduling** | **Resource** | `/ui/cf.html?formType=resource_cf&label=Resource%20CF&seed=%2Fui%2Fform-configs%2Fresource-default.json` | Custom Form (`CF`) for the **13 Relaunch Rooms + Discreet Signage Plan** (`Room 1`–`Room 12` + `Dedicated` Pelvic Wellness Suite). |
 
-### 1.2 Deep-Dive Walkthrough of the Services & Memberships Hub (`/ui/recenter-services.html`)
+### 1.5 Deep-Dive Walkthrough of the Services & Memberships Hub (`/ui/recenter-services.html`)
 
-The **Services & Memberships Hub** (`/ui/recenter-services.html`, accessible from **Revenue ➔ Services & Memberships Hub** or **Admin ➔ Services & Memberships Hub**) is the central operational command center for clinic leadership, front-desk concierges, and billing staff:
+The **Services & Memberships Hub** (`/ui/recenter-services.html`, accessible from **Revenue ➔ Services & Memberships Hub** or **Admin ➔ Services & Memberships Hub**) renders inside the standard PracticeForceOne application shell with the persistent **left-hand navigation sidebar** (`#sidebar`) and includes:
 
 1. **Top Hero Banner & Quick-Launch CF Bar**:
-   - **Rooms CF** (`/ui/cf.html?formType=resource_cf`): Opens the Custom Form editor for the 13 Relaunch Rooms and guest-facing signage.
-   - **Services CF** (`/ui/cf.html?formType=clinical_services_cf`): Opens the Custom Form editor for the 64 clinical and aesthetic services.
-   - **Memberships CF** (`/ui/cf.html?formType=membership_plans_cf`): Opens the Custom Form editor for the 26 membership tiers.
-   - **Patient Statements CF** (`/ui/billing-statements-cf.html`): Opens the Patient Statements workbench.
+   - **Rooms CF** (`/ui/cf.html?formType=resource_cf&label=Resource%20CF&seed=%2Fui%2Fform-configs%2Fresource-default.json`): Opens the Custom Form editor for the 13 Relaunch Rooms and guest-facing signage.
+   - **Services CF** (`/ui/cf.html?formType=clinical_services_cf&label=Services%20CF&seed=%2Fui%2Fform-configs%2Fclinical-services-default.json`): Opens the Custom Form editor for the 64 clinical and aesthetic services.
+   - **Memberships CF** (`/ui/cf.html?formType=membership_plans_cf&label=Membership%20Packages%20CF`): Opens the Custom Form editor for the 26 membership tiers.
+   - **Patient Statements CF** (`/ui/cf.html?formType=statements_cf&label=Statements%20CF&seed=%2Fui%2Fform-configs%2Fstatements-default.json`): Opens the Patient Statements CF workbench.
    - **Print Menu / Report**: Formats whichever tab is currently active into a clean, print-ready guest menu or executive report.
 
 2. **Six Live Operational KPI Cards (Zero Synthetic Financial Actuals)**:
