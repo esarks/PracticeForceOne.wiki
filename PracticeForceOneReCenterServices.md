@@ -342,7 +342,7 @@ flowchart LR
 
 ### 9.2 What Appears on Every Monthly Patient Membership Statement (`patient_statements`)
 
-Each monthly cycle generates an official `patient_statements` row (`statement_type = 'MEMBERSHIP_CYCLICAL'`, `statement_number = 'MEM-STM-<MEMBER>-C0<N>'`) that surfaces both in **Billing Statements CF (`/ui/billing-statements-cf.html`)** and in the **ReCenter Services & Memberships Hub (`/ui/recenter-services.html` — Tab 4)**:
+Each monthly cycle generates an official `patient_statements` row (`statement_type = 'MEMBERSHIP_CYCLICAL'`, `statement_number = 'MEM-STM-<MEMBER>-C0<N>'`) that surfaces both in **Billing Statements CF (`/ui/cf.html?formType=statements_cf`)** and in the **ReCenter Services & Memberships Hub (`/ui/recenter-services.html` — Tab 4)**:
 1. **Financial Charge & Autopay Settlement**:
    - `total_charges` / `total_payments` (`$59`–`$399/mo` + any `$69`–`$279` household adult add-on or `$8/unit` Circle Muse tox overage).
    - `billing_cycle_label`: e.g., `Cycle #2 — Glow Signature ($199.00/mo)` or `Cycle #3 — Circle Muse ($119.00/mo)`.
@@ -398,7 +398,7 @@ All database tables, columns, seeded catalogs, Custom Forms (`CF`), and backend 
     - `/ui/cf.html?formType=resource_cf` (`Relaunch Room + Signage Plan CF`)
     - `/ui/cf.html?formType=clinical_services_cf` (`Services & Room Catalog CF`)
     - `/ui/cf.html?formType=membership_plans_cf` (`ReCenter Membership Packages CF`)
-    - `/ui/billing-statements-cf.html` (`Patient Statements CF`)
+    - `/ui/cf.html?formType=statements_cf` (`Patient Statements CF`)
 
 ### 10.3 Pull Request Governance (`PR-1118`) & Verified Environment Parity (`DEV :8080` ➔ `INT :8090`)
 
