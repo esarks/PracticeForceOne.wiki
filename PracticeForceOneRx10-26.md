@@ -258,117 +258,119 @@ On **October 26, 2026**, PracticeForceOne registered its live Weno Exchange EZ D
 
 Directly querying Weno's live Oklahoma Pharmacy Directory (`/en/Pharmacy/DownloadResult?state=OK&pharmacy=all` — file `20261026_055850_utc_weno_pharmacy_full_OK_limit.csv`) shows **`1,053` pharmacies statewide in Oklahoma**, including **`310` pharmacies across the Greater Oklahoma City Metro Area** (`Oklahoma City`, `Yukon`, `Edmond`, `Norman`, `Moore`, `Mustang`, `Midwest City`, `Bethany`, `Warr Acres`, `The Village`, `Del City`, `El Reno`, `Newcastle`, `Guthrie`, `Shawnee`, `Choctaw`, `Harrah`, `Piedmont`, `Blanchard`, `Tuttle`, `Jones`).
 
-### 11.1 How Weno's Two Pharmacy Network Tiers Work
+### 11.1 How Weno's Two Pharmacy Network Tiers Work (and DEA Schedule II `C-II` Eligibility)
 
 Weno divides its **310 Greater OKC pharmacies** into two distinct routing tiers:
 
-| Weno Directory Tier | Greater OKC Count | Statewide OK Count | Transmission Mechanism | Non-Controlled (`Legend`) Rx Allowed? | Controlled Substances (`C-II`–`C-V` EPCS) Allowed? | Per-Rx Fee |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Tier A: `On_WENO = True` (`App = switch`)**<br>*(Direct Weno NCPDP EDI Switch)* | **37 Pharmacies** | **106 Pharmacies** | Direct computer-to-computer **NCPDP SCRIPT v2017071 EDI** straight into the pharmacy's dispensing queue | **✅ YES** | **✅ YES** *(Full DEA 21 CFR Part 1311 EPCS for Schedules II–V)* | **\$0.00** |
-| **Tier B: `On_WENO = False` (`App = online`)**<br>*(Weno-Verified Directory Pharmacies)* | **273 Pharmacies** | **947 Pharmacies** | Routed via **Weno's Verified Pharmacy Portal / Automated HIPAA eFax** | **✅ YES** | **❌ NO** *(DEA 21 CFR § 1311.100 prohibits EPCS-to-fax conversion)* | **First 100/mo free**, then **\$0.10/fax** |
-| **Combined Greater OKC Directory** | **310 Pharmacies** | **1,053 Pharmacies** | All 310 pharmacies are searchable and selectable inside Weno's `ComposeRx` screen | **✅ All 310 Pharmacies** | **37 Direct via Weno EPCS** *(+ 273 via PF1 Laser-Print & Wet-Sign)* | **\$0.00** |
-
-> **Why This Distinction Matters for ReCenter Oasis (`Yukon / Greater OKC`)**:
-> 1. **For Non-Controlled Prescriptions (`Legend` — e.g., Tretinoin, Semaglutide, Estradiol, Progesterone, Finasteride, Sildenafil, Zofran, Antibiotics)**:
->    * Providers can select **any of the 310 Greater OKC pharmacies** inside Weno's `ComposeRx` iFrame.
->    * If the pharmacy is `On_WENO = True` (e.g., any Walgreens, Fusion Medical, or Crescent ID Pharmacy), it arrives via direct NCPDP EDI.
->    * If the pharmacy is `On_WENO = False` (e.g., Integris Pharmacy Yukon, CVS, Walmart, Homeland, West Pointe Pharmacy, Conrad Marr Drug, or local compounding pharmacies), Weno automatically delivers the prescription via its Verified Pharmacy Portal / HIPAA eFax without the provider leaving the Weno screen.
-> 2. **For DEA Controlled Substances (`Schedules II–V` — e.g., Testosterone Cypionate `C-III`, Ketamine Troches `C-III`, Phentermine `C-IV`, Post-Procedure Oxycodone `C-II`)**:
->    * Federal DEA rule **`21 CFR § 1311.100`** requires end-to-end electronic NCPDP SCRIPT transmission for EPCS and strictly prohibits converting an electronic controlled-substance script into a fax.
->    * Therefore, inside Weno `ComposeRx`, **controlled substances (`C-II`–`C-V`) can be e-prescribed directly to any of the 37 `On_WENO = True` Greater OKC pharmacies** (including **all 35 Greater OKC Walgreens locations**—such as **Walgreens #04066 on Garth Brooks Blvd in Yukon**—plus **Fusion Medical** and **Crescent ID Pharmacy**).
->    * If a patient insists on filling a controlled substance at an `On_WENO = False` pharmacy (such as CVS, Walmart, or an off-Weno compounding pharmacy), the provider clicks PF1's built-in **`🖨️📠 Laser-Print Rx & Send Advance/Direct Pharmacy Fax`** button, which prints the tamper-resistant Oklahoma `63 O.S. § 2-309` prescription for wet ink signature and faxes it directly (`C-III`–`C-V` fax serves as original Rx under `21 CFR § 1306.21(a)`; `C-II` fax serves as advance preparation copy while patient presents wet-signed paper original at pickup under `21 CFR § 1306.11(a)`).
+| Weno Directory Tier | Greater OKC Count | Statewide OK Count | Transmission Mechanism | Non-Controlled (`Legend`) Rx Allowed? | Controlled `C-III`–`C-V` Allowed via Weno? | **DEA Schedule II (`C-II`) Allowed via Weno EPCS?** | Per-Rx Fee |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Tier A: `On_WENO = True` (`App = switch`)**<br>*(Direct Weno NCPDP EDI Switch)* | **37 Pharmacies** | **106 Pharmacies** | Direct computer-to-computer **NCPDP SCRIPT v2017071 EDI** straight into the pharmacy's dispensing queue | **✅ YES** | **✅ YES** | **🟢 YES — Direct Weno `C-II` EPCS**<br>*(All 37 Tier A Pharmacies)* | **\$0.00** |
+| **Tier B: `On_WENO = False` (`App = online`)**<br>*(Weno-Verified Directory Pharmacies)* | **273 Pharmacies** | **947 Pharmacies** | Routed via **Weno's Verified Pharmacy Portal / Automated HIPAA eFax** | **✅ YES** | **❌ NO** *(via Weno)* | **🔴 NO via Weno**<br>*(Must use PF1 Wet-Signed Paper + Advance Fax)* | **First 100/mo free**, then **\$0.10/fax** |
+| **Combined Greater OKC Directory** | **310 Pharmacies** | **1,053 Pharmacies** | All 310 pharmacies are searchable and selectable inside Weno's `ComposeRx` screen | **✅ All 310 Pharmacies** | **37 via Weno EPCS** *(+ 273 via PF1 Fax)* | **🟢 37 Direct via Weno `C-II` EPCS**<br>*(+ 273 via PF1 Wet-Signed Original)* | **\$0.00** |
 
 ---
 
-### 11.2 City-by-City Breakdown of the 310 Greater OKC Pharmacies in Weno's Directory
+### 11.1A 🎯 DEA Schedule II (`C-II`) Prescribing Choices Through Weno (Oklahoma & Federal Rules)
 
-| Greater OKC Metro City | Total Pharmacies in Weno Directory | `On_WENO = True` *(Direct NCPDP EDI + EPCS)* | `On_WENO = False` *(Weno Portal / Verified eFax — Non-Controlled)* |
+When prescribing a **DEA Schedule II (`C-II`)** medication (e.g., *Oxycodone HCl 5 mg*, *Hydrocodone/APAP 5/325 mg*, *Hydromorphone*, *Morphine*, *Fentanyl*, *Adderall / Mixed Amphetamine Salts*, *Lisdexamfetamine / Vyvanse*, *Methylphenidate*) at **ReCenter Oasis (`Yukon / Greater OKC`)**, here are your **exact legal & operational choices**:
+
+| Choice | Destination Pharmacy Type | How It Works in PF1 | DEA & Oklahoma Schedule II (`C-II`) Legal Rules Enforced |
+| :--- | :--- | :--- | :--- |
+| **🟢 CHOICE 1 (Recommended for Electronic `C-II`):<br>Direct Weno `C-II` EPCS to Any of the 37 `On_WENO = True` Greater OKC Pharmacies** | **Any of the 37 Tier A (`On_WENO = True`) Greater OKC Pharmacies:**<br>• **Yukon:** `Walgreens #04066` *(1099 Garth Brooks Blvd)*<br>• **OKC Metro:** All 34 other `Walgreens` stores + `Fusion Medical` *(7006 Broadway Ext)* + `Crescent Id Pharmacy` *(1111 N Lee Ave)* | 1. Click **`🌐 Weno EZ eRx ($400 iFrame)`** in PF1.<br>2. Select any `[ON-WENO]` pharmacy (e.g., `Walgreens #04066` in Yukon).<br>3. Select the `C-II` drug, enter `ID.me` 6-digit 2FA OTP, and transmit.<br>4. Script arrives electronically via **NCPDP SCRIPT v2017071** (`$0.00` fee) — **no paper needed**. | • **MD / DO Only (`63 O.S. § 2-312` & `59 O.S. § 567.3a`)**: In Oklahoma, **only an `MD` or `DO` physician** (e.g., *Orson P. Rodriguez, MD*) may sign a Schedule II (`C-II`) prescription. APRNs/CNPs and PAs are barred from Schedule II in Oklahoma.<br>• **Zero Refills (`21 CFR § 1306.12`)**: `Refills` is locked to `0`.<br>• **Oklahoma PMP Mandatory Check (`63 O.S. § 2-309D`)**: Must query Oklahoma PMP Gateway before signing.<br>• **DEA `21 CFR Part 1311` (`iBeta` Certified)**: Requires Weno EPCS (`$90/yr`) + `ID.me` 2FA (`$75` one-time) + Two-Person Access Control (`support@practiceforceone.com` Admin enables `MD` Prescriber). |
+| **🟡 CHOICE 2 (Fallback When Patient Insists on an `On_WENO = False` Pharmacy for `C-II`):<br>PF1 Tamper-Resistant Laser-Print + Wet Ink Signature + Advance Preparation Fax** | **Any of the 273 Tier B (`On_WENO = False`) Greater OKC Pharmacies:**<br>• e.g., `CVS`, `Walmart`, `Integris Pharmacy 4174`, `Homeland`, `West Pointe`, `Conrad Marr`, `United`, `Miller Drug`, `Apex` | 1. Because DEA **`21 CFR § 1311.100`** forbids Weno from converting a `C-II` EPCS into a fax, **do not route a `C-II` to an `On_WENO = False` pharmacy inside Weno**.<br>2. Instead, click PF1's **`🖨️📠 Laser-Print Rx & Send Advance/Direct Pharmacy Fax`** button.<br>3. Print the tamper-resistant Oklahoma `63 O.S. § 2-309` sheet, **sign in wet indelible ink**, hand the physical paper original to the patient, and optionally send an **Advance Fax** (`SRFax` / `RJ-11`) so the pharmacy starts preparing the medication while the patient drives over. | • **`21 CFR § 1306.11(a)` & `OAC 475:30-1-4(c)`**: For Schedule II (`C-II`), a faxed copy **only** serves as an **advance preparation copy**—the pharmacist **must** receive and verify the **physical, wet-signed paper original** from the patient at the counter before handing over the `C-II` medication.<br>• **Oklahoma `63 O.S. § 2-309(A)(5)` Statutory Exemption**: Recorded on the printed Rx sheet (e.g., destination pharmacy not enabled on clinic's direct EPCS switch / technological exception). |
+
+---
+
+### 11.2 City-by-City Breakdown of the 310 Greater OKC Pharmacies (with DEA Schedule II `C-II` Counts)
+
+| Greater OKC Metro City | Total Pharmacies in Weno Directory | **🟢 DEA Schedule II (`C-II`) via Weno EPCS (`On_WENO = True`)** | 📄 Non-Controlled Only via Weno (`On_WENO = False`) |
 | :--- | :---: | :---: | :---: |
-| **Oklahoma City** | **133** | **14** | 119 |
-| **Edmond** | **36** | **5** | 31 |
-| **Norman** | **30** | **2** | 28 |
-| **Midwest City** | **15** | **3** | 12 |
-| **Moore** | **15** | **2** | 13 |
-| **Yukon** *(ReCenter Oasis Pilot City)* | **12** | **1** | 11 |
-| **Shawnee** | **11** | **1** | 10 |
-| **Guthrie** | **7** | **1** | 6 |
-| **Del City** | **7** | **1** | 6 |
-| **Warr Acres** | **6** | **2** | 4 |
-| **Bethany** | **6** | **1** | 5 |
-| **The Village** | **6** | **1** | 5 |
-| **Mustang** | **5** | **1** | 4 |
-| **El Reno** | **5** | **1** | 4 |
-| **Choctaw** | **4** | **0** | 4 |
-| **Harrah** | **3** | **0** | 3 |
-| **Newcastle** | **2** | **1** | 1 |
-| **Blanchard** | **2** | **0** | 2 |
-| **Tuttle** | **2** | **0** | 2 |
-| **Jones** | **2** | **0** | 2 |
-| **Piedmont** | **1** | **0** | 1 |
-| **Greater OKC Metro Total** | **310** | **37** | **273** |
+| **Oklahoma City** | **133** | **🟢 14 Pharmacies (`C-II` EPCS Ready)** | 119 *(Non-Controlled via Weno; `C-II` via PF1 Wet-Signed Paper)* |
+| **Edmond** | **36** | **🟢 5 Pharmacies (`C-II` EPCS Ready)** | 31 *(Non-Controlled via Weno; `C-II` via PF1 Wet-Signed Paper)* |
+| **Norman** | **30** | **🟢 2 Pharmacies (`C-II` EPCS Ready)** | 28 *(Non-Controlled via Weno; `C-II` via PF1 Wet-Signed Paper)* |
+| **Midwest City** | **15** | **🟢 3 Pharmacies (`C-II` EPCS Ready)** | 12 *(Non-Controlled via Weno; `C-II` via PF1 Wet-Signed Paper)* |
+| **Moore** | **15** | **🟢 2 Pharmacies (`C-II` EPCS Ready)** | 13 *(Non-Controlled via Weno; `C-II` via PF1 Wet-Signed Paper)* |
+| **Yukon** *(ReCenter Oasis Pilot City)* | **12** | **🟢 1 Pharmacy (`Walgreens #04066` — `C-II` EPCS Ready)** | 11 *(Non-Controlled via Weno; `C-II` via PF1 Wet-Signed Paper)* |
+| **Shawnee** | **11** | **🟢 1 Pharmacy (`C-II` EPCS Ready)** | 10 *(Non-Controlled via Weno; `C-II` via PF1 Wet-Signed Paper)* |
+| **Guthrie** | **7** | **🟢 1 Pharmacy (`C-II` EPCS Ready)** | 6 *(Non-Controlled via Weno; `C-II` via PF1 Wet-Signed Paper)* |
+| **Del City** | **7** | **🟢 1 Pharmacy (`C-II` EPCS Ready)** | 6 *(Non-Controlled via Weno; `C-II` via PF1 Wet-Signed Paper)* |
+| **Warr Acres** | **6** | **🟢 2 Pharmacies (`C-II` EPCS Ready)** | 4 *(Non-Controlled via Weno; `C-II` via PF1 Wet-Signed Paper)* |
+| **Bethany** | **6** | **🟢 1 Pharmacy (`C-II` EPCS Ready)** | 5 *(Non-Controlled via Weno; `C-II` via PF1 Wet-Signed Paper)* |
+| **The Village** | **6** | **🟢 1 Pharmacy (`C-II` EPCS Ready)** | 5 *(Non-Controlled via Weno; `C-II` via PF1 Wet-Signed Paper)* |
+| **Mustang** | **5** | **🟢 1 Pharmacy (`C-II` EPCS Ready)** | 4 *(Non-Controlled via Weno; `C-II` via PF1 Wet-Signed Paper)* |
+| **El Reno** | **5** | **🟢 1 Pharmacy (`C-II` EPCS Ready)** | 4 *(Non-Controlled via Weno; `C-II` via PF1 Wet-Signed Paper)* |
+| **Newcastle** | **2** | **🟢 1 Pharmacy (`C-II` EPCS Ready)** | 1 *(Non-Controlled via Weno; `C-II` via PF1 Wet-Signed Paper)* |
+| **Choctaw** | **4** | 🔴 **0** *(Use Yukon/MWC Walgreens or PF1 Wet-Signed Paper)* | 4 |
+| **Harrah** | **3** | 🔴 **0** *(Use MWC Walgreens or PF1 Wet-Signed Paper)* | 3 |
+| **Blanchard** | **2** | 🔴 **0** *(Use Newcastle/Norman Walgreens or PF1 Wet-Signed Paper)* | 2 |
+| **Tuttle** | **2** | 🔴 **0** *(Use Mustang Walgreens or PF1 Wet-Signed Paper)* | 2 |
+| **Jones** | **2** | 🔴 **0** *(Use Edmond/OKC Walgreens or PF1 Wet-Signed Paper)* | 2 |
+| **Piedmont** | **1** | 🔴 **0** *(Use Yukon/NW OKC Walgreens or PF1 Wet-Signed Paper)* | 1 |
+| **Greater OKC Metro Total** | **310** | **🟢 37 Direct `C-II` EPCS Pharmacies** | **273 Non-Controlled Weno Pharmacies** |
 
 ---
 
-### 11.3 All 12 Pharmacies in **Yukon, OK (`73099` — ReCenter Oasis Pilot City)**
+### 11.3 All 12 Pharmacies in **Yukon, OK (`73099` — ReCenter Oasis Pilot City)** — Marked for DEA Schedule II (`C-II`)
 
-| # | Pharmacy Name | Street Address (Yukon, OK 73099) | Weno Status | Supported Prescriptions via Weno |
-| :---: | :--- | :--- | :--- | :--- |
-| **1** | **WALGREENS DRUG STORE #04066** | `1099 Garth Brooks Blvd, Yukon, OK 73099` | **✅ `On_WENO = True` (`switch`)** | **Both Controlled (`C-II`–`C-V` EPCS) & Non-Controlled (`Legend`)** via Direct NCPDP EDI |
-| **2** | **INTEGRIS PHARMACY 4174** | `1205 Health Center Pkwy Ste 115, Yukon, OK 73099` | 📄 `On_WENO = False` (`online`) | **Non-Controlled (`Legend`)** via Weno Verified Portal/eFax *(Controlled via PF1 Laser-Print)* |
-| **3** | **CVS PHARMACY #08312** | `201 S Mustang Rd, Yukon, OK 73099` | 📄 `On_WENO = False` (`online`) | **Non-Controlled (`Legend`)** via Weno Verified Portal/eFax *(Controlled via PF1 Laser-Print)* |
-| **4** | **CVS PHARMACY** | `1700 Garth Brooks Blvd, Yukon, OK 73099` | 📄 `On_WENO = False` (`online`) | **Non-Controlled (`Legend`)** via Weno Verified Portal/eFax *(Controlled via PF1 Laser-Print)* |
-| **5** | **CVS PHARMACY #06232** | `110 W Vandament Ave, Yukon, OK 73099` | 📄 `On_WENO = False` (`online`) | **Non-Controlled (`Legend`)** via Weno Verified Portal/eFax *(Controlled via PF1 Laser-Print)* |
-| **6** | **WALMART PHARMACY 10-0221** | `1200 Garth Brooks Blvd, Yukon, OK 73099` | 📄 `On_WENO = False` (`online`) | **Non-Controlled (`Legend`)** via Weno Verified Portal/eFax *(Controlled via PF1 Laser-Print)* |
-| **7** | **HOMELAND PHARMACY** | `2400 S Cornwell Dr, Yukon, OK 73099` | 📄 `On_WENO = False` (`online`) | **Non-Controlled (`Legend`)** via Weno Verified Portal/eFax *(Controlled via PF1 Laser-Print)* |
-| **8** | **WEST POINTE PHARMACY** | `520 S Mustang Rd, Yukon, OK 73099` | 📄 `On_WENO = False` (`online`) | **Non-Controlled (`Legend`)** via Weno Verified Portal/eFax *(Controlled via PF1 Laser-Print)* |
-| **9** | **CONRAD MARR DRUG** | `948 S Yukon Pkwy, Yukon, OK 73099` | 📄 `On_WENO = False` (`online`) | **Non-Controlled (`Legend`)** via Weno Verified Portal/eFax *(Controlled via PF1 Laser-Print)* |
-| **10** | **UNITED PHARMACY** | `901 S Cornwell, Yukon, OK 73099` | 📄 `On_WENO = False` (`online`) | **Non-Controlled (`Legend`)** via Weno Verified Portal/eFax *(Controlled via PF1 Laser-Print)* |
-| **11** | **MILLER DRUG** | `11101 Surrey Hills Blvd, Yukon, OK 73099` | 📄 `On_WENO = False` (`online`) | **Non-Controlled (`Legend`)** via Weno Verified Portal/eFax *(Controlled via PF1 Laser-Print)* |
-| **12** | **APEX PHARMACY** | `4400 Grant Blvd Ste 101, Yukon, OK 73099` | 📄 `On_WENO = False` (`online`) | **Non-Controlled (`Legend`)** via Weno Verified Portal/eFax *(Controlled via PF1 Laser-Print)* |
+| # | Pharmacy Name | Street Address (Yukon, OK 73099) | **DEA Schedule II (`C-II`) via Weno?** | `C-III`–`C-V` Controlled via Weno? | Non-Controlled (`Legend`) via Weno? |
+| :---: | :--- | :--- | :--- | :--- | :--- |
+| **1** | **WALGREENS DRUG STORE #04066** | `1099 Garth Brooks Blvd, Yukon, OK 73099` | **🟢 YES — Direct Weno `C-II` EPCS**<br>*(MD/DO + ID.me 2FA, Zero Paper)* | **🟢 YES — Direct Weno EPCS** | **✅ YES** *(Direct NCPDP EDI)* |
+| **2** | **INTEGRIS PHARMACY 4174** | `1205 Health Center Pkwy Ste 115, Yukon, OK 73099` | 🔴 **NO via Weno** *(Use PF1 Wet-Signed Original + Advance Fax)* | 🔴 **NO via Weno** *(Use PF1 Wet-Signed Fax)* | **✅ YES** *(Weno Verified eFax)* |
+| **3** | **CVS PHARMACY #08312** | `201 S Mustang Rd, Yukon, OK 73099` | 🔴 **NO via Weno** *(Use PF1 Wet-Signed Original + Advance Fax)* | 🔴 **NO via Weno** *(Use PF1 Wet-Signed Fax)* | **✅ YES** *(Weno Verified eFax)* |
+| **4** | **CVS PHARMACY** | `1700 Garth Brooks Blvd, Yukon, OK 73099` | 🔴 **NO via Weno** *(Use PF1 Wet-Signed Original + Advance Fax)* | 🔴 **NO via Weno** *(Use PF1 Wet-Signed Fax)* | **✅ YES** *(Weno Verified eFax)* |
+| **5** | **CVS PHARMACY #06232** | `110 W Vandament Ave, Yukon, OK 73099` | 🔴 **NO via Weno** *(Use PF1 Wet-Signed Original + Advance Fax)* | 🔴 **NO via Weno** *(Use PF1 Wet-Signed Fax)* | **✅ YES** *(Weno Verified eFax)* |
+| **6** | **WALMART PHARMACY 10-0221** | `1200 Garth Brooks Blvd, Yukon, OK 73099` | 🔴 **NO via Weno** *(Use PF1 Wet-Signed Original + Advance Fax)* | 🔴 **NO via Weno** *(Use PF1 Wet-Signed Fax)* | **✅ YES** *(Weno Verified eFax)* |
+| **7** | **HOMELAND PHARMACY** | `2400 S Cornwell Dr, Yukon, OK 73099` | 🔴 **NO via Weno** *(Use PF1 Wet-Signed Original + Advance Fax)* | 🔴 **NO via Weno** *(Use PF1 Wet-Signed Fax)* | **✅ YES** *(Weno Verified eFax)* |
+| **8** | **WEST POINTE PHARMACY** | `520 S Mustang Rd, Yukon, OK 73099` | 🔴 **NO via Weno** *(Use PF1 Wet-Signed Original + Advance Fax)* | 🔴 **NO via Weno** *(Use PF1 Wet-Signed Fax)* | **✅ YES** *(Weno Verified eFax)* |
+| **9** | **CONRAD MARR DRUG** | `948 S Yukon Pkwy, Yukon, OK 73099` | 🔴 **NO via Weno** *(Use PF1 Wet-Signed Original + Advance Fax)* | 🔴 **NO via Weno** *(Use PF1 Wet-Signed Fax)* | **✅ YES** *(Weno Verified eFax)* |
+| **10** | **UNITED PHARMACY** | `901 S Cornwell, Yukon, OK 73099` | 🔴 **NO via Weno** *(Use PF1 Wet-Signed Original + Advance Fax)* | 🔴 **NO via Weno** *(Use PF1 Wet-Signed Fax)* | **✅ YES** *(Weno Verified eFax)* |
+| **11** | **MILLER DRUG** | `11101 Surrey Hills Blvd, Yukon, OK 73099` | 🔴 **NO via Weno** *(Use PF1 Wet-Signed Original + Advance Fax)* | 🔴 **NO via Weno** *(Use PF1 Wet-Signed Fax)* | **✅ YES** *(Weno Verified eFax)* |
+| **12** | **APEX PHARMACY** | `4400 Grant Blvd Ste 101, Yukon, OK 73099` | 🔴 **NO via Weno** *(Use PF1 Wet-Signed Original + Advance Fax)* | 🔴 **NO via Weno** *(Use PF1 Wet-Signed Fax)* | **✅ YES** *(Weno Verified eFax)* |
 
 ---
 
-### 11.4 Complete List of All 37 `On_WENO = True` (Direct NCPDP EDI + DEA EPCS) Pharmacies in Greater OKC
+### 11.4 Complete List of All 37 Greater OKC Pharmacies Accepting **DEA Schedule II (`C-II`) Electronically Through Weno** (`On_WENO = True`)
 
-Every pharmacy below is live on Weno's direct NCPDP SCRIPT v2017071 switch (`On_WENO = True`, `App = switch`) and accepts **both Non-Controlled Legend prescriptions and DEA EPCS Controlled Substances (`C-II`–`C-V`)** electronically at **\$0.00 per transmission**:
+Every pharmacy in the table below is live on Weno's direct NCPDP SCRIPT v2017071 switch (`On_WENO = True`, `App = switch`) and is **certified to receive DEA Schedule II (`C-II`), Schedule III–V (`C-III`–`C-V`), and Non-Controlled Legend prescriptions electronically through Weno at \$0.00 per Rx**:
 
-| # | City | Pharmacy Name | Street Address | ZIP Code |
-| :---: | :--- | :--- | :--- | :--- |
-| **1** | **Yukon** | **WALGREENS DRUG STORE #04066** | `1099 GARTH BROOKS BLVD` | `73099-4104` |
-| **2** | **Mustang** | **WALGREENS DRUG STORE #07222** | `112 E STATE HIGHWAY 152` | `73064-4402` |
-| **3** | **El Reno** | **WALGREENS DRUG STORE #12027** | `1550 SW 27TH ST` | `73036-5852` |
-| **4** | **Bethany** | **WALGREENS DRUG STORE #01423** | `2316 N ROCKWELL AVE` | `73008-5852` |
-| **5** | **Warr Acres** | **WALGREENS DRUG STORE #03718** | `6350 N MACARTHUR BLVD` | `73122-7213` |
-| **6** | **Warr Acres** | **WALGREENS DRUG STORE #04673** | `5901 NW 39TH ST` | `73122-2015` |
-| **7** | **Oklahoma City** | **Fusion Medical** *(Wellness / Specialty)* | `7006 BROADWAY EXT` | `73116` |
-| **8** | **Oklahoma City** | **Crescent Id Pharmacy** *(Independent / Specialty)* | `1111 N. LEE AVE.` | `73103` |
-| **9** | **Oklahoma City** | **Walgreens Specialty Pharmacy (Community) #16515** | `519 NW 23RD ST` | `73103-1509` |
-| **10** | **Oklahoma City** | **WALGREENS DRUG STORE #05740** | `7930 NW EXPRESSWAY` | `73132-1559` |
-| **11** | **Oklahoma City** | **WALGREENS DRUG STORE #03668** | `7101 W HEFNER RD` | `73162-4503` |
-| **12** | **Oklahoma City** | **WALGREENS DRUG STORE #11095** | `5901 NW 122ND ST` | `73142-4231` |
-| **13** | **Oklahoma City** | **WALGREENS DRUG STORE #04111** | `12240 N MAY AVE` | `73120-6803` |
-| **14** | **Oklahoma City** | **WALGREENS DRUG STORE #04098** | `5120 N MAY AVE` | `73112-3504` |
-| **15** | **Oklahoma City** | **WALGREENS DRUG STORE #04895** | `2400 N MAY AVE` | `73107-2011` |
-| **16** | **Oklahoma City** | **WALGREENS DRUG STORE #02543** | `2345 N CLASSEN BLVD` | `73106-5804` |
-| **17** | **Oklahoma City** | **WALGREENS DRUG STORE #09582** | `8917 NE 23RD ST` | `73141-2245` |
-| **18** | **Oklahoma City** | **WALGREENS DRUG STORE #04011** | `2835 SW 29TH ST` | `73119-1701` |
-| **19** | **Oklahoma City** | **WALGREENS DRUG STORE #03643** | `9011 S PENNSYLVANIA AVE` | `73159-6932` |
-| **20** | **Oklahoma City** | **WALGREENS DRUG STORE #06109** | `1640 SW 119TH ST` | `73170-4908` |
-| **21** | **The Village** | **WALGREENS DRUG STORE #04784** | `2100 W BRITTON RD` | `73120-1506` |
-| **22** | **Edmond** | **WALGREENS DRUG STORE #07444** | `15100 N WESTERN AVE` | `73013-1108` |
-| **23** | **Edmond** | **WALGREENS DRUG STORE #03648** | `301 S SANTA FE AVE` | `73003-6329` |
-| **24** | **Edmond** | **WALGREENS DRUG STORE #04896** | `185 E 33RD ST` | `73013-4602` |
-| **25** | **Edmond** | **WALGREENS DRUG STORE #10094** | `2675 N KELLY AVE` | `73003-3337` |
-| **26** | **Edmond** | **WALGREENS DRUG STORE #06436** | `1400 E 2ND ST` | `73034-5321` |
-| **27** | **Midwest City** | **WALGREENS DRUG STORE #05967** | `1601 S AIR DEPOT BLVD` | `73110-5101` |
-| **28** | **Midwest City** | **WALGREENS DRUG STORE #09223** | `9950 SE 15TH ST` | `73130-5525` |
-| **29** | **Midwest City** | **WALGREENS DRUG STORE #03645** | `101 N MIDWEST BLVD` | `73110-4318` |
-| **30** | **Del City** | **WALGREENS DRUG STORE #03748** | `4300 SE 29TH ST` | `73115-3312` |
-| **31** | **Moore** | **WALGREENS DRUG STORE #05738** | `1229 N EASTERN AVE` | `73160-5860` |
-| **32** | **Moore** | **WALGREENS DRUG STORE #09375** | `1041 SW 19TH ST` | `73160-2806` |
-| **33** | **Norman** | **WALGREENS DRUG STORE #06477** | `615 W MAIN ST` | `73069-7062` |
-| **34** | **Norman** | **WALGREENS DRUG STORE #03647** | `100 12TH AVE NE` | `73071-5235` |
-| **35** | **Newcastle** | **WALGREENS DRUG STORE #10957** | `3232 TRI CITY DR` | `73065-6324` |
-| **36** | **Guthrie** | **WALGREENS DRUG STORE #10916** | `1621 S DIVISION ST` | `73044-5020` |
-| **37** | **Shawnee** | **WALGREENS DRUG STORE #04269** | `1427 N HARRISON AVE` | `74801-5245` |
+| # | City | Pharmacy Name | Street Address | ZIP Code | **DEA Schedule II (`C-II`) via Weno EPCS** |
+| :---: | :--- | :--- | :--- | :--- | :--- |
+| **1** | **Yukon** | **WALGREENS DRUG STORE #04066** | `1099 GARTH BROOKS BLVD` | `73099-4104` | **🟢 YES — Direct `C-II` EPCS** *(Closest to ReCenter Oasis)* |
+| **2** | **Mustang** | **WALGREENS DRUG STORE #07222** | `112 E STATE HIGHWAY 152` | `73064-4402` | **🟢 YES — Direct `C-II` EPCS** |
+| **3** | **El Reno** | **WALGREENS DRUG STORE #12027** | `1550 SW 27TH ST` | `73036-5852` | **🟢 YES — Direct `C-II` EPCS** |
+| **4** | **Bethany** | **WALGREENS DRUG STORE #01423** | `2316 N ROCKWELL AVE` | `73008-5852` | **🟢 YES — Direct `C-II` EPCS** |
+| **5** | **Warr Acres** | **WALGREENS DRUG STORE #03718** | `6350 N MACARTHUR BLVD` | `73122-7213` | **🟢 YES — Direct `C-II` EPCS** |
+| **6** | **Warr Acres** | **WALGREENS DRUG STORE #04673** | `5901 NW 39TH ST` | `73122-2015` | **🟢 YES — Direct `C-II` EPCS** |
+| **7** | **Oklahoma City** | **Fusion Medical** *(Wellness / Specialty)* | `7006 BROADWAY EXT` | `73116` | **🟢 YES — Direct `C-II` EPCS** *(Independent / Wellness)* |
+| **8** | **Oklahoma City** | **Crescent Id Pharmacy** *(Independent / Specialty)* | `1111 N. LEE AVE.` | `73103` | **🟢 YES — Direct `C-II` EPCS** *(Independent / Specialty)* |
+| **9** | **Oklahoma City** | **Walgreens Specialty Pharmacy (Community) #16515** | `519 NW 23RD ST` | `73103-1509` | **🟢 YES — Direct `C-II` EPCS** |
+| **10** | **Oklahoma City** | **WALGREENS DRUG STORE #05740** | `7930 NW EXPRESSWAY` | `73132-1559` | **🟢 YES — Direct `C-II` EPCS** |
+| **11** | **Oklahoma City** | **WALGREENS DRUG STORE #03668** | `7101 W HEFNER RD` | `73162-4503` | **🟢 YES — Direct `C-II` EPCS** |
+| **12** | **Oklahoma City** | **WALGREENS DRUG STORE #11095** | `5901 NW 122ND ST` | `73142-4231` | **🟢 YES — Direct `C-II` EPCS** |
+| **13** | **Oklahoma City** | **WALGREENS DRUG STORE #04111** | `12240 N MAY AVE` | `73120-6803` | **🟢 YES — Direct `C-II` EPCS** |
+| **14** | **Oklahoma City** | **WALGREENS DRUG STORE #04098** | `5120 N MAY AVE` | `73112-3504` | **🟢 YES — Direct `C-II` EPCS** |
+| **15** | **Oklahoma City** | **WALGREENS DRUG STORE #04895** | `2400 N MAY AVE` | `73107-2011` | **🟢 YES — Direct `C-II` EPCS** |
+| **16** | **Oklahoma City** | **WALGREENS DRUG STORE #02543** | `2345 N CLASSEN BLVD` | `73106-5804` | **🟢 YES — Direct `C-II` EPCS** |
+| **17** | **Oklahoma City** | **WALGREENS DRUG STORE #09582** | `8917 NE 23RD ST` | `73141-2245` | **🟢 YES — Direct `C-II` EPCS** |
+| **18** | **Oklahoma City** | **WALGREENS DRUG STORE #04011** | `2835 SW 29TH ST` | `73119-1701` | **🟢 YES — Direct `C-II` EPCS** |
+| **19** | **Oklahoma City** | **WALGREENS DRUG STORE #03643** | `9011 S PENNSYLVANIA AVE` | `73159-6932` | **🟢 YES — Direct `C-II` EPCS** |
+| **20** | **Oklahoma City** | **WALGREENS DRUG STORE #06109** | `1640 SW 119TH ST` | `73170-4908` | **🟢 YES — Direct `C-II` EPCS** |
+| **21** | **The Village** | **WALGREENS DRUG STORE #04784** | `2100 W BRITTON RD` | `73120-1506` | **🟢 YES — Direct `C-II` EPCS** |
+| **22** | **Edmond** | **WALGREENS DRUG STORE #07444** | `15100 N WESTERN AVE` | `73013-1108` | **🟢 YES — Direct `C-II` EPCS** |
+| **23** | **Edmond** | **WALGREENS DRUG STORE #03648** | `301 S SANTA FE AVE` | `73003-6329` | **🟢 YES — Direct `C-II` EPCS** |
+| **24** | **Edmond** | **WALGREENS DRUG STORE #04896** | `185 E 33RD ST` | `73013-4602` | **🟢 YES — Direct `C-II` EPCS** |
+| **25** | **Edmond** | **WALGREENS DRUG STORE #10094** | `2675 N KELLY AVE` | `73003-3337` | **🟢 YES — Direct `C-II` EPCS** |
+| **26** | **Edmond** | **WALGREENS DRUG STORE #06436** | `1400 E 2ND ST` | `73034-5321` | **🟢 YES — Direct `C-II` EPCS** |
+| **27** | **Midwest City** | **WALGREENS DRUG STORE #05967** | `1601 S AIR DEPOT BLVD` | `73110-5101` | **🟢 YES — Direct `C-II` EPCS** |
+| **28** | **Midwest City** | **WALGREENS DRUG STORE #09223** | `9950 SE 15TH ST` | `73130-5525` | **🟢 YES — Direct `C-II` EPCS** |
+| **29** | **Midwest City** | **WALGREENS DRUG STORE #03645** | `101 N MIDWEST BLVD` | `73110-4318` | **🟢 YES — Direct `C-II` EPCS** |
+| **30** | **Del City** | **WALGREENS DRUG STORE #03748** | `4300 SE 29TH ST` | `73115-3312` | **🟢 YES — Direct `C-II` EPCS** |
+| **31** | **Moore** | **WALGREENS DRUG STORE #05738** | `1229 N EASTERN AVE` | `73160-5860` | **🟢 YES — Direct `C-II` EPCS** |
+| **32** | **Moore** | **WALGREENS DRUG STORE #09375** | `1041 SW 19TH ST` | `73160-2806` | **🟢 YES — Direct `C-II` EPCS** |
+| **33** | **Norman** | **WALGREENS DRUG STORE #06477** | `615 W MAIN ST` | `73069-7062` | **🟢 YES — Direct `C-II` EPCS** |
+| **34** | **Norman** | **WALGREENS DRUG STORE #03647** | `100 12TH AVE NE` | `73071-5235` | **🟢 YES — Direct `C-II` EPCS** |
+| **35** | **Newcastle** | **WALGREENS DRUG STORE #10957** | `3232 TRI CITY DR` | `73065-6324` | **🟢 YES — Direct `C-II` EPCS** |
+| **36** | **Guthrie** | **WALGREENS DRUG STORE #10916** | `1621 S DIVISION ST` | `73044-5020` | **🟢 YES — Direct `C-II` EPCS** |
+| **37** | **Shawnee** | **WALGREENS DRUG STORE #04269** | `1427 N HARRISON AVE` | `74801-5245` | **🟢 YES — Direct `C-II` EPCS** |
+
 
