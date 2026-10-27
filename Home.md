@@ -178,6 +178,8 @@ This wiki contains comprehensive architectural, clinical, operational, and devel
 
 ## 💼 Strategic Analysis, Business Case & Legal
 
+* **[PracticeForceOnePracticeNow](PracticeForceOnePracticeNow)** — **PracticeForceOne vs. Practice Now (PatientNow / EnvisionNow / RxPhoto) Deep Dive, Pricing & Marketing Evaluation**: 14-domain architectural, clinical, financial, pricing/3-year TCO (`$22.8K` vs. `$88.1K`), and sales positioning comparison contrasting PatientNow's 3-codebase PE roll-up against PF1's single-schema continuum.
+* **[PracticeForceOneCommercialStrategyCurrent](PracticeForceOneCommercialStrategyCurrent)** — **Canonical Commercial Strategy & Evidence Ledger**: Multi-practice validation model across ReCenter Oasis and ReCenter Medical.
 * **[BusinessCase.md](BusinessCase.md)** — **Financial & Market Justification**: $40B+ TAM, 3,033% 5-year ROI, 18-36 month payback period, and 97% infrastructure cost savings.
 * **🎯 [CompetitiveAnalysis.md](CompetitiveAnalysis.md)** — **Market Landscape**: Competitive positioning against OutSystems, Mendix, Microsoft Power Apps, and Oracle APEX.
 * **⚖️ [PracticeForceOneLegal](PracticeForceOneLegal)** — **Legal, Regulatory & Go-Live Path**: HIPAA compliance, Business Associate Agreements (BAAs), Clearinghouse EDI (837/835), eRx/EPCS certification, and SOC 2 / HITRUST roadmap.
