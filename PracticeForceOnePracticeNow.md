@@ -145,20 +145,48 @@ PracticeForceOne replaces fragmented module tolls and external accounting softwa
 | **4. e-Prescribing & DEA Schedule II EPCS (36 mos)** | `$720` *(Weno Exchange nominal pass-through)* | `$10,800` (`$100/mo × 3 prescribers × 36` via DrFirst) | **`-$10,080`** |
 | **5. Accounting Software & ASC 606 CPA Reconciliation (36 mos)** | `$0` *(Native 103-Acct GL + auto ASC 606)* | `$19,800` (`$150/mo QBO + $400/mo bookkeeper CSV recon × 36`) | **`-$19,800`** |
 | **6. Payment Processing Spread Penalty (`$3.6M` 3-yr volume)** | `$0` *(Direct processor rates, 0% PF1 markup)* | `$9,000` *(~25 bps Payrix spread over 3 years)* | **`-$9,000`** |
-| **TOTAL 3-YEAR COST OF OWNERSHIP (TCO)** | **`$22,784`** | **`$88,100`** | **PF1 Saves `$65,316` (`74.1%` Lower TCO)** |
+| **7. Outbound Full EHI / Photo / Chart Export Fee (If Leaving)** | `$0` *(Self-service FHIR R4 / SQL / CSV / C-CDA)* | `$1,500` *(Tiered SFTP extraction fee via support)* | **`-$1,500`** |
+| **TOTAL 3-YEAR COST OF OWNERSHIP (TCO)** | **`$22,784`** | **`$89,600`** | **PF1 Saves `$66,816` (`74.6%` Lower TCO)** |
 
 ---
 
-## 5. Voice of the Customer: PatientNow Sentiment Analysis (G2, Capterra, BBB & Reddit)
+## 5. Client Data Extraction, Portability & Migration Assessment (`eClinicalWorks` vs. `PatientNow` vs. `PF1`)
+
+A critical operational question for any clinic owner or MSO is: ***"How easily can I extract my own client data—either for ongoing analytics or when migrating between platforms?"***
+
+In practice, extracting client data from **eClinicalWorks (`eCW`)** is straightforward because `eCW` is an ONC-certified medical EHR governed by federal Cures Act Information Blocking rules. Extracting data from **PatientNow ("Practice Now")**, by contrast, is significantly more restrictive, manual, and costly due to its non-standard POS/roll-up architecture.
+
+### 5.1 Three-Way Data Extraction & Portability Matrix
+
+| Data Portability Dimension | eClinicalWorks (`eCW`) *(Proven Easy Extraction)* | PatientNow ("Practice Now" — `Pro` / `Essentials` / `RxPhoto`) | PracticeForceOne (`PF1`) |
+| :--- | :--- | :--- | :--- |
+| **Regulatory Mandate & ONC Cures Act Posture** | **ONC Certified (`§ 170.315(b)(10)` EHI Export & `§ 170.315(g)(10)` FHIR R4):** Legally bound by 21st Century Cures Act Information Blocking regulations (`45 CFR Part 171`) to provide full, timely Electronic Health Information exports. | **Split / Non-Standard:** `PatientNow Essentials` (`EnvisionNow`) and `RxPhoto` are cash-pay spa/photo tools outside standard ONC ambulatory EHI certification. Even on `PatientNow Pro`, PatientNow's published policy states they **do not natively supply C-CDA exports or open migration API keys**. | **ONC Cures Act `§ 170.315(g)(10)` Verified (`21 / 21 Inferno Pass`):** Full native HL7 FHIR R4 Bulk Data `$export`, standard C-CDA, self-service CSV/JSON, and full tenant-scoped PostgreSQL SQL dump. |
+| **Self-Service Extraction vs. Vendor Ticket Gate** | **Self-Service Built-In:** Administrators can run direct **eBO (eClinicalWorks Business Optimizer)** queries, Registry Reports, C-CDA batch exports, and direct CSV/Excel demographic & billing extractions immediately without asking vendor permission. | **Gated Behind Paid Support Tickets:** Clinics **cannot** run a full self-service chart/photo export. You must email `customersuccess@patientnow.com`, select a **paid extraction tier**, sign an export scope agreement, and wait for their backend team to stage files. | **100% Self-Service + Zero Gatekeeping:** Instant UI/API export of all demographics, encounters, configurable forms (`CF`), photos, and 103-account GL balances at any time (`$0` fee). |
+| **Delivery Mechanism & Format** | Direct browser download, automated SFTP, standard **C-CDA XML**, **HL7 FHIR R4**, or clean relational **CSV / SQL** tables. | **Manual Key-File SFTP (`FileZilla`) Only:** PatientNow stages raw `.csv` tables and native `.pdf`/`.jpg`/`.png`/`.tiff` files onto a temporary SFTP server (accessible via SSH `.pem`/`.ppk` key file in `FileZilla`) that **automatically expires after 120 days**. | Direct browser export, REST/FHIR R4 API (`Bulk $export`), or automated encrypted cloud bucket sync. |
+| **Clinical Notes & Consent Completeness** | Complete structured SOAP notes, medications, allergies, problem lists, and scanned documents export cleanly with patient identifiers. | **The "Unfiled PDF" Trap:** Per PatientNow's official export documentation, encounter notes and consents are only exported as readable PDFs **if they were manually marked "Completed" and filed into the patient's `Documents` tab**. Unfiled or draft clinical templates export only as fragmented raw CSV text columns (or are omitted). | **100% Structured JSON + Rendered PDF Fidelity:** Every `CF` form submission (`engine_configs` + encounter payload) and signed consent is stored as both queryable JSONB and immutable audit-hashed records. |
+| **Clinical Photography (`RxPhoto` vs. Chart)** | Scanned images and clinical photos are indexed directly to the patient's `eCW` chart ID. | **3-Codebase Stitch Problem:** Because `RxPhoto` (cloud photo storage), `EnvisionNow` (POS/appointments), and `PatientNow Pro` (EMR) originated as separate products, exported `.jpg`/`.tiff` image folders frequently require custom cross-walk scripts to re-link before/after photos to specific encounter dates and injection lot numbers. | **Single-Schema Foreign-Key Integrity:** Every anatomical map (`cf-widget-anatomical-canvas.js`), before/after photo, and neurotoxin lot number shares the exact same `patient_id` and `encounter_id` in PostgreSQL. |
+| **Package, Unit-Bank & Unearned Liability Balances** | Standard insurance/patient AR aging reports export cleanly via CSV. | **High Reconciliation Friction:** Exporting remaining unredeemed package sessions, neurotoxin unit banks, and gift card liabilities from `EnvisionNow` / `PatientNow` requires pulling separate POS liability reports and manually auditing partially completed multi-session packages. | **Exact Double-Entry Sub-Ledger Export:** Exports exact per-patient **ASC 606 Deferred Revenue (`Accounts 2310–2340`)**, neurotoxin unit-bank balances, and `MEM-STM-*` statement history to the penny. |
+| **Extraction Cost** | **`$0`** for self-service reports / standard C-CDA & EHI exports. | **Multi-Tiered Extraction Fees (`$500 – $2,500+`)** depending on tier depth, database size, and gigabytes of `RxPhoto` high-resolution imagery. | **`$0` Forever** (Contractual Zero-Data-Hostage Guarantee). |
+
+### 5.2 How PF1 Handles Inbound Migrations *From* PatientNow ("Practice Now")
+When PracticeForceOne displaces an existing PatientNow clinic, our engineering/onboarding team eliminates the migration headache through a streamlined **4-Step PatientNow-to-PF1 Ingestion Pipeline**:
+1. **Step 1 — Immediate Self-Service CSV Pull (Day 1, Zero Wait):** Before even waiting on `customersuccess@patientnow.com` for the SFTP dump, we pull the clinic's active patient demographics, upcoming schedule, and active membership/package liability reports directly from PatientNow's standard front-desk reports so the clinic can go live on PF1's **ReCenter Oasis Blueprint** immediately.
+2. **Step 2 — Automated SFTP `FileZilla` Harvester:** Once PatientNow provisions the SFTP key file, PF1's migration utility automatically pulls all `.csv` tables, `.pdf` filed documents, and `.jpg`/`.png` `RxPhoto` directories within the 120-day window.
+3. **Step 3 — Cross-Walk & Document Attachment:** Our script maps PatientNow's legacy Patient IDs to PF1's **Enterprise Master Patient Index (`EMPI`)**, attaches all historical PDF consents and `RxPhoto` before/after images directly to the patient's longitudinal **Patient Chart (`/ui/patient-chart-cf.html`)**, and preserves historical treatment dates.
+4. **Step 4 — Opening ASC 606 Liability & Unit-Bank Seeding:** Remaining patient package sessions and banked neurotoxin units are seeded directly into PF1's **MedSpa Membership Hub** and **Accounts `2310–2340` (Deferred Revenue Liability)** so neither the patient nor the clinic's CPA loses a single unit or dollar during cutover.
+
+---
+
+## 6. Voice of the Customer: PatientNow Sentiment Analysis (G2, Capterra, BBB & Reddit)
 
 A rigorous review of public user feedback across **G2**, **Capterra**, **Software Advice**, the **Better Business Bureau (BBB)**, and clinician forums reveals a clear, repeatable pattern of strengths and frustrations among current and former PatientNow customers:
 
-### 5.1 What PatientNow Users Praise (Real Competitor Strengths)
+### 6.1 What PatientNow Users Praise (Real Competitor Strengths)
 1. **RxPhoto Before-and-After Photography (`4.5+ / 5` sentiment):** Injectors and plastic surgeons consistently praise RxPhoto's on-screen camera ghosting templates (aligning a patient's chin, eyes, and angle against their baseline photo on an iPad) and side-by-side comparison sliders during consultations.
 2. **All-in-One Marketing & Lead Automation:** Practice owners who do not want to manage Mailchimp, Podium, or HubSpot appreciate that PatientNow includes automated lead follow-up texts, birthday emails, and Google review prompts out of the box.
 3. **Aesthetic-Specific Pre-Built Templates:** Compared to generic hospital EHRs (Epic, eClinicalWorks, Athenahealth), clinicians appreciate that PatientNow understands cosmetic consultations, Botox units, and retail skincare sales.
 
-### 5.2 What PatientNow Users Criticize Most (PF1's Primary Displacement Wedges)
+### 6.2 What PatientNow Users Criticize Most (PF1's Primary Displacement Wedges)
 1. **Aggressive Contract Lock-In & Billing Disputes (`#1 Complaint on BBB & Capterra`):**
    - Countless clinic owners report signing 1-to-3-year contracts during slick sales demos, discovering during implementation that key promised workflows require upgrading from *Essentials* to *Pro* (or buying add-ons), and then being told they **cannot cancel** without paying tens of thousands of dollars in remaining contract fees—or being hit with silent 12-month auto-renewals when missing a 60-day cancellation window.
 2. **Slow Performance, Clunky Legacy UI & Sync Glitches:**
@@ -170,9 +198,9 @@ A rigorous review of public user feedback across **G2**, **Capterra**, **Softwar
 
 ---
 
-## 6. Marketing & Sales Positioning Evaluation for PracticeForceOne
+## 7. Marketing & Sales Positioning Evaluation for PracticeForceOne
 
-### 6.1 Intellectual Honesty & Alignment with PF1's Canonical Commercial Strategy
+### 7.1 Intellectual Honesty & Alignment with PF1's Canonical Commercial Strategy
 Per [`PracticeForceOneCommercialStrategyCurrent`](PracticeForceOneCommercialStrategyCurrent), PF1's marketing and sales positioning against PatientNow must remain disciplined and evidence-backed:
 - **Do NOT claim PatientNow "has no clinical depth":** `PatientNow Pro` has been used in plastic surgery and dermatology offices for nearly two decades, and `RxPhoto` is a genuinely strong mobile photography tool.
 - **DO attack the structural seams PatientNow cannot easily fix:**
@@ -180,22 +208,22 @@ Per [`PracticeForceOneCommercialStrategyCurrent`](PracticeForceOneCommercialStra
   2. **POS Sub-System vs. True 103-Account ASC 606 General Ledger:** PatientNow cannot produce a GAAP balance sheet or automated ASC 606 deferred-revenue journal entry without QuickBooks and manual spreadsheet work. PF1 posts every package sale, neurotoxin unit accrual, unit redemption, breakage event, and DSCSA lot COGS decrement into a native double-entry ledger (`Schema V140`) automatically.
   3. **Color-Coded Calendar vs. Live 7-Lane Operational Kanban + Blocker Quarantine:** PatientNow shows a static appointment grid. PF1 runs the clinic floor like an air-traffic control tower (`Scheduled ➔ Arrived ➔ Intake Incomplete [Quarantine] ➔ Ready for Provider ➔ In Treatment ➔ Ready for Checkout ➔ Checked Out`).
   4. **Nominal-Cost Weno Exchange® DEA Schedule II–V eRx vs. Expensive Bolted-On eRx:** With GLP-1 weight loss, BHRT hormone therapy (Schedule III testosterone), and post-procedure pain/anxiety scripts (Schedule II–IV) surging in modern wellness med-spas, PF1's native **Weno Exchange® EZ Integration** + **Multi-Cycle Rx Scheduling** saves `$100+/mo per provider` while handling DEA Schedule II (`C-II`) electronics natively.
-  5. **Freedom vs. 36-Month Contract Prison:** PF1 wins trust immediately by offering transparent pricing, zero auto-renewal traps, and processor freedom.
+  5. **Freedom & Self-Service Data Portability vs. 36-Month Contract Prison & Tiered SFTP Extraction Fees:** PF1 wins trust immediately by offering transparent pricing, zero auto-renewal traps, processor freedom, and instant `$0` self-service data exports (unlike PatientNow's paid SFTP extraction tiers).
 
 ---
 
-### 6.2 Segment-by-Segment Positioning Matrix (Where PF1 Wins & Why)
+### 7.2 Segment-by-Segment Positioning Matrix (Where PF1 Wins & Why)
 
 | Target Buyer Persona | Why They Consider PatientNow | Why PF1 Wins the Deal (The Winning Wedge) |
 | :--- | :--- | :--- |
-| **1. The Growing Cash-Pay MedSpa & Wellness Clinic** *(e.g., ReCenter Oasis archetype: Injectables, Lasers, GLP-1s, Memberships)* | Attracted by PatientNow's med-spa branding, `RxPhoto` before/after photos, and membership billing. | **The Membership + Accounting + eRx Wedge:** Show them PF1's live **Self-Service Portal Membership Signup (`/portal/memberships.html`)**, **`10u/mo` Neurotoxin Unit Bank with `$8/u` rate lock**, **`UC-MEM-05` 8-Week Brow Lamination safety lock**, **Weno Exchange® GLP-1/C-II Rx Scheduling**, and **native ASC 606 deferred revenue accounting**—all at **74% lower 3-year TCO** without a 3-year lock-in contract. |
+| **1. The Growing Cash-Pay MedSpa & Wellness Clinic** *(e.g., ReCenter Oasis archetype: Injectables, Lasers, GLP-1s, Memberships)* | Attracted by PatientNow's med-spa branding, `RxPhoto` before/after photos, and membership billing. | **The Membership + Accounting + eRx Wedge:** Show them PF1's live **Self-Service Portal Membership Signup (`/portal/memberships.html`)**, **`10u/mo` Neurotoxin Unit Bank with `$8/u` rate lock**, **`UC-MEM-05` 8-Week Brow Lamination safety lock**, **Weno Exchange® GLP-1/C-II Rx Scheduling**, and **native ASC 606 deferred revenue accounting**—all at **74.6% lower 3-year TCO** without a 3-year lock-in contract. |
 | **2. The Hybrid Medical + Aesthetic Practice** *(Dermatology, Plastic Surgery, Functional Medicine, OB/GYN + MedSpa)* | Looking for one system that handles both medical charts and cosmetic packages; discovers `PatientNow Essentials` can't do insurance and `PatientNow Pro` is clunky for modern med-spa retail. | **The Single-Platform Continuum Wedge:** PF1 is the **only** platform that runs a 100% cash-pay luxury MedSpa (`ReCenter Oasis` — 16 Kanban lanes, zero claims) and a full insured medical clinic (`ReCenter Medical` — 23 Kanban lanes, X12 837P/835 ERA, ONC `§ 170.315(g)(10)` FHIR R4) on one database under one MSO parent. |
 | **3. The Multi-Location MSO / Private-Equity MedSpa Group** *(CFO / COO / Medical Director buyer)* | Frustrated that their bookkeepers spend 40 hours/month reconciling uneven package liabilities, neurotoxin unit banks, and intercompany MSO fees across QuickBooks and POS exports. | **The CFO / Enterprise GL Wedge:** PF1's **103-account, 7-dimensional double-entry General Ledger (`Schema V140`)** eliminates QuickBooks CSV chaos, automates **ASC 606 (`Accounts 2310–2340`)**, tracks **3-way DSCSA lot COGS (`5110–5150`)**, and automates monthly **MSO management fee sweeps** across legal entities. |
-| **4. Disillusioned Current PatientNow Customers** *(Up for contract renewal — 60-to-90 days out)* | Tired of slow software, rising monthly bills, Payrix merchant fees, and feeling trapped by PatientNow's 60-day auto-renewal clause. | **The "Contract Liberation" Campaign:** Offer free blueprint setup + side-by-side TCO audit showing `$15,000–$25,000/yr` in combined software, eRx, accounting, and merchant processing savings. |
+| **4. Disillusioned Current PatientNow Customers** *(Up for contract renewal — 60-to-90 days out)* | Tired of slow software, rising monthly bills, Payrix merchant fees, and feeling trapped by PatientNow's 60-day auto-renewal clause. | **The "Contract Liberation" Campaign:** Offer free blueprint setup + automated SFTP `FileZilla` data ingestion + side-by-side TCO audit showing `$15,000–$25,000/yr` in combined software, eRx, accounting, and merchant processing savings. |
 
 ---
 
-### 6.3 Top 6 Sales Discovery & Demo "Landmine" Questions Against PatientNow
+### 7.3 Top 6 Sales Discovery & Demo "Landmine" Questions Against PatientNow
 
 When a prospect is actively comparing **PracticeForceOne** against **PatientNow ("Practice Now")**, arm the sales or clinical demo lead with these six specific questions to ask the prospect (or tell the prospect to ask their PatientNow sales rep):
 
@@ -219,29 +247,89 @@ When a prospect is actively comparing **PracticeForceOne** against **PatientNow 
    > *"How much extra per provider per month does PatientNow charge for DEA Schedule II–V e-prescribing, and can a provider schedule a multi-cycle GLP-1 dose titration or DEA Schedule II prescription to a local pharmacy inside the encounter without paying `$100+/month` per doctor for a separate DrFirst module?"*  
    **PF1 Contrast:** Show PF1's **Weno Exchange® EZ Integration** (`ComposeRx` + multi-cycle Rx Scheduling + 37 `On_WENO = True` Greater OKC pharmacies and 273 Tier B pharmacies with nominal cost).
 
-6. **The Contract Exit & Auto-Renewal Question:**  
-   > *"Ask PatientNow to send you their Master Services Agreement today: Is it a 12-to-36-month non-cancellable contract that auto-renews for another full year if you miss a 60-day written notice window, and what do they charge to export your chart notes and high-res photos if you leave?"*  
-   **PF1 Contrast:** PF1 earns retention through product excellence, not 36-month contract traps.
+6. **The Contract Exit, Auto-Renewal & Data Hostage Question:**  
+   > *"Ask PatientNow to send you their Master Services Agreement and Data Export Policy today: Is it a 12-to-36-month non-cancellable contract that auto-renews for another full year if you miss a 60-day written notice window—and why do they refuse to provide C-CDA/API exports, require you to pay `customersuccess@patientnow.com` for a tiered SFTP extraction, and omit any encounter notes that weren't manually filed as PDFs in the Documents tab?"*  
+   **PF1 Contrast:** PF1 earns retention through product excellence, not 36-month contract traps, and provides `$0` self-service FHIR R4, C-CDA, CSV, and SQL exports anytime (just as clean and open as `eClinicalWorks`).
 
 ---
 
-### 6.4 Handling PatientNow's Strongest Counter-Objections
+### 7.4 Handling PatientNow's Strongest Counter-Objections
 
 | Prospect Objection | Honest Assessment | PF1 Winning Response & Proof Point |
 | :--- | :--- | :--- |
-| **"We really like RxPhoto's iPad camera ghosting and before/after photo tools in PatientNow."** | Valid strength. `RxPhoto` is a mature, dedicated mobile photography app. | *"RxPhoto is a great camera app—in fact, many clinics buy RxPhoto standalone before realizing PatientNow charges `$88,000+` over 3 years when bundled with their legacy EMR. In PF1, you get **native 2D/3D Anatomical Facial & Body Mapping (`cf-widget-anatomical-canvas.js`)**, high-res clinical photo persistence, and automatic unit/mL lot deduction directly inside the encounter at `$0` extra cost—and if your injectors still want an iPad camera ghosting grid, PF1 ingests standard clinical photo uploads seamlessly without locking your entire clinic into a 3-year PatientNow contract."* |
+| **"We really like RxPhoto's iPad camera ghosting and before/after photo tools in PatientNow."** | Valid strength. `RxPhoto` is a mature, dedicated mobile photography app. | *"RxPhoto is a great camera app—in fact, many clinics buy RxPhoto standalone before realizing PatientNow charges `$89,600+` over 3 years when bundled with their legacy EMR. In PF1, you get **native 2D/3D Anatomical Facial & Body Mapping (`cf-widget-anatomical-canvas.js`)**, high-res clinical photo persistence, and automatic unit/mL lot deduction directly inside the encounter at `$0` extra cost—and if your injectors still want an iPad camera ghosting grid, PF1 ingests standard clinical photo uploads seamlessly without locking your entire clinic into a 3-year PatientNow contract."* |
 | **"PatientNow has built-in SMS/email marketing campaigns and a lead CRM."** | Valid strength. PatientNow heavily markets top-of-funnel lead nurture. | *"PatientNow started as a marketing & lead-tracking roll-up, which is why they treat clinical safety and accounting as an afterthought. PF1 automates your high-value operational touchpoints—**2-minute self-service portal membership signups (`/portal/memberships.html`), cyclical unit-bank statements (`MEM-STM`), appointment reminders, and intake completion prompts**—while integrating cleanly with best-of-breed marketing tools via FHIR/webhooks, saving you `$15,000–$25,000/year` over PatientNow's bloated bundle."* |
 | **"PatientNow has thousands of aesthetic clinics using it; PF1 is newer to the commercial market."** | Factually true (per `PracticeForceOneCommercialStrategyCurrent`). | *"PatientNow's core codebase (`PatientNow Pro` and `EnvisionNow`) was architected 15–20 years ago for single-mode salons or legacy server closets, and then stitched together by private equity. PF1 was built from day one on modern cloud-native PostgreSQL 17, ONC `§ 170.315(g)(10)` FHIR R4 (`21/21 Inferno pass`), native ASC 606 double-entry accounting, and real-time 7-lane Kanban—validated live across both **ReCenter Oasis (Cash-Pay MedSpa)** and **ReCenter Medical (Insured Medical)**."* |
 
 ---
 
-## 7. Recommended Marketing Site & Collateral Actions (`practiceforceone.com`)
+## 8. Recommended Marketing Site & Collateral Actions (`practiceforceone.com`)
 
 Based on this evaluation, PF1's marketing and commercial readiness program can immediately leverage three high-conversion assets:
 
 1. **Dedicated Comparison Landing Page (`/vs/patientnow/` & `/vs/practice-now/`):**
-   - Mirror the existing `/vs/aesthetic-record/`, `/vs/nextech/`, `/vs/boulevard/`, and `/vs/zenoti/` comparison pages on `https://practiceforceone.com` with a dedicated **PracticeForceOne vs. PatientNow ("Practice Now")** page highlighting the **3-Codebase PE Roll-Up vs. Unified Single-Schema Architecture**, the **74.1% 3-Year TCO Savings (`$22.8K` vs. `$88.1K`)**, and the **Zero 36-Month Contract Lock-In Guarantee**.
+   - Mirror the existing `/vs/aesthetic-record/`, `/vs/nextech/`, `/vs/boulevard/`, and `/vs/zenoti/` comparison pages on `https://practiceforceone.com` with a dedicated **PracticeForceOne vs. PatientNow ("Practice Now")** page highlighting the **3-Codebase PE Roll-Up vs. Unified Single-Schema Architecture**, the **74.6% 3-Year TCO Savings (`$22.8K` vs. `$89.6K`)**, and the **Zero 36-Month Contract Lock-In & `$0` Data Portability Guarantee**.
 2. **Lead-Magnet Video Showcase (Already Live on Home Page):**
    - Position the 2-minute **"MedSpa Package Self Service Signup and Statements Management"** video (`#membership-kick-tires-film`) and the **Weno Exchange® Rx Scheduling & DEA Schedule II Greater OKC Showcase** (`#weno-erx-scheduling`) as the primary visual proof points during every PatientNow competitive demo.
 3. **"Contract Liberation & ASC 606 Audit" Offer for Renewing PatientNow Clinics:**
    - Target MedSpa owners 90 days prior to their PatientNow auto-renewal window with a complimentary **3-Year TCO & Unearned Package Liability Audit**, demonstrating how PF1's native 103-account GL and Weno Exchange eRx pay for the entire PF1 subscription out of eliminated QuickBooks/CPA/DrFirst/Payrix overhead alone.
+
+---
+
+## 9. Product Roadmap Recommendations: What PF1 Should Adopt from PatientNow & `RxPhoto`
+
+While PracticeForceOne holds a decisive architectural lead over PatientNow in **single-database unification**, **7-lane real-time Kanban**, **ASC 606 double-entry accounting**, **membership cadence locks**, **Weno Exchange® DEA Schedule II–V eRx**, and **`$0` self-service data portability**, an intellectually honest evaluation requires asking:
+
+> ***"What does PatientNow (especially `RxPhoto` and `EnvisionNow`) do better than PF1 today that we should build natively into PracticeForceOne?"***
+
+By selectively building the following **8 high-impact capabilities**—especially **4 clinical photography upgrades (`PHOTO-1` through `PHOTO-4`)**—directly into PF1's existing Configurable Forms (`CF`) and Patient Portal runtime, PF1 can completely neutralize PatientNow's remaining sales differentiators without adding third-party app bloat.
+
+---
+
+### 9.1 Clinical Photography (`RxPhoto` Parity & Beyond — Highest Priority)
+
+Today, PF1 features a strong **2D/3D Vector Anatomical Canvas (`cf-widget-anatomical-canvas.js`)** with muscle-group hit detection, dose badges, and photo upload persistence. However, injectors love `RxPhoto` because of **how photos are captured and compared on an iPad**. PF1 should add these four native HTML5/WebRTC photography features:
+
+| Feature ID | `RxPhoto` / PatientNow Capability | How PF1 Should Build It Natively (`cf-widget-clinical-photo.js`) | Clinical & Commercial Impact |
+| :--- | :--- | :--- | :--- |
+| **`PHOTO-1`** | **Live Camera "Ghosting" Overlay & 5-Angle Alignment Grids** | Build an in-browser **WebRTC iPad/Tablet Camera Viewfinder** directly inside the encounter photo widget: when capturing an "After" photo, overlay the patient's baseline "Before" photo at **40% translucent opacity ("ghosting")** with standardized **5-angle facial framing guides** (*Frontal $0^\circ$, Left/Right Oblique $45^\circ$, Left/Right Profile $90^\circ$*), dynamic expression prompts (*At Rest, Glabellar Frown, Forehead Surprise, Full Smile*), and a live gyroscope horizon level indicator. | Eliminates inconsistent head tilt, distance, and lighting between visits—giving PF1 `100%` of `RxPhoto`'s signature feature inside the browser with **zero separate iOS app login**. |
+| **`PHOTO-2`** | **Interactive Before & After Split-Curtain Slider + Synchronized Pinch-Zoom** | Add a chairside **Before/After Comparison Modal** to the Encounter & Patient Chart: allow the clinician (and the patient inside their Patient Portal) to select any two historical visit dates and scrub a **vertical split-curtain slider** across the face, or view them side-by-side with **locked synchronized pan-and-zoom** (zooming in on the tear trough or upper lip zooms both images identically). | Dramatically increases patient satisfaction and re-treatment conversion when patients see subtle progressive improvements across staged treatments (e.g., `DLP-OAS-01` 3-visit restoration). |
+| **`PHOTO-3`** | **Patient-Photo Background Mode inside the Anatomical Injection Canvas** | Enhance `cf-widget-anatomical-canvas.js` so the injector can toggle the canvas background between:<br/>1. **Standardized Vector Muscle Anatomy** *(current)*, and<br/>2. **The Patient's Actual Captured Frontal/Oblique Photo** *(new)*—dropping structured Botox/filler pins (`U` / `mL`), cannula entry vectors, and lot numbers directly onto the patient's real facial photograph while still firing PF1's automatic unit totals and inventory lot decrements. | Combines `RxPhoto`'s visual realism with PF1's structured clinical rules (`CDIE`), inventory lot deduction, and POS auto-charging. |
+| **`PHOTO-4`** | **Granular Photo Consent Enforcement, De-Identification & Auto-Watermarking** | Automatically bind every captured clinical photo to the patient's **Page 7 Portal Intake Photo Release tier** (`Chart-Only Confidential` vs. `In-Clinic Lookbook Approved` vs. `Public Social/Web Marketing Approved`). Include a 1-click **De-Identify & Watermark Export** tool (auto-placing an eye-bar mask or cropping to the treatment zone + stamping the clinic's *ReCenter Oasis* watermark). | Prevents accidental HIPAA social-media violations while giving clinic marketing teams an instant, consent-verified Before/After gallery pipeline. |
+
+---
+
+### 9.2 Aesthetic Consultation, Recall & Retail Conversion Features Worth Adopting
+
+Beyond photography, PatientNow wins aesthetic buyers with four commercial workflow conveniences that fit naturally into PF1's architecture:
+
+| Feature ID | PatientNow Capability | How PF1 Should Build It Natively | Why It Matters for ReCenter Oasis & External MedSpas |
+| :--- | :--- | :--- | :--- |
+| **`CONV-1`** | **Chairside "Good / Better / Best" Aesthetic Treatment Plan & Quote Builder** | Allow the provider/consultant during an encounter to assemble a **Multi-Visit Aesthetic Roadmap** (e.g., *Visit 1: 44u Botox; Visit 2: 2.0 mL Midface Filler; Visit 3: Halo Laser*), automatically display **Non-Member vs. Oasis VIP Member Pricing (`$8.00/u` Botox lock + 15% savings)** side-by-side on the tablet, capture the patient's e-signature, convert accepted items immediately to **Checkout CF**, and save deferred phases as **"Open Treatment Plans"** on the Patient Chart & Portal. | Turns every clinical consultation into a structured membership and multi-visit conversion engine; eliminates paper quote sheets between the treatment room and front desk. |
+| **`CONV-2`** | **Clinical-Protocol Milestone & Wallet-Balance Recall Engine** | Rather than generic marketing spam, trigger **protocol-driven clinical follow-ups** tied to encounter data and membership wallet balances:<br/>• **Day 1:** Automated post-care instructions pushed to Portal<br/>• **Day 14 (Neurotoxin):** Automated 2-week settling check-in / touch-up prompt<br/>• **Day 90–105 (Neurotoxin Wear-Off):** *"You have `30 banked neurotoxin units` ready in your ReCenter Oasis Wallet and it has been 95 days since your last treatment—tap here to book."* | Directly connects PF1's **Neurotoxin Unit Rollover Bank** to automated chair utilization without needing an external marketing agency. |
+| **`CONV-3`** | **Digital Skincare Regimen ("AM / PM Routine") in the Patient Portal** | When a provider or aesthetician recommends medical-grade retail skincare in the encounter or POS, publish an interactive **"My AM / PM Skincare Regimen"** card inside the Patient Portal showing exact step order (*Step 1 Cleanser ➔ Step 2 Vitamin C ➔ Step 3 Retinol*) with a **1-Click Reorder / Hold at Front Desk** button. | Boosts high-margin retail skincare attachment and repeat reorders between clinical injectable visits. |
+| **`CONV-4`** | **HIPAA-Safe Post-Checkout Satisfaction Pulse & Review Routing** | Upon **Checkout CF** completion, send a frictionless 1-tap satisfaction pulse (`1–5 stars`). Responses of `5 stars` offer a direct link to the clinic's public Google review page (with pre-screened HIPAA-safe guidance), while `1–3 stars` route privately to the Practice Manager's dashboard before a negative public review is posted. | Captures PatientNow's reputation-management value inside PF1 in `< 200` lines of clean code. |
+
+---
+
+### 9.3 Summary Priority Matrix for PF1 Engineering
+
+```mermaid
+flowchart LR
+    subgraph P1["Phase 1: Clinical Photography Parity (RxPhoto Killer)"]
+        A1["PHOTO-1: WebRTC Live Camera Ghosting & 5-Angle Guides"]
+        A2["PHOTO-2: Before/After Split-Curtain Slider & Sync-Zoom"]
+        A3["PHOTO-3: Real-Photo Background Toggle in Anatomical Canvas"]
+        A4["PHOTO-4: Photo Consent Tiering, Eye-Bar & Watermark"]
+    end
+
+    subgraph P2["Phase 2: Chairside Revenue & Recall Engine"]
+        B1["CONV-1: Good/Better/Best Treatment Plan & Member Quote Builder"]
+        B2["CONV-2: 14-Day Touch-Up & 90-Day Unit-Bank Recall Loop"]
+        B3["CONV-3: Portal AM/PM Skincare Regimen & 1-Click Reorder"]
+        B4["CONV-4: Post-Checkout Pulse & Review Routing"]
+    end
+
+    P1 --> P2
+```
+
