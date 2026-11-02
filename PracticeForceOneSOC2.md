@@ -1,8 +1,11 @@
 # PracticeForceOne (PF1) — SOC 2 Type II Readiness, Free Auditing Toolchain & Exhaustive 8-Domain Live Audit Report
 
+<img src="soc2-punch-icon.png" alt="Soc2Punch™ — Boxing Glove & Heavy Punching Bag Adversarial Audit Emblem" width="180" align="right" style="margin-left:18px;border-radius:14px;" />
+
 **Document ID:** `PF1-WIKI-SOC2-2026`  
 **Last Updated:** November 2, 2026  
 **Latest Automated Audit Run:** `PF1-SOC2-FULL-AUDIT-2026-11-02` (`2026-11-02T14:16:22Z`)  
+**Built-In Platform Dashboard:** **Soc2Punch™ (SOC 2 & CIA3)** (`/ui/cf.html?formType=soc2_pulse_cf` — System Sidebar Zone with the Boxing Glove & Heavy Punching Bag icon `🥊`)  
 **Audit Runner Command:** `node bin/pfo-soc2-audit.mjs` (Machine-readable output: `exports/soc2-audit-report.json`)  
 **Scope:** PracticeForceOne EHR, Practice Management, Revenue Cycle Management (RCM), and Patient Portal (`DEV :8080`, `INT :8090`, and `PROD https://practiceforceone.net`)
 
@@ -12,7 +15,7 @@
 
 - **Formal Attestation Status:** **No — PracticeForceOne (PF1) as a legal entity does not yet hold an independent CPA-issued SOC 2 Type II examination report.** A SOC 2 Type II report requires engaging an AICPA-licensed CPA firm and completing a **3-to-12-month continuous observation window** verifying both technical controls and corporate/organizational procedures (HR onboarding/offboarding, vendor risk reviews, board governance, incident response drills, etc.).
 - **Infrastructure Layer (Inherited Controls):** **Yes — 100% of PF1's production infrastructure runs on SOC 2 Type II, ISO/IEC 27001, and HIPAA-compliant Google Cloud Platform (GCP) managed services** (Google Cloud Run, Cloud SQL for PostgreSQL, Google Secret Manager, Cloud Build, and Google-managed TLS/edge protection).
-- **Automated 8-Domain SOC 2 Audit Suite Installed & Executed:** PF1 includes a comprehensive, zero-cost open-source SOC 2 compliance & adversarial testing suite (`tools/soc2/` + `bin/pfo-soc2-audit.mjs`) executing **85+ automated scans, static ratchets, database cryptographic/audit checks, and live multi-tier adversarial HTTP probes** mapped directly to the AICPA SOC 2 Trust Services Criteria (`CC1–CC9`, `A1`, `C1`, `PI1`, `P1`).
+- **Built-In Platform Dashboard (`Soc2Punch™`) & Automated 8-Domain SOC 2 Suite:** Alongside **InterOpPulse™ (ONC & FHIR)**, **RiskLens™ (Data Protection & DLP)**, and **SimianPulse™ (Resilience & Parity)**, PF1 now includes **Soc2Punch™ (SOC 2 & CIA3)** (`/ui/cf.html?formType=soc2_pulse_cf` + `ui/js/pfo-soc2-dashboard.js`) in the **System** sidebar zone (represented by the **Punching Glove & Heavy Punching Bag** icon), executing **85+ automated scans, static ratchets, database cryptographic/audit checks, and live multi-tier adversarial HTTP probes** mapped directly to the AICPA SOC 2 Trust Services Criteria (`CC1–CC9`, `A1`, `C1`, `PI1`, `P1`), the **CIA Triad**, and **ISO 27001 / 27799 / 42001**.
 
 ---
 
